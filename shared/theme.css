@@ -17,6 +17,20 @@
 :root[data-unit="neuro"][data-theme="dark"]{--teal:#a3a6ea}
 :root[data-unit="muscle"][data-theme="dark"]{--teal:#f2677c}
 
+/* 和首頁同一個質感：單元色的柔光背景、浮起的面板、圓角與分頁選取用單元色 */
+:root{--r:16px;--f-display:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
+body{background:radial-gradient(70% 60% at 60% 35%,color-mix(in srgb,var(--teal) 11%,transparent),transparent 70%) fixed,var(--ground)}
+.panel{border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(16,24,23,.05),0 18px 40px -28px rgba(16,24,23,.35)}
+nav.pages a{border-radius:999px}
+nav.pages a[aria-current="page"]{color:#fff;background:var(--teal);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.pages a[aria-current="page"]{color:var(--ground)}}
+:root[data-theme="dark"] nav.pages a[aria-current="page"]{color:var(--ground)}
+.row[aria-current="true"]{background:var(--teal)}
+.thumb[aria-current="true"]{outline-color:var(--teal)}
+.btn{border-radius:999px}
+.btn:not(.ghost){background:var(--ink);border-color:var(--ink)}
+h1,h2,h3,.brand{font-family:var(--f-display)}
+
 /* 頂列：回首頁的 NTUVM 小字標與一條單元色細線，讓五個單元一眼就知道在哪裡 */
 .top{border-bottom:3px solid var(--teal)}
 .hub-link{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;font:700 15px/1 "Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:.02em;color:var(--teal);text-decoration:none;white-space:nowrap}
