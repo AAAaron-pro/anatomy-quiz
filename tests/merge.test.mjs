@@ -67,4 +67,28 @@ t('考試計畫：只剩 1 天也不會除以零', () => {
   const p = M.plan({ total: 50, learned: 10 }, '2026-11-30', today);
   assert.equal(p.learnDays, 1); assert.ok(Number.isFinite(p.newPerDay));
 });
+t('已改正的錯題（n:0 墓碑）較新時不會被另一台的舊錯題復活', () => {
+  const a = { units: {}, qwrong: { q1: { n: 0, ts: 200 } } }, b = { units: {}, qwrong: { q1: { n: 1, ts: 100 } } };
+  assert.equal(M.mergeState(a, b).state.qwrong.q1.n, 0);
+  assert.equal(M.mergeState(b, a).state.qwrong.q1.n, 0);
+});
+t('弱點狀態依 wTs 取較新的一份，與排程分開比', () => {
+  // A：較晚複習（lastReview 新）但弱點是舊的；B：較早複習但剛答錯（wTs 新）
+  const A = { units: { u: { fsrs: f(now, now + DAY), weak: false, streak: 2, wTs: 100, wrong: 2 } } };
+  const B = { units: { u: { fsrs: f(now - DAY, now), weak: true, streak: 0, wTs: 300, wrong: 3 } } };
+  const m = M.mergeState(A, B).state.units.u;
+  assert.equal(m.fsrs.lastReview, now, '排程取較新複習');
+  assert.equal(m.weak, true, '弱點取較新的答錯');
+  assert.equal(m.wrong, 3);
+  const m2 = M.mergeState(B, A).state.units.u;
+  assert.deepEqual([m2.fsrs.lastReview, m2.weak], [now, true], '合併順序不影響結果');
+});
+t('兩台裝置各自做題後輪流合併，雲端同時保有兩邊的紀錄', () => {
+  let cloud = null;
+  const push = (local) => { const r = M.mergeState(local, cloud); cloud = r.state; return r.state; };
+  const phone = { units: { a: { fsrs: f(now - DAY, now) } }, qwrong: {} };
+  const ipad = { units: { b: { fsrs: f(now - 2 * DAY, now) } }, qwrong: {} };
+  push(phone); push(ipad);
+  assert.deepEqual(Object.keys(cloud.units).sort(), ['a', 'b']);
+});
 console.log(`\n${n} passed`);

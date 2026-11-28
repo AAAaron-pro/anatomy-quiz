@@ -6,12 +6,16 @@
 
   function lastOf(s) { return s && s.fsrs ? +s.fsrs.lastReview || 0 : 0; }
 
-  // 單元層級：較近一次複習的那份為準；都沒複習過就保留錯題標記較多的一份
+  // 單元層級：排程（fsrs）取較近一次複習的那份；弱點狀態（weak／streak）取 wTs 較新的那份，兩者各自比時間，
+  // 這樣 A 裝置剛答錯、B 裝置較晚複習同一單元時，弱點不會被 B 蓋掉
+  var WEAK_KEYS = ['weak', 'streak', 'src', 'lastOkSession', 'wTs'];
   function mergeUnit(a, b) {
     if (!a) return b; if (!b) return a;
     var la = lastOf(a), lb = lastOf(b);
-    var win = la === lb ? ((+a.wrong || 0) >= (+b.wrong || 0) ? a : b) : (la > lb ? a : b);
-    var out = JSON.parse(JSON.stringify(win));
+    var out = JSON.parse(JSON.stringify(la >= lb ? a : b));
+    var wa = +a.wTs || 0, wb = +b.wTs || 0;
+    var ws = wa === wb ? ((+a.wrong || 0) >= (+b.wrong || 0) ? a : b) : (wa > wb ? a : b);
+    WEAK_KEYS.forEach(function (k) { if (ws[k] === undefined) delete out[k]; else out[k] = ws[k]; });
     out.wrong = Math.max(+a.wrong || 0, +b.wrong || 0);
     return out;
   }

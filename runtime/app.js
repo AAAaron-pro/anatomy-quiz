@@ -128,8 +128,8 @@
     u: function (k) { return (this.mem.units[k] = this.mem.units[k] || { wrong: 0, streak: 0, weak: false }); }
   };
   var SESSION = Date.now();
-  function markWrong(k, why) { var s = Store.u(k); s.wrong = (s.wrong || 0) + 1; s.streak = 0; s.weak = true; s.src = why || s.src; }
-  function markRight(k) { var s = Store.u(k); if (!s.weak || s.lastOkSession === SESSION) return; s.lastOkSession = SESSION; s.streak = (s.streak || 0) + 1; if (s.streak >= 2) s.weak = false; }
+  function markWrong(k, why) { var s = Store.u(k); s.wTs = Date.now(); s.wrong = (s.wrong || 0) + 1; s.streak = 0; s.weak = true; s.src = why || s.src; }
+  function markRight(k) { var s = Store.u(k); if (!s.weak || s.lastOkSession === SESSION) return; s.wTs = Date.now(); s.lastOkSession = SESSION; s.streak = (s.streak || 0) + 1; if (s.streak >= 2) s.weak = false; }
   function weakUnits() { return Object.keys(Store.mem.units).filter(function (k) { return U[k] && Store.mem.units[k].weak; }); }
 
   // ---------- FSRS v4 (same curve as v1 so migrated states keep meaning) ----------
@@ -571,7 +571,7 @@
     return QUIZ.filter(function (q) {
       if (GROUPS.some(function (g) { return g[0] === Q.filter; })) return q.sex === Q.filter;
       if (Q.filter === 'past') return (q.badges || []).indexOf('past_exam') >= 0;
-      if (Q.filter === 'weak') return (q.units || []).some(function (k) { return Store.mem.units[k] && Store.mem.units[k].weak; }) || Store.mem.qwrong[q.id];
+      if (Q.filter === 'weak') return (q.units || []).some(function (k) { return Store.mem.units[k] && Store.mem.units[k].weak; }) || (Store.mem.qwrong[q.id] && Store.mem.qwrong[q.id].n > 0);
       return true;
     });
   }
@@ -630,7 +630,7 @@
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9一-鿿]+/g, ' ').trim(); }
   function recordQuiz(q, ok) {
     Store.mem.attempts.push({ qid: q.id, ok: ok, ts: Date.now() });
-    if (ok) { delete Store.mem.qwrong[q.id]; (q.units || []).forEach(markRight); }
+    if (ok) { if (Store.mem.qwrong[q.id]) Store.mem.qwrong[q.id] = { n: 0, ts: Date.now() }; (q.units || []).forEach(markRight); } // n:0 當作「已改正」的墓碑，跨裝置合併時才不會讓舊錯題復活
     else { Store.mem.qwrong[q.id] = { n: ((Store.mem.qwrong[q.id] || {}).n || 0) + 1, ts: Date.now() }; (q.units || []).forEach(function (k) { markWrong(k, '測驗 ' + (q.examRef || q.id)); }); }
     Store.save(); navBadges();
   }
@@ -736,7 +736,7 @@
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     var ws = weakUnits().sort(function (a, b) { return (Store.mem.units[b].wrong || 0) - (Store.mem.units[a].wrong || 0); });
-    var qs = Object.keys(Store.mem.qwrong).filter(function (id) { return QUIZ.some(function (q) { return q.id === id; }); });
+    var qs = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QUIZ.some(function (q) { return q.id === id; }); });
     var mig = Store.mem.migrated;
     w.innerHTML = '<div class="work-head"><h1>錯題與弱點</h1><span class="muted" style="font-size:13px">在兩個不同的學習時段各答對一次，弱點才會移除</span></div><div class="work-body">' +
       (mig ? '<div class="explain"><p>已從舊版轉入學習紀錄：' + (+mig.cards || 0) + ' 張卡片的複習排程、' + (+mig.concepts || 0) + ' 個概念，對應到 ' + (+mig.units || 0) + ' 個新單元。舊資料原樣保留在備份中。</p></div>' : '') +

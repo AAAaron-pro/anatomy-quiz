@@ -12,11 +12,11 @@ const CONFIG = {
   appId: '1:111035488873:web:8b4cbac3f7c56eefd5a0f8'
 };
 
-let fb = null, user = null;
+let fb = null, user = null, loading = null, redirectError = null;
 const listeners = new Set();
 
-async function load() {
-  if (fb) return fb;
+function load() { return loading || (loading = doLoad()); }
+async function doLoad() {
   try {
     const [app, auth, fs] = await Promise.all([
       import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')
@@ -24,7 +24,7 @@ async function load() {
     const a = app.initializeApp(CONFIG);
     fb = { auth, fs, A: auth.getAuth(a), D: fs.getFirestore(a) };
     auth.onAuthStateChanged(fb.A, u => { user = u; listeners.forEach(fn => fn(u)); });
-    try { const r = await auth.getRedirectResult(fb.A); if (r && r.user) user = r.user; } catch (e) { /* 沒有 redirect 結果 */ }
+    try { await auth.getRedirectResult(fb.A); } catch (e) { redirectError = e; } // 整頁跳轉登入失敗（例如 Safari 擋第三方儲存）要讓畫面知道
     return fb;
   } catch (e) {
     console.warn('雲端同步暫時無法使用：', e && e.message);
@@ -33,7 +33,9 @@ async function load() {
 }
 
 export function onUser(fn) { listeners.add(fn); load().then(f => { if (!f) fn(null); }); if (fb) fn(user); return () => listeners.delete(fn); }
-export function currentUser() { return user; }
+export function isReady() { return !!fb; }
+export function takeRedirectError() { const e = redirectError; redirectError = null; return e; }
+load(); // 頁面一載入就先下載 SDK，按登入時才不會因為等待而失去「使用者手勢」被 Safari 擋掉
 
 export async function signIn() {
   const f = await load(); if (!f) throw new Error('連不上 Google 登入服務，請確認網路');
@@ -41,7 +43,8 @@ export async function signIn() {
   try { await f.auth.signInWithPopup(f.A, p); }
   catch (e) {
     // iPad Safari 或擋彈出視窗時改用整頁跳轉
-    if (/popup|cancelled|blocked|operation-not-supported/i.test(e.code || e.message)) return f.auth.signInWithRedirect(f.A, p);
+    if (/popup-blocked|operation-not-supported/i.test(e.code || '')) return f.auth.signInWithRedirect(f.A, p);
+    if (/popup-closed-by-user|cancelled-popup-request/i.test(e.code || '')) return; // 使用者自己關掉視窗，不算錯誤
     throw e;
   }
 }
@@ -58,7 +61,7 @@ export async function getProgress(module) {
   if (!snap.exists()) return null;
   const d = snap.data();
   let state = null; try { state = d.state ? JSON.parse(d.state) : null; } catch (e) { state = null; }
-  return { state, examDate: d.examDate || '', savedAt: d.savedAt || 0 };
+  return { state, examDate: 'examDate' in d ? d.examDate : null };
 }
 
 export async function putProgress(module, mem) {

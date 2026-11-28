@@ -44,6 +44,8 @@
       (p.minutes > 90 ? '<div class="warn">每天超過 90 分鐘，可能要提早開始或延後考試日期。</div>' : '');
   }
 
+  function examOut(u) { return (exams[u.id] ? '<button type="button" class="clear" data-clear="' + u.id + '">清除考試日期</button>' : '') + planHtml(u); }
+
   // ---------- 場景 ----------
   var SP = 1400, P = 900, els = [], layers = [], stage = $('stage'), hero = [];
   function add(L, html, cls, dz, fx, fy, nx, ny, opt) {
@@ -140,13 +142,13 @@
         { tag: 'button', style: '--c:' + c, rot: -4 * side, attrs: u.ready ? { type: 'button', 'data-go': u.id, 'data-open': 'home', 'aria-label': '進入' + u.name } : { disabled: '', 'aria-label': u.name + '，講義待補' } });
       pl.unit = u.id; pl.peek = side; pl.el.dataset.l = L;
       var copy = '<div class="eyebrow">單元 ' + ROMAN[i] + ' · <i>' + esc(u.latin) + '</i></div><h2>' + esc(u.name) + '</h2>';
-      if (!u.ready) copy += '<p style="color:var(--muted);margin:0">講義還沒到位。補上後用生殖系統同一套流程建置與查核，完成後會出現在這裡。</p>';
+      var legacy = u.id === 'bone' ? '<a class="ghost" href="legacy/bone-v10/">開啟舊版骨骼題庫</a>' : ''; // 舊題庫匯出、新版驗收後移除
+      if (!u.ready) copy += '<p style="color:var(--muted);margin:0 0 14px">' + (u.id === 'muscle' ? '講義還沒到位。補上後用生殖系統同一套流程建置與查核，完成後會出現在這裡。' : '新版正在建置中。') + '</p>' + (legacy ? '<div class="cta">' + legacy + '</div>' : '');
       else copy += '<div class="mast"><b class="num">' + m + '%</b><span>掌握度 · 目標 100%</span></div><div class="bar"><i style="width:' + m + '%"></i></div>' +
         '<div class="facts"><span>已學 <b class="num">' + s.learned + '</b> / ' + s.total + '</span><span>今天到期 <b class="num">' + s.due + '</b></span><span>上次 ' + ago(s.last) + '</span></div>' +
-        '<div class="exam"><label>考試日期（選填）<input type="date" id="d-' + u.id + '" data-exam="' + u.id + '" min="' + iso(new Date(+today + DAY)) + '" value="' + (exams[u.id] || '') + '">' +
-        (exams[u.id] ? '<button type="button" class="clear" data-clear="' + u.id + '">清除</button>' : '') + '</label>' + planHtml(u) + '</div>' +
+        '<div class="exam"><label>考試日期（選填）<input type="date" id="d-' + u.id + '" data-exam="' + u.id + '" min="' + iso(new Date(+today + DAY)) + '" value="' + esc(exams[u.id] || '') + '"></label><div class="exam-out" id="x-' + u.id + '">' + examOut(u) + '</div></div>' +
         '<div class="cta"><button type="button" class="go" data-go="' + u.id + '" data-open="home">開始練習 →</button>' +
-        (s.due ? '<button type="button" class="ghost" data-go="' + u.id + '" data-open="review">只複習到期的 ' + s.due + ' 張</button>' : '<button type="button" class="ghost" data-go="' + u.id + '" data-open="atlas">看圖譜</button>') + '</div>';
+        (s.due ? '<button type="button" class="ghost" data-go="' + u.id + '" data-open="review">只複習到期的 ' + s.due + ' 張</button>' : '<button type="button" class="ghost" data-go="' + u.id + '" data-open="atlas">看圖譜</button>') + legacy + '</div>';
       add(L, copy, 'copy', 0, -side * 0.2, 0.02, 0, 0.24, { style: '--c:' + c });
     });
 
@@ -204,7 +206,7 @@
     var rx = 6 - (e.clientY / innerHeight - 0.5) * 12, ry = (e.clientX / innerWidth - 0.5) * 16;
     document.querySelectorAll('.jwrap canvas').forEach(function (j) { j.style.setProperty('--rx', rx + 'deg'); j.style.setProperty('--ry', ry + 'deg'); });
   });
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layoutHero(); dirty = true; }, 150); });
+  var rt, lastW = innerWidth; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW || innerWidth >= 900) { lastW = innerWidth; layoutHero(); } dirty = true; }, 150); }); // iOS 網址列收合只改高度，不重畫果凍字
 
   // ---------- 進入單元：鏡頭推進標本片，單元色布幕蓋上後換頁 ----------
   function enter(id, page) {
@@ -243,7 +245,11 @@
   var cloud = null, user = null;
   function setExam(id, date) {
     if (date) exams[id] = date; else delete exams[id];
-    saveExams(); rebuildKeepScroll();
+    saveExams();
+    // 只更新這張卡的計畫文字，不重建場景：鍵盤逐位輸入日期時焦點才不會消失
+    var u = UNITS.filter(function (x) { return x.id === id; })[0], out = $('x-' + id), inp = $('d-' + id);
+    if (u && out) out.innerHTML = examOut(u);
+    if (inp && !date) inp.value = '';
     if (cloud && user) cloud.putExamDate(id, date).catch(function () { toast('考試日期只存在本機，雲端暫時寫不進去'); });
   }
   function rebuildKeepScroll() { refreshSums(); build(); }
@@ -252,17 +258,21 @@
     $('loginTxt').textContent = user ? (user.displayName || '已登入') + '（登出）' : '以 Google 登入';
   }
   $('login').onclick = function () {
-    if (!cloud) { toast('雲端服務載入中，請稍候'); return; }
+    if (!cloud || !cloud.isReady()) { toast('雲端服務載入中，請一秒後再按一次'); return; }
     (user ? cloud.signOut() : cloud.signIn()).catch(function (e) { toast('登入沒有完成：' + (e && e.message ? e.message : '請再試一次')); });
   };
   async function pullAll() {
+    var owner = lsGet('hub_owner_uid');
+    if (owner && owner !== user.uid) { toast('這台裝置上的學習紀錄屬於另一個帳號，這次不會合併'); return; }
+    if (!owner) lsSet('hub_owner_uid', user.uid);
     var changed = false;
     for (var i = 0; i < UNITS.length; i++) {
       var u = UNITS[i]; if (!u.ready) continue;
       try {
         var r = await cloud.getProgress(u.id);
         if (!r) continue;
-        if (r.examDate && r.examDate !== exams[u.id]) { exams[u.id] = r.examDate; changed = true; }
+        if (r.examDate === null) { if (exams[u.id]) cloud.putExamDate(u.id, exams[u.id]); } // 雲端沒有欄位：把本機的補上去
+        else if (r.examDate !== (exams[u.id] || '')) { if (r.examDate) exams[u.id] = r.examDate; else delete exams[u.id]; changed = true; }
         var merged = M.mergeState(lsGet(u.ls), r.state);
         if (merged.changed) { merged.state.savedAt = Date.now(); lsSet(u.ls, merged.state); changed = true; }
       } catch (e) { toast('雲端讀取失敗（' + (e.code || e.message) + '），先用本機紀錄'); break; }
@@ -271,7 +281,11 @@
   }
   import('./cloud.js').then(function (c) {
     cloud = c;
-    c.onUser(function (u) { user = u; loginUi(); if (u) { c.touchUser(); pullAll(); } });
+    c.onUser(function (u) {
+      user = u; loginUi();
+      var re = c.takeRedirectError(); if (re) toast('Google 登入沒有完成（' + (re.code || re.message) + '），請改用電腦或再試一次');
+      if (u) { c.touchUser(); pullAll(); }
+    });
   }).catch(function () { $('loginTxt').textContent = '離線模式'; });
 
   build();

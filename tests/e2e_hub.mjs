@@ -68,9 +68,10 @@ if (first) {
   await check(`填 ${first.name} 的考試日期會出現到 100% 的計畫，且存進本機`, async () => {
     const idx = REG.findIndex((u) => u.id === first.id) + 1;
     await ev(p, (k) => scrollTo(0, k * innerHeight), idx); await sleep(1200);
-    await ev(p, (id) => { const d = new Date(Date.now() + 20 * 864e5); const v = d.toISOString().slice(0, 10); const el = document.getElementById('d-' + id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); }, first.id);
+    await ev(p, (id) => { const d = new Date(Date.now() + 20 * 864e5); const v = d.toISOString().slice(0, 10); const el = document.getElementById('d-' + id); el.focus(); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); }, first.id);
     await sleep(600);
-    const s = await ev(p, (id) => ({ plan: document.querySelector('#d-' + id).closest('.exam').innerText, saved: localStorage.getItem('hub_unit_exams_v1') }), first.id);
+    const s = await ev(p, (id) => ({ plan: document.querySelector('#d-' + id).closest('.exam').innerText, saved: localStorage.getItem('hub_unit_exams_v1'), focus: document.activeElement && document.activeElement.id }), first.id);
+    assert(s.focus === 'd-' + first.id, '改日期後輸入框失去焦點（鍵盤逐位輸入會中斷）：' + s.focus);
     assert(/考前掌握度到 100%/.test(s.plan), '沒有出現計畫：' + s.plan.slice(0, 120));
     assert(s.saved && s.saved.includes(first.id), '沒有存進本機');
     await ev(p, (id) => document.querySelector('[data-clear="' + id + '"]').click(), first.id); await sleep(400);
