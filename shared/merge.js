@@ -1,0 +1,78 @@
+/* 學習紀錄的合併與摘要（純函式）。首頁、單元頁同步、tests/merge.test.mjs 共用。
+   紀錄格式＝runtime Store.mem：{v:2, units:{key:{fsrs?, wrong, streak, weak, ...}}, qwrong:{}, prefs:{}, savedAt} */
+(function (g) {
+  'use strict';
+  var DAY = 864e5;
+
+  function lastOf(s) { return s && s.fsrs ? +s.fsrs.lastReview || 0 : 0; }
+
+  // 單元層級：較近一次複習的那份為準；都沒複習過就保留錯題標記較多的一份
+  function mergeUnit(a, b) {
+    if (!a) return b; if (!b) return a;
+    var la = lastOf(a), lb = lastOf(b);
+    var win = la === lb ? ((+a.wrong || 0) >= (+b.wrong || 0) ? a : b) : (la > lb ? a : b);
+    var out = JSON.parse(JSON.stringify(win));
+    out.wrong = Math.max(+a.wrong || 0, +b.wrong || 0);
+    return out;
+  }
+
+  // 整份紀錄：逐單元合併；錯題取較新的時間；偏好以 savedAt 較新的一方為準
+  function mergeState(local, remote) {
+    if (!remote || typeof remote !== 'object') return { state: local, changed: false };
+    if (!local || typeof local !== 'object') return { state: remote, changed: true };
+    var out = JSON.parse(JSON.stringify(local)), changed = false;
+    out.units = out.units || {};
+    Object.keys(remote.units || {}).forEach(function (k) {
+      var m = mergeUnit(out.units[k], remote.units[k]);
+      if (JSON.stringify(m) !== JSON.stringify(out.units[k])) { out.units[k] = m; changed = true; }
+    });
+    out.qwrong = out.qwrong || {};
+    Object.keys(remote.qwrong || {}).forEach(function (q) {
+      var r = remote.qwrong[q], l = out.qwrong[q];
+      if (!l || (+r.ts || 0) > (+l.ts || 0)) { out.qwrong[q] = r; changed = true; }
+    });
+    if ((+remote.savedAt || 0) > (+local.savedAt || 0) && remote.prefs) {
+      var p = Object.assign({}, out.prefs || {}, remote.prefs);
+      if (JSON.stringify(p) !== JSON.stringify(out.prefs)) { out.prefs = p; changed = true; }
+    }
+    return { state: out, changed: changed };
+  }
+
+  // FSRS v4 的回想率（與 runtime 相同曲線）
+  function recall(f, now) {
+    if (!f || !(f.stability > 0)) return 0;
+    var t = Math.max(0, (now - (+f.lastReview || now)) / DAY);
+    return Math.pow(1 + t / (9 * f.stability), -1);
+  }
+
+  // 首頁卡片用的摘要：已學、已掌握（回想率 ≥ 90%）、今天到期、上次練習時間
+  function summarize(state, total, now) {
+    now = now || Date.now();
+    var units = (state && state.units) || {}, learned = 0, mastered = 0, due = 0, last = 0;
+    Object.keys(units).forEach(function (k) {
+      var f = units[k] && units[k].fsrs; if (!f) return;
+      learned++;
+      if (recall(f, now) >= 0.9) mastered++;
+      if (+f.due <= now) due++;
+      last = Math.max(last, +f.lastReview || 0);
+    });
+    learned = Math.min(learned, total || learned);
+    return { learned: learned, mastered: Math.min(mastered, learned), due: due, last: last, total: total || 0 };
+  }
+
+  // 有考試日期時的複習計畫：學新期把未學平均分完，考前緩衝天把全部項目各過一遍，目標考前掌握度 100%
+  function plan(sum, examDate, today) {
+    if (!examDate) return null;
+    var days = Math.round((Date.parse(examDate + 'T00:00:00') - today) / DAY);
+    if (!(days >= 1)) return { past: true, days: days };
+    var buffer = days >= 14 ? 3 : days >= 6 ? 2 : 1, learnDays = Math.max(1, days - buffer);
+    var newLeft = Math.max(0, sum.total - sum.learned), newPerDay = Math.ceil(newLeft / learnDays);
+    var reviewPerDay = Math.round(sum.learned * 0.06 + newPerDay * 1.5);
+    var sweepPerDay = Math.ceil(sum.total / buffer);
+    return { days: days, buffer: buffer, learnDays: learnDays, newPerDay: newPerDay, reviewPerDay: reviewPerDay,
+      sweepPerDay: sweepPerDay, minutes: Math.round((newPerDay * 45 + reviewPerDay * 12) / 60), sweepMin: Math.round(sweepPerDay * 10 / 60) };
+  }
+
+  var api = { mergeUnit: mergeUnit, mergeState: mergeState, recall: recall, summarize: summarize, plan: plan };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else g.HubMerge = api;
+})(this);

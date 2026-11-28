@@ -16,3 +16,10 @@ canine_skeleton_data.js
 
 
 master_canine_skeleton.glb
+
+# 整合站：講義圖片不進公開 repo（待決：改放 Firebase Storage 限登入）
+repro/images/
+avian/images/
+neuro/images/
+tests/screenshots/
+__pycache__/

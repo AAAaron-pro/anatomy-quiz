@@ -1,0 +1,27 @@
+/* 整合站的單元主題：沿用圖譜 runtime 的紙本底色，只把強調色換成各單元的單元色（淺色／深色各一組，對紙白與深底都 ≥ 4.5:1） */
+:root[data-unit="bone"]{--teal:#875600}
+:root[data-unit="repro"]{--teal:#0a6a6a}
+:root[data-unit="avian"]{--teal:#4d6b1f}
+:root[data-unit="neuro"]{--teal:#4c4f9c}
+:root[data-unit="muscle"]{--teal:#b3132b}
+@media (prefers-color-scheme:dark){
+  :root[data-unit="bone"]:not([data-theme="light"]){--teal:#e3aa4c}
+  :root[data-unit="repro"]:not([data-theme="light"]){--teal:#52c4c0}
+  :root[data-unit="avian"]:not([data-theme="light"]){--teal:#a9c96a}
+  :root[data-unit="neuro"]:not([data-theme="light"]){--teal:#a3a6ea}
+  :root[data-unit="muscle"]:not([data-theme="light"]){--teal:#f2677c}
+}
+:root[data-unit="bone"][data-theme="dark"]{--teal:#e3aa4c}
+:root[data-unit="repro"][data-theme="dark"]{--teal:#52c4c0}
+:root[data-unit="avian"][data-theme="dark"]{--teal:#a9c96a}
+:root[data-unit="neuro"][data-theme="dark"]{--teal:#a3a6ea}
+:root[data-unit="muscle"][data-theme="dark"]{--teal:#f2677c}
+
+/* 頂列：回首頁的 NTUVM 小字標與一條單元色細線，讓五個單元一眼就知道在哪裡 */
+.top{border-bottom:3px solid var(--teal)}
+.hub-link{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;font:700 15px/1 "Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:.02em;color:var(--teal);text-decoration:none;white-space:nowrap}
+.hub-link b{font-weight:700;opacity:.75;margin-left:1px}
+.hub-link:hover{background:var(--soft)}
+.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;margin:0 4px}
+.sync-dot[data-s="ok"]{background:var(--ok)}
+.sync-dot[data-s="err"]{background:var(--carmine)}

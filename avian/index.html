@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-unit="avian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>獸醫禽類解剖圖譜</title>
+<link rel="stylesheet" href="../runtime/app.css">
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="hub-link" href="../" aria-label="回到首頁">NTU<b>VM</b></a>
+    <button class="icon-btn" id="railBtn" aria-label="開啟目錄">☰</button>
+    <a class="brand" href="#home">獸醫禽類解剖圖譜</a>
+    <nav class="pages" aria-label="頁面">
+      <a href="#home" data-p="home">總覽</a>
+      <a href="#atlas" data-p="atlas">圖譜</a>
+      <a href="#unit" data-p="unit">單元</a>
+      <a href="#map" data-p="map">關聯圖</a>
+      <a href="#quiz" data-p="quiz">測驗</a>
+      <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
+      <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>
+    </nav>
+    <span class="spacer"></span>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="搜尋構造（中／英）" autocomplete="off" aria-label="搜尋構造">
+      <ul id="qlist" hidden></ul>
+    </div>
+    <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
+    <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
+  </header>
+  <div class="page" id="main">
+    <aside class="panel rail" id="rail" aria-label="目錄"></aside>
+    <section class="panel stage" id="stage" aria-label="講義圖版"></section>
+    <aside class="panel inspector" id="ins" aria-label="單元內容" aria-live="polite"></aside>
+    <section class="panel work" id="work" hidden></section>
+  </div>
+</div>
+<dialog id="zoom" class="zoom"><form method="dialog"><button class="icon-btn dlg-close" aria-label="關閉">✕</button></form><div id="zoomBox" class="qimg" style="cursor:default"></div></dialog>
+<dialog id="settings"></dialog>
+<noscript>這個學習系統需要啟用 JavaScript。</noscript>
+<script src="data.js"></script>
+<script src="../runtime/migrate.js"></script>
+<script src="../runtime/app.js"></script>
+<script src="../shared/merge.js"></script>
+<script type="module" src="../shared/sync.js"></script>
+</body>
+</html>
