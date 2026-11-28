@@ -128,6 +128,7 @@
     if (lastU) chips += '<button type="button" class="chip pri" data-go="' + lastU.id + '" data-open="home" style="--c:' + col(lastU.id) + '"><i></i>' + (started ? '繼續上次：' : '從這裡開始：') + esc(lastU.name) + '</button>';
     if (mostDue && totalDue) chips += '<button type="button" class="chip" data-go="' + mostDue.id + '" data-open="review" style="--c:' + col(mostDue.id) + '"><i></i>今天到期 <b>' + totalDue + '</b> 張，從' + esc(mostDue.name) + '開始</button>';
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
+    if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
     add(0, '<div class="eyebrow">National Taiwan University · Veterinary Medicine</div>' +
       '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，穿過去看五個單元 ↓</div>',
       'hello', -40, 0, 0.36, 0, 0.34);
@@ -226,6 +227,7 @@
 
   stage.addEventListener('click', function (e) {
     var c = e.target.closest('[data-clear]'); if (c) { setExam(c.dataset.clear, ''); return; }
+    if (e.target.closest('[data-wipe]')) { wipeForeign(); return; }
     var g = e.target.closest('[data-go]'); if (!g) return;
     var id = g.dataset.go, onUnit = active === idx(id);
     if (g.dataset.focus) { jump(idx(id), function () { var inp = $('d-' + id); if (inp) inp.focus(); }); return; }
@@ -253,33 +255,34 @@
     if (inp && !date) inp.value = '';
     if (cloud && user && !foreign) cloud.putExamDate(id, date).catch(function () { toast('考試日期只存在本機，雲端暫時寫不進去'); });
   }
+  // 共用裝置：清掉另一個帳號留在這台裝置的學習紀錄，改由目前帳號使用（第二次按才執行；尚未同步到對方雲端的部分會遺失）
+  function wipeForeign() {
+    if (!user || !foreign) return;
+    if (Date.now() - confirmWipe > 6000) { confirmWipe = Date.now(); toast('再按一次：這台裝置上另一個帳號的紀錄會被刪除，尚未同步到他雲端的部分無法復原'); return; }
+    UNITS.forEach(function (u) { if (!u.ready) return; [u.ls, u.lsV1].forEach(function (k) { if (k) try { localStorage.removeItem(k); } catch (e) {} }); if (u.db && window.indexedDB) indexedDB.deleteDatabase(u.db); });
+    lsSet('hub_owner_uid', user.uid); foreign = false; exams = {}; saveExams(); refreshSums(); build(); pullAll(); toast('已清除，改用你的帳號');
+  }
   function rebuildKeepScroll() { refreshSums(); build(); }
   function loginUi() {
     $('loginDot').className = 'dot' + (user ? ' on' : '');
-    $('loginTxt').textContent = !user ? '以 Google 登入' : foreign ? '改用我的帳號？' : (user.displayName || '已登入') + '（登出）';
+    $('loginTxt').textContent = !user ? '以 Google 登入' : (user.displayName || '已登入') + '（登出）';
   }
   $('login').onclick = function () {
     if (!cloud || !cloud.isReady()) { toast('雲端服務載入中，請一秒後再按一次'); return; }
-    if (user && foreign) {
-      // 第一次按提示、5 秒內再按一次才真的清除：清掉這台裝置上別人的學習紀錄後改由目前帳號使用
-      if (Date.now() - confirmWipe > 5000) { confirmWipe = Date.now(); toast('再按一次會清除這台裝置上另一個帳號的學習紀錄（雲端上的不受影響）'); return; }
-      UNITS.forEach(function (u) { if (!u.ready) return; try { localStorage.removeItem(u.ls); } catch (e) {} if (u.db && window.indexedDB) indexedDB.deleteDatabase(u.db); });
-      lsSet('hub_owner_uid', user.uid); foreign = false; exams = {}; saveExams(); refreshSums(); build(); loginUi(); pullAll(); toast('已清除，改用你的帳號');
-      return;
-    }
     (user ? cloud.signOut() : cloud.signIn()).catch(function (e) { toast('登入沒有完成：' + (e && e.message ? e.message : '請再試一次')); });
   };
   async function pullAll() {
-    var owner = lsGet('hub_owner_uid'), hasLocal = UNITS.some(function (u) { return u.ready && u.sum.learned > 0; });
-    foreign = !!(owner && owner !== user.uid && hasLocal);
-    loginUi();
-    if (foreign) { toast('這台裝置上的學習紀錄屬於另一個帳號，這次不會合併。要改用你的帳號，按右上角的帳號按鈕。'); return; }
+    var me = user.uid, owner = lsGet('hub_owner_uid'), hasLocal = UNITS.some(function (u) { var m = u.ready && lsGet(u.ls); return m && (Object.keys(m.units || {}).length || Object.keys(m.qwrong || {}).length); });
+    var was = foreign; foreign = !!(owner && owner !== me && hasLocal);
+    if (foreign !== was) build(); // 顯示或拿掉「清除這台裝置上別人的紀錄」按鈕
+    if (foreign) { toast('這台裝置上的學習紀錄屬於另一個帳號，這次不會合併'); return; }
     if (owner !== user.uid) lsSet('hub_owner_uid', user.uid);
     var changed = false;
     for (var i = 0; i < UNITS.length; i++) {
       var u = UNITS[i]; if (!u.ready) continue;
       try {
-        var r = await cloud.getProgress(u.id);
+        if (!user || user.uid !== me) return; // 途中換帳號就停
+        var r = await cloud.getProgress(u.id, me);
         if (!r) continue;
         if (r.examDate === null) { if (exams[u.id]) cloud.putExamDate(u.id, exams[u.id]); } // 雲端沒有欄位：把本機的補上去
         else if (r.examDate !== (exams[u.id] || '')) { if (r.examDate) exams[u.id] = r.examDate; else delete exams[u.id]; changed = true; }

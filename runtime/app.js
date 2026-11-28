@@ -216,7 +216,7 @@
   // ---------- shell ----------
   function navBadges() {
     // 徽章＝錯題頁實際要處理的項目：答錯未改正的題目＋複習時忘記的單元（測驗連帶標記的單元不重複計）
-    var w = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }).length + weakUnits().filter(function (k) { return !/^測驗/.test(Store.mem.units[k].src || ''); }).length;
+    var w = openWrong().length + weakUnits().length;
     var due = reviewQueue(true).due;
     $('#nb-mistakes').textContent = w; $('#nb-mistakes').hidden = !w;
     $('#nb-review').textContent = due; $('#nb-review').hidden = !due;
@@ -572,6 +572,7 @@
   var Q = { filter: 'all', list: [], i: 0, answered: {} };
   // 題目順序每次隨機（選項不洗：詳解會引用 A–D）
   var QID = {}; QUIZ.forEach(function (q) { QID[q.id] = 1; });
+  function openWrong() { return Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }); }
   var HAS_PAST = QUIZ.some(function (q) { return (q.badges || []).indexOf('past_exam') >= 0; }); // 沒有考古題就不顯示這個篩選
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function quizPool() {
@@ -674,11 +675,10 @@
     due.sort(function (a, b) { return Store.mem.units[a].fsrs.due - Store.mem.units[b].fsrs.due; });
     var pri = { key: 0, note: 1, base: 2 };
     fresh.sort(function (a, b) { return (U[b].exam - U[a].exam) || (pri[U[a].tier] - pri[U[b].tier]) || FIG_ORDER.indexOf(U[a].apps[0].fig) - FIG_ORDER.indexOf(U[b].apps[0].fig); });
-    fresh = interleave(fresh);
     var intro = Store.mem.prefs.introduced[today()] || 0;
     var left = Math.max(0, newPerDay() - intro);
     if (countOnly) return { due: due.length, fresh: Math.min(left, fresh.length) };
-    var all = due.concat(fresh.slice(0, left));
+    var all = due.concat(interleave(fresh.slice(0, left))); // 先依重點挑出今天的新卡，再只調整出卡順序
     // 剛按「忘了」的卡至少隔 4 張再出，否則只是在考剛看過的短期記憶
     var ready = all.filter(function (k) { return !(k in RV.gap) || RV.n - RV.gap[k] >= 4; });
     return ready.length ? ready.concat(all.filter(function (k) { return ready.indexOf(k) < 0; })) : all;
@@ -757,7 +757,7 @@
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     var ws = weakUnits().sort(function (a, b) { return (Store.mem.units[b].wrong || 0) - (Store.mem.units[a].wrong || 0); });
-    var qs = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QUIZ.some(function (q) { return q.id === id; }); });
+    var qs = openWrong();
     var mig = Store.mem.migrated;
     w.innerHTML = '<div class="work-head"><h1>錯題與弱點</h1><span class="muted" style="font-size:13px">在兩個不同的學習時段各答對一次，弱點才會移除</span></div><div class="work-body">' +
       (mig ? '<div class="explain"><p>已從舊版轉入學習紀錄：' + (+mig.cards || 0) + ' 張卡片的複習排程、' + (+mig.concepts || 0) + ' 個概念，對應到 ' + (+mig.units || 0) + ' 個新單元。舊資料原樣保留在備份中。</p></div>' : '') +

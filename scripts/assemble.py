@@ -159,7 +159,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link), encoding="utf-8")
     total = study_total(d)
     print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
-    return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "total": total, "title": meta["title"]}
+    return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "title": meta["title"]}
 
 
 def main() -> None:

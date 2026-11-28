@@ -10,7 +10,8 @@ let timer = null, pending = false, uid = null, busy = false, lastPush = 0;
 
 function owner() { try { return JSON.parse(localStorage.getItem(OWNER) || 'null'); } catch (e) { return null; } }
 function claim(id) { try { localStorage.setItem(OWNER, JSON.stringify(id)); } catch (e) {} }
-function hasLocalRecords(VR) { return Object.keys(VR.Store.mem.units || {}).some(k => VR.Store.mem.units[k] && VR.Store.mem.units[k].fsrs); }
+// 只做過測驗（有錯題、弱點但沒有複習排程）也算有紀錄
+function hasLocalRecords(VR) { const m = VR.Store.mem; return Object.keys(m.units || {}).length > 0 || Object.keys(m.qwrong || {}).length > 0; }
 
 function whenReady() {
   return new Promise(res => { (function t() { const VR = window.VR; if (VR && VR.Store && VR.Store.ready) res(VR); else setTimeout(t, 120); })(); });
@@ -32,6 +33,7 @@ async function syncNow(VR, save) {
   if (busy) { schedule(VR, save, QUIET); return; }
   busy = true;
   let changed = false;
+  lastPush = Date.now(); // 依「嘗試」的時間節流：失敗時不會每答一題就打一次雲端
   try {
     const remote = await getProgress(MOD, me);
     if (uid !== me) return;
@@ -40,7 +42,7 @@ async function syncNow(VR, save) {
     pending = false;
     const ok = await putProgress(MOD, VR.Store.mem, me);
     if (!ok) { pending = true; setBadge(uid ? 'err' : 'local'); return; }
-    lastPush = Date.now(); setBadge('ok');
+    setBadge('ok');
   } catch (e) { pending = true; setBadge('err', e); }
   finally {
     busy = false;
@@ -57,6 +59,8 @@ whenReady().then(VR => {
     pending = true;
     if (uid && Date.now() - lastPush > MAX_GAP) syncNow(VR, save); else schedule(VR, save, QUIET);
   };
+  // 首頁清除了本機紀錄或換了歸屬帳號：這個分頁記憶體裡的舊紀錄不能再寫回去
+  addEventListener('storage', e => { if (e.key === OWNER) location.reload(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pending) syncNow(VR, save); });
   onUser(async user => {
     uid = null;
