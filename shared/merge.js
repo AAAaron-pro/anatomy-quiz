@@ -68,13 +68,16 @@
   function plan(sum, examDate, today) {
     if (!examDate) return null;
     var days = Math.round((Date.parse(examDate + 'T00:00:00') - today) / DAY);
+    if (days === 0) return { today: true, days: 0 };
     if (!(days >= 1)) return { past: true, days: days };
-    var buffer = days >= 14 ? 3 : days >= 6 ? 2 : 1, learnDays = Math.max(1, days - buffer);
+    // 緩衝天（只複習、整單元過一遍）不能吃掉學新的天數：剩 1–2 天就不留緩衝
+    var buffer = days >= 14 ? 3 : days >= 6 ? 2 : days >= 3 ? 1 : 0, learnDays = days - buffer;
     var newLeft = Math.max(0, sum.total - sum.learned), newPerDay = Math.ceil(newLeft / learnDays);
     var reviewPerDay = Math.round(sum.learned * 0.06 + newPerDay * 1.5);
-    var sweepPerDay = Math.ceil(sum.total / buffer);
+    var sweepPerDay = buffer ? Math.ceil(sum.total / buffer) : 0;
+    var minutes = Math.round((newPerDay * 45 + reviewPerDay * 12) / 60);
     return { days: days, buffer: buffer, learnDays: learnDays, newPerDay: newPerDay, reviewPerDay: reviewPerDay,
-      sweepPerDay: sweepPerDay, minutes: Math.round((newPerDay * 45 + reviewPerDay * 12) / 60), sweepMin: Math.round(sweepPerDay * 10 / 60) };
+      sweepPerDay: sweepPerDay, minutes: minutes, sweepMin: Math.round(sweepPerDay * 10 / 60), feasible: minutes <= 180 };
   }
 
   var api = { mergeUnit: mergeUnit, mergeState: mergeState, recall: recall, summarize: summarize, plan: plan };

@@ -32,7 +32,7 @@ window.HUB_UNITS = [
   "latin": "Systema nervosum",
   "ready": true,
   "ls": "VetNeuro2_v2",
-  "total": 232,
+  "total": 233,
   "title": "獸醫神經解剖圖譜"
  },
  {

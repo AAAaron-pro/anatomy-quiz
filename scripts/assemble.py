@@ -43,7 +43,7 @@ TEMPLATE = """<!doctype html>
 <body>
 <div class="app">
   <header class="top">
-    <a class="hub-link" href="../" aria-label="回到首頁">NTU<b>VM</b></a>
+    <a class="hub-link" href="../#unit-{id}" aria-label="回到首頁">NTU<b>VM</b></a>
     <button class="icon-btn" id="railBtn" aria-label="開啟目錄">☰</button>
     <a class="brand" href="#home">{title}</a>
     <nav class="pages" aria-label="頁面">
@@ -75,8 +75,9 @@ TEMPLATE = """<!doctype html>
 <noscript>這個學習系統需要啟用 JavaScript。</noscript>
 <script src="data.js"></script>
 <script src="../runtime/migrate.js"></script>
-<script src="../runtime/app.js"></script>
 <script src="../shared/merge.js"></script>
+<script src="../shared/plan.js"></script>
+<script src="../runtime/app.js"></script>
 <script type="module" src="../shared/sync.js"></script>
 </body>
 </html>
@@ -115,6 +116,8 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
         meta["store"] = store
     meta.update({"module": uid, "imgBase": "./"})
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
+    if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
+        meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")
     out = ROOT / uid
     missing = 0
     for fig in d["figs"].values():

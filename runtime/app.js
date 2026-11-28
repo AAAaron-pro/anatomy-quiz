@@ -215,7 +215,8 @@
 
   // ---------- shell ----------
   function navBadges() {
-    var w = weakUnits().length;
+    // 徽章＝錯題頁實際要處理的項目：答錯未改正的題目＋複習時忘記的單元（測驗連帶標記的單元不重複計）
+    var w = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0; }).length + weakUnits().filter(function (k) { return !/^測驗 /.test(Store.mem.units[k].src || ''); }).length;
     var due = reviewQueue(true).due;
     $('#nb-mistakes').textContent = w; $('#nb-mistakes').hidden = !w;
     $('#nb-review').textContent = due; $('#nb-review').hidden = !due;
@@ -423,7 +424,7 @@
     var ins = $('#ins'), k = R.unit;
     document.body.classList.toggle('has-sel', !!k);
     if (!k) {
-      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。<br>點了會畫出它指向的構造。</p><p><kbd>J</kbd> <kbd>K</kbd> 切換單元　<kbd>1</kbd>–<kbd>5</kbd> 切換分頁</p></div></div>';
+      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。<br>點了會畫出它指向的構造。</p><p class="kbd-only"><kbd>J</kbd> <kbd>K</kbd> 切換單元　<kbd>1</kbd>–<kbd>5</kbd> 切換分頁</p></div></div>';
       return;
     }
     var u = U[k], panes = facetPanes(k);
@@ -568,6 +569,9 @@
 
   // ---------- quiz ----------
   var Q = { filter: 'all', list: [], i: 0, answered: {} };
+  // 題目順序每次隨機（選項不洗：詳解會引用 A–D）
+  var HAS_PAST = QUIZ.some(function (q) { return (q.badges || []).indexOf('past_exam') >= 0; }); // 沒有考古題就不顯示這個篩選
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function quizPool() {
     return QUIZ.filter(function (q) {
       if (GROUPS.some(function (g) { return g[0] === Q.filter; })) return q.sex === Q.filter;
@@ -578,10 +582,10 @@
   }
   function renderQuiz() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
-    if (!Q.list.length || Q.stale) { Q.list = quizPool(); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
+    if (!Q.list.length || Q.stale) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
     var q = Q.list[Q.i];
-    var head = '<div class="work-head"><h1>測驗</h1><div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, [['past', '考古題'], ['weak', '只考弱點']]).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span><div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div></div>';
+    var head = '<div class="work-head"><h1>測驗</h1><div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span><div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div></div>';
     if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>這個篩選沒有題目</strong>換個篩選，或先去做幾題累積弱點。</div></div></div><div class="work-foot"></div>'; return; }
     var a = Q.answered[q.id];
     var img = q.fig && q.view && VIEW[q.fig + '|' + q.view] && q.showImage !== false;
@@ -655,6 +659,8 @@
   // ---------- review (FSRS over units, on the figure) ----------
   var RV = { cur: null, flipped: false, only: null }, pendingDrill = null;
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  // 圖版標題常直接含答案（例：「提睪肌起源」），翻面前把這個單元的中英文名換成底線
+  function maskName(t, u) { [u.zh, u.en, enName(u)].filter(function (x) { return x && x.length > 1; }).forEach(function (x) { t = t.split(x).join('＿＿'); }); return t; }
   function reviewQueue(countOnly) {
     var now = Date.now(), due = [], fresh = [];
     STUDY_UNITS.forEach(function (k) {
@@ -666,17 +672,19 @@
     var pri = { key: 0, note: 1, base: 2 };
     fresh.sort(function (a, b) { return (U[b].exam - U[a].exam) || (pri[U[a].tier] - pri[U[b].tier]) || FIG_ORDER.indexOf(U[a].apps[0].fig) - FIG_ORDER.indexOf(U[b].apps[0].fig); });
     var intro = Store.mem.prefs.introduced[today()] || 0;
-    var left = Math.max(0, (Store.mem.prefs.newPerDay || 20) - intro);
+    var left = Math.max(0, newPerDay() - intro);
     if (countOnly) return { due: due.length, fresh: Math.min(left, fresh.length) };
     return due.concat(fresh.slice(0, left));
   }
+  // 有考試日期時，每日新單元依首頁的考試計畫（shared/plan.js 提供 window.HUB_PLAN）
+  function newPerDay() { var p = window.HUB_PLAN && window.HUB_PLAN(); return p && p.newPerDay != null ? p.newPerDay : (Store.mem.prefs.newPerDay || 20); }
   function renderReview() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     var q = RV.only ? [RV.only] : reviewQueue();
     var cnt = reviewQueue(true);
     if (!RV.cur || q.indexOf(RV.cur) < 0) { RV.cur = q[0] || null; RV.flipped = false; }
-    var head = '<div class="work-head"><h1>' + (RV.only ? '單一單元複習' : '今日複習') + '</h1><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>今日新單元</span></div><div class="stat"><b>' + STUDY_UNITS.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + STUDY_UNITS.length + '</b><span>已學單元</span></div></div><span style="margin-left:auto"></span><label class="muted" style="font-size:13px">每日新單元 <select id="npd" class="field" style="min-height:44px;width:auto;padding:0 8px">' + [10, 20, 30, 50].map(function (n) { return '<option' + (n === Store.mem.prefs.newPerDay ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div>';
+    var head = '<div class="work-head"><h1>' + (RV.only ? '單一單元複習' : '今日複習') + '</h1><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>今日新單元</span></div><div class="stat"><b>' + STUDY_UNITS.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + STUDY_UNITS.length + '</b><span>已學單元</span></div></div><span style="margin-left:auto"></span>' + (window.HUB_PLAN && window.HUB_PLAN() ? '<span class="muted" style="font-size:13px">依考試計畫：距考試 ' + window.HUB_PLAN().days + ' 天，今天新學 ' + newPerDay() + ' 個</span>' : '<label class="muted" style="font-size:13px">每日新單元 <select id="npd" class="field" style="min-height:44px;width:auto;padding:0 8px">' + [10, 20, 30, 50].map(function (n) { return '<option' + (n === Store.mem.prefs.newPerDay ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>') + '</div>';
     if (!RV.cur) {
       w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>今天的複習做完了</strong>可以去圖譜用「遮字自測」多練幾張圖，或明天再來。</div></div></div><div class="work-foot"><a class="btn ghost" href="#atlas">回圖譜</a></div>';
       return;
@@ -685,7 +693,7 @@
     var f = (Store.mem.units[k] || {}).fsrs, now = Date.now();
     var cover = {}; cover[k] = 1;
     var ans = RV.flipped ? '<div class="answer"><h2>' + esc(u.zh) + '</h2><div class="en">' + esc(enName(u)) + '</div><p class="big" style="margin-top:12px">' + esc(u.content.fnMain) + '</p>' + (u.content.exam[0] ? '<p><span class="tag ' + u.content.exam[0][0] + '">' + TAGS[u.content.exam[0][0]] + '</span>' + esc(u.content.exam[0][1]) + '</p>' : '') + '<a class="rel" href="#unit/' + k + '"><em>單元</em>看完整內容</a></div>'
-      : '<div class="answer"><p class="qstem">圖上反白框住的是什麼構造？</p><p class="muted">先在心裡說出中文與英文名稱，再翻面。</p><p class="muted mono" style="font-size:12px">' + esc(FIGS[v.fig].title) + '</p></div>';
+      : '<div class="answer"><p class="qstem">圖上反白框住的是什麼構造？</p><p class="muted">先在心裡說出中文與英文名稱，再翻面。</p><p class="muted mono" style="font-size:12px">' + esc(maskName(FIGS[v.fig].title, u)) + '</p></div>';
     var foot = RV.flipped ? '<div class="rate">' + [[1, '忘了'], [2, '困難'], [3, '記得'], [4, '很熟']].map(function (r) {
       var nx = fsrs(f, r[0], now).due - now;
       return '<button class="r' + r[0] + '" data-rate="' + r[0] + '">' + r[1] + ' <kbd>' + r[0] + '</kbd><small>' + ivl(nx) + '</small></button>';
@@ -833,7 +841,7 @@
     if ((el = t.closest('[data-usex]'))) { unitFilter.sex = el.dataset.usex; renderRail('單元索引', unitIndexHtml()); return; }
     if ((el = t.closest('[data-utier]'))) { unitFilter.tier = el.dataset.utier; renderRail('單元索引', unitIndexHtml()); return; }
     if ((el = t.closest('[data-drill]'))) { pendingDrill = el.dataset.drill; go('review'); return; }
-    if ((el = t.closest('[data-qf]'))) { Q.filter = el.dataset.qf; Q.stale = true; Q.i = 0; renderQuiz(); return; }
+    if ((el = t.closest('[data-qf]'))) { Q.filter = el.dataset.qf; Q.stale = true; Q.i = 0; Q.answered = {}; renderQuiz(); return; } // 換篩選＝重新測，不顯示舊作答
     if ((el = t.closest('[data-opt]'))) { answerQuiz('mc', +el.dataset.opt); return; }
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }
     if (t.closest('[data-match]')) { answerQuiz('match'); return; }
@@ -901,7 +909,7 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.search')) sList.hidden = true; });
 
   // ---------- settings: theme, backup ----------
-  function applyTheme(t) { if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+  function applyTheme(t) { if (t !== 'light' && t !== 'dark') { try { t = JSON.parse(localStorage.getItem('hub_theme') || 'null'); } catch (e) { t = null; } } if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
   var pendingImport = null;
   var LOCAL = location.protocol === 'file:' || /\/app\//.test(location.pathname) || !!META.module; // 線上版（claude.ai）擋下載，只留複製／貼上；整合站可下載
   function openSettings() {

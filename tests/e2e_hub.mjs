@@ -72,7 +72,7 @@ if (first) {
     await sleep(600);
     const s = await ev(p, (id) => ({ plan: document.querySelector('#d-' + id).closest('.exam').innerText, saved: localStorage.getItem('hub_unit_exams_v1'), focus: document.activeElement && document.activeElement.id }), first.id);
     assert(s.focus === 'd-' + first.id, '改日期後輸入框失去焦點（鍵盤逐位輸入會中斷）：' + s.focus);
-    assert(/考前掌握度到 100%/.test(s.plan), '沒有出現計畫：' + s.plan.slice(0, 120));
+    assert(/每天新學/.test(s.plan), '沒有出現計畫：' + s.plan.slice(0, 120));
     assert(s.saved && s.saved.includes(first.id), '沒有存進本機');
     await ev(p, (id) => document.querySelector('[data-clear="' + id + '"]').click(), first.id); await sleep(400);
     const after = await ev(p, () => localStorage.getItem('hub_unit_exams_v1'));
@@ -105,7 +105,7 @@ for (const u of READY) {
       await q.goto(srv.baseUrl + '/' + u.id + '/#atlas'); await sleep(1500);
       const s = await ev(q, () => ({
         title: document.title, unit: document.documentElement.dataset.unit, teal: getComputedStyle(document.documentElement).getPropertyValue('--teal').trim(),
-        hub: !!document.querySelector('.hub-link[href="../"]'), imgs: [...document.querySelectorAll('#stage img')].map((i) => [i.complete, i.naturalWidth]), text: document.body.innerText
+        hub: !!document.querySelector('.hub-link[href^="../"]'), imgs: [...document.querySelectorAll('#stage img')].map((i) => [i.complete, i.naturalWidth]), text: document.body.innerText
       }));
       assert(s.unit === u.id, 'data-unit=' + s.unit);
       assert(s.hub, '沒有回首頁連結');
@@ -118,6 +118,36 @@ for (const u of READY) {
     await check(`[${label}] ${u.name} 單元頁：可點元件 ≥ 44px（圖上標記除外）`, async () => { const s = (await ev(q, smallTargets)).filter((x) => !/^mk\b/.test(x)); assert(!s.length, s.slice(0, 8).join('; ')); });
     await q.close();
   }
+}
+
+// 神經的對照表：遮一欄後出現可點的格子，點開會顯示原文
+if (READY.some((u) => u.id === 'neuro')) {
+  const q = await page(1440, 900, false);
+  await check('神經對照表：遮欄自測可用', async () => {
+    await q.goto(srv.baseUrl + '/neuro/#tables'); await sleep(1200);
+    const n0 = await ev(q, () => document.querySelectorAll('.tb tbody tr').length); assert(n0 > 2, '表格沒有列：' + n0);
+    await ev(q, () => document.querySelector('[data-tbhide="1"]').click()); await sleep(200);
+    const hidden = await ev(q, () => document.querySelectorAll('.tb-cell').length); assert(hidden === n0, '遮欄後格子數 ' + hidden + ' ≠ 列數 ' + n0);
+    await ev(q, () => document.querySelector('.tb-cell').click()); await sleep(200);
+    const after = await ev(q, () => document.querySelectorAll('.tb-cell').length); assert(after === n0 - 1, '點開後沒有顯示原文');
+  });
+  await q.close();
+}
+// 首頁設的考試日期會帶進單元的複習頁；複習卡正面的圖版標題不洩漏答案
+if (first) {
+  const q = await page(1440, 900, false);
+  await check(`${first.name} 複習頁：依考試計畫排新學量、正面不洩漏答案`, async () => {
+    await q.goto(srv.baseUrl + '/' + first.id + '/'); await sleep(600);
+    await ev(q, (id) => { const d = new Date(Date.now() + 10 * 864e5), v = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); localStorage.setItem('hub_unit_exams_v1', JSON.stringify({ [id]: v })); }, first.id);
+    await q.goto(srv.baseUrl + '/' + first.id + '/#review'); await sleep(1200);
+    const s = await ev(q, () => ({ head: document.querySelector('.work-head').innerText, front: document.querySelector('.answer').innerText, ans: null }));
+    assert(/依考試計畫/.test(s.head), '複習頁沒有採用考試計畫：' + s.head.slice(0, 120));
+    await ev(q, () => document.querySelector('[data-flip]').click()); await sleep(300);
+    const name = await ev(q, () => document.querySelector('.answer h2').innerText.trim());
+    assert(name && !s.front.includes(name), '翻面前的提示就含答案「' + name + '」');
+    await ev(q, () => localStorage.removeItem('hub_unit_exams_v1'));
+  });
+  await q.close();
 }
 
 await br.close(); srv.close();

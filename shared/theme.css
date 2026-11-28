@@ -47,3 +47,4 @@ h1,h2,h3,.brand{font-family:var(--f-display)}
 .sync-dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;margin:0 4px}
 .sync-dot[data-s="ok"]{background:var(--ok)}
 .sync-dot[data-s="err"]{background:var(--carmine)}
+@media (hover:none) and (pointer:coarse){.kbd-only{display:none}}

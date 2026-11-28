@@ -38,10 +38,11 @@
   function planHtml(u) {
     var p = M.plan(u.sum, exams[u.id], +today);
     if (!p) return '<div class="plan none">沒填也沒關係，就照記憶曲線每天複習到期的項目。</div>';
+    if (p.today) return '<div class="plan">今天就考：先把到期的卡與錯題過一遍，不再學新的。</div>';
     if (p.past) return '<div class="plan none">這個日期已經過了，可以清除或改新的日期。</div>';
-    return '<div class="plan">還有 <b>' + p.days + '</b> 天。前 ' + p.learnDays + ' 天每天新學 <b>' + p.newPerDay + '</b>、複習約 <b>' + p.reviewPerDay + '</b>（約 ' + p.minutes + ' 分）；' +
-      '最後 ' + p.buffer + ' 天每天把 <b>' + p.sweepPerDay + '</b> 項各過一遍（約 ' + p.sweepMin + ' 分），考前掌握度到 100%。</div>' +
-      (p.minutes > 90 ? '<div class="warn">每天超過 90 分鐘，可能要提早開始或延後考試日期。</div>' : '');
+    return '<div class="plan">還有 <b>' + p.days + '</b> 天。' + (p.buffer ? '前 ' + p.learnDays + ' 天' : '') + '每天新學 <b>' + p.newPerDay + '</b>、複習約 <b>' + p.reviewPerDay + '</b>（約 ' + p.minutes + ' 分）' +
+      (p.buffer ? '；最後 ' + p.buffer + ' 天每天把 <b>' + p.sweepPerDay + '</b> 項各過一遍（約 ' + p.sweepMin + ' 分）' : '') + '。單元頁的複習會照這個量排。</div>' +
+      (!p.feasible ? '<div class="warn">每天要 ' + p.minutes + ' 分鐘，時間不夠，預估考前學不完；建議縮小範圍或延後日期。</div>' : p.minutes > 90 ? '<div class="warn">每天超過 90 分鐘，可能要提早開始。</div>' : '<div class="plan none">照這個量做完，預估考前可以全部學過一輪。</div>');
   }
 
   function examOut(u) { return (exams[u.id] ? '<button type="button" class="clear" data-clear="' + u.id + '">清除考試日期</button>' : '') + planHtml(u); }
@@ -143,17 +144,17 @@
       pl.unit = u.id; pl.peek = side; pl.el.dataset.l = L;
       var copy = '<div class="eyebrow">單元 ' + ROMAN[i] + ' · <i>' + esc(u.latin) + '</i></div><h2>' + esc(u.name) + '</h2>';
       var legacy = u.id === 'bone' ? '<a class="ghost" href="legacy/bone-v10/">開啟舊版骨骼題庫</a>' : ''; // 舊題庫匯出、新版驗收後移除
-      if (!u.ready) copy += '<p style="color:var(--muted);margin:0 0 14px">' + (u.id === 'muscle' ? '講義還沒到位。補上後用生殖系統同一套流程建置與查核，完成後會出現在這裡。' : '新版正在建置中。') + '</p>' + (legacy ? '<div class="cta">' + legacy + '</div>' : '');
+      if (!u.ready) copy += '<p style="color:var(--muted);margin:0 0 14px">' + (u.id === 'muscle' ? '肌肉的講義還沒上傳，上傳後這裡就會出現。' : '新版正在建置中。') + '</p>' + (legacy ? '<div class="cta">' + legacy + '</div>' : '');
       else copy += '<div class="mast"><b class="num">' + m + '%</b><span>掌握度 · 目標 100%</span></div><div class="bar"><i style="width:' + m + '%"></i></div>' +
         '<div class="facts"><span>已學 <b class="num">' + s.learned + '</b> / ' + s.total + '</span><span>今天到期 <b class="num">' + s.due + '</b></span><span>上次 ' + ago(s.last) + '</span></div>' +
         '<div class="exam"><label>考試日期（選填）<input type="date" id="d-' + u.id + '" data-exam="' + u.id + '" min="' + iso(new Date(+today + DAY)) + '" value="' + esc(exams[u.id] || '') + '"></label><div class="exam-out" id="x-' + u.id + '">' + examOut(u) + '</div></div>' +
-        '<div class="cta"><button type="button" class="go" data-go="' + u.id + '" data-open="home">開始練習 →</button>' +
-        (s.due ? '<button type="button" class="ghost" data-go="' + u.id + '" data-open="review">只複習到期的 ' + s.due + ' 張</button>' : '<button type="button" class="ghost" data-go="' + u.id + '" data-open="atlas">看圖譜</button>') + legacy + '</div>';
+        '<div class="cta"><button type="button" class="go" data-go="' + u.id + '" data-open="review">開始今天的複習 →</button>' +
+        '<button type="button" class="ghost" data-go="' + u.id + '" data-open="atlas">看圖譜</button>' + legacy + '</div>';
       add(L, copy, 'copy', 0, -side * 0.2, 0.02, 0, 0.24, { style: '--c:' + c });
     });
 
     $('snaps').innerHTML = layers.map(function () { return '<div class="snap"></div>'; }).join('');
-    $('depth').innerHTML = layers.map(function (l, i) { return '<button type="button" data-l="' + i + '"><span>' + esc(l.name) + '</span><i></i></button>'; }).join('');
+    $('depth').innerHTML = layers.map(function (l, i) { return '<button type="button" data-l="' + i + '" aria-label="' + esc(l.name) + '" title="' + esc(l.name) + '"><span>' + esc(l.name) + '</span><i></i></button>'; }).join('');
     active = -1; dirty = true;
   }
 
@@ -290,8 +291,9 @@
 
   build();
   if (document.fonts) document.fonts.load('700 100px Fredoka').then(layoutHero, layoutHero);
-  var mh = /^#l(\d(?:\.\d+)?)$/.exec(location.hash);
+  var mh = /^#l(\d(?:\.\d+)?)$/.exec(location.hash), mu = /^#unit-(\w+)$/.exec(location.hash);
   if (mh) { override = +mh[1] * SP; camZ = override; }
+  else if (mu && idx(mu[1]) > 0) { var li = idx(mu[1]); camZ = li * SP; scrollTo(0, li * innerHeight); history.replaceState(null, '', location.pathname); }
   else if (!RM && !scrollY) camZ = -SP * 0.6;
   requestAnimationFrame(frame);
 })();

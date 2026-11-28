@@ -62,10 +62,17 @@ t('考試計畫：沒填日期回傳 null，過期日期標記 past', () => {
   assert.equal(M.plan({ total: 10, learned: 0 }, '', today), null);
   assert.equal(M.plan({ total: 10, learned: 0 }, '2026-11-01', today).past, true);
 });
-t('考試計畫：只剩 1 天也不會除以零', () => {
+t('考試計畫：只剩 1 天不留緩衝天，學新＋緩衝不超過剩下天數', () => {
   const today = Date.parse('2026-11-29T00:00:00');
   const p = M.plan({ total: 50, learned: 10 }, '2026-11-30', today);
-  assert.equal(p.learnDays, 1); assert.ok(Number.isFinite(p.newPerDay));
+  assert.deepEqual([p.learnDays, p.buffer, p.sweepPerDay], [1, 0, 0]); assert.ok(Number.isFinite(p.newPerDay));
+  const ymd = (t) => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  for (let d = 1; d <= 30; d++) { const q = M.plan({ total: 50, learned: 10 }, ymd(today + d * DAY), today); assert.equal(q.learnDays + q.buffer, q.days, 'd=' + d); }
+});
+t('考試計畫：今天考試另外標示，超過 3 小時標記做不到', () => {
+  const today = Date.parse('2026-11-29T00:00:00');
+  assert.equal(M.plan({ total: 50, learned: 0 }, '2026-11-29', today).today, true);
+  assert.equal(M.plan({ total: 2000, learned: 0 }, '2026-12-01', today).feasible, false);
 });
 t('已改正的錯題（n:0 墓碑）較新時不會被另一台的舊錯題復活', () => {
   const a = { units: {}, qwrong: { q1: { n: 0, ts: 200 } } }, b = { units: {}, qwrong: { q1: { n: 1, ts: 100 } } };
