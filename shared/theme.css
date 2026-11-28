@@ -48,3 +48,5 @@ h1,h2,h3,.brand{font-family:var(--f-display)}
 .sync-dot[data-s="ok"]{background:var(--ok)}
 .sync-dot[data-s="err"]{background:var(--carmine)}
 @media (hover:none) and (pointer:coarse){.kbd-only{display:none}}
+/* 直向平板／手機：看圖題的圖放在選項上面，被問的框不會被擠到畫面外 */
+@media (max-width:900px){.qgrid .qimg{order:-1}}

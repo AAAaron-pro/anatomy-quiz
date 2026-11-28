@@ -746,7 +746,7 @@
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-tbi],[data-tbhide],[data-tbcell],[data-tbshuf]'); if (!el) return;
-    if (el.dataset.tbshuf) { TB.order = TB.order ? null : shuffle((TABLES[TB.i] || TABLES[0]).rows.map(function (_, i) { return i; })); TB.shown = {}; }
+    if (el.dataset.tbshuf) { var ix = (TABLES[TB.i] || TABLES[0]).rows.map(function (_, i) { return i; }), o = ix; if (TB.order) o = null; else if (ix.length > 1) { do { o = shuffle(ix); } while (o.join() === ix.join()); } TB.order = o; TB.shown = {}; }
     else if (el.dataset.tbi != null) { TB.i = +el.dataset.tbi; TB.hide = null; TB.shown = {}; TB.order = null; }
     else if (el.dataset.tbhide != null) { TB.hide = el.dataset.tbhide === '' ? null : +el.dataset.tbhide; TB.shown = {}; }
     else TB.shown[el.dataset.tbcell] = 1;
@@ -938,7 +938,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-theme-set]');
-    if (b) { Store.mem.prefs.theme = b.dataset.themeSet; applyTheme(Store.mem.prefs.theme); Store.save(); openSettings(); }
+    if (b) { Store.mem.prefs.theme = b.dataset.themeSet; try { localStorage.setItem('hub_theme', JSON.stringify(b.dataset.themeSet === 'system' ? null : b.dataset.themeSet)); } catch (e2) {} applyTheme(Store.mem.prefs.theme); Store.save(); openSettings(); }
     if (e.target.closest('#importBtn')) { $('#importIn').click(); return; }
     if (e.target.closest('#importOk')) { Store.mem = pendingImport; pendingImport = null; Store.save(); toast('已匯入學習紀錄'); $('#settings').close(); render(); return; }
     if (e.target.closest('#importCancel')) { pendingImport = null; $('#importConfirm').hidden = true; return; }
