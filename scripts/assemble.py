@@ -101,6 +101,25 @@ def to_webp(src: Path, dst: Path) -> None:
     im.save(dst, "WEBP", quality=82, method=5)
 
 
+def apply_fixes(uid: str, d: dict) -> None:
+    """套用 scripts/content_fixes.json：只在指定單元／題目的 JSON 裡找原文並取代；找不到就報錯。"""
+    p = ROOT / "scripts" / "content_fixes.json"
+    if not p.exists():
+        return
+    fixes = json.loads(p.read_text(encoding="utf-8")).get(uid, [])
+    quiz = {q["id"]: i for i, q in enumerate(d["quiz"])}
+    for key, find, repl in fixes:
+        if key in d["units"]:
+            get, put = (lambda k=key: d["units"][k]), (lambda v, k=key: d["units"].__setitem__(k, v))
+        elif key in quiz:
+            get, put = (lambda i=quiz[key]: d["quiz"][i]), (lambda v, i=quiz[key]: d["quiz"].__setitem__(i, v))
+        else:
+            raise AssertionError(f"[{uid}] 修正層找不到 {key}")
+        text = json.dumps(get(), ensure_ascii=False, separators=(",", ":"))
+        assert find in text, f"[{uid}] 修正層：{key} 裡找不到「{find}」"
+        put(json.loads(text.replace(find, repl)))
+
+
 def study_total(d: dict) -> int:
     return sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
 
@@ -115,6 +134,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     if store and not meta.get("store"):
         meta["store"] = store
     meta.update({"module": uid, "imgBase": "./"})
+    apply_fixes(uid, d)
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
     if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
         meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")

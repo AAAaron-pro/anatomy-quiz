@@ -1,0 +1,14 @@
+{
+  "_說明": "組裝時套用的人工／查核修正層：{單元: [[單元 key 或題目 id, 原文片段, 改成]]}。原文找不到時組裝會失敗，避免修正默默失效。來源：第 2 輪學術查核（2026-11-29）。",
+  "bone": [
+    ["ethmoid-bone", "腹側鼻甲講義標為內鼻甲 II", "中鼻甲源自內鼻甲 II；腹側鼻甲（上頜鼻甲）是另一塊骨，附於上頜骨內面（講義若標為內鼻甲 II 應為筆誤）"],
+    ["maxilla", "臼齒上方有眶下孔", "第三前臼齒（P3）上方有眶下孔"],
+    ["bn_fn_caudal-costal-fovea", "T12、T13有前肋凹但缺後肋凹", "最後三肋只接同號椎骨，T11（常見）到 T13 缺後肋凹"],
+    ["pubic-symphysis", "\"en\":\"symphysis pubis\"", "\"en\":\"pubic symphysis (symphysis pubica)\""]
+  ],
+  "neuro": [
+    ["caudal-commissure", "間接（交感性）瞳孔對光反射", "間接（對側）瞳孔對光反射"],
+    ["trapezoid-body", "錐體尾側吻側的一條橫行纖維帶", "橋腦尾側的一條橫行纖維帶，錐體縱向越過其表面"],
+    ["rostral-alar-foramen", "人無翼管", "人沒有獸醫所稱的 alar canal（不同於人體的翼管 pterygoid canal）"]
+  ]
+}
