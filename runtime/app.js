@@ -5,6 +5,7 @@
   var META = D.meta || {}; // 沒有 meta 時沿用生殖系統的預設值
   var REF_TEXT = META.refText || '非生殖構造，在圖上用來定位鄰近的生殖器官。';
   var GROUPS = META.groups || [['M', '公畜'], ['F', '母畜']];
+  var TABLES = D.tables || []; // 選配：[{id, title, note?, cols:[...], rows:[[...]]}]
   var U = D.units, FIGS = D.figs, QUIZ = D.quiz, IMG_BASE = META.imgBase || '../'; // 整合站每個單元的圖片放在自己資料夾裡（imgBase './'）
   var TIER = {
     key: { label: '醒目標示', hint: '講義以紅字或綠字特別標出' },
@@ -195,7 +196,7 @@
     var raw = location.hash.replace(/^#\/?/, ''), p;
     try { p = decodeURIComponent(raw).split('/'); } catch (e) { p = raw.split('/'); }
     var page = p[0] || 'home';
-    if (['home', 'atlas', 'unit', 'map', 'quiz', 'review', 'mistakes'].indexOf(page) < 0) page = 'home';
+    if (['home', 'atlas', 'unit', 'map', 'quiz', 'review', 'mistakes'].concat(TABLES.length ? ['tables'] : []).indexOf(page) < 0) page = 'home';
     R.page = page;
     if (page === 'atlas') {
       R.fig = has(FIGS, p[1]) ? p[1] : (R.fig || FIG_ORDER[0]);
@@ -705,6 +706,32 @@
   }
 
   // ---------- mistakes ----------
+  // ---------- 對照表（遮格自測）：神經的腦神經／顱孔、小腦腳這類「多欄對照」最有效率的學法是整列整欄遮起來回想 ----------
+  var TB = { i: 0, hide: null, shown: {} };
+  function renderTables() {
+    $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
+    var w = $('#work'); w.className = 'panel work';
+    var t = TABLES[TB.i] || TABLES[0];
+    var cell = function (r, c, txt) {
+      var hidden = TB.hide === c && c > 0 && !TB.shown[r + ':' + c];
+      return '<td' + (hidden ? ' class="tb-hide"><button class="tb-cell" data-tbcell="' + r + ':' + c + '" aria-label="翻開這格">？</button>' : '>' + esc(txt)) + '</td>';
+    };
+    w.innerHTML = '<div class="work-head"><h1>對照表</h1><span class="muted" style="font-size:13px">選一欄遮起來，逐格回想後點開核對</span></div><div class="work-body">' +
+      '<div class="rowline">' + TABLES.map(function (x, i) { return '<button class="chip" data-tbi="' + i + '" aria-pressed="' + (i === TB.i) + '">' + esc(x.title) + '</button>'; }).join('') + '</div>' +
+      (t.note ? '<div class="explain"><p>' + esc(t.note) + '</p></div>' : '') +
+      '<div class="rowline"><span class="muted" style="font-size:13px">遮住：</span><button class="chip" data-tbhide="" aria-pressed="' + (TB.hide == null) + '">不遮</button>' +
+      t.cols.slice(1).map(function (c, i) { return '<button class="chip" data-tbhide="' + (i + 1) + '" aria-pressed="' + (TB.hide === i + 1) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+      '<div class="tb-wrap"><table class="tb"><thead><tr>' + t.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      t.rows.map(function (row, r) { return '<tr>' + row.map(function (txt, c) { return cell(r, c, txt); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-tbi],[data-tbhide],[data-tbcell]'); if (!el) return;
+    if (el.dataset.tbi != null) { TB.i = +el.dataset.tbi; TB.hide = null; TB.shown = {}; }
+    else if (el.dataset.tbhide != null) { TB.hide = el.dataset.tbhide === '' ? null : +el.dataset.tbhide; TB.shown = {}; }
+    else TB.shown[el.dataset.tbcell] = 1;
+    renderTables();
+  });
+
   function renderMistakes() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
@@ -768,7 +795,7 @@
     else if (pendingDrill) { RV.only = pendingDrill; RV.cur = pendingDrill; RV.flipped = false; pendingDrill = null; }
     $('#railBtn').hidden = ['atlas', 'unit', 'map'].indexOf(R.page) < 0;
     renderNav();
-    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, map: renderMap, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes })[R.page]();
+    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, map: renderMap, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables })[R.page]();
     if (R.page !== 'atlas') $('#work').scrollTop = 0;
     syncInert();
   }

@@ -53,7 +53,7 @@ TEMPLATE = """<!doctype html>
       <a href="#map" data-p="map">關聯圖</a>
       <a href="#quiz" data-p="quiz">測驗</a>
       <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
-      <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>
+      <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
     </nav>
     <span class="spacer"></span>
     <div class="search" role="search">
@@ -132,7 +132,8 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     assert not bad, f"[{uid}] 資料含簡體字：{sorted(set(bad))[:10]}"
     assert missing == 0, f"[{uid}] 有 {missing} 張圖片找不到"
     (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
-    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"]), encoding="utf-8")
+    link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
+    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link), encoding="utf-8")
     total = study_total(d)
     print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
     return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "total": total, "title": meta["title"]}

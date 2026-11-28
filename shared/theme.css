@@ -31,6 +31,14 @@ nav.pages a[aria-current="page"]{color:#fff;background:var(--teal);box-shadow:no
 .btn:not(.ghost){background:var(--ink);border-color:var(--ink)}
 h1,h2,h3,.brand{font-family:var(--f-display)}
 
+/* 對照表（遮格自測） */
+.tb-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.tb{border-collapse:collapse;width:100%;font-size:14.5px}
+.tb th{position:sticky;top:0;background:var(--soft);text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tb td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td:first-child{font-weight:600;white-space:nowrap}
+.tb-cell{min-width:44px;min-height:44px;width:100%;border:1.5px dashed var(--teal);border-radius:10px;background:color-mix(in srgb,var(--teal) 8%,transparent);color:var(--teal);font-weight:700}
+
 /* 頂列：回首頁的 NTUVM 小字標與一條單元色細線，讓五個單元一眼就知道在哪裡 */
 .top{border-bottom:3px solid var(--teal)}
 .hub-link{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;font:700 15px/1 "Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:.02em;color:var(--teal);text-decoration:none;white-space:nowrap}
