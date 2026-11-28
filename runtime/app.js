@@ -216,7 +216,7 @@
   // ---------- shell ----------
   function navBadges() {
     // 徽章＝錯題頁實際要處理的項目：答錯未改正的題目＋複習時忘記的單元（測驗連帶標記的單元不重複計）
-    var w = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }).length + weakUnits().filter(function (k) { return !/^測驗 /.test(Store.mem.units[k].src || ''); }).length;
+    var w = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }).length + weakUnits().filter(function (k) { return !/^測驗/.test(Store.mem.units[k].src || ''); }).length;
     var due = reviewQueue(true).due;
     $('#nb-mistakes').textContent = w; $('#nb-mistakes').hidden = !w;
     $('#nb-review').textContent = due; $('#nb-review').hidden = !due;
@@ -598,7 +598,7 @@
     if (img) {
       var v = VIEW[q.fig + '|' + q.view];
       drawMarks($('#qov'), v, q.target || null, { coverAll: true, blind: true, noQ: true, noSpot: true, id: 'q' }); // 看圖指認題標出被問的標籤
-      if (a) $('#qov').textContent = '';
+      if (a) { $('#qov').textContent = ''; if (q.target) drawMarks($('#qov'), v, q.target, { noQ: true, noSpot: true, id: 'q' }); }
     }
   }
   function quizInput(q, a) {
@@ -638,7 +638,7 @@
   function recordQuiz(q, ok) {
     Store.mem.attempts.push({ qid: q.id, ok: ok, ts: Date.now() });
     if (ok) { if (Store.mem.qwrong[q.id]) Store.mem.qwrong[q.id] = { n: 0, ts: Date.now() }; (q.units || []).forEach(markRight); } // n:0 當作「已改正」的墓碑，跨裝置合併時才不會讓舊錯題復活
-    else { Store.mem.qwrong[q.id] = { n: ((Store.mem.qwrong[q.id] || {}).n || 0) + 1, ts: Date.now() }; (q.units || []).forEach(function (k) { markWrong(k, '測驗 ' + (q.examRef || q.id)); }); }
+    else { Store.mem.qwrong[q.id] = { n: ((Store.mem.qwrong[q.id] || {}).n || 0) + 1, ts: Date.now() }; (q.units || []).forEach(function (k) { markWrong(k, '測驗：' + (q.examRef || String(q.q).replace(/^\[[^\]]*\]\s*/, '').slice(0, 18) + '…')); }); }
     Store.save(); navBadges();
   }
   function answerQuiz(kind, val) {
@@ -659,10 +659,11 @@
   function selfGrade(ok) { var q = Q.list[Q.i], a = q && Q.answered[q.id]; if (!a || a.ok != null) return; a.ok = ok; recordQuiz(q, ok); renderQuiz(); }
 
   // ---------- review (FSRS over units, on the figure) ----------
-  var RV = { cur: null, flipped: false, only: null }, pendingDrill = null;
+  var RV = { cur: null, flipped: false, only: null, n: 0, gap: {} }, pendingDrill = null;
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   // 圖版標題常直接含答案（例：「提睪肌起源」），翻面前把這個單元的中英文名換成底線
   function maskName(t, u) { [u.zh, u.en, enName(u)].filter(function (x) { return x && x.length > 1; }).forEach(function (x) { t = t.split(x).join('＿＿'); }); return t; }
+  function interleave(ks) { var by = {}, order = []; ks.forEach(function (k) { var f = U[k].apps[0].fig; if (!by[f]) { by[f] = []; order.push(f); } by[f].push(k); }); var out = []; for (var i = 0; out.length < ks.length; i++) order.forEach(function (f) { if (by[f][i]) out.push(by[f][i]); }); return out; }
   function reviewQueue(countOnly) {
     var now = Date.now(), due = [], fresh = [];
     STUDY_UNITS.forEach(function (k) {
@@ -673,10 +674,14 @@
     due.sort(function (a, b) { return Store.mem.units[a].fsrs.due - Store.mem.units[b].fsrs.due; });
     var pri = { key: 0, note: 1, base: 2 };
     fresh.sort(function (a, b) { return (U[b].exam - U[a].exam) || (pri[U[a].tier] - pri[U[b].tier]) || FIG_ORDER.indexOf(U[a].apps[0].fig) - FIG_ORDER.indexOf(U[b].apps[0].fig); });
+    fresh = interleave(fresh);
     var intro = Store.mem.prefs.introduced[today()] || 0;
     var left = Math.max(0, newPerDay() - intro);
     if (countOnly) return { due: due.length, fresh: Math.min(left, fresh.length) };
-    return due.concat(fresh.slice(0, left));
+    var all = due.concat(fresh.slice(0, left));
+    // 剛按「忘了」的卡至少隔 4 張再出，否則只是在考剛看過的短期記憶
+    var ready = all.filter(function (k) { return !(k in RV.gap) || RV.n - RV.gap[k] >= 4; });
+    return ready.length ? ready.concat(all.filter(function (k) { return ready.indexOf(k) < 0; })) : all;
   }
   // 有考試日期時，每日新單元依首頁的考試計畫（shared/plan.js 提供 window.HUB_PLAN）
   function plan() { return window.HUB_PLAN ? window.HUB_PLAN() : null; }
@@ -697,7 +702,7 @@
     var f = (Store.mem.units[k] || {}).fsrs, now = Date.now();
     var cover = {}; cover[k] = 1;
     var ans = RV.flipped ? '<div class="answer"><h2>' + esc(u.zh) + '</h2><div class="en">' + esc(enName(u)) + '</div><p class="big" style="margin-top:12px">' + esc(u.content.fnMain) + '</p>' + (u.content.exam[0] ? '<p><span class="tag ' + u.content.exam[0][0] + '">' + TAGS[u.content.exam[0][0]] + '</span>' + esc(u.content.exam[0][1]) + '</p>' : '') + '<a class="rel" href="#unit/' + k + '"><em>單元</em>看完整內容</a></div>'
-      : '<div class="answer"><p class="qstem">圖上反白框住的是什麼構造？</p><p class="muted">先在心裡說出中文與英文名稱，再翻面。</p><p class="muted mono" style="font-size:12px">' + esc(maskName(FIGS[v.fig].title, u)) + '</p></div>';
+      : '<div class="answer"><p class="qstem">圖上深色框住的是什麼構造？</p><p class="muted">先在心裡說出中文與英文名稱，再翻面。</p><p class="muted mono" style="font-size:12px">' + esc(maskName(FIGS[v.fig].title, u)) + '</p></div>';
     var foot = RV.flipped ? '<div class="rate">' + [[1, '忘了'], [2, '困難'], [3, '記得'], [4, '很熟']].map(function (r) {
       var nx = fsrs(f, r[0], now).due - now;
       return '<button class="r' + r[0] + '" data-rate="' + r[0] + '">' + r[1] + ' <kbd>' + r[0] + '</kbd><small>' + ivl(nx) + '</small></button>';
@@ -711,6 +716,7 @@
     var s = Store.u(k);
     if (!s.fsrs) Store.mem.prefs.introduced[today()] = (Store.mem.prefs.introduced[today()] || 0) + 1;
     s.fsrs = fsrs(s.fsrs, r, Date.now());
+    RV.n++; if (r === 1) RV.gap[k] = RV.n; else delete RV.gap[k];
     if (r === 1) markWrong(k, '複習忘了'); else if (r >= 3) markRight(k);
     Store.save(); navBadges();
     if (RV.only) { RV.only = null; toast('已記錄，回到今日複習'); }
@@ -725,6 +731,7 @@
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     var t = TABLES[TB.i] || TABLES[0];
+    var rows = TB.order ? TB.order.map(function (i) { return t.rows[i]; }) : t.rows;
     var cell = function (r, c, txt) {
       var hidden = TB.hide === c && c > 0 && !TB.shown[r + ':' + c];
       return '<td' + (hidden ? ' class="tb-hide"><button class="tb-cell" data-tbcell="' + r + ':' + c + '" aria-label="翻開這格">？</button>' : '>' + esc(txt)) + '</td>';
@@ -732,14 +739,15 @@
     w.innerHTML = '<div class="work-head"><h1>對照表</h1><span class="muted" style="font-size:13px">選一欄遮起來，逐格回想後點開核對</span></div><div class="work-body">' +
       '<div class="rowline">' + TABLES.map(function (x, i) { return '<button class="chip" data-tbi="' + i + '" aria-pressed="' + (i === TB.i) + '">' + esc(x.title) + '</button>'; }).join('') + '</div>' +
       (t.note ? '<div class="explain"><p>' + esc(t.note) + '</p></div>' : '') +
-      '<div class="rowline"><span class="muted" style="font-size:13px">遮住：</span><button class="chip" data-tbhide="" aria-pressed="' + (TB.hide == null) + '">不遮</button>' +
+      '<div class="rowline"><span class="muted" style="font-size:13px">遮住：</span><button class="chip" data-tbhide="" aria-pressed="' + (TB.hide == null) + '">不遮</button>' + '<button class="chip" data-tbshuf="1" aria-pressed="' + !!TB.order + '">打亂列順序</button>' +
       t.cols.slice(1).map(function (c, i) { return '<button class="chip" data-tbhide="' + (i + 1) + '" aria-pressed="' + (TB.hide === i + 1) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
       '<div class="tb-wrap"><table class="tb"><thead><tr>' + t.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      t.rows.map(function (row, r) { return '<tr>' + row.map(function (txt, c) { return cell(r, c, txt); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>';
+      rows.map(function (row, r) { return '<tr>' + row.map(function (txt, c) { return cell(r, c, txt); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>';
   }
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-tbi],[data-tbhide],[data-tbcell]'); if (!el) return;
-    if (el.dataset.tbi != null) { TB.i = +el.dataset.tbi; TB.hide = null; TB.shown = {}; }
+    var el = e.target.closest('[data-tbi],[data-tbhide],[data-tbcell],[data-tbshuf]'); if (!el) return;
+    if (el.dataset.tbshuf) { TB.order = TB.order ? null : shuffle((TABLES[TB.i] || TABLES[0]).rows.map(function (_, i) { return i; })); TB.shown = {}; }
+    else if (el.dataset.tbi != null) { TB.i = +el.dataset.tbi; TB.hide = null; TB.shown = {}; TB.order = null; }
     else if (el.dataset.tbhide != null) { TB.hide = el.dataset.tbhide === '' ? null : +el.dataset.tbhide; TB.shown = {}; }
     else TB.shown[el.dataset.tbcell] = 1;
     renderTables();

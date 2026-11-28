@@ -160,6 +160,16 @@ if (first) {
     assert(!name[1] || name[1].length < 3 || !s.front.toLowerCase().includes(name[1].toLowerCase()), '翻面前的提示就含英文答案「' + name[1] + '」');
     await ev(q, () => localStorage.removeItem('hub_unit_exams_v1'));
   });
+  await check(`${first.name} 複習：按「忘了」的卡不會立刻重出`, async () => {
+    await q.goto(srv.baseUrl + '/' + first.id + '/#review'); await q.reload(); await sleep(1000); // 同網址只換 hash 不會重新載入
+    const seen = [];
+    for (let i = 0; i < 3; i++) {
+      const name = await ev(q, () => { document.querySelector('[data-flip]').click(); return document.querySelector('.answer h2').innerText.trim(); });
+      seen.push(name);
+      await ev(q, (r) => document.querySelector('[data-rate="' + r + '"]').click(), i === 0 ? 1 : 3); await sleep(250);
+    }
+    assert(seen[1] !== seen[0] && seen[2] !== seen[0], '忘了之後馬上又出現：' + seen.join(' → '));
+  });
   await q.close();
 }
 
