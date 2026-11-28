@@ -216,7 +216,7 @@
   // ---------- shell ----------
   function navBadges() {
     // 徽章＝錯題頁實際要處理的項目：答錯未改正的題目＋複習時忘記的單元（測驗連帶標記的單元不重複計）
-    var w = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0; }).length + weakUnits().filter(function (k) { return !/^測驗 /.test(Store.mem.units[k].src || ''); }).length;
+    var w = Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }).length + weakUnits().filter(function (k) { return !/^測驗 /.test(Store.mem.units[k].src || ''); }).length;
     var due = reviewQueue(true).due;
     $('#nb-mistakes').textContent = w; $('#nb-mistakes').hidden = !w;
     $('#nb-review').textContent = due; $('#nb-review').hidden = !due;
@@ -418,7 +418,8 @@
   function verifyBadge(u) {
     if (!u.content) return '';
     if (!u.verify) return '<span class="vbadge warn" title="內容尚未經獨立查核">未查核</span>';
-    return '<span class="vbadge" title="' + (META.verifyNote || ('由生成模型以外的查核者依' + (META.verifyBy || ' Dyce、Senger ') + '與講義逐句查核')) + (u.verify.n ? '，已修正 ' + (+u.verify.n || 0) + ' 處' : '，未發現錯誤') + '">已查核</span>';
+    if (META.verifyNote) return '<span class="vbadge" title="' + esc(META.verifyNote + (u.verify.n ? '；講義與教科書不一致處 ' + (+u.verify.n || 0) + ' 處已註明' : '')) + '">已對照講義</span>';
+    return '<span class="vbadge" title="由生成模型以外的查核者依' + esc(META.verifyBy || ' Dyce、Senger ') + '與講義逐句查核' + (u.verify.n ? '，已修正 ' + (+u.verify.n || 0) + ' 處' : '，未發現錯誤') + '">已查核</span>';
   }
   function renderInspector() {
     var ins = $('#ins'), k = R.unit;
@@ -570,6 +571,7 @@
   // ---------- quiz ----------
   var Q = { filter: 'all', list: [], i: 0, answered: {} };
   // 題目順序每次隨機（選項不洗：詳解會引用 A–D）
+  var QID = {}; QUIZ.forEach(function (q) { QID[q.id] = 1; });
   var HAS_PAST = QUIZ.some(function (q) { return (q.badges || []).indexOf('past_exam') >= 0; }); // 沒有考古題就不顯示這個篩選
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function quizPool() {
@@ -677,14 +679,16 @@
     return due.concat(fresh.slice(0, left));
   }
   // 有考試日期時，每日新單元依首頁的考試計畫（shared/plan.js 提供 window.HUB_PLAN）
-  function newPerDay() { var p = window.HUB_PLAN && window.HUB_PLAN(); return p && p.newPerDay != null ? p.newPerDay : (Store.mem.prefs.newPerDay || 20); }
+  function plan() { return window.HUB_PLAN ? window.HUB_PLAN() : null; }
+  function newPerDay(p) { p = p === undefined ? plan() : p; return p && p.newPerDay != null ? p.newPerDay : (Store.mem.prefs.newPerDay || 20); }
   function renderReview() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
+    var pl = plan();
     var q = RV.only ? [RV.only] : reviewQueue();
     var cnt = reviewQueue(true);
     if (!RV.cur || q.indexOf(RV.cur) < 0) { RV.cur = q[0] || null; RV.flipped = false; }
-    var head = '<div class="work-head"><h1>' + (RV.only ? '單一單元複習' : '今日複習') + '</h1><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>今日新單元</span></div><div class="stat"><b>' + STUDY_UNITS.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + STUDY_UNITS.length + '</b><span>已學單元</span></div></div><span style="margin-left:auto"></span>' + (window.HUB_PLAN && window.HUB_PLAN() ? '<span class="muted" style="font-size:13px">依考試計畫：距考試 ' + window.HUB_PLAN().days + ' 天，今天新學 ' + newPerDay() + ' 個</span>' : '<label class="muted" style="font-size:13px">每日新單元 <select id="npd" class="field" style="min-height:44px;width:auto;padding:0 8px">' + [10, 20, 30, 50].map(function (n) { return '<option' + (n === Store.mem.prefs.newPerDay ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>') + '</div>';
+    var head = '<div class="work-head"><h1>' + (RV.only ? '單一單元複習' : '今日複習') + '</h1><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>今日新單元</span></div><div class="stat"><b>' + STUDY_UNITS.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + STUDY_UNITS.length + '</b><span>已學單元</span></div></div><span style="margin-left:auto"></span>' + (pl ? '<span class="muted" style="font-size:13px">' + (pl.days ? '依考試計畫：距考試 ' + pl.days + ' 天，今天新學 ' + newPerDay(pl) + ' 個' : '今天考試：只複習，不學新的') + '</span>' : '<label class="muted" style="font-size:13px">每日新單元 <select id="npd" class="field" style="min-height:44px;width:auto;padding:0 8px">' + [10, 20, 30, 50].map(function (n) { return '<option' + (n === Store.mem.prefs.newPerDay ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>') + '</div>';
     if (!RV.cur) {
       w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>今天的複習做完了</strong>可以去圖譜用「遮字自測」多練幾張圖，或明天再來。</div></div></div><div class="work-foot"><a class="btn ghost" href="#atlas">回圖譜</a></div>';
       return;
@@ -969,7 +973,7 @@
   }
 
   // ---------- boot ----------
-  window.VR = { migrateV1: migrateV1, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast };
+  window.VR = { migrateV1: migrateV1, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS };
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
   Store.init().then(function (how) {
     applyTheme(Store.mem.prefs.theme);

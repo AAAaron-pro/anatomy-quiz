@@ -120,6 +120,18 @@ for (const u of READY) {
   }
 }
 
+// 從單元頁點 NTUVM 回首頁，要回到同一個單元那一層
+for (const u of READY.slice(0, 2)) {
+  const q = await page(1440, 900, false);
+  await check(`從 ${u.name} 點 NTUVM 回首頁會停在同一層`, async () => {
+    await q.goto(srv.baseUrl + '/' + u.id + '/'); await sleep(800);
+    const href = await ev(q, () => document.querySelector('.hub-link').getAttribute('href'));
+    await q.goto(srv.baseUrl + '/' + u.id + '/' + href); await sleep(1500);
+    const cur = await ev(q, () => [...document.querySelectorAll('#depth button')].findIndex((b) => b.getAttribute('aria-current') === 'true'));
+    assert(cur === REG.findIndex((x) => x.id === u.id) + 1, '停在第 ' + cur + ' 層');
+  });
+  await q.close();
+}
 // 神經的對照表：遮一欄後出現可點的格子，點開會顯示原文
 if (READY.some((u) => u.id === 'neuro')) {
   const q = await page(1440, 900, false);
@@ -143,8 +155,9 @@ if (first) {
     const s = await ev(q, () => ({ head: document.querySelector('.work-head').innerText, front: document.querySelector('.answer').innerText, ans: null }));
     assert(/依考試計畫/.test(s.head), '複習頁沒有採用考試計畫：' + s.head.slice(0, 120));
     await ev(q, () => document.querySelector('[data-flip]').click()); await sleep(300);
-    const name = await ev(q, () => document.querySelector('.answer h2').innerText.trim());
-    assert(name && !s.front.includes(name), '翻面前的提示就含答案「' + name + '」');
+    const name = await ev(q, () => [document.querySelector('.answer h2').innerText.trim(), document.querySelector('.answer .en').innerText.trim()]);
+    assert(name[0] && !s.front.includes(name[0]), '翻面前的提示就含答案「' + name[0] + '」');
+    assert(!name[1] || name[1].length < 3 || !s.front.toLowerCase().includes(name[1].toLowerCase()), '翻面前的提示就含英文答案「' + name[1] + '」');
     await ev(q, () => localStorage.removeItem('hub_unit_exams_v1'));
   });
   await q.close();

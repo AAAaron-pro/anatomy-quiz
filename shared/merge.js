@@ -35,8 +35,13 @@
       var r = remote.qwrong[q], l = out.qwrong[q];
       if (!l || (+r.ts || 0) > (+l.ts || 0)) { out.qwrong[q] = r; changed = true; }
     });
-    if ((+remote.savedAt || 0) > (+local.savedAt || 0) && remote.prefs) {
-      var p = Object.assign({}, out.prefs || {}, remote.prefs);
+    if (remote.prefs) {
+      var p = Object.assign({}, out.prefs || {});
+      if ((+remote.savedAt || 0) > (+local.savedAt || 0)) Object.assign(p, remote.prefs);
+      // 每天已新學幾個要逐天取較大值，否則兩台裝置會各自再排一次當天的新單元
+      var li = (local.prefs || {}).introduced || {}, ri = remote.prefs.introduced || {}, intro = {};
+      Object.keys(li).concat(Object.keys(ri)).forEach(function (d) { intro[d] = Math.max(+li[d] || 0, +ri[d] || 0); });
+      p.introduced = intro;
       if (JSON.stringify(p) !== JSON.stringify(out.prefs)) { out.prefs = p; changed = true; }
     }
     return { state: out, changed: changed };

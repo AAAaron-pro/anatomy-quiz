@@ -4,6 +4,8 @@
     ["ethmoid-bone", "腹側鼻甲講義標為內鼻甲 II", "中鼻甲源自內鼻甲 II；腹側鼻甲（上頜鼻甲）是另一塊骨，附於上頜骨內面（講義若標為內鼻甲 II 應為筆誤）"],
     ["maxilla", "臼齒上方有眶下孔", "第三前臼齒（P3）上方有眶下孔"],
     ["bn_fn_caudal-costal-fovea", "T12、T13有前肋凹但缺後肋凹", "最後三肋只接同號椎骨，T11（常見）到 T13 缺後肋凹"],
+    ["caudal-costal-fovea", "T12、T13有前肋凹但缺後肋凹", "最後三肋只接同號椎骨，T11（常見）到 T13 缺後肋凹"],
+    ["bn_en_maxilla", "臼齒上方有眶下孔", "第三前臼齒（P3）上方有眶下孔"],
     ["pubic-symphysis", "\"en\":\"symphysis pubis\"", "\"en\":\"pubic symphysis (symphysis pubica)\""]
   ],
   "neuro": [

@@ -5,6 +5,7 @@ window.HUB_UNITS = [
   "latin": "Osteologia",
   "ready": true,
   "ls": "VetBone2_v2",
+  "db": "VetBone2_DB_v1",
   "total": 357,
   "title": "獸醫骨骼解剖圖譜"
  },
@@ -14,6 +15,7 @@ window.HUB_UNITS = [
   "latin": "Organa genitalia",
   "ready": true,
   "ls": "VetRepro_v2",
+  "db": "VetRepro_DB_v1",
   "total": 273,
   "title": "獸醫生殖系統解剖圖譜"
  },
@@ -23,6 +25,7 @@ window.HUB_UNITS = [
   "latin": "Anatomia avium",
   "ready": true,
   "ls": "VetAvian_v2",
+  "db": "VetAvian_DB_v1",
   "total": 265,
   "title": "獸醫禽類解剖圖譜"
  },
@@ -32,6 +35,7 @@ window.HUB_UNITS = [
   "latin": "Systema nervosum",
   "ready": true,
   "ls": "VetNeuro2_v2",
+  "db": "VetNeuro2_DB_v1",
   "total": 233,
   "title": "獸醫神經解剖圖譜"
  },

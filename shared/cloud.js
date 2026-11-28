@@ -55,8 +55,8 @@ function slim(mem) {
   return { v: 2, units: mem.units || {}, qwrong: mem.qwrong || {}, prefs: { newPerDay: (mem.prefs || {}).newPerDay, introduced: (mem.prefs || {}).introduced }, savedAt: mem.savedAt || Date.now() };
 }
 
-export async function getProgress(module) {
-  const f = await load(); if (!f || !user) return null;
+export async function getProgress(module, expectUid) {
+  const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return null; // 途中換帳號就不讀
   const snap = await f.fs.getDoc(f.fs.doc(f.D, 'users', user.uid, 'progress', module));
   if (!snap.exists()) return null;
   const d = snap.data();
@@ -64,8 +64,8 @@ export async function getProgress(module) {
   return { state, examDate: 'examDate' in d ? d.examDate : null };
 }
 
-export async function putProgress(module, mem) {
-  const f = await load(); if (!f || !user) return false;
+export async function putProgress(module, mem, expectUid) {
+  const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return false; // 途中換帳號就不寫，避免 A 的紀錄寫進 B
   const s = slim(mem);
   await f.fs.setDoc(f.fs.doc(f.D, 'users', user.uid, 'progress', module),
     { state: JSON.stringify(s), savedAt: s.savedAt, updatedAt: f.fs.serverTimestamp() }, { merge: true });

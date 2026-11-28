@@ -243,7 +243,7 @@
   function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
 
   // ---------- 雲端（Google 登入、進度與考試日期同步） ----------
-  var cloud = null, user = null;
+  var cloud = null, user = null, foreign = false, confirmWipe = 0;
   function setExam(id, date) {
     if (date) exams[id] = date; else delete exams[id];
     saveExams();
@@ -251,21 +251,30 @@
     var u = UNITS.filter(function (x) { return x.id === id; })[0], out = $('x-' + id), inp = $('d-' + id);
     if (u && out) out.innerHTML = examOut(u);
     if (inp && !date) inp.value = '';
-    if (cloud && user) cloud.putExamDate(id, date).catch(function () { toast('考試日期只存在本機，雲端暫時寫不進去'); });
+    if (cloud && user && !foreign) cloud.putExamDate(id, date).catch(function () { toast('考試日期只存在本機，雲端暫時寫不進去'); });
   }
   function rebuildKeepScroll() { refreshSums(); build(); }
   function loginUi() {
     $('loginDot').className = 'dot' + (user ? ' on' : '');
-    $('loginTxt').textContent = user ? (user.displayName || '已登入') + '（登出）' : '以 Google 登入';
+    $('loginTxt').textContent = !user ? '以 Google 登入' : foreign ? '改用我的帳號？' : (user.displayName || '已登入') + '（登出）';
   }
   $('login').onclick = function () {
     if (!cloud || !cloud.isReady()) { toast('雲端服務載入中，請一秒後再按一次'); return; }
+    if (user && foreign) {
+      // 第一次按提示、5 秒內再按一次才真的清除：清掉這台裝置上別人的學習紀錄後改由目前帳號使用
+      if (Date.now() - confirmWipe > 5000) { confirmWipe = Date.now(); toast('再按一次會清除這台裝置上另一個帳號的學習紀錄（雲端上的不受影響）'); return; }
+      UNITS.forEach(function (u) { if (!u.ready) return; try { localStorage.removeItem(u.ls); } catch (e) {} if (u.db && window.indexedDB) indexedDB.deleteDatabase(u.db); });
+      lsSet('hub_owner_uid', user.uid); foreign = false; exams = {}; saveExams(); refreshSums(); build(); loginUi(); pullAll(); toast('已清除，改用你的帳號');
+      return;
+    }
     (user ? cloud.signOut() : cloud.signIn()).catch(function (e) { toast('登入沒有完成：' + (e && e.message ? e.message : '請再試一次')); });
   };
   async function pullAll() {
-    var owner = lsGet('hub_owner_uid');
-    if (owner && owner !== user.uid) { toast('這台裝置上的學習紀錄屬於另一個帳號，這次不會合併'); return; }
-    if (!owner) lsSet('hub_owner_uid', user.uid);
+    var owner = lsGet('hub_owner_uid'), hasLocal = UNITS.some(function (u) { return u.ready && u.sum.learned > 0; });
+    foreign = !!(owner && owner !== user.uid && hasLocal);
+    loginUi();
+    if (foreign) { toast('這台裝置上的學習紀錄屬於另一個帳號，這次不會合併。要改用你的帳號，按右上角的帳號按鈕。'); return; }
+    if (owner !== user.uid) lsSet('hub_owner_uid', user.uid);
     var changed = false;
     for (var i = 0; i < UNITS.length; i++) {
       var u = UNITS[i]; if (!u.ready) continue;

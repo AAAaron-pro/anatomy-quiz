@@ -90,6 +90,29 @@ t('弱點狀態依 wTs 取較新的一份，與排程分開比', () => {
   const m2 = M.mergeState(B, A).state.units.u;
   assert.deepEqual([m2.fsrs.lastReview, m2.weak], [now, true], '合併順序不影響結果');
 });
+t('錯題次數取兩邊最大值，不是跟著弱點勝出的一方', () => {
+  const A = { units: { u: { weak: true, wTs: 100, wrong: 5 } } }, B = { units: { u: { weak: false, wTs: 300, wrong: 3 } } };
+  const m = M.mergeState(A, B).state.units.u;
+  assert.deepEqual([m.weak, m.wrong], [false, 5]);
+});
+t('每天已新學數逐天取較大值，不被較新的一方整包覆蓋', () => {
+  const A = { units: {}, prefs: { introduced: { '2026-11-29': 20, '2026-11-28': 5 } }, savedAt: 1 };
+  const B = { units: {}, prefs: { introduced: { '2026-11-29': 3 }, newPerDay: 30 }, savedAt: 9 };
+  const p = M.mergeState(A, B).state.prefs;
+  assert.deepEqual(p.introduced, { '2026-11-29': 20, '2026-11-28': 5 });
+  assert.equal(p.newPerDay, 30, '其他偏好以較新的一方為準');
+});
+t('掌握門檻：回想率 0.9 上下', () => {
+  const S = 10, t9 = (1 / 0.9 - 1) * 9 * S * DAY; // R = 0.9 的時間點
+  assert.equal(M.summarize({ units: { a: { fsrs: f(now - t9 * 1.01, now + DAY, S) } } }, 1, now).mastered, 0, '略低於 0.9 不算掌握');
+  const s = M.summarize({ units: { a: { fsrs: f(now - t9 * 0.99, now + DAY, S) } } }, 1, now);
+  assert.equal(s.mastered, 1);
+});
+t('緩衝天門檻：14 天留 3 天、13 天留 2 天、6 天留 2 天、5 天留 1 天', () => {
+  const today = Date.parse('2026-11-29T00:00:00');
+  const ymd = (d) => { const x = new Date(today + d * DAY); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  assert.deepEqual([14, 13, 6, 5, 3, 2].map((d) => M.plan({ total: 10, learned: 0 }, ymd(d), today).buffer), [3, 2, 2, 1, 1, 0]);
+});
 t('兩台裝置各自做題後輪流合併，雲端同時保有兩邊的紀錄', () => {
   let cloud = null;
   const push = (local) => { const r = M.mergeState(local, cloud); cloud = r.state; return r.state; };
