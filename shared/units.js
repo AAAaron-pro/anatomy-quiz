@@ -3,7 +3,10 @@ window.HUB_UNITS = [
   "id": "bone",
   "name": "骨骼",
   "latin": "Osteologia",
-  "ready": false
+  "ready": true,
+  "ls": "VetBone2_v2",
+  "total": 357,
+  "title": "獸醫骨骼解剖圖譜"
  },
  {
   "id": "repro",
@@ -27,7 +30,10 @@ window.HUB_UNITS = [
   "id": "neuro",
   "name": "神經",
   "latin": "Systema nervosum",
-  "ready": false
+  "ready": true,
+  "ls": "VetNeuro2_v2",
+  "total": 232,
+  "title": "獸醫神經解剖圖譜"
  },
  {
   "id": "muscle",

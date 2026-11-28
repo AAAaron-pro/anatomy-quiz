@@ -8,9 +8,10 @@
   var TABLES = D.tables || []; // 選配：[{id, title, note?, cols:[...], rows:[[...]]}]
   var U = D.units, FIGS = D.figs, QUIZ = D.quiz, IMG_BASE = META.imgBase || '../'; // 整合站每個單元的圖片放在自己資料夾裡（imgBase './'）
   var TIER = {
-    key: { label: '醒目標示', hint: '講義以紅字或綠字特別標出' },
+    // 分級文字可由 META.tierText 覆寫（骨骼的講義重點不是紅綠字）
+    key: { label: (META.tierText || {}).key ? META.tierText.key[0] : '醒目標示', hint: (META.tierText || {}).key ? META.tierText.key[1] : '講義以紅字或綠字特別標出' },
     note: { label: '重要單字', hint: '講義其他頁標出，或有專頁說明' },
-    base: { label: '一般標註', hint: '圖上一般字體標籤' },
+    base: { label: (META.tierText || {}).base ? META.tierText.base[0] : '一般標註', hint: (META.tierText || {}).base ? META.tierText.base[1] : '圖上一般字體標籤' },
     ref: { label: '背景構造', hint: META.refHint || '非生殖構造，供定位' }
   };
   var SPECIES = META.species || { M: ['公牛', '公羊', '公豬', '公馬', '公犬', '公貓'], F: ['母牛', '母羊', '母豬', '母馬', '母犬', '母貓'] };
@@ -416,7 +417,7 @@
   function verifyBadge(u) {
     if (!u.content) return '';
     if (!u.verify) return '<span class="vbadge warn" title="內容尚未經獨立查核">未查核</span>';
-    return '<span class="vbadge" title="由生成模型以外的查核者依' + (META.verifyBy || ' Dyce、Senger ') + '與講義逐句查核' + (u.verify.n ? '，已修正 ' + (+u.verify.n || 0) + ' 處' : '，未發現錯誤') + '">已查核</span>';
+    return '<span class="vbadge" title="' + (META.verifyNote || ('由生成模型以外的查核者依' + (META.verifyBy || ' Dyce、Senger ') + '與講義逐句查核')) + (u.verify.n ? '，已修正 ' + (+u.verify.n || 0) + ' 處' : '，未發現錯誤') + '">已查核</span>';
   }
   function renderInspector() {
     var ins = $('#ins'), k = R.unit;
@@ -590,7 +591,7 @@
     w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">上一題 <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? '下一題' : '跳過') + ' <kbd>Enter</kbd></button></div>';
     if (img) {
       var v = VIEW[q.fig + '|' + q.view];
-      drawMarks($('#qov'), v, null, { coverAll: true, blind: true, noQ: true, noSpot: true, id: 'q' });
+      drawMarks($('#qov'), v, q.target || null, { coverAll: true, blind: true, noQ: true, noSpot: true, id: 'q' }); // 看圖指認題標出被問的標籤
       if (a) $('#qov').textContent = '';
     }
   }
