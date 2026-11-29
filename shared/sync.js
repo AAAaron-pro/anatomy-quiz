@@ -1,6 +1,6 @@
 /* 單元頁的雲端同步：登入時先把雲端紀錄併進本機，之後本機存檔就（延遲）上傳；上傳前一律先讀雲端再合併，
    兩台裝置交錯作答也不會互相覆蓋。本機紀錄記住屬於哪個帳號，換帳號時不合併、不上傳。沒登入或離線時什麼都不做。 */
-import { onUser, getProgress, putProgress } from './cloud.js';
+import { onUser, getProgress, putProgress, getCorrections, putCorrection, isAdmin } from './cloud.js';
 
 const MOD = (window.VR_DATA && window.VR_DATA.meta && window.VR_DATA.meta.module) || '';
 const M = window.HubMerge;
@@ -51,8 +51,20 @@ async function syncNow(VR, save) {
   return changed;
 }
 
+// 管理員校正：一打開就拿雲端最新的標籤位置（不必登入），和本機快取不同就重畫
+async function pullFixes(VR) {
+  if (!window.HubFix) return;
+  try { const r = await getCorrections(MOD); if (r && window.HubFix.replaceAll(r)) { VR.render(); VR.toast && VR.toast('標籤位置已更新為最新校正'); } } catch (e) { /* 離線或規則未套用：沿用快取 */ }
+}
+addEventListener('hubfix-save', async e => {
+  const VR = window.VR;
+  try { await putCorrection(MOD, e.detail.key, e.detail.marks); window.HubFix.done(e.detail.key); VR && VR.toast('校正已存到雲端'); }
+  catch (err) { VR && VR.toast('雲端存檔失敗（' + (err.code || err.message) + '），校正只存在這台裝置'); }
+});
+
 whenReady().then(VR => {
   if (!MOD) return;
+  pullFixes(VR);
   const save = VR.Store.save.bind(VR.Store);
   VR.Store.save = function () {
     save();
@@ -64,6 +76,9 @@ whenReady().then(VR => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pending) syncNow(VR, save); });
   onUser(async user => {
     uid = null;
+    const adm = !!(user && await isAdmin()); // 管理員才看得到圖譜的「校正」模式；真正的寫入權限由 firestore.rules 把關
+    if (!!window.HUB_ADMIN !== adm) { window.HUB_ADMIN = adm; VR.render(); }
+    if (adm && window.HubFix) for (const x of window.HubFix.pending()) { try { await putCorrection(MOD, x.key, x.marks); window.HubFix.done(x.key); } catch (e) { /* 下次再傳 */ } }
     if (!user) { setBadge('local'); return; }
     const o = owner();
     // 本機沒有任何學習紀錄時，直接歸給目前帳號（換帳號不會被舊的歸屬鎖住）

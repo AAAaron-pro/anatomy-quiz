@@ -82,3 +82,23 @@ export async function touchUser() {
   const f = await load(); if (!f || !user) return;
   try { await f.fs.setDoc(f.fs.doc(f.D, 'users', user.uid), { displayName: user.displayName || '', lastLogin: f.fs.serverTimestamp() }, { merge: true }); } catch (e) { /* 規則尚未套用時略過 */ }
 }
+
+// ---- 管理員校正標籤位置：corrections/{module}/views/{view id}，所有人可讀、只有 admins/{uid} 存在的帳號能寫 ----
+const fixId = key => key.replace(/[\/|]/g, '~');
+export async function getCorrections(module) {
+  const f = await load(); if (!f) return null;
+  const snap = await f.fs.getDocs(f.fs.collection(f.D, 'corrections', module, 'views'));
+  const out = {};
+  snap.forEach(d => { const x = d.data(); try { if (x.key && x.marks) out[x.key] = JSON.parse(x.marks); } catch (e) { /* 壞掉的那張略過 */ } });
+  return out;
+}
+export async function putCorrection(module, key, marks) {
+  const f = await load(); if (!f || !user) throw new Error('請先登入');
+  const ref = f.fs.doc(f.D, 'corrections', module, 'views', fixId(key));
+  if (!marks) return f.fs.deleteDoc(ref);
+  return f.fs.setDoc(ref, { key, marks: JSON.stringify(marks), by: user.uid, updatedAt: f.fs.serverTimestamp() });
+}
+export async function isAdmin() {
+  const f = await load(); if (!f || !user) return false;
+  try { return (await f.fs.getDoc(f.fs.doc(f.D, 'admins', user.uid))).exists(); } catch (e) { return false; }
+}

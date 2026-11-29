@@ -197,7 +197,7 @@
     var raw = location.hash.replace(/^#\/?/, ''), p;
     try { p = decodeURIComponent(raw).split('/'); } catch (e) { p = raw.split('/'); }
     var page = p[0] || 'home';
-    if (['home', 'atlas', 'unit', 'map', 'quiz', 'review', 'mistakes'].concat(TABLES.length ? ['tables'] : []).indexOf(page) < 0) page = 'home';
+    if (['home', 'atlas', 'unit', 'map', 'quiz', 'review', 'mistakes'].concat(TABLES.length ? ['tables'] : [], META.spot ? ['spot'] : []).indexOf(page) < 0) page = 'home';
     R.page = page;
     if (page === 'atlas') {
       R.fig = has(FIGS, p[1]) ? p[1] : (R.fig || FIG_ORDER[0]);
@@ -265,6 +265,7 @@
   var lastViewKey = null;
   function renderAtlas() {
     var v = atlasView(), f = FIGS[R.fig];
+    if (mode === 'edit' && !window.HUB_ADMIN) mode = 'explore';
     if (lastViewKey !== R.fig + '|' + R.view) { revealed = {}; lastViewKey = R.fig + '|' + R.view; }
     if (!R.unit && railTab === 'units' && !v.marks.length) railTab = 'figs';
     renderRail('本圖單元', railViewUnits(v));
@@ -272,13 +273,13 @@
     $('#stage').hidden = false; $('#ins').hidden = false; $('#rail').hidden = false; $('#work').hidden = true;
     $('#stage').innerHTML =
       '<div class="stage-head"><h1>' + esc(f.title) + '</h1><span class="cite">' + esc(v.label) + ' · ' + esc(cite(v)) + '</span>' +
-      '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button></div></div>' +
+      '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button>' + (window.HUB_ADMIN ? '<button data-mode="edit" aria-pressed="' + (mode === 'edit') + '">校正</button>' : '') + '</div></div>' +
       '<div class="plate-wrap" id="plateWrap"><div class="plate" id="plate"><img id="plateImg" alt="' + esc(f.title + '：' + v.label) + '" draggable="false" src="' + IMG_BASE + v.img + '"><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
       (mode === 'cover' ? '<span class="plate-hint">點灰色字框作答後翻開；<kbd>R</kbd> 重新遮住</span>' : '') + '</div>' +
       '<div class="strip" aria-label="同一主題的其他視角">' + f.views.map(function (x) {
         return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" src="' + IMG_BASE + x.img + '"><span>' + esc(x.label) + '</span></a>';
       }).join('') + '</div>';
-    buildMarkers(v);
+    if (mode === 'edit') edInit(v); else buildMarkers(v);
     fitPlate();
     drawPlate();
     renderInspector();
@@ -366,7 +367,7 @@
       }
     });
   }
-  function drawPlate() { var ov = $('#ov'); if (ov) drawMarks(ov, atlasView(), R.unit); }
+  function drawPlate() { var ov = $('#ov'); if (!ov) return; if (mode === 'edit') edDraw(); else drawMarks(ov, atlasView(), R.unit); }
   // 滑鼠移到字上時先預覽它指向哪裡（虛線），點下去才正式選取
   function hoverPreview(i) {
     var ov = $('#ov'); if (!ov) return;
@@ -422,6 +423,7 @@
     return '<span class="vbadge" title="由生成模型以外的查核者依' + esc(META.verifyBy || ' Dyce、Senger ') + '與講義逐句查核' + (u.verify.n ? '，已修正 ' + (+u.verify.n || 0) + ' 處' : '，未發現錯誤') + '">已查核</span>';
   }
   function renderInspector() {
+    if (mode === 'edit') { edPanel(); return; }
     var ins = $('#ins'), k = R.unit;
     document.body.classList.toggle('has-sel', !!k);
     if (!k) {
@@ -659,6 +661,182 @@
   }
   function selfGrade(ok) { var q = Q.list[Q.i], a = q && Q.answered[q.id]; if (!a || a.ok != null) return; a.ok = ok; recordQuiz(q, ok); renderQuiz(); }
 
+
+  // ---------- 指認（META.spot）：模擬跑台考，圖上標出一處，寫出名稱；沿用舊版骨骼 App 的選擇／填空／整張圖巡覽 ----------
+  var SP = { type: 'fill', opt: 4, scope: 'rand', order: 'topdown', grp: 'all', view: null, list: [], i: 0, a: null, tries: 0, hint: false, ok: 0, n: 0 };
+  function spotItems(v, fig) { var seen = {}, out = []; v.marks.forEach(function (m) { if (U[m.u] && U[m.u].content && U[m.u].tier !== 'ref' && !seen[m.u]) { seen[m.u] = 1; out.push({ fig: fig.id, view: v.id, u: m.u, box: m.box }); } }); return out; }
+  function spotOrder(list, mode) {
+    var c = function (it) { return [it.box[0] + it.box[2] / 2, it.box[1] + it.box[3] / 2]; };
+    if (mode === 'random') return shuffle(list);
+    if (mode === 'topdown') return list.slice().sort(function (a, b) { var pa = c(a), pb = c(b), ba = Math.floor(pa[1] / 5), bb = Math.floor(pb[1] / 5); return ba !== bb ? ba - bb : pa[0] - pb[0]; });
+    var mx = 0, my = 0; list.forEach(function (it) { mx += c(it)[0] / list.length; my += c(it)[1] / list.length; });
+    var ang = function (it) { var p = c(it), t = Math.atan2(p[1] - my, p[0] - mx) + Math.PI / 2; return t < 0 ? t + 2 * Math.PI : t; }; // 從 12 點鐘方向開始
+    var out = list.slice().sort(function (a, b) { return ang(a) - ang(b); });
+    return mode === 'ccw' ? [out[0]].concat(out.slice(1).reverse()) : out;
+  }
+  function spotBuild() {
+    var all = [];
+    FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { all = all.concat(spotItems(v, FIGS[fid])); }); });
+    if (SP.scope === 'sheet') {
+      var key = SP.view || (all[0] && all[0].fig + '|' + all[0].view);
+      SP.view = key;
+      SP.list = spotOrder(all.filter(function (it) { return it.fig + '|' + it.view === key; }), SP.order);
+    } else {
+      var weak = {}; weakUnits().forEach(function (k) { weak[k] = 1; });
+      SP.list = shuffle(all.filter(function (it) { return SP.grp === 'all' || (SP.grp === 'weak' ? weak[it.u] : U[it.u].sex === SP.grp); }));
+    }
+    SP.i = 0; SP.a = null; SP.tries = 0; SP.hint = false; SP.ok = 0; SP.n = 0;
+  }
+  function spotName(k) { return enName(U[k]).replace(/\s*\(.*?\)\s*/g, ' ').trim(); }
+  function spotNorm(s) { return String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/^(the|a|an)\s+/, '').replace(/\bbones\b/g, 'bone').replace(/\bmammillary\b/g, 'mamillary').replace(/[^a-z0-9一-鿿]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function lev(a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j; for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+  function spotCheck(text, k) { // 回傳 0＝對、正數＝差幾個字母
+    var t = spotNorm(text), u = U[k]; if (!t) return 99;
+    var keys = [spotNorm(u.en), spotNorm(u.en.replace(/ (bone|of the \w+|of \w+)$/, '')), spotNorm(u.zh)].filter(Boolean);
+    if (keys.indexOf(t) >= 0) return 0;
+    var c = keys[0], d = lev(t, c), tol = c.length > 8 ? 2 : (c.length > 4 ? 1 : 0);
+    return d <= tol ? 0 : d;
+  }
+  function spotOpts(it) {
+    var same = shuffle(FIGS[it.fig].views.filter(function (v) { return v.id === it.view; })[0].marks.map(function (m) { return m.u; }).filter(function (k, i, a) { return k !== it.u && a.indexOf(k) === i && U[k].content && U[k].tier !== 'ref' && spotName(k) !== spotName(it.u); }));
+    var more = shuffle(STUDY_UNITS.filter(function (k) { return U[k].sex === U[it.u].sex && k !== it.u && same.indexOf(k) < 0; }));
+    return shuffle([it.u].concat(same.concat(more).slice(0, SP.opt - 1)));
+  }
+  function renderSpot() {
+    $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
+    if (!SP.list.length && !SP.built) { SP.built = true; spotBuild(); }
+    var w = $('#work'); w.className = 'panel work';
+    var it = SP.list[SP.i], a = SP.a;
+    var chip = function (attr, val, cur, label) { return '<button class="chip" ' + attr + '="' + val + '" aria-pressed="' + (cur === val) + '">' + label + '</button>'; };
+    var views = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { views.push([fid + '|' + v.id, FIGS[fid].title + '｜' + v.label]); }); });
+    var head = '<div class="work-head"><h1>指認</h1>' +
+      '<div class="filter" style="padding:0">' + chip('data-sp-type', 'fill', SP.type, '填空') + chip('data-sp-type', 'mc4', SP.type === 'mc' && SP.opt === 4 ? 'mc4' : '', '4 選 1') + chip('data-sp-type', 'mc6', SP.type === 'mc' && SP.opt === 6 ? 'mc6' : '', '6 選 1') + '</div>' +
+      '<div class="filter" style="padding:0">' + chip('data-sp-scope', 'rand', SP.scope, '隨機出題') + chip('data-sp-scope', 'sheet', SP.scope, '整張圖') + '</div>' +
+      (SP.scope === 'sheet'
+        ? '<select class="sp-sel" id="spView" aria-label="選圖">' + views.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === SP.view ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select><div class="filter" style="padding:0">' + [['topdown', '由上而下'], ['cw', '順時針'], ['ccw', '逆時針'], ['random', '隨機']].map(function (x) { return chip('data-sp-order', x[0], SP.order, x[1]); }).join('') + '</div>'
+        : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(GROUPS, [['weak', '只考弱點']]).map(function (x) { return chip('data-sp-grp', x[0], SP.grp, x[1]); }).join('') + '</div>') +
+      '<span style="margin-left:auto" class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span></div>';
+    if (!it) {
+      w.innerHTML = head + '<div class="work-body"><div class="empty"><div>' + (SP.n ? '<strong>這一輪做完了：答對 ' + SP.ok + '/' + SP.n + '</strong>' : '<strong>這個範圍沒有可指認的標籤</strong>') + '<p><button class="btn" data-sp-again="1">再來一輪</button>' + (SP.scope === 'sheet' ? ' <button class="btn ghost" data-sp-next="1">下一張圖</button>' : '') + '</p></div></div></div><div class="work-foot"></div>';
+      return;
+    }
+    var v = VIEW[it.fig + '|' + it.view], u = U[it.u], ans = '';
+    if (SP.type === 'mc') {
+      if (!SP.opts) SP.opts = spotOpts(it);
+      ans = '<div class="opts">' + SP.opts.map(function (k, i) {
+        var cls = a ? (k === it.u ? ' right' : (a.pick === k ? ' wrong' : '')) : '';
+        return '<button class="opt' + cls + '" data-sp-opt="' + k + '"' + (a ? ' disabled' : '') + '><span class="k">' + (i + 1) + '</span><span>' + esc(spotName(k)) + (a ? '<br><small class="muted">' + esc(U[k].zh) + '</small>' : '') + '</span></button>';
+      }).join('') + '</div>';
+    } else {
+      var hint = spotName(it.u).split(' ').map(function (x) { return x[0] + x.slice(1).replace(/./g, '_'); }).join(' ');
+      ans = '<div style="display:flex;gap:8px"><input class="field" id="spIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="寫出英文名稱（中文也可以）" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-sp-send="1"' + (a ? ' disabled' : '') + '>送出</button></div>' +
+        (!a ? '<div class="muted" style="font-size:13px">' + (SP.hint ? '提示：<span class="mono">' + esc(hint) + '</span>' : '<button class="chip" data-sp-hint="1">看首字母提示 <kbd class="kbd-only">Tab</kbd></button>') + (SP.tries ? '　<span style="color:var(--carmine)">很接近了，只差 ' + SP.tries + ' 個字母，再試一次</span>' : '') + '</div>' : '');
+    }
+    var fb = a ? '<div class="verdict ' + (a.ok ? 'ok">答對了' : 'no">答錯了') + '</div><div class="explain"><p><b>' + esc(spotName(it.u)) + '</b>　' + esc(u.zh) + '</p><p class="muted">' + esc(u.content.intro[0]) + '</p><div class="chiprow"><a class="rel" href="#unit/' + it.u + '"><em>單元</em>' + esc(u.zh) + '</a></div></div>' : '';
+    w.innerHTML = head + '<div class="work-body"><div class="qgrid"><div style="display:grid;gap:14px;align-content:start"><div class="qmeta"><span>' + esc(FIGS[it.fig].title + '｜' + v.label) + '</span></div><p class="qstem">圖上深色框指的是什麼構造？</p>' + ans + fb + '</div>' +
+      '<button class="qimg" id="qimg" aria-label="放大圖片"><img alt="指認圖片" src="' + IMG_BASE + v.img + '"><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="spov" aria-hidden="true"></svg></button></div></div>' +
+      '<div class="work-foot"><button class="btn" data-sp-go="1">' + (a ? '下一題' : '跳過') + ' <kbd class="kbd-only">Enter</kbd></button></div>';
+    drawMarks($('#spov'), v, it.u, a ? { noQ: true, noSpot: true, id: 's' } : { coverAll: true, blind: true, noQ: true, noSpot: true, id: 's' });
+    if (!a && SP.type === 'fill') { var inp = $('#spIn'); if (inp && matchMedia('(pointer:fine)').matches) inp.focus(); }
+  }
+  function spotAnswer(text, pick) {
+    var it = SP.list[SP.i]; if (!it || SP.a) return;
+    var ok;
+    if (SP.type === 'mc') ok = pick === it.u;
+    else {
+      if (!String(text || '').trim()) return;
+      var d = spotCheck(text, it.u); ok = d === 0;
+      if (!ok && !SP.tries && d <= 3) { SP.tries = d; renderSpot(); var inp = $('#spIn'); if (inp) { inp.value = text; inp.focus(); inp.select(); } return; } // 差一點點：給一次重試，不算錯
+    }
+    SP.a = { text: text, pick: pick, ok: ok }; SP.n++; if (ok) SP.ok++;
+    if (ok) markRight(it.u); else markWrong(it.u, '指認：' + FIGS[it.fig].title);
+    Store.save(); navBadges(); renderSpot();
+  }
+  function spotNext() { SP.i++; SP.a = null; SP.opts = null; SP.tries = 0; SP.hint = false; renderSpot(); }
+
+
+  // ---------- 管理員校正（圖譜的「校正」模式）：拖框、改大小、拖引線端點、換構造、新增／刪除，存到雲端給所有人用 ----------
+  var ED = { key: null, marks: [], sel: -1, tool: null, dirty: false, drag: null }, ED_OPTS = null;
+  function edInit(v) { var key = R.fig + '|' + R.view; if (ED.key !== key) ED = { key: key, marks: JSON.parse(JSON.stringify(v.marks)), sel: -1, tool: null, dirty: false, drag: null }; }
+  function edPct(e) { var r = $('#plate').getBoundingClientRect(); return [Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)), Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100))]; }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function unitLabel(k) { return U[k] ? U[k].zh + '｜' + U[k].en : ''; }
+  function edDraw() {
+    var plate = $('#plate'), ov = $('#ov'); if (!plate) return;
+    $$('.ed', plate).forEach(function (n) { n.remove(); });
+    ov.textContent = '';
+    plate.classList.add('editing'); plate.classList.toggle('ed-cross', !!ED.tool);
+    ED.marks.forEach(function (m, i) {
+      var on = i === ED.sel, b = document.createElement('div');
+      b.className = 'ed ed-box' + (on ? ' on' : '') + (U[m.u] ? '' : ' nou'); b.dataset.ei = i;
+      b.style.cssText = 'left:' + m.box[0] + '%;top:' + m.box[1] + '%;width:' + m.box[2] + '%;height:' + m.box[3] + '%';
+      b.innerHTML = '<span class="ed-name">' + esc(U[m.u] ? U[m.u].zh : '未指定') + '</span>' + (on ? '<i class="ed-h" data-eh="' + i + '"></i>' : '');
+      plate.appendChild(b);
+      if (m.at) {
+        var a = document.createElement('div'); a.className = 'ed ed-at' + (on ? ' on' : ''); a.dataset.ea = i;
+        a.style.cssText = 'left:' + m.at[0] + '%;top:' + m.at[1] + '%'; plate.appendChild(a);
+        ov.appendChild(svgEl('line', { x1: m.box[0] + m.box[2] / 2, y1: m.box[1] + m.box[3] / 2, x2: m.at[0], y2: m.at[1], stroke: on ? 'var(--carmine)' : 'var(--teal)', 'stroke-width': on ? 2 : 1, 'vector-effect': 'non-scaling-stroke' }));
+      }
+    });
+  }
+  function edPanel() {
+    var ins = $('#ins'), m = ED.marks[ED.sel], v = atlasView(), fixed = window.HubFix && HubFix.has(ED.key);
+    document.body.classList.add('has-sel');
+    if (!ED_OPTS) ED_OPTS = Object.keys(U).filter(function (k) { return !U[k].generic; }).map(function (k) { return '<option value="' + esc(unitLabel(k)) + '"></option>'; }).join('');
+    ins.innerHTML = '<div class="ed-panel"><h2>校正標籤位置</h2><p class="muted">' + esc(v.label) + '　' + ED.marks.length + ' 個標籤' +
+      (ED.dirty ? '　<b style="color:var(--carmine)">有未儲存的修改</b>' : (fixed ? '　目前是校正後的版本' : '')) + '</p>' +
+      '<div class="ed-row"><button class="btn ghost" data-ed="add" aria-pressed="' + (ED.tool === 'add') + '">＋ 新增標籤</button></div>' +
+      (m ? '<div class="ed-sel"><label>這個框是<input class="field" id="edUnit" list="edUnits" autocomplete="off" placeholder="輸入中文或英文名稱" value="' + esc(unitLabel(m.u)) + '"></label>' +
+        '<div class="ed-row"><button class="btn ghost" data-ed="at" aria-pressed="' + (ED.tool === 'at') + '">' + (m.at ? '重設引線端點' : '加上引線端點') + '</button>' + (m.at ? '<button class="btn ghost" data-ed="noat">移除端點</button>' : '') + '<button class="btn ghost" data-ed="del">刪除這個標籤</button></div>' +
+        '<p class="muted" style="font-size:13px;margin:0">拖曳框移動、拖右下角圓點改大小、拖白色圓點改引線端點；方向鍵微調（Shift 加大），Delete 刪除。</p></div>'
+        : '<p class="muted" style="margin:0">' + (ED.tool === 'add' ? '在圖上拖出新框的範圍。' : '點一個框來修改，或按「新增標籤」在圖上拖出新框。') + '</p>') +
+      '<div class="ed-row"><button class="btn" data-ed="save"' + (ED.dirty ? '' : ' disabled') + '>儲存到雲端</button><button class="btn ghost" data-ed="undo"' + (ED.dirty ? '' : ' disabled') + '>放棄修改</button>' + (fixed ? '<button class="btn ghost" data-ed="reset">還原原始標籤</button>' : '') + '</div>' +
+      '<datalist id="edUnits">' + ED_OPTS + '</datalist></div>';
+  }
+  function edChange() { ED.dirty = true; edDraw(); edPanel(); }
+  function edAction(a) {
+    var m = ED.marks[ED.sel];
+    if (a === 'add') ED.tool = ED.tool === 'add' ? null : 'add';
+    else if (a === 'at' && m) ED.tool = ED.tool === 'at' ? null : 'at';
+    else if (a === 'noat' && m) { m.at = null; ED.dirty = true; }
+    else if (a === 'del' && m) { ED.marks.splice(ED.sel, 1); ED.sel = -1; ED.dirty = true; }
+    else if (a === 'save') {
+      if (ED.marks.some(function (x) { return !U[x.u]; })) { toast('還有框沒指定是哪個構造'); return; }
+      HubFix.save(ED.key, ED.marks); ED.dirty = false; ED.key = null; renderAtlas(); return;
+    } else if (a === 'undo') { ED.key = null; renderAtlas(); return; }
+    else if (a === 'reset') { if (!confirm('還原成原始標籤？雲端上這張圖的校正會被刪除。')) return; HubFix.save(ED.key, null); ED.key = null; renderAtlas(); return; }
+    edDraw(); edPanel();
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (mode !== 'edit' || R.page !== 'atlas') return;
+    var plate = e.target.closest && e.target.closest('#plate'); if (!plate) return;
+    e.preventDefault();
+    var p = edPct(e), h = e.target.closest('[data-eh]'), a = e.target.closest('[data-ea]'), b = e.target.closest('[data-ei]');
+    if (ED.tool === 'at' && ED.marks[ED.sel]) { ED.marks[ED.sel].at = [r2(p[0]), r2(p[1])]; ED.tool = null; edChange(); return; }
+    if (ED.tool === 'add') { ED.marks.push({ u: '', box: [r2(p[0]), r2(p[1]), 0, 0], at: null }); ED.sel = ED.marks.length - 1; ED.drag = { kind: 'new', i: ED.sel, p: p }; }
+    else if (h) ED.drag = { kind: 'size', i: +h.dataset.eh, p: p, box: ED.marks[+h.dataset.eh].box.slice() };
+    else if (a) { ED.sel = +a.dataset.ea; ED.drag = { kind: 'at', i: ED.sel }; }
+    else if (b) { ED.sel = +b.dataset.ei; ED.drag = { kind: 'move', i: ED.sel, p: p, box: ED.marks[ED.sel].box.slice() }; }
+    else ED.sel = -1;
+    try { plate.setPointerCapture(e.pointerId); } catch (x) {}
+    edDraw(); edPanel();
+  });
+  document.addEventListener('pointermove', function (e) {
+    var d = ED.drag; if (!d || mode !== 'edit') return;
+    var p = edPct(e), m = ED.marks[d.i]; if (!m) return;
+    if (d.kind === 'move') m.box = [r2(Math.max(0, Math.min(100 - d.box[2], d.box[0] + p[0] - d.p[0]))), r2(Math.max(0, Math.min(100 - d.box[3], d.box[1] + p[1] - d.p[1]))), d.box[2], d.box[3]];
+    else if (d.kind === 'size') m.box = [d.box[0], d.box[1], r2(Math.max(0.8, d.box[2] + p[0] - d.p[0])), r2(Math.max(0.8, d.box[3] + p[1] - d.p[1]))];
+    else if (d.kind === 'new') m.box = [r2(Math.min(p[0], d.p[0])), r2(Math.min(p[1], d.p[1])), r2(Math.abs(p[0] - d.p[0])), r2(Math.abs(p[1] - d.p[1]))];
+    else if (d.kind === 'at') m.at = [r2(p[0]), r2(p[1])];
+    d.moved = true; ED.dirty = true; edDraw();
+  });
+  document.addEventListener('pointerup', function () {
+    var d = ED.drag; if (!d) return; ED.drag = null;
+    if (d.kind === 'new') { var m = ED.marks[d.i]; ED.tool = null; if (m.box[2] < 0.8 || m.box[3] < 0.8) { ED.marks.splice(d.i, 1); ED.sel = -1; } }
+    edDraw(); edPanel();
+    if (d.kind === 'new' && ED.sel >= 0) { var inp = $('#edUnit'); if (inp) inp.focus(); }
+  });
+
   // ---------- review (FSRS over units, on the figure) ----------
   var RV = { cur: null, flipped: false, only: null, n: 0, gap: {} }, pendingDrill = null;
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -816,7 +994,7 @@
     else if (pendingDrill) { RV.only = pendingDrill; RV.cur = pendingDrill; RV.flipped = false; pendingDrill = null; }
     $('#railBtn').hidden = ['atlas', 'unit', 'map'].indexOf(R.page) < 0;
     renderNav();
-    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, map: renderMap, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables })[R.page]();
+    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, map: renderMap, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot })[R.page]();
     if (R.page !== 'atlas') $('#work').scrollTop = 0;
     syncInert();
   }
@@ -844,7 +1022,8 @@
       selectUnit(k === R.unit && mode === 'explore' && !el.classList.contains('at') ? null : k);
       return;
     }
-    if ((el = t.closest('[data-mode]'))) { mode = el.dataset.mode; revealed = {}; if (mode === 'cover') R.unit = null; renderAtlas(); setHashSilently('atlas/' + R.fig + '/' + R.view); return; }
+    if ((el = t.closest('[data-ed]'))) { edAction(el.dataset.ed); return; }
+    if ((el = t.closest('[data-mode]'))) { if (mode === 'edit' && ED.dirty && el.dataset.mode !== 'edit' && !confirm('有未儲存的校正，確定離開？')) return; if (el.dataset.mode === 'edit') ED.key = null; mode = el.dataset.mode; revealed = {}; if (mode === 'cover') R.unit = null; renderAtlas(); setHashSilently('atlas/' + R.fig + '/' + R.view); return; }
     if ((el = t.closest('#rail [data-unit]'))) { selectUnit(el.dataset.unit); document.body.classList.remove('rail-open'); return; }
     if ((el = t.closest('#ins [data-facet]'))) { facet = +el.dataset.facet; renderInspector(); return; }
     if ((el = t.closest('#ins .rel[data-unit]'))) { selectRelated(el.dataset.unit); return; }
@@ -864,18 +1043,39 @@
     if (t.closest('[data-flip]')) { RV.flipped = true; renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
     if ((el = t.closest('[data-z]'))) { zoomBtn(el.dataset.z); return; }
+    if ((el = t.closest('[data-sp-type]'))) { var ty = el.dataset.spType; SP.type = ty === 'fill' ? 'fill' : 'mc'; SP.opt = ty === 'mc6' ? 6 : 4; SP.opts = null; SP.a = null; SP.tries = 0; renderSpot(); return; }
+    if ((el = t.closest('[data-sp-scope]'))) { SP.scope = el.dataset.spScope; spotBuild(); renderSpot(); return; }
+    if ((el = t.closest('[data-sp-order]'))) { SP.order = el.dataset.spOrder; spotBuild(); renderSpot(); return; }
+    if ((el = t.closest('[data-sp-grp]'))) { SP.grp = el.dataset.spGrp; spotBuild(); renderSpot(); return; }
+    if ((el = t.closest('[data-sp-opt]'))) { spotAnswer(null, el.dataset.spOpt); return; }
+    if (t.closest('[data-sp-send]')) { spotAnswer($('#spIn').value); return; }
+    if (t.closest('[data-sp-hint]')) { SP.hint = true; renderSpot(); return; }
+    if (t.closest('[data-sp-go]')) { spotNext(); return; }
+    if (t.closest('[data-sp-again]')) { spotBuild(); renderSpot(); return; }
+    if (t.closest('[data-sp-next]')) { var ks = $$('#spView option').map(function (o) { return o.value; }); SP.view = ks[(ks.indexOf(SP.view) + 1) % ks.length]; spotBuild(); renderSpot(); return; }
     if ((el = t.closest('#qimg'))) { openZoom(el); return; }
     if (t.closest('#railBtn')) { document.body.classList.toggle('rail-open'); return; }
     if (document.body.classList.contains('rail-open') && !t.closest('#rail')) document.body.classList.remove('rail-open');
     if (t.closest('#setBtn')) { openSettings(); return; }
   });
   document.addEventListener('change', function (e) {
+    if (e.target.id === 'edUnit') { var hit = Object.keys(U).filter(function (k) { return unitLabel(k) === e.target.value || U[k].zh === e.target.value.trim() || U[k].en.toLowerCase() === e.target.value.trim().toLowerCase(); })[0]; if (hit && ED.marks[ED.sel]) { ED.marks[ED.sel].u = hit; edChange(); } else toast('找不到這個構造，請從清單選'); return; }
+    if (e.target.id === 'spView') { SP.view = e.target.value; spotBuild(); renderSpot(); return; }
     if (e.target.id === 'npd') { Store.mem.prefs.newPerDay = +e.target.value; Store.save(); RV.cur = null; renderReview(); }
   });
   document.addEventListener('keydown', function (e) {
+    if (e.target.id === 'spIn') { if (e.key === 'Enter') { e.preventDefault(); spotAnswer(e.target.value); } else if (e.key === 'Tab' && !SP.hint) { e.preventDefault(); SP.hint = true; var tv = e.target.value; renderSpot(); $('#spIn').value = tv; } return; }
     if (e.target.closest && e.target.closest('input,textarea,select')) { if (e.key === 'Enter' && e.target.id === 'clozeIn') answerQuiz('cloze'); return; }
     if ($('dialog[open]')) return;
     var key = e.key;
+    if (R.page === 'atlas' && mode === 'edit') {
+      var em = ED.marks[ED.sel]; if (!em) return;
+      var st = e.shiftKey ? 1 : 0.2, mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[key];
+      if (mv) { e.preventDefault(); em.box[0] = r2(Math.max(0, em.box[0] + mv[0])); em.box[1] = r2(Math.max(0, em.box[1] + mv[1])); edChange(); }
+      else if (key === 'Delete' || key === 'Backspace') { e.preventDefault(); edAction('del'); }
+      else if (key === 'Escape') { ED.sel = -1; ED.tool = null; edDraw(); edPanel(); }
+      return;
+    }
     if (R.page === 'atlas') {
       var v = atlasView(), seen = {}, order = [];
       v.marks.forEach(function (m) { if (!seen[m.u]) { seen[m.u] = 1; order.push(m.u); } });
@@ -891,6 +1091,10 @@
       else if ((key === '1' || key === '2') && a && a.ok == null) selfGrade(key === '1');
       else if ((key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) || key === 'j') { Q.i = Math.min(Q.list.length - 1, Q.i + 1); renderQuiz(); }
       else if (key === 'k') { Q.i = Math.max(0, Q.i - 1); renderQuiz(); }
+    } else if (R.page === 'spot') {
+      var sit = SP.list[SP.i];
+      if (sit && !SP.a && SP.type === 'mc' && SP.opts && /^[1-6]$/.test(key) && SP.opts[+key - 1]) spotAnswer(null, SP.opts[+key - 1]);
+      else if (key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) spotNext();
     } else if (R.page === 'review') {
       if (key === ' ' && !RV.flipped && RV.cur) { e.preventDefault(); RV.flipped = true; renderReview(); }
       else if (/^[1-4]$/.test(key) && RV.flipped) rate(+key);
