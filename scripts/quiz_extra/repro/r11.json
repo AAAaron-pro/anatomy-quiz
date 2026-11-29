@@ -1,0 +1,126 @@
+[
+ {
+  "id": "q_ai_cl_101",
+  "type": "mc",
+  "q": "講義 Male p.69（公犬腹腔與腹股溝區腹面觀）的圖例 b 寫作 Prox. mesorchium（近端睪丸繫膜）。圖上的字母 b 標在哪一段？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_tract_and_pelvis",
+  "view": "dog_abd_ing_p69",
+  "showImage": false,
+  "opts": [
+   "陰囊內：睪丸與副睪之間、把兩者連在一起的那一小段繫膜",
+   "腹腔內：沿背側腹壁從腰區往尾側一路延伸到鞘膜環的那條腹膜褶，睪丸動、靜脈就走在裡面",
+   "骨盆入口：膀胱背面、左右輸精管末段之間連著的那片腹膜褶",
+   "陰囊內：把副睪尾連到鞘膜與精索筋膜上的那條短韌帶"
+  ],
+  "ans": 1,
+  "explain": "正解 B。講義 p.69 是公犬腹腔的腹面觀，字母 b 標在腹腔內：睪丸動、靜脈從腰區沿背側腹壁往尾側走向鞘膜環（圖例 4 Vaginal ring）的那一段旁邊；圖例原文是 Prox. mesorchium [vascular fold]，就是包著睪丸血管的那片腹膜褶在腹腔裡的部分（proximal 指靠近起始端、體壁的那一端）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.179：睪丸動脈在腰區中段由主動脈分出，睪丸動、靜脈與睪丸神經叢走在一片叫睪丸繫膜（mesorchium）的腹膜褶裡，這片褶可以一路追到鞘膜環；p.154：進入精索後，這片褶和壁層、臟層鞘膜相連，繼續包著睪丸的血管神經。A 錯：睪丸與副睪之間那一小段漿膜褶在陰囊內，不含睪丸的主要血管，教科書常把它和近端的血管褶分開，稱為遠端睪丸繫膜（distal mesorchium）；圖例特別寫 Prox.，就是要和這一段區分，p.69 的字母 b 也不在陰囊內。C 錯：膀胱背面連著左右輸精管末段的腹膜褶是圖例 d（Plica genitalis，生殖褶），圖上的 d 標在兩條輸精管之間。D 錯：把副睪尾連到鞘膜與精索筋膜上的是圖例 k（Lig. of tail of epididymis，副睪尾韌帶；Guide p.154），它在陰囊內，是胎兒期睪丸引帶尾段的殘跡（Guide p.156），由結締組織構成，不是包著血管的腹膜褶。出處：Male p.69；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.154、p.156、p.179。",
+  "units": [
+   "proximal-mesorchium",
+   "mesorchium",
+   "vaginal-ring"
+  ]
+ },
+ {
+  "id": "q_ai_cl_102",
+  "type": "mc",
+  "q": "講義 Male p.56 公犬陰囊橫切面（Evans & de Lahunta Fig. 4-7C）右半邊標出 Internal spermatic fascia（內精索筋膜）。從這一層往內，要依序經過哪些構造，才會碰到圖左半邊標的輸精管與睪丸的血管神經束？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_testes_cryptorchidism",
+  "view": "dog_scrot_xsec_p56",
+  "showImage": false,
+  "opts": [
+   "不經過其他層：這層筋膜本身就直接包住輸精管與血管神經束，把它們綁成一束",
+   "只經過臟層鞘膜；壁層鞘膜在這層筋膜的外側，和提睪肌貼在一起",
+   "先經過壁層鞘膜，再穿過鞘膜腔，最後是臟層鞘膜；輸精管與血管神經束各自被臟層鞘膜包住",
+   "先經過提睪肌，再經過精索外筋膜，最後才是壁層鞘膜"
+  ],
+  "ans": 2,
+  "explain": "正解 C。Male p.56 橫切面（= Guide Fig. 4-7C）右半邊的標籤由外而內是 Skin and dartos → External spermatic fascia → Internal spermatic fascia → Parietal vaginal tunic → Vaginal cavity → Visceral vaginal tunic → Tunica albuginea；左上方的 Cremaster（提睪肌）只占一部分圓周，夾在精索外筋膜與內精索筋膜之間。所以內精索筋膜位在壁層鞘膜的外面，往內依序是壁層鞘膜、鞘膜腔（潛在腔隙），才到臟層鞘膜；左半邊標的 Ductus deferens and deferential artery and vein 與 Blood vessels, nerves, and lymphatics 都在鞘膜腔內側，各自掛在臟層鞘膜摺成的小褶裡。講義 p.7 第 7 項也寫臟層鞘膜是 covering structures in spermatic cord；Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.154：臟層鞘膜緊貼睪丸與副睪並包住輸精管，睪丸的血管神經則由一片和壁層、臟層鞘膜相連的腹膜褶覆蓋。A 錯：內精索筋膜和輸精管、血管之間隔著整個鞘膜（兩層鞘膜加中間的鞘膜腔），它不直接包住精索內容物。B 錯：層次顛倒，壁層鞘膜在內精索筋膜的內側，不在外側。D 錯：提睪肌與精索外筋膜都在內精索筋膜的外面，往內走不會經過它們。出處：Male p.7、p.56；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.152（Fig. 4-5）、p.153（Fig. 4-7）、p.154。",
+  "units": [
+   "internal-spermatic-fascia",
+   "parietal-vaginal-tunic",
+   "visceral-vaginal-tunic"
+  ]
+ },
+ {
+  "id": "q_ai_cl_103",
+  "type": "cloze",
+  "q": "講義 Male p.56（Evans & de Lahunta Fig. 4-7）有兩處標出同一個構造：右睪丸外側面觀（A）的引線從上方伸進副睪體與睪丸之間的縫隙；陰囊橫切面（C）的引線則指到副睪與睪丸之間、開口朝外側（背離陰囊中隔那一側）的一道窄縫。這個構造的英文名稱為 ______。（提示：2 個英文字，10＋5 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_testes_cryptorchidism",
+  "view": "dog_scrot_xsec_p56",
+  "showImage": false,
+  "clozeAns": "testicular bursa",
+  "clozeAccept": [
+   "testicular bursa",
+   "Testicular bursa",
+   "bursa testicularis",
+   "epididymal sinus",
+   "sinus of epididymis",
+   "sinus epididymidis"
+  ],
+  "explain": "答案 testicular bursa（睪丸囊；NAV 寫作 bursa testicularis，人體解剖稱 sinus of epididymis／副睪竇）。Male p.56 = Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. Fig. 4-7：A 圖（右睪丸外側面觀）Testicular bursa 的引線從上方伸進副睪體與睪丸之間；C 圖（陰囊橫切面）左上同名標籤指到副睪與睪丸之間那道白色窄縫，縫壁是藍線畫的臟層鞘膜，縫口朝外側、通到鞘膜腔。也就是說，臟層鞘膜包住睪丸與副睪時（Guide p.154：臟層鞘膜緊貼睪丸與副睪），在兩者之間往內凹進去，形成這個狹縫狀的側隙；它是鞘膜腔的一部分，不是另一個獨立的囊。易混淆：不要和陰囊（scrotum，皮膚與肉膜形成的囊）、整個鞘膜腔（vaginal cavity，壁層與臟層鞘膜之間的腔隙）或睪丸白膜（tunica albuginea）混為一談。出處：Male p.56；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.153（Fig. 4-7）、p.154。",
+  "units": [
+   "testicular-bursa",
+   "visceral-vaginal-tunic",
+   "vaginal-cavity"
+  ]
+ },
+ {
+  "id": "q_ai_cl_104",
+  "type": "mc",
+  "q": "講義 Male p.56（Evans & de Lahunta Fig. 4-7）畫了公犬右睪丸外側面觀（A）、左睪丸內側面觀（B）與陰囊橫切面（C）。輸精管連同伴行的輸精管動、靜脈，在陰囊內位於睪丸與副睪的哪一側？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_testes_cryptorchidism",
+  "view": "dog_scrot_xsec_p56",
+  "showImage": false,
+  "opts": [
+   "內側：由睪丸尾端的副睪尾發出後，沿睪丸往頭側走，位在副睪的內側、靠陰囊中隔那一面",
+   "外側：由副睪尾發出後繞到睪丸外側面，和副睪體並排往頭側走",
+   "腹側：沿睪丸的腹側游離緣（陰囊底那一側）往頭側走，到睪丸頭端再轉入精索",
+   "中央：穿入睪丸實質，沿睪丸縱隔往頭側走，從睪丸頭端穿出後才進入精索"
+  ],
+  "ans": 0,
+  "explain": "正解 A。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.154：輸精管起自睪丸尾端的副睪尾，經過睪丸往頭側走，位在副睪的內側（passes cranially over the testis medial to the epididymis）；同頁也寫副睪多位在睪丸的外側面，而不是背緣。講義 p.56 三張圖一致：A 外側面觀只標出副睪頭、體、尾，看不到輸精管；B 內側面觀才標出 Ductus deferens，沿睪丸內側往頭側走；C 橫切面的 Ductus deferens and deferential artery and vein 位在靠陰囊中隔的那一側，輸精管動、靜脈緊貼輸精管一起走。B 錯：外側面是副睪所在的一面，外側面觀看不到輸精管。C 錯：睪丸腹側游離緣沒有輸精管走行；輸精管和副睪尾相接的地方在睪丸尾端，接著就往頭側沿內側走。D 錯：睪丸縱隔裡是睪丸網，精子由睪丸網經輸出小管進入副睪頭、走完副睪才到輸精管，輸精管不穿過睪丸實質。出處：Male p.56；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.153（Fig. 4-7）、p.154。",
+  "units": [
+   "ductus-deferens-and-artery-and-vein-of-ductus-deferens",
+   "ductus-deferens",
+   "epididymis"
+  ]
+ },
+ {
+  "id": "q_ai_cl_105",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框遮住了一個標籤（講義 Male p.77 公犬陰莖近半段的血管鑄型）。順著它的引線，找到它指的那一小段細血管；這段血管連接的是下列哪兩條動脈？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_root_vasc_p77",
+  "showImage": true,
+  "target": "anastomosis-of-deep-artery-of-penis-and-artery-of-bulb",
+  "scope": "next-year",
+  "opts": [
+   "陰莖背動脈與陰莖深動脈",
+   "左、右兩側的陰莖深動脈",
+   "球動脈與腹側會陰動脈",
+   "陰莖深動脈與球動脈"
+  ],
+  "ans": 3,
+  "explain": "正解 D。深色框是圖左下的兩行標籤 Anastomosis of deep artery of penis and artery of bulb（陰莖深動脈與球動脈的吻合），引線往右上指到陰莖近半段的中段：陰莖球（Bulbus penis，左邊粉色、分葉狀的那一大團）和陰莖海綿體（Corpus cavernosum penis，右側有縱紋的那一條）之間，一小段橫跨兩者之間溝槽的細紅色血管。陰莖海綿體由陰莖深動脈供應、陰莖球由球動脈供應（Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.186、p.193；本圖即同書 p.192 Fig. 4-49），這段血管就把這兩條動脈連起來。A 錯：陰莖背動、靜脈（Dorsal artery and vein of penis）是沿陰莖海綿體背面（圖的右緣）並行的那一對粗大紅、藍血管，引線指的這段細血管不在那裡。B 錯：引線指的血管位在同一側的陰莖球與陰莖海綿體之間，沒有跨過中線去連另一側的陰莖海綿體。C 錯：腹側會陰動、靜脈（Ventral perineal artery and vein）在圖左上方，往會陰走，離陰莖球與陰莖海綿體之間的溝槽很遠。本題屬血管單元；講義 Male p.1 註明脈管學是下學年內容，這裡只考圖上指認。出處：Male p.77；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、p.192（Fig. 4-49）、p.193。",
+  "units": [
+   "anastomosis-of-deep-artery-of-penis-and-artery-of-bulb",
+   "deep-artery-of-penis",
+   "artery-of-bulb"
+  ]
+ }
+]
