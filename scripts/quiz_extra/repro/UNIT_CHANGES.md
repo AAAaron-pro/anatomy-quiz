@@ -131,3 +131,12 @@
 | 6 | preputial-diverticulum | 屬包皮黏膜向背側外翻形成的囊狀憩室，內壁為移行上皮，富含黏液分泌腺。 | 屬包皮腔背側壁向外突出的囊狀憩室，經開口與包皮腔相通。 | 講義沒寫，只依教科書 |
 | 6 | urethral-sinus | 屬陰莖遠端龜頭區黏膜下層的囊狀擴張，內襯移行上皮，外圍為海綿體結締組織與龜頭窩壁… | 屬龜頭窩向背側延伸的盲囊，與龜頭窩相通，周圍為龜頭的海綿組織。 | 講義沒寫，只依教科書 |
 | 6 | penile-suspensory-ligament | 公馬陰莖懸韌帶斷裂會導致勃起時陰莖異常腹屈、交配困難 | 陰莖懸韌帶把陰莖近端固定在坐骨弓下方；臨床意義講義未述 | 講義沒寫，只依教科書 |
+
+## 校正模式待辦（只能用管理員校正調整框，組裝層只能刪框）
+
+| 輪 | 圖 | 要做的事 |
+|---|---|---|
+| 5 | m_stallion_glands／dorsal（Male p.41） | 兩個「Round ligament」是膀胱圓韌帶，已刪錯配的子宮圓韌帶框；要的話在校正模式新增兩框指到 round-ligament-of-urinary-bladder（該單元目前沒有內容） |
+| 5 | m_stallion_glands／erect、dorsal | outer-layer 框蓋到內層標籤的「Prepuce」字；median-umbilical-ligament 框蓋到「Ureter」——縮窄 |
+| 6 | m_stallion_penis／penis_xsec_p42 | 已刪誤配的陰莖海綿體框；把海綿體小柱的框往上擴成約 [75.8, 53, 13.4, 7.1]，蓋住兩行「海綿體／小柱」 |
+| 6 | m_stallion_penis／flaccid_p43 | urethral-sinus 框寬改 8.4，不然「sinus」最後的 s 會露出來 |
