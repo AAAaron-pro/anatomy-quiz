@@ -132,6 +132,78 @@
     3.3
    ],
    "why": "OCR 把兩行的中文標籤「海綿體小柱」拆開，上一行「海綿體」誤配成陰莖海綿體；這個框屬於 trabecula-of-corpus-cavernosum-penis（r06 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "penis",
+   "box": [
+    91.1,
+    0,
+    5.1,
+    4.5
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），OCR 把同頁橫切面圖的標籤誤配到這張裁切圖（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    90.4,
+    6,
+    7.3,
+    6.2
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有陰莖海綿體標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "os-penis",
+   "box": [
+    91.1,
+    28.2,
+    7.8,
+    5.8
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有陰莖骨標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "urethra",
+   "box": [
+    96.4,
+    57.9,
+    3.6,
+    5.4
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有尿道標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    96.4,
+    64.8,
+    3.6,
+    6.2
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有陰莖海綿體標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_draw_p68",
+   "u": "scrotum",
+   "box": [
+    5,
+    77.9,
+    5.4,
+    2.6
+   ],
+   "why": "空白處的重複框（像素全白），scrotum 字樣已有正確的框 [5.7,83.8,5.4,2.6]（r08 審查）"
   }
  ]
 }

@@ -121,6 +121,35 @@
 | 7 | urethral-groove-of-os-penis | ["n","無：公牛無陰莖骨，故無此構造"],["y","具尿道溝，但骨體極微小… | ["y","公犬：陰莖骨基部與骨體腹面有尿道溝，從三面圍住尿道與尿道海綿體"],["y","具尿道溝，但骨體極微小退化"… | 詳見 r07.review.md | 講義有寫（超範圍：不屬於該輪題目的單元）|
 | 7 | pars-longa-glandis | "sp":[["n","無：公牛無陰莖骨與龜頭長部"],["y","有：公犬具明… | "sp":[["n","公牛：龜頭沒有龜頭球與龜頭長部之分"],["n","公羊：龜頭沒有龜頭球與龜頭長部之分"],["… | 詳見 r07.review.md | 講義有寫（超範圍：不屬於該輪題目的單元）|
 | 7 | uterine-ostium-and-uterine-papilla | 物種欄 6 格整排錯位（第 1 格寫犬、第 2 格寫貓…） | 依 app 的物種順序（牛、羊、豬、馬、犬、貓）重排，內容不變 | 程式稽核發現（tests/quiz_extra.test.mjs 物種欄檢查） | 不涉內容（超範圍：不屬於該輪題目的單元）|
+| 8 | superficial-veins-of-glans-penis | 位於龜頭皮下，為陰莖背靜脈淺支（superficial branch of do… | 龜頭淺靜脈是從公犬龜頭背面、靠近包皮穹窿處離開龜頭的幾條靜脈（講義 Male p.76 上圖 Superficial v… | 詳見 r08.review.md | 講義有寫 |
+| 8 | superficial-veins-of-glans-penis | 引流龜頭皮膚與淺層結締組織的靜脈血，經陰莖背靜脈淺支回流至內陰部靜脈。 | 把龜頭的靜脈血經包皮帶往頭側，接到從腹股溝淺環穿出的外陰部靜脈（Male p.72）；和沿陰莖背面回流到內陰部靜脈的陰莖… | 詳見 r08.review.md | 講義有寫 |
+| 8 | superficial-veins-of-glans-penis | ["past","講義 p.72-76 強調陰莖背靜脈淺支與深支分離，龜頭區域淺… | ["mix","易混淆：龜頭淺靜脈從龜頭背面離開、經包皮接外陰部靜脈；龜頭深靜脈在龜頭長部裡，往近端流入龜頭球（Male… | 詳見 r08.review.md | 講義有寫 |
+| 8 | deep-branch-of-dorsal-artery-of-penis | 陰莖背動脈深支為陰莖背動脈終末分支之一，位於陰莖背側中線，沿陰莖體背溝走行，深陷… | 陰莖背動脈沿陰莖體背面走到龜頭球近端才分支；深支是其中往深部走的一支，到包圍尿道的尿道海綿體，再沿著它往遠側進入龜頭長部… | 詳見 r08.review.md | 講義有寫 |
+| 8 | deep-branch-of-dorsal-artery-of-penis | 屬彈性型動脈，管壁較厚，直徑約 1–2 mm，直接貫入海綿體白膜供應陰莖海綿體深… | 供應尿道海綿體與龜頭長部；在龜頭球遠側與陰莖球動脈吻合（Male p.76 圖 A：Anastomosis of dee… | 詳見 r08.review.md | 講義有寫 |
+| 8 | deep-branch-of-dorsal-artery-of-penis | ["past","陰莖背動脈三終末支：深支（供海綿體）、淺支（供包皮）、包皮支（… | ["mix","陰莖背動脈在龜頭球近端分出深支（到尿道海綿體與龜頭長部）、淺支（沿龜頭球表面）與包皮支（到包皮）；深支不… | 詳見 r08.review.md | 講義有寫 |
+| 8 | superficial-branch-of-dorsal-artery-of-penis | 陰莖背動脈淺支為陰莖背動脈終末分支之一，走行於陰莖背側皮下組織，向頭側分布至包皮… | 陰莖背動脈淺支是陰莖背動脈走到龜頭球近端時分出的分支之一，貼著龜頭球表面往遠側走（講義 Male p.75、p.76 上… | 詳見 r08.review.md | 講義有寫 |
+| 8 | superficial-branch-of-dorsal-artery-of-penis | 為陰莖背動脈終末分支之一，另一為深支。 | 為陰莖背動脈在龜頭球近端分出的分支之一，另外還有深支與包皮支（Male p.75）。 | 詳見 r08.review.md | 講義有寫 |
+| 8 | superficial-branch-of-dorsal-artery-of-penis | 淺支發出包皮支，與之吻合形成包皮動脈弓。 | 包皮支和淺支一樣直接由陰莖背動脈分出（Male p.75 標為 Preputial branch of dorsal a… | 詳見 r08.review.md | 講義有寫 |
+| 8 | preputial-wall | ["平滑肌收縮","包皮壁","縮短並向後牽拉","使包皮口縮小、包皮游離部回縮… | ["包皮肌（皮膚肌延續的橫紋肌）收縮","包皮壁","被往頭側拉","陰莖伸出、勃起消退後，把包皮拉回蓋住龜頭"] | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | preputial-wall | 保護陰莖與尿道外口免受外傷、乾燥與汙染，並透過平滑肌收縮輔助交配時陰莖伸出與回縮… | 保護弛緩時收在包皮腔內的龜頭與尿道外口；包皮肌（橫紋肌）平時撐住包皮頭側端，交配後把包皮拉回蓋住龜頭。 | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | preputial-wall | ["y","公犬：包皮壁內層具豐富平滑肌，與龜頭球膨大協同作用"] | ["y","公犬：包皮壁內面的上皮到包皮底部（穹窿）折返，成為龜頭表面的被覆；牽動包皮的包皮肌是皮膚肌延續的橫紋肌"] | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | pars-longa-glandis | ["球海綿體肌（Bulbospongiosus muscle）收縮","龜頭長部… | ["龜頭長部的靜脈血","龜頭深靜脈","穿過龜頭長部與龜頭球之間的結締組織層","流入龜頭球（Male p.76 上圖… | 詳見 r08.review.md | 講義有寫 |
+| 8 | pars-longa-glandis | ["bulbospongiosus-muscle","功能","收縮擠壓尿道海綿… | ["deep-veins-of-glans-penis","流向","龜頭深靜脈在龜頭長部裡，把靜脈血往近端送進龜頭球（… | 詳見 r08.review.md | 講義有寫 |
+| 8 | pars-longa-glandis | 屬於龜頭（Glans penis）組成部分，由尿道海綿體延續之勃起組織構成。 | 屬於龜頭（Glans penis）的遠端部分，是一團海綿組織，和龜頭球的遠側半段重疊；它和尿道海綿體沒有直接的動脈相通，… | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | fornix-of-prepuce | ["排尿或射精時尿道內壓升高","包皮穹窿","被動通過","尿液或精液經穹窿流… | ["包皮內面的上皮","包皮穹窿","在此折返","延續成龜頭表面的被覆（Male p.57 813A 包皮底部）"] | 詳見 r08.review.md | 講義有寫 |
+| 8 | fornix-of-prepuce | ["external-urethral-ostium","流向","尿液/精液經… | ["external-urethral-ostium","空間","弛緩時尿道外口在龜頭尖端、靠近包皮口，包皮穹窿則在包… | 詳見 r08.review.md | 講義有寫 |
+| 8 | fornix-of-prepuce | ["superficial-veins-of-glans-penis","空間"… | ["superficial-veins-of-glans-penis","空間","龜頭淺靜脈在包皮穹窿附近從龜頭背面離… | 詳見 r08.review.md | 講義有寫 |
+| 8 | os-penis | ["corpus-cavernosum-penis","空間","海綿體包覆陰莖… | ["corpus-cavernosum-penis","空間","左右陰莖海綿體往遠側止於陰莖骨基部，陰莖骨就是它們融合… | 詳見 r08.review.md | 講義有寫 |
+| 8 | external-pudendal-artery-and-vein | ["股動脈","外陰部動脈","分出內側支","供應陰囊、包皮、會陰皮膚等外生殖… | ["股深動脈的陰部腹壁幹","外陰部動脈","分出後由腹股溝淺環穿出","延續為尾側腹壁淺動脈，公犬供應包皮；另有小支到… | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | external-pudendal-artery-and-vein | 前者為股動脈分支（淺層、體壁） | 前者起自股深動脈的陰部腹壁幹（淺層、體壁） | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | external-pudendal-artery-and-vein | 外陰部動脈為股動脈淺層分支，供應皮膚、包皮 | 外陰部動脈起自股深動脈的陰部腹壁幹，供應皮膚、包皮 | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | preputial-branch-of-dorsal-artery-of-penis | 為包皮主要動脈供血來源之一，與淺外陰動脈包皮支形成吻合。 | 是公犬包皮兩個動脈來源之一；另一個是外陰部動脈延續的尾側腹壁淺動脈。 | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | preputial-branch-of-dorsal-artery-of-penis | ["mix","易混淆：包皮支為背動脈分支，非淺外陰動脈直接分支，但兩者於包皮形… | ["mix","易混淆：包皮支是陰莖背動脈（來自內陰部動脈）在龜頭球近端分出的分支；包皮的另一個來源是外陰部動脈（來自股… | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | preputial-branch-of-dorsal-artery-of-penis | 淺外陰動脈包皮支與背動脈包皮支於包皮形成吻合網 | 外陰部動脈（經尾側腹壁淺動脈）與陰莖背動脈包皮支都分布到包皮 | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | dorsal-artery-and-vein-of-penis | 動脈自內陰部動脈經陰莖動脈分出；靜脈回流至內陰部靜脈，並與陰莖深靜脈、陰莖球靜脈… | 動脈自內陰部動脈經陰莖動脈分出，沿陰莖背面走到龜頭球近端，分出包皮支、淺支與深支；靜脈回流至內陰部靜脈。講義 p.75 … | 詳見 r08.review.md | 講義有寫 |
+| 8 | dorsal-artery-and-vein-of-penis | 背靜脈經深靜脈與球靜脈共同幹回流內陰部靜脈 | 背靜脈回流內陰部靜脈，不屬於陰莖深靜脈與陰莖球靜脈的共同幹（Male p.75） | 詳見 r08.review.md | 講義有寫 |
+| 8 | dorsal-artery-and-vein-of-penis | 靜脈側與深靜脈、球靜脈共同幹相通，屬低壓回流系統 | 左右陰莖背靜脈在骨盆聯合處匯成共同幹，外圍有坐骨尿道肌的纖維環，肌肉收縮可限制回流、幫助維持勃起 | 詳見 r08.review.md | 講義沒寫，只依教科書 |
+| 8 | corpus-spongiosum-penis | 尿道海綿體位於腹側單一，陰莖海綿體位於背側成對，兩者由陰莖中膈分隔 | 尿道海綿體位於腹側單一，陰莖海綿體位於背側成對；陰莖中膈分隔的是左右兩條陰莖海綿體，尿道海綿體則躺在兩條陰莖海綿體腹面的… | 詳見 r08.review.md | 講義有寫 |
 
 ## 待使用者決定（教科書與講義原文衝突，單元先不改）
 
@@ -130,6 +159,7 @@
 | 4 | pelvic-urethra（題目 q_ai_cl_032） | Male p.33：Urethralis — Form from the smooth muscle of urinary bladder | Fletcher（UMN）、Dyce：尿道肌是包圍骨盆部尿道的橫紋肌，受陰部神經支配；cards.json c_gen_male_muscles_4 也寫橫紋肌 | 單元與題目都不寫肌肉類型；既有 q_ai_gen_male_muscles_4 系列寫橫紋肌，待決定 |
 | 5 | outer-layer-of-prepuce／inner-layer-of-prepuce | Male p.43：outer／inner layer 指包皮的兩層摺疊（外褶、內褶） | NAV／Dyce：lamina externa（皮膚）／lamina interna（內襯）；r04 已套用的包皮膜修正用的是後者 | 未改；考慮在單元名稱後加註「外褶／內褶」 |
 | 5 | elongated-ligament-of-the-tail-of-epididymis | Male p.22 把它畫在「正常睪丸」圖 | AAEP 2015、Pozor 2016：韌帶過長是助長精索扭轉的變異 | 單元未寫成異常 |
+| 8 | pars-libera-preputii | Male p.57 813A 圖兩個標籤都寫「包皮外葉」 | Guide p.191、Fig. 4-41B：上方那個是包皮內層；「pars libera preputii」不是講義也不是 Guide 用語；單元另有兩者都沒有的「包皮鏡部」 | 未出題、單元未改；框要怎麼改配待你決定（見 r08.review.md） |
 
 ## 建議（未套用）
 
@@ -194,3 +224,33 @@
 | 7 | crus-of-corpus-cavernosum-penis | 內含豐富動靜脈吻合網，為勃起充血核心區 | 內為陰莖海綿體的海綿組織（小柱與血管腔），由陰莖深動脈供血 | 講義沒寫，只依教科書 |
 | 7 | scrotal-raphe | 陰囊縫偏離正中線提示陰囊發育異常或疝氣 | 陰囊縫是體表標記，深面對應陰囊中隔 | 講義沒寫，只依教科書 |
 | 7 | m_dog_ospenis／mating_tie_p58（Male p.58） | scrotum 框太寬、一次蓋住 Bulbus glandis、Vulva、Scrotum 三個標籤：scrotum 縮成 [47.5, 96.6, 9.8, 2.9]，新增 bulbus-glandis [30.0, 93.7, 7.9, 4.6]、vulva [39.6, 96.6, 6.5, 2.9] |
+| 8 | superficial-veins-of-glans-penis | 完成龜頭表淺靜脈回流至內陰部靜脈的路徑 | 經包皮回流到外陰部靜脈（Male p.72） | 講義有寫 |
+| 8 | superficial-veins-of-glans-penis | 龜頭淺靜脈為陰莖背靜脈淺支的終末分支，匯入該主幹 | 龜頭淺靜脈從龜頭背面離開後走進包皮，接外陰部靜脈，不是陰莖背靜脈的分支（Male p.72、p.76） | 講義有寫 |
+| 8 | deep-branch-of-dorsal-artery-of-penis | ["y","公犬：深支明確，穿透白膜供應海綿體及陰莖骨"] | ["y","公犬：陰莖背動脈在龜頭球近端分出深支，沿尿道海綿體往遠側進入龜頭長部"] | 講義有寫 |
+| 8 | deep-branch-of-dorsal-artery-of-penis | 深支穿透白膜直接供應陰莖海綿體深層組織 | 陰莖海綿體由陰莖深動脈供應，深支走的是尿道海綿體與龜頭長部 | 講義有寫 |
+| 8 | deep-branch-of-dorsal-artery-of-penis | 穿透白膜直達海綿體深層，非經由淺層吻合支間接供血 | 往深部走到尿道海綿體，沿它往遠側進入龜頭長部 | 講義沒寫，只依教科書 |
+| 8 | superficial-branch-of-dorsal-artery-of-penis | ["陰莖背動脈淺支","包皮支","吻合","形成包皮動脈弓"] | ["陰莖背動脈","陰莖背動脈淺支","在龜頭球近端分出","沿龜頭球表面往遠側分布"] | 講義沒寫，只依教科書 |
+| 8 | superficial-branch-of-dorsal-artery-of-penis | 與包皮支吻合形成包皮動脈弓，保障包皮血供。 | 和包皮支、深支在龜頭球近端同一處分出。 | 講義沒寫，只依教科書 |
+| 8 | preputial-wall | ["平滑肌舒張","包皮壁","延長並向前滑動","包皮游離部向前覆蓋龜頭與尿道… | ["陰莖勃起伸出","包皮壁","被往尾側推開","包皮穹窿消失，包皮外層貼在陰莖體上"] | 講義沒寫，只依教科書 |
+| 8 | preputial-wall | 包皮壁遠端邊緣形成包皮口，平滑肌收縮控制口徑大小 | 包皮壁遠端邊緣形成包皮口，外層有毛皮膚與內層無毛上皮在此相接 | 講義沒寫，只依教科書 |
+| 8 | pars-longa-glandis | 位於公犬龜頭遠端，為一延長的圓柱狀構造，內部貫穿單一塊陰莖骨（Os penis）… | 位於公犬龜頭遠端，為一延長的海綿組織，和龜頭球的遠側半段重疊後一路延伸到陰莖尖端，部分包住陰莖骨（Os penis）與尿… | 講義有寫 |
+| 8 | fornix-of-prepuce | 內側界於龜頭冠狀溝，外側連接包皮固有部 | 是包皮內層折返到龜頭、成為龜頭皮膚的地方；勃起時包皮外層貼到陰莖體上，穹窿隨之消失 | 講義沒寫，只依教科書 |
+| 8 | fornix-of-prepuce | ["preputial-branch","功能","包皮動脈穹窿分支供應穹窿黏膜… | ["preputial-branch","功能","陰莖背動脈包皮支在龜頭球近端分出，分布到包皮"] | 講義沒寫，只依教科書 |
+| 8 | os-penis | ["陰莖勃起時海綿體充血膨大","陰莖骨","提供剛性支撐並維持尿道溝開放","… | ["交配插入（龜頭球還沒充血膨大）","陰莖骨","提供骨性剛性","陰莖不必完全勃起就能插入陰道；插入後龜頭球才在陰道… | 講義沒寫，只依教科書 |
+| 8 | os-penis | 屬骨骼系統之副骨，僅見於食肉目（犬、貓等），反芻動物與馬、豬均無此構造。 | 屬骨骼系統之副骨（異位骨）；家畜中只有食肉目（犬、貓）有，反芻動物與馬、豬均無此構造。 | 講義沒寫，只依教科書 |
+| 8 | external-pudendal-artery-and-vein | ["y","外陰部動脈明顯，自股動脈發出供應陰囊、包皮"],["y","外陰部動… | ["y","公犬：外陰部動脈起自股深動脈的陰部腹壁幹，由腹股溝淺環穿出，延續支供應包皮"],["y","外陰部動脈明顯，… | 講義沒寫，只依教科書 |
+| 8 | preputial-branch-of-dorsal-artery-of-penis | 陰莖背動脈包皮支為陰莖背動脈之分支，走行於包皮內層與外層之間，供應包皮之血液。 | 陰莖背動脈包皮支是陰莖背動脈走到龜頭球近端時分出、往包皮走的分支（講義 Male p.75、p.76 圖 A），供應包皮… | 講義有寫 |
+| 8 | preputial-branch-of-dorsal-artery-of-penis | 回流至陰莖背靜脈或淺外陰靜脈 | 回流至陰莖背靜脈或外陰部靜脈 | 講義沒寫，只依教科書 |
+| 8 | dorsal-artery-and-vein-of-penis | ["陰莖背動脈","龜頭淺靜脈","動靜脈吻合","參與龜頭充血與勃起調節"] | ["陰莖背動脈","包皮支、淺支、深支","在龜頭球近端分支","分別供應包皮、龜頭球表面、尿道海綿體與龜頭長部"] | 講義沒寫，只依教科書 |
+| 8 | artery-of-bulb | 供應陰莖球及尿道球腺血液，維持勃起組織充血與生殖道分泌功能。 | 供應陰莖球，並延續供應尿道海綿體與陰莖部尿道（公犬沒有尿道球腺）；在龜頭球遠側與陰莖背動脈深支吻合。 | 講義沒寫，只依教科書 |
+| 8 | bulbus-glandis | ["pars-longa-glandis","空間","龜頭球遠端連續龜頭長部，… | ["pars-longa-glandis","流向","龜頭長部和龜頭球遠側半段重疊，中間隔著結締組織層；龜頭長部的靜脈… | 講義沒寫，只依教科書 |
+| 8 | preputial-orifice | ["past","公犬包皮口平時緊貼龜頭長部，導尿需克服括約肌阻力"] | ["clin","公犬導尿前要先把包皮往尾側推退、露出龜頭尖端的尿道外口（Male p.68）"] | 講義沒寫，只依教科書 |
+| 8 | deep-veins-of-glans-penis | 龜頭深靜脈位於龜頭深部，伴隨陰莖深動脈走行，負責引流龜頭海綿體組織的靜脈血。 | 龜頭深靜脈在龜頭長部裡，把龜頭長部的靜脈血往近端送進龜頭球（講義 Male p.76 上圖 Deep veins of … | 講義有寫 |
+| 8 | deep-veins-of-glans-penis | 屬於陰莖深部靜脈系統，最終匯入陰莖深靜脈與陰莖球靜脈共同幹。 | 它和陰莖根的陰莖深靜脈不是同一套；陰莖深靜脈與陰莖球靜脈的共同幹在坐骨弓附近（Male p.75）。 | 講義有寫 |
+| 8 | deep-veins-of-glans-penis | 伴隨陰莖深動脈走行，構成深部血管束一部分 | 位在龜頭長部裡，和陰莖背動脈深支一起往遠側走 | 講義有寫 |
+| 8 | artery-of-the-bulbus-glandis | "en":"artery of the bulbus glandis" | "en":"artery of the bulb of penis" | 講義有寫 |
+| 8 | artery-of-the-bulbus-glandis | 為陰莖球（bulbus glandis）及尿道海綿體腹側部提供主要動脈血供，支撐… | 供應陰莖根的陰莖球（bulbus penis），並延續供應尿道海綿體；在龜頭球遠側與陰莖背動脈深支吻合（Male p.7… | 講義有寫 |
+| 8 | artery-of-the-bulbus-glandis | "sp":[["n","無：公牛無龜頭球，無交配鎖定"],["n","無：公羊無… | "sp":[["y","公牛：有陰莖球動脈"],["y","公羊：有陰莖球動脈"],["y","公豬：有陰莖球動脈"],… | 講義有寫 |
+| 8 | deep-branch-of-dorsal-artery-of-penis-to-corpus-spongiosum-penis-around-urethra | "zh":"陰莖背動脈深支至圍繞尿道之陰莖海綿體海綿部" | "zh":"陰莖背動脈深支／圍繞尿道的尿道海綿體（OCR 合併的兩個標籤）" | 講義有寫 |
+| 8 | medial-iliac-lymph-node | "zh":"內髂淋巴結" | "zh":"內側髂淋巴結" | 講義沒寫，只依教科書 |
+| 8 | m_dog_ospenis／prepuce_sag_p57、m_dog_pelvic_penile_vasculature_muscles／dog_gl_vasc_p76、dog_bg_vasc_a_p76 | 縮 bulbus-glandis 框並新增包皮穹窿框；把合併成一個單元的兩個標籤拆開；p.76 跨多個標籤的框——座標見 r08.review.md「校正模式待辦」 |

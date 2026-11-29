@@ -1,0 +1,191 @@
+[
+  {
+    "id": "q_ai_cl_071",
+    "type": "mc",
+    "q": "講義 Male p.57 公犬陰莖與包皮矢狀圖（813A，弛緩狀態）中，中文標為「包皮壁」的那片包皮，面向包皮腔的一面有一層上皮內襯。沿著這層內襯往深處（尾側）走，到了包皮腔最深處那一圈凹陷（圖上在對側標為「包皮底部」）之後，它會怎樣延續？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_ospenis",
+    "view": "prepuce_sag_p57",
+    "showImage": false,
+    "opts": [
+      "在該處形成封閉盲端，直接附著在腹壁肌肉上，與陰莖表面不相連",
+      "在該處折返，延續成陰莖前端（龜頭）表面的被覆",
+      "在該處穿入龜頭球深部，延續成尿道內面的黏膜",
+      "繼續往尾側包住整段陰莖體，一直到坐骨弓才與陰莖相連"
+    ],
+    "ans": 1,
+    "explain": "正解 B。813A 圖上，包皮腔的內襯（點狀線）往尾側走到最深處（包皮穹窿，fornix of prepuce；圖上在背側那一面標為「包皮底部」，腹側「包皮壁」這一面的內襯在同一圈穹窿轉折）時轉一個彎，接到陰莖前端的表面，再往遠側一路蓋到龜頭尖端；包皮腔因此是由同一片上皮圍成、只在包皮口對外開放的腔。Evans & de Lahunta《Guide to the Dissection of the Dog》（以下稱 Miller's Guide）8th ed. 書頁 p.191 也寫：包皮最深處的穹窿，內層折返到龜頭上，成為龜頭的皮膚（skin of the glans）；弛緩時龜頭整個收在包皮內。(A) 錯：圖上的內襯在包皮底部是轉折接到陰莖，不是盲端，也不附著在腹壁肌肉上。(C) 錯：尿道黏膜是從尿道外口往內延續，與包皮內襯無關；包皮內襯只蓋在龜頭外表。(D) 錯：813A 的包皮底部就在龜頭球旁邊，弛緩時包皮不會往後包住陰莖體，更不會到坐骨弓。出處：Male p.57（813A）；Miller's Guide 8th ed. p.191。",
+    "units": ["preputial-wall", "fornix-of-prepuce", "glans-penis"]
+  },
+  {
+    "id": "q_ai_cl_072",
+    "type": "mc",
+    "q": "實習時要讓公犬露出龜頭、找到尿道外口（可對照講義 Male p.68 的照片與繪圖）。下列哪一種操作與所見正確？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_ospenis",
+    "view": "prepuce_draw_p68",
+    "showImage": false,
+    "opts": [
+      "把包皮往尾側（陰囊方向）推退，龜頭由包皮口伸出；尿道外口在龜頭最前端",
+      "把包皮往頭側（臍的方向）拉，龜頭由包皮口伸出；尿道外口在龜頭最前端",
+      "把包皮往尾側（陰囊方向）推退，龜頭由包皮口伸出；尿道外口就是包皮口本身",
+      "把包皮往頭側（臍的方向）拉，包皮口向外翻開；尿道外口開在包皮內面、靠近包皮口邊緣"
+    ],
+    "ans": 0,
+    "explain": "正解 A。p.68 左圖（腹面觀）中 preputial orifice 在包皮最頭側的一端，往尾側依序是包皮（Prepuce, skin）、陰莖體與陰囊；右圖用手指把包皮往尾側推退，龜頭便從包皮口露出，External urethral orifice 標在露出的龜頭最前端。弛緩時龜頭整個收在包皮內（Miller's Guide 8th ed. p.191），所以要把包皮往後推、讓龜頭從包皮口出來。(B) 錯：把包皮往頭側拉只會把龜頭包得更深。(C) 錯：p.57 的 813A 矢狀圖把「外尿道口」標在包皮腔內的陰莖尖端、「包皮開口」標在包皮最前緣，兩者是不同的開口；尿液由尿道外口先流進包皮腔，再由包皮口排出。(D) 錯：包皮口不會因往前拉而外翻，尿道外口也不在包皮上，而是在龜頭尖端。出處：Male p.57（813A）、p.68；Miller's Guide（Evans & de Lahunta, Guide to the Dissection of the Dog, 8th ed.）p.191。",
+    "units": ["preputial-orifice", "external-urethral-ostium", "glans-penis"]
+  },
+  {
+    "id": "q_ai_cl_073",
+    "type": "mc",
+    "q": "公犬交配分為第一階段（First stage coitus，約 1–2 分鐘）與轉身臀對臀後的第二階段鎖結（5–45 分鐘）（講義 Male p.58）。關於陰莖骨（講義 p.57、p.78）在公犬交配中的角色，下列何者正確？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_ospenis",
+    "view": "os_isolated_p57",
+    "showImage": false,
+    "opts": [
+      "交配時陰莖骨會隨周圍勃起組織充血而變粗，卡在母犬陰道內形成鎖結",
+      "陰莖縮肌收縮時牽動陰莖骨，把龜頭往前推出包皮口",
+      "提供骨性支架，讓陰莖在龜頭球還沒充血膨大前就有足夠硬度進入陰道；進入後龜頭球才膨大",
+      "射精時陰莖骨向腹側擠壓溝內的尿道，把精液擠出尿道外口"
+    ],
+    "ans": 2,
+    "explain": "正解 C。講義 p.57、p.78 的圖顯示陰莖骨是一根幾乎整段位在龜頭內的硬骨。公犬的龜頭球（bulbus glandis）要在進入陰道後才大量充血膨大，靠它把陰莖留在陰道內形成鎖結（Miller's Guide 8th ed. p.194：bulbus glandis is largely responsible for retaining the penis within the vagina；美國伊利諾大學 ANSC 207 犬生殖課程頁也寫龜頭球是進到母犬生殖道內之後才膨大、造成鎖結）；在這之前陰莖還沒完全勃起，進入陰道所需的硬度主要靠陰莖骨（Sharir et al. 2011, J Struct Biol 175:451–456，PubMed 21708270：犬陰莖骨最可能的功能是讓陰莖變硬以利插入）。單元內容也寫陰莖骨「提供陰莖骨性剛性以利交配插入」。(A) 錯：骨頭不會充血變粗；造成鎖結的是龜頭球。(B) 錯：陰莖縮肌收縮是把陰莖拉回包皮（2021 考古題 Q6），不是往前推。(D) 錯：陰莖骨不會移動去擠壓尿道；尿道躺在骨的腹面溝內，三面被骨包住而受到保護（Miller's Guide p.194）；射精時負責擠壓尿道的是包在陰莖根部的球海綿體肌。出處：Male p.57、p.58、p.78；Miller's Guide 8th ed. p.194；Sharir et al. 2011（PubMed 21708270）。",
+    "units": ["os-penis", "bulbus-glandis", "glans-penis"]
+  },
+  {
+    "id": "q_ai_cl_074",
+    "type": "mc",
+    "q": "講義 Male p.76 上圖是公犬龜頭的縱切（龜頭長部已切開，比例尺 1 cm），可以看到龜頭長部裡有幾條靜脈往近端走。依這張圖與 Miller 解剖指引，龜頭長部的靜脈血離開龜頭長部後，第一個流入的是哪裡？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_gl_vasc_p76",
+    "showImage": false,
+    "opts": [
+      "陰莖背靜脈（Dorsal vein of penis）",
+      "陰莖深靜脈（Deep vein of penis）",
+      "陰莖海綿體（Corpus cavernosum penis）",
+      "龜頭球（Bulbus glandis）"
+    ],
+    "ans": 3,
+    "explain": "正解 D。p.76 上圖中，幾條靜脈從切開的龜頭長部（Pars longa glandis (cut)）走出，接到龜頭球的遠端；p.75（Miller's Guide 圖 4-48）也在龜頭球遠端尖處畫出這條靜脈被切斷的一小段。Miller's Guide 8th ed. p.194 原文：龜頭長部與龜頭球之間隔著一層結締組織，venous channels drain the pars longa glandis into the bulbus glandis through this layer。(A) 錯：陰莖背靜脈走在陰莖體背面，從龜頭球近端往骨盆方向回流（p.76 下方圖 A、B 可見它接在龜頭球近端），不直接接收龜頭長部的靜脈。(B) 錯：陰莖深靜脈在陰莖根部，引流陰莖海綿體腳（p.72 Deep vein of penis、p.75 Deep vein and artery of penis），離龜頭很遠。(C) 錯：陰莖海綿體往遠側止於陰莖骨基部（Miller's Guide p.193–194），不接受龜頭長部的靜脈。出處：Male p.72、p.75、p.76；Miller's Guide 8th ed. p.193–194。",
+    "units": ["pars-longa-glandis", "bulbus-glandis"]
+  },
+  {
+    "id": "q_ai_cl_075",
+    "type": "cloze",
+    "q": "公犬的龜頭分成前後兩部分：近端那一部分在交配時大量充血膨大，造成鎖結；遠端那一部分與近端部分的遠側半段互相重疊，一直延伸到陰莖尖端，並部分包住陰莖骨與尿道（講義 Male p.78 縱切圖與 E 切面）。遠端這一部分的拉丁名稱為 ______。（提示：3 個字，4＋5＋7 個字母）",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_ospenis",
+    "view": "penis_planes_ae_p78",
+    "showImage": false,
+    "clozeAns": "pars longa glandis",
+    "clozeAccept": ["pars longa glandis", "Pars longa glandis", "pars longa glandis penis", "pars longa", "long part of the glans", "long part of glans"],
+    "explain": "答案：pars longa glandis（龜頭長部）。Miller's Guide 8th ed. p.194：公犬龜頭由近端的 bulbus glandis（龜頭球）與遠端、較長的 pars longa glandis 組成；pars longa glandis 是海綿組織，與龜頭球的遠側半段重疊，延伸到陰莖遠端，部分包住陰莖骨與尿道。講義 p.78 縱切圖把 Pars longa glandis 標在龜頭球遠側、陰莖骨上方，E 切面可見它圍在陰莖骨外面；p.57 縱切圖（805）把龜頭遠側這一段中文標為「龜頭前端」。易混淆：題幹前半描述的近端部分是龜頭球，不是答案。出處：Male p.57、p.78；Miller's Guide 8th ed. p.194。",
+    "units": ["pars-longa-glandis", "bulbus-glandis", "os-penis"]
+  },
+  {
+    "id": "q_ai_cl_076",
+    "type": "cloze",
+    "q": "講義 Male p.76 上圖（公犬龜頭縱切）中，有幾條靜脈在龜頭球所在段的龜頭背面、靠近包皮穹窿（Fornix of prepuce）處離開龜頭；p.75 的圖在同一位置只畫出被切斷的一小段。這些靜脈的英文名稱為 ______。（提示：4 個英文字，11＋5＋2＋5 個字母）",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_gl_vasc_p76",
+    "showImage": false,
+    "clozeAns": "superficial veins of glans",
+    "clozeAccept": ["superficial veins of glans", "Superficial veins of glans", "superficial vein of glans", "superficial veins of the glans", "superficial vein of the glans", "superficial veins of glans penis", "superficial vein of glans penis", "superficial veins of the glans penis"],
+    "explain": "答案：superficial veins of glans（龜頭淺靜脈）。p.76 上圖把離開龜頭背面、往包皮穹窿方向走的幾條靜脈標為 Superficial veins of glans；p.75（Miller's Guide 圖 4-48）在龜頭球背面畫出一段被切斷的 Superficial vein of glans。p.72（Miller's Guide 圖 4-40）可以看到這條靜脈接著沿包皮往前走，再往上接到從腹股溝穿出的外陰部靜脈。易混淆：Deep veins of glans（龜頭深靜脈）在切開的龜頭長部裡面（p.76 上圖右側），不從龜頭背面離開，位置與走向都不同。出處：Male p.72、p.75、p.76；Miller's Guide 8th ed. 圖 4-40、4-48。",
+    "units": ["superficial-veins-of-glans-penis", "bulbus-glandis", "fornix-of-prepuce"]
+  },
+  {
+    "id": "q_ai_cl_077",
+    "type": "sa",
+    "q": "公犬的包皮有兩個不同來源的動脈供血（可對照講義 Male p.72 與 p.75 的血管圖）。請說明：(1) 從骨盆內一路分下來的那個來源，是哪一條動脈的哪一個分支、大約在陰莖的哪個位置分出；(2) 從腹壁這一側來的那個來源是哪一條動脈、從哪裡穿出腹壁；(3) 這兩條動脈往上追，各自起自哪一條較大的動脈。",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_ospenis",
+    "view": "vessels",
+    "showImage": false,
+    "keyConcepts": [
+      "Preputial branch of the dorsal artery of the penis（陰莖背動脈包皮支）：陰莖背動脈沿陰莖背面走到龜頭球高度時分出，進入包皮",
+      "External pudendal artery（外陰部動脈）：從腹股溝淺環穿出，延續為尾側腹壁淺動脈（caudal superficial epigastric artery），在公犬供應包皮",
+      "陰莖背動脈來自內陰部動脈（起自髂內動脈）→ 陰莖動脈；外陰部動脈則起自股深動脈分出的陰部腹壁幹（pudendoepigastric trunk）"
+    ],
+    "explain": "⚡ 精簡版：包皮＝陰莖背動脈包皮支（髂內→內陰部→陰莖動脈→陰莖背動脈，龜頭球高度分出）＋外陰部動脈（股深動脈的陰部腹壁幹→穿出腹股溝淺環→尾側腹壁淺動脈）。\n\n完整解析：(1) 骨盆內的來源：內陰部動脈在坐骨直腸窩終止為腹側會陰動脈、尿道動脈與陰莖動脈；陰莖動脈在坐骨弓高度分成球動脈、陰莖深動脈與陰莖背動脈（Miller's Guide 8th ed. p.186；講義 p.71 骨盆動脈圖）。陰莖背動脈沿陰莖背面走到龜頭球高度後分支，送分支到包皮與龜頭長部（Miller's Guide p.186、p.194）；講義 p.72、p.75 都把往包皮走的那一支標為 Preputial branch of dorsal artery。(2) 腹壁這一側的來源：外陰部動脈從腹股溝淺環穿出（p.72 標為 External pudendal artery and vein），它的延續支尾側腹壁淺動脈在公犬供應包皮（Miller's Guide p.149、p.151）；p.72 圖上可見它的分支往下進入包皮靠頭側的部分。(3) 起源：內陰部動脈是髂內動脈的分支（講義 p.71）；外陰部動脈起自股深動脈分出的陰部腹壁幹（Miller's Guide p.149），屬於體壁與後肢這一套血管，和骨盆內的內陰部動脈系統不同。出處：Male p.71、p.72、p.75；Miller's Guide 8th ed. p.149、p.151、p.186、p.194。",
+    "units": ["preputial-branch-of-dorsal-artery-of-penis", "external-pudendal-artery-and-vein", "dorsal-artery-and-vein-of-penis"]
+  },
+  {
+    "id": "q_ai_cl_078",
+    "type": "mc",
+    "q": "講義 Male p.76 下方圖 A 是公犬龜頭球側面的動脈。圖的右下方標出陰莖背動脈深支（Deep branch）與另一條動脈的吻合。這條動脈是哪一條？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_bg_vasc_a_p76",
+    "showImage": false,
+    "opts": [
+      "尿道動脈（Urethral artery）",
+      "陰莖球動脈（Artery of the bulb of penis）",
+      "陰莖深動脈（Deep artery of penis）",
+      "腹側會陰動脈（Ventral perineal artery）"
+    ],
+    "ans": 1,
+    "explain": "正解 B。p.76 圖 A 右下方的標籤是 Anastomosis of deep branch and artery of bulbus penis：陰莖背動脈深支沿著包圍尿道的尿道海綿體（圖上標 Corpus spongiosum）往遠側走，在龜頭球遠側與陰莖球動脈（artery of the bulb of penis，圖上寫 artery of bulbus penis）吻合。Miller's Guide 8th ed. p.186：陰莖球動脈在陰莖球內分支，並延續供應尿道海綿體與陰莖部尿道（講義 p.77 陰莖根斷面也可見 Artery of bulb 走在尿道海綿體裡）；p.194：陰莖背動脈到龜頭後供應包皮、尿道海綿體與龜頭長部。兩條動脈都分布到尿道海綿體，所以在這裡相接。(A) 錯：尿道動脈是內陰部動脈在骨盆內的分支，走向骨盆部尿道（p.72 Urethral artery and vein），不到龜頭。(C) 錯：陰莖深動脈在坐骨弓處從陰莖腳進入陰莖海綿體（Miller's Guide p.186）；講義 p.77 標的是「陰莖深動脈與球動脈」在陰莖根部的吻合，和本題龜頭處的吻合是兩回事。(D) 錯：腹側會陰動脈往尾側分布到會陰與陰囊皮膚（Miller's Guide p.186），不進入陰莖。出處：Male p.72、p.76、p.77；Miller's Guide 8th ed. p.186、p.194。",
+    "units": ["deep-branch-of-dorsal-artery-of-penis", "artery-of-bulb", "corpus-spongiosum-penis"]
+  },
+  {
+    "id": "q_ai_cl_079",
+    "type": "mc",
+    "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.75 公犬離體陰莖血管圖；提示：順著深色框的引線，看它指到的血管在龜頭球的哪個位置、往哪裡走）",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_iso_vasc_p75",
+    "showImage": true,
+    "target": "superficial-branch-of-dorsal-artery-of-penis",
+    "opts": [
+      "陰莖背動、靜脈（Dorsal artery and vein of penis）",
+      "陰莖背動脈深支（Deep branch of dorsal artery）",
+      "背動脈迴旋支（Circumflex branch of dorsal artery）",
+      "陰莖背動脈淺支（Superficial branch of dorsal artery）"
+    ],
+    "ans": 3,
+    "explain": "正解 D。深色框的引線往右上指到一條貼著龜頭球（黃綠色那團）表面、沿圖中龜頭球下緣往遠側走的細動脈，這是陰莖背動脈淺支（Superficial branch of dorsal artery）。陰莖背動脈沿陰莖背面走到龜頭球近端才分支：淺支貼著龜頭球表面走；深支（B）往深部走到包圍尿道的尿道海綿體，再沿著它往遠側進入龜頭長部，所以圖上有兩個深支標籤，一個在龜頭球近端腹側、一個在龜頭長部裡。p.76 下方圖 A 也可以看到淺支（Superficial branch）從龜頭球近端繞上龜頭球表面。(A) 錯：陰莖背動、靜脈的引線指在陰莖體背面、還沒分支的主幹。(C) 錯：迴旋支的引線指在陰莖體近段、繞在陰莖海綿體上的分支，離龜頭球很遠。出處：Male p.75（Miller's Guide 8th ed. 圖 4-48）、p.76 圖 A。",
+    "units": ["superficial-branch-of-dorsal-artery-of-penis", "deep-branch-of-dorsal-artery-of-penis", "bulbus-glandis"]
+  },
+  {
+    "id": "q_ai_cl_080",
+    "type": "mc",
+    "q": "公犬包皮的淋巴管，第一站注入下列哪一組淋巴結？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_ospenis",
+    "view": "vessels",
+    "showImage": false,
+    "opts": [
+      "淺腹股溝淋巴結（Superficial inguinal lymph node）",
+      "內側髂淋巴結（Medial iliac lymph node）",
+      "薦淋巴結（Sacral lymph node）",
+      "膕淋巴結（Popliteal lymph node）"
+    ],
+    "ans": 0,
+    "explain": "正解 A。Miller's Guide 8th ed. p.149：淺腹股溝淋巴結位在尾側腹壁淺血管旁、外陰部血管分出處的頭側，它的輸入淋巴管收集乳房、包皮、陰囊，以及臍以後腹壁的淋巴；輸出淋巴管再穿過腹股溝管，到腰下區（sublumbar region）的淋巴結。講義 p.72（Miller's Guide 圖 4-40）畫出這組淋巴結（Superficial inguinal lymph node），就在外陰部動、靜脈分支到包皮的路徑旁。(B) 錯：內側髂淋巴結屬腰下區的淋巴結，接收淺腹股溝淋巴結的輸出淋巴，是第二站，不是第一站。(C) 錯：薦淋巴結收集骨盆壁與骨盆內構造的淋巴，不收包皮的。(D) 錯：膕淋巴結在膝的後方，收集後肢遠段的淋巴。出處：Male p.72；Miller's Guide 8th ed. p.149。",
+    "units": ["prepuce", "superficial-inguinal-lymph-node", "preputial-wall"]
+  }
+]
