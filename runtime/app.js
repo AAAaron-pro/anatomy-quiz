@@ -198,6 +198,7 @@
     try { p = decodeURIComponent(raw).split('/'); } catch (e) { p = raw.split('/'); }
     var page = p[0] || 'home';
     if (['home', 'atlas', 'unit', 'map', 'quiz', 'review', 'mistakes'].concat(TABLES.length ? ['tables'] : [], META.spot ? ['spot'] : []).indexOf(page) < 0) page = 'home';
+    if (META.spot && page === 'quiz') page = 'spot'; // 骨骼的測驗就是圖上指認（跑台考），沒有文字題
     R.page = page;
     if (page === 'atlas') {
       R.fig = has(FIGS, p[1]) ? p[1] : (R.fig || FIG_ORDER[0]);
@@ -688,6 +689,7 @@
     }
     SP.i = 0; SP.a = null; SP.tries = 0; SP.hint = false; SP.ok = 0; SP.n = 0;
   }
+  function spotCount() { var n = 0; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { n += spotItems(v, FIGS[fid]).length; }); }); return n; }
   function spotName(k) { return enName(U[k]).replace(/\s*\(.*?\)\s*/g, ' ').trim(); }
   function spotNorm(s) { return String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/^(the|a|an)\s+/, '').replace(/\bbones\b/g, 'bone').replace(/\bmammillary\b/g, 'mamillary').replace(/[^a-z0-9一-鿿]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function lev(a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j; for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
@@ -711,7 +713,7 @@
     var it = SP.list[SP.i], a = SP.a;
     var chip = function (attr, val, cur, label) { return '<button class="chip" ' + attr + '="' + val + '" aria-pressed="' + (cur === val) + '">' + label + '</button>'; };
     var views = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { views.push([fid + '|' + v.id, FIGS[fid].title + '｜' + v.label]); }); });
-    var head = '<div class="work-head"><h1>指認</h1>' +
+    var head = '<div class="work-head"><h1>測驗：圖上指認</h1>' +
       '<div class="filter" style="padding:0">' + chip('data-sp-type', 'fill', SP.type, '填空') + chip('data-sp-type', 'mc4', SP.type === 'mc' && SP.opt === 4 ? 'mc4' : '', '4 選 1') + chip('data-sp-type', 'mc6', SP.type === 'mc' && SP.opt === 6 ? 'mc6' : '', '6 選 1') + '</div>' +
       '<div class="filter" style="padding:0">' + chip('data-sp-scope', 'rand', SP.scope, '隨機出題') + chip('data-sp-scope', 'sheet', SP.scope, '整張圖') + '</div>' +
       (SP.scope === 'sheet'
@@ -950,7 +952,7 @@
       (qs.length ? '<div class="list">' + qs.map(function (id) {
         var q = QUIZ.filter(function (x) { return x.id === id; })[0];
         return '<div class="item"><div><h3 style="font:500 15px var(--f-body)">' + esc(q.q.slice(0, 90)) + '</h3></div><div class="acts"><button class="btn" data-redo="' + id + '">重做</button></div><p>錯 ' + Store.mem.qwrong[id].n + ' 次</p></div>';
-      }).join('') + '</div>' : '<p class="muted">沒有答錯的題目。</p>') + '</div><div class="work-foot"><a class="btn ghost" href="#quiz">去測驗</a><a class="btn ghost" href="#review">去複習</a></div>';
+      }).join('') + '</div>' : '<p class="muted">沒有答錯的題目。</p>') + '</div><div class="work-foot"><a class="btn ghost" href="#' + (META.spot ? 'spot' : 'quiz') + '">去測驗</a><a class="btn ghost" href="#review">去複習</a></div>';
   }
 
   // ---------- home ----------
@@ -971,7 +973,7 @@
         return '<a class="item" style="text-decoration:none;color:inherit;padding:8px 12px" href="#atlas/' + br.figs[0] + '"><div><h3 style="font:600 15px var(--f-body)">' + esc(br.label) + '</h3></div><span class="mono muted" style="font-size:12px">' + st.done + '/' + st.all + '</span><div class="progress" style="grid-column:1/-1;max-width:none"><i style="width:' + (st.all ? st.done / st.all * 100 : 0) + '%"></i></div></a>';
       }).join('') + '</div></section>';
     }).join('');
-    w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個單元 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + QUIZ.length + ' 題</span></div>' +
+    w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個單元 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotCount() + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span></div>' +
       '<div class="work-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.8fr);align-items:start">' + cols +
       '<div class="explain" style="display:grid;gap:8px;grid-column:1/3;grid-row:2"><b style="font:600 16px var(--f-display)">考古題出現過的構造</b><div class="chiprow">' + Object.keys(U).filter(function (k) { return U[k].exam && U[k].content && !U[k].generic; }).sort(function (a, b) { return U[a].zh.localeCompare(U[b].zh, 'zh-Hant'); }).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + esc(U[k].zh) + '</a>'; }).join('') + '</div></div>' +
       '<section style="display:grid;gap:12px;grid-row:1/3;grid-column:3"><div class="explain" style="display:grid;gap:10px"><b style="font:600 16px var(--f-display)">今天</b><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期複習</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>新單元</span></div><div class="stat"><b>' + studied + '</b><span>已學單元</span></div></div><a class="btn" href="#review">開始複習</a>' + (last ? '<a class="btn ghost" href="#atlas/' + esc(last) + '">回到上次看的圖</a>' : '<a class="btn ghost" href="#atlas/' + (META.startFig || 'm_general_accessory_glands') + '">' + esc(META.startLabel || '從副性腺開始看圖') + '</a>') + '</div>' +

@@ -25,6 +25,8 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 kbd{font:11px var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--panel)}
 @media (hover:none) and (pointer:coarse){kbd{display:none}}
+/* 深色按鈕裡的快捷鍵提示：半透明，不要一塊白底 */
+.btn:not(.ghost) kbd{background:transparent;color:inherit;opacity:.6;border-color:currentColor}
 [hidden]{display:none!important}
 .muted{color:var(--muted)}
 .mono{font-family:var(--f-mono)}

@@ -51,9 +51,9 @@ TEMPLATE = """<!doctype html>
       <a href="#atlas" data-p="atlas">圖譜</a>
       <a href="#unit" data-p="unit">單元</a>
       <a href="#map" data-p="map">關聯圖</a>
-      <a href="#quiz" data-p="quiz">測驗</a>
+      {quiz_link}
       <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
-      <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{spot_link}{tables_link}
+      <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
     </nav>
     <span class="spacer"></span>
     <div class="search" role="search">
@@ -138,6 +138,8 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     if uid == "bone":  # 骨骼跑台考是「實物上標一處、寫名稱」：開指認頁（填空／選擇、整張圖順逆時針巡覽）
         meta["spot"] = True
     apply_fixes(uid, d)
+    if meta.get("spot"):
+        d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
     if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
         meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")
@@ -159,8 +161,8 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     assert missing == 0, f"[{uid}] 有 {missing} 張圖片找不到"
     (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
     link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
-    spot_link = '\n      <a href="#spot" data-p="spot">指認</a>' if meta.get("spot") else ""
-    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, spot_link=spot_link), encoding="utf-8")
+    quiz_link = '<a href="#spot" data-p="spot">測驗</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">測驗</a>'
+    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link), encoding="utf-8")
     total = study_total(d)
     print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
     return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "title": meta["title"]}
