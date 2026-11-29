@@ -409,7 +409,8 @@
     var core = c.sp.map(function (s, i) { return s[0] + '|' + s[1].replace(names[i], '').replace(/^[（(]?(公|母)?(牛|羊|豬|馬|犬|貓)[）)]?/, '').replace(/^(具有|具|有)/, '').trim(); });
     var uniq = core.filter(function (x, i) { return core.indexOf(x) === i; });
     if (uniq.length === 1) return '<p><span class="g ' + c.sp[0][0] + '">' + GLYPH[c.sp[0][0]] + '</span>' + (META.spAllSame || '六個物種都') + (c.sp[0][0] === 'n' ? '沒有' : '有') + '，講義與教科書沒有強調物種差異。</p>';
-    return '<table class="sp"><tbody>' + c.sp.map(function (s, i) { return '<tr><th scope="row">' + names[i] + '</th><td><span class="g ' + s[0] + '">' + GLYPH[s[0]] + '</span>' + esc(s[1].replace(names[i] + '：', '').replace(/^(公|母)?(牛|羊|豬|馬|犬|貓)\s*[：:]\s*/, '')) + '</td></tr>'; }).join('') + '</tbody></table><p class="muted" style="font-size:12px;margin-top:8px">● 有　◐ 小或不明顯　○ 無　– 未明確記載</p>';
+    var legend = '<p class="muted" style="font-size:12.5px;margin:6px 0 0">● 有　◐ 有，但形態不同或較不發達　○ 沒有　– 資料不足</p>';
+    return legend + '<table class="sp"><tbody>' + c.sp.map(function (s, i) { return '<tr><th scope="row">' + names[i] + '</th><td><span class="g ' + s[0] + '">' + GLYPH[s[0]] + '</span>' + esc(s[1].replace(names[i] + '：', '').replace(/^(公|母)?(牛|羊|豬|馬|犬|貓)\s*[：:]\s*/, '')) + '</td></tr>'; }).join('') + '</tbody></table><p class="muted" style="font-size:12px;margin-top:8px">● 有　◐ 小或不明顯　○ 無　– 未明確記載</p>';
   }
   function appearList(k) {
     var vs = unitViews(k);
@@ -692,7 +693,8 @@
   function lev(a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j; for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
   function spotCheck(text, k) { // 回傳 0＝對、正數＝差幾個字母
     var t = spotNorm(text), u = U[k]; if (!t) return 99;
-    var keys = [spotNorm(u.en), spotNorm(u.en.replace(/ (bone|of the \w+|of \w+)$/, '')), spotNorm(u.zh)].filter(Boolean);
+    var alias = (/\(([^)]+)\)/.exec(u.en) || [])[1]; // 括號裡是別名（例如講義用語與 NAV 名稱），兩個都算對
+    var keys = [spotNorm(u.en), spotNorm(u.en.replace(/ (bone|of the \w+|of \w+)$/, '')), spotNorm(alias), spotNorm(u.zh)].filter(Boolean);
     if (keys.indexOf(t) >= 0) return 0;
     var c = keys[0], d = lev(t, c), tol = c.length > 8 ? 2 : (c.length > 4 ? 1 : 0);
     return d <= tol ? 0 : d;

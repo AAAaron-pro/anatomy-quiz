@@ -1,16 +1,84 @@
 {
-  "_說明": "組裝時套用的人工／查核修正層：{單元: [[單元 key 或題目 id, 原文片段, 改成]]}。原文找不到時組裝會失敗，避免修正默默失效。來源：第 2 輪學術查核（2026-11-29）。",
-  "bone": [
-    ["ethmoid-bone", "腹側鼻甲講義標為內鼻甲 II", "中鼻甲源自內鼻甲 II；腹側鼻甲（上頜鼻甲）是另一塊骨，附於上頜骨內面（講義若標為內鼻甲 II 應為筆誤）"],
-    ["maxilla", "臼齒上方有眶下孔", "第三前臼齒（P3）上方有眶下孔"],
-    ["bn_fn_caudal-costal-fovea", "T12、T13有前肋凹但缺後肋凹", "最後三肋只接同號椎骨，T11（常見）到 T13 缺後肋凹"],
-    ["caudal-costal-fovea", "T12、T13有前肋凹但缺後肋凹", "最後三肋只接同號椎骨，T11（常見）到 T13 缺後肋凹"],
-    ["bn_en_maxilla", "臼齒上方有眶下孔", "第三前臼齒（P3）上方有眶下孔"],
-    ["pubic-symphysis", "\"en\":\"symphysis pubis\"", "\"en\":\"pubic symphysis (symphysis pubica)\""]
+ "_說明": "組裝時套用的人工／查核修正層：{單元: [[單元 key 或題目 id, 原文片段, 改成]]}。原文找不到時組裝會失敗，避免修正默默失效。來源：第 2 輪學術查核（2026-11-29）。 2026-11-29 加：物種欄內容寫「有／發達」卻標成 ◐（部分）的改成 ●；儲精囊英文以講義 p28 的 seminal vesicles 為主名、NAV 的 vesicular gland 放括號當別名。",
+ "bone": [
+  [
+   "ethmoid-bone",
+   "腹側鼻甲講義標為內鼻甲 II",
+   "中鼻甲源自內鼻甲 II；腹側鼻甲（上頜鼻甲）是另一塊骨，附於上頜骨內面（講義若標為內鼻甲 II 應為筆誤）"
   ],
-  "neuro": [
-    ["caudal-commissure", "間接（交感性）瞳孔對光反射", "間接（對側）瞳孔對光反射"],
-    ["trapezoid-body", "錐體尾側吻側的一條橫行纖維帶", "橋腦尾側的一條橫行纖維帶，錐體縱向越過其表面"],
-    ["rostral-alar-foramen", "人無翼管", "人沒有獸醫所稱的 alar canal（不同於人體的翼管 pterygoid canal）"]
+  [
+   "maxilla",
+   "臼齒上方有眶下孔",
+   "第三前臼齒（P3）上方有眶下孔"
+  ],
+  [
+   "bn_fn_caudal-costal-fovea",
+   "T12、T13有前肋凹但缺後肋凹",
+   "最後三肋只接同號椎骨，T11（常見）到 T13 缺後肋凹"
+  ],
+  [
+   "caudal-costal-fovea",
+   "T12、T13有前肋凹但缺後肋凹",
+   "最後三肋只接同號椎骨，T11（常見）到 T13 缺後肋凹"
+  ],
+  [
+   "bn_en_maxilla",
+   "臼齒上方有眶下孔",
+   "第三前臼齒（P3）上方有眶下孔"
+  ],
+  [
+   "pubic-symphysis",
+   "\"en\":\"symphysis pubis\"",
+   "\"en\":\"pubic symphysis (symphysis pubica)\""
   ]
+ ],
+ "neuro": [
+  [
+   "caudal-commissure",
+   "間接（交感性）瞳孔對光反射",
+   "間接（對側）瞳孔對光反射"
+  ],
+  [
+   "trapezoid-body",
+   "錐體尾側吻側的一條橫行纖維帶",
+   "橋腦尾側的一條橫行纖維帶，錐體縱向越過其表面"
+  ],
+  [
+   "rostral-alar-foramen",
+   "人無翼管",
+   "人沒有獸醫所稱的 alar canal（不同於人體的翼管 pterygoid canal）"
+  ]
+ ],
+ "repro": [
+  [
+   "retractor-penis-muscle",
+   "[\"s\",\"公豬具發達陰莖縮肌",
+   "[\"y\",\"公豬具發達陰莖縮肌"
+  ],
+  [
+   "bulbus-glandis",
+   "[\"s\",\"有發育極明顯的龜頭球",
+   "[\"y\",\"有發育極明顯的龜頭球"
+  ],
+  [
+   "external-pudendal-artery-and-vein",
+   "[\"s\",\"有：外陰部動脈發達",
+   "[\"y\",\"有：外陰部動脈發達"
+  ],
+  [
+   "cumulus-oophorus-and-oocyte",
+   "[\"s\",\"有：母馬卵丘明顯",
+   "[\"y\",\"有：母馬卵丘明顯"
+  ],
+  [
+   "endometrial-fold",
+   "[\"s\",\"有：母馬子宮內膜具明顯縱向皺襞",
+   "[\"y\",\"有：母馬子宮內膜具明顯縱向皺襞"
+  ],
+  [
+   "vesicular-gland",
+   "\"en\":\"vesicular gland\"",
+   "\"en\":\"seminal vesicles (vesicular gland)\""
+  ]
+ ]
 }
