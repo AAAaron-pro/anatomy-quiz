@@ -315,6 +315,10 @@
 | 19 | genitofemoral-nerve | 位於深腹股溝動脈、靜脈及股外側皮神經內側 | 位於旋髂深動脈、靜脈及股外側皮神經內側 | 詳見 r19.review.md | 講義有寫 |
 | 19 | genitofemoral-nerve | 位於深腹股溝動靜脈及股外側皮神經內側 | 位於旋髂深動靜脈及股外側皮神經內側 | 詳見 r19.review.md | 講義有寫 |
 | 19 | descending-uterine-tube | 輸卵管下行段位於輸卵管峽部與子宮輸卵管接合部（UTJ）之間，管壁平滑肌層極厚、管… | 輸卵管下行段是母犬輸卵管在卵巢囊外側壁內繞過卵巢頭端後、沿卵巢外側面往尾側走，在子宮輸卵管接合部（UTJ）接到子宮角的那… | 詳見 r19.review.md | 講義有寫 |
+| 20 | clitoris | ["external-urethral-ostium","空間","陰蒂位於尿道… | ["external-urethral-ostium","空間","陰蒂位於尿道外口尾側（靠陰門腹側交合）"] | 詳見 r20.review.md | 講義有寫 |
+| 20 | ovarian-artery | ["broad-ligament-of-uterus","空間","卵巢動脈走行… | ["broad-ligament-of-uterus","空間","卵巢動脈走行於闊韌帶的卵巢繫膜（Mesovarium… | 詳見 r20.review.md | 講義有寫：韌帶定義見 Female p.34；分支位置只依教科書 |
+| 20 | ovarian-artery | 卵巢動脈起自腹主動脈腰段（約第 2–4 腰椎高度），向尾側外側走行，穿過懸韌帶進… | 卵巢動脈起自腹主動脈腰段（約第 2–4 腰椎高度），向尾側外側走行，在卵巢內側的卵巢繫膜內分成兩支以上，供應卵巢、卵巢囊… | 詳見 r20.review.md | 講義有寫：韌帶定義見 Female p.34；分支位置只依教科書 |
+| 20 | ovarian-vein | "sp":[["y","左右卵巢靜脈均注入尾腔靜脈"],["y","左右卵巢靜脈… | "sp":[["y","左右卵巢靜脈均注入尾腔靜脈"],["y","左右卵巢靜脈均注入尾腔靜脈"],["y","左右卵巢… | 詳見 r20.review.md | 講義沒寫，只依教科書；同單元自相矛盾 |
 
 ## 待使用者決定（教科書與講義原文衝突，單元先不改）
 
@@ -367,15 +371,6 @@
 | 6 | preputial-diverticulum | 屬包皮黏膜向背側外翻形成的囊狀憩室，內壁為移行上皮，富含黏液分泌腺。 | 屬包皮腔背側壁向外突出的囊狀憩室，經開口與包皮腔相通。 | 講義沒寫，只依教科書 |
 | 6 | urethral-sinus | 屬陰莖遠端龜頭區黏膜下層的囊狀擴張，內襯移行上皮，外圍為海綿體結締組織與龜頭窩壁… | 屬龜頭窩向背側延伸的盲囊，與龜頭窩相通，周圍為龜頭的海綿組織。 | 講義沒寫，只依教科書 |
 | 6 | penile-suspensory-ligament | 公馬陰莖懸韌帶斷裂會導致勃起時陰莖異常腹屈、交配困難 | 陰莖懸韌帶把陰莖近端固定在坐骨弓下方；臨床意義講義未述 | 講義沒寫，只依教科書 |
-
-## 校正模式待辦（只能用管理員校正調整框，組裝層只能刪框）
-
-| 輪 | 圖 | 要做的事 |
-|---|---|---|
-| 5 | m_stallion_glands／dorsal（Male p.41） | 兩個「Round ligament」是膀胱圓韌帶，已刪錯配的子宮圓韌帶框；要的話在校正模式新增兩框指到 round-ligament-of-urinary-bladder（該單元目前沒有內容） |
-| 5 | m_stallion_glands／erect、dorsal | outer-layer 框蓋到內層標籤的「Prepuce」字；median-umbilical-ligament 框蓋到「Ureter」——縮窄 |
-| 6 | m_stallion_penis／penis_xsec_p42 | 已刪誤配的陰莖海綿體框；把海綿體小柱的框往上擴成約 [75.8, 53, 13.4, 7.1]，蓋住兩行「海綿體／小柱」 |
-| 6 | m_stallion_penis／flaccid_p43 | urethral-sinus 框寬改 8.4，不然「sinus」最後的 s 會露出來 |
 | 7 | anastomosis-of-bulbus-glandis-and-corpus-spongiosum-penis | 提供龜頭球與尿道海綿體之間的結構性連續，維持遠端陰莖勃起時的幾何穩定並保護尿道通… | 讓龜頭球與尿道海綿體的血液相通，龜頭球可經此充血膨大。 | 講義有寫 |
 | 7 | anastomosis-of-bulbus-glandis-and-corpus-spongiosum-penis | 白膜纖維交織形成強韌連接，抗張強度高。 | 是兩個勃起組織之間的血管相通，不是纖維連接。 | 講義有寫 |
 | 7 | anastomosis-of-bulbus-glandis-and-corpus-spongiosum-penis | 吻合區由雙側白膜纖維交織而成。 | 吻合處沒有白膜相隔，龜頭球與尿道海綿體的血管在此相通。 | 講義有寫 |
@@ -397,7 +392,6 @@
 | 7 | penile-flexure | 適應骨盆出口狹窄空間，防止陰莖過度伸直損傷組織 | 鎖結期公犬轉身時，陰莖體起始段彎折而不扭轉 | 講義沒寫，只依教科書 |
 | 7 | crus-of-corpus-cavernosum-penis | 內含豐富動靜脈吻合網，為勃起充血核心區 | 內為陰莖海綿體的海綿組織（小柱與血管腔），由陰莖深動脈供血 | 講義沒寫，只依教科書 |
 | 7 | scrotal-raphe | 陰囊縫偏離正中線提示陰囊發育異常或疝氣 | 陰囊縫是體表標記，深面對應陰囊中隔 | 講義沒寫，只依教科書 |
-| 7 | m_dog_ospenis／mating_tie_p58（Male p.58） | scrotum 框太寬、一次蓋住 Bulbus glandis、Vulva、Scrotum 三個標籤：scrotum 縮成 [47.5, 96.6, 9.8, 2.9]，新增 bulbus-glandis [30.0, 93.7, 7.9, 4.6]、vulva [39.6, 96.6, 6.5, 2.9] |
 | 8 | superficial-veins-of-glans-penis | 完成龜頭表淺靜脈回流至內陰部靜脈的路徑 | 經包皮回流到外陰部靜脈（Male p.72） | 講義有寫 |
 | 8 | superficial-veins-of-glans-penis | 龜頭淺靜脈為陰莖背靜脈淺支的終末分支，匯入該主幹 | 龜頭淺靜脈從龜頭背面離開後走進包皮，接外陰部靜脈，不是陰莖背靜脈的分支（Male p.72、p.76） | 講義有寫 |
 | 8 | deep-branch-of-dorsal-artery-of-penis | ["y","公犬：深支明確，穿透白膜供應海綿體及陰莖骨"] | ["y","公犬：陰莖背動脈在龜頭球近端分出深支，沿尿道海綿體往遠側進入龜頭長部"] | 講義有寫 |
@@ -427,7 +421,6 @@
 | 8 | artery-of-the-bulbus-glandis | "sp":[["n","無：公牛無龜頭球，無交配鎖定"],["n","無：公羊無… | "sp":[["y","公牛：有陰莖球動脈"],["y","公羊：有陰莖球動脈"],["y","公豬：有陰莖球動脈"],… | 講義有寫 |
 | 8 | deep-branch-of-dorsal-artery-of-penis-to-corpus-spongiosum-penis-around-urethra | "zh":"陰莖背動脈深支至圍繞尿道之陰莖海綿體海綿部" | "zh":"陰莖背動脈深支／圍繞尿道的尿道海綿體（OCR 合併的兩個標籤）" | 講義有寫 |
 | 8 | medial-iliac-lymph-node | "zh":"內髂淋巴結" | "zh":"內側髂淋巴結" | 講義沒寫，只依教科書 |
-| 8 | m_dog_ospenis／prepuce_sag_p57、m_dog_pelvic_penile_vasculature_muscles／dog_gl_vasc_p76、dog_bg_vasc_a_p76 | 縮 bulbus-glandis 框並新增包皮穹窿框；把合併成一個單元的兩個標籤拆開；p.76 跨多個標籤的框——座標見 r08.review.md「校正模式待辦」 |
 | 9 | perineal-artery-and-vein | ["bulbus-glandis","空間","會陰動脈分支供應會陰肌肉與皮膚"… | ["ventral-perineal-artery","空間","講義 p.71、p.75 把同一條動脈標作 Ventr… | 講義有寫 |
 | 9 | urethral-artery-and-vein | 尿道動脈為內陰部動脈之尿道支直接分出 | 尿道動脈是內陰部動脈在坐骨直腸窩的終末支（不是講義 p.71 下方的 Urethral branch） | 講義有寫 |
 | 9 | internal-pudendal-vein | 深背靜脈 | 陰莖背靜脈 | 講義沒寫，只依教科書 |
@@ -456,7 +449,6 @@
 | 9 | artery-of-penis | 行於會陰部向頭側走行至陰莖根部 | 往尾腹側走到坐骨弓高度（陰莖根部） | 講義沒寫，只依教科書 |
 | 9 | internal-pudendal-artery | 公犬：伴隨陰部神經走行於坐骨直腸窩外側，分出前列腺動脈後續為陰莖動脈。 | 公犬：在薦髂關節高度分出前列腺動脈，再伴隨陰部神經轉入坐骨直腸窩，終止為腹側會陰動脈、尿道動脈與陰莖動脈。 | 講義沒寫，只依教科書 |
 | 9 | common-trunk-of-deep-vein-of-penis-and-vein-of-bulbus-penis | 向尾側引流入內陰部靜脈 | 往近側在坐骨弓附近和陰莖背靜脈會合，成為內陰部靜脈 | 講義有寫 |
-| 9 | m_dog_pelvic_penile_vasculature_muscles／dog_bg_vasc_a_p76 | vein-of-the-penis 框改配 dorsal-artery-and-vein-of-penis 並縮成約 [0.6, 6.3, 16.6, 11.5]；包皮支框放大到約 [19, 1, 14.7, 12.1]；新增 bulbus-glandis 約 [35, 6.7, 13.3, 6.3] |
 | 10 | pubovesical-pouch | ["prostate","空間","公犬前列腺位於陷凹背側膀胱頸後方，充盈時相互… | ["median-ligament-of-urinary-bladder","空間","膀胱正中韌帶從膀胱腹面連到腹底壁… | 講義沒寫，只依教科書 |
 | 10 | plica-genitalis | 公犬導尿管經過生殖褶、精阜進入膀胱頸，觸診前列腺時以精阜為深度參考。 | 公犬導尿管經過前列腺部尿道（精阜所在處）進入膀胱頸；生殖褶在尿道外，導尿管不會經過。 | 講義有寫 |
 | 10 | pararectal-fossa | 經直腸觸診/人工授精時，手指經直腸壁向側方觸及即為直腸旁窩，脂肪厚度影響觸診手感 | 直腸旁窩是直腸背側的腹膜腔延伸，脂肪在腹膜外；會陰疝發生在腹膜外的坐骨直腸窩，兩者不同 | 講義沒寫，只依教科書 |
@@ -486,7 +478,6 @@
 | 14 | ovulated-oocyte | 卵母細胞懸浮於濾泡腔濾液中，透過濾液流動進入輸卵管 | 卵母細胞坐在卵丘上突入濾泡腔，排卵時隨卵丘與濾泡液一同排出、由繖部拾入輸卵管 | 講義沒寫，只依教科書 |
 | 14 | antrum | 卵母細胞連同輻射冠懸浮於濾泡腔頂點側的濾泡液中 | 卵母細胞連同輻射冠坐在卵丘上，突入濾泡腔 | 講義沒寫，只依教科書 |
 | 14 | vesicular-graafian-follicle | 多胎動物，10–20 個濾泡同時成熟，濾泡直徑約 0.5–0.8 公分 | 多胎動物，10–20 個濾泡同時成熟，濾泡直徑約 0.8–1.1 公分 | 講義沒寫，只依教科書 |
-| 14 | f_ovary 系列 p.10 | tunica-albuginea 標記連到公畜白膜單元，應改連 tunica-albuginea-of-ovary（校正模式換構造） |
 | 15 | ostium-of-uterine-tube | 開口極小，繖部幾乎退化 | 開口位於卵巢囊內，繖部明顯 | 講義沒寫，只依教科書 |
 | 15 | secondary-follicle | 葛氏濾泡具大型濾泡腔與完整透明帶 | 葛氏濾泡具大型濾泡腔與卵丘 | 講義沒寫，只依教科書 |
 | 15 | isthmus-of-uterine-tube | 形成精子貯存庫微環境，延長精子存活與獲能 | 形成精子貯存庫微環境，延長精子存活並延緩獲能，排卵前後才釋放 | 講義沒寫，只依教科書 |
@@ -496,7 +487,6 @@
 | 18 | transverse-fold | 母羊：子宮頸短、橫皺襞明顯但較緊密，經頸人工授精困難，常需腹腔鏡或手術授精。 | 母羊：講義未標示橫褶（p.46 只分 CV 與 Ve） | 講義有寫 |
 | 18 | utero-ovarian-ligament | UOL 血管分支與子宮角動脈吻合，供應子宮阜區域 | UOL 位於闊韌帶游離緣內，和子宮角尖端相連 | 講義沒寫，只依教科書 |
 | 18 | endometrial-fold | 犬貓為侵襲性合胎盤，皺襞區域為滋養層侵襲深度較淺之交互帶。 | 犬貓為環帶型胎盤（講義 p.64 Placental Scars），皺襞與胎盤帶的關係講義未提。 | 講義沒寫，只依教科書 |
-| 18 | 母馬 p.52、母犬 p.64、母羊 p.46 | 9 個錯配框（vesicular-gland 蓋在 Ve、uterovesical-junction 蓋在 UB、external／internal-cervical-os 蓋在 EUB／IUB 圖例、uterine-body 蓋 EUB、vulva 蓋 Ve）：改配成正確構造，各該改成哪個 key 見 r18.review.md（直接刪會讓縮寫露出，所以沒刪） |
 | 17 | cranial-vaginal-fornix | 存在但較淺，非精子屏障 | 子宮頸像小火山突入陰道，四周有明顯穹窿，但不是精子屏障 | 講義沒寫，只依教科書 |
 | 17 | internal-uterine-bifurcation | IUB 為黏膜層構造，EUB 為漿膜層構造，解剖層次不同。 | IUB 是子宮腔內左右兩角腔會合處，EUB 是外觀上兩角分開處；反芻類兩者相距一段距離。 | 講義沒寫，只依教科書 |
 | 17 | constrictor-vestibuli-muscle | 母犬極明顯，構成明顯的陰道前庭括約肌帶，為導尿與內視鏡定位關鍵地標。 | 母犬的前庭收縮肌圍住前庭頭段，位於外陰收縮肌頭側。 | 講義沒寫，只依教科書 |
@@ -505,3 +495,21 @@
 | 19 | vaginal-ostium | 陰道口與外尿道口、小前庭腺口的相對位置關係（背→腹：陰道口 → 外尿道口 → 小… | 陰道口、外尿道口、陰蒂窩的頭尾順序（p.62：29 陰道口 → 28 外尿道口 → 26 陰蒂窩） | 講義沒寫，只依教科書 |
 | 19 | hypogastric-nerves | 母犬：腹下神經存在，伴隨內髂動脈進入盆腔。 | 母犬：左右腹下神經離開後腸繫膜神經節，靠近輸尿管、在結腸繫膜內往尾側走入骨盆腔。 | 講義沒寫，只依教科書 |
 | 19 | genitofemoral-nerve | 混合神經但以感覺為主，無主要運動功能。 | 以感覺為主，另支配提睪肌（公犬）。 | 講義沒寫，只依教科書 |
+| 20 | ovarian-vein | 伴隨卵巢動脈走行，構成懸卵巢固有韌帶內的血管束 | 伴隨卵巢動脈走行於卵巢繫膜內 | 講義沒寫，只依教科書 |
+| 20 | ovarian-artery | 屬腹主動脈壁側分支，屬彈性動脈→肌性動脈轉型，伴行卵巢靜脈與輸卵管神經叢構成懸韌… | 屬腹主動脈的成對臟側分支，伴行卵巢靜脈與卵巢神經叢，走在卵巢繫膜內。 | 講義沒寫，只依教科書 |
+| 20 | clitoris | 交配時受刺激可觸發排卵反射（尤於誘導排卵動物） | 交配時陰道與子宮頸受刺激可觸發誘導排卵動物（如貓）的排卵反射 | 講義沒寫，只依教科書 |
+
+## 校正模式待辦（只能用管理員校正調整框，組裝層只能刪框）
+
+| 輪 | 圖 | 要做的事 |
+|---|---|---|
+| 5 | m_stallion_glands／dorsal（Male p.41） | 兩個「Round ligament」是膀胱圓韌帶，已刪錯配的子宮圓韌帶框；要的話在校正模式新增兩框指到 round-ligament-of-urinary-bladder（該單元目前沒有內容） |
+| 5 | m_stallion_glands／erect、dorsal | outer-layer 框蓋到內層標籤的「Prepuce」字；median-umbilical-ligament 框蓋到「Ureter」——縮窄 |
+| 6 | m_stallion_penis／penis_xsec_p42 | 已刪誤配的陰莖海綿體框；把海綿體小柱的框往上擴成約 [75.8, 53, 13.4, 7.1]，蓋住兩行「海綿體／小柱」 |
+| 6 | m_stallion_penis／flaccid_p43 | urethral-sinus 框寬改 8.4，不然「sinus」最後的 s 會露出來 |
+| 7 | m_dog_ospenis／mating_tie_p58（Male p.58） | scrotum 框太寬、一次蓋住 Bulbus glandis、Vulva、Scrotum 三個標籤：scrotum 縮成 [47.5, 96.6, 9.8, 2.9]，新增 bulbus-glandis [30.0, 93.7, 7.9, 4.6]、vulva [39.6, 96.6, 6.5, 2.9] |
+| 8 | m_dog_ospenis／prepuce_sag_p57、m_dog_pelvic_penile_vasculature_muscles／dog_gl_vasc_p76、dog_bg_vasc_a_p76 | 縮 bulbus-glandis 框並新增包皮穹窿框；把合併成一個單元的兩個標籤拆開；p.76 跨多個標籤的框——座標見 r08.review.md「校正模式待辦」 |
+| 9 | m_dog_pelvic_penile_vasculature_muscles／dog_bg_vasc_a_p76 | vein-of-the-penis 框改配 dorsal-artery-and-vein-of-penis 並縮成約 [0.6, 6.3, 16.6, 11.5]；包皮支框放大到約 [19, 1, 14.7, 12.1]；新增 bulbus-glandis 約 [35, 6.7, 13.3, 6.3] |
+| 14 | f_ovary 系列 p.10 | tunica-albuginea 標記連到公畜白膜單元，應改連 tunica-albuginea-of-ovary（校正模式換構造） |
+| 18 | 母馬 p.52、母犬 p.64、母羊 p.46 | 9 個錯配框（vesicular-gland 蓋在 Ve、uterovesical-junction 蓋在 UB、external／internal-cervical-os 蓋在 EUB／IUB 圖例、uterine-body 蓋 EUB、vulva 蓋 Ve）：改配成正確構造，各該改成哪個 key 見 r18.review.md（直接刪會讓縮寫露出，所以沒刪） |
+| 20 | f_bitch_lab_dissection／left_lateral_pelvic_p78 | ovarian-artery 框 [23,11.7,3.6,2.6] 蓋住的是「v. ovarica」，改配成 ovarian-vein（不要刪框，刪了標籤文字會露出）——見 r20.review.md「校正模式待辦」 |
