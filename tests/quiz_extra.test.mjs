@@ -29,6 +29,7 @@ for (const f of files) {
     if (!['M', 'F'].includes(q.sex)) e('sex 要 M 或 F');
     if (!Array.isArray(q.units) || !q.units.length || !q.units.every((k) => D.units[k])) e('units 不存在：' + JSON.stringify(q.units));
     if (!Array.isArray(q.badges)) e('badges 要是陣列');
+    if ('scope' in q && q.scope !== 'next-year') e('scope 只能是 next-year');
     if (q.type === 'mc') {
       if (!Array.isArray(q.opts) || q.opts.length !== 4 || !q.opts.every(str)) e('單選要 4 個非空選項');
       else {
