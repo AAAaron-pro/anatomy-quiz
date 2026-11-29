@@ -12,6 +12,90 @@
     2.6
    ],
    "why": "OCR 把脊椎骨形狀讀成「2s ur」誤配成尿道；這張圖沒有尿道標籤（使用者回報）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "urethral-groove",
+   "box": [
+    10.5,
+    63.4,
+    24.7,
+    13.2
+   ],
+   "why": "框在原書編號 14 上，不是尿道溝標籤（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "tunica-albuginea",
+   "box": [
+    22.6,
+    0,
+    11.2,
+    7.5
+   ],
+   "why": "OCR 雜訊 rurnica，框在空白處（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "tunica-albuginea",
+   "box": [
+    20.8,
+    6.5,
+    15.7,
+    9.5
+   ],
+   "why": "與正確框重複且偏移（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    67.3,
+    9.4,
+    8.1,
+    5.7
+   ],
+   "why": "OCR 雜訊 Orsa/，框在切面邊緣（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "penile-dorsal-groove",
+   "box": [
+    75.6,
+    12.9,
+    11.3,
+    7.2
+   ],
+   "why": "OCR 雜訊 groove，框在切面邊緣（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "corpus-spongiosum-penis",
+   "box": [
+    1.8,
+    59.9,
+    7.8,
+    5.7
+   ],
+   "why": "OCR 雜訊 enne，框在空白處（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "urethra",
+   "box": [
+    55.1,
+    91.5,
+    10.6,
+    8.5
+   ],
+   "why": "OCR 雜訊 Ureth，蓋到 spongiosum 字尾（r04 審查）"
   }
  ]
 }
