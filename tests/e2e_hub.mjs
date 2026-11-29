@@ -130,6 +130,14 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     assert(s.star === 'twinkle', '星星沒有閃爍動畫：' + s.star);
     assert(/sky-night/.test(s.html) && /in-forest/.test(s.html), '頂端按鈕沒有切夜色：' + s.html);
   });
+  await check('[desktop] 夜裡藤蔓節點不是金色；減少動態時 ✦ 與提示圈也不動', async () => {
+    const vine = await ev(p, () => getComputedStyle(document.querySelector('#forest .vine circle')).fill);
+    assert(!/255, 211, 107/.test(vine), '藤蔓節點還是金色：' + vine);
+    await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    const a = await ev(p, () => [...document.querySelectorAll('#forest .spot')].map((sp) => getComputedStyle(sp, '::after').animationName + '/' + getComputedStyle(sp, '::before').animationName));
+    await p.send('Emulation.setEmulatedMedia', { features: [] });
+    assert(a.every((x) => x === 'none/none'), a.join(' '));
+  });
   await check('[desktop] 提示泡泡只佔一行', async () => {
     await sleep(5200);
     const s = await ev(p, () => [...document.querySelectorAll('#forest .hint-txt, #forest .f-guide')].filter((e) => e.textContent).map((e) => [e.textContent, e.getBoundingClientRect().height, parseFloat(getComputedStyle(e).lineHeight) || 18]));

@@ -50,14 +50,14 @@ appleFruit: `<g class="F"><path d="M100 70c-16-10-38-2-38 22 0 24 18 40 30 40 4 
 fern: `<path d="M100 196C98 150 90 100 70 50"/><path d="M96 170l-24-8M96 170l22-12M94 148l-26-10M94 148l22-14M90 126l-24-12M90 126l20-16M84 104l-20-12M84 104l16-16M78 82l-16-12M78 82l12-16" class="thin"/>`,
 grass: `<path d="M60 196c2-20 8-34 18-44M78 196c0-24 4-40 12-52M96 196c2-18 0-32-6-44M112 196c2-22 8-36 18-46M130 196c-2-16-8-28-16-36M146 196c2-14 6-24 14-30"/>`,
 flower: `<path d="M100 196v-70M100 160c-14-2-24-12-26-24 14 0 24 10 26 24zM100 146c12-4 22-14 22-28-12 2-20 12-22 28z"/><g class="F"><circle cx="100" cy="112" r="9"/><circle cx="100" cy="92" r="11"/><circle cx="118" cy="104" r="11"/><circle cx="114" cy="124" r="11"/><circle cx="86" cy="124" r="11"/><circle cx="82" cy="104" r="11"/><circle cx="100" cy="112" r="8"/></g><circle cx="100" cy="112" r="3" class="dot"/>`,
-dog: `<g class="F"><path d="M44 104C44 94 52 88 64 88H118C124 88 128 84 130 78L134 68C138 62 146 60 152 64L166 70L174 80C174 84 170 86 166 86L150 88L146 102C146 108 142 112 138 112L136 152H128L124 116H74L70 152H62L60 114C50 112 44 108 44 104Z"/><path d="M140 64C133 66 131 75 133 84C139 82 143 75 143 66Z"/></g><path d="M46 98C36 90 34 78 38 66" /><circle cx="155" cy="72" r="2.6" class="dot"/><circle cx="173" cy="80" r="2" class="dot"/><path d="M84 96C96 101 110 101 120 96" class="thin"/>`,
+dog: `<path d="M56 100C46 94 40 82 44 68"/><g class="F"><path d="M56 98C72 92 100 92 122 92C128 86 132 76 136 68C140 60 150 55 160 58L170 63C177 66 183 70 183 77C183 83 177 86 169 86L157 88C151 96 145 104 141 112L138 152H129L126 124L118 126L117 152H108L106 126C98 128 90 128 84 126L84 152H75L72 126L68 124L67 152H58L56 120C52 114 51 106 56 98Z"/><path d="M151 59C142 61 139 73 143 84C150 82 155 71 154 61Z"/></g><circle cx="162" cy="68" r="2.6" class="dot"/><circle cx="182" cy="76" r="2.4" class="dot"/><path d="M92 102C102 106 114 105 122 100" class="thin"/>`,
 cow: `<g class="F"><path d="M42 104C42 88 46 74 58 72H128C136 72 142 76 146 82L152 90L160 84L176 88L183 108C183 115 177 118 170 116L158 112L150 108L147 118C145 122 141 124 137 124L139 160H129L125 128H70L66 160H56L54 124C46 120 42 112 42 104Z"/></g><path d="M78 128C80 137 92 137 94 128" /><path d="M160 85C156 77 160 71 167 72M161 92L150 97L157 100" /><circle cx="168" cy="96" r="2.6" class="dot"/><circle cx="178" cy="110" r="1.8" class="dot"/><path d="M68 80C80 76 94 84 89 95C83 103 70 99 69 90ZM106 96C115 92 124 99 120 107C114 113 103 108 106 100ZM60 104C66 102 70 108 66 114" class="thin"/><path d="M42 88C34 98 32 114 34 130M34 130L29 139M34 130L38 140" />`,
 calf: `<g class="F"><path d="M60 110c2-8 10-14 20-14h44c6 0 10-4 14-8l6-4 8 4-4 4 4 8c2 8 0 14-6 18l-6 4c0 6-4 10-10 10h-6v34h-8l-4-24H86l-4 24h-8v-30c-8-6-14-16-14-26z"/></g><circle cx="146" cy="96" r="2" class="dot"/>`,
 nest: `<path d="M20 120c40 6 120 4 166-10" /><g class="F"><path d="M70 116c0 14 14 22 30 22s30-8 30-22z"/><ellipse cx="92" cy="110" rx="9" ry="11"/><ellipse cx="108" cy="110" rx="9" ry="11"/></g><path d="M72 124c18 4 38 4 56 0M74 130c16 3 34 3 50 0" class="thin"/>`,
 perch: `<path d="M10 150c50-8 110-24 170-50M120 124l20-30M60 140l-14-24" /><path d="M140 94c6-4 12-4 16 0M46 116c-6-6-12-6-16-2" class="thin"/>`,
 bird: `<g class="F"><path d="M150 96L136 92C133 82 121 79 114 87C109 93 101 99 87 104C71 109 59 115 50 122L28 127L34 133L26 139L50 136C64 146 90 152 109 142C122 135 129 122 133 108L138 101Z"/></g><circle cx="124" cy="90" r="2.5" class="dot"/><path d="M114 108C101 114 85 122 68 136" class="thin"/>`,
 deer: `<g class="F"><path d="M48 108C48 98 56 92 68 92H116C122 92 126 88 128 82L134 62C136 56 142 54 148 56L162 64C166 68 166 72 162 74L148 76L142 92C140 100 138 106 134 110L134 160H127L123 118H72L68 160H61L59 116C52 114 48 112 48 108Z"/><path d="M140 58L129 50L137 63Z"/></g><circle cx="152" cy="64" r="2.4" class="dot"/><path d="M142 56C138 44 140 32 148 24M146 34L156 28M144 44L134 38M148 56C150 44 156 36 166 32M158 38L162 28M154 46L164 46"/><path d="M49 102L42 97" />`,
-horse: `<g class="F"><path d="M40 92C40 80 52 74 66 76H116C124 70 130 60 134 48L138 34L144 44L150 44C160 54 170 64 180 76L176 82L162 78L148 82L138 96C136 102 132 106 128 108L130 150H122L116 112H70L64 150H56L58 108C46 106 40 100 40 92Z"/></g><circle cx="152" cy="56" r="2.5" class="dot"/><path d="M42 88C30 92 26 108 28 124"/><path d="M134 48C126 56 120 66 116 76M129 52C121 60 115 68 111 76M74 90c14 6 30 6 42-2" class="thin"/>`,
+horse: `<path d="M50 94C38 100 33 116 36 136M48 99C41 109 40 121 43 131"/><g class="F"><path d="M50 92C56 84 70 82 84 84H116C124 76 130 62 136 50C140 42 147 38 153 40L157 32L161 42C169 50 176 60 182 70C184 76 180 80 174 78L161 73C155 81 147 91 141 101C140 107 137 111 134 114L136 154H128L124 122L116 121L116 154H108L106 119C94 121 80 121 70 119L72 154H64L60 124L56 122L54 154H46L46 116C44 106 44 98 50 92Z"/></g><circle cx="160" cy="52" r="2.5" class="dot"/><path d="M118 82l-7-3M124 72l-7-3M129 62l-6-3M134 53l-6-2" class="thin"/>`,
 vine: `<path d="M100 196c-4-30-20-50-40-70-14-14-24-34-20-60M80 144c14-10 30-12 46-6M64 112c-12-4-22-14-26-28M52 84c10-10 24-14 38-12"/><g class="F"><circle cx="126" cy="138" r="5"/><circle cx="38" cy="84" r="5"/><circle cx="90" cy="72" r="5"/><circle cx="40" cy="66" r="5"/></g>`
 }, {
 rabbit: `<g class="F"><path d="M129 93C122 70 122 52 129 43C136 51 139 71 137 92Z"/><path d="M140 91C140 68 147 52 155 48C158 58 151 77 147 93Z"/><path d="M52 152C40 136 46 112 70 104C90 98 112 104 124 116C130 126 128 142 120 152Z"/><circle cx="138" cy="106" r="16"/><circle cx="48" cy="134" r="8"/></g><circle cx="144" cy="102" r="2.4" class="dot"/><circle cx="153" cy="108" r="1.8" class="dot"/><path d="M131 82C130 70 130 60 132 52M144 82C145 70 148 60 151 56M116 152H130M150 112L162 110M150 114L161 117" class="thin"/>`,
@@ -93,7 +93,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   // 藏身處：每個單元一個主題角落與提示動物
   var SPOTS = {
   // px／py：直向平板的位置（場景左右會裁掉，要另外排才不會疊在一起）；hint：輪流冒出的一行提示
-    avian: { x: 14, px: 30, y: 60, w: 12, band: 2, how: 'drop', hint: ['樹冠在沙沙作響……', '有羽毛飄下來了'] },
+    avian: { x: 14, px: 31, py: 30, y: 48, w: 12, band: 2, how: 'drop', hint: ['樹冠在沙沙作響……', '有羽毛飄下來了'] },
     bone: { x: 80, px: 71, y: 11, w: 13, band: 2, how: 'pop', hint: ['狗在樹根下挖東西……', '土裡有喀啦喀啦的聲音'] },
     repro: { x: 34, px: 36, y: 10, w: 12, band: 2, how: 'grow', hint: ['花叢裡有東西在長……', '花苞好像要開了'] },
     neuro: { x: 62, px: 60, y: 26, py: 33, w: 11, band: 1, how: 'draw', hint: ['藤蔓的節點在發光……', '有訊號一閃一閃'] },
@@ -116,7 +116,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     ['flower', 30, 2, 6, 2, 'repro', 'sway s3'], ['flower', 34, 3, 5, 2, 'avian', 'sway'], ['flower', 42, 2, 6, 2, 'muscle', 'sway s2'], ['flower', 47, 1, 5, 2, 'neuro', 'sway s3'],
     ['grass', 0, -2, 14, 2, 'bone', 'sway fast'], ['grass', 22, -3, 12, 2, 'repro', 'sway fast s2'], ['grass', 58, -3, 13, 2, 'avian', 'sway fast'], ['grass', 92, -2, 12, 2, 'neuro', 'sway fast s3'],
     ['fern', 12, 0, 9, 2, 'neuro', 'sway s2'], ['bush', 96, 2, 10, 2, 'muscle', ''],
-    ['owl', 12, 52, 5, 2, 'avian', 'owl']
+    ['owl', 2, 47, 5, 2, 'avian', 'owl']
   ];
   // 跑來跑去的動物：[圖, bottom%, 寬vw, 從x, 到x, 秒數, 延遲, 層, 色]；狐狸追兔子、兩隻松鼠互追、刺蝟慢慢走
   var RUN = [
@@ -159,7 +159,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     h += '</div></div><button type="button" class="f-menu-btn" aria-expanded="false" aria-controls="fMenu">☰ 單元</button>' +
       '<nav class="f-menu" id="fMenu" aria-label="單元" hidden><div class="f-menu-h">在森林裡找單元</div>' +
       list.map(function (u) { return '<button type="button" data-find="' + u.id + '" style="--c:' + col(u.id) + '"><i></i><span>' + u.name + '</span><small>' + (u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
-      '</nav><button type="button" class="f-reset" hidden>↩ 縮回全景</button><div class="f-guide" aria-hidden="true"></div>';
+      '</nav><button type="button" class="f-reset" hidden>↩ 縮回全景</button><div class="f-guide" role="status"></div>';
     root.innerHTML = h;
     world = root.querySelector('.world'); focused = null; centers = null; bands = [].slice.call(root.querySelectorAll('.band'));
     fit();
@@ -297,8 +297,8 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function guide() {
     if (guided) return; guided = true;
     var g = root.querySelector('.f-guide');
-    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠移到閃著 ✦ 的地方，單元會冒出來' : '點閃著 ✦ 的地方，或左下「☰ 單元」';
-    g.classList.add('on'); setTimeout(function () { g.classList.remove('on'); }, 5000);
+    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠靠近 ✦ 閃光處，單元就會冒出來' : '點 ✦ 閃光處，或左下「☰ 單元」';
+    g.classList.add('on'); root.classList.add('guiding'); setTimeout(function () { g.classList.remove('on'); root.classList.remove('guiding'); }, 6000);
     setTimeout(function () { tip(); setInterval(tip, 4800); }, 1200); // 泡泡一次只冒一個
   }
   function bind() {
