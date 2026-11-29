@@ -53,5 +53,12 @@ for (const f of files) {
     if (SIMP.test(JSON.stringify(q))) e('有簡體字：' + JSON.stringify(q).match(SIMP)[0]);
   }
 }
+// 單元物種欄稽核（只警告，不擋）：第 i 格的說明開頭若是別的物種，代表順序錯（app 預設順序 牛、羊、豬、馬、犬、貓）
+const SPN = ['牛', '羊', '豬', '馬', '犬', '貓'], spWarn = [];
+for (const [k, u] of Object.entries(D.units)) {
+  const sp = u.content && u.content.sp; if (!Array.isArray(sp) || sp.length !== 6) continue;
+  sp.forEach((r, i) => { const m = /^(?:有|無)?[：:]?\s*(?:公|母)?(牛|羊|豬|馬|犬|貓)/.exec(r[1] || ''); if (m && m[1] !== SPN[i]) spWarn.push(`${k} 第 ${i + 1} 格（應為${SPN[i]}）寫的是${m[1]}`); });
+}
+if (spWarn.length) console.warn('注意：' + spWarn.length + ' 處單元物種欄疑似錯格\n  ' + spWarn.slice(0, 15).join('\n  '));
 if (errs.length) { console.error(`FAIL ${errs.length}\n- ` + errs.join('\n- ')); process.exit(1); }
 console.log(`OK ${files.length} 個檔、${n} 題`);
