@@ -9,3 +9,9 @@
 | 2 | deep-vaginal-ring | fnMain：允許精索與提睪肌通過；rel：提睪肌經深鞘膜環穿出；inter：「分離延伸並穿過」 | 只有精索內容物（輸精管、睪丸血管與神經）經鞘膜環；提睪肌在壁層鞘膜外側伴行、不穿過此環 | Dyce 雄性生殖器章；König & Liebich；同單元 intro 本來就寫「不經此環」 |
 | 2 | deep-vaginal-ring | 深、淺鞘膜環分別為腹股溝管的「腹側與背側」開口；鞘膜腔的「腹側」開口 | 深環＝背側（腹腔端）腹膜開口、淺環＝腹側（陰囊端）腱膜開口；鞘膜腔的腹腔端開口 | 講義 Male p.32（由上而下 Deep vaginal ring → Inguinal canal → Superficial vaginal ring）；superficial-vaginal-ring 單元本身寫法 |
 | 2 | artery-of-ductus-deferens | 由「腹側會陰動脈」分出；屬「骨盆腔內內陰部動脈分支系統」 | 臍動脈（反芻類、馬）或前列腺動脈（犬）分出；屬髂內動脈臟側支系統 | Dyce；Miller's Anatomy of the Dog；同單元 intro 第 1 句與 fnPts 本來就這樣寫 |
+| 3 | inguinal-canal | rel：深腹股溝環為「腹膜層面開口」；鞘膜環「位於深環外側」 | 深環＝腹內斜肌尾緣與腹股溝韌帶間的肌腱膜開口（腹膜層開口是鞘膜環）；鞘膜環位於深環處、貼深環腹腔面 | Dyce；講義 Male p.15 第四步（Inguinal ring 與 Vaginal ring 標在同處）；同單元 intro／exam 本來就這樣寫 |
+| 3 | vaginal-ring | clin：「鞘膜環過大或閉合不全」致疝或鞘膜積水；inter：建立「陰道腔」 | 家畜鞘膜環終生開放，環口過寬時腸管滑入鞘膜腔成腹股溝（陰囊）疝；vaginal cavity 是「鞘膜腔」 | Dyce；講義 Male p.15（Vaginal cavity）、p.19（公豬發生率 1/200） |
+| 3 | inguinal-ring | 「骨性/筋膜性」界標；腹股溝管的「腹側」入口（2 處） | 肌肉/腱膜性界標；腹腔端入口 | Dyce；講義 Male p.32；同單元 intro 第 1 句與 exam |
+| 3 | spermatic-cord | 精索自腹股溝深環（deep vaginal ring）延伸至睪丸背緣 | 自鞘膜環（位於腹股溝深環處；講義 p.32 標作 Deep vaginal ring）延伸至睪丸附睪頭端 | Dyce；講義 Male p.32 |
+| 3 | testicular-artery | 起自腹主動脈「腰動脈水平」、經腹股溝管進入精索（2 處） | 起自腹主動脈（腎動脈與後腸繫膜動脈之間），在鞘膜環處進入精索 | Dyce；犬屍體血管研究（Revista Veterinaria, UNNE） |
+| 3 | scrotal-ligament | 位於陰囊底部正中線、連陰囊中隔；去勢要切陰囊韌帶否則血腫；提睪肌錨定點 | 左右各一，連副睪尾處壁層鞘膜與陰囊壁底；閉鎖式去勢才分離陰囊韌帶（開放式分離副睪尾韌帶）；功能是把睪丸固定在陰囊底 | Dyce；講義 Male p.14；大動物外科教材 |

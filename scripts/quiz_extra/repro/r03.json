@@ -1,0 +1,208 @@
+[
+ {
+  "id": "q_ai_cl_021",
+  "type": "mc",
+  "q": "講義 Male p.15 睪丸下降第四步的圖中，在 Inguinal ring 旁另以綠字標出 Vaginal ring。關於家畜鞘膜環（Vaginal ring）的敘述，下列何者正確？",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "descent_4_stages_p15",
+  "showImage": false,
+  "explain": "答案：腹膜鞘狀突離開腹腔、進入腹股溝管的腹膜開口，家畜終生開放。講義 Male p.15 睪丸下降最後一步的圖，把 Inguinal ring 與綠字 Vaginal ring 標在同一位置：腹膜（Peritoneum）在此向外翻出，形成包住睪丸與精索的壁層鞘膜，兩層鞘膜之間就是鞘膜腔。家畜的鞘膜環不會閉鎖，所以鞘膜腔終生經鞘膜環與腹膜腔相通。臨床意義：小腸可經鞘膜環滑入鞘膜腔形成腹股溝（陰囊）疝，腹股溝管與鞘膜環較寬的仔公豬發生率約 1/200（Male p.19）；閉鎖式去勢要連壁層鞘膜一起綁，以免腸管由開放的鞘膜腔脫出。其他選項：「出生後閉鎖、兩腔永久分隔」是人類鞘狀突的情形，不適用於家畜；「腹外斜肌腱膜的裂隙」是淺腹股溝環（Male p.32 稱淺鞘膜環），屬肌腱膜層次，不是腹膜開口；「腹外斜肌與腹內斜肌之間的潛在間隙」是腹股溝管本身，鞘膜環只是它腹腔端的腹膜入口。出處：Male p.15、p.19、p.32；Dyce, Sack & Wensing 雄性生殖器章（家畜鞘膜腔與腹膜腔終生相通）。",
+  "units": ["vaginal-ring", "parietal-vaginal-tunic", "inguinal-canal"],
+  "opts": [
+   "出生後不久即閉鎖，使鞘膜腔與腹膜腔永久分隔，所以成年家畜不會發生腹股溝疝",
+   "由腹外斜肌腱膜裂開而成，是腹股溝管通往陰囊的皮下出口",
+   "是腹膜鞘狀突離開腹腔、進入腹股溝管的腹膜開口，家畜終生開放，鞘膜腔經此與腹膜腔相通",
+   "就是腹外斜肌與腹內斜肌之間的潛在間隙本身，內部沒有腹膜"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_022",
+  "type": "mc",
+  "q": "講義 Male p.15「睪丸下降主要步驟」四格圖，畫出睪丸由腹腔穿過腹股溝環、進入陰囊的過程。依此圖，睪丸下降主要靠下列哪一組因素？",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "descent_4_stages_p15",
+  "showImage": false,
+  "explain": "答案：引帶在環外膨大撐開通道、內臟生長推擠，之後引帶退化讓睪丸落入陰囊。講義 Male p.15 的四步驟：① 睪丸在腹腔內，尾端連著引帶（Gubernaculum），引帶與腹膜在腹股溝環處融合；② 引帶在腹股溝環外側膨大生長（Growing gubernaculum），撐開腹股溝環與腹股溝管，腹膜隨之外翻形成鞘膜，同時內臟生長（Visceral growth，箭頭向下）增加腹內壓，把睪丸往環口推；③ 睪丸穿過腹股溝環進入腹股溝管，引帶開始退化（Regressing gubernaculum）；④ 引帶完全退化（Fully regressed gubernaculum），睪丸位於陰囊底部、包在壁層與臟層鞘膜之間；引帶的殘留形成睪丸固有韌帶、副睪尾韌帶與陰囊韌帶（Male p.14、p.32）。其他選項：提睪肌是讓睪丸上提靠近腹壁的肌肉（Male p.14），作用方向相反，也不負責把睪丸拉過環口；睪丸動脈在下降過程中是被拉長的（圖中動脈由上方一路延伸至睪丸），不是縮短把睪丸拉下，腹膜鞘突是被引帶帶出、被動外翻形成鞘膜，不會主動收縮推送睪丸；家畜的鞘膜環終生開放，不會閉合把睪丸擠出，肉膜收縮是讓陰囊皺縮上提，不會把睪丸拉向陰囊底部。出處：Male p.14、p.15、p.32；Dyce, Sack & Wensing 睪丸下降段落；McGeady 等 Veterinary Embryology（引帶膨大撐開腹股溝管、腹內壓推送、引帶退化）。",
+  "units": ["inguinal-ring", "gubernaculum", "inguinal-canal"],
+  "opts": [
+   "引帶在腹股溝環外膨大生長撐開通道，加上內臟生長提高腹內壓把睪丸往下推，之後引帶退化使睪丸落入陰囊",
+   "提睪肌主動收縮把睪丸由腹腔拉過腹股溝環，之後提睪肌放鬆讓睪丸垂入陰囊",
+   "睪丸動脈逐漸縮短把睪丸往下牽引，腹膜鞘突再主動收縮把睪丸推進陰囊",
+   "鞘膜環在出生後閉合收緊把睪丸擠出腹腔，之後陰囊肉膜收縮把睪丸拉到陰囊底部"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_023",
+  "type": "mc",
+  "q": "講義 Female p.74 母犬腹側觀圖中，標號 h 為 Vaginal ring、i 為 Vaginal process of peritoneum。母犬是家畜母畜中少數有腹膜鞘突經腹股溝管伸出腹壁的動物，這也是母犬會發生腹股溝疝的原因。在母犬，伴隨這個腹膜鞘突一起經鞘膜環進入腹股溝管的是哪一條韌帶？",
+  "sex": "F",
+  "badges": [],
+  "examRef": null,
+  "fig": "f_bitch_bursa",
+  "view": "ventral_full_p74",
+  "showImage": false,
+  "explain": "答案：子宮圓韌帶（Round ligament of uterus）。Female p.74 母犬腹側觀中，標號 c（Round lig.）由子宮角尖端沿子宮繫膜外側的游離褶往尾側走，止於標號 h（Vaginal ring）；圖的另一側，標號 i 是已穿出鞘膜環的腹膜鞘突。Female p.36 母犬骨盆腔矢狀切面也畫出 Round ligament of uterus 走進 Vaginal process。Female p.34 對子宮圓韌帶的定義是：由輸卵管末端（子宮角尖端）延伸到腹膜鞘突的底部（the fundus of the vaginal process of the peritoneum），是胚胎引帶的殘跡，相當於公畜的引帶。Dyce 與 Miller's Anatomy of the Dog 都指出，母犬的子宮圓韌帶包在腹膜鞘突內穿過腹股溝管，腹腔內容物可沿這個鞘突進入腹股溝管，形成腹股溝疝。其他選項：卵巢懸韌帶（Suspensory ligament of ovary，標號 a）把卵巢頭端固定在最後肋骨附近的背側腹壁（講義寫 Ovary to diaphragm），絕育手術時常撥斷它；卵巢固有韌帶（Proper ligament of ovary，標號 b）連接卵巢尾端與子宮角尖端；子宮繫膜（Mesometrium，標號 f）是闊韌帶懸吊子宮的部分，附著在骨盆與腰部側壁；三者都不進入腹股溝管。出處：Female p.34、p.35、p.36、p.74；Dyce, Sack & Wensing 母犬生殖器章；Miller's Anatomy of the Dog。",
+  "units": ["inguinal-canal", "round-ligament-of-uterus", "vaginal-ring"],
+  "opts": [
+   "卵巢懸韌帶（Suspensory ligament of ovary）",
+   "卵巢固有韌帶（Proper ligament of ovary）",
+   "子宮繫膜（Mesometrium）",
+   "子宮圓韌帶（Round ligament of uterus）"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_024",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（提示：順著引線看它指到精索橫切面的哪一層）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "sc_3d_p13",
+  "showImage": true,
+  "target": "spermatic-fascia",
+  "explain": "深色框是精索筋膜（Spermatic fascia）。講義 Male p.13 精索 3D 橫切面由外而內為：精索筋膜（最外圈，提睪肌的肌束埋在這一圈結締組織中）→ 壁層鞘膜（Parietal vaginal tunic）→ 鞘膜腔（Vaginal cavity）→ 臟層鞘膜（Visceral vaginal tunic，包住血管束與輸精管）。精索筋膜由腹壁筋膜延續而來：外層（精索外筋膜）來自腹外斜肌腱膜，內層（精索內筋膜）來自腹橫筋膜，提睪肌夾在兩者之間。其他選項：提睪肌（Cremaster muscle）在圖上是精索筋膜內側一條新月形、只占約半圈的淡色肌束帶，標示線指向那些點狀肌纖維，不是整圈外鞘；壁層鞘膜是精索筋膜內側、圍住鞘膜腔的那層漿膜；臟層鞘膜緊貼在血管束與輸精管表面，位於鞘膜腔的內側。出處：Male p.7、p.13；Dyce, Sack & Wensing。",
+  "units": ["spermatic-fascia", "cremaster-muscle", "parietal-vaginal-tunic"],
+  "opts": [
+   "提睪肌（Cremaster muscle）",
+   "精索筋膜（Spermatic fascia）",
+   "壁層鞘膜（Parietal vaginal tunic）",
+   "臟層鞘膜（Visceral vaginal tunic）"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_025",
+  "type": "cloze",
+  "q": "精索內，睪丸動脈的血流朝睪丸方向走，包圍在它四周的靜脈叢血流則朝腹腔方向走；兩者緊貼、方向相反，使動脈血在進入睪丸前由約 39 °C 降到約 34 °C（講義 Male p.12 的 Heat Exchanger 項下）。這種機制的英文名稱為 ______。（提示：3 個英文字，例如 xxx heat exchange）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "heat_exchanger_p12",
+  "showImage": false,
+  "explain": "答案：Countercurrent heat exchange（逆流熱交換；講義 Male p.12 寫作 Counter current exchange，負責的構造是 Pampiniform plexus；寫講義的 counter current exchange 或單元名稱 countercurrent heat exchanger 也算對）。原理：由腹腔來的睪丸動脈血溫度接近核心體溫（約 39 °C），從睪丸回流的靜脈血較涼；蔓狀靜脈叢多條靜脈網狀包繞睪丸動脈，兩者流向相反，沿整段精索都維持溫差，熱就持續由動脈傳給靜脈。結果動脈血進入睪丸前已降到約 34 °C，而靜脈血在回到腹腔前被加溫，熱量留在體內。p.13 精索橫切面的箭頭也畫出動脈血流進、靜脈血流出的相反方向。它和陰囊肉膜（調節陰囊表面積）、提睪肌（調節睪丸高低）一起，把睪丸溫度維持在比體溫低 4–7 °C（Male p.14）。出處：Male p.12、p.13、p.14。",
+  "units": ["countercurrent-heat-exchanger", "pampiniform-plexus", "testicular-artery"],
+  "clozeAns": "countercurrent heat exchange",
+  "clozeAccept": [
+   "countercurrent heat exchange",
+   "Countercurrent heat exchange",
+   "countercurrent heat exchanger",
+   "counter current heat exchange",
+   "counter-current heat exchange",
+   "counter current exchange",
+   "countercurrent exchange",
+   "counter-current exchange",
+   "counter current heat exchanger",
+   "countercurrent exchanger",
+   "counter current exchanger"
+  ]
+ },
+ {
+  "id": "q_ai_cl_026",
+  "type": "mc",
+  "q": "公馬去勢時，若精索前方血管束（含睪丸動脈與蔓狀靜脈叢）的結紮線鬆脫，斷掉的睪丸動脈最可能縮到哪裡、造成什麼後果？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "heat_exchanger_p12",
+  "showImage": false,
+  "explain": "答案：斷端沿精索往近端回縮進腹股溝管，甚至經鞘膜環退回腹腔，造成外面不易察覺的腹腔內大出血。睪丸在腎臟附近發育，睪丸動脈直接由腹主動脈分出，睪丸下降時動脈被一路拉長（Male p.15 圖中 Testicular artery 由上方腹腔延伸到陰囊內的睪丸），所以成年後它從腹腔經鞘膜環、腹股溝管，在精索前方血管束內下行到睪丸（Male p.12–13）。精索切斷後會往近端回縮，睪丸動脈沒綁牢時，斷端可退進腹股溝管甚至腹腔；家畜的鞘膜腔經鞘膜環與腹膜腔相通，血液會流進腹腔，外面看到的出血量不多，卻可能致命。臨床上要全身麻醉找回精索斷端重新結紮，找不到時甚至要用腹腔鏡在腹腔內結紮睪丸動脈；大型公馬去勢時，建議另外確實結紮或挫切血管束。其他選項：陰囊中隔只分隔左右陰囊，睪丸動脈不走在其中；由切口滴血、加壓即可止住的，通常是陰囊皮膚的小血管（陰部外動脈的分支），不是回縮的睪丸動脈；前列腺位於骨盆腔，血液來自內髂動脈系統（經內陰部動脈分出的前列腺動脈），和睪丸動脈的走行無關。出處：Male p.12、p.13、p.15；Dyce, Sack & Wensing；Animals 2024;14(15):2252（公馬去勢後持續出血以睪丸動脈為主，精索回縮後需全身麻醉或腹腔鏡結紮）。",
+  "units": ["testicular-artery", "spermatic-cord", "inguinal-canal"],
+  "opts": [
+   "縮入陰囊中隔內，形成局部陰囊血腫，出血量有限",
+   "停留在陰囊切口內，血液由切口持續滴出，局部加壓即可止血",
+   "縮入骨盆腔尿道周圍，形成前列腺周圍血腫",
+   "沿精索往近端回縮進腹股溝管，甚至經鞘膜環退回腹腔，造成腹腔內大出血"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_027",
+  "type": "sa",
+  "q": "依講義 Male p.12–13，說明精索（Spermatic cord）從哪裡延伸到哪裡、裡面包含哪些內容物，以及它的兩大功能。",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "heat_exchanger_p12",
+  "showImage": false,
+  "explain": "⚡ 精簡版：鞘膜環（深腹股溝環處）→ 腹股溝管 → 睪丸；內含血管、淋巴管、神經、輸精管、提睪肌；功能＝容納通道（Housing）＋逆流熱交換（蔓狀靜脈叢，39 → 34 °C）。\n\n完整解析：精索由腹腔端的鞘膜環出發，穿過腹股溝管、出淺環後下行，終止於睪丸附睪頭所在的一端（睪丸血管由此進出；公牛睪丸直立時就是睪丸背側端）。講義 Male p.12 列出精索的兩大功能：① Housing（容納）：包住血管（睪丸動脈、蔓狀靜脈叢）、淋巴管、神經、輸精管（Deferent duct）與提睪肌（Cremaster muscle，由腹內斜肌衍生）；② Heat exchanger（熱交換）：蔓狀靜脈叢包繞睪丸動脈進行逆流交換，使動脈血由體溫約 39 °C 降到約 34 °C 再進入睪丸。Male p.13 精索橫切面顯示外層為精索筋膜（提睪肌在其中），其內是壁層鞘膜、鞘膜腔、臟層鞘膜；臟層鞘膜分別包住前方血管束（睪丸動脈＋蔓狀靜脈叢）與後內側的輸精管。臨床延伸（非講義內容）：去勢時血管束一定要結紮或挫切確實，否則睪丸動脈斷端隨精索回縮進腹股溝管甚至腹腔，會造成腹腔內大出血。出處：Male p.12、p.13、p.15；Dyce, Sack & Wensing。",
+  "units": ["spermatic-cord", "pampiniform-plexus", "ductus-deferens"],
+  "keyConcepts": [
+   "Course：vaginal ring（深腹股溝環處）→ inguinal canal → testis（附睪頭端）",
+   "Housing：blood vessels、lymph vessels、nerves、deferent duct、cremaster muscle",
+   "Heat exchanger：pampiniform plexus 逆流熱交換，動脈血約 39 °C 降到約 34 °C"
+  ]
+ },
+ {
+  "id": "q_ai_cl_028",
+  "type": "mc",
+  "q": "講義 Male p.12 精索圖中，以紅色虛線圈出睪丸上方精索內的一團網狀血管。關於這團血管的敘述，下列何者正確？",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "heat_exchanger_p12",
+  "showImage": false,
+  "explain": "答案：它是睪丸靜脈在精索內形成的網狀靜脈叢，包繞睪丸動脈，讓動脈血先降溫。紅圈內是蔓狀靜脈叢（Pampiniform plexus）：睪丸回流的靜脈在精索內分成許多互相吻合的分支，像藤蔓一樣纏住盤曲的睪丸動脈，增加接觸面積；較涼的靜脈血吸走動脈血的熱，動脈血由約 39 °C 降到約 34 °C 再進入睪丸（Male p.12），回流的靜脈血則被加溫。它和陰囊肉膜、提睪肌同為睪丸調溫構造，輸精管不參與調溫（2021 考古 Q9）。其他選項：它屬靜脈系統，不是睪丸動脈分出的動脈網，睪丸動脈在精索內只有一條，只是高度盤曲；淋巴管雖然也在精索內，但不是這團網狀構造，也不負責熱交換；輸精管及其動靜脈位於精索後內側、由輸精管繫膜懸吊（Male p.13），和前方的蔓狀靜脈叢是分開的兩束。出處：Male p.12、p.13、p.14。",
+  "units": ["pampiniform-plexus", "testicular-artery", "countercurrent-heat-exchanger"],
+  "opts": [
+   "睪丸靜脈在精索內分成多條互相吻合的網狀靜脈，包繞睪丸動脈，讓動脈血在進入睪丸前先降溫",
+   "睪丸動脈在精索內分出的細小動脈網，直接把較涼的血送進睪丸",
+   "精索內的淋巴管網，負責把睪丸的熱帶到腹股溝淋巴結散掉",
+   "輸精管周圍的動靜脈，位於精索後內側，藉輸精管繫膜懸吊"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_029",
+  "type": "cloze",
+  "q": "講義 Male p.14 提睪肌與肉膜調溫示意圖中，睪丸下端有一小段纖維構造，把睪丸尾端（副睪尾一帶）固定在陰囊底部；講義註明它是睪丸下降時引導睪丸的胚胎構造退化後留下的殘跡。這個構造的英文名稱為 ______。（提示：2 個英文字，例如 xxx ligament）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_shared_thermo",
+  "view": "thermo",
+  "showImage": false,
+  "explain": "答案：Scrotal ligament（陰囊韌帶）。Male p.14 圖下方標示 scrotal ligament / the remnant of gubernaculum：睪丸下降完成後，引帶（Gubernaculum）退化（Male p.15 Fully regressed gubernaculum），殘留的纖維把副睪尾與壁層鞘膜固定在陰囊底部，就是陰囊韌帶。引帶殘跡在睪丸附近共分三段：睪丸固有韌帶（Proper ligament of testis，睪丸↔副睪尾）、副睪尾韌帶（Ligament of tail of epididymis，副睪尾↔壁層鞘膜）、陰囊韌帶（壁層鞘膜↔陰囊）。它是被動的纖維索，不會收縮；天冷時把睪丸拉近腹壁的是提睪肌（橫紋肌），讓陰囊皺縮的是肉膜（平滑肌）。去勢時：閉鎖式去勢要把包在壁層鞘膜內的睪丸整個拉出，需要撕開或剪斷這條韌帶；開放式去勢切開壁層鞘膜後，要分離的則是副睪尾韌帶。出處：Male p.14、p.15、p.32；Dyce, Sack & Wensing；大動物外科教材（開放式去勢剪斷副睪尾韌帶）。",
+  "units": ["scrotal-ligament", "gubernaculum", "ligament-of-tail-of-epididymis"],
+  "clozeAns": "scrotal ligament",
+  "clozeAccept": [
+   "scrotal ligament",
+   "Scrotal ligament",
+   "ligamentum scroti",
+   "scrotal ligaments"
+  ]
+ },
+ {
+  "id": "q_ai_cl_030",
+  "type": "mc",
+  "q": "講義 Male p.29 把儲精囊（Vesicular gland）分為底、體、頸三部，頸部是腺體通往尿道的狹窄出口段。下列關於儲精囊（含頸部）的敘述，何者符合講義？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_general_accessory_glands",
+  "view": "vesicular_gland_note",
+  "showImage": false,
+  "explain": "答案：管壁由外而內為外膜、縱—環—縱三層平滑肌、黏膜，左右各一，排出管開口在膀胱頸後方的骨盆部尿道起始處。Male p.29 原文重點：儲精囊開口於膀胱接尿道處（open on the bladder entry of urethra）；分為 Fundus、Body、Neck；左右各一（One from each side）；管壁三層為 Adventitia（Tunica externa）、Smooth muscles（Longitudinal, Circular, Longitudinal）、Mucosa；貓與犬沒有儲精囊。頸部就是囊體末端變窄、接到排出管的那一段，射精時平滑肌收縮把分泌物擠進尿道。講義的 bladder entry of urethra 是概略說法，精確位置是骨盆部尿道起始段背壁的精阜（Colliculus seminalis）：公馬的儲精囊排出管與同側輸精管壺腹匯合成射精管（Ejaculatory duct）開口於精阜，公牛的兩條排出管與兩條壺腹也都匯集在精阜開口（Male p.41 公馬腹側觀可見 Orifice of Deferent duct；Dyce）。其他選項：開口位置在骨盆部尿道的起始處，不在陰莖尿道末端；公犬與公貓根本沒有儲精囊，當然也沒有頸部（2021 考古 Q3 即考公貓缺儲精囊）；儲精囊是成對的，不會在中線融合，講義 p.41 公馬兩側輸精管之間的雄性子宮（Uterus masculinus）是中腎旁管的殘跡，和儲精囊無關。出處：Male p.29、p.41；Dyce, Sack & Wensing；University of Florida Visual Guide to Equine / Bovine Reproduction（accessory sex glands：排出管與壺腹於精阜開口）。",
+  "units": ["neck-of-vesicular-gland", "vesicular-gland", "wall-of-vesicular-gland"],
+  "opts": [
+   "頸部開口於陰莖尿道末端、靠近龜頭處，射精時最後才排出",
+   "公犬與公貓的儲精囊頸特別細長，以配合交配鎖結時持續射精",
+   "管壁由外而內為外膜、縱—環—縱三層平滑肌、黏膜；左右各一，排出管開口在膀胱頸後方的骨盆部尿道起始處",
+   "左右儲精囊在頸部融合成單一正中構造，即公馬的雄性子宮"
+  ],
+  "ans": 2
+ }
+]
