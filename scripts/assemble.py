@@ -138,6 +138,11 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     if uid == "bone":  # 骨骼跑台考是「實物上標一處、寫名稱」：開指認頁（填空／選擇、整張圖順逆時針巡覽）
         meta["spot"] = True
     apply_fixes(uid, d)
+    extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []
+    for f in extra:  # 人工補題（每輪一個檔，q_ai_cl_* 附加在原題庫後面；格式檢查在 tests/quiz_extra.test.mjs）
+        d["quiz"] += json.loads(f.read_text(encoding="utf-8"))
+    ids = [q["id"] for q in d["quiz"]]
+    assert len(ids) == len(set(ids)), f"[{uid}] 題目 id 重複"
     if meta.get("spot"):
         d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
