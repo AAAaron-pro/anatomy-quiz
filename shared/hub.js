@@ -93,8 +93,11 @@
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
     return { w: W, h: H };
   }
+  var heroDrawn = false;
   function layoutHero() {
-    if (!hero.length) return;
+    heroDrawn = false;
+    if (!hero.length || !innerWidth || !innerHeight) return; // 背景分頁或隱藏時視窗可能是 0×0，等 resize 再畫
+    heroDrawn = true;
     var W = innerWidth, H = innerHeight, narrow = W < 900, gap = narrow ? 0 : W * 0.06;
     var m = document.createElement('canvas').getContext('2d'); m.font = JFONT.replace('{px}', 100);
     var wN = m.measureText('NTU').width / 100, wV = m.measureText('VM').width / 100;
@@ -208,7 +211,7 @@
     var rx = 6 - (e.clientY / innerHeight - 0.5) * 12, ry = (e.clientX / innerWidth - 0.5) * 16;
     document.querySelectorAll('.jwrap canvas').forEach(function (j) { j.style.setProperty('--rx', rx + 'deg'); j.style.setProperty('--ry', ry + 'deg'); });
   });
-  var rt, lastW = innerWidth; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW || innerWidth >= 900) { lastW = innerWidth; layoutHero(); } dirty = true; }, 150); }); // iOS 網址列收合只改高度，不重畫果凍字
+  var rt, lastW = innerWidth; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW || innerWidth >= 900 || !heroDrawn) { lastW = innerWidth; layoutHero(); } dirty = true; }, 150); }); // iOS 網址列收合只改高度，不重畫果凍字
 
   // ---------- 進入單元：鏡頭推進標本片，單元色布幕蓋上後換頁 ----------
   function enter(id, page) {
