@@ -290,6 +290,22 @@
 | 18 | uterine-bifurcation | 腹側鄰接膀胱、腹側被闊韌帶（子宮繫膜）懸吊。 | 腹側鄰接膀胱，由兩側闊韌帶（子宮繫膜）從骨盆與腹腔的外側壁懸吊。 | 詳見 r18.review.md | 講義有寫 |
 | 18 | utero-ovarian-ligament | UOL 終止於子宮角頭側端，接近子宮體頭側界 | UOL 終止於子宮角頭側端（子宮角尖），離子宮體很遠；子宮體在兩角會合處的尾側 | 詳見 r18.review.md | 講義有寫 |
 | 18 | vestibular-gland | 前庭腺通常位於陰蒂背側基部，母羊此區僅有黏膜皺襞 | 大前庭腺位於前庭側壁（講義 p.42 母牛），陰蒂在前庭尾端腹側；講義 p.45 標示母羊無前庭腺 | 詳見 r18.review.md | 講義有寫 |
+| 17 | cranial-vaginal-fornix | 豬、犬、貓無明顯穹窿結構 | 豬無穹窿；母犬的穹窿只沿子宮頸腹側往頭側延伸 | 詳見 r17.review.md | 講義有寫 |
+| 17 | cranial-vaginal-fornix | 易混淆：馬有穹窿但非精子屏障；豬、犬、貓完全無穹窿 | 易混淆：馬有穹窿但非精子屏障；豬無穹窿；犬的穹窿只在子宮頸腹側 | 詳見 r17.review.md | 講義有寫 |
+| 17 | cranial-vaginal-fornix | 子宮頸平滑縱褶，無明顯穹窿 | 有穹窿，沿子宮頸腹側緣往頭側延伸（子宮頸管近乎垂直，外口朝腹側） | 詳見 r17.review.md | 講義有寫 |
+| 17 | suspensory-ligament-of-ovary | 母馬：韌帶極短，卵巢幾乎緊貼腰椎旁橫膈膜，活動度極低。 | 母馬：卵巢位於腰下區、腎臟尾側，由較長的卵巢繫膜懸吊，離橫膈有一段距離。 | 詳見 r17.review.md | 講義沒寫，只依教科書 |
+| 17 | suspensory-ligament-of-ovary | 卵巢懸韌帶含卵巢動靜脈與自主神經，不屬於闊韌帶（broad ligament）組… | 卵巢懸韌帶位於卵巢繫膜（闊韌帶卵巢部）的頭側游離緣，把卵巢往頭背側連到體壁。 | 詳見 r17.review.md | 講義沒寫，只依教科書 |
+| 17 | mesometrium | 子宮繫膜為闊韌帶中段，頭尾連接輸卵管繫膜與圓韌帶起點 | 子宮繫膜是闊韌帶最大的尾側部分，頭側延續為卵巢繫膜 | 詳見 r17.review.md | 講義沒寫，只依教科書 |
+| 17 | mesometrium | 構成闊韌帶核心段，連接輸卵管繫膜與子宮圓韌帶起點 | 是闊韌帶面積最大的尾側部分，頭側延續為卵巢繫膜，外側層摺出含子宮圓韌帶的褶 | 詳見 r17.review.md | 講義沒寫，只依教科書 |
+| 17 | mesometrium | 子宮繫膜頭側與輸卵管繫膜在子宮角尖端連續 | 子宮繫膜頭側延續為卵巢繫膜，輸卵管繫膜再由卵巢繫膜分出 | 詳見 r17.review.md | 講義沒寫，只依教科書 |
+| 17 | mesosalpinx | 輸卵管繫膜是子宮闊韌帶的中段，為自卵巢繫膜外側面分出的腹膜雙層褶 | 輸卵管繫膜是自卵巢繫膜外側面分出的腹膜雙層褶 | 詳見 r17.review.md | 講義沒寫，只依教科書 |
+| 17 | vesicogenital-pouch | 屬於骨盆腔三大腹膜囊之一（另兩為恥骨膀胱陷凹、直腸生殖陷凹），為腹膜腔最尾端的盲… | 屬於骨盆腔三大腹膜囊之一（另兩為恥骨膀胱陷凹、直腸生殖陷凹），位於生殖道與膀胱之間 | 詳見 r17.review.md | 講義有寫 |
+| 17 | vesicogenital-pouch | 腹膜腔最尾端盲囊，位於膀胱與生殖道之間 | 骨盆腔腹膜陷凹之一，位於膀胱與生殖道之間；往尾側伸得最遠的是直腸生殖陷凹 | 詳見 r17.review.md | 講義有寫 |
+| 17 | mesonephric-duct-remnant | 中腎管殘留（Wolffian duct remnants）位於陰道前庭黏膜下層 | 中腎管殘留（Wolffian duct remnants）位於陰道底壁黏膜下層，往尾側開口在前庭的尿道外口附近 | 詳見 r17.review.md | 講義有寫 |
+| 17 | mesonephric-duct-remnant | 母牛常見於陰道前庭側壁 | 母牛常見於陰道底壁，開口在尿道外口兩旁 | 詳見 r17.review.md | 講義有寫 |
+| 17 | gartner-s-duct | 母牛常見於前庭側壁為明顯盲囊 | 母牛常見於陰道底壁，為成對盲管，開口在尿道外口兩旁 | 詳見 r17.review.md | 講義有寫 |
+| 17 | gartner-s-duct | 成為前庭側壁的上皮管狀殘留結構 | 成為陰道底壁的上皮管狀殘留結構 | 詳見 r17.review.md | 講義有寫 |
+| 17 | constrictor-vestibuli-muscle | 位於陰道前庭腹側壁，為一環狀橫紋肌束 | 位於陰道前庭壁內、外陰收縮肌頭側，為一環狀橫紋肌束 | 詳見 r17.review.md | 講義有寫 |
 
 ## 待使用者決定（教科書與講義原文衝突，單元先不改）
 
@@ -307,6 +323,8 @@
 | 18 | 母羊前庭腺 | Female p.33 寫有時有大前庭腺、又寫只有小前庭腺；p.45 寫 No vestibular gland | 教科書寫法也不一致 | 題目不考母羊；待你確認 |
 | 18 | uterovesical-junction | 講義沒有這個構造；唯一的框蓋在 p.52「UB」上 | — | 建議整個單元下架或改成講義有的構造 |
 | 18 | suspensory-ligament-of-uterus | Female p.51 標號 7 用此名 | 教科書稱卵巢懸韌帶 | 未出題、單元未改 |
+| 17 | suspensory-ligament-of-ovary | Female p.34：連到橫膈 | Guide p.170：連到最後肋骨背端內側的腹橫筋膜 | 題目是排序題不受影響；單元未改 |
+| 17 | cranial-vaginal-fornix | Female p.31（牛）：陰道頭段柱狀上皮 | 單元寫非角化複層扁平上皮 | 未改；同第 16 輪的前陰道上皮問題 |
 
 ## 建議（未套用）
 
@@ -470,3 +488,6 @@
 | 18 | utero-ovarian-ligament | UOL 血管分支與子宮角動脈吻合，供應子宮阜區域 | UOL 位於闊韌帶游離緣內，和子宮角尖端相連 | 講義沒寫，只依教科書 |
 | 18 | endometrial-fold | 犬貓為侵襲性合胎盤，皺襞區域為滋養層侵襲深度較淺之交互帶。 | 犬貓為環帶型胎盤（講義 p.64 Placental Scars），皺襞與胎盤帶的關係講義未提。 | 講義沒寫，只依教科書 |
 | 18 | 母馬 p.52、母犬 p.64、母羊 p.46 | 9 個錯配框（vesicular-gland 蓋在 Ve、uterovesical-junction 蓋在 UB、external／internal-cervical-os 蓋在 EUB／IUB 圖例、uterine-body 蓋 EUB、vulva 蓋 Ve）：改配成正確構造，各該改成哪個 key 見 r18.review.md（直接刪會讓縮寫露出，所以沒刪） |
+| 17 | cranial-vaginal-fornix | 存在但較淺，非精子屏障 | 子宮頸像小火山突入陰道，四周有明顯穹窿，但不是精子屏障 | 講義沒寫，只依教科書 |
+| 17 | internal-uterine-bifurcation | IUB 為黏膜層構造，EUB 為漿膜層構造，解剖層次不同。 | IUB 是子宮腔內左右兩角腔會合處，EUB 是外觀上兩角分開處；反芻類兩者相距一段距離。 | 講義沒寫，只依教科書 |
+| 17 | constrictor-vestibuli-muscle | 母犬極明顯，構成明顯的陰道前庭括約肌帶，為導尿與內視鏡定位關鍵地標。 | 母犬的前庭收縮肌圍住前庭頭段，位於外陰收縮肌頭側。 | 講義沒寫，只依教科書 |

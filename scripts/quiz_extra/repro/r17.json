@@ -1,0 +1,266 @@
+[
+  {
+    "id": "q_ai_cl_161",
+    "type": "mc",
+    "q": "看圖指認：講義 Female p.62 母犬生殖道背側觀（生殖道已從背側切開）右上方，深色框是哪一個構造？（提示：深色框是圖右上角最上面那個標籤；引線往左下指到生殖道尾段切開後、側壁斷面上那條紅色條狀構造，緊鄰它內側另有一個藍色構造屬於下一個標籤）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_tract",
+    "view": "bitch_plate_p62",
+    "showImage": true,
+    "target": "constrictor-vestibuli-muscle",
+    "opts": [
+      "前庭球（Vestibular bulb）",
+      "前庭收縮肌（Constrictor vestibuli muscle）",
+      "陰蒂窩（Clitoral fossa）",
+      "前庭小腺開口（Orifices of minor vestibular gland）"
+    ],
+    "ans": 1,
+    "explain": "正解 B。講義 p.62 右上角由上而下依序是 24 Constrictor vestibuli m.、25 Vestibular bulb、26 Clitoridal fossa。深色框是 24 Constrictor vestibuli m.（前庭收縮肌）：引線指到前庭切開後側壁斷面上那條紅色的橫紋肌束，它在前庭頭段的壁內圍住前庭。講義 p.36 母犬骨盆腔矢狀切面也標出這條肌肉，位置比 Constrictor vulvae muscle（陰唇內、靠陰門的那條）更靠頭側。A 錯：25 Vestibular bulb 的引線指到緊鄰紅色肌束內側的藍色構造；Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.195：前庭球是前庭底壁與腹外側壁黏膜深層的兩團勃起組織，和公犬的陰莖球同源，是勃起組織不是肌肉。C 錯：26 Clitoridal fossa 的引線指到最右側、前庭底壁靠陰門處的凹窩，裡面是陰蒂頭（Guide p.196）。D 錯：Orifices of Minor vestibular gland 是紅字標籤，在圖右半部、前庭左上方，紅色箭頭指到前庭黏膜上兩塊紅色虛線圈出的區域。出處：Female p.36、p.62；Guide 8th ed. p.195–196、Fig. 4-24、4-54。",
+    "units": [
+      "constrictor-vestibuli-muscle",
+      "vestibular-bulb"
+    ]
+  },
+  {
+    "id": "q_ai_cl_162",
+    "type": "cloze",
+    "q": "講義 Female p.36 母犬骨盆腔矢狀切面中，最上方（脊椎上方）有一個標籤，引線斜向下穿過子宮頸的腹側，指到子宮與膀胱之間的腹膜陷凹。Evans 解剖指引 p.184 說它在子宮左右兩旁往背側與直腸生殖陷凹相通，往腹側與恥骨膀胱陷凹相通。這個陷凹的英文名稱為 ______ pouch。（提示：空格是 1 個英文字，13 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ligaments_comparative",
+    "view": "sagittal_pouches_p36",
+    "showImage": false,
+    "clozeAns": "vesicogenital",
+    "clozeAccept": [
+      "vesicogenital",
+      "Vesicogenital",
+      "vesicogenital pouch",
+      "Vesicogenital pouch",
+      "vesico-genital",
+      "膀胱生殖陷凹"
+    ],
+    "explain": "答案：vesicogenital（Vesicogenital pouch，膀胱生殖陷凹）。字根 vesico- 指膀胱、genital 指生殖道，名稱就說明它夾在膀胱與生殖道（母犬為子宮）之間。講義 p.36 由背側往腹側依序標出 Rectogenital pouch（直腸與子宮之間）、Vesicogenital pouch（子宮與膀胱之間）、Pubovesical pouch（膀胱與恥骨、腹底壁之間）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.184：母犬的直腸生殖陷凹在子宮兩旁往腹側和膀胱生殖陷凹相通，膀胱生殖陷凹再和短淺的恥骨膀胱陷凹相通（恥骨膀胱陷凹被膀胱正中韌帶分成左右兩半）；三者同屬腹膜腔，子宮連同闊韌帶像一道隔板橫在中間，但兩旁留有通道。易混淆：公犬沒有子宮，直腸生殖陷凹在直腸與前列腺之間；Guide p.190 另寫公犬膀胱背面的生殖褶（genital fold）腹側也是膀胱生殖陷凹。出處：Female p.36；Guide 8th ed. p.184、p.190。",
+    "units": [
+      "vesicogenital-pouch",
+      "rectogenital-pouch",
+      "pubovesical-pouch"
+    ]
+  },
+  {
+    "id": "q_ai_cl_163",
+    "type": "mc",
+    "q": "講義 Female p.34 寫闊韌帶（Broad ligament）依懸吊的器官分成三部分；其中懸吊子宮的是子宮繫膜（Mesometrium）。依講義與 Evans 解剖指引，母犬子宮繫膜的範圍，下列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ligaments_comparative",
+    "view": "dorsal_ligaments",
+    "showImage": false,
+    "opts": [
+      "是闊韌帶最頭側的部分，從子宮角頭端的橫切面開始往頭側，把卵巢及卵巢的韌帶連到腰下區外側",
+      "起自骨盆外側壁與腰下區外側，附著在子宮角、子宮體、子宮頸與陰道頭端的外側",
+      "只包住左右子宮角；子宮體、子宮頸與陰道都在腹膜外，沒有闊韌帶附著",
+      "懸吊包括陰道全長在內的所有內生殖器，陰道尾段與前庭也由它覆蓋"
+    ],
+    "ans": 1,
+    "explain": "正解 B。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.169：闊韌帶是兩側附著到腰下區外側的腹膜褶，懸吊除了陰道尾段以外的所有內生殖器（陰道尾段沒有腹膜覆蓋）；子宮繫膜起自骨盆外側壁與腰下區外側，附著到陰道頭端、子宮頸、子宮體的外側與同側子宮角。所以它是闊韌帶三部中面積最大、往尾側伸得最遠的一部分；講義 p.43、p.46、p.52、p.58 各物種離體生殖道照片也把 BL 直接註明為 Broad Ligament (mesometrium)。A 錯：從子宮角頭端那個橫切面開始往頭側、把卵巢連到腰下區的，是闊韌帶的卵巢部（講義 p.63 圖例 d），是子宮繫膜往頭側的延續，不是子宮繫膜本身。C 錯：子宮體、子宮頸與陰道頭端都有子宮繫膜附著。D 錯：陰道尾段與前庭不在腹膜腔內，沒有闊韌帶（講義 p.36 矢狀切面的腹膜點線也只到陰道頭段）。出處：Female p.34、p.36、p.43、p.63；Guide 8th ed. p.169。",
+    "units": [
+      "mesometrium",
+      "broad-ligament-of-uterus"
+    ]
+  },
+  {
+    "id": "q_ai_cl_164",
+    "type": "cloze",
+    "q": "講義 Female p.63 右上角的母犬卵巢囊縱切小圖中，字母 e 標在卵巢右側那層囊壁上（字母 d 在它左上方、f 在它下方），圖例註明 e 是闊韌帶的一部分。Evans 解剖指引 p.170 說母犬的卵巢囊就是由 e 和 d 兩部分共同圍成。e 的英文名稱為 ______。（提示：1 個英文字，11 個字母；講義拼法多一個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral",
+    "showImage": false,
+    "clozeAns": "Mesosalpinx",
+    "clozeAccept": [
+      "Mesosalpinx",
+      "mesosalpinx",
+      "Mesosalipinx",
+      "輸卵管繫膜"
+    ],
+    "explain": "答案：Mesosalpinx（輸卵管繫膜；講義拼作 Mesosalipinx）。講義 p.63 圖例：d 是闊韌帶的卵巢部、e 是闊韌帶的輸卵管部（oviduct part of broad lig.）、f 是子宮部 Mesometrium；p.34 也寫闊韌帶分成 uterine/Mesometrium、oviduct/Mesosalipinx、ovary/Mesovarioum 三部分。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.168–170：每個卵巢包在薄壁的腹膜囊（卵巢囊，Ovarian bursa）內，囊壁由卵巢部與輸卵管繫膜共同構成；輸卵管繫膜把輸卵管連到卵巢部上，所以在囊的外側壁上可以摸到一條細索狀的增厚，就是在壁內往頭側再折返往尾側走的輸卵管；囊在內側面有一個裂縫狀開口通向腹膜腔。易混淆：輸卵管繫膜是腹膜褶，不是索狀韌帶；連卵巢與子宮角頭端的索狀構造是卵巢固有韌帶（圖例 b）。出處：Female p.34、p.63；Guide 8th ed. p.168–170。",
+    "units": [
+      "mesosalpinx",
+      "ovarian-bursa"
+    ]
+  },
+  {
+    "id": "q_ai_cl_165",
+    "type": "mc",
+    "q": "母犬卵巢附近的三條韌帶，連同卵巢與子宮角頭端，大致串成一條由頭側往尾側的線。依講義 Female p.34 的韌帶清單與 Evans 解剖指引 p.170，由頭側往尾側的排列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral",
+    "showImage": false,
+    "opts": [
+      "卵巢固有韌帶 → 卵巢 → 卵巢懸韌帶 → 子宮角頭端 → 子宮圓韌帶 → 腹股溝管",
+      "卵巢懸韌帶 → 卵巢 → 子宮圓韌帶 → 子宮角頭端 → 卵巢固有韌帶 → 腹股溝管",
+      "子宮圓韌帶 → 卵巢 → 卵巢固有韌帶 → 子宮角頭端 → 卵巢懸韌帶 → 腹股溝管",
+      "卵巢懸韌帶 → 卵巢 → 卵巢固有韌帶 → 子宮角頭端 → 子宮圓韌帶 → 腹股溝管"
+    ],
+    "ans": 3,
+    "explain": "正解 D。講義 p.34：卵巢懸韌帶（Suspensory ligament）連卵巢與橫膈；卵巢固有韌帶（Proper/ovarian ligament）連卵巢與輸卵管末端（即子宮角頭端）；子宮圓韌帶（Round ligament）從輸卵管末端連到腹膜鞘突的底，是胚胎引帶的殘跡。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.170：懸韌帶從卵巢往頭背側連到體壁，把卵巢固定在較頭側的位置；固有韌帶很短，把卵巢連到子宮角頭端；從這一點往尾外側到腹股溝管，有一道子宮繫膜外側層摺出的褶，游離緣內就是子宮圓韌帶。所以順序是：懸韌帶（最頭側）→ 卵巢 → 固有韌帶 → 子宮角頭端 → 圓韌帶 → 腹股溝管（講義 p.63 母犬腹側觀圖例 a、b、c 也照這個順序由頭往尾排列）。A 錯：把懸韌帶與固有韌帶對調；懸韌帶在卵巢頭側，不會連到子宮角。B 錯：把固有韌帶與圓韌帶對調；圓韌帶才是往腹股溝管走的那條。C 錯：把懸韌帶與圓韌帶對調。出處：Female p.34、p.63；Guide 8th ed. p.170。",
+    "units": [
+      "suspensory-ligament-of-ovary",
+      "proper-ligament-of-ovary",
+      "round-ligament-of-uterus"
+    ]
+  },
+  {
+    "id": "q_ai_cl_166",
+    "type": "mc",
+    "q": "講義 Female p.31、p.42、p.53、p.62 都標出陰道的 Fornix（穹窿）。這個構造是怎麼形成的？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cow_cervix",
+    "view": "opened_caruncles_p44",
+    "showImage": false,
+    "opts": [
+      "子宮頸尾端突入陰道腔，陰道壁在突出部周圍往回折，留下圍著子宮頸的盲凹",
+      "陰道與前庭交界的括約肌收縮時，在陰道頭端擠出的暫時性皺褶",
+      "子宮頸管內最尾側一道環狀皺襞的游離緣與管壁之間的凹陷",
+      "腹膜在陰道頭端背側反折，於直腸與陰道之間形成的腹膜陷凹"
+    ],
+    "ans": 0,
+    "explain": "正解 A。講義 p.62 母犬子宮頸縱切圖：20 Vaginal portion of uterus「The end of uterus projects into vagina」，旁邊的 19 就是 Vaginal fornix；p.53 母馬寫子宮頸像「small volcano」一樣突入陰道；p.31 示意圖的黃色箭頭也指在子宮頸突出部與陰道壁之間；p.42 母牛照片綠圈圍住 Cervical os 周圍那一圈凹陷。所以穹窿是子宮頸突入陰道後，陰道壁圍著它形成的盲凹。沒有突入的就沒有穹窿：講義 p.29 母豬子宮頸與陰道平滑相接，標明「No fornix vagina」。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194：母犬陰道最頭側的部分就是穹窿，沿著子宮頸的腹側緣往頭側延伸（母犬子宮頸管近乎垂直，外口朝腹側）。B 錯：p.31 的 Vulva-Vaginal Sphincter 位在陰道與前庭交界，離子宮頸很遠，和穹窿無關。C 錯：子宮頸環（Cervical rings）是子宮頸管內的皺襞，穹窿在子宮頸外面、陰道腔內。D 錯：直腸與生殖道之間的腹膜陷凹是直腸生殖陷凹（p.36），屬腹膜腔，不在陰道腔內。出處：Female p.29、p.31、p.42、p.53、p.62；Guide 8th ed. p.194。",
+    "units": [
+      "cranial-vaginal-fornix",
+      "fornix-of-vagina",
+      "cervix-uteri"
+    ]
+  },
+  {
+    "id": "q_ai_cl_167",
+    "type": "mc",
+    "q": "講義 Female p.44 母牛子宮頸切開照片中，從下方陰道端（兩個 FV 箭頭之間）往子宮方向畫了一條彎彎曲曲、帶箭頭的黑色虛線，旁邊的 CR 引線指到管腔內一道道橫向的隆起；p.47 母羊同類照片也有一條這樣的虛線，一路畫到 UtB。這條虛線最合理的解讀是什麼？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cow_cervix",
+    "view": "opened_caruncles_p44",
+    "showImage": false,
+    "opts": [
+      "子宮頸管壁有兩排左右交錯咬合的肉墊，通道本身呈螺旋狀",
+      "子宮頸黏膜只有縱向皺襞，管腔其實是直的，虛線彎曲是標本被拉扯造成",
+      "子宮頸環一道道突入管腔、彼此不在同一直線上，通道只能在環與環之間迂迴前進",
+      "虛線標的是子宮頸壁內血管的走向，不是管腔"
+    ],
+    "ans": 2,
+    "explain": "正解 C。講義 p.44 圖例 CR = Cervical Rings；p.28 寫母牛子宮頸由厚的結締組織構成，有 4–5 道 annular rings。虛線表示通過子宮頸管的路徑：一道道環從管壁突入管腔，通道只能在環與環之間左彎右拐，這就是講義 p.30 說母牛、母羊（還有母犬、母貓）的子宮頸是精子運輸屏障的原因，人工授精時授精管也因此不易通過（講義沒畫出虛線的圖說，這裡依兩張照片的走向解讀）；p.47 母羊照片的虛線同樣在一道道 CR 之間迂迴。A 錯：交錯咬合的肉墊（Interdigitating pads）是母豬子宮頸的特徵（p.29、p.59）。B 錯：只有縱向皺襞（Longitudinal folds）、通道暢通的是母馬子宮頸（p.29「No obstacles」、p.53 Cervical Folds）。D 錯：p.44 的血管（V = Blood Vessels）標在右下方另一張子宮組織照片上，不是這條虛線。出處：Female p.28–30、p.44、p.47。",
+    "units": [
+      "cervical-ring",
+      "cervix-uteri"
+    ]
+  },
+  {
+    "id": "q_ai_cl_168",
+    "type": "mc",
+    "q": "講義在兩種家畜的生殖道圖上，用綠字標出 Gartner's ducts，並註明它們是 blind sacs（盲囊）、是胚胎期一條管道的殘跡。講義寫這些盲囊見於哪兩種家畜？",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_cow_tract",
+    "view": "plate_832_p42",
+    "showImage": false,
+    "opts": [
+      "母馬與母犬",
+      "母羊與母馬",
+      "母牛與母豬",
+      "母犬與母貓"
+    ],
+    "ans": 2,
+    "explain": "正解 C。講義 p.42（Reproductive System of Cow）與 p.56（Reproductive System of Sow）都寫「Gartners ducts – blind sacs: remnants of the Wolffian duct found in sow and cow」，也就是中腎管（Wolffian duct）尾段退化不全留下的盲囊，位在陰道底壁、開口靠近尿道外口。A、B、D 錯：講義其他物種（母馬、母羊、母犬、母貓）的頁面都沒有標出 Gartner's ducts，講義只寫 sow and cow。實驗課看母牛、母豬標本時，要把這兩條盲囊和同一區域的另外兩種構造分開：尿道下憩室（Suburethral diverticulum，p.38：反芻類與豬有、馬沒有，是尿道外口腹側的單一盲袋）與大前庭腺開口（p.33、p.42：母牛的大前庭腺經單一導管開口在前庭側壁）。出處：Female p.33、p.38、p.42、p.56。",
+    "units": [
+      "gartner-s-duct",
+      "mesonephric-duct-remnant"
+    ]
+  },
+  {
+    "id": "q_ai_cl_169",
+    "type": "sa",
+    "q": "講義 Female p.42 把陰道底壁的 Gartner's ducts 註明為「remnants of the Wolffian duct」；Male p.41 則在公馬左右輸精管壺腹之間的生殖褶內標出一條「Müllerian duct remains」。請說明：(1) 中腎管（Wolffian duct）與中腎旁管（Müllerian duct）在公畜、母畜各自發育成什麼；(2) 為什麼前者的殘跡出現在母畜，後者的殘跡出現在公畜。",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cow_tract",
+    "view": "plate_832_p42",
+    "showImage": false,
+    "keyConcepts": [
+      "Wolffian (mesonephric) duct: male → epididymal duct, ductus deferens, vesicular gland; female → regresses（中腎管：公畜發育成副睪管、輸精管、精囊腺；母畜退化）",
+      "Müllerian (paramesonephric) duct: female → uterine tube, uterus, cervix, cranial vagina; male → regresses（中腎旁管：母畜發育成輸卵管、子宮、子宮頸、陰道頭段；公畜退化）",
+      "Remnants = incompletely regressed duct of the opposite sex（殘跡是「該性別本來應該退化」的那條管道沒有退乾淨）"
+    ],
+    "explain": "⚡ 精簡版：胚胎兩性都有兩對管道。中腎管→公畜的副睪管、輸精管、精囊腺，母畜退化；中腎旁管→母畜的輸卵管、子宮、子宮頸、陰道頭段，公畜退化。哪一條在該性別該退化卻沒退乾淨，就留下殘跡：母畜留中腎管殘跡（Gartner's ducts），公畜留中腎旁管殘跡（壺腹之間的中線小盲管）。\n\n完整解析：(1) 性分化前，胚胎同時有中腎管（Wolffian duct）與中腎旁管（Müllerian duct）。公畜睪丸的間質細胞分泌睪固酮，使中腎管保留並發育成副睪管、輸精管與精囊腺；睪丸的支持細胞分泌抗繆勒氏管激素，使中腎旁管退化。母畜沒有這兩種激素，中腎管退化；中腎旁管發育成輸卵管、子宮、子宮頸與陰道頭段（陰道尾段與前庭來自尿生殖竇）。(2) 所以殘跡永遠是「該性別本來應該退化」的那條：母畜的中腎管尾段若沒退乾淨，就在陰道底壁黏膜下留下左右成對的盲管，講義 p.42、p.56 標為 Gartner's ducts（blind sacs），寫明見於母牛與母豬；公畜的中腎旁管尾段若沒退乾淨，就在兩側輸精管壺腹之間留下一條中線小盲管（Male p.41 的 Müllerian duct remains）。這兩種殘跡都沒有生理功能，臨床上偶爾會擴張成囊腫。出處：Female p.42、p.56；Male p.41；胚胎學依 Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》泌尿生殖器發生一節。",
+    "units": [
+      "mesonephric-duct-remnant",
+      "gartner-s-duct",
+      "uterus-masculinus"
+    ]
+  },
+  {
+    "id": "q_ai_cl_170",
+    "type": "mc",
+    "q": "講義 Female p.43 右側那張已從背側剖開的母牛生殖道照片中，縮寫 IUB 標在哪裡？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cow_tract",
+    "view": "excised_dorsal_opened",
+    "showImage": false,
+    "opts": [
+      "子宮頸尾端、緊鄰陰道穹窿（FV）處",
+      "子宮頸（CX）虛線範圍的中段，一道道子宮頸環之間",
+      "子宮角頭端、輸卵管接上子宮角的地方",
+      "子宮頸（CX）頭端附近，標本中線上"
+    ],
+    "ans": 3,
+    "explain": "正解 D。講義 p.43 圖例：IUB = Internal Uterine Bifurcation（子宮內分叉）、EUB = External Uterine Bifurcation（子宮外分叉）。右圖中 IUB 的引線指到 CX 虛線範圍的頭端、標本中線上，也就是子宮腔裡左右兩個子宮角腔開始分開的地方；所以 IUB 幾乎就在子宮頸頭端，母牛真正的子宮體腔很短（Dyce：外觀上像子宮體的那一段，大部分是兩角尾段併在一起）。A 錯：子宮頸尾端、FV 處是子宮頸突入陰道的地方，在 CX 的另一端。B 錯：CX 範圍內是子宮頸管，管壁上是一道道子宮頸環（p.44 的 CR），子宮腔要過了子宮頸頭端才開始，分叉點不會在子宮頸管中段。C 錯：子宮角頭端接輸卵管的地方是子宮輸卵管連接處，離 IUB 最遠。出處：Female p.43；Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》反芻類子宮一節。",
+    "units": [
+      "internal-uterine-bifurcation",
+      "external-uterine-bifurcation"
+    ]
+  },
+  {
+    "id": "q_ai_cl_205",
+    "type": "mc",
+    "q": "看圖指認：講義 Female p.42 母牛生殖道教科書版畫（832）的前庭部分中，深色框是哪一個構造？（提示：深色框在圖右側中段；它的引線往左略向下延伸，指到中線旁一條縱褶頭端的小開口）",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_cow_tract",
+    "view": "plate_832_p42",
+    "showImage": true,
+    "target": "gartner-s-duct",
+    "opts": [
+      "加特納管（Gartner's ducts）",
+      "尿道下憩室（Suburethral diverticulum）",
+      "大前庭腺開口（Orifice of greater vestibular gland）",
+      "尿道外口（Urethral opening）"
+    ],
+    "ans": 0,
+    "explain": "正解 A。深色框蓋住的是綠字「Gartners ducts – blind sacs」，它上方一行黑字寫「remnants of the Wolffian duct found in sow and cow」；引線從右側往左下指到尿道外口右旁那條縱褶頭端的小開口，表示這對中腎管殘跡在陰道底壁黏膜下往尾側走，開口在尿道外口附近。B 錯：Suburethral Diverticulum 的標籤在圖左側，引線指到尿道外口腹側的單一盲袋（p.38：導尿時會擋住導管）。C 錯：Orifice of Greater vestibular gland 的標籤在深色框下方，引線指到前庭側壁、大前庭腺（綠字 Greater vestibular gland）旁的開口。D 錯：Urethral opening 的標籤在圖左側，引線往右指到中線上的尿道外口。出處：Female p.33、p.38、p.42。",
+    "units": [
+      "gartner-s-duct",
+      "suburethral-diverticulum",
+      "orifice-of-greater-vestibular-gland"
+    ]
+  }
+]
