@@ -324,6 +324,7 @@
 
 | 輪 | 單元 | 講義原文 | 教科書說法 | 目前處理 |
 |---|---|---|---|---|
+| 全部 | 血管／神經／淋巴相關單元（Male p.1 標為明年範圍） | Male p.1：血管、神經、淋巴屬下學年 | — | 29 題標 `"scope":"next-year"`，只考指認或位置；請決定：保留這 29 題、改成預設隱藏、或整批刪除 |
 | 1 | tunica-vaginalis（題目 q_ai_cl_010） | Male p.8：Tunica vaginalis = Peritoneum + Transversus abdominis fascia | Dyce：鞘膜漿膜只來自腹膜鞘膜突，腹橫筋膜變成精索內筋膜、融合在壁層外面 | 單元不改；題目照講義出題，詳解並列兩種說法 |
 | 4 | pelvic-urethra（題目 q_ai_cl_032） | Male p.33：Urethralis — Form from the smooth muscle of urinary bladder | Fletcher（UMN）、Dyce：尿道肌是包圍骨盆部尿道的橫紋肌，受陰部神經支配；cards.json c_gen_male_muscles_4 也寫橫紋肌 | 單元與題目都不寫肌肉類型；既有 q_ai_gen_male_muscles_4 系列寫橫紋肌，待決定 |
 | 5 | outer-layer-of-prepuce／inner-layer-of-prepuce | Male p.43：outer／inner layer 指包皮的兩層摺疊（外褶、內褶） | NAV／Dyce：lamina externa（皮膚）／lamina interna（內襯）；r04 已套用的包皮膜修正用的是後者 | 未改；考慮在單元名稱後加註「外褶／內褶」 |
