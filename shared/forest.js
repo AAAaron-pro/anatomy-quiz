@@ -50,8 +50,8 @@ appleFruit: `<g class="F"><path d="M100 70c-16-10-38-2-38 22 0 24 18 40 30 40 4 
 fern: `<path d="M100 196C98 150 90 100 70 50"/><path d="M96 170l-24-8M96 170l22-12M94 148l-26-10M94 148l22-14M90 126l-24-12M90 126l20-16M84 104l-20-12M84 104l16-16M78 82l-16-12M78 82l12-16" class="thin"/>`,
 grass: `<path d="M60 196c2-20 8-34 18-44M78 196c0-24 4-40 12-52M96 196c2-18 0-32-6-44M112 196c2-22 8-36 18-46M130 196c-2-16-8-28-16-36M146 196c2-14 6-24 14-30"/>`,
 flower: `<path d="M100 196v-70M100 160c-14-2-24-12-26-24 14 0 24 10 26 24zM100 146c12-4 22-14 22-28-12 2-20 12-22 28z"/><g class="F"><circle cx="100" cy="112" r="9"/><circle cx="100" cy="92" r="11"/><circle cx="118" cy="104" r="11"/><circle cx="114" cy="124" r="11"/><circle cx="86" cy="124" r="11"/><circle cx="82" cy="104" r="11"/><circle cx="100" cy="112" r="8"/></g><circle cx="100" cy="112" r="3" class="dot"/>`,
-dog: `<g class="F"><path d="M40 100C40 90 50 86 62 86H120L130 70L136 58L142 66L150 64L160 74L170 78C172 84 168 88 162 88L148 90L144 104C144 110 140 112 136 112L134 150H126L122 118H76L70 150H62L60 114C50 112 42 108 40 100Z"/></g><circle cx="153" cy="73" r="2.5" class="dot"/><path d="M42 94C32 88 28 78 30 70M142 66L139 56"/><path d="M80 96c10 6 26 6 36 0" class="thin"/>`,
-cow: `<g class="F"><path d="M42 84c4-10 14-16 26-16h66c10 0 16-6 22-12l8-6 10 6-6 4 6 10c4 10 2 20-6 26l-8 6v8c0 8-6 14-14 14H126v46h-10l-4-32H70l-4 32H56v-38c-10-6-16-18-14-30z"/></g><circle cx="170" cy="66" r="2.5" class="dot"/><path d="M44 92c-10 6-14 18-12 30M80 82c8 8 6 22-4 28M110 78c-8 10-4 22 8 26" class="thin"/><path d="M90 116c2 8 8 12 16 12" class="thin"/>`,
+dog: `<g class="F"><path d="M44 104C44 94 52 88 64 88H118C124 88 128 84 130 78L134 68C138 62 146 60 152 64L166 70L174 80C174 84 170 86 166 86L150 88L146 102C146 108 142 112 138 112L136 152H128L124 116H74L70 152H62L60 114C50 112 44 108 44 104Z"/><path d="M140 64C133 66 131 75 133 84C139 82 143 75 143 66Z"/></g><path d="M46 98C36 90 34 78 38 66" /><circle cx="155" cy="72" r="2.6" class="dot"/><circle cx="173" cy="80" r="2" class="dot"/><path d="M84 96C96 101 110 101 120 96" class="thin"/>`,
+cow: `<g class="F"><path d="M42 104C42 88 46 74 58 72H128C136 72 142 76 146 82L152 90L160 84L176 88L183 108C183 115 177 118 170 116L158 112L150 108L147 118C145 122 141 124 137 124L139 160H129L125 128H70L66 160H56L54 124C46 120 42 112 42 104Z"/></g><path d="M78 128C80 137 92 137 94 128" /><path d="M160 85C156 77 160 71 167 72M161 92L150 97L157 100" /><circle cx="168" cy="96" r="2.6" class="dot"/><circle cx="178" cy="110" r="1.8" class="dot"/><path d="M68 80C80 76 94 84 89 95C83 103 70 99 69 90ZM106 96C115 92 124 99 120 107C114 113 103 108 106 100ZM60 104C66 102 70 108 66 114" class="thin"/><path d="M42 88C34 98 32 114 34 130M34 130L29 139M34 130L38 140" />`,
 calf: `<g class="F"><path d="M60 110c2-8 10-14 20-14h44c6 0 10-4 14-8l6-4 8 4-4 4 4 8c2 8 0 14-6 18l-6 4c0 6-4 10-10 10h-6v34h-8l-4-24H86l-4 24h-8v-30c-8-6-14-16-14-26z"/></g><circle cx="146" cy="96" r="2" class="dot"/>`,
 nest: `<path d="M20 120c40 6 120 4 166-10" /><g class="F"><path d="M70 116c0 14 14 22 30 22s30-8 30-22z"/><ellipse cx="92" cy="110" rx="9" ry="11"/><ellipse cx="108" cy="110" rx="9" ry="11"/></g><path d="M72 124c18 4 38 4 56 0M74 130c16 3 34 3 50 0" class="thin"/>`,
 perch: `<path d="M10 150c50-8 110-24 170-50M120 124l20-30M60 140l-14-24" /><path d="M140 94c6-4 12-4 16 0M46 116c-6-6-12-6-16-2" class="thin"/>`,
@@ -60,9 +60,9 @@ deer: `<g class="F"><path d="M124 70l6 14c8 2 16 8 18 16l-6 6-14-4c-4 10-4 22 0 
 horse: `<g class="F"><path d="M40 92C40 80 52 74 66 76H118C126 70 132 60 136 48L140 36L146 44L154 46C160 52 166 60 168 68L164 74L152 70L146 78L136 94C134 100 132 104 128 106L130 150H122L116 112H70L64 150H56L58 108C46 106 40 100 40 92Z"/></g><circle cx="152" cy="57" r="2.5" class="dot"/><path d="M42 88C30 92 26 108 28 124"/><path d="M136 48C128 56 122 66 118 76M131 52C123 60 117 68 113 76M74 90c14 6 30 6 42-2" class="thin"/>`,
 vine: `<path d="M100 196c-4-30-20-50-40-70-14-14-24-34-20-60M80 144c14-10 30-12 46-6M64 112c-12-4-22-14-26-28M52 84c10-10 24-14 38-12"/><g class="F"><circle cx="126" cy="138" r="5"/><circle cx="38" cy="84" r="5"/><circle cx="90" cy="72" r="5"/><circle cx="40" cy="66" r="5"/></g>`
 }, {
-rabbit: `<g class="F"><path d="M60 150c-12 0-20-8-20-20 0-16 14-30 36-32 14-2 26 2 34 10l10-6c-2-14 0-34 8-40 6 6 4 24 0 38 6-10 16-24 24-24 4 8-6 26-18 34 8 6 12 14 10 22-2 6-8 8-14 8h-8c4 6 6 12 2 18H98l-2-8c-8 4-18 4-26 0z"/></g><circle cx="146" cy="104" r="2.5" class="dot"/><circle cx="42" cy="128" r="8" class="thin"/>`,
-squirrel: `<g class="F"><path d="M70 150c-26-6-40-30-34-58 6-24 26-40 46-36 18 4 22 22 14 36-6 10-18 16-22 30"/><path d="M84 150c-4-14 0-30 12-40l6-16c2-8 8-14 16-14l6-12 6 12c8 4 12 12 10 20l-10 6v8c8 10 8 24 0 34-6 4-12 4-16 2l2 8h-12l-2-8z"/></g><circle cx="122" cy="88" r="2.5" class="dot"/><path d="M60 80c6 6 8 16 4 24M50 100c8 2 14 8 14 16" class="thin"/>`,
-fox: `<g class="F"><path d="M30 120c10-10 24-14 40-12l48-2 10-20 6-16 8 14 8-12 4 18c8 4 14 10 16 18l-18 6-6 10c-2 8-4 14-8 18l2 28h-10l-4-24H74l-6 24H58l2-28c-12 4-24 4-30-2z"/></g><path d="M30 120c-12 4-20 0-24-8 8-2 16 0 24 8z"/><circle cx="146" cy="104" r="2.5" class="dot"/><path d="M132 112c6 4 12 6 18 4" class="thin"/>`,
+rabbit: `<g class="F"><path d="M129 93C122 70 122 52 129 43C136 51 139 71 137 92Z"/><path d="M140 91C140 68 147 52 155 48C158 58 151 77 147 93Z"/><path d="M52 152C40 136 46 112 70 104C90 98 112 104 124 116C130 126 128 142 120 152Z"/><circle cx="138" cy="106" r="16"/><circle cx="48" cy="134" r="8"/></g><circle cx="144" cy="102" r="2.4" class="dot"/><circle cx="153" cy="108" r="1.8" class="dot"/><path d="M131 82C130 70 130 60 132 52M144 82C145 70 148 60 151 56M116 152H130M150 112L162 110M150 114L161 117" class="thin"/>`,
+squirrel: `<g class="F"><path d="M84 152C46 154 26 118 36 84C46 52 84 40 100 60C110 74 104 94 88 96C96 108 100 128 94 142Z"/><path d="M94 152C88 132 92 114 104 102C108 92 112 86 118 82L120 66L127 77C137 77 145 85 147 95L141 101C139 107 133 111 127 113C135 121 137 137 131 152Z"/></g><circle cx="135" cy="89" r="2.6" class="dot"/><circle cx="140" cy="118" r="6" class="F2"/><path d="M127 113L136 117M102 152H122" /><path d="M48 92C56 80 70 74 82 78M44 112C54 106 66 104 76 108" class="thin"/>`,
+fox: `<path class="Ff" d="M60 112C42 102 22 110 12 128C26 134 46 130 60 120Z"/><path d="M12 128C18 123 25 123 30 128" class="thin"/><g class="F"><path d="M58 112C70 102 100 100 122 104C130 96 136 88 140 80L144 62L151 77L159 64L161 81C168 86 176 91 186 96C180 102 170 104 160 104C151 108 145 114 141 122L143 160H134L130 128H100L96 160H87L85 126C73 124 62 120 58 112Z"/></g><circle cx="163" cy="88" r="2.6" class="dot"/><circle cx="186" cy="96" r="2.4" class="dot"/><path d="M146 104C152 110 156 116 156 122" class="thin"/>`,
 hedgehog: `<g class="F"><path d="M40 150c0-30 26-50 60-50 26 0 46 14 52 30l18 10c2 6-2 10-8 10H40z"/></g><path d="M52 122l-8-10M64 112l-4-14M78 106l0-14M94 102l4-14M110 104l8-12M124 110l12-8M136 120l14-2M58 136l-10-4M74 126l-4-10M92 120l2-12M108 120l8-10" class="thin"/><circle cx="158" cy="138" r="2.5" class="dot"/><path d="M60 150v8M120 150v8"/>`,
 owl: `<g class="F"><path d="M100 40c-22 0-36 8-38 20l-4-12 14 6c8-4 18-6 28-6s20 2 28 6l14-6-4 12c-2-12-16-20-38-20z"/><path d="M62 60c-4 30-2 70 10 96 8 10 20 14 28 14s20-4 28-14c12-26 14-66 10-96-10 10-24 14-38 14s-28-4-38-14z"/></g><circle cx="84" cy="78" r="12"/><circle cx="116" cy="78" r="12"/><circle cx="84" cy="78" r="4" class="dot"/><circle cx="116" cy="78" r="4" class="dot"/><path d="M96 92l4 8 4-8"/><path d="M80 118c6 4 12 4 18 0M102 118c6 4 12 4 18 0M86 134c6 4 10 4 14 0M104 134c6 4 10 4 14 0" class="thin"/><path d="M40 172h120"/>`,
 butterfly: `<g class="F"><path d="M100 100c-10-30-40-50-60-40-14 8-4 36 20 44-20 6-24 30-10 36 16 6 40-10 50-40z"/><path d="M100 100c10-30 40-50 60-40 14 8 4 36-20 44 20 6 24 30 10 36-16 6-40-10-50-40z"/></g><path d="M100 80v50M100 80l-8-14M100 80l8-14"/>`,
@@ -92,11 +92,11 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   // ---------- 場景配置（位置用畫面百分比；band＝前後層，滑鼠視差與大小不同） ----------
   // 藏身處：每個單元一個主題角落與提示動物
   var SPOTS = {
-    avian: { x: 14, px: 30, y: 60, w: 19, band: 2, how: 'drop', hint: '樹冠在沙沙作響……' },
-    bone: { x: 80, px: 70, y: 11, w: 22, band: 2, how: 'pop', hint: '狗在樹根下挖東西……' },
-    repro: { x: 34, px: 36, y: 10, w: 21, band: 2, how: 'grow', hint: '花叢裡有東西在長……' },
-    neuro: { x: 62, y: 24, w: 18, band: 1, how: 'draw', hint: '藤蔓的節點在發光……' },
-    muscle: { x: 49, y: 40, w: 15, band: 0, how: 'gallop', hint: '山丘後面有馬蹄聲……' }
+    avian: { x: 14, px: 30, y: 60, w: 12, band: 2, how: 'drop', hint: '樹冠在沙沙作響……' },
+    bone: { x: 80, px: 70, y: 11, w: 13, band: 2, how: 'pop', hint: '狗在樹根下挖東西……' },
+    repro: { x: 34, px: 36, y: 10, w: 12, band: 2, how: 'grow', hint: '花叢裡有東西在長……' },
+    neuro: { x: 62, px: 64, y: 26, w: 11, band: 1, how: 'draw', hint: '藤蔓的節點在發光……' },
+    muscle: { x: 49, y: 40, w: 9, band: 0, how: 'gallop', hint: '山丘後面有馬蹄聲……' }
   };
   // [圖, x%, bottom%, 寬vw, band, 單元色, 動畫類別]
   var PROPS = [
@@ -111,7 +111,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     ['vine', 58, 20, 11, 1, 'neuro', 'vine'], ['fern', 69, 18, 8, 1, 'neuro', 'sway s2'], ['deer', 74, 16, 11, 1, 'neuro', 'graze'],
     ['bush', 4, 14, 12, 1, 'repro', ''], ['mushroom', 30, 15, 5, 1, 'bone', ''], ['log', 52, 12, 12, 1, 'bone', ''],
     ['oak', -9, -4, 38, 2, 'avian', 'sway big'], ['oak', 74, -6, 34, 2, 'bone', 'sway big s2'],
-    ['dog', 66, 4, 11, 2, 'bone', 'dig'], ['cow', 52, 6, 13, 2, 'repro', 'graze'], ['calf', 46, 6, 8, 2, 'repro', 'graze s2'],
+    ['dog', 66, 4, 11, 2, 'bone', 'dig'], ['cow', 52, 6, 13, 2, 'repro', 'graze'], ['cow', 45, 6, 8, 2, 'repro', 'graze s2'],
     ['flower', 30, 2, 6, 2, 'repro', 'sway s3'], ['flower', 34, 3, 5, 2, 'avian', 'sway'], ['flower', 42, 2, 6, 2, 'muscle', 'sway s2'], ['flower', 47, 1, 5, 2, 'neuro', 'sway s3'],
     ['grass', 0, -2, 14, 2, 'bone', 'sway fast'], ['grass', 22, -3, 12, 2, 'repro', 'sway fast s2'], ['grass', 58, -3, 13, 2, 'avian', 'sway fast'], ['grass', 92, -2, 12, 2, 'neuro', 'sway fast s3'],
     ['fern', 12, 0, 9, 2, 'neuro', 'sway s2'], ['bush', 96, 2, 10, 2, 'muscle', ''],
@@ -136,7 +136,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     list.forEach(function (u) { units[u.id] = u; });
     root = document.getElementById('forest');
     var stars = ''; for (var i = 0; i < 46; i++) stars += '<i style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * 17.9) % 46).toFixed(1) + '%;animation-delay:-' + (i % 7) + 's"></i>';
-    var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon">' + art('moon') + '</div><div class="world"><div class="scene">';
+    var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" class="dark"/><path class="lit" d=""/></svg></div><div class="world"><div class="scene">';
     [0, 1, 2].forEach(function (b) {
       h += '<div class="band b' + b + '" data-band="' + b + '">';
       PROPS.forEach(function (p) { if (p[4] === b) h += '<div class="prop ' + p[6] + ' k-' + p[0] + '" style="left:' + p[1] + '%;bottom:' + p[2] + '%;width:calc(var(--fw) * ' + p[3] + ');--c:' + col(p[5]) + ';--sd:-' + ((p[1] * 7) % 6).toFixed(1) + 's">' + art(p[0]) + '</div>'; });
@@ -160,44 +160,66 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       list.map(function (u) { return '<button type="button" data-find="' + u.id + '" style="--c:' + col(u.id) + '"><i></i><span>' + u.name + '</span><small>' + (u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
       '</nav><button type="button" class="f-reset" hidden>回到全景</button>';
     root.innerHTML = h;
-    world = root.querySelector('.world'); focused = null;
+    world = root.querySelector('.world'); focused = null; centers = null; bands = [].slice.call(root.querySelectorAll('.band'));
     fit();
-    if (!bound) { bound = true; bind(); if (!RM) cycle(); }
+    if (!bound) { bound = true; bind(); cycle(); }
     root.classList.toggle('is-day', RM || !root.classList.contains('is-night'));
   }
 
-  // ---------- 日夜：120 秒一輪，太陽月亮沿弧線走 ----------
+  // ---------- 太陽與月亮：用台北（北緯 25.03°、東經 121.56°）此刻的實際高度角與方位角（SunCalc 的低精度公式） ----------
+  var RAD = Math.PI / 180, OBL = RAD * 23.4397, LAT = 25.03, LNG = 121.56;
+  function days(d) { return d.valueOf() / 864e5 - 0.5 + 2440588 - 2451545; }
+  function ra(l, b) { return Math.atan2(Math.sin(l) * Math.cos(OBL) - Math.tan(b) * Math.sin(OBL), Math.cos(l)); }
+  function dec(l, b) { return Math.asin(Math.sin(b) * Math.cos(OBL) + Math.cos(b) * Math.sin(OBL) * Math.sin(l)); }
+  function sunC(d) { var M = RAD * (357.5291 + 0.98560028 * d), L = M + RAD * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + RAD * 102.9372 + Math.PI; return { dec: dec(L, 0), ra: ra(L, 0) }; }
+  function moonC(d) { var L = RAD * (218.316 + 13.176396 * d), M = RAD * (134.963 + 13.064993 * d), F = RAD * (93.272 + 13.229350 * d), l = L + RAD * 6.289 * Math.sin(M), b = RAD * 5.128 * Math.sin(F); return { ra: ra(l, b), dec: dec(l, b), dist: 385001 - 20905 * Math.cos(M) }; }
+  function horiz(c, d) { var H = RAD * (280.16 + 360.9856235 * d) + RAD * LNG - c.ra, phi = RAD * LAT; return { az: Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(c.dec) * Math.cos(phi)), alt: Math.asin(Math.sin(phi) * Math.sin(c.dec) + Math.cos(phi) * Math.cos(c.dec) * Math.cos(H)) }; }
+  function sky(date) {
+    var d = days(date), s = sunC(d), m = moonC(d), sd = 149598000;
+    var phi = Math.acos(Math.sin(s.dec) * Math.sin(m.dec) + Math.cos(s.dec) * Math.cos(m.dec) * Math.cos(s.ra - m.ra));
+    var inc = Math.atan2(sd * Math.sin(phi), m.dist - sd * Math.cos(phi));
+    var ang = Math.atan2(Math.cos(s.dec) * Math.sin(s.ra - m.ra), Math.sin(s.dec) * Math.cos(m.dec) - Math.cos(s.dec) * Math.sin(m.dec) * Math.cos(s.ra - m.ra));
+    return { sun: horiz(s, d), moon: horiz(m, d), frac: (1 + Math.cos(inc)) / 2, phase: 0.5 + 0.5 * inc * (ang < 0 ? -1 : 1) / Math.PI };
+  }
+  // 月相：亮面＝外緣半圓＋明暗界線（橢圓弧）；上弦亮右邊、下弦亮左邊
+  function moonPath(f, phase) {
+    var r = 80, wax = phase < 0.5, rx = Math.abs(1 - 2 * f) * r;
+    var so = wax ? 1 : 0, st = f < 0.5 ? (wax ? 0 : 1) : (wax ? 1 : 0);
+    return 'M100 ' + (100 - r) + 'A' + r + ' ' + r + ' 0 0 ' + so + ' 100 ' + (100 + r) + 'A' + rx.toFixed(1) + ' ' + r + ' 0 0 ' + st + ' 100 ' + (100 - r) + 'Z';
+  }
+  function place(el, p) {
+    // 面向南方看天空：東在左、西在右；方位角從正南起算、往西為正。地平線在畫面 58% 高，天頂在 8%
+    var alt = p.alt / RAD, x = 50 + Math.max(-1.15, Math.min(1.15, p.az / (Math.PI / 2))) * 40, y = 58 - Math.max(-8, alt) / 90 * 50;
+    el.style.transform = 'translate(' + x.toFixed(2) + 'vw,' + y.toFixed(2) + 'vh)';
+    el.style.opacity = alt > -2 ? 1 : 0;
+  }
   function cycle() {
-    var T = 120000, t0 = performance.now() - T * 0.12, sun = root.querySelector('.sun'), moon = root.querySelector('.moon'), wasNight = null;
-    (function tick(now) {
-      if (view > 0.02) {
-        var t = ((now - t0) / T) % 1, day = t < 0.6, p = day ? t / 0.6 : (t - 0.6) / 0.4;
-        var x = 6 + p * 84, y = 30 - Math.sin(Math.PI * p) * 22;
-        (day ? sun : moon).style.transform = 'translate(' + x + 'vw,' + y + 'vh)';
-        sun.style.opacity = day ? Math.min(1, Math.sin(Math.PI * p) * 3) : 0;
-        moon.style.opacity = day ? 0 : Math.min(1, Math.sin(Math.PI * p) * 3);
-        var night = !day && p > 0.04 && p < 0.96;
-        if (night !== wasNight) { wasNight = night; root.classList.toggle('is-night', night); root.classList.toggle('is-day', !night); }
-      }
-      requestAnimationFrame(tick);
-    })(t0);
+    var sunEl = root.querySelector('.sun'), moonEl = root.querySelector('.moon');
+    function tick() {
+      var k = sky(new Date()), alt = k.sun.alt / RAD;
+      place(sunEl, k.sun); place(moonEl, k.moon);
+      moonEl.querySelector('.lit').setAttribute('d', moonPath(k.frac, k.phase));
+      root.classList.toggle('is-night', alt < -4); root.classList.toggle('is-day', alt >= -4);
+      root.classList.toggle('is-dusk', alt > -6 && alt < 6); // 日出日落前後：天空偏暖
+    }
+    tick(); setInterval(tick, 60000);
     // 一陣一陣的風：偶爾整片樹搖大一點
     setInterval(function () { if (view < 0.5) return; root.classList.add('gust'); setTimeout(function () { root.classList.remove('gust'); }, 3200); }, 11000);
   }
+  window.HubSky = sky; // 給測試用
 
   // ---------- 互動 ----------
   function spotEl(id) { return root.querySelector('[data-spot="' + id + '"]'); }
   function center(sp) { var r = sp.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   function open(id, instant) {
     var sp = spotEl(id); if (!sp) return;
-    if (instant) sp.classList.add('instant');
-    sp.classList.add('near', 'open');
-    sp.querySelector('.ico').tabIndex = 0;
-    if (instant) setTimeout(function () { sp.classList.remove('instant'); }, 50);
+    if (instant) { sp.classList.add('instant'); setTimeout(function () { sp.classList.remove('instant'); }, 60); }
+    show(id, 6000);
   }
   function setFocus(id) {
     focused = id;
     var sp = id && spotEl(id);
+    centers = null;
     if (!sp) { world.style.transform = ''; root.classList.remove('focused'); root.querySelector('.f-reset').hidden = true; return; }
     // 先在沒有縮放的狀態量位置（關掉過渡，否則量到的是動畫中途），再把藏身處拉到畫面中間偏下、放大
     world.style.transition = 'none'; world.style.transform = '';
@@ -212,24 +234,47 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     setMenu(false); setFocus(id);
     var sp = spotEl(id);
     setTimeout(function () { sp.classList.add('near'); }, RM ? 0 : 700);
-    setTimeout(function () { open(id); }, RM ? 0 : 1700); // 聚焦 → 提示事件 → 圖標出現
+    centers = null;
+    setTimeout(function () { show(id, 8000); }, RM ? 0 : 1700); // 聚焦 → 提示事件 → 圖標出現（平板給久一點才躲回去）
   }
   // 森林的寬度單位：橫向就是 1vw；直向平板讓場景比畫面寬一點（左右裁掉），才不會上半部空空的
   function fit() { root.style.setProperty('--fw', (Math.max(innerWidth, innerHeight * 1.25) / 100).toFixed(2) + 'px'); root.classList.toggle('portrait', innerWidth < innerHeight); }
   function setMenu(on) { var m = root.querySelector('.f-menu'), b = root.querySelector('.f-menu-btn'); m.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
 
+  // 冒出來三秒後鑽回去；滑鼠停在圖標上就先不躲，離開一秒後才躲
+  var timers = {}, cool = {};
+  function show(id, ms) {
+    var sp = spotEl(id); if (!sp) return;
+    clearTimeout(timers[id]);
+    sp.classList.add('near'); requestAnimationFrame(function () { sp.classList.add('open'); });
+    sp.querySelector('.ico').tabIndex = 0;
+    timers[id] = setTimeout(function () { hide(id); }, ms || 3000);
+  }
+  function hide(id) {
+    var sp = spotEl(id); if (!sp) return;
+    if (sp.matches(':hover') || sp.contains(document.activeElement)) { timers[id] = setTimeout(function () { hide(id); }, 1000); return; }
+    sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1;
+    cool[id] = Date.now();
+    setTimeout(function () { sp.classList.remove('away'); }, 900);
+  }
+  var centers = null, pend = null;
+  function measure() { centers = {}; root.querySelectorAll('.spot').forEach(function (sp) { centers[sp.dataset.spot] = center(sp); }); }
+  function onMove() {
+    var e = pend; pend = null; if (!e) return;
+    var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
+    bands.forEach(function (b, i) { var k = (i + 1) * 0.9; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
+    if (!centers) measure();
+    Object.keys(centers).forEach(function (id) {
+      var sp = spotEl(id); if (sp.classList.contains('open') || Date.now() - (cool[id] || 0) < 1500) return;
+      var c = centers[id], d = Math.hypot((e.clientX - c[0]) / innerWidth, (e.clientY - c[1]) / innerHeight);
+      if (d < 0.1) show(id);
+    });
+  }
+  var bands = [];
   function bind() {
-    var R = 0.15;
     root.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch' || view < 0.9) return; // 觸控沒有「靠近」，改用選單
-      // 視差：前景動得多、背景動得少
-      var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
-      root.querySelectorAll('.band').forEach(function (b) { var k = (+b.dataset.band + 1) * 0.9; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
-      root.querySelectorAll('.spot').forEach(function (sp) {
-        if (sp.classList.contains('open')) return;
-        var c = center(sp), d = Math.hypot((e.clientX - c[0]) / innerWidth, (e.clientY - c[1]) / innerHeight);
-        sp.classList.toggle('near', d < R);
-      });
+      if (e.pointerType === 'touch' || view < 0.9) return; // 觸控沒有「靠近」，改用選單或直接點
+      if (!pend) requestAnimationFrame(onMove); pend = e; // 一個畫格只處理一次
     });
     root.addEventListener('click', function (e) {
       var t = e.target, x;
@@ -238,16 +283,16 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if (t.closest('.f-reset')) { setFocus(null); return; }
       if ((x = t.closest('[data-enter]'))) {
         var sp = x.closest('.spot');
-        if (!sp.classList.contains('open')) { open(x.dataset.enter); return; }
+        if (!sp.classList.contains('open')) { show(x.dataset.enter); return; }
         if (!units[x.dataset.enter].ready) { sp.classList.add('nope'); setTimeout(function () { sp.classList.remove('nope'); }, 900); return; }
         onEnter(x.dataset.enter); return;
       }
-      if ((x = t.closest('[data-spot-open]'))) { open(x.dataset.spotOpen); return; }
+      if ((x = t.closest('[data-spot-open]'))) { show(x.dataset.spotOpen, 6000); return; }
       if (!t.closest('.f-menu')) setMenu(false);
       if (focused && !t.closest('.spot')) setFocus(null);
     });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setFocus(null); } });
-    addEventListener('resize', function () { fit(); if (focused) setFocus(focused); });
+    addEventListener('resize', function () { fit(); centers = null; if (focused) setFocus(focused); });
   }
 
   window.HubForest = {
@@ -256,6 +301,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       view = k;
       if (!root) return;
       root.style.opacity = k.toFixed(3);
+      root.classList.toggle('idle', k < 0.05);
       root.style.pointerEvents = k > 0.9 ? 'auto' : 'none';
       root.style.transform = 'scale(' + (1 + (1 - Math.min(1, k)) * 0.18).toFixed(4) + ')'; // 從 NTUVM 穿過來時，森林由遠而近
     }
