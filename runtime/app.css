@@ -215,7 +215,6 @@ table.sp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
 .explain p{margin:0 0 8px}
 .qimg{position:relative;background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in;border:0;padding:0;display:inline-block;width:auto;max-width:100%;justify-self:start;line-height:0}
 .qimg img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 250px)}
-#zoomBox img{max-height:86dvh}
 .qimg svg{position:absolute;inset:0;width:100%;height:100%}
 .field{min-height:48px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px}
 textarea.field{min-height:120px;resize:vertical}
@@ -234,7 +233,7 @@ textarea.field{min-height:120px;resize:vertical}
 .rate button{min-height:56px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;line-height:1.25;padding:4px}
 .rate button small{font:12px var(--f-mono);color:var(--muted)}
 .rate .r1{border-color:var(--carmine)} .rate .r4{border-color:var(--ok)}
-.card-stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.card-stage{display:grid;grid-template-columns:minmax(0,max-content) minmax(300px,1fr);gap:28px;align-items:start} /* 圖照原比例佔它需要的寬度，答案緊貼在右邊，不留大片空白 */
 .answer h2{font:600 28px/1.2 var(--f-display);margin:0}
 .answer .en{font:italic 16px var(--f-display);color:var(--muted)}
 .stats{display:flex;gap:18px;flex-wrap:wrap}
@@ -249,7 +248,16 @@ textarea.field{min-height:120px;resize:vertical}
 
 dialog{border:0;border-radius:14px;padding:0;max-width:min(94vw,1200px);background:var(--panel);color:var(--ink)}
 dialog::backdrop{background:var(--dim)}
-.zoom img{display:block;max-width:100%;max-height:86dvh;background:#fff}
+/* 放大檢視：整個對話框固定在視窗內，圖只在舞台裡縮放移動 */
+.zoom[open]{width:96vw;height:94dvh;max-width:none;max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.zbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.zbar form{margin:0 0 0 auto}
+.zhint{font-size:13px;color:var(--muted)}
+.zstage{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--soft);touch-action:none;cursor:zoom-in;user-select:none}
+.zstage.zoomed{cursor:grab}
+.zstage.zoomed:active{cursor:grabbing}
+#zoomBox{cursor:inherit;transform-origin:50% 50%;max-width:none;justify-self:center;border-radius:0;will-change:transform}
+#zoomBox img{width:100%;height:100%;max-width:none;max-height:none;pointer-events:none;-webkit-user-drag:none}
 .dlg-close{position:absolute;top:8px;right:8px}
 .settings{padding:20px 22px;display:grid;gap:14px;min-width:min(90vw,460px)}
 .settings h2{font:600 20px var(--f-display);margin:0}

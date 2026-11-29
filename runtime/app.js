@@ -863,7 +863,8 @@
     if ((el = t.closest('[data-redo]'))) { Q.filter = 'all'; Q.list = quizPool(); Q.i = Math.max(0, Q.list.map(function (q) { return q.id; }).indexOf(el.dataset.redo)); delete Q.answered[el.dataset.redo]; go('quiz'); return; }
     if (t.closest('[data-flip]')) { RV.flipped = true; renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
-    if ((el = t.closest('#qimg'))) { var zb = $('#zoomBox'), im = el.querySelector('img'); zb.innerHTML = el.innerHTML; zb.style.width = 'min(92vw, calc(86dvh * ' + (im.naturalWidth / Math.max(1, im.naturalHeight)) + '))'; var z = $('#zoom'); if (z.showModal) z.showModal(); return; }
+    if ((el = t.closest('[data-z]'))) { zoomBtn(el.dataset.z); return; }
+    if ((el = t.closest('#qimg'))) { openZoom(el); return; }
     if (t.closest('#railBtn')) { document.body.classList.toggle('rail-open'); return; }
     if (document.body.classList.contains('rail-open') && !t.closest('#rail')) document.body.classList.remove('rail-open');
     if (t.closest('#setBtn')) { openSettings(); return; }
@@ -896,6 +897,59 @@
     }
   });
   window.addEventListener('hashchange', render);
+
+  // 放大檢視：圖固定在視窗範圍內，滾輪／雙指縮放、拖曳移動；Esc、✕、點背景或換頁都會關閉
+  var ZM = { s: 1, x: 0, y: 0, pts: {}, pinch: null };
+  function zoomFit() {
+    var st = $('#zoomStage'), c = $('#zoomBox'), im = c.querySelector('img');
+    var ar = (im && im.naturalWidth) ? im.naturalWidth / im.naturalHeight : 4 / 3;
+    var w = Math.min(st.clientWidth, st.clientHeight * ar);
+    c.style.width = Math.floor(w) + 'px'; c.style.height = Math.floor(w / ar) + 'px';
+    ZM.s = 1; ZM.x = 0; ZM.y = 0; zoomApply();
+  }
+  function zoomApply() {
+    var st = $('#zoomStage'), c = $('#zoomBox');
+    var mx = Math.max(0, (c.offsetWidth * ZM.s - st.clientWidth) / 2), my = Math.max(0, (c.offsetHeight * ZM.s - st.clientHeight) / 2);
+    ZM.x = Math.max(-mx, Math.min(mx, ZM.x)); ZM.y = Math.max(-my, Math.min(my, ZM.y));
+    c.style.transform = 'translate(' + ZM.x + 'px,' + ZM.y + 'px) scale(' + ZM.s + ')';
+    st.classList.toggle('zoomed', ZM.s > 1);
+  }
+  function zoomTo(s, px, py) { // px, py：相對舞台中心的座標，縮放時這一點不動
+    s = Math.max(1, Math.min(6, s)); var k = s / ZM.s;
+    ZM.x = px - (px - ZM.x) * k; ZM.y = py - (py - ZM.y) * k; ZM.s = s; zoomApply();
+  }
+  function zoomPt(e) { var r = $('#zoomStage').getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; }
+  function zoomBtn(z) { if (z === 'fit') zoomFit(); else zoomTo(ZM.s * (z === 'in' ? 1.5 : 1 / 1.5), 0, 0); }
+  function openZoom(el) {
+    var d = $('#zoom'), c = $('#zoomBox');
+    c.innerHTML = el.innerHTML; c.style.transform = '';
+    if (d.showModal && !d.open) d.showModal();
+    var im = c.querySelector('img');
+    if (im && !im.complete) im.onload = zoomFit;
+    zoomFit();
+  }
+  (function () {
+    var d = $('#zoom'), st = $('#zoomStage');
+    if (!d || !st) return;
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); // 點背景關閉
+    window.addEventListener('hashchange', function () { if (d.open) d.close(); });
+    window.addEventListener('resize', function () { if (d.open) zoomFit(); });
+    st.addEventListener('wheel', function (e) { e.preventDefault(); var p = zoomPt(e); zoomTo(ZM.s * Math.pow(1.0015, -e.deltaY), p[0], p[1]); }, { passive: false });
+    st.addEventListener('dblclick', function (e) { var p = zoomPt(e); if (ZM.s > 1) zoomFit(); else zoomTo(2.5, p[0], p[1]); });
+    st.addEventListener('pointerdown', function (e) { st.setPointerCapture(e.pointerId); ZM.pts[e.pointerId] = [e.clientX, e.clientY]; ZM.pinch = null; });
+    st.addEventListener('pointermove', function (e) {
+      var prev = ZM.pts[e.pointerId]; if (!prev) return;
+      var ids = Object.keys(ZM.pts);
+      if (ids.length === 1) { ZM.x += e.clientX - prev[0]; ZM.y += e.clientY - prev[1]; ZM.pts[e.pointerId] = [e.clientX, e.clientY]; zoomApply(); return; }
+      ZM.pts[e.pointerId] = [e.clientX, e.clientY];
+      var a = ZM.pts[ids[0]], b = ZM.pts[ids[1]], dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      var r = st.getBoundingClientRect(), mid = [(a[0] + b[0]) / 2 - r.left - r.width / 2, (a[1] + b[1]) / 2 - r.top - r.height / 2];
+      if (ZM.pinch) { zoomTo(ZM.s * dist / ZM.pinch.d, mid[0], mid[1]); ZM.x += mid[0] - ZM.pinch.m[0]; ZM.y += mid[1] - ZM.pinch.m[1]; zoomApply(); }
+      ZM.pinch = { d: dist, m: mid };
+    });
+    function up(e) { delete ZM.pts[e.pointerId]; ZM.pinch = null; }
+    st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+  })();
   var rz;
   window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (R.page === 'atlas') { fitPlate(); drawPlate(); } else if (R.page === 'map') layoutMap(); }, 120); });
 

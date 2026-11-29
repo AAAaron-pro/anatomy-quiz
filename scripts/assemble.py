@@ -70,7 +70,7 @@ TEMPLATE = """<!doctype html>
     <section class="panel work" id="work" hidden></section>
   </div>
 </div>
-<dialog id="zoom" class="zoom"><form method="dialog"><button class="icon-btn dlg-close" aria-label="關閉">✕</button></form><div id="zoomBox" class="qimg" style="cursor:default"></div></dialog>
+<dialog id="zoom" class="zoom" aria-label="放大檢視"><div class="zbar"><button class="icon-btn" data-z="out" aria-label="縮小">−</button><button class="icon-btn" data-z="in" aria-label="放大">＋</button><button class="btn ghost" data-z="fit">重設</button><span class="zhint kbd-only">滾輪縮放、拖曳移動、雙擊放大，Esc 關閉</span><form method="dialog"><button class="icon-btn" aria-label="關閉">✕</button></form></div><div id="zoomStage" class="zstage"><div id="zoomBox" class="qimg"></div></div></dialog>
 <dialog id="settings"></dialog>
 <noscript>這個學習系統需要啟用 JavaScript。</noscript>
 <script src="data.js"></script>
