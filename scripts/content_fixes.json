@@ -504,6 +504,86 @@
    "round-ligament-of-uterus",
    "\"apps\":[{\"fig\":\"m_stallion_glands\",\"view\":\"dorsal\"},{\"fig\":\"f_ligaments_comparative\",\"view\":\"dorsal_ligaments\"}",
    "\"apps\":[{\"fig\":\"f_ligaments_comparative\",\"view\":\"dorsal_ligaments\"}"
+  ],
+  [
+   "prostatic-duct-orifice",
+   "位於尿道黏膜（尿道丘/colliculus seminalis）上，為前列腺導管開口於尿道腔內的孔口。",
+   "位於骨盆部尿道起始段的尿道黏膜上，為前列腺導管開口於尿道腔內的許多小孔，散布在精阜（colliculus seminalis）與尿道嵴兩側的尿道側壁。"
+  ],
+  [
+   "prostatic-duct-orifice",
+   "前列腺導管口開口於尿道丘（colliculus seminalis），非輸精管口（輸精管口較側向）",
+   "前列腺導管口是許多小孔，散布在精阜兩側的尿道側壁；精阜上（公犬為緊鄰精阜兩側）成對的開口才是輸精管口（公馬為射精管口），前列腺導管口位置較側向"
+  ],
+  [
+   "prostatic-duct-orifice",
+   "兩側輸精管口常位於前列腺導管口側方或尾側，三者鄰近",
+   "輸精管口成對位於精阜上或緊鄰其兩側，前列腺導管口在它們外側、散布於尿道側壁，兩者鄰近但開口獨立"
+  ],
+  [
+   "penile-suspensory-ligament",
+   "恥骨聯合與恥骨弓",
+   "坐骨弓（坐骨聯合腹面）"
+  ],
+  [
+   "penile-suspensory-ligament",
+   "公牛：扇狀厚韌帶，起自恥骨聯合腹面，附著明顯",
+   "公牛：扇狀厚韌帶，起自坐骨弓（坐骨聯合腹面），附著明顯"
+  ],
+  [
+   "penile-suspensory-ligament",
+   "公犬：明確存在，附著於恥骨聯合腹側與陰莖體背面",
+   "公犬：明確存在，附著於坐骨弓（坐骨聯合腹面）與陰莖體背面"
+  ],
+  [
+   "trabecula-of-corpus-cavernosum-penis",
+   "海綿體小柱屬結締組織非勃起組織，勃起時被動擴張；海綿體平滑肌為主動舒張收縮的效應器",
+   "海綿體小柱由膠原纖維、彈性纖維與平滑肌構成，小柱內的平滑肌就是勃起時舒張、疲軟時收縮的效應器；可充血的是小柱之間的海綿腔（血竇）"
+  ],
+  [
+   "trabecula-of-corpus-cavernosum-penis",
+   "小柱明顯，含骨化軟骨（陰莖骨）核心",
+   "小柱明顯；兩條陰莖海綿體向遠側延伸到陰莖骨為止，陰莖骨不在小柱內"
+  ],
+  [
+   "trabecula-of-corpus-cavernosum-penis",
+   "犬的陰莖骨折為陰莖骨本身骨折；人醫的「陰莖折斷」才是白膜破裂",
+   "犬的陰莖骨折為陰莖骨本身骨折；公牛的陰莖血腫（俗稱陰莖骨折）和人醫的陰莖折斷則是白膜破裂"
+  ],
+  [
+   "tunica-albuginea-of-penis",
+   "白膜破裂（陰莖骨折）多發於背側增厚區轉折處，手術需分層縫合",
+   "公牛陰莖血腫（俗稱陰莖骨折）是白膜破裂，位置固定在乙狀彎曲遠側彎曲的背側、正對陰莖縮肌附著處，該處白膜局部較薄；手術需清除血塊並縫合白膜破口"
+  ],
+  [
+   "duct-of-vesicular-gland",
+   "儲精囊導管為單側單一管狀構造，起自盆腔背側儲精囊尾端，向腹尾側走行穿過前列腺體部與散在部之間，於前列腺尿道背外側壁開口。",
+   "儲精囊導管左右各一條，起自骨盆腔背側儲精囊的頸部，向尾側走行，開口於膀胱接尿道的起始處（精阜一帶）。"
+  ],
+  [
+   "duct-of-vesicular-gland",
+   "易混淆：儲精囊導管開口於前列腺尿道，尿道球腺導管開口於膜性尿道，兩者位置不同",
+   "易混淆：儲精囊導管開口於骨盆部尿道起始處（精阜一帶），尿道球腺導管開口於骨盆部尿道尾端（坐骨弓處），兩者位置不同"
+  ],
+  [
+   "duct-of-vesicular-gland",
+   "雙側導管細長、走行固定於前列腺背側溝",
+   "雙側導管各與同側輸精管壺腹會合成射精管，開口於精阜上那對裂縫狀開口（講義 p.41 標為 Orifice of Deferent duct）"
+  ],
+  [
+   "tendinous-cord",
+   "公豬腱索粗壯、明顯，配合螺旋狀龜頭鎖合交配（講義 p.50 紅字重點）",
+   "講義 p.38（公牛）、p.45（公羊）、p.50（公豬）都標出 Tendinous cord；p.50 公豬勃起狀態圖上它隨陰莖游離部呈螺旋狀"
+  ],
+  [
+   "q_ai_boar_divert_cloze",
+   "\"units\":[\"scrotum\",\"testis\",\"head-of-epididymis\"]",
+   "\"units\":[\"preputial-diverticulum\",\"prepuce\"]"
+  ],
+  [
+   "q_ai_stallion_penis_mc",
+   "\"units\":[\"urethral-process\",\"prepuce\",\"retractor-penis-muscle\"]",
+   "\"units\":[\"urethral-sinus\",\"urethral-process\",\"fossa-of-glans-penis\"]"
   ]
  ]
 }

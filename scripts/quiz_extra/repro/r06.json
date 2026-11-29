@@ -1,0 +1,191 @@
+[
+ {
+  "id": "q_ai_cl_051",
+  "type": "mc",
+  "q": "講義 Male p.41 公馬副性腺圖的腹側觀（Ventral View），把膀胱與骨盆部尿道由腹側正中切開，露出膀胱頸與尿道背壁的黏膜。若從膀胱開始，沿尿道往尿道外口方向檢查黏膜，下列三種開口出現的先後順序何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_glands",
+  "view": "dorsal",
+  "showImage": false,
+  "explain": "正解 C。p.41 腹側觀中，Orifice of Ureter（輸尿管口）標在膀胱頸的黏膜上，位置最前；往後進入骨盆部尿道，背壁正中的隆起是精阜（Colliculus seminalis），上面那對裂縫狀開口就是 Orifice of Deferent duct（輸精管口）。公馬的輸精管壺腹末端會先和同側儲精囊的導管會合，所以這對開口精確地說是射精管口（UF Visual Guide to Equine Reproduction〈Accessory sex glands〉：colliculus 上的兩個裂縫狀開口是壺腹與儲精囊導管會合後的射精管）。前列腺導管口（p.41 Ductus orifice of prostate）是許多小孔，開在精阜一帶的尿道側壁。尿道球腺（Cowper's gland）位在前列腺後方（p.31：locate on the urethra and behind the prostate；p.41 背側觀畫在最尾端），導管在坐骨弓高度的尿道上排成兩列開口（UF Visual Guide），所以最後才遇到。A 把輸精管口放在輸尿管口之前，但輸尿管口在膀胱內、輸精管口已在尿道內；B、D 把尿道球腺導管口提前，和尿道球腺位於骨盆部尿道尾端的位置不符。出處：Male p.27（輸精管末端在尿道起始處形成壺腹）、p.31、p.41；UF Visual Guide to Equine Reproduction。",
+  "units": ["orifice-of-ductus-deferens", "ureteric-orifice", "bulbourethral-gland"],
+  "opts": [
+   "輸精管口 → 輸尿管口 → 尿道球腺導管口",
+   "輸尿管口 → 尿道球腺導管口 → 輸精管口",
+   "輸尿管口 → 輸精管口 → 尿道球腺導管口",
+   "尿道球腺導管口 → 輸精管口 → 輸尿管口"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_052",
+  "type": "mc",
+  "q": "講義 Male p.41 公馬腹側切開觀標出 Ductus orifice of prostate；Miller 犬解剖指引也描述了公犬的同一類開口。關於公馬與公犬前列腺導管在尿道內的開口，下列敘述何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_glands",
+  "view": "dorsal",
+  "showImage": false,
+  "explain": "正解 B。Guide to the Dissection of the Dog（8th ed.，第 4 章，書頁 p.190）：精阜（colliculus seminalis）兩側是輸精管開口，前列腺的許多開口則分布在尿道嵴（urethral crest，精阜就長在尿道嵴上）兩側，擠壓前列腺時通常就能看到。UF Visual Guide to Equine Reproduction 也寫公馬前列腺導管開在尿道側壁。講義 p.41 腹側觀 Ductus orifice of prostate 的引線同樣指向精阜一帶的尿道壁；p.30 說前列腺位在膀胱頸與尿道起始處之間。A 描述的是公馬精阜上成對的裂縫狀開口，那是輸精管壺腹與儲精囊導管會合後的射精管口（講義標為 Orifice of Deferent duct），不是前列腺導管；C 膀胱三角上的開口是輸尿管口（p.41 Orifice of Ureter、p.73 Ureteral orifice），前列腺液不會先流進膀胱；D 坐骨弓高度、排成兩列的是尿道球腺導管口（公馬；公犬沒有尿道球腺，p.31），前列腺導管口不會跑到它們的尾側。出處：Male p.30、p.31、p.41、p.73；Guide to the Dissection of the Dog 8th ed.；UF Visual Guide to Equine Reproduction。",
+  "units": ["prostatic-duct-orifice", "prostate", "colliculus-seminalis"],
+  "opts": [
+   "每側只有一條粗大導管，與輸精管壺腹會合後，開在精阜頂端那對裂縫狀開口",
+   "為許多細小開口，分布在骨盆部尿道起始段、精阜與尿道嵴兩側的黏膜上",
+   "集中開在膀胱頸的膀胱三角、兩側輸尿管口之間，前列腺液先流入膀胱",
+   "開在坐骨弓高度的尿道壁上，位在尿道球腺導管口的更尾側"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_053",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（Male p.43 公馬弛緩陰莖與雙層包皮縱切圖；提示：順著深色框往下的引線，看它的末端落在陰莖前端的哪個位置）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "flaccid_p43",
+  "showImage": true,
+  "target": "urethral-sinus",
+  "explain": "正解 D。深色框蓋住的是圖最上方的 urethral sinus 標籤，引線垂直往下，末端落在陰莖前端、尿道開口上方（背側）的一個小囊狀凹陷，這就是尿道竇：龜頭窩向背側延伸出的盲囊，脫落上皮與分泌物在這裡堆積硬化成「bean」（講義 p.46 縱切標本標號 3：urethral sinus, where a bean is formed）。A 尿道突是尿道末端伸出、被龜頭窩包圍的短管，圖下方標為 urethral process surrounded by fossa glandis，引線由下往上指到尿道開口；B 包皮內層由右側引線指向，是包住陰莖的內側那一層摺疊；C 尿道腔由右側引線指向，是貫穿陰莖中央、帶橫紋的長條管腔。出處：Male p.43、p.46。",
+  "units": ["urethral-sinus", "urethral-process", "fossa-of-glans-penis"],
+  "opts": [
+   "尿道突（Urethral process）",
+   "包皮內層（Inner layer of prepuce）",
+   "尿道腔（Lumen of urethra）",
+   "尿道竇（Urethral sinus）"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_054",
+  "type": "mc",
+  "q": "講義 Male p.42 公馬陰莖橫切面圖上方註明「Contain large amount cavernous tissue」（cavernous tissue 為紅字），圖右側並以中文標出「海綿體小柱」。關於公馬陰莖海綿體內的這些小柱，下列敘述何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "penis_xsec_p42",
+  "showImage": false,
+  "explain": "正解 A。陰莖海綿體外面包著緻密纖維性的陰莖白膜，白膜在正中線伸入成陰莖中膈，並由白膜與中膈向內伸出許多小柱（trabeculae），小柱之間是內襯內皮、可充血的海綿腔（血竇）。小柱由膠原纖維、彈性纖維與平滑肌構成，勃起時平滑肌舒張、海綿腔充血擴大。公馬屬肌海綿體型（又稱血管海綿體型）陰莖，海綿組織多、海綿腔大，就是 p.42 紅字強調的 large amount cavernous tissue；p.46 也說陰莖海綿體是陰莖主要的勃起組織。公牛屬纖維彈性型，p.38 橫切面的白膜很厚、海綿組織相對少。B 球海綿體肌在 p.42 圖中位於腹側、包在尿道海綿體外面（p.33：公馬此肌沿陰莖全長延伸），不伸入陰莖海綿體；C 描述的是尿道海綿體（Corpus spongiosum）；D 陰莖骨是犬貓才有（p.57、p.78），公馬沒有。出處：Male p.33、p.38、p.42、p.46；Guide to the Dissection of the Dog 8th ed.（書頁 p.193：陰莖腳切面可見 trabeculae 與血管腔）；Dellmann's Textbook of Veterinary Histology 雄性生殖系統章（陰莖勃起組織：小柱含膠原、彈性纖維與平滑肌）。",
+  "units": ["trabecula-of-corpus-cavernosum-penis", "corpus-cavernosum-penis", "tunica-albuginea-of-penis"],
+  "opts": [
+   "由陰莖白膜與中膈向內伸出的結締組織小柱，含平滑肌，圍出許多可充血的海綿腔（血竇）",
+   "由球海綿體肌伸入陰莖海綿體的橫紋肌束，收縮時把血液擠入海綿腔，使陰莖勃起",
+   "包圍尿道的勃起組織，射精時充血撐住尿道管腔，防止尿道在射精時塌陷",
+   "陰莖海綿體中軸的軟骨性支架，成年後骨化成陰莖骨，為公馬陰莖提供硬度"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_055",
+  "type": "cloze",
+  "q": "講義 Male p.42 公馬陰莖橫切面圖中，陰莖白膜在正中線由背側一路伸到腹側，形成一片縱向的纖維板，把左右兩條陰莖海綿體隔開（講義以中文標示）；Miller 犬解剖指引也指出，公犬的這片纖維板把兩側陰莖海綿體完全隔開。這片纖維板的英文名稱為 ______。（提示：2 個英文字，6＋5 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "penis_xsec_p42",
+  "showImage": false,
+  "explain": "答案：septum penis（陰莖中膈）。p.42 橫切面中，這片正中纖維板上端接背側溝下方的白膜、下端接腹側白膜，把陰莖海綿體分成左右兩半；海綿體小柱也由白膜與中膈向內伸出。Guide to the Dissection of the Dog（8th ed.，第 4 章，書頁 p.193）寫明公犬的 median septum 把兩條陰莖海綿體完全隔開，兩條海綿體在腹側合成一條溝，容納尿道與包住尿道的尿道海綿體；所以中膈分隔的是陰莖海綿體，不會把尿道海綿體分成兩半。易混淆：睪丸內的結締組織板是 septula testis（睪丸隔），陰囊正中的是 scrotal septum（陰囊中隔），都不是本題答案。出處：Male p.42；Guide to the Dissection of the Dog 8th ed.",
+  "units": ["septum-of-penis", "corpus-cavernosum-penis", "tunica-albuginea-of-penis"],
+  "clozeAns": "septum penis",
+  "clozeAccept": ["septum penis", "septum of penis", "septum of the penis", "penile septum", "median septum of penis", "median septum of the penis", "median septum"]
+ },
+ {
+  "id": "q_ai_cl_056",
+  "type": "mc",
+  "q": "公牛配種時若陰莖被突然硬折，可能發生「陰莖血腫」（penile hematoma，俗稱陰莖骨折）：勃起時陰莖海綿體內壓極高，包在海綿體外面的陰莖白膜（講義 Male p.38 公牛陰莖橫切面標為 Tunica albuginea，講義拼作 Turnica）被撐破，血液湧出聚積在陰莖周圍。這種白膜破裂最常發生在哪一個位置？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_bull_penis",
+  "view": "penis",
+  "showImage": false,
+  "explain": "正解 C。公牛陰莖血腫是陰莖海綿體的白膜在勃起時破裂，位置非常固定：乙狀彎曲遠側彎曲（distal bend）的背側，正對成對陰莖縮肌附著在遠側彎曲腹面之處（Dunaway S., Breeding Injuries in the Bull, Mississippi State Univ. CVM 2017：rupture most often occurs on the dorsum of the penis, perpendicular to the attachment of the retractor penis muscle on the sigmoid flexure）。一般認為是交配插入失敗、勃起的陰莖被強力彎折所致；用水壓撐破離體陰莖的實驗也在同一處破裂，顯示該處本身較脆弱，文獻並描述這裡的白膜局部較薄。破口湧出的血液在陰囊前方包住陰莖形成血腫，部分血液會流到包皮，使包皮脫垂、呈紫色（Hudson RS, Surgical correction of hematoma of the penis in bulls, AABP Proceedings, Auburn University）。A、B、D 都不是公牛陰莖血腫的典型位置；B、D 的腹側是尿道與尿道海綿體所在的一側。講義 p.36 公牛標本標出乙狀彎曲（SF）與陰莖縮肌（RPM），p.38 橫切面可見公牛白膜很厚、海綿組織少（纖維彈性型陰莖）。出處：Male p.36、p.38；Hudson（AABP Proceedings）；Dunaway（MSU CVM 2017）。",
+  "units": ["tunica-albuginea-of-penis", "sigmoid-flexure-of-penis", "retractor-penis-muscle"],
+  "opts": [
+   "陰莖根部，陰莖腳附著在坐骨弓處的腹側",
+   "乙狀彎曲近側彎曲的腹側（尿道所在的一側）",
+   "乙狀彎曲遠側彎曲的背側，正對陰莖縮肌附著處",
+   "陰莖游離端，龜頭與尿道突交界處的腹側"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_057",
+  "type": "mc",
+  "q": "講義 Male p.42 公馬陰莖全段縱向模式圖中，以中文標出一條「陰莖提韌帶」（penile suspensory ligament，本系統單元名稱為陰莖懸韌帶）。關於這條韌帶的連接方式與作用，下列何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "penis_long_p42",
+  "showImage": false,
+  "explain": "正解 A。p.42 縱向圖中，陰莖提韌帶畫在坐骨（Ischium）與陰莖腳（Crus penis）旁，纖維由坐骨弓處的骨盆底扇形連到陰莖近端的背側，把陰莖近端固定在骨盆底下方；陰莖另靠左右兩條陰莖腳附著在坐骨弓上（p.42 Crus penis 由 Ischium 發出）。NAV 名稱為 Ligamentum suspensorium penis。B 描述的是把包皮往前拉的包皮肌一類構造（講義 p.51 公豬的 cranial preputial muscles），不是陰莖懸韌帶；C 的位置類似包皮繫帶（frenulum，連接龜頭腹側與包皮）；D 是講義 p.34 對陰莖縮肌（Retractor penis muscle）的描述：起自肛門懸韌帶、沿陰莖腹面向前到龜頭、把弛緩的陰莖拉回包皮，它是肌肉，名稱裡的「懸韌帶」指的是肛門的懸韌帶。出處：Male p.34、p.42、p.51。",
+  "units": ["penile-suspensory-ligament", "crus-of-penis", "body-of-penis"],
+  "opts": [
+   "由坐骨弓處的骨盆底連到陰莖近端背側的白膜，把陰莖近端固定在骨盆底下方",
+   "由臍後方的腹壁連到包皮，收縮時把包皮與陰莖游離端往前拉向腹壁",
+   "由陰莖游離端的腹側連到包皮內層，陰莖伸出時牽動包皮內層向外翻出",
+   "起自肛門懸韌帶，沿陰莖腹面向前到龜頭，把弛緩的陰莖拉回包皮內"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_058",
+  "type": "cloze",
+  "q": "講義 Male p.38（公牛）、p.45（公羊）與 p.50（公豬）的陰莖末端繪圖，都用同一個英文名稱標出一條細長構造：它沿陰莖游離部的表面縱走；在 p.50 公豬勃起狀態（Erectile state）模式圖中，它則沿著陰莖游離部呈螺旋狀纏繞。這條細索的英文名稱為 ______。（提示：2 個英文字，9＋4 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_ram_penis",
+  "view": "ram_drawing_p45",
+  "showImage": false,
+  "explain": "答案：tendinous cord（腱索）。講義三張圖：p.38 公牛龜頭繪圖（Tendinous cord 由包皮處沿陰莖游離部延伸到龜頭附近）、p.45 公羊繪圖（Fig.807，沿 Free end of penis 斜行到龜頭基部）、p.50 公豬繪圖（Fig.808 與非勃起／勃起模式圖）。公豬非勃起時腱索沿游離部近乎直行，勃起時隨陰莖游離部螺旋扭轉而呈螺旋狀，這是講義把它同時畫在 Non erectile state 與 Erectile state 兩張圖上的重點。易混淆：tendinous cord 不是 Urethral process（尿道突，公羊、公牛尿道末端伸出的部分），也不是 penile suspensory ligament（陰莖懸韌帶，在陰莖近端連到坐骨弓處）。講義只標名稱與位置，沒有說明它的組織構造與功能，本題只考辨認。出處：Male p.38、p.45、p.50。",
+  "units": ["tendinous-cord", "free-end-of-penis", "glans-penis"],
+  "clozeAns": "tendinous cord",
+  "clozeAccept": ["tendinous cord", "tendinous cords"]
+ },
+ {
+  "id": "q_ai_cl_059",
+  "type": "mc",
+  "q": "儲精囊導管（duct of vesicular gland；講義 Male p.49 公豬背面全圖標號 10，Ductus of seminal vesicle）負責把儲精囊的分泌液送進尿道。依講義 Male p.41 公馬腹側切開觀與教科書，公馬左右兩條儲精囊導管的去向為何？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_glands",
+  "view": "dorsal",
+  "showImage": false,
+  "explain": "正解 B。UF Visual Guide to Equine Reproduction〈Accessory sex glands〉：公馬骨盆部尿道背壁正中的隆起是精阜（colliculus seminalis），上面兩個裂縫狀開口是射精管口，也就是輸精管壺腹與儲精囊導管會合後通入尿道之處。講義 p.41 腹側觀把這對開口標為 Orifice of Deferent duct；p.29 也說儲精囊開口在膀胱接尿道的起始處（open on the bladder entry of urethra）。A 膀胱三角上的是輸尿管口（p.41 Orifice of Ureter），儲精囊導管不會和輸尿管會合；C 是前列腺導管口的特徵（許多小孔、開在尿道側壁）；D 是尿道球腺導管口的位置（坐骨弓高度、排成兩列）。補充：公犬、公貓沒有儲精囊，也就沒有這條導管（p.29）；其他物種導管與輸精管是先會合還是分開開口，講義沒有寫，本題只問公馬。出處：Male p.29、p.41、p.49；UF Visual Guide to Equine Reproduction。",
+  "units": ["duct-of-vesicular-gland", "vesicular-gland", "ampulla-of-ductus-deferens"],
+  "opts": [
+   "各自與同側輸尿管的末端會合，一起開在膀胱頸的膀胱三角上",
+   "各自與同側輸精管壺腹的末端會合成射精管，開在精阜上那對裂縫狀開口",
+   "各自併入前列腺的導管系統，經許多小孔開在精阜兩側的尿道側壁",
+   "向尾側延伸到坐骨弓高度，與尿道球腺導管並排開在尿道壁上"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_060",
+  "type": "sa",
+  "q": "依講義 Male p.47 與 p.51，說明公豬包皮憩室（Preputial diverticulum）的位置與外形、它收集的內容物，以及它在交配時的作用；並說明它常見的臨床問題與處理方式。",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_boar_divert",
+  "view": "divert",
+  "showImage": false,
+  "explain": "⚡ 精簡版：包皮腔背側的雙葉盲囊（p.47 Bi-lobed）→ 收集尿、精液與其他液體，滋生大量細菌（p.51）→ 顱側包皮肌收縮把內容物擠到陰莖體表面，提供插入時的潤滑 → 可能感染發炎、形成結石，可手術摘除憩室。\n\n完整解析：① 位置與外形：公豬包皮腔的背側壁向上突出一個大型盲囊，分成左右兩葉（p.47 標 Bi-lobed；p.51 示意圖標 Preputial Diverticulum），與包皮腔相通；UF Visual Guide to Porcine Reproduction 也描述為 bi-lobed, dorsal diverticulum。② 內容物：p.51 第一點，這個腔收集尿液、精液與其他液體，並有大量細菌族群（harbors a large bacterial population）。③ 交配作用：p.51 第二點，顱側包皮肌（cranial preputial muscles）收縮，似乎能把憩室內容物排到陰莖體表面，提供插入時的潤滑（lubrication for intromission）。④ 臨床：p.51 第三、四點，憩室有時會感染、發炎，並可能形成結石；已有手術摘除憩室的方法，用來治療局部感染。實務延伸（非講義內容）：人工採精時，公豬爬上假台後、收集精液之前，要戴雙層手套按摩包皮，把包皮內的液體擠出，以免混入精液（MSD Veterinary Manual〈Boar management〉）。易混淆：公馬有雙層包皮（Double fold of prepuce，p.39、p.43），但沒有憩室；包皮憩室是包皮腔的附屬囊，不屬於尿道或副性腺。出處：Male p.47、p.51；UF Visual Guide to Porcine Reproduction；MSD Veterinary Manual。",
+  "units": ["preputial-diverticulum", "prepuce", "reproductive-tract-of-boar"],
+  "keyConcepts": [
+   "Bi-lobed blind pouch on the dorsal wall of the preputial cavity（包皮腔背側的雙葉盲囊）",
+   "Collects urine, semen and other fluids; harbors a large bacterial population（收集尿、精液等液體，細菌大量滋生）",
+   "Cranial preputial muscles empty it onto the penile shaft for lubrication; infection or stones may need surgical removal（顱側包皮肌擠出內容物潤滑插入；感染、結石時可手術摘除）"
+  ]
+ }
+]

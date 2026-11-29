@@ -120,6 +120,18 @@
     2.6
    ],
    "why": "Male p.41 公馬腹側觀的 Round ligament 是膀胱圓韌帶，不是子宮圓韌帶；此框也只蓋到 Round 一行（r05 審查）"
+  },
+  {
+   "fig": "m_stallion_penis",
+   "view": "penis_xsec_p42",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    75.8,
+    53,
+    13.4,
+    3.3
+   ],
+   "why": "OCR 把兩行的中文標籤「海綿體小柱」拆開，上一行「海綿體」誤配成陰莖海綿體；這個框屬於 trabecula-of-corpus-cavernosum-penis（r06 審查）"
   }
  ]
 }
