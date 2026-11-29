@@ -1,0 +1,28 @@
+﻿rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 允許已登入學生讀寫題庫
+    match /quiz_data/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    match /{path=**}/terms/{termId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    match /{path=**}/images/{imgId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    // 允許學生儲存作答進度與個人統計
+    match /user_progress/{progId} {
+      allow read, write: if request.auth != null;
+    }
+    match /user_stats/{userId} {
+      allow read, write: if request.auth != null;
+    }
+    match /users/{userId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
