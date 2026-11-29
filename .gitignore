@@ -23,3 +23,6 @@ avian/images/
 neuro/images/
 tests/screenshots/
 __pycache__/
+
+# 含 Firebase uid 的完整題庫備份只留本機
+bone_quiz_backup_*.json

@@ -7,7 +7,7 @@ window.HUB_UNITS = [
   "ls": "VetBone2_v2",
   "db": "VetBone2_DB_v1",
   "lsV1": "VetBone2_none",
-  "total": 357,
+  "total": 365,
   "title": "獸醫骨骼解剖圖譜"
  },
  {
