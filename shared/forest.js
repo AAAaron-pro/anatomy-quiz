@@ -56,13 +56,13 @@ calf: `<g class="F"><path d="M60 110c2-8 10-14 20-14h44c6 0 10-4 14-8l6-4 8 4-4 
 nest: `<path d="M20 120c40 6 120 4 166-10" /><g class="F"><path d="M70 116c0 14 14 22 30 22s30-8 30-22z"/><ellipse cx="92" cy="110" rx="9" ry="11"/><ellipse cx="108" cy="110" rx="9" ry="11"/></g><path d="M72 124c18 4 38 4 56 0M74 130c16 3 34 3 50 0" class="thin"/>`,
 perch: `<path d="M10 150c50-8 110-24 170-50M120 124l20-30M60 140l-14-24" /><path d="M140 94c6-4 12-4 16 0M46 116c-6-6-12-6-16-2" class="thin"/>`,
 bird: `<g class="F"><path d="M150 96L136 92C133 82 121 79 114 87C109 93 101 99 87 104C71 109 59 115 50 122L28 127L34 133L26 139L50 136C64 146 90 152 109 142C122 135 129 122 133 108L138 101Z"/></g><circle cx="124" cy="90" r="2.5" class="dot"/><path d="M114 108C101 114 85 122 68 136" class="thin"/>`,
-deer: `<g class="F"><path d="M124 70l6 14c8 2 16 8 18 16l-6 6-14-4c-4 10-4 22 0 34l-4 52h-10l-4-36h-46l-4 36H50l-2-50c-8-8-8-22 2-30 10-8 30-12 56-10l8-24z"/></g><circle cx="134" cy="92" r="2.5" class="dot"/><path d="M126 70c-4-14-2-28 6-40M130 50l14-10M128 40l-12-12M132 30l4-16M126 70c8-14 20-22 34-24M146 52l8-14M152 48l14 0" />`,
-horse: `<g class="F"><path d="M40 92C40 80 52 74 66 76H118C126 70 132 60 136 48L140 36L146 44L154 46C160 52 166 60 168 68L164 74L152 70L146 78L136 94C134 100 132 104 128 106L130 150H122L116 112H70L64 150H56L58 108C46 106 40 100 40 92Z"/></g><circle cx="152" cy="57" r="2.5" class="dot"/><path d="M42 88C30 92 26 108 28 124"/><path d="M136 48C128 56 122 66 118 76M131 52C123 60 117 68 113 76M74 90c14 6 30 6 42-2" class="thin"/>`,
+deer: `<g class="F"><path d="M48 108C48 98 56 92 68 92H116C122 92 126 88 128 82L134 62C136 56 142 54 148 56L162 64C166 68 166 72 162 74L148 76L142 92C140 100 138 106 134 110L134 160H127L123 118H72L68 160H61L59 116C52 114 48 112 48 108Z"/><path d="M140 58L129 50L137 63Z"/></g><circle cx="152" cy="64" r="2.4" class="dot"/><path d="M142 56C138 44 140 32 148 24M146 34L156 28M144 44L134 38M148 56C150 44 156 36 166 32M158 38L162 28M154 46L164 46"/><path d="M49 102L42 97" />`,
+horse: `<g class="F"><path d="M40 92C40 80 52 74 66 76H116C124 70 130 60 134 48L138 34L144 44L150 44C160 54 170 64 180 76L176 82L162 78L148 82L138 96C136 102 132 106 128 108L130 150H122L116 112H70L64 150H56L58 108C46 106 40 100 40 92Z"/></g><circle cx="152" cy="56" r="2.5" class="dot"/><path d="M42 88C30 92 26 108 28 124"/><path d="M134 48C126 56 120 66 116 76M129 52C121 60 115 68 111 76M74 90c14 6 30 6 42-2" class="thin"/>`,
 vine: `<path d="M100 196c-4-30-20-50-40-70-14-14-24-34-20-60M80 144c14-10 30-12 46-6M64 112c-12-4-22-14-26-28M52 84c10-10 24-14 38-12"/><g class="F"><circle cx="126" cy="138" r="5"/><circle cx="38" cy="84" r="5"/><circle cx="90" cy="72" r="5"/><circle cx="40" cy="66" r="5"/></g>`
 }, {
 rabbit: `<g class="F"><path d="M129 93C122 70 122 52 129 43C136 51 139 71 137 92Z"/><path d="M140 91C140 68 147 52 155 48C158 58 151 77 147 93Z"/><path d="M52 152C40 136 46 112 70 104C90 98 112 104 124 116C130 126 128 142 120 152Z"/><circle cx="138" cy="106" r="16"/><circle cx="48" cy="134" r="8"/></g><circle cx="144" cy="102" r="2.4" class="dot"/><circle cx="153" cy="108" r="1.8" class="dot"/><path d="M131 82C130 70 130 60 132 52M144 82C145 70 148 60 151 56M116 152H130M150 112L162 110M150 114L161 117" class="thin"/>`,
 squirrel: `<g class="F"><path d="M84 152C46 154 26 118 36 84C46 52 84 40 100 60C110 74 104 94 88 96C96 108 100 128 94 142Z"/><path d="M94 152C88 132 92 114 104 102C108 92 112 86 118 82L120 66L127 77C137 77 145 85 147 95L141 101C139 107 133 111 127 113C135 121 137 137 131 152Z"/></g><circle cx="135" cy="89" r="2.6" class="dot"/><circle cx="140" cy="118" r="6" class="F2"/><path d="M127 113L136 117M102 152H122" /><path d="M48 92C56 80 70 74 82 78M44 112C54 106 66 104 76 108" class="thin"/>`,
-fox: `<path class="Ff" d="M60 112C42 102 22 110 12 128C26 134 46 130 60 120Z"/><path d="M12 128C18 123 25 123 30 128" class="thin"/><g class="F"><path d="M58 112C70 102 100 100 122 104C130 96 136 88 140 80L144 62L151 77L159 64L161 81C168 86 176 91 186 96C180 102 170 104 160 104C151 108 145 114 141 122L143 160H134L130 128H100L96 160H87L85 126C73 124 62 120 58 112Z"/></g><circle cx="163" cy="88" r="2.6" class="dot"/><circle cx="186" cy="96" r="2.4" class="dot"/><path d="M146 104C152 110 156 116 156 122" class="thin"/>`,
+fox: `<path class="Ff" d="M68 110C44 100 22 108 12 128C26 134 48 132 70 120Z"/><path d="M12 128C18 123 25 123 30 128" class="thin"/><g class="F"><path d="M58 112C70 102 100 100 122 104C130 96 136 88 140 80L144 62L151 77L159 64L161 81C168 86 176 91 186 96C180 102 170 104 160 104C151 108 145 114 141 122L143 160H134L130 128H100L96 160H87L85 126C73 124 62 120 58 112Z"/></g><circle cx="163" cy="88" r="2.6" class="dot"/><circle cx="186" cy="96" r="2.4" class="dot"/><path d="M146 104C152 110 156 116 156 122" class="thin"/>`,
 hedgehog: `<g class="F"><path d="M40 150c0-30 26-50 60-50 26 0 46 14 52 30l18 10c2 6-2 10-8 10H40z"/></g><path d="M52 122l-8-10M64 112l-4-14M78 106l0-14M94 102l4-14M110 104l8-12M124 110l12-8M136 120l14-2M58 136l-10-4M74 126l-4-10M92 120l2-12M108 120l8-10" class="thin"/><circle cx="158" cy="138" r="2.5" class="dot"/><path d="M60 150v8M120 150v8"/>`,
 owl: `<g class="F"><path d="M100 40c-22 0-36 8-38 20l-4-12 14 6c8-4 18-6 28-6s20 2 28 6l14-6-4 12c-2-12-16-20-38-20z"/><path d="M62 60c-4 30-2 70 10 96 8 10 20 14 28 14s20-4 28-14c12-26 14-66 10-96-10 10-24 14-38 14s-28-4-38-14z"/></g><circle cx="84" cy="78" r="12"/><circle cx="116" cy="78" r="12"/><circle cx="84" cy="78" r="4" class="dot"/><circle cx="116" cy="78" r="4" class="dot"/><path d="M96 92l4 8 4-8"/><path d="M80 118c6 4 12 4 18 0M102 118c6 4 12 4 18 0M86 134c6 4 10 4 14 0M104 134c6 4 10 4 14 0" class="thin"/><path d="M40 172h120"/>`,
 butterfly: `<g class="F"><path d="M100 100c-10-30-40-50-60-40-14 8-4 36 20 44-20 6-24 30-10 36 16 6 40-10 50-40z"/><path d="M100 100c10-30 40-50 60-40 14 8 4 36-20 44 20 6 24 30 10 36-16 6-40-10-50-40z"/></g><path d="M100 80v50M100 80l-8-14M100 80l8-14"/>`,
@@ -96,7 +96,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     bone: { x: 80, px: 70, y: 11, w: 13, band: 2, how: 'pop', hint: '狗在樹根下挖東西……' },
     repro: { x: 34, px: 36, y: 10, w: 12, band: 2, how: 'grow', hint: '花叢裡有東西在長……' },
     neuro: { x: 62, px: 64, y: 26, w: 11, band: 1, how: 'draw', hint: '藤蔓的節點在發光……' },
-    muscle: { x: 49, y: 40, w: 9, band: 0, how: 'gallop', hint: '山丘後面有馬蹄聲……' }
+    muscle: { x: 49, y: 40, w: 9, band: 1, how: 'gallop', hint: '山丘後面有馬蹄聲……' }
   };
   // [圖, x%, bottom%, 寬vw, band, 單元色, 動畫類別]
   var PROPS = [
@@ -108,8 +108,8 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     ['pine', 37, 41, 7, 0, 'muscle', 'sway'], ['pine', 66, 40, 8, 0, 'repro', 'sway s2'], ['oak', 74, 38, 10, 0, 'avian', 'sway'], ['pine', 84, 39, 8, 0, 'neuro', 'sway s3'], ['oak', 92, 37, 10, 0, 'bone', 'sway s2'],
     ['horse', 56, 38, 9, 0, 'muscle', 'paw'],
     ['apple', 20, 18, 17, 1, 'avian', 'sway s2'], ['pine', 46, 20, 12, 1, 'repro', 'sway'], ['oak', 70, 17, 18, 1, 'neuro', 'sway s3'], ['pine', 88, 19, 12, 1, 'muscle', 'sway'],
-    ['vine', 58, 20, 11, 1, 'neuro', 'vine'], ['fern', 69, 18, 8, 1, 'neuro', 'sway s2'], ['deer', 74, 16, 11, 1, 'neuro', 'graze'],
-    ['bush', 4, 14, 12, 1, 'repro', ''], ['mushroom', 30, 15, 5, 1, 'bone', ''], ['log', 52, 12, 12, 1, 'bone', ''],
+    ['vine', 58, 20, 11, 1, 'neuro', 'vine'], ['fern', 69, 18, 8, 1, 'neuro', 'sway s2'], ['deer', 60, 15, 11, 1, 'neuro', 'graze'],
+    ['bush', 4, 14, 12, 1, 'repro', ''], ['mushroom', 30, 15, 5, 1, 'bone', ''], ['log', 22, 11, 11, 1, 'bone', ''],
     ['oak', -9, -4, 38, 2, 'avian', 'sway big'], ['oak', 74, -6, 34, 2, 'bone', 'sway big s2'],
     ['dog', 66, 4, 11, 2, 'bone', 'dig'], ['cow', 52, 6, 13, 2, 'repro', 'graze'], ['cow', 45, 6, 8, 2, 'repro', 'graze s2'],
     ['flower', 30, 2, 6, 2, 'repro', 'sway s3'], ['flower', 34, 3, 5, 2, 'avian', 'sway'], ['flower', 42, 2, 6, 2, 'muscle', 'sway s2'], ['flower', 47, 1, 5, 2, 'neuro', 'sway s3'],
@@ -119,7 +119,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   ];
   // 跑來跑去的動物：[圖, bottom%, 寬vw, 從x, 到x, 秒數, 延遲, 層, 色]；狐狸追兔子、兩隻松鼠互追、刺蝟慢慢走
   var RUN = [
-    ['rabbit', 9, 6, -10, 104, 24, 0, 1, 'repro'], ['fox', 9, 8, -10, 104, 24, -1.8, 1, 'bone'],
+    ['rabbit', 9, 6, -10, 104, 24, -1.8, 1, 'repro'], ['fox', 9, 8, -10, 104, 24, 0, 1, 'bone'], // 兔子時間超前＝跑在前面，狐狸在後面追
     ['squirrel', 16, 4.5, 14, 34, 7, 0, 1, 'avian'], ['squirrel', 16, 4, 14, 34, 7, -1.1, 1, 'muscle'],
     ['hedgehog', 1, 5, 10, 60, 46, -12, 2, 'bone'], ['rabbit', 30, 3.5, 60, 96, 15, -6, 0, 'neuro']
   ];
@@ -189,7 +189,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   }
   function place(el, p) {
     // 面向南方看天空：東在左、西在右；方位角從正南起算、往西為正。地平線在畫面 58% 高，天頂在 8%
-    var alt = p.alt / RAD, x = 50 + Math.max(-1.15, Math.min(1.15, p.az / (Math.PI / 2))) * 40, y = 58 - Math.max(-8, alt) / 90 * 50;
+    var alt = p.alt / RAD, x = Math.max(7, Math.min(93, 50 + p.az / (Math.PI / 2) * 40)), y = 58 - Math.max(-8, alt) / 90 * 50;
     el.style.transform = 'translate(' + x.toFixed(2) + 'vw,' + y.toFixed(2) + 'vh)';
     el.style.opacity = alt > -2 ? 1 : 0;
   }
@@ -241,18 +241,20 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function fit() { root.style.setProperty('--fw', (Math.max(innerWidth, innerHeight * 1.25) / 100).toFixed(2) + 'px'); root.classList.toggle('portrait', innerWidth < innerHeight); }
   function setMenu(on) { var m = root.querySelector('.f-menu'), b = root.querySelector('.f-menu-btn'); m.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
 
-  // 冒出來三秒後鑽回去；滑鼠停在圖標上就先不躲，離開一秒後才躲
-  var timers = {}, cool = {};
+  // 點擊／選單叫出來的：一段時間後鑽回去；滑鼠停在圖標上就先不躲，離開一秒後才躲
+  var timers = {}, cool = {}, hovered = {};
   function show(id, ms) {
     var sp = spotEl(id); if (!sp) return;
     clearTimeout(timers[id]);
     sp.classList.add('near'); requestAnimationFrame(function () { sp.classList.add('open'); });
     sp.querySelector('.ico').tabIndex = 0;
-    timers[id] = setTimeout(function () { hide(id); }, ms || 3000);
+    if (ms) timers[id] = setTimeout(function () { hide(id); }, ms);
   }
+  function hideNow(id) { var sp = spotEl(id); if (!sp) return; sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1; setTimeout(function () { sp.classList.remove('away'); }, 900); }
   function hide(id) {
     var sp = spotEl(id); if (!sp) return;
-    if (sp.matches(':hover') || sp.contains(document.activeElement)) { timers[id] = setTimeout(function () { hide(id); }, 1000); return; }
+    // 觸控點完 :hover 會黏著，不能當成「還停在上面」
+    if ((matchMedia('(hover: hover)').matches && sp.matches(':hover')) || sp.contains(document.activeElement)) { timers[id] = setTimeout(function () { hide(id); }, 1000); return; }
     sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1;
     cool[id] = Date.now();
     setTimeout(function () { sp.classList.remove('away'); }, 900);
@@ -262,17 +264,20 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function onMove() {
     var e = pend; pend = null; if (!e) return;
     var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
+    root.querySelectorAll('.spot.open').forEach(function (sp) { sp.style.setProperty('--mx', mx.toFixed(3)); sp.style.setProperty('--my', my.toFixed(3)); });
     bands.forEach(function (b, i) { var k = (i + 1) * 0.9; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
     if (!centers) measure();
+    // 滑鼠：靠近就冒出來、遠離就躲回去（點擊和平板選單叫出來的才用計時）
     Object.keys(centers).forEach(function (id) {
-      var sp = spotEl(id); if (sp.classList.contains('open') || Date.now() - (cool[id] || 0) < 1500) return;
-      var c = centers[id], d = Math.hypot((e.clientX - c[0]) / innerWidth, (e.clientY - c[1]) / innerHeight);
-      if (d < 0.1) show(id);
+      var sp = spotEl(id), c = centers[id], d = Math.hypot((e.clientX - c[0]) / innerWidth, (e.clientY - c[1]) / innerHeight);
+      if (d < 0.1) { if (!sp.classList.contains('open')) { show(id, 0); hovered[id] = true; } }
+      else if (hovered[id] && d > 0.13) { hovered[id] = false; clearTimeout(timers[id]); hideNow(id); }
     });
   }
   var bands = [];
   function bind() {
-    root.addEventListener('pointermove', function (e) {
+    document.documentElement.addEventListener('pointerleave', function () { Object.keys(hovered).forEach(function (id) { if (hovered[id]) { hovered[id] = false; hideNow(id); } }); });
+    addEventListener('pointermove', function (e) { // 綁在 window：滑鼠移到導覽列或視窗外時也知道它離開了
       if (e.pointerType === 'touch' || view < 0.9) return; // 觸控沒有「靠近」，改用選單或直接點
       if (!pend) requestAnimationFrame(onMove); pend = e; // 一個畫格只處理一次
     });
@@ -283,11 +288,11 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if (t.closest('.f-reset')) { setFocus(null); return; }
       if ((x = t.closest('[data-enter]'))) {
         var sp = x.closest('.spot');
-        if (!sp.classList.contains('open')) { show(x.dataset.enter); return; }
+        if (!sp.classList.contains('open')) { show(x.dataset.enter, 6000); return; }
         if (!units[x.dataset.enter].ready) { sp.classList.add('nope'); setTimeout(function () { sp.classList.remove('nope'); }, 900); return; }
         onEnter(x.dataset.enter); return;
       }
-      if ((x = t.closest('[data-spot-open]'))) { show(x.dataset.spotOpen, 6000); return; }
+      if ((x = t.closest('[data-spot-open]'))) { var sid = x.dataset.spotOpen; show(sid, 6000); if (e.detail === 0) requestAnimationFrame(function () { spotEl(sid).querySelector('.ico').focus(); }); return; } // 鍵盤按下去：焦點移到冒出來的圖標
       if (!t.closest('.f-menu')) setMenu(false);
       if (focused && !t.closest('.spot')) setFocus(null);
     });
@@ -301,7 +306,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       view = k;
       if (!root) return;
       root.style.opacity = k.toFixed(3);
-      root.classList.toggle('idle', k < 0.05);
+      root.classList.toggle('idle', k < 0.5); // 只當背景（進度頁）或還沒進森林時，動畫全部暫停
       root.style.pointerEvents = k > 0.9 ? 'auto' : 'none';
       root.style.transform = 'scale(' + (1 + (1 - Math.min(1, k)) * 0.18).toFixed(4) + ')'; // 從 NTUVM 穿過來時，森林由遠而近
     }
