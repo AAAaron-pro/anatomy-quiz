@@ -2,62 +2,65 @@
  {
   "id": "q_ai_cl_081",
   "type": "mc",
-  "q": "Evans & de Lahunta《Guide to the Dissection of the Dog》描述：公犬左右兩條坐骨尿道肌（M. ischiourethralis；講義 Male p.74 公犬會陰肌群圖）起自坐骨結節背面外側，往內在骨盆聯合處彼此相接，形成一個纖維環。這個纖維環圍住的是什麼？兩肌收縮時有什麼作用？",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.75 公犬離體陰莖血管圖；提示：深色框有兩條引線，分別指到一條紅色、一條藍色血管，看它們沿陰莖的哪一面走）",
   "sex": "M",
   "badges": [],
   "examRef": null,
-  "fig": "m_dog_ospenis",
-  "view": "vessels",
-  "showImage": false,
-  "explain": "正解 A。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.193：坐骨尿道肌是一條小的橫向肌，起自坐骨結節背面外側，和對側同名肌在骨盆聯合處形成纖維環，環住左右陰莖背靜脈的共同幹；兩肌收縮可控制陰莖的靜脈回流、幫助維持陰莖腫脹（tumescence）。講義 Male p.72、p.75（同書 Fig. 4-40、4-48）可見陰莖背靜脈與陰莖背動脈並行在陰莖背面，往近側回到坐骨弓；p.76 圖 A、B 則畫出陰莖背靜脈接在龜頭球近端，所以背靜脈的出口被壓住時，龜頭球的血不容易流出，這是交配鎖結時龜頭球能持續膨大的解剖基礎之一。B 錯：內陰部動脈經坐骨大切跡、沿坐骨棘背緣進入坐骨直腸窩（Guide p.186），不經過這個纖維環；肌肉收縮也不會增加動脈灌流。C 錯：坐骨尿道肌名稱裡雖有「尿道」，但它環住的是靜脈；包圍骨盆部尿道的是尿道肌（Urethralis）。D 錯：陰莖球靜脈在陰莖根部引流陰莖球（講義 p.75、p.77），教科書描述被這個纖維環圍住的是背靜脈的共同幹。出處：Male p.72、p.74、p.75、p.76；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、p.193。",
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_iso_vasc_p75",
+  "showImage": true,
+  "explain": "正解 C。兩條引線指到沿陰莖體背面一路往龜頭球走的動脈（紅）與靜脈（藍），標籤為 Dorsal artery and vein of penis；p.72、p.76 也畫出它們走在陰莖背面。(A) 陰莖深動、靜脈與 (B) 陰莖球動、靜脈的引線都指在圖上方陰莖根部（坐骨弓處）。(D) 迴旋支是繞在陰莖海綿體上的小分支。出處：Male p.72、p.75、p.76。",
   "units": [
    "dorsal-artery-and-vein-of-penis",
    "dorsal-vein-of-penis",
-   "ischiourethralis-muscle"
+   "dorsal-artery-of-penis"
   ],
   "opts": [
-   "左右陰莖背靜脈會合成的共同幹；收縮時限制陰莖的靜脈回流，幫助維持陰莖腫脹",
-   "左右內陰部動脈；收縮時把動脈血擠向陰莖，增加陰莖的動脈灌流",
-   "骨盆部尿道；收縮時關閉膀胱頸，防止射精時精液逆流進膀胱",
-   "左右陰莖球靜脈；收縮時只阻斷陰莖球的回流，讓陰莖球先膨大"
+   "陰莖深靜脈與陰莖深動脈（Deep vein and artery of penis）",
+   "陰莖球靜脈與動脈（Vein and artery of bulbus penis）",
+   "陰莖背動、靜脈（Dorsal artery and vein of penis）",
+   "背動脈迴旋支（Circumflex branch of dorsal artery）"
   ],
-  "ans": 0
+  "ans": 2,
+  "target": "dorsal-artery-and-vein-of-penis",
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_082",
   "type": "mc",
-  "q": "公犬的腹股溝管裡，除了包在鞘膜內的精索（含睪丸動、靜脈與輸精管）之外，依 Evans & de Lahunta《Guide to the Dissection of the Dog》，還有哪一組血管與神經也穿過腹股溝管，並在淺腹股溝環處位在精索的尾內側？",
+  "q": "公犬的腹股溝管裡，除了包在鞘膜內的精索（含睪丸動、靜脈與輸精管）之外，還有哪一組血管也穿過腹股溝管，並在淺腹股溝環處位在精索的尾內側（講義 Male p.72 圖右側）？",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "vessels",
   "showImage": false,
-  "explain": "正解 C。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.154：公、母犬的腹股溝管都有外陰部血管（external pudendal vessels）與生殖股神經（genitofemoral nerve）通過；p.151：外陰部動、靜脈在通往睪丸那些構造（精索與鞘膜）的尾側與內側離開淺腹股溝環，生殖股神經以筋膜附著在精索內側的外陰部靜脈上，隨精索通過腹股溝管，分布到提睪肌與腹股溝區皮膚。講義 Male p.72（同書 Fig. 4-40）右側以綠線標出的 External pudendal artery and vein，就是從腹股溝穿出後往包皮、陰囊分布的這組血管。A 錯：內陰部動、靜脈與陰部神經在骨盆後方，經坐骨大切跡、沿坐骨棘進入坐骨直腸窩（Guide p.186、p.208），不經腹股溝管。B 錯：股動、靜脈是髂外動、靜脈經血管腔隙（vascular lacuna，位於腹外斜肌腱膜尾緣與骨盆之間）離開腹腔後的延續（Guide p.184、p.200），股神經也不走腹股溝管。D 錯：尾腹壁動脈（Caudal epigastric artery）和外陰部動脈同樣由股深動脈的一條短幹分出，但它留在腹腔內、沿腹直肌背面往頭側走（Guide p.201）；頭、尾髂腹下神經（L1、L2 腹側支）穿過腹橫肌腱膜後在腹壁各層肌肉之間下行，再穿出腹外斜肌分布到該區皮膚（Guide p.150–151），都不經腹股溝管。出處：Male p.72；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.150、p.151、p.154、p.184、p.186、p.200、p.201、p.208。",
+  "explain": "正解 C。講義 Male p.72 右側的 External pudendal artery and vein 從腹股溝區穿出，往下分布到包皮與陰囊；Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.151、p.154：外陰部血管通過腹股溝管，在淺腹股溝環處位於精索的尾內側。(A) 內陰部動、靜脈在骨盆後部、坐骨弓附近（p.72 圖上方）。(B) 股動、靜脈經血管腔隙到大腿，不走腹股溝管。(D) 尾腹壁動、靜脈留在腹腔內、沿腹直肌背面走。出處：Male p.72；Guide 8th ed. p.151、p.154。",
   "units": [
    "external-pudendal-artery-and-vein",
    "inguinal-canal",
    "spermatic-cord"
   ],
   "opts": [
-   "內陰部動、靜脈與陰部神經",
-   "股動、靜脈與股神經",
-   "外陰部動、靜脈與生殖股神經",
-   "尾腹壁動、靜脈與髂腹下神經"
+   "內陰部動、靜脈",
+   "股動、靜脈",
+   "外陰部動、靜脈",
+   "尾腹壁動、靜脈"
   ],
-  "ans": 2
+  "ans": 2,
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_083",
   "type": "cloze",
-  "q": "公犬陰莖腳（Crus of penis）內有一條靜脈，引流陰莖海綿體近段的血液；它離開陰莖腳後，先和陰莖球靜脈（Vein of bulbus penis）會合成一條共同幹，再匯入骨盆出口附近的大靜脈。講義 Male p.75（Evans & de Lahunta Fig. 4-48）以綠線標出這條靜脈與它的伴行動脈，同頁另一個標籤寫作「Common trunk of ______ and vein of bulbus penis」。這條靜脈的英文名稱為 ______。（提示：4 個英文字，4＋4＋2＋5 個字母）",
+  "q": "講義 Male p.72 左側，在 Artery of bulb（球動脈）標籤正上方那個標籤，指向坐骨弓處、從陰莖腳（Crus of penis）出來的一條靜脈；p.75 把它和伴行的動脈合標一組並畫綠線。這條靜脈的英文名稱為 ______。（提示：4 個英文字，4＋4＋2＋5 個字母）",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "vessels",
   "showImage": false,
-  "explain": "答案 deep vein of penis（陰莖深靜脈）。講義 Male p.75（Evans & de Lahunta Fig. 4-48）以綠線標出 Deep vein and artery of penis，另有標籤 Common trunk of deep vein of penis and vein of bulbus penis：陰莖深靜脈與陰莖球靜脈先會合成共同幹，這條共同幹再和沿陰莖背面回來的陰莖背靜脈在坐骨弓附近匯成內陰部靜脈（p.75 上方 Internal pudendal artery and vein）。p.77（同書 Fig. 4-49 腐蝕鑄型）在陰莖腳處畫出 Deep artery and vein of penis；p.72（Fig. 4-40）也標出 Deep vein of penis。Guide 8th ed. p.186、p.193：伴行的動脈在坐骨弓高度、陰莖球外側由陰莖腳進入陰莖海綿體，陰莖腳的海綿組織就是陰莖海綿體。易混淆：Deep vein of glans（龜頭深靜脈）在龜頭內、引流龜頭長部（p.76 上圖），和陰莖根部這條是不同血管。出處：Male p.72、p.75、p.76、p.77；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、p.191、p.193。",
+  "explain": "答案 deep vein of penis（陰莖深靜脈）。p.72 左側 Deep vein of penis 的引線指到坐骨弓處、從陰莖腳出來的靜脈；p.75 綠線標為 Deep vein and artery of penis，p.77 在陰莖根部也標出 Deep artery and vein of penis。易混淆：Deep vein of glans（龜頭深靜脈）在龜頭長部裡面，位置完全不同。出處：Male p.72、p.75、p.76、p.77。",
   "units": [
    "deep-vein-of-penis",
    "common-trunk-of-deep-vein-of-penis-and-vein-of-bulbus-penis",
@@ -71,19 +74,20 @@
    "deep penile vein",
    "vena profunda penis",
    "v. profunda penis"
-  ]
+  ],
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_084",
   "type": "cloze",
-  "q": "公犬內陰部動脈越過坐骨大切跡、沿坐骨棘背緣走，再轉入坐骨直腸窩，在這裡分成數條終末支（講義 Male p.71 左側以綠線標出其中幾條）。其中一條不進入陰莖，而是往尾側走，沿途先分出尾直腸動脈（Caudal rectal artery）到直腸與肛門，再分出陰囊背側動脈（Dorsal scrotal artery）。這條動脈的英文名稱為 ______。（提示：3 個英文字，7＋8＋6 個字母）",
+  "q": "講義 Male p.71（公犬骨盆動脈右側面觀）左側的綠線標籤中，夾在 Urethral 與 Artery of bulb 兩個標籤之間的那一個，指向一條不進入陰莖、往尾側（圖的左方）走，分布到肛門與陰囊之間那一區皮膚的動脈。它的英文名稱為 ______。（提示：3 個英文字，7＋8＋6 個字母）",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "vessels",
   "showImage": false,
-  "explain": "答案 ventral perineal artery（腹側會陰動脈）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.186：內陰部動脈越過坐骨大切跡、沿坐骨棘背緣（尾骨肌外側、臀肌與薦結節韌帶內側）走，再伴隨陰部神經轉入坐骨直腸窩，在這裡分成數條終末支（其中包括陰莖動脈）；往尾側走的這一條分出尾直腸動脈到直腸與肛門，最後終止於會陰與陰囊的皮膚。同書 p.184 的分支表也把陰囊背側動脈（Dorsal scrotal artery）列在它底下。講義 Male p.71（同書 Fig. 4-39）左側以綠線標為 Ventral perineal；p.72（Fig. 4-40）把伴行的動、靜脈標為 Perineal artery and vein，所以只寫 perineal artery 也算對。它和陰莖動脈同為內陰部動脈的終末支，但分布到會陰皮膚與陰囊，不進入陰莖。出處：Male p.71、p.72；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.184、p.186。",
+  "explain": "答案 ventral perineal artery（腹側會陰動脈）。p.71 左側綠線標籤由上而下為 Internal pudendal、Artery of penis、Urethral、Ventral perineal、Artery of bulb；Ventral perineal 指的動脈在坐骨弓附近往尾側走，分布到會陰區（肛門與陰囊之間）皮膚。p.72 把伴行的動、靜脈標為 Perineal artery and vein，p.75 標為 Ventral perineal artery and vein，所以寫 perineal artery 也算對。出處：Male p.71、p.72、p.75。",
   "units": [
    "perineal-artery-and-vein",
    "ventral-perineal-artery",
@@ -98,102 +102,109 @@
    "perineal artery",
    "arteria perinealis ventralis",
    "a. perinealis ventralis"
-  ]
+  ],
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_085",
   "type": "mc",
-  "q": "講義 Male p.71（公犬骨盆動脈右側面觀，Evans & de Lahunta Fig. 4-39）在尿道附近有兩個名稱相近的標籤：左側以綠線標出的 Urethral（尿道動脈；p.72 把它與伴行靜脈標為 Urethral artery and vein），以及圖下方的 Urethral branch（尿道支）。關於這兩條血管的來源，下列何者正確？",
+  "q": "講義 Male p.71（公犬骨盆動脈右側面觀）在尿道附近有兩個名稱相近的標籤：左側綠線的 Urethral，以及圖下方的 Urethral branch。依兩者引線所指的位置，下列何者正確？",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "vessels",
   "showImage": false,
-  "explain": "正解 D。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.186：內陰部動脈轉入坐骨直腸窩後，終止為數條終末支，其中包括一條變異較大的尿道動脈（a variable urethral artery）與陰莖動脈；所以 p.71 綠線的 Urethral 是內陰部動脈的終末支之一，分布到骨盆部尿道，p.72 的 Urethral artery and vein 是同一組血管。Urethral branch 則來自骨盆內較前面分出的前列腺動脈：同書 p.184 寫內陰部動脈在薦髂關節高度分出前列腺動脈，它的頭側支（輸精管動脈）分出尾膀胱動脈，一起帶出輸尿管支與尿道支；母犬對應的是陰道動脈的尿道支（同書 p.183 Fig. 4-37 標號 31：Urethral branch of vaginal artery）。A 錯：陰莖動脈在坐骨弓分出的三條終末支都進入陰莖（Guide p.186），尿道動脈和陰莖動脈是同級的兄弟支，不是陰莖動脈的分支。B 錯：把兩者的來源對調了。C 錯：尾臀動脈主要供應骨盆外側的臀部與股後肌群（Guide p.184），不分布到尿道。出處：Male p.71、p.72；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.183、p.184、p.186。",
+  "explain": "正解 D。p.71 左側 Urethral 的引線往右下指到陰莖球（Artery of bulb 標籤所指處）頭側、骨盆部尿道後段的一條小動脈，p.72 把它和伴行靜脈標為 Urethral artery and vein，位置同在坐骨弓附近。圖下方 Urethral branch 的引線往上指到前列腺（Prostate）尾側旁的血管。(A) 兩者都不在膀胱頭側或陰莖體遠段。(B) 兩條引線指的是不同位置的血管。(C) 把兩者位置對調了。本題只考圖上位置，不考兩者的起源。出處：Male p.71、p.72。",
   "units": [
    "urethral-artery-and-vein",
    "urethral-artery",
    "urethral-branch"
   ],
   "opts": [
-   "兩者都是陰莖動脈在坐骨弓處分出的小分支，只是分布的尿道段不同",
-   "Urethral 由前列腺動脈系統分出；Urethral branch 則由內陰部動脈在坐骨直腸窩直接分出",
-   "兩者都是尾臀動脈（Caudal gluteal artery）在骨盆內分出的分支",
-   "Urethral 是內陰部動脈在坐骨直腸窩的終末支之一（有無與大小變異較大）；Urethral branch 則屬於前列腺動脈的分支系統"
+   "Urethral 指在膀胱頸頭側；Urethral branch 指在陰莖體遠段",
+   "兩者的引線指到前列腺旁的同一條血管",
+   "Urethral 指在前列腺旁；Urethral branch 指在陰莖球頭側、靠近坐骨弓處",
+   "Urethral 指在陰莖球頭側、靠近坐骨弓處的骨盆部尿道後段；Urethral branch 指在前列腺旁"
   ],
-  "ans": 3
+  "ans": 3,
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_086",
   "type": "mc",
-  "q": "公犬的內陰部靜脈（Internal pudendal vein；講義 Male p.72 圖上方標示）收集陰莖等處的靜脈血。關於它的走行與去向，下列何者正確？",
+  "q": "公犬的內陰部靜脈（Internal pudendal vein；講義 Male p.72 圖上方標示）位在哪裡？",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "vessels",
   "showImage": false,
-  "explain": "正解 B。講義 Male p.72（Evans & de Lahunta Fig. 4-40）上方可見 Internal pudendal vein 緊貼 Internal pudendal artery 走；p.75（Fig. 4-48）上方也把兩者合標為 Internal pudendal artery and vein。Guide 8th ed. p.186：內陰部動脈越過坐骨大切跡、沿坐骨棘背緣走，再伴隨陰部神經轉入坐骨直腸窩；p.208：陰部神經位在內陰部血管的背側。內陰部靜脈與動脈伴行，往頭側在骨盆腔內注入內髂靜脈（Guide p.199 Fig. 4-56 骨盆肢靜脈模式圖：內陰部靜脈、尾臀靜脈與前列腺靜脈匯入內髂靜脈），再經總髂靜脈回到後腔靜脈。A 錯：走在精索內、包圍睪丸動脈的是睪丸靜脈（蔓狀靜脈叢），它在腹腔內往頭側回流，和內陰部靜脈無關。C 錯：陰莖的靜脈不經閉孔進入大腿。D 錯：沿直腸背側往頭側、匯入後腸繫膜靜脈的是頭直腸靜脈，屬於門靜脈系統；內陰部靜脈屬於髂靜脈系統。出處：Male p.72、p.75；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、p.199、p.208。",
+  "explain": "正解 B。p.72 上方 Internal pudendal vein（藍）與 Internal pudendal artery（紅）緊貼並行，位在骨盆後部、往坐骨弓（陰莖根部）方向走；p.75、p.77 上方也合標為 Internal pudendal artery and vein。(A) 走在精索內的是睪丸靜脈（蔓狀靜脈叢）。(C) 股三角內的是股動、靜脈（p.72 右上 Femoral artery and vein，在骨盆外）。(D) 沿腰椎腹側走的是後腔靜脈。本題只考位置，不考回流去向。出處：Male p.72、p.75、p.77。",
   "units": [
    "internal-pudendal-vein",
    "internal-pudendal-artery"
   ],
   "opts": [
-   "伴隨睪丸動脈走在精索內，經鞘膜環進入腹腔，直接注入後腔靜脈",
-   "與內陰部動脈、陰部神經伴行，由坐骨直腸窩沿坐骨棘往頭側進入骨盆腔，最後注入內髂靜脈",
-   "經閉孔離開骨盆、進入大腿內側，注入股靜脈",
-   "沿直腸背側往頭側走，注入後腸繫膜靜脈，再回流到門靜脈"
+   "走在精索內、經鞘膜環進出腹腔",
+   "在骨盆後部側壁、沿坐骨棘內側往坐骨弓走，與同名動脈並行",
+   "在大腿內側的股三角內",
+   "在腹腔內、沿腰椎腹側走"
   ],
-  "ans": 1
+  "ans": 1,
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_087",
   "type": "mc",
-  "q": "輸精管動脈（Artery of ductus deferens）伴隨輸精管走行並供應輸精管（講義 Male p.71 圖下方以綠線標示，圖為公犬）。它的起源在犬與反芻類、馬之間不同。下列配對何者正確？",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.71 公犬骨盆動脈右側面觀，右下方是膀胱與前列腺；提示：深色框在圖最下方，有綠色底線）",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "artery",
-  "showImage": false,
-  "explain": "正解 C。犬：Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.184：內陰部動脈在薦髂關節高度分出前列腺動脈，前列腺動脈呈弧形往腹側走，分成頭、尾兩支；頭側支就是輸精管動脈，之後沿輸精管走並供應它，尾側支是中直腸動脈。講義 Male p.71（同書 Fig. 4-39）下方綠線的 Artery of ductus deferens 也畫在前列腺動脈的分支上。反芻類與馬：輸精管動脈由臍動脈（內髂動脈的臟側支）分出（Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》骨盆血管段；König & Liebich《Veterinary Anatomy of Domestic Mammals》）；本系統單元內容同樣寫「臍動脈（反芻類、馬）或前列腺動脈（犬）」。A、D 錯：睪丸動脈由腹主動脈直接分出，走在精索前方的血管束裡供應睪丸與副睪，不是輸精管動脈的來源。B 錯：把犬與大動物的來源對調了；犬的臍動脈出生後大多閉鎖（Guide p.184）。D 另錯在：內陰部動脈到了坐骨直腸窩才分出的終末支，是往骨盆出口後方與陰莖走（Guide p.186），不會回頭沿輸精管走。出處：Male p.71；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.184、p.186；Dyce, Sack & Wensing；König & Liebich。",
+  "showImage": true,
+  "explain": "正解 C。圖最下方、綠色底線的標籤是 Artery of ductus deferens，引線往左上指到膀胱頸背側附近的一條動脈。(A) Caudal vesical 在它右上方、沒有底線。(B) Middle rectal 在它左側，引線往上指到直腸。(D) 下方的 Prostatic 在更左側、引線指向前列腺。本題只考圖上指認，不考起源（犬與大動物不同屬下學年脈管學內容）。出處：Male p.71。",
   "units": [
    "artery-of-ductus-deferens",
    "prostatic-artery",
-   "umbilical-artery"
+   "ductus-deferens"
   ],
   "opts": [
-   "犬：由睪丸動脈在精索內分出；反芻類與馬：由前列腺動脈分出",
-   "犬：由臍動脈分出；反芻類與馬：由前列腺動脈分出",
-   "犬：由前列腺動脈分出（為其頭側支）；反芻類與馬：由臍動脈分出",
-   "犬：由內陰部動脈出骨盆後的終末支分出；反芻類與馬：由睪丸動脈分出"
+   "尾膀胱動脈（Caudal vesical）",
+   "中直腸動脈（Middle rectal）",
+   "輸精管動脈（Artery of ductus deferens）",
+   "前列腺動脈（Prostatic）"
   ],
-  "ans": 2
+  "ans": 2,
+  "target": "artery-of-ductus-deferens",
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_088",
   "type": "mc",
-  "q": "公犬與母犬都有尾膀胱動脈（Caudal vesical artery；講義 Male p.71 右下標示的是公犬這一條）。依 Evans & de Lahunta《Guide to the Dissection of the Dog》，兩性的尾膀胱動脈各是直接由哪一條動脈分出？",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.71 公犬骨盆動脈右側面觀；提示：順著深色框的引線，看它指到膀胱的哪一段）",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "artery",
-  "showImage": false,
-  "explain": "正解 B。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.184：內陰部動脈在薦髂關節高度分出前列腺動脈（公）或陰道動脈（母），這條動脈呈弧形往腹側走，分成頭、尾兩支。公犬的頭側支是輸精管動脈，它分出尾膀胱動脈到膀胱（帶有輸尿管支與尿道支），之後繼續沿輸精管走；母犬的頭側支是子宮動脈，它同樣分出尾膀胱動脈（也帶有輸尿管支與尿道支），再沿子宮體與子宮角往頭側走，在子宮繫膜內與卵巢動脈的子宮支吻合（卵巢子宮切除術時兩側都要結紮這條動脈）。兩性的尾側支都是中直腸動脈。所以輸精管動脈與子宮動脈是兩性對應的分支，尾膀胱動脈都由它們分出，往上才是前列腺／陰道動脈與內陰部動脈。講義 Male p.71（同書 Fig. 4-39）右下的 Caudal vesical 與 Artery of ductus deferens 畫在同一組分支上；母犬見同書 p.185 Fig. 4-38。A 錯：犬的臍動脈出生後大多閉鎖，不是尾膀胱動脈的來源；卵巢動脈由腹主動脈分出，供應卵巢、輸卵管與子宮角（Guide p.179）。C 錯：中直腸動脈是尾側支，公犬供應直腸、前列腺與尿道，母犬供應直腸與陰道，不分出尾膀胱動脈。D 錯：尿道動脈與陰蒂動脈都是內陰部動脈到了坐骨直腸窩才分出的終末支（Guide p.186），位置在骨盆出口，離膀胱很遠。補充：說尾膀胱動脈「屬於內陰部動脈系統」只能算間接；直接分出它的是輸精管動脈（公）或子宮動脈（母）。母犬這半邊講義沒有畫，依 Guide p.184 與 Fig. 4-38。出處：Male p.71；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.179、p.184、p.185、p.186。",
+  "showImage": true,
+  "explain": "正解 B。深色框在膀胱右下方，引線往左上指到膀胱尾側、靠近膀胱頸與前列腺的血管，標籤為 Caudal vesical。(A) Cranial vesical 在它上方，引線指到由上往下接到膀胱頭側部的血管。(C) Ureteral branch 在它正下方。(D) Umbilical 在圖右上方，引線指到從背側往膀胱走的血管。出處：Male p.71。",
   "units": [
    "caudal-vesical-artery",
-   "artery-of-ductus-deferens",
-   "middle-rectal-artery"
+   "cranial-vesical-artery",
+   "artery-of-ductus-deferens"
   ],
   "opts": [
-   "公犬：臍動脈；母犬：卵巢動脈",
-   "公犬：輸精管動脈；母犬：子宮動脈",
-   "公犬：中直腸動脈；母犬：中直腸動脈（陰道動脈的尾側支）",
-   "公犬：尿道動脈；母犬：陰蒂動脈"
+   "頭膀胱動脈（Cranial vesical）",
+   "尾膀胱動脈（Caudal vesical）",
+   "輸尿管支（Ureteral branch）",
+   "臍動脈（Umbilical）"
   ],
-  "ans": 1
+  "ans": 1,
+  "target": "caudal-vesical-artery",
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_089",
@@ -206,7 +217,7 @@
   "view": "artery",
   "showImage": true,
   "target": "dorsal-artery-of-penis",
-  "explain": "正解 D。深色框在圖左下角（原標籤為 Right dorsal artery of penis，綠線），引線往右上指到沿陰莖彎曲的凹側（朝向骨盆聯合那一面，也就是陰莖背面）一路往遠側走的那條長動脈。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.186：陰莖動脈在坐骨弓高度分成三條終末支，其中陰莖背動脈沿陰莖背面一路走到龜頭球高度才分支，供應包皮與龜頭長部；講義 p.72、p.75 也可看到它沿陰莖體背面往前走。標籤寫 Right，是因為這張是右側面觀，只畫出右側那一條。A 錯：球動脈（Artery of bulb）的引線指在坐骨弓處的陰莖球，它在陰莖球內分支，再供應尿道海綿體與陰莖部尿道（Guide p.186）。B 錯：陰莖動脈（Artery of penis）的引線指在分成三支之前的主幹。C 錯：尿道動脈（Urethral）的引線指在坐骨弓附近、往尿道走的一條小分支，並不沿陰莖往遠側走。出處：Male p.71、p.72、p.75；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186。",
+  "explain": "正解 D。深色框在圖左下角（原標籤為 Right dorsal artery of penis，綠線），引線往右上指到沿陰莖彎曲凹側（陰莖背面）一路往遠側走的長動脈；p.72、p.75 也可看到它沿陰莖體背面往龜頭走。(A) 球動脈（Artery of bulb）的引線指在坐骨弓處的陰莖球。(B) 陰莖動脈（Artery of penis）的引線指在分支前的主幹。(C) 尿道動脈（Urethral）的引線指在坐骨弓附近往尿道走的小分支。出處：Male p.71、p.72、p.75。",
   "units": [
    "dorsal-artery-of-penis",
    "artery-of-penis",
@@ -218,28 +229,33 @@
    "尿道動脈（Urethral artery）",
    "陰莖背動脈（Dorsal artery of penis）"
   ],
-  "ans": 3
+  "ans": 3,
+  "scope": "next-year"
  },
  {
   "id": "q_ai_cl_090",
-  "type": "sa",
-  "q": "講義 Male p.71（公犬骨盆動脈右側面觀）右下方同時標出 Cranial vesical（頭膀胱動脈）與 Caudal vesical（尾膀胱動脈）。請說明：(1) 頭膀胱動脈由哪一條血管分出；(2) 這條血管在胎兒期的功能、出生後變成什麼構造，走在哪一條膀胱韌帶裡；(3) 頭膀胱動脈主要供應膀胱的哪一部分，和尾膀胱動脈的分布有何不同。",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.71 公犬骨盆動脈右側面觀，右下方是膀胱；提示：深色框在圖右側，引線指到一條從上方垂直往下接到膀胱的血管）",
   "sex": "M",
   "badges": [],
   "examRef": null,
   "fig": "m_dog_ospenis",
   "view": "artery",
-  "showImage": false,
-  "explain": "⚡ 精簡版：內髂動脈 → 臍動脈（出生後近段可能仍開放）→ 頭膀胱動脈 → 膀胱頂、膀胱體頭側；臍動脈其餘部分閉鎖成膀胱外側韌帶內的膀胱圓韌帶；膀胱頸與尾側由尾膀胱動脈供應。\n\n完整解析：(1) Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.184：內髂動脈分出退化的臍動脈後，在薦髂關節頭側終止為尾臀動脈與內陰部動脈。講義 Male p.71（同書 Fig. 4-39）右側的 Umbilical 由內髂動脈附近往腹側走到膀胱，Cranial vesical 的引線就指在它抵達膀胱的那一段。(2) 同頁：胎兒的臍動脈是成對的粗大血管，把血液由主動脈經臍帶送到胎盤；出生後它的殘跡是膀胱圓韌帶（round ligament of the bladder），由內髂動脈起始處附近沿膀胱外側韌帶走到膀胱頂；部分個體這一段仍保持開放，並分出頭膀胱動脈到膀胱；膀胱以遠的部分閉鎖，膀胱正中韌帶內看不到殘跡。(3) 頭膀胱動脈分布到膀胱頂與膀胱體頭側；尾膀胱動脈屬於內陰部動脈分出的前列腺動脈系統，分布到膀胱頸與膀胱尾側（教科書通論，如 Dyce, Sack & Wensing 的骨盆血管段）。常見錯誤：把頭膀胱動脈寫成內陰部動脈或前列腺動脈的分支；或以為膀胱正中韌帶裡有臍動脈的殘跡。出處：Male p.71；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.184；Dyce, Sack & Wensing。",
+  "showImage": true,
+  "explain": "正解 C。深色框在 Prostatic 與 Ductus deferens 兩個標籤之間，引線往左上指到從上方往下接到膀胱頭側部背面的那段血管，標籤為 Cranial vesical。(A) 右側的 Prostatic 在它正上方，引線指向骨盆內較上方的前列腺動脈。(B) Umbilical 在圖右上方，引線指的是更上段、還沒到膀胱的血管。(D) Caudal vesical 在膀胱右下方，指到膀胱尾側。本題只考圖上指認，不考起源與胚胎殘跡。出處：Male p.71。",
   "units": [
    "cranial-vesical-artery",
    "umbilical-artery",
    "caudal-vesical-artery"
   ],
-  "keyConcepts": [
-   "Arises from the umbilical artery (a branch of the internal iliac artery near its origin), from the proximal part that may remain patent（由臍動脈出生後仍保持開放的近段分出；臍動脈由內髂動脈起始處附近分出）",
-   "The fetal umbilical artery carries blood to the placenta; after birth it becomes the round ligament of the bladder in the lateral ligament of the bladder（胎兒期把血液送往胎盤；出生後閉鎖成膀胱圓韌帶，位於膀胱外側韌帶內，膀胱正中韌帶內沒有殘跡）",
-   "Supplies the apex and cranial body of the bladder, whereas the caudal vesical artery (prostatic artery system) supplies the neck and caudal part（頭膀胱動脈供應膀胱頂與膀胱體頭側；尾膀胱動脈屬前列腺動脈系統，分布到膀胱頸與尾側）"
-  ]
+  "target": "cranial-vesical-artery",
+  "opts": [
+   "前列腺動脈（Prostatic）",
+   "臍動脈（Umbilical）",
+   "頭膀胱動脈（Cranial vesical）",
+   "尾膀胱動脈（Caudal vesical）"
+  ],
+  "ans": 2,
+  "scope": "next-year"
  }
 ]
