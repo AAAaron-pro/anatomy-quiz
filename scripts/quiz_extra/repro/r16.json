@@ -1,0 +1,225 @@
+[
+  {
+    "id": "q_ai_cl_151",
+    "type": "mc",
+    "q": "講義 Female p.29 右圖（Sow，母豬子宮頸縱切）中，兩個箭頭指向子宮頸管內的構造，圖右下角另有一個箭頭標註子宮頸與陰道交界處的特徵。依這張圖，下列何者正確描述母豬子宮頸？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cervix_comparative",
+    "view": "mare_vs_sow_p29",
+    "showImage": false,
+    "explain": "正解 C。講義 p.29 右圖（Sow）兩個箭頭標 Interdigitating pads：子宮頸管兩側的肉質墊左右交錯、互相咬合，管腔被擠成一條彎來彎去的通道；右下另一個箭頭標 No fornix vagina，子宮頸尾端逐漸過渡成陰道，不像左圖母馬那樣在子宮頸周圍形成穹窿。A 錯：前半對，但母豬沒有陰道穹窿（p.29 No fornix vagina），子宮頸也沒有突入陰道。B 錯：講義 p.30 寫子宮頸是 The site where a boar deposits its semen，公豬的螺旋狀龜頭旋入這段彎曲通道、精液射在子宮頸內，並不是射在陰道；「數道各自封閉的環狀腔室」是把母牛的環狀褶（p.28）套到母豬身上。D 錯：交錯指狀墊是母豬子宮頸固有的構造，不是發情期才出現、之後消退的暫時皺褶（後半句沒有穹窿是對的）。出處：Female p.28、p.29、p.30；Dyce, Sack & Wensing, Textbook of Veterinary Anatomy（豬的生殖器）。",
+    "units": ["interdigitating-pad", "fornix-of-vagina"],
+    "opts": [
+      "管腔內兩排突起左右交錯咬合；子宮頸尾端突入陰道，四周形成一圈陰道穹窿",
+      "管腔內的突起排成數道各自封閉的環狀腔室，精液無法通過，所以公豬只能把精液射在陰道",
+      "管腔內兩排肉質突起左右交錯咬合，使通道彎曲；子宮頸尾端逐漸移行為陰道，四周沒有陰道穹窿",
+      "管腔內的突起只在發情期充血出現，發情結束就消退成平滑黏膜；子宮頸尾端四周沒有陰道穹窿"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_152",
+    "type": "mc",
+    "q": "講義 Female p.29 左圖（Mare，母馬子宮頸縱切）的箭頭指向子宮頸管內的黏膜皺襞；左右兩圖上方中間有一個紅框寫著 No obstacles。依講義 p.26 與 p.29，下列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cervix_comparative",
+    "view": "mare_vs_sow_p29",
+    "showImage": false,
+    "explain": "正解 B。講義 p.29 左圖（Mare）箭頭標 Longitudinal Folds：母馬子宮頸管的黏膜皺襞順著管腔長軸縱向排列，中間沒有橫擋的環狀褶；紅框 No obstacles 放在母馬與母豬兩圖之間，對應 p.30 兩者的子宮頸都不構成精子屏障。講義 p.26 子宮的功能寫 The site where a stallion deposits its semen — Uterine body，公馬射精時精液直接進到子宮體；p.30 也把母馬列為子宮頸不構成精子屏障的物種（not sow & mare）。A 錯：精液去處對，但數道環形褶是講義 p.28 母牛子宮頸（4–5 annular rings）的特徵，不是母馬。C 錯：皺襞方向對，但公馬不是把精液射在陰道；射在陰道是多數家畜的情形（p.32 Semen deposited place for most animals）。D 錯：p.29 圖上縱褶分布在整段子宮頸管，不只在尾端；把精液射在子宮頸內的是公豬（p.30）。出處：Female p.26、p.28–30、p.32。",
+    "units": ["longitudinal-fold", "uterine-body"],
+    "opts": [
+      "皺襞環繞管腔排成數道環形褶；公馬交配時精液直接射進子宮體",
+      "皺襞沿子宮頸管長軸縱走；公馬交配時精液直接射進子宮體",
+      "皺襞沿子宮頸管長軸縱走；公馬精液射在前段陰道，再靠子宮頸黏液逐批篩選放行",
+      "皺襞只分布在子宮頸靠陰道那一端，管內其餘部分平滑；公馬精液射在子宮頸管內"
+    ],
+    "ans": 1
+  },
+  {
+    "id": "q_ai_cl_153",
+    "type": "cloze",
+    "q": "講義 Female p.28 母牛子宮頸縱切圖中，左下方的藍字標籤以箭頭指向子宮頸管最尾端、朝 Vagina 那一側的開口（圖左下角另註 Os: Orifice）。這個開口的英文名稱是 ______。（提示：3 個英文字，第 1 個字 8 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cervix_comparative",
+    "view": "cow_rings_p28",
+    "showImage": false,
+    "explain": "答案：External cervical os（子宮頸外口）。講義 p.28 母牛子宮頸縱切圖上方標 Internal Cervical Os（接 Uterine Body），下方標 External Cervical Os（接 Vagina），中間是有 4–5 道環狀褶的子宮頸管；Os 就是 Orifice（開口）。同一個開口在 p.38 模式圖寫作 external os of cervix，p.62 母犬圖寫作 Ext. uterine ostium，NAV 為 ostium uteri externum。母牛的子宮頸尾端突入陰道，所以外口四周有陰道穹窿（p.28 插圖 FORNIX）；母豬的子宮頸直接移行成陰道，沒有穹窿（p.29）。易混淆：不要寫成 internal（內口，在頭側、開向子宮體）；也不要和尿道外口（external urethral ostium）搞混，後者開在更尾側的陰道與前庭交界底壁（p.38）。出處：Female p.28、p.29、p.38、p.62。",
+    "units": ["external-cervical-os", "cervix-uteri"],
+    "clozeAns": "External cervical os",
+    "clozeAccept": [
+      "External cervical os",
+      "external cervical os",
+      "External os of cervix",
+      "External os",
+      "External cervical orifice",
+      "External uterine ostium",
+      "Ext. uterine ostium",
+      "Ostium uteri externum"
+    ]
+  },
+  {
+    "id": "q_ai_cl_154",
+    "type": "mc",
+    "q": "講義 Female p.28 母牛子宮頸縱切圖中，紅字標出管腔內那幾道彼此錯開、向管腔突出的構造，並寫了數目。依 p.28 與 p.30，下列敘述何者正確？",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_cervix_comparative",
+    "view": "cow_rings_p28",
+    "showImage": false,
+    "explain": "正解 D。講義 p.28 紅字 Cow has 4-5 annular rings，四個箭頭指向子宮頸管內一道道的環狀褶；同頁藍字寫 Cervix is composed of thick connective tissue、Mucus is secreted near the time of breeding and ovulation。p.30 子宮頸功能第二點 Barrier to sperm transport (Species dependent)：Cow, Ewe, bitch & queen, not sow & mare，所以母牛屬於有屏障的類型，精子要靠發情時的黏液穿過這些環狀褶。A 錯：母牛在講義中「是」屏障物種，講義列為非屏障的是母豬與母馬。B 錯：數目與分布都不對（p.28 是 4–5 道、分布整段子宮頸管），而且講義寫子宮頸由厚層結締組織構成，不是平滑肌。C 錯：環狀褶是母牛子宮頸固有的構造，不是妊娠時才長出來；發情期管腔也不是平滑無阻。出處：Female p.28、p.30；2021 考古 Q10（看圖辨識母牛子宮頸）。",
+    "units": ["annular-rings", "cervix-uteri"],
+    "opts": [
+      "共 4–5 道；但講義把母牛列為子宮頸「不阻礙」精子運輸的物種，這些構造只負責分泌黏液",
+      "只有 1–2 道，集中在子宮頸靠陰道那一端；講義寫子宮頸壁主要由平滑肌構成",
+      "共 4–5 道，只在妊娠期由黃體素誘導長出，發情期管腔平滑無阻",
+      "共 4–5 道；母牛子宮頸屬講義所列會阻礙精子運輸的類型，子宮頸壁以厚層結締組織為主"
+    ],
+    "ans": 3
+  },
+  {
+    "id": "q_ai_cl_155",
+    "type": "mc",
+    "q": "母牛人工授精常用直腸把握法：一手伸入直腸握住子宮頸，另一手把授精槍經陰道送進子宮頸管，逐一穿過管內的環狀褶。對照講義 Female p.28 母牛子宮頸縱切圖，授精槍尖端一般停在哪裡注入精液？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_cervix_comparative",
+    "view": "cow_rings_p28",
+    "showImage": false,
+    "explain": "正解 A。講義 p.28 圖上方，子宮頸管頭端的開口標為 Internal Cervical Os（子宮頸內口），再往前就是 Uterine Body。直腸把握法人工授精時，授精槍穿過全部環狀褶、剛越過內口進入子宮體就注入精液，精液再流向兩側子宮角；母牛子宮頸有 4–5 道環狀褶、屬精子屏障型（p.28、p.30），把精液送過內口就避開了這道屏障。B 錯：陰道穹窿在子宮頸外圍、靠陰道那一端（p.28 插圖 FORNIX），把精液放在那裡等於回到自然配種的射精部位，失去越過子宮頸的意義；操作時槍頭誤入穹窿反而是常見失誤。C 錯：停在子宮頸管內，精液多半留在子宮頸或回流，受胎率較低。D 錯：授精槍不會、也不需要進入輸卵管，常規人工授精只送到子宮體。出處：Female p.28、p.30；Senger, Pathways to Pregnancy and Parturition（牛的人工授精）。",
+    "units": ["internal-cervical-os", "uterine-body"],
+    "opts": [
+      "剛穿出子宮頸管頭端的開口、進入子宮體處",
+      "子宮頸尾端外圍的陰道穹窿內",
+      "子宮頸管中段、兩道環狀褶之間",
+      "一路推過子宮角，送進輸卵管（受精部位）內"
+    ],
+    "ans": 0
+  },
+  {
+    "id": "q_ai_cl_156",
+    "type": "mc",
+    "q": "看圖指認：圖中深色框是哪一個構造？（講義 Female p.38 生殖道尾段縱切模式圖，頭側在左、陰道已灌氣撐開；提示：順著深色框的引線，看它指到圖右下方、膀胱往前庭方向那一段的哪個位置）",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_vagina_vestibule",
+    "view": "suburethral_schem_p38",
+    "showImage": true,
+    "target": "suburethral-diverticulum",
+    "explain": "正解 C。p.38 模式圖右下方紅框標 suburethral diverticulum，引線指到尿道末端、緊貼尿道開口腹側的一個小盲囊；尿道就在這附近開口於陰道與前庭交界（圖上直立虛線旁的 urethral orifice）。p.39 標本照片用探針示範：探針從前庭往前推，很容易滑進尿道腹側的這個盲囊（紅色），而不是背側的尿道（綠色），兩者之間隔著一片隔板（Shelf between urethra & diverticulum）。A 錯：urethra 的標籤在深色框左下方，引線指的是從膀胱延伸出來的那條管子本身。B 錯：cervical canal 在圖左下方，指的是子宮頸內彎曲的管道。D 錯：fornix 有兩個標籤，在圖左側子宮頸尾端的上下兩邊，指子宮頸周圍的陰道盲端。出處：Female p.38、p.39。",
+    "units": ["suburethral-diverticulum", "urethra"],
+    "opts": [
+      "尿道（Urethra）",
+      "子宮頸管（Cervical canal）",
+      "尿道下憩室（Suburethral diverticulum）",
+      "陰道穹窿（Fornix）"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_157",
+    "type": "mc",
+    "q": "講義 Female p.31 陰道模式圖中，用一條綠色直線和一個綠色箭頭標出一個括約肌。依這張圖，這個括約肌位在哪裡？",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_vagina_vestibule",
+    "view": "epithelium_zones",
+    "showImage": false,
+    "explain": "正解 B。講義 p.31 模式圖把陰道分成 Anterior Vagina 與 Posterior Vagina (Vestibule) 兩段，綠色直線就畫在兩段的交界，綠色箭頭標 Vulva-Vaginal Sphincter（陰道前庭括約肌）；Urethra 從腹側接進來的位置緊貼在綠線的尾側，也就是尿道開口在前庭頭端的底壁。Evans 解剖指引也寫母犬尿道走到陰道與前庭交界的尾側，開口在前庭頭側底壁的尿道結節上（Guide p.195–196）。A 錯：陰門在前庭最尾端（圖右側那個開口），括約肌不在那裡。C 錯：子宮頸周圍是陰道穹窿（圖上黃色 Fornix），那裡沒有這個括約肌。D 錯：圖上尿道開口緊鄰綠線的尾側，括約肌不在尿道開口之後的前庭中段。出處：Female p.31；Guide to the Dissection of the Dog 8th ed. p.195–196。",
+    "units": ["vulvovaginal-sphincter", "vestibule"],
+    "opts": [
+      "在陰門裂處，環繞左右陰唇的游離緣",
+      "在頭側那段陰道與尾側那段（前庭）的交界；尿道開口緊接在它的尾側",
+      "在子宮頸尾端與陰道穹窿交界處，構成子宮頸外面的第二道關卡",
+      "在前庭中段、尿道開口的尾側，與尿道開口相隔約半個前庭的長度"
+    ],
+    "ans": 1
+  },
+  {
+    "id": "q_ai_cl_158",
+    "type": "mc",
+    "q": "講義 Female p.31 把陰道分成兩段：頭側那一段接子宮頸、周圍有穹窿；尾側那一段的括號註明 Vestibule。依講義 p.26、p.30、p.32，頭側這一段的功能，下列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_vagina_vestibule",
+    "view": "epithelium_zones",
+    "showImage": false,
+    "explain": "正解 D。講義 p.31 頭側那段標 Anterior Vagina（前陰道），接子宮頸、周圍有 Fornix；p.32 陰道的功能列出 Copulatory organ、Birth canal、Semen deposited place for most animals（另有分泌潤滑與費洛蒙）。A 錯：精液直接射進子宮體的是公馬（p.26），公豬射在子宮頸（p.30）；多數家畜的精液射在陰道。B 錯：陰道本身就是交配器官，交配時陰莖會伸入前陰道，不只停在前庭；它同時也是產道。C 錯：講義把精子獲能（Capacitation）列為子宮的功能（p.26），把精子儲存庫（Reservoir for sperm）列為子宮頸的功能（p.30），都不是陰道。出處：Female p.26、p.30、p.31、p.32。",
+    "units": ["anterior-vagina", "vagina"],
+    "opts": [
+      "交配器官與產道；但多數家畜自然配種時精液直接射入子宮體，這一段只負責導引",
+      "只是產道；自然配種時陰莖只伸到尾側那段（前庭），不進入這一段",
+      "交配器官；也是精子獲能（capacitation）與儲存精子的主要部位",
+      "交配器官與產道；也是多數家畜自然配種時精液射入的部位"
+    ],
+    "ans": 3
+  },
+  {
+    "id": "q_ai_cl_159",
+    "type": "sa",
+    "q": "陰道前庭（Vestibule）是母畜生殖道最尾端的一段。請依講義 Female p.31、p.33 說明：(1) 它的頭側界與尾側界；(2) 黏膜上皮的類型；(3) 開口在前庭的管道（至少兩種），並舉出一個物種差異。",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_vagina_vestibule",
+    "view": "epithelium_zones",
+    "showImage": false,
+    "explain": "⚡ 精簡版：頭側在陰道與前庭交界（陰道前庭括約肌、尿道開口處）接前陰道，尾側到陰門；黏膜是複層鱗狀上皮；尿道外口開在頭側底壁，前庭腺也開口在前庭（大前庭腺：牛、貓、有時羊；母犬、母馬只有小前庭腺）。\n\n完整解析：(1) 講義 p.31 把陰道分成 Anterior Vagina 與 Posterior Vagina (Vestibule)，交界畫一條綠線標 Vulva-Vaginal Sphincter，尿道就在這條線的尾側接進來；所以前庭的頭側界是陰道與前庭交界（括約肌、尿道開口），尾側界是陰門（左右陰唇圍成的開口；Guide p.195：the vestibule extends from the vagina to the vulva）。(2) p.31 右下放大圖：前庭黏膜是 Stratified Squamous Epithelium（複層鱗狀上皮），耐交配與分娩時的摩擦；頭側的前陰道在講義圖上標為 Columnar Epithelium（這是講義的說法；獸醫組織學教科書寫多數物種整段陰道都是複層鱗狀上皮，只有母牛前段陰道有柱狀黏液細胞，考試以講義為準）。(3) 開口在前庭的管道：尿道外口在前庭頭側底壁（母犬開在尿道結節上，Guide p.195；牛在尿道開口腹側另有尿道下憩室，p.38–39），所以前庭是生殖道與泌尿道共用的通道；前庭腺（Bartholin 腺，相當於公畜的尿道球腺，p.33）的導管也開口在前庭：牛、貓、有時羊有大前庭腺，牛和羊每側一大團腺體、經單一導管開口；母犬、母馬（及部分羊）只有小前庭腺，母犬的小腺數量多、導管開口排成一列（p.33；p.62 Orifices of Minor vestibular gland）。出處：Female p.31、p.33、p.38、p.39、p.62；Guide to the Dissection of the Dog 8th ed. p.195–196。",
+    "units": ["vestibule", "vestibular-gland"],
+    "keyConcepts": [
+      "範圍：頭側在陰道與前庭交界（陰道前庭括約肌、尿道開口處）接前陰道，尾側到陰門",
+      "黏膜為複層鱗狀上皮（stratified squamous epithelium）",
+      "開口：尿道外口在前庭頭側底壁；前庭腺導管開口於前庭（大前庭腺：牛、貓、有時羊；母犬、母馬只有小前庭腺）"
+    ]
+  },
+  {
+    "id": "q_ai_cl_160",
+    "type": "cloze",
+    "q": "講義 Female p.36 母犬骨盆腔矢狀切面圖左側那一列標籤中，有兩個標籤都是以 Constrictor 開頭的肌肉。其中位置較下方、緊接在 Clitoris 標籤上面的那一條，英文全名是 Constrictor ______ muscle，空格是什麼？（提示：1 個英文字，6 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ligaments_comparative",
+    "view": "sagittal_pouches_p36",
+    "showImage": false,
+    "explain": "答案：vulvae（Constrictor vulvae muscle，外陰收縮肌）。p.36 左側標籤由上往下是 Pararectal fossa、Rectum、Sphincter ani muscle、Rectogenital pouch、Constrictor vestibuli muscle、Constrictor vulvae muscle、Clitoris；下面這條的引線指向陰門處、陰唇裡的肌束，上面那條則圍著前庭。兩者都是會陰部的橫紋肌；Evans 解剖指引 Fig. 4-54（Muscles of the female perineum）也並列這兩條，並寫陰蒂縮肌（retractor clitoridis）往腹側走時會併入外陰收縮肌（Guide p.196）。易混淆：不要和上方那條前庭收縮肌，或更上方的 Sphincter ani（肛門括約肌）弄混。出處：Female p.36；Guide to the Dissection of the Dog 8th ed. p.195–196（Fig. 4-54）。",
+    "units": ["constrictor-vulvae-muscle", "constrictor-vestibuli-muscle"],
+    "clozeAns": "vulvae",
+    "clozeAccept": [
+      "vulvae",
+      "constrictor vulvae",
+      "constrictor vulvae muscle",
+      "m. constrictor vulvae"
+    ]
+  },
+  {
+    "id": "q_ai_cl_204",
+    "type": "mc",
+    "q": "講義 Female p.38 頁底有一段英文說明尿道下憩室（Suburethral diverticulum）。依這段說明，下列關於它分布的物種與臨床意義，何者正確？",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_vagina_vestibule",
+    "view": "suburethral_schem_p38",
+    "showImage": false,
+    "explain": "正解 A。講義 p.38 頁底說明：它偶爾（rarely）會病理性擴大、積液，甚至造成排尿困難（stranguria）；Its physiological importance is unknown（生理重要性不明）；對臨床獸醫師的主要意義是導尿時可能擋住導管（the obstruction it can pose during catheterization of the urethra）；分布在 domestic ruminants, pigs and camelids，absent in horses。p.39 照片示範探針從前庭進去，容易滑進尿道腹側的盲囊而不是尿道。B 錯：豬有、馬沒有，物種剛好說反；講義也沒有說它暫存尿液。C 錯：不是所有家畜都有；講義只說它偶爾擴大造成排尿困難，沒有說和難產有關，也沒有說它分泌潤滑液。D 錯：反芻類有、馬沒有；它是導尿的障礙，不是找尿道外口的指標（母犬導尿才以尿道結節為指標，見既有題 q_gen_7）。出處：Female p.38、p.39。",
+    "units": ["suburethral-diverticulum", "external-urethral-ostium"],
+    "opts": [
+      "家養反芻類、豬與駱駝科有，馬沒有；生理功能不明，臨床上主要是導尿時會擋住導管",
+      "馬與反芻類有，豬沒有；功能是暫存尿液、防止尿液逆流進陰道",
+      "所有家畜都有；功能是分泌潤滑液，常因擴大而造成難產",
+      "豬與馬有，反芻類沒有；導尿時是找尿道外口的最佳指標"
+    ],
+    "ans": 0
+  }
+]

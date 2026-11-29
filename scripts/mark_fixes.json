@@ -228,6 +228,30 @@
     5.6
    ],
    "why": "框在圖名「Rt. Testis, Lateral aspect」上，不是構造標籤；正確的 Testis 框是 [41.6,92.9,7.7,4.1]（r11 審查）"
+  },
+  {
+   "fig": "f_vagina_vestibule",
+   "view": "suburethral_schem_p38",
+   "u": "external-cervical-os",
+   "box": [
+    55.4,
+    78.3,
+    5.2,
+    7.6
+   ],
+   "why": "框在 bladder 字上，不是子宮頸外口標籤（r16 審查）"
+  },
+  {
+   "fig": "f_vagina_vestibule",
+   "view": "suburethral_probe_p39",
+   "u": "suburethral-diverticulum",
+   "box": [
+    26.8,
+    93.6,
+    10.4,
+    2.6
+   ],
+   "why": "框在 Shelf between utethra & diverticulum 標籤最後一行，屬 urethral-shelf，不是憩室標籤（r16 審查）"
   }
  ]
 }
