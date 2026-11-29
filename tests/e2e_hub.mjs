@@ -38,7 +38,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     await p.goto(srv.baseUrl + '/'); await sleep(1500);
     const s = await ev(p, () => ({ cv: [...document.querySelectorAll('.jwrap canvas')].map((c) => c.width), layers: document.querySelectorAll('#depth button').length, text: document.body.innerText }));
     assert(s.cv.length === 2 && s.cv.every((x) => x > 100), '果凍字 canvas 沒畫出來：' + s.cv);
-    assert(s.layers === 1 + REG.length, '深度導覽層數不對：' + s.layers);
+    assert(s.layers === 2 + REG.length, '深度導覽層數不對：' + s.layers); // NTUVM＋各單元＋進度與考試日期
     assert(!SIMPLIFIED.test(s.text), '首頁出現簡體字');
     const e = errs(p); assert(!e.length, e.join(' | '));
     if (SHOTS) await p.captureScreenshot(path.join(shotDir, `hub-${label}-0.png`));
@@ -48,11 +48,11 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     const ox = await ev(p, () => document.documentElement.scrollWidth - innerWidth); assert(ox <= 0, '橫向溢出 ' + ox);
   });
   for (let i = 0; i < REG.length; i++) {
-    await check(`[${label}] 捲到第 ${i + 1} 層（${REG[i].name}）：導覽亮起、單元卡就位`, async () => {
+    await check(`[${label}] 捲到第 ${i + 1} 層（${REG[i].name}）：導覽亮起、圖標浮上來且在畫面內`, async () => {
       await ev(p, (k) => scrollTo(0, k * innerHeight), i + 1); await sleep(1300);
-      const s = await ev(p, (L) => ({ cur: [...document.querySelectorAll('#depth button')].findIndex((b) => b.getAttribute('aria-current') === 'true'), plate: (() => { const el = document.querySelector('.plate[data-l="' + L + '"]'); if (!el || el.hidden) return null; const r = el.getBoundingClientRect(); return [r.left, r.right]; })() }), i + 1);
+      const s = await ev(p, (L) => ({ cur: [...document.querySelectorAll('#depth button')].findIndex((b) => b.getAttribute('aria-current') === 'true'), plate: (() => { const el = document.querySelectorAll('.ico')[L - 1]; if (!el || el.hidden || +getComputedStyle(el).opacity < 0.9) return null; const r = el.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })() }), i + 1);
       assert(s.cur === i + 1, '導覽停在 ' + s.cur);
-      assert(s.plate && s.plate[0] > -5 && s.plate[1] < w + 5, '單元卡沒有完整滑進畫面：' + JSON.stringify(s.plate));
+      assert(s.plate && s.plate[0] > -5 && s.plate[1] < w + 5 && s.plate[2] > -5 && s.plate[3] < h + 5, '圖標沒有完整浮進畫面：' + JSON.stringify(s.plate));
       const st = await ev(p, smallTargets); assert(!st.length, st.join('; '));
       if (SHOTS) await p.captureScreenshot(path.join(shotDir, `hub-${label}-${i + 1}.png`));
     });
@@ -66,8 +66,7 @@ await p.goto(srv.baseUrl + '/'); await sleep(800);
 const first = READY[0];
 if (first) {
   await check(`填 ${first.name} 的考試日期會出現到 100% 的計畫，且存進本機`, async () => {
-    const idx = REG.findIndex((u) => u.id === first.id) + 1;
-    await ev(p, (k) => scrollTo(0, k * innerHeight), idx); await sleep(1200);
+    await ev(p, (k) => scrollTo(0, k * innerHeight), REG.length + 1); await sleep(1200);
     await ev(p, (id) => { const d = new Date(Date.now() + 20 * 864e5); const v = d.toISOString().slice(0, 10); const el = document.getElementById('d-' + id); el.focus(); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); }, first.id);
     await sleep(600);
     const s = await ev(p, (id) => ({ plan: document.querySelector('#d-' + id).closest('.exam').innerText, saved: localStorage.getItem('hub_unit_exams_v1'), focus: document.activeElement && document.activeElement.id }), first.id);
@@ -88,9 +87,8 @@ if (first) {
       localStorage.setItem(ls, JSON.stringify({ v: 2, units, attempts: [], qwrong: {}, prefs: {}, savedAt: now }));
     }, first.ls);
     await p.reload(); await sleep(900);
-    const idx = REG.findIndex((u) => u.id === first.id) + 1;
-    await ev(p, (k) => scrollTo(0, k * innerHeight), idx); await sleep(1200);
-    const txt = await ev(p, () => [...document.querySelectorAll('.copy')].map((c) => c.innerText).join('\n'));
+    await ev(p, (k) => scrollTo(0, k * innerHeight), REG.length + 1); await sleep(1200);
+    const txt = await ev(p, () => document.querySelector('.sched').innerText);
     assert(/已學 5/.test(txt) && /今天到期 2/.test(txt), '首頁沒有反映本機紀錄：' + txt.slice(0, 200));
     await ev(p, (ls) => localStorage.removeItem(ls), first.ls);
   });

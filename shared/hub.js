@@ -8,14 +8,50 @@
   var iso = function (d) { return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
   var col = function (u) { return 'var(--u-' + u + ')'; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var ROMAN = ['I', 'II', 'III', 'IV', 'V'];
-  var ICON = {
-    bone: '<svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 10a5 5 0 0 0-6 7 5 5 0 0 0 4 6l20 14a5 5 0 0 0 7 4 5 5 0 0 0 6-7 5 5 0 0 0-5-6L20 14a5 5 0 0 0-6-4z"/></svg>',
-    muscle: '<svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 24h7M37 24h7"/><path d="M11 24c4-10 22-10 26 0-4 10-22 10-26 0z"/><path d="M15 24h18M17 19.5h14M17 28.5h14" stroke-width="1.2"/></svg>',
-    neuro: '<svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="20" r="6"/><path d="M12 15l-5-6M11 21H4M14 26l-4 7M20 14l2-8M23 21c8 3 14 9 19 17"/></svg>',
-    repro: '<svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M24 44V30M24 30c0-8-6-12-12-18M24 30c0-8 6-12 12-18"/><circle cx="9" cy="9" r="4"/><circle cx="39" cy="9" r="4"/></svg>',
-    avian: '<svg class="g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 40L38 8"/><path d="M38 8c-12 2-22 10-24 24 10-1 20-8 24-24z"/></svg>'
-  };
+  // 單元圖標：200×200 純線條；F 群組填頁面底色（前後層互相遮住，疊起來才有實體感），class="T" 是管狀（外框＋內襯）
+  var ART = {
+bone: `
+<g class="F">
+<path d="M70 26c-12-6-26 2-26 15 0 9 6 15 14 17l10 6c6 4 9 10 10 17l3 62c0 8-4 13-10 18-8 7-7 19 2 23 6 3 12 1 16-4l4-5 5 5c5 5 12 6 17 2 8-6 7-17-1-23-6-5-9-11-9-18l-1-60c0-8 3-14 8-19 7-7 9-16 5-24-4-7-12-10-19-7-5 2-8 6-9 11l-3 8-4-7c-3-6-7-10-12-12z"/>
+<circle cx="57" cy="40" r="15"/>
+</g>
+<path d="M70 58c6 5 12 7 19 7M88 168c2-6 7-9 12-9s10 3 12 9" />
+<path d="M96 92c-1 16-1 34 0 50M104 94c1 14 1 30 0 44" class="thin"/>`,
+repro: `
+<path class="T" d="M100 192v-46"/>
+<path class="T" d="M100 146c0-14 0-22-6-30-8-10-24-12-34-24-10-12-8-30 4-38"/>
+<path class="T" d="M100 146c0-14 0-22 6-30 8-10 24-12 34-24 10-12 8-30-4-38"/>
+<path d="M88 160h24M89 168h22M90 176h20" class="thin"/>
+<g class="F"><ellipse cx="44" cy="40" rx="13" ry="9" transform="rotate(-25 44 40)"/><ellipse cx="156" cy="40" rx="13" ry="9" transform="rotate(25 156 40)"/></g>
+<path d="M64 54c-8-12-4-26 8-30 10-3 18 6 14 14" class="thin"/>
+<path d="M136 54c8-12 4-26-8-30-10-3-18 6-14 14" class="thin"/>
+<circle cx="40" cy="38" r="3" class="thin"/><circle cx="160" cy="42" r="2.5" class="thin"/>`,
+avian: `
+<g class="F"><path d="M178 70L157 64C153 51 137 47 128 57C121 66 110 74 90 81C68 88 51 96 38 105L8 112L16 120L6 129L38 125C57 139 93 147 119 133C137 123 147 105 153 85L159 75Z"/></g>
+<circle cx="145" cy="62" r="3" class="dot"/>
+<path d="M131 84C113 92 90 104 66 124M131 84C122 104 106 119 82 128"/>
+<path d="M112 100L96 118M100 106L84 122M120 96L108 114M30 112L12 118M30 118L12 124" class="thin"/>
+<path d="M98 141L94 170M94 170L82 177M94 170L95 181M94 170L105 176M118 136L121 168M121 168L110 176M121 168L123 179M121 168L132 172"/>`,
+neuro: `
+<g class="F"><path d="M58 40c12-8 30-4 36 8 6 12 0 26-12 30-14 4-30-2-32-16-1-8 2-17 8-22z"/></g>
+<circle cx="72" cy="58" r="5" class="dot"/>
+<path d="M58 40L44 20M44 20l-10-4M44 20l2-12M50 62L26 64M26 64l-8-8M26 64l-6 8M94 46l14-20M108 26l10-2M108 26l-2-12M62 76l-10 18"/>
+<path class="T" d="M90 76c10 14 24 30 40 46 14 14 24 30 30 46"/>
+<g class="F"><rect x="98" y="84" width="16" height="10" rx="5" transform="rotate(48 106 89)"/><rect x="118" y="106" width="16" height="10" rx="5" transform="rotate(46 126 111)"/><rect x="138" y="130" width="16" height="10" rx="5" transform="rotate(52 146 135)"/></g>
+<path d="M160 168l-8 14M160 168l4 16M160 168l14 8"/>
+<g class="F"><circle cx="152" cy="184" r="4"/><circle cx="165" cy="186" r="4"/><circle cx="176" cy="178" r="4"/></g>`,
+muscle: `
+<path d="M100 10v28M100 162v28"/>
+<g class="F"><path d="M100 38c22 12 34 36 34 62s-12 50-34 62c-22-12-34-36-34-62s12-50 34-62z"/></g>
+<path d="M100 44v112M86 54c-6 14-8 30-8 46s2 32 8 46M114 54c6 14 8 30 8 46s-2 32-8 46" class="thin"/>
+<ellipse cx="100" cy="100" rx="34" ry="8" class="thin"/>`
+};
+  function artSvg(id, layer) {
+    var a = ART[id] || '', outer = '', inner = '';
+    a = a.replace(/<path class="T" d="([^"]+)"\/>/g, function (_, d) { outer += '<path d="' + d + '" stroke-width="16"/>'; inner += '<path d="' + d + '" stroke-width="11.5" class="in"/>'; return ''; });
+    return '<svg viewBox="0 0 200 200" aria-hidden="true" style="--z:' + layer + '">' + outer + inner + a + '</svg>';
+  }
+
 
   // ---------- 本機資料 ----------
   function lsGet(k) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -133,30 +169,35 @@
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
     if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
     add(0, '<div class="eyebrow">National Taiwan University · Veterinary Medicine</div>' +
-      '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，穿過去看五個單元 ↓</div>',
+      '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，穿過去看各單元 ↓</div>',
       'hello', -40, 0, 0.36, 0, 0.34);
 
     UNITS.forEach(function (u, i) {
-      var L = i + 1, c = col(u.id), side = i % 2 ? -1 : 1; // 左右交錯
+      var L = i + 1, c = col(u.id), side = i % 2 ? 1 : (i === UNITS.length - 1 ? 0 : -1); // 骨骼左前、生殖右後；禽類左前、神經右後；落單的放中間
+      var pair = Math.floor(i / 2), r0 = (pair * 2 + 0.2 + (i % 2) * 0.18) * SP; // 同一對一起浮上來，後面那個慢一點
       layers.push({ name: u.name, tint: c, id: u.id });
-      add(L, ROMAN[i], 'roman', 520, side * 0.2, 0, side * 0.1, -0.2, { style: '--c:' + c, far: true });
-      var s = u.sum, m = u.ready && s.total ? Math.round(s.mastered / s.total * 100) : 0, circ = 2 * Math.PI * 22;
-      var plateHtml = '<div><div class="pl">Pl. ' + ROMAN[i] + '</div>' + (ICON[u.id] || '') + '</div>' +
-        (u.ready ? '<div class="ring"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * (1 - m / 100)) + '"/></svg><div><b class="num">' + m + '%</b>掌握度</div></div>' : '<div class="ring">講義待補</div>');
-      var pl = add(L, plateHtml, 'plate' + (u.ready ? '' : ' soon'), -80, side * 0.26, 0.02, side * 0.08, -0.22,
-        { tag: 'button', style: '--c:' + c, rot: -4 * side, attrs: u.ready ? { type: 'button', 'data-go': u.id, 'data-open': 'home', 'aria-label': '進入' + u.name } : { disabled: '', 'aria-label': u.name + '，講義待補' } });
-      pl.unit = u.id; pl.peek = side; pl.el.dataset.l = L;
-      var copy = '<div class="eyebrow">單元 ' + ROMAN[i] + ' · <i>' + esc(u.latin) + '</i></div><h2>' + esc(u.name) + '</h2>';
-      var legacy = u.id === 'bone' ? '<a class="ghost" href="legacy/bone-v10/">開啟舊版骨骼題庫</a>' : ''; // 舊題庫匯出、新版驗收後移除
-      if (!u.ready) copy += '<p style="color:var(--muted);margin:0 0 14px">' + (u.id === 'muscle' ? '肌肉的講義還沒上傳，上傳後這裡就會出現。' : '新版正在建置中。') + '</p>' + (legacy ? '<div class="cta">' + legacy + '</div>' : '');
-      else copy += '<div class="mast"><b class="num">' + m + '%</b><span>掌握度 · 目標 100%</span></div><div class="bar"><i style="width:' + m + '%"></i></div>' +
-        '<div class="facts"><span>已學 <b class="num">' + s.learned + '</b> / ' + s.total + '</span><span>今天到期 <b class="num">' + s.due + '</b></span><span>上次 ' + ago(s.last) + '</span></div>' +
-        '<div class="exam"><label>考試日期（選填）<input type="date" id="d-' + u.id + '" data-exam="' + u.id + '" min="' + iso(new Date(+today + DAY)) + '" value="' + esc(exams[u.id] || '') + '"></label><div class="exam-out" id="x-' + u.id + '">' + examOut(u) + '</div></div>' +
-        '<div class="cta"><button type="button" class="go" data-go="' + u.id + '" data-open="review">開始今天的複習 →</button>' +
-        '<button type="button" class="ghost" data-go="' + u.id + '" data-open="atlas">看圖譜</button>' + legacy + '</div>';
-      add(L, copy, 'copy', 0, -side * 0.2, 0.02, 0, 0.24, { style: '--c:' + c });
+      var s = u.sum, layersHtml = '';
+      for (var k = 4; k >= 0; k--) layersHtml += artSvg(u.id, k); // 後面幾層是同一張線稿往後推，看起來像立體的線框
+      var o = add(L, '<span class="beam" aria-hidden="true"></span><span class="tilt"><span class="float">' + layersHtml + '</span></span>' +
+        '<span class="ico-cap"><b>' + esc(u.name) + '</b><i>' + esc(u.latin) + (u.ready ? '' : ' · 講義待補') + '</i></span>',
+        'ico' + (u.ready ? '' : ' soon'), 0, side * 0.22, -0.02, side * 0.2, i % 2 ? -0.2 : 0.02, // 直向：前面的偏左下、後面的偏右上
+        { tag: 'button', style: '--c:' + c + ';--d:' + (i % 2 ? '-3.5s' : '0s'), attrs: u.ready ? { type: 'button', 'data-go': u.id, 'data-open': 'home', 'aria-label': '進入' + u.name } : { type: 'button', disabled: '', 'aria-label': u.name + '，講義待補' } });
+      o.unit = u.id; o.rise = [r0, r0 + SP * 0.55]; o.pp = P * 2.2;
     });
-
+    // 最後一層：各單元進度與選填的考試日期（填了就算出到 100% 的每日計畫）
+    var LS = UNITS.length + 1;
+    layers.push({ name: '考試排程', tint: '#0a6a6a' });
+    add(LS, '<h2>進度與考試日期</h2><p class="sub">考試日期選填；填了就照「考前全部掌握」幫你算每天的量，單元裡的複習會照這個排。</p>' +
+      UNITS.map(function (u) {
+        var s = u.sum, c = col(u.id);
+        if (!u.ready) return '<div class="srow soon" style="--c:' + c + '"><div class="sname"><i></i>' + esc(u.name) + '</div><div class="facts">講義待補</div></div>';
+        var m = s.total ? Math.round(s.mastered / s.total * 100) : 0;
+        return '<div class="srow" style="--c:' + c + '"><div class="sname"><i></i>' + esc(u.name) + '<b class="num">' + m + '%</b></div>' +
+          '<div class="bar"><i style="width:' + m + '%"></i></div>' +
+          '<div class="facts"><span>已學 <b class="num">' + s.learned + '</b> / ' + s.total + '</span><span>今天到期 <b class="num">' + s.due + '</b></span><span>上次 ' + ago(s.last) + '</span></div>' +
+          '<div class="exam"><label>考試日期（選填）<input type="date" id="d-' + u.id + '" data-exam="' + u.id + '" min="' + iso(new Date(+today + DAY)) + '" value="' + esc(exams[u.id] || '') + '"></label><div class="exam-out" id="x-' + u.id + '">' + examOut(u) + '</div></div></div>';
+      }).join('') + '<div class="cta"><a class="ghost" href="legacy/bone-v10/">開啟舊版骨骼題庫</a></div>',
+      'sched', 0, 0, 0, 0, 0);
     $('snaps').innerHTML = layers.map(function () { return '<div class="snap"></div>'; }).join('');
     $('depth').innerHTML = layers.map(function (l, i) { return '<button type="button" data-l="' + i + '" aria-label="' + esc(l.name) + '" title="' + esc(l.name) + '"><span>' + esc(l.name) + '</span><i></i></button>'; }).join('');
     active = -1; dirty = true;
@@ -177,22 +218,21 @@
       var o = els[i], d = o.z - camZ, show = d > -P * 0.85 && d < SP * 2.2;
       if (o.shown !== show) { o.el.hidden = !show; o.shown = show; }
       if (!show) continue;
-      var s = P / (P + d), fx = narrow ? o.nx : o.fx, rot = o.rot;
+      var s = (o.pp || P) / ((o.pp || P) + d), fx = narrow ? o.nx : o.fx, rot = o.rot; // 圖標用較長的焦距：後面那個縮得少，前後兩個都夠大
       var op = d < 0 ? Math.max(0, 1 + d / (P * (o.jelly ? 0.75 : 0.45)))
         : Math.max(0, Math.min(1, o.far ? 1 - (d - SP * 0.6) / (SP * 1.1) : 1 - (d - SP * 0.2) / (SP * 0.5)));
-      if (o.peek) {
-        // 探頭：遠時縮在畫面邊緣斜著露一角，靠近滑出（smoothstep＋小回彈），經過後縮回
-        var k = Math.max(0, 1 - Math.abs(d) / (SP * 0.6)), e = k * k * (3 - 2 * k) + 0.07 * Math.sin(Math.PI * k);
-        // 縮回時讓卡片約三成露在畫面邊緣（卡片寬度在建置時量一次）
-        var half = (o.w || (o.w = o.el.offsetWidth)) * s * (o.noRef ? 1 : ref) / 2;
-        var edge = o.peek * (W / 2 + half * 0.4) / (W * s);
-        fx = edge + (fx - edge) * e; rot = o.rot + (1 - k) * o.peek * 14;
-        op = d > SP * 0.95 ? 0 : d < 0 ? Math.max(0, 1 + d / (P * 0.6)) : 1;
+      var lift = 0;
+      if (o.rise) {
+        // 從畫面下方浮上來（ease-out＋一點回彈），往回捲就沉下去；沒有地板，只有前後縱深
+        var k = Math.max(0, Math.min(1, (camZ - o.rise[0]) / (o.rise[1] - o.rise[0]))), e = 1 - Math.pow(1 - k, 3) + 0.06 * Math.sin(Math.PI * k);
+        lift = (1 - e) * H * 0.95;
+        op = Math.min(Math.min(1, k * 1.6), d < 0 ? Math.max(0, 1 + d / (P * 0.5)) : 1);
+        o.up = k > 0.85 && d > -P * 0.3;
       }
-      var x = fx * W * s, y = (narrow ? o.ny : o.fy) * H * s;
+      var x = fx * W * s, y = (narrow ? o.ny : o.fy) * H * s + lift;
       o.el.style.transform = 'translate3d(-50%,-50%,0) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s * (o.noRef ? 1 : ref)).toFixed(4) + ') rotate(' + rot.toFixed(2) + 'deg)';
       o.el.style.opacity = op.toFixed(3);
-      var pe = Math.abs(d) < SP * 0.45 && op > 0.5 ? 'auto' : 'none';
+      var pe = (o.rise ? o.up : Math.abs(d) < SP * 0.45 && op > 0.5) ? 'auto' : 'none';
       if (o.pe !== pe) { o.el.style.pointerEvents = pe; o.pe = pe; }
     }
     var a = Math.max(0, Math.min(layers.length - 1, Math.round(camZ / SP)));
@@ -207,7 +247,9 @@
   var idx = function (id) { return UNITS.findIndex(function (u) { return u.id === id; }) + 1; };
 
   addEventListener('pointermove', function (e) {
-    if (RM || camZ > SP * 0.5) return;
+    if (RM) return;
+    document.documentElement.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3)); document.documentElement.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
+    if (camZ > SP * 0.5) return;
     var rx = 6 - (e.clientY / innerHeight - 0.5) * 12, ry = (e.clientX / innerWidth - 0.5) * 16;
     document.querySelectorAll('.jwrap canvas').forEach(function (j) { j.style.setProperty('--rx', rx + 'deg'); j.style.setProperty('--ry', ry + 'deg'); });
   });
@@ -233,8 +275,8 @@
     if (e.target.closest('[data-wipe]')) { wipeForeign(); return; }
     var g = e.target.closest('[data-go]'); if (!g) return;
     var id = g.dataset.go, onUnit = active === idx(id);
-    if (g.dataset.focus) { jump(idx(id), function () { var inp = $('d-' + id); if (inp) inp.focus(); }); return; }
-    if (onUnit || g.dataset.open === 'review') enter(id, g.dataset.open);
+    if (g.dataset.focus) { jump(UNITS.length + 1, function () { var inp = $('d-' + id); if (inp) inp.focus(); }); return; }
+    if (onUnit || g.dataset.open === 'review' || g.classList.contains('ico')) enter(id, g.dataset.open);
     else jump(idx(id), function () { enter(id, g.dataset.open); });
   });
   stage.addEventListener('change', function (e) { var inp = e.target.closest('[data-exam]'); if (inp) setExam(inp.dataset.exam, inp.value); });
