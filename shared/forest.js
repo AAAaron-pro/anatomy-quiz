@@ -92,11 +92,12 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   // ---------- 場景配置（位置用畫面百分比；band＝前後層，滑鼠視差與大小不同） ----------
   // 藏身處：每個單元一個主題角落與提示動物
   var SPOTS = {
-    avian: { x: 14, px: 30, y: 60, w: 12, band: 2, how: 'drop', hint: '樹冠在沙沙作響……' },
-    bone: { x: 80, px: 70, y: 11, w: 13, band: 2, how: 'pop', hint: '狗在樹根下挖東西……' },
-    repro: { x: 34, px: 36, y: 10, w: 12, band: 2, how: 'grow', hint: '花叢裡有東西在長……' },
-    neuro: { x: 62, px: 64, y: 26, w: 11, band: 1, how: 'draw', hint: '藤蔓的節點在發光……' },
-    muscle: { x: 49, y: 40, w: 9, band: 1, how: 'gallop', hint: '山丘後面有馬蹄聲……' }
+  // px／py：直向平板的位置（場景左右會裁掉，要另外排才不會疊在一起）；hint：輪流冒出的一行提示
+    avian: { x: 14, px: 30, y: 60, w: 12, band: 2, how: 'drop', hint: ['樹冠在沙沙作響……', '有羽毛飄下來了'] },
+    bone: { x: 80, px: 71, y: 11, w: 13, band: 2, how: 'pop', hint: ['狗在樹根下挖東西……', '土裡有喀啦喀啦的聲音'] },
+    repro: { x: 34, px: 36, y: 10, w: 12, band: 2, how: 'grow', hint: ['花叢裡有東西在長……', '花苞好像要開了'] },
+    neuro: { x: 62, px: 60, y: 26, py: 33, w: 11, band: 1, how: 'draw', hint: ['藤蔓的節點在發光……', '有訊號一閃一閃'] },
+    muscle: { x: 49, y: 40, w: 9, band: 1, how: 'gallop', hint: ['山丘後面有馬蹄聲……', '有東西在用力奔跑'] }
   };
   // [圖, x%, bottom%, 寬vw, band, 單元色, 動畫類別]
   var PROPS = [
@@ -135,7 +136,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     onEnter = enter;
     list.forEach(function (u) { units[u.id] = u; });
     root = document.getElementById('forest');
-    var stars = ''; for (var i = 0; i < 46; i++) stars += '<i style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * 17.9) % 46).toFixed(1) + '%;animation-delay:-' + (i % 7) + 's"></i>';
+    var stars = ''; for (var i = 0; i < 60; i++) stars += '<i style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * 17.9) % 50).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
     var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" class="dark"/><path class="lit" d=""/></svg></div><div class="world"><div class="scene">';
     [0, 1, 2].forEach(function (b) {
       h += '<div class="band b' + b + '" data-band="' + b + '">';
@@ -143,12 +144,12 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       RUN.forEach(function (r) { if (r[7] === b) h += '<div class="runner" style="bottom:' + r[1] + '%;width:calc(var(--fw) * ' + r[2] + ');--from:calc(var(--fw) * ' + r[3] + ');--to:calc(var(--fw) * ' + r[4] + ');--dur:' + r[5] + 's;--del:' + r[6] + 's;--c:' + col(r[8]) + '"><div class="face">' + art(r[0]) + '</div></div>'; });
       Object.keys(SPOTS).forEach(function (id) {
         var s = SPOTS[id], u = units[id]; if (s.band !== b || !u) return;
-        h += '<div class="spot how-' + s.how + (u.ready ? '' : ' soon') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + col(id) + ';--gd:-' + (s.x % 5) + 's">' +
+        h += '<div class="spot how-' + s.how + (u.ready ? '' : ' soon') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--py:' + (s.py == null ? s.y : s.py) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + col(id) + ';--gd:-' + (s.x % 5) + 's">' +
           '<button type="button" class="hide-btn" data-spot-open="' + id + '" aria-label="找找看：' + u.name + '"></button>' +
           '<div class="win"><button type="button" class="ico" data-enter="' + id + '"' + (u.ready ? '' : ' aria-disabled="true"') + ' aria-label="進入' + u.name + '" tabindex="-1">' +
           '<span class="beam"></span><span class="shadow"></span><span class="tilt"><span class="float">' + icon(id, s.how === 'draw') + '</span></span></button></div>' +
           '<div class="ico-cap"><b>' + u.name + '</b><i>' + u.latin + (u.ready ? ' · 已學 ' + u.sum.learned + '/' + u.sum.total : ' · 講義待補') + '</i></div>' +
-          '<div class="hint-txt">' + s.hint + '</div></div>';
+          '<div class="hint-txt">' + s.hint[0] + '</div></div>';
       });
       if (b === 0) CLOUD.forEach(function (c) { h += '<div class="cloud" style="left:' + c[0] + '%;top:' + c[1] + '%;width:calc(var(--fw) * ' + c[2] + ');--dur:' + c[3] + 's;--del:' + c[4] + 's">' + art('cloud') + '</div>'; });
       if (b === 2) FLY.forEach(function (f) { h += '<div class="flyby" style="top:' + (100 - f[1]) + '%;width:calc(var(--fw) * ' + f[2] + ');--dur:' + f[3] + 's;--del:' + f[4] + 's">' + art(f[0]) + '</div>'; });
@@ -158,7 +159,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     h += '</div></div><button type="button" class="f-menu-btn" aria-expanded="false" aria-controls="fMenu">☰ 單元</button>' +
       '<nav class="f-menu" id="fMenu" aria-label="單元" hidden><div class="f-menu-h">在森林裡找單元</div>' +
       list.map(function (u) { return '<button type="button" data-find="' + u.id + '" style="--c:' + col(u.id) + '"><i></i><span>' + u.name + '</span><small>' + (u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
-      '</nav><button type="button" class="f-reset" hidden>回到全景</button>';
+      '</nav><button type="button" class="f-reset" hidden>↩ 縮回全景</button><div class="f-guide" aria-hidden="true"></div>';
     root.innerHTML = h;
     world = root.querySelector('.world'); focused = null; centers = null; bands = [].slice.call(root.querySelectorAll('.band'));
     fit();
@@ -188,18 +189,21 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     return 'M100 ' + (100 - r) + 'A' + r + ' ' + r + ' 0 0 ' + so + ' 100 ' + (100 + r) + 'A' + rx.toFixed(1) + ' ' + r + ' 0 0 ' + st + ' 100 ' + (100 - r) + 'Z';
   }
   function place(el, p) {
-    // 面向南方看天空：東在左、西在右；方位角從正南起算、往西為正。地平線在畫面 58% 高，天頂在 8%
-    var alt = p.alt / RAD, x = Math.max(7, Math.min(93, 50 + p.az / (Math.PI / 2) * 40)), y = 58 - Math.max(-8, alt) / 90 * 50;
+    // 面向南方看天空：東在左、西在右；方位角從正南起算、往西為正。地平線＝遠山稜線（畫面 44% 高），天頂在 8%；落到山後就不畫，免得疊在樹和動物上
+    var alt = p.alt / RAD, x = Math.max(7, Math.min(93, 50 + p.az / (Math.PI / 2) * 40)), y = 44 - Math.max(0, alt) / 90 * 36;
     el.style.transform = 'translate(' + x.toFixed(2) + 'vw,' + y.toFixed(2) + 'vh)';
-    el.style.opacity = alt > -2 ? 1 : 0;
+    el.style.opacity = alt > 1 ? 1 : 0;
   }
+  // 網址加 ?at=2026-11-30T12:00 可以看指定時刻的天空（驗收白天／夜晚用）
+  var AT = /[?&]at=([^&]+)/.exec(location.search), now = function () { var d = AT && new Date(decodeURIComponent(AT[1])); return d && !isNaN(d) ? d : new Date(); };
   function cycle() {
     var sunEl = root.querySelector('.sun'), moonEl = root.querySelector('.moon');
     function tick() {
-      var k = sky(new Date()), alt = k.sun.alt / RAD;
+      var k = sky(now()), alt = k.sun.alt / RAD;
       place(sunEl, k.sun); place(moonEl, k.moon);
       moonEl.querySelector('.lit').setAttribute('d', moonPath(k.frac, k.phase));
       root.classList.toggle('is-night', alt < -4); root.classList.toggle('is-day', alt >= -4);
+      document.documentElement.classList.toggle('sky-night', alt < -4); // 頂端按鈕在夜空上改深色
       root.classList.toggle('is-dusk', alt > -6 && alt < 6); // 日出日落前後：天空偏暖
     }
     tick(); setInterval(tick, 60000);
@@ -217,6 +221,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     show(id, 6000);
   }
   function setFocus(id) {
+    if (focused && focused !== id) { var ps = spotEl(focused); ps.classList.remove('fx'); ps.querySelector('.hint-txt').textContent = SPOTS[focused].hint[0]; hideNow(focused); } // 縮回：上一個聚焦的單元也躲回去
     focused = id;
     var sp = id && spotEl(id);
     centers = null;
@@ -233,9 +238,11 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     var u = units[id]; if (!u) return;
     setMenu(false); setFocus(id);
     var sp = spotEl(id);
-    setTimeout(function () { sp.classList.add('near'); }, RM ? 0 : 700);
+    sp.querySelector('.hint-txt').textContent = u.ready ? '再點一下圖示就進入' : '講義待補，還不能進入';
+    setTimeout(function () { if (focused === id) sp.classList.add('near'); }, RM ? 0 : 700);
     centers = null;
-    setTimeout(function () { show(id, 8000); }, RM ? 0 : 1700); // 聚焦 → 提示事件 → 圖標出現（平板給久一點才躲回去）
+    // 聚焦 → 提示事件 → 圖標出現；聚焦期間不自己躲回去，按「縮回全景」才收
+    setTimeout(function () { if (focused === id) { show(id, 0); sp.classList.add('fx'); } }, RM ? 0 : 1700);
   }
   // 森林的寬度單位：橫向就是 1vw；直向平板讓場景比畫面寬一點（左右裁掉），才不會上半部空空的
   function fit() { root.style.setProperty('--fw', (Math.max(innerWidth, innerHeight * 1.25) / 100).toFixed(2) + 'px'); root.classList.toggle('portrait', innerWidth < innerHeight); }
@@ -264,9 +271,9 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function onMove() {
     var e = pend; pend = null; if (!e) return;
     var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
+    measure(); // 每次都重量（先讀再寫）：森林進場縮放、視差位移後位置都會變，舊位置會讓禽類、骨骼偶爾觸發不了
     root.querySelectorAll('.spot.open').forEach(function (sp) { sp.style.setProperty('--mx', mx.toFixed(3)); sp.style.setProperty('--my', my.toFixed(3)); });
     bands.forEach(function (b, i) { var k = (i + 1) * 0.9; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
-    if (!centers) measure();
     // 滑鼠：靠近就冒出來、遠離就躲回去（點擊和平板選單叫出來的才用計時）
     Object.keys(centers).forEach(function (id) {
       var sp = spotEl(id), c = centers[id], d = Math.hypot((e.clientX - c[0]) / innerWidth, (e.clientY - c[1]) / innerHeight);
@@ -274,8 +281,28 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       else if (hovered[id] && d > 0.13) { hovered[id] = false; clearTimeout(timers[id]); hideNow(id); }
     });
   }
-  var bands = [];
+  var bands = [], lastPtr = 'mouse';
+  // 提示泡泡：每幾秒輪到一個還藏著的單元，冒一句一行的小提示（同一處兩句輪流）
+  var tipN = 0, guided = false;
+  function tip() {
+    if (view < 0.9 || document.hidden || focused) return;
+    var ids = Object.keys(SPOTS).filter(function (id) { var sp = spotEl(id); return sp && !sp.classList.contains('open'); });
+    if (!ids.length) return;
+    var id = ids[tipN % ids.length], sp = spotEl(id), hs = SPOTS[id].hint;
+    sp.querySelector('.hint-txt').textContent = hs[Math.floor(tipN / Object.keys(SPOTS).length) % hs.length];
+    tipN++;
+    sp.classList.add('tip'); setTimeout(function () { sp.classList.remove('tip'); }, 3200);
+  }
+  // 第一次走進森林：上方一行導引，告訴使用者怎麼找單元
+  function guide() {
+    if (guided) return; guided = true;
+    var g = root.querySelector('.f-guide');
+    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠移到閃著 ✦ 的地方，單元會冒出來' : '點閃著 ✦ 的地方，或左下「☰ 單元」';
+    g.classList.add('on'); setTimeout(function () { g.classList.remove('on'); }, 5000);
+    setTimeout(function () { tip(); setInterval(tip, 4800); }, 1200); // 泡泡一次只冒一個
+  }
   function bind() {
+    addEventListener('pointerdown', function (e) { lastPtr = e.pointerType || 'mouse'; }, true);
     document.documentElement.addEventListener('pointerleave', function () { Object.keys(hovered).forEach(function (id) { if (hovered[id]) { hovered[id] = false; hideNow(id); } }); });
     addEventListener('pointermove', function (e) { // 綁在 window：滑鼠移到導覽列或視窗外時也知道它離開了
       if (e.pointerType === 'touch' || view < 0.9) return; // 觸控沒有「靠近」，改用選單或直接點
@@ -289,10 +316,12 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if ((x = t.closest('[data-enter]'))) {
         var sp = x.closest('.spot');
         if (!sp.classList.contains('open')) { show(x.dataset.enter, 6000); return; }
+        if (lastPtr === 'touch' && focused !== x.dataset.enter) { find(x.dataset.enter); return; } // 平板：還沒聚焦的先聚焦
         if (!units[x.dataset.enter].ready) { sp.classList.add('nope'); setTimeout(function () { sp.classList.remove('nope'); }, 900); return; }
         onEnter(x.dataset.enter); return;
       }
-      if ((x = t.closest('[data-spot-open]'))) { var sid = x.dataset.spotOpen; show(sid, 6000); if (e.detail === 0) requestAnimationFrame(function () { spotEl(sid).querySelector('.ico').focus(); }); return; } // 鍵盤按下去：焦點移到冒出來的圖標
+      if ((x = t.closest('[data-spot-open]')) && lastPtr === 'touch') { find(x.dataset.spotOpen); return; } // 平板：點了先聚焦、冒出來，不直接進
+      if ((x = t.closest('[data-spot-open]'))) { var sid = x.dataset.spotOpen; show(sid, 6000); if (e.detail === 0) requestAnimationFrame(function () { spotEl(sid).querySelector('.ico').focus({ preventScroll: true }); }); return; } // 鍵盤按下去：焦點移到冒出來的圖標
       if (!t.closest('.f-menu')) setMenu(false);
       if (focused && !t.closest('.spot')) setFocus(null);
     });
@@ -303,10 +332,13 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   window.HubForest = {
     mount: mount, open: open, find: find,
     view: function (k) {
-      view = k;
+      var was = view; view = k;
       if (!root) return;
       root.style.opacity = k.toFixed(3);
-      root.classList.toggle('idle', k < 0.5); // 只當背景（進度頁）或還沒進森林時，動畫全部暫停
+      root.classList.toggle('idle', k < 0.5);
+      document.documentElement.classList.toggle('in-forest', k > 0.5); // 只當背景（進度頁）或還沒進森林時，動畫全部暫停
+      if (k < 0.9 && was >= 0.9 && focused) setFocus(null); // 只在「離開」森林時取消聚焦；鏡頭還在進場途中就按選單不能被取消
+      if (k > 0.95) guide();
       root.style.pointerEvents = k > 0.9 ? 'auto' : 'none';
       root.style.transform = 'scale(' + (1 + (1 - Math.min(1, k)) * 0.18).toFixed(4) + ')'; // 從 NTUVM 穿過來時，森林由遠而近
     }

@@ -185,6 +185,34 @@
     $('brand').style.opacity = $('depth').style.opacity = camZ < SP * 0.4 ? 0 : 1;
     requestAnimationFrame(frame);
   }
+  // 分頁式：滾輪或鍵盤一次只跳一頁（NTUVM → 森林 → 進度），不讓視角自由滑動
+  // 觸控板的慣性會在一次滑動後連續送很多個 wheel：鎖到跳頁動畫結束、而且 wheel 停了 200ms 才再收下一次
+  var pageLock = 0, panelLock = 0, lastT = -1e9, lastD = 0;
+  function page(dir) {
+    var cur = Math.round(scrollY / innerHeight), to = Math.max(0, Math.min(layers.length - 1, cur + dir));
+    if (to !== cur) jump(to);
+  }
+  // 用事件自己的時間戳：主執行緒卡住時（森林第一次繪製）Date.now() 照走，會誤以為 wheel 已經停了
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // 縮放與左右滑（瀏覽器上一頁）不攔
+    var now = e.timeStamp, d = Math.abs(e.deltaY), gap = now - lastT, prevD = lastD;
+    lastT = now; lastD = d;
+    if (now < pageLock) { e.preventDefault(); pageLock = Math.max(pageLock, now + 200); return; } // 換頁中：慣性全部吃掉，也不捲進度面板
+    var sc = e.target.closest && e.target.closest('.sched');
+    if (sc && sc.scrollHeight > sc.clientHeight + 2 && !(e.deltaY < 0 && sc.scrollTop <= 0) && !(e.deltaY > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1)) { panelLock = now + 250; return; } // 進度面板自己還能捲就讓它捲
+    e.preventDefault();
+    if (now < panelLock) { panelLock = now + 200; return; } // 面板捲到頂／底後剩下的慣性不算換頁
+    if (d < 4) return;
+    if (gap < 600 && d < prevD) { pageLock = now + 200; return; } // 間隔不久而且還在變小＝同一次慣性的尾巴（機器卡一下也會拉開間隔）
+    pageLock = now + 800;
+    page(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.sched,.f-menu')) return; // 進度面板裡的方向鍵留給面板自己捲
+    if (e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); page(1); }
+    else if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); page(-1); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); jump(e.key === 'Home' ? 0 : layers.length - 1); }
+  });
   function jump(i, then) { scrollTo({ top: i * innerHeight, behavior: RM ? 'auto' : 'smooth' }); if (then) setTimeout(then, RM ? 0 : 900); }
   var idx = function (id) { return UNITS.findIndex(function (u) { return u.id === id; }) + 1; };
 

@@ -67,6 +67,95 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
   await p.close();
 }
 
+// 首頁互動：分頁式捲動、靠近冒出（含聚焦縮回後）、夜晚單元色螢光、平板先聚焦再進入
+{
+  const p = await page(1440, 900, false);
+  const mouse = (x, y) => p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+  const spotC = (id) => ev(p, (i) => { const r = document.querySelector('[data-spot="' + i + '"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, id);
+  const isOpen = (id) => ev(p, (i) => document.querySelector('[data-spot="' + i + '"]').classList.contains('open'), id);
+  await check('[desktop] 滾輪一次只跳一頁：觸控板慣性的一串 wheel 不會連跳兩頁', async () => {
+    await p.goto(srv.baseUrl + '/?at=2026-11-30T23:00:00%2B08:00'); await sleep(1500);
+    for (let i = 0; i < 40; i++) { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: 60 - i }); await sleep(25); }
+    await sleep(1400);
+    const pg = await ev(p, () => Math.round(scrollY / innerHeight)); assert(pg === 1, '停在第 ' + pg + ' 頁');
+    await sleep(700); // 慣性停了之後的下一次滑動（由小變大）要能換頁；滑鼠滾輪單格也要能換頁
+    for (const dy of [3, 12, 30, 55, 60, 50, 35, 20, 10]) { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: dy }); await sleep(16); }
+    await sleep(1400);
+    let pg2 = await ev(p, () => Math.round(scrollY / innerHeight)); assert(pg2 === 2, '第二次滑動停在第 ' + pg2 + ' 頁');
+    await sleep(500); await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: -100 }); await sleep(1400);
+    pg2 = await ev(p, () => Math.round(scrollY / innerHeight)); assert(pg2 === 1, '滾輪一格往上停在第 ' + pg2 + ' 頁');
+  });
+  await check('[desktop] 禽類、骨骼：滑鼠靠近會冒出、離開會躲回（聚焦再縮回之後也一樣）', async () => {
+    await ev(p, () => scrollTo(0, innerHeight)); await sleep(1500);
+    for (const round of [0, 1]) {
+      if (round) { await ev(p, () => HubForest.find('neuro')); await sleep(2400); await ev(p, () => document.querySelector('#forest .f-reset').click()); await sleep(1500); }
+      for (const id of ['avian', 'bone']) {
+        await mouse(700, 120); await sleep(300);
+        // 像真人一樣持續移動：每次重量位置再靠近（機器忙時縮回動畫可能還沒結束），最多等 3 秒
+        let ok = false;
+        for (let k = 0; k < 15 && !ok; k++) { const c = await spotC(id); await mouse(c[0] - 20 + (k % 2) * 40, c[1]); await sleep(200); ok = await isOpen(id); }
+        assert(ok, `第 ${round + 1} 次 ${id} 靠近沒有冒出`);
+        await mouse(700, 120);
+        let gone = false; for (let k = 0; k < 15 && !gone; k++) { await sleep(200); gone = !(await isOpen(id)); }
+        assert(gone, `第 ${round + 1} 次 ${id} 離開沒有躲回`);
+      }
+    }
+  });
+  await check('[desktop] 進度面板往上甩到頂，剩下的慣性不會把整頁跳回森林', async () => {
+    await ev(p, () => scrollTo(0, innerHeight * 2)); await sleep(1500);
+    const c = await ev(p, () => { const sc = document.querySelector('.sched'); sc.scrollTop = 300; const r = sc.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, sc.scrollHeight > sc.clientHeight]; });
+    assert(c[2], '進度面板在 1440×900 不能捲，這項測不到');
+    for (let i = 0; i < 50; i++) { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: c[0], y: c[1], deltaX: 0, deltaY: -(40 - i * 0.7) }); await sleep(25); }
+    await sleep(1200);
+    const s = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelector('.sched').scrollTop]);
+    assert(s[0] === 2 && s[1] === 0, '頁 ' + s[0] + '、面板 scrollTop ' + s[1]);
+  });
+  await check('[desktop] 鏡頭還在進森林的途中就按選單找單元，也會聚焦並冒出', async () => {
+    await p.goto(srv.baseUrl + '/?at=2026-11-30T23:00:00%2B08:00'); await sleep(900);
+    await ev(p, () => { scrollTo(0, innerHeight); HubForest.find('bone'); }); await sleep(3000);
+    const s = await ev(p, () => ({ f: document.getElementById('forest').classList.contains('focused'), open: document.querySelector('[data-spot="bone"]').classList.contains('open') }));
+    assert(s.f && s.open, JSON.stringify(s));
+    await ev(p, () => document.querySelector('#forest .f-reset').click()); await sleep(1300);
+  });
+  await check('[desktop] 夜晚：圖標用單元色柔光、不是金光；管狀線稿內襯跟著夜色；星星在閃', async () => {
+    const s = await ev(p, () => {
+      HubForest.open('repro', true);
+      const f = document.getElementById('forest'), beam = getComputedStyle(document.querySelector('[data-spot="repro"] .beam')).backgroundImage;
+      return { night: f.classList.contains('is-night'), beam, inner: getComputedStyle(document.querySelector('[data-spot="repro"] .ico svg .in')).stroke,
+        star: getComputedStyle(document.querySelector('#forest .stars i')).animationName, html: document.documentElement.className };
+    });
+    assert(s.night, '?at=23:00 沒有變成夜晚');
+    assert(!/255, 206, 96/.test(s.beam), '夜晚還是金色光束：' + s.beam);
+    assert(!/230, 235, 234|248, 250, 249/.test(s.inner), '管狀內襯是淺色：' + s.inner);
+    assert(s.star === 'twinkle', '星星沒有閃爍動畫：' + s.star);
+    assert(/sky-night/.test(s.html) && /in-forest/.test(s.html), '頂端按鈕沒有切夜色：' + s.html);
+  });
+  await check('[desktop] 提示泡泡只佔一行', async () => {
+    await sleep(5200);
+    const s = await ev(p, () => [...document.querySelectorAll('#forest .hint-txt, #forest .f-guide')].filter((e) => e.textContent).map((e) => [e.textContent, e.getBoundingClientRect().height, parseFloat(getComputedStyle(e).lineHeight) || 18]));
+    const bad = s.filter(([, h, lh]) => h > lh * 1.6 + 18); assert(!bad.length, JSON.stringify(bad));
+  });
+  await p.close();
+  const t = await page(820, 1180, true);
+  await check('[ipad] 點藏身處先聚焦、不進入；「縮回全景」收回；聚焦後再點圖標才進入', async () => {
+    await t.goto(srv.baseUrl + '/'); await sleep(1200); await ev(t, () => scrollTo(0, innerHeight)); await sleep(1800);
+    const b = await ev(t, () => { const r = document.querySelector('[data-spot="bone"] .hide-btn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await t.clickPoint(b[0], b[1], { useTouch: true }); await sleep(2600);
+    let s = await ev(t, () => ({ href: location.pathname, focused: document.getElementById('forest').classList.contains('focused'), open: document.querySelector('[data-spot="bone"]').classList.contains('open'), reset: !document.querySelector('#forest .f-reset').hidden }));
+    assert(s.href === '/' && s.focused && s.open && s.reset, '聚焦狀態不對：' + JSON.stringify(s));
+    await sleep(6000); // 聚焦期間不自己躲回去
+    assert(await ev(t, () => document.querySelector('[data-spot="bone"]').classList.contains('open')), '聚焦中圖標自己躲回去了');
+    await t.clickSelector('#forest .f-reset', { useTouch: true }); await sleep(1400);
+    s = await ev(t, () => ({ focused: document.getElementById('forest').classList.contains('focused'), open: document.querySelector('[data-spot="bone"]').classList.contains('open') }));
+    assert(!s.focused && !s.open, '縮回後沒有收：' + JSON.stringify(s));
+    await t.clickPoint(b[0], b[1], { useTouch: true }); await sleep(2600);
+    const c = await ev(t, () => { const r = document.querySelector('[data-spot="bone"] .ico').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await t.clickPoint(c[0], c[1], { useTouch: true }); await sleep(1500);
+    const href = await ev(t, () => location.pathname); assert(/\/bone\//.test(href), '聚焦後點圖標沒有進入：' + href);
+  });
+  await t.close();
+}
+
 // 考試日期 → 計畫；資料要存進本機
 const p = await page(1440, 900, false);
 await p.goto(srv.baseUrl + '/'); await sleep(800);
