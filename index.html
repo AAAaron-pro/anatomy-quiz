@@ -49,7 +49,6 @@ a{color:inherit}
 @keyframes wob{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-1.2%) scale(1.012,.988)}50%{transform:translateY(-.4%) scale(.992,1.01)}75%{transform:translateY(-1.4%) scale(1.008,.992)}}
 
 .hello{width:min(760px,90vw);text-align:center}
-.hello .eyebrow{font-size:12.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
 .hello h1{font:700 clamp(22px,2.6vw,32px)/1.3 var(--f-display);margin:.3em 0 .9em}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .chip{min-height:52px;padding:0 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--paper) 78%,transparent);display:inline-flex;align-items:center;gap:10px;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
@@ -107,9 +106,9 @@ a{color:inherit}
 #forest.is-night .sky.night{opacity:1}
 #forest .stars{position:absolute;inset:0;opacity:0;transition:opacity 5s}
 #forest.is-night .stars{opacity:1}
-#forest .stars i{position:absolute;width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:#fff7d6;box-shadow:0 0 4px #fff7d6}
+#forest .stars i{position:absolute;width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:#fff7d6} /* 不加光暈、只閃透明度：量過 60 顆一起縮放＋光暈會讓換頁掉幀 */
 #forest.is-night .stars i{animation:twinkle var(--t,3s) ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.12;transform:scale(.5)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.12}}
 #forest .orb{position:absolute;left:0;top:0;width:7vw;min-width:60px;margin:-3.5vw 0 0 -3.5vw;opacity:0;transition:opacity 2s}
 #forest .orb svg{width:100%;aspect-ratio:1;fill:none;stroke-width:3;stroke-linecap:round}
 #forest .sun{color:#d48f12;background:radial-gradient(closest-side,rgba(255,214,110,.55),rgba(255,214,110,0));border-radius:50%}#forest .sun svg{stroke:currentColor;animation:spin 40s linear infinite}#forest .sun circle{fill:rgba(255,214,110,.5)}
@@ -250,6 +249,7 @@ a{color:inherit}
 #forest .f-menu button small{margin-left:auto;color:var(--muted)}
 #forest .f-reset{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:48px;padding:0 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--paper) 85%,transparent);z-index:3}
 #forest .f-reset[hidden]{display:none}
+@media (max-width:560px){#forest .f-reset{bottom:calc(68px + env(safe-area-inset-bottom,0px))}} /* 手機寬度：讓開右下的頁面導覽 */
 @media (prefers-reduced-motion:reduce){#forest *,#forest *::before,#forest *::after{animation:none!important}#forest.guiding .spot:not(.open)::after{opacity:1}} /* 不動也要看得到導引說的 ✦ */
 
 .sched{width:min(720px,92vw);max-height:84dvh;overflow:auto;padding:24px 26px;border-radius:24px;background:color-mix(in srgb,var(--paper) 96%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -282,8 +282,10 @@ a{color:inherit}
 
 @media (max-width:900px){
   #depth{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;grid-auto-flow:column;gap:0}
-  #depth button span{display:none}
-  #depth button{padding:0 4px;min-width:44px;justify-content:center}
+  #depth{padding:2px 4px}
+  #depth button{padding:0 12px;min-width:44px;justify-content:center;font-size:14px} /* 平板也顯示頁名，不只三條線 */
+  #depth button i{display:none}
+  #depth button[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--tint)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -296,7 +298,7 @@ a{color:inherit}
   <button type="button" class="ib" id="login"><span class="dot" id="loginDot"></span><span id="loginTxt">以 Google 登入</span></button>
   <button type="button" class="ib" id="theme" aria-label="切換深淺色">◐</button>
 </div>
-<nav class="hud" id="depth" aria-label="單元導覽"></nav>
+<nav class="hud" id="depth" aria-label="頁面導覽"></nav>
 <div id="snaps"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="curtain"></div>

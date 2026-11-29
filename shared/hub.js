@@ -116,7 +116,7 @@
       live.slice().sort(function (a, b) { return b.sum.last - a.sum.last; })[0];
     var started = lastU && lastU.sum.last;
 
-    layers.push({ name: 'NTUVM', tint: '#0a6a6a' });
+    layers.push({ name: '首頁', tint: '#0a6a6a' });
     hero = ['NTU', 'VM'].map(function (t, i) {
       var o = add(0, '<div class="wob' + (i ? ' b' : '') + '"><canvas role="img" aria-label="' + t + '"></canvas></div>', 'jwrap', 0, 0, 0, 0, 0, { far: true });
       o.jelly = true; o.noRef = true; return { o: o, cv: o.el.querySelector('canvas') };
@@ -127,8 +127,7 @@
     if (mostDue && totalDue) chips += '<button type="button" class="chip" data-go="' + mostDue.id + '" data-open="review" style="--c:' + col(mostDue.id) + '"><i></i>今天到期 <b>' + totalDue + '</b> 張，從' + esc(mostDue.name) + '開始</button>';
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
     if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
-    add(0, '<div class="eyebrow">National Taiwan University · Veterinary Medicine</div>' +
-      '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，走進森林找單元 ↓</div>',
+    add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，走進森林找單元 ↓</div>',
       'hello', -40, 0, 0.36, 0, 0.34);
 
     layers.push({ name: '森林', tint: '#4d6b1f' }); // 單元藏在森林裡（shared/forest.js），這一層只有森林本身
@@ -183,6 +182,7 @@
       document.querySelectorAll('#depth button').forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.l === a)); });
     }
     $('brand').style.opacity = $('depth').style.opacity = camZ < SP * 0.4 ? 0 : 1;
+    $('depth').style.pointerEvents = camZ < SP * 0.4 ? 'none' : ''; // 看不見時也不能被點到
     requestAnimationFrame(frame);
   }
   // 分頁式：滾輪或鍵盤一次只跳一頁（NTUVM → 森林 → 進度），不讓視角自由滑動
@@ -198,12 +198,13 @@
     var now = e.timeStamp, d = Math.abs(e.deltaY), gap = now - lastT, prevD = lastD;
     lastT = now; lastD = d;
     if (now < pageLock) { e.preventDefault(); pageLock = Math.max(pageLock, now + 200); return; } // 換頁中：慣性全部吃掉，也不捲進度面板
+    if (now < pageLock + 400 && gap < 1500 && d < prevD) { e.preventDefault(); pageLock = now + 200; return; } // 機器卡住時晚到的慣性尾巴：不能落到進度面板把它捲下去
     var sc = e.target.closest && e.target.closest('.sched');
     if (sc && sc.scrollHeight > sc.clientHeight + 2 && !(e.deltaY < 0 && sc.scrollTop <= 0) && !(e.deltaY > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1)) { panelLock = now + 250; return; } // 進度面板自己還能捲就讓它捲
     e.preventDefault();
     if (now < panelLock) { panelLock = now + 200; return; } // 面板捲到頂／底後剩下的慣性不算換頁
     if (d < 4) return;
-    if (gap < 600 && d < prevD) { pageLock = now + 200; return; } // 間隔不久而且還在變小＝同一次慣性的尾巴（機器卡一下也會拉開間隔）
+    if (gap < 1500 && d < prevD) { pageLock = now + 200; return; } // 間隔不久而且還在變小＝同一次慣性的尾巴（機器卡一下也會拉開間隔）
     pageLock = now + 800;
     page(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });

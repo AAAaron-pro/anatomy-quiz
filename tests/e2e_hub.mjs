@@ -38,7 +38,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     await p.goto(srv.baseUrl + '/'); await sleep(1500);
     const s = await ev(p, () => ({ cv: [...document.querySelectorAll('.jwrap canvas')].map((c) => c.width), layers: document.querySelectorAll('#depth button').length, text: document.body.innerText }));
     assert(s.cv.length === 2 && s.cv.every((x) => x > 100), '果凍字 canvas 沒畫出來：' + s.cv);
-    assert(s.layers === 3, '深度導覽層數不對：' + s.layers); // NTUVM＋森林＋進度與考試日期
+    assert(s.layers === 3, '深度導覽層數不對：' + s.layers); // 首頁＋森林＋進度與考試日期
     assert(!SIMPLIFIED.test(s.text), '首頁出現簡體字');
     const e = errs(p); assert(!e.length, e.join(' | '));
     if (SHOTS) await p.captureScreenshot(path.join(shotDir, `hub-${label}-0.png`));
