@@ -117,6 +117,7 @@ details.br>summary:hover{background:var(--soft)}
 .ed-box{position:absolute;box-sizing:border-box;border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);border-radius:3px;cursor:move;touch-action:none}
 .ed-box.on{border-color:var(--carmine);background:color-mix(in srgb,var(--carmine) 14%,transparent);z-index:2}
 .ed-box.nou{border-style:dashed;border-color:var(--carmine)}
+.ed-box.nohl{border-style:dotted;background:none}
 .ed-name{position:absolute;left:0;bottom:100%;font-size:11px;line-height:1.35;background:var(--panel);color:var(--ink);padding:0 4px;border-radius:3px;white-space:nowrap;pointer-events:none;display:none}
 .ed-box.on .ed-name,.ed-box:hover .ed-name,.ed-box.nou .ed-name{display:block}
 .ed-h{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--carmine);border:2px solid #fff;cursor:nwse-resize}
