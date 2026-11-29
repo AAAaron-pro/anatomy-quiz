@@ -139,6 +139,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
         meta["spot"] = True
     apply_fixes(uid, d)
     extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []
+    extra = [f for f in extra if f.with_name(f.stem + ".review.md").exists()]  # 只收已經過獨立審查的輪次
     for f in extra:  # 人工補題（每輪一個檔，q_ai_cl_* 附加在原題庫後面；格式檢查在 tests/quiz_extra.test.mjs）
         d["quiz"] += json.loads(f.read_text(encoding="utf-8"))
     ids = [q["id"] for q in d["quiz"]]
