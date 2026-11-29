@@ -1,0 +1,270 @@
+[
+  {
+    "badges": [],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_171",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_ewe_tract",
+    "view": "ewe_intact_p46",
+    "units": [
+      "uterine-bifurcation",
+      "uterine-body",
+      "uterine-velum"
+    ],
+    "q": "講義 Female p.46 母羊離體生殖道背側觀：左圖未切開，只標出 EUB（External Uterine Bifurcation）；右圖把生殖道背側切開，同時標出 EUB 與 IUB（Internal Uterine Bifurcation）。依右圖兩個標籤的相對位置，下列敘述何者正確？",
+    "opts": [
+      "IUB 與 EUB 在同一水平：兩者是同一個點，一個從外面看、一個從腔內看",
+      "IUB 在 EUB 頭側：兩角的內腔在外觀分岔點之前就已經會合",
+      "IUB 在 EUB 尾側：外觀上兩角分開處以後，兩角內腔仍被正中隔開一段，往尾側才會合",
+      "IUB 在子宮頸管內：兩角內腔一直分開到子宮頸才會合，母羊沒有真正的子宮體"
+    ],
+    "ans": 2,
+    "explain": "C 正確。講義 Female p.46 右圖（切開）中，EUB 標在最頭側兩條子宮角外觀分開的凹口，IUB 標在其尾側、子宮阜（C）下方的子宮腔內；再往尾側才是子宮頸（CX）。也就是說，母羊外觀上看起來的子宮體比較長，但兩角之間的正中隔（講義 p.45 標為 Uterine velum）向尾側延伸，兩角內腔要到 IUB 才真正會合，所以真正的子宮體內腔較短（Dyce, Sack & Wensing 反芻類子宮；母牛 p.43 同樣標出 EUB 與 IUB）。A 錯：講義用兩個不同縮寫、標在不同高度，兩者不是同一點。B 錯：方向相反，IUB 不在 EUB 頭側。D 錯：右圖 IUB 在 CX 的頭側，母羊（雙角子宮，講義 p.20、p.22）有一個子宮頸、一個子宮體；兩個子宮頸是兔、鼠的雙子宮（Duplex, p.25）。"
+  },
+  {
+    "badges": [],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_172",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_ewe_tract",
+    "view": "ewe_open",
+    "units": [
+      "utero-ovarian-ligament",
+      "proper-ligament-of-ovary",
+      "round-ligament-of-uterus"
+    ],
+    "q": "講義 Female p.47 左下母羊子宮照片，在卵巢（O）旁標出 UOL（Utero-Ovarian Ligament）。依胚胎發生，這條韌帶在公畜的同源構造是下列哪一條？",
+    "opts": [
+      "副睪尾韌帶（Ligament of tail of epididymis）",
+      "睪丸固有韌帶（Proper ligament of testis）",
+      "睪丸繫膜（Mesorchium）",
+      "陰囊韌帶（Scrotal ligament）"
+    ],
+    "ans": 1,
+    "explain": "B 正確。生殖腺引帶（gubernaculum）從生殖腺一路延伸到腹股溝區。母畜：引帶近端（生殖腺到子宮角頭端）成為卵巢固有韌帶，也就是 UOL；其餘部分（子宮角頭端經腹股溝管）成為子宮圓韌帶（講義 Female p.34：round ligament 為 a remnant of the embryonic gubernaculum）。公畜：近端成為睪丸固有韌帶（睪丸到副睪尾），中段成為副睪尾韌帶（副睪尾到壁層鞘膜），遠端成為陰囊韌帶（講義 Male p.32 畫出副睪尾韌帶）。兩性一一對照，連在生殖腺上的那一段互為同源，所以 UOL ↔ 睪丸固有韌帶（Dyce, Sack & Wensing 生殖器發生；König & Liebich）。A、D 錯：副睪尾韌帶與陰囊韌帶對應的是母畜的子宮圓韌帶。C 錯：睪丸繫膜是懸吊睪丸的腹膜皺襞（精索的一部分），對應的是母畜的卵巢繫膜，不是引帶殘留。"
+  },
+  {
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_173",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_ewe_tract",
+    "view": "ewe_lat",
+    "units": [
+      "vestibular-gland",
+      "greater-vestibular-gland"
+    ],
+    "q": "講義 Female p.33 介紹位於陰道前庭的前庭腺，說它又稱 Bartholin glands，並和公畜的某一種副性腺相似（同源）。是下列哪一種？",
+    "opts": [
+      "前列腺（Prostate gland）",
+      "儲精囊（Vesicular gland）",
+      "輸精管壺腹腺（Ampullary gland）",
+      "尿道球腺（Bulbourethral gland）"
+    ],
+    "ans": 3,
+    "explain": "D 正確。講義 Female p.33 第一點原文：Also known as Bartholin glands & similar to Bulbourethral gland in male。兩者都開口在尿生殖竇的衍生部位：母畜開口於前庭，公畜開口於坐骨弓附近的骨盆部尿道末端（Dyce, Sack & Wensing）。A 錯：前列腺包在骨盆部尿道起始段，母畜沒有對應的大型腺體。B、C 錯：儲精囊與壺腹腺都由中腎管（Wolffian duct）衍生；中腎管在母畜大多退化，殘留的是講義 p.42、p.56 標出的 Gartner's ducts，不是前庭腺。"
+  },
+  {
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "showImage": true,
+    "id": "q_ai_cl_174",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_ewe_tract",
+    "view": "ewe_lat",
+    "target": "uterine-velum",
+    "units": [
+      "uterine-velum",
+      "caruncle"
+    ],
+    "q": "看圖指認：講義 Female p.45 母綿羊生殖道版畫中，深色框是哪一個構造？（提示：深色框在圖右側、兩條子宮角會合處的左下方，順著它的引線往右上看指到哪裡）",
+    "opts": [
+      "子宮阜（Caruncle）",
+      "子宮帆（Uterine velum）",
+      "陰道（Vagina）",
+      "前庭（Vestibule）"
+    ],
+    "ans": 1,
+    "explain": "B 正確。講義 Female p.45 右側母羊生殖道背側切開圖（版畫 834），綠字 Uterine velum 的引線往右上指到兩條子宮角之間、向尾側伸進子宮體的正中隔。這片隔讓兩角的內腔延後會合（對照 p.46：IUB 在 EUB 尾側）。A 錯：Caruncle 標籤在 Uterine velum 下方，指的是子宮內膜上一顆顆的圓形隆起。C 錯：Vagina 在圖中段、子宮頸以下的長管。D 錯：Vestibule 在圖下方、靠近陰唇（Labia）與陰蒂（Clitoris）。"
+  },
+  {
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_175",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_mare_ovary",
+    "view": "bisected",
+    "units": [
+      "tunica-albuginea-of-ovary",
+      "ovulation-fossa"
+    ],
+    "q": "講義 Female p.14 左下的母馬卵巢剖面照片，以白色箭頭標出白膜（Tunica a.），中央藍色箭頭標出 Ov. fossa。依此照片與 p.13 母馬卵巢模式圖，關於母馬卵巢白膜，下列何者正確？",
+    "opts": [
+      "白膜包住卵巢大部分的表面；排卵窩是皮質唯一露出到表面的地方，成熟濾泡只能由此破出",
+      "母馬卵巢沒有白膜，整個表面直接由生殖上皮覆蓋，濾泡可由任何一處破出",
+      "白膜只分布在排卵窩的窩底，其餘表面由腹膜間皮直接蓋在皮質上",
+      "白膜夾在中央的皮質與外圍的髓質之間，把兩者隔開，卵巢表面沒有白膜"
+    ],
+    "ans": 0,
+    "explain": "A 正確。講義 Female p.14 左下照片的白膜箭頭分布在卵巢周緣好幾處（上、左、下都有），右側照片也標出白膜在最外圍；p.13 模式圖顯示母馬卵巢皮質集中在中央，只在 Ovulation fossa 處到達表面，那裡才有生殖上皮。因此母馬只能經排卵窩排卵（ovulation-fossa 單元；Dyce, Sack & Wensing 母馬卵巢）。B 錯：p.14 左下照片明確以箭頭標出白膜（Tunica a.）；母馬卵巢只有排卵窩處是皮質到達表面、可排卵的地方（p.13 模式圖），不是任何一處都能排卵。C 錯：方向相反，白膜在排卵窩以外的周緣，而且母馬周緣的下面是髓質不是皮質。D 錯：白膜是卵巢最外圍、緊貼表面上皮下方的緻密結締組織層（p.7、p.8 結構順序 epithelium → tunica albuginea → cortex → medulla），不是夾在皮質與髓質之間。"
+  },
+  {
+    "badges": [],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_176",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_mare_ovary",
+    "view": "schematic",
+    "units": [
+      "ovulation-fossa",
+      "mesovarium",
+      "ovary"
+    ],
+    "q": "講義 Female p.51 母馬骨盆腔解剖照片右側，以中文另外加註了兩個構造，並在括號裡寫出它們各在卵巢的哪一面。依此圖與教科書，母馬卵巢上專供排卵的那個凹陷位在哪裡？",
+    "opts": [
+      "卵巢的背側緣、卵巢繫膜附著處（卵巢門），血管與神經由此進出",
+      "卵巢的頭端，靠近往背側延伸、懸吊卵巢的韌帶",
+      "卵巢的腹側游離緣，與背側的繫膜附著緣相對",
+      "卵巢的尾端，卵巢固有韌帶接上卵巢的地方"
+    ],
+    "ans": 2,
+    "explain": "C 正確。講義 Female p.51 右側中文註記：「卵巢系膜（背面）」、「排卵窩（腹面）」。母馬卵巢呈腎形（豆形），背側凸緣由卵巢繫膜懸吊、是血管神經進出的卵巢門；排卵窩是對側腹側游離緣上的凹陷（Dyce, Sack & Wensing 母馬卵巢）。A 錯：那是卵巢繫膜附著的背面，照片上註明的是卵巢系膜，不是排卵窩。B 錯：卵巢頭端連的是往背側延伸的懸吊韌帶（講義 p.34 的 suspensory ligament 走向），不是排卵窩。D 錯：卵巢尾端連的是卵巢固有韌帶（p.51 標號 11，往子宮角尖端），不是排卵窩。"
+  },
+  {
+    "badges": [],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_177",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_mare_cervix",
+    "view": "volcano",
+    "units": [
+      "endometrial-fold",
+      "caruncle",
+      "intercaruncular-endometrium"
+    ],
+    "q": "講義 Female p.47 母羊子宮內面照片標的是 C 與 IcE，而 p.53 母馬、p.56 母豬的子宮內面照片改標 EF。下列哪一項最能說明兩組標法為什麼不同？",
+    "opts": [
+      "母羊的 C 是子宮肌層向腔內突出的肌性小丘，IcE 是沒有腺體的區域；馬、豬的 EF 則是子宮頸環狀褶向頭側的延伸",
+      "馬、豬的 EF 其實就是排成縱列的子宮阜，只是比較扁平，講義換了一個名稱",
+      "母羊的 C 是胎兒側的子葉，只在懷孕時出現；未懷孕時母羊內膜和馬、豬一樣只有皺襞",
+      "反芻類子宮內膜有許多無腺體的圓形隆起（C），隆起之間是有子宮腺的內膜（IcE）；馬、豬內膜沒有這種隆起，整片形成皺襞（EF）"
+    ],
+    "ans": 3,
+    "explain": "D 正確。講義 p.47：C = Caruncles、IcE = Intercaruncular endometrium；p.53（母馬）與 p.56（母豬）：EF = Endometrial Folds。反芻類子宮內膜特有子宮阜，阜本身沒有子宮腺，腺體在阜間內膜；子宮阜與胎兒子葉結合成胎盤節（講義 2021 考古 Q12）。馬、豬沒有子宮阜，內膜形成皺襞（endometrial-fold、caruncle 單元；Dyce, Sack & Wensing）。A 錯：子宮阜是內膜（黏膜）的隆起，不是肌層；腺體在阜間內膜，不是在阜上；EF 是子宮內膜的皺襞，p.53 另外把子宮頸的褶標成 CF（Cervical Folds）。B 錯：馬、豬沒有子宮阜。C 錯：子宮阜是母體子宮內膜的永久構造，未懷孕的子宮也有（p.46、p.47 都是未懷孕標本）；子葉才是胎兒側的。"
+  },
+  {
+    "badges": [],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_178",
+    "type": "cloze",
+    "sex": "F",
+    "fig": "f_mare_ovary",
+    "view": "intact_fossa_p14",
+    "units": [
+      "ovulation-fossa",
+      "ovary"
+    ],
+    "q": "講義 Female p.14 左上母馬卵巢照片有三條紅色引線：右邊兩條分別指 Follicle 與 Corpus luteum，左邊那一條指到卵巢下緣中央一個深褐色的凹陷。這個凹陷的英文名稱為 ______。（提示：2 個英文字，9＋5 個字母）",
+    "clozeAns": "ovulation fossa",
+    "clozeAccept": [
+      "ovulation fossa",
+      "Ovulation fossa",
+      "Ovulation Fossa",
+      "fossa ovulationis",
+      "ovulatory fossa"
+    ],
+    "explain": "答案：ovulation fossa（排卵窩；NAV 為 fossa ovulationis）。講義 Female p.14 左上照片紅字 Ovulation fossa 的引線指到卵巢游離緣的凹陷；同頁左下剖面照片也標 Ov. fossa（排卵窩），p.13 模式圖標在母馬卵巢下緣。這是母馬特有的構造：皮質集中在卵巢中央，只在這裡到達表面，所以母馬只在排卵窩排卵（講義 2021 考古 SA3 考過）。"
+  },
+  {
+    "badges": [],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_179",
+    "type": "cloze",
+    "sex": "F",
+    "fig": "f_mare_tract",
+    "view": "mare_excised_opened_p52",
+    "units": [
+      "transverse-fold",
+      "cranial-vagina",
+      "vestibule"
+    ],
+    "q": "講義 Female p.52 右圖（背側切開的母馬離體生殖道）用虛線把生殖道分成 CX、CV、Ve 幾段；在 CV 段尾端與 Ve 段之間，有一個兩字母縮寫的標籤指到這兩段交界處的黏膜。這個標籤的英文全名為 ______。（提示：2 個英文字，10＋4 個字母）",
+    "clozeAns": "transverse fold",
+    "clozeAccept": [
+      "transverse fold",
+      "Transverse fold",
+      "Transverse Fold",
+      "transverse folds"
+    ],
+    "explain": "答案：transverse fold（橫褶，講義縮寫 TF）。講義 Female p.52 圖例：TF = Transverse Fold，右圖的 TF 引線正好指在 CV（Cranial Vagina）虛線段結束、Ve（Vestibule）虛線段開始的地方；p.58 母豬圖也標出 TF。這道黏膜褶標示陰道與前庭的交界，位在尿道外口頭側，一般認為是處女膜（hymen）的殘跡（transverse-fold 單元 intro；Dyce, Sack & Wensing 母馬陰道）。注意它和子宮頸管內的褶（p.53 CF = Cervical Folds）不同。"
+  },
+  {
+    "badges": [],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_180",
+    "type": "mc",
+    "sex": "F",
+    "fig": "f_mare_tract",
+    "view": "mare_excised_intact_p52",
+    "units": [
+      "uterine-bifurcation",
+      "uterine-body",
+      "uterine-horn"
+    ],
+    "q": "講義 Female p.52 母馬與 p.64 母犬的離體生殖道背側觀都標出 EUB（External Uterine Bifurcation）。比較兩者 EUB 尾側的子宮體與頭側兩條子宮角的比例，下列何者正確？",
+    "opts": [
+      "母馬子宮體大、子宮角相對較短；母犬子宮體短小、子宮角細長",
+      "母馬子宮體短小、子宮角細長；母犬子宮體大、子宮角相對較短",
+      "兩者的子宮角都長而高度盤曲如小腸，子宮體都極短",
+      "母犬兩條子宮角各接一個子宮頸，所以沒有子宮體，EUB 就在子宮頸頭端"
+    ],
+    "ans": 0,
+    "explain": "A 正確。講義 Female p.23：母馬為 Large uterine body、Smaller uterine horns；p.24：犬、貓為 Small uterine body、Long uterine horns。p.52 母馬圖的 UtB 用大圓圈標出寬大的子宮體，兩角由 EUB 向左右分開；p.64 母犬圖子宮體很短，EUB 頭側就是兩條細長的子宮角。B 錯：把兩種動物對調。C 錯：子宮角長而盤曲如小腸、子宮體極短是母豬的特徵（p.22、p.58），母馬子宮角並不長。D 錯：母犬是雙角子宮（Bicornuate：1 個子宮頸、1 個子宮體、2 個子宮角，p.20），兩個子宮頸的雙子宮（Duplex）是兔、鼠（p.25）。"
+  },
+  {
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "showImage": false,
+    "id": "q_ai_cl_206",
+    "type": "sa",
+    "sex": "F",
+    "fig": "f_cow_tract",
+    "view": "plate_832_p42",
+    "units": [
+      "vestibular-gland",
+      "greater-vestibular-gland",
+      "orifice-of-minor-vestibular-gland"
+    ],
+    "q": "講義 Female p.42 母牛生殖道版畫標出 Greater vestibular gland 與它的開口，p.62 母犬生殖道圖則標出 Orifices of Minor vestibular gland。請依講義 p.33 比較母牛與母犬前庭腺在大小、數目與導管開口方式上的差異，並說明兩者開口在生殖道的哪一段。",
+    "keyConcepts": [
+      "母牛（與母貓）有大前庭腺：前庭兩側各一團大型腺體，各經單一導管開口",
+      "母犬只有小前庭腺：腺體小但數目多，導管開口排成一列",
+      "兩者都開口在前庭（vestibule）黏膜，分泌黏液潤滑"
+    ],
+    "explain": "⚡ 精簡版：母牛＝大前庭腺，前庭兩側各一大團、各一條導管；母犬＝小前庭腺，小而多、開口排成一列；都開在前庭。\n\n完整解析：講義 Female p.33 原文要點：Cow, queen and sometimes the ewe have major vestibular glands；In the cow and ewe, a large glandular mass is present on each side of the vestibule. This drains via a single duct；Vestibular glands are small in the bitch, but numerous. Duct openings are arranged in a linear series。對照圖：p.42 母牛版畫在前庭側壁畫出 Greater vestibular gland 與 Orifice of greater vestibular gland；p.62 母犬圖在前庭左右兩側用紅色虛線圈出 Orifices of Minor vestibular gland（一群小開口），p.56 母豬版畫則在前庭底壁畫出成列的 Orifices of minor vestibular gland。前庭腺又稱 Bartholin glands（p.33），分泌黏液潤滑前庭與交配通道。注意：母羊在講義中前後寫法不一致（p.33 同時出現「sometimes the ewe 有大前庭腺」與「ewe 只有小前庭腺」，p.45 則寫 No vestibular gland），所以本題不考母羊。"
+  }
+]
