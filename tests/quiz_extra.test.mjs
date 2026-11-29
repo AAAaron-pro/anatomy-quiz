@@ -36,15 +36,19 @@ for (const f of files) {
         if (new Set(q.opts.map((o) => o.trim().toLowerCase())).size !== 4) e('選項重複');
       }
       if (![0, 1, 2, 3].includes(q.ans)) e('ans 要是 0–3');
-      if (q.opts && q.opts[q.ans] && q.q.toLowerCase().includes(q.opts[q.ans].toLowerCase()) && q.opts[q.ans].length > 3) e('題幹洩漏正解');
+      // 硬規則：任何選項的完整字串都不可出現在題幹（洩漏正解或讓干擾項一眼排除）
+      (q.opts || []).forEach((o, i) => { const t = o.trim().toLowerCase(); if (t.length > 3 && q.q.toLowerCase().includes(t)) e(`選項 ${'ABCD'[i]} 的字串出現在題幹`); });
     }
     if (q.type === 'cloze') { if (!str(q.clozeAns) || !Array.isArray(q.clozeAccept) || !q.clozeAccept.includes(q.clozeAns)) e('填空要 clozeAns 且包含在 clozeAccept'); }
+    if (q.type === 'cloze') (q.clozeAccept || []).forEach((t) => { if (str(t) && t.length > 3 && q.q.toLowerCase().includes(t.toLowerCase())) e('填空答案「' + t + '」出現在題幹'); });
     if (q.type === 'sa' && !(Array.isArray(q.keyConcepts) && q.keyConcepts.length >= 2 && q.keyConcepts.every(str))) e('簡答要 ≥2 個 keyConcepts');
     if (q.type === 'essay' && !(Array.isArray(q.rubric) && q.rubric.length === 4)) e('申論要 4 維度 rubric');
     if (q.showImage) {
       const v = D.figs[q.fig] && D.figs[q.fig].views.find((x) => x.id === q.view);
       if (!v) e('看圖題的 fig/view 不存在');
-      else if (q.target && !v.marks.some((m) => m.u === q.target)) e('target 不在這張圖的標籤上');
+      else if (!q.target) e('看圖題要有 target');
+      else if (!v.marks.some((m) => m.u === q.target)) e('target 不在這張圖的標籤上');
+      else if (v.marks.filter((m) => m.u === q.target).every((m) => m.hl === false)) e('target 的標籤打光被關掉了');
     }
     if (SIMP.test(JSON.stringify(q))) e('有簡體字：' + JSON.stringify(q).match(SIMP)[0]);
   }
