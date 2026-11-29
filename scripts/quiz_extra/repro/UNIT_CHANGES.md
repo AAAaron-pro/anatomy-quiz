@@ -59,3 +59,7 @@
 |---|---|---|---|---|
 | 1 | tunica-vaginalis（題目 q_ai_cl_010） | Male p.8：Tunica vaginalis = Peritoneum + Transversus abdominis fascia | Dyce：鞘膜漿膜只來自腹膜鞘膜突，腹橫筋膜變成精索內筋膜、融合在壁層外面 | 單元不改；題目照講義出題，詳解並列兩種說法 |
 | 4 | pelvic-urethra（題目 q_ai_cl_032） | Male p.33：Urethralis — Form from the smooth muscle of urinary bladder | Fletcher（UMN）、Dyce：尿道肌是包圍骨盆部尿道的橫紋肌，受陰部神經支配；cards.json c_gen_male_muscles_4 也寫橫紋肌 | 單元與題目都不寫肌肉類型；既有 q_ai_gen_male_muscles_4 系列寫橫紋肌，待決定 |
+
+## 建議（未套用）
+
+第 5 輪起，審查者只直接修「和該輪題目直接相關」或「明確事實錯」的單元內容；用詞、補充說明類的建議列在各輪 review.md 的「建議（未套用）」一節，這裡彙總，等你決定要不要改。
