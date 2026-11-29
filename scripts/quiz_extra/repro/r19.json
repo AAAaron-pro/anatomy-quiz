@@ -1,0 +1,299 @@
+[
+  {
+    "id": "q_ai_cl_181",
+    "type": "mc",
+    "q": "講義 Female p.74 母犬腹腔與骨盆腔腹側觀，右下圖例 r 為 Hypogastric nn.（腹下神經），圖中央下方有兩個小寫 r。依這張圖與 Evans 解剖指引，這對神經位在哪裡、往哪裡走？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral_full_p74",
+    "showImage": false,
+    "scope": "next-year",
+    "explain": "答案 C。圖上兩個 r 就在圖例 q（Caud. mesenteric a. and ggl.，後腸繫膜動脈與神經節）的正下方（尾側），左右各一條往骨盆腔走。Evans 解剖指引 8th p.174：左右腹下神經離開後腸繫膜神經節，靠近輸尿管往尾側走，在結腸繫膜內往外側斜行，進入骨盆腔；p.183 再加入骨盆神經叢。A 錯：圖上 r 不在腎上腺、後腔靜脈頭側，圖上也沒有往頭側穿過橫膈的神經。B 錯：穿出腹股溝管、伴隨子宮圓韌帶的是圖例 c、i 那一帶，不是 r。D 錯：沿卵巢懸韌帶（a）走向卵巢的是卵巢動靜脈（標號 3）。神經屬下學年範圍，這裡只考圖上位置（講義 Female p.74；Evans 8th p.174、p.183）。",
+    "units": [
+      "hypogastric-nerves"
+    ],
+    "opts": [
+      "從腎臟頭側的腎上腺附近發出，沿後腔靜脈往頭側走，穿過橫膈",
+      "由腹股溝管穿出腹壁，伴隨子宮圓韌帶與腹膜鞘突（圖例 c、i）往尾側到陰門",
+      "從圖例 q（後腸繫膜動脈與神經節）處發出，靠近輸尿管往尾側走，進入骨盆腔",
+      "沿卵巢懸韌帶（圖例 a）往頭側走，伴隨卵巢的血管分布到卵巢"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_182",
+    "type": "mc",
+    "q": "講義 Female p.74 母犬腹側觀的圖例 p 為 Genitofemoral n.（生殖股神經）。依 Evans 解剖指引，這條神經在母犬往尾側走，最後在哪裡離開腹腔、解剖時可在哪裡找到它？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral_full_p74",
+    "showImage": false,
+    "scope": "next-year",
+    "explain": "答案 A。Evans 解剖指引 8th p.151：這條神經穿過腹股溝管，分布到腹股溝區與大腿近端內側的皮膚；p.154 母犬部分寫明要在淺腹股溝環找到外陰部血管與這條神經一起穿出。B 錯：經閉孔出骨盆、分布到內收肌的是閉孔神經。C 錯：經骨盆後部到會陰、陰門的是陰部神經系統，不是這條。D 錯：卵巢懸韌帶往頭側接到最後肋骨附近的腹橫筋膜，不是神經出腹腔的路徑。注意講義圖例 o 的 Lat. cutaneous femoral n.（股外側皮神經）是另一條神經。神經屬下學年範圍，這裡只考位置（講義 Female p.74；Evans 8th p.151、p.154）。",
+    "units": [
+      "genitofemoral-nerve",
+      "vaginal-ring"
+    ],
+    "opts": [
+      "經淺腹股溝環穿出腹壁，與外陰部血管同行",
+      "經閉孔穿出骨盆，分布到大腿內收肌群",
+      "經骨盆後部到會陰，沿陰門兩側分布到陰唇",
+      "沿卵巢懸韌帶往頭側走，在最後肋骨附近穿出腹壁"
+    ],
+    "ans": 0
+  },
+  {
+    "id": "q_ai_cl_183",
+    "type": "cloze",
+    "q": "講義 Female p.74 母犬腹側觀圖下方畫出會陰部，右側標號 11 指陰唇，標號 12 的引線指到左右兩片陰唇之間的正中線。標號 12 的英文名稱為 ______。（提示：2 個英文字，6＋5 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral_full_p74",
+    "showImage": false,
+    "explain": "答案 Vulvar cleft（陰門裂）。講義 Female p.74 標號 11 Vulvar lip、12 Vulvar cleft；p.73 母犬發情前期照片則在 Vulva 標題下標為 Cleft。Evans 解剖指引 8th p.196 稱為 rima pudendi：陰門包括兩片陰唇與它們圍成的外泌尿生殖開口，兩唇在裂隙上、下端相連，形成背側與腹側聯合。陰門裂往內通到前庭。拉丁名 rima vulvae／rima pudendi 也算對（講義 Female p.73、p.74；Evans 8th p.196）。",
+    "units": [
+      "cleft-of-vulva",
+      "labium"
+    ],
+    "clozeAns": "Vulvar cleft",
+    "clozeAccept": [
+      "Vulvar cleft",
+      "vulvar cleft",
+      "cleft of vulva",
+      "cleft of the vulva",
+      "vulval cleft",
+      "rima vulvae",
+      "rima pudendi",
+      "pudendal cleft",
+      "陰門裂"
+    ]
+  },
+  {
+    "id": "q_ai_cl_184",
+    "type": "mc",
+    "q": "看圖指認：講義 Female p.74 母犬腹側觀，圖左側其中一個標籤被深色框遮住，深色框是哪一個構造？（提示：順著深色框的引線往右，指到左側子宮角外側那條縱走的紅、藍血管；深色框上方隔一個標籤是卵巢附近的血管標籤）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral_full_p74",
+    "showImage": true,
+    "target": "uterine-artery-and-vein",
+    "scope": "next-year",
+    "explain": "答案 B，標號 5 Uterine a. and v.（子宮動脈與靜脈）。它沿子宮角外側、在子宮繫膜（圖例 f）內縱走，與子宮角平行。A 錯：標號 4 Uterine branch（子宮支）在深色框上方，引線指到卵巢尾側、子宮角頭端附近的一小段血管。C 錯：輸尿管是圖例 j，標在圖中央、子宮體旁往膀胱走。D 錯：子宮圓韌帶是圖例 c，在子宮角外側往腹股溝方向走的韌帶，不是血管。血管屬下學年範圍，這裡只考圖上指認（講義 Female p.74）。",
+    "units": [
+      "uterine-artery-and-vein",
+      "mesometrium"
+    ],
+    "opts": [
+      "子宮支（Uterine branch）",
+      "子宮動脈與靜脈（Uterine a. and v.）",
+      "輸尿管（Ureter）",
+      "子宮圓韌帶（Round lig.）"
+    ],
+    "ans": 1
+  },
+  {
+    "id": "q_ai_cl_185",
+    "type": "mc",
+    "q": "講義 Female p.74 母犬腹側觀，圖左側標號 3 為 Ovarian a. and v.（卵巢動靜脈）。依它在圖上的位置，下列哪一項正確描述這組血管所在的區域？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral_full_p74",
+    "showImage": false,
+    "scope": "next-year",
+    "explain": "答案 D。圖上標號 3 的引線指到腎臟尾側、卵巢囊（標號 1）內側的一組紅、藍血管，它們從體中線的主動脈、後腔靜脈一帶往外側走到卵巢。講義 Female p.34 也寫這些韌帶（含卵巢懸韌帶與闊韌帶）是神經血管通往器官的通道。A 錯：在骨盆腔內沿陰道、子宮頸外側走的不是這組血管。B 錯：沿子宮角外側縱走的是標號 5 子宮動靜脈。C 錯：在腹股溝管內伴隨子宮圓韌帶的是圖例 c、h、i 那一帶，不是標號 3。血管屬下學年範圍，這裡只考圖上位置，不考起源（講義 Female p.34、p.74）。",
+    "units": [
+      "ovarian-artery-and-vein",
+      "ovarian-bursa"
+    ],
+    "opts": [
+      "在骨盆腔內，沿陰道與子宮頸外側縱走",
+      "沿子宮角外側緣縱走，與子宮角平行",
+      "在腹股溝管內，伴隨子宮圓韌帶穿出腹壁",
+      "在腎臟尾側附近，從體中線的大血管橫向往外側走到卵巢"
+    ],
+    "ans": 3
+  },
+  {
+    "id": "q_ai_cl_186",
+    "type": "mc",
+    "q": "看圖指認：講義 Female p.37 母犬卵巢區的右圖（Medial view，內側觀），圖左側的深色框是哪一個構造？（提示：順著深色框的引線往右，指到卵巢內側面、上方那束韌帶正下方的位置）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "bursa_medial_p37",
+    "showImage": true,
+    "target": "ostium-of-ovarian-bursa",
+    "explain": "答案 C，講義原文 Opening of the ovarian bursa（卵巢囊開口，p.74 稱 Ostium of ovarian bursa）。內側觀才看得到它，是卵巢囊內側面的一道狹縫，卵巢囊經此與腹膜腔相通。Evans 解剖指引 8th p.168：卵巢囊以內側面的狹縫狀開口通腹膜腔。A 錯：Ascending uterine tube（上行段輸卵管）是圖右側、沿卵巢邊緣往上走的管子。B 錯：Ovarian ligament（卵巢固有韌帶）是卵巢與子宮角之間那段短索。D 錯：Uterine horn（子宮角）是圖下方的粗管（講義 Female p.37、p.74；Evans 8th p.168）。",
+    "units": [
+      "ostium-of-ovarian-bursa",
+      "ovarian-bursa"
+    ],
+    "opts": [
+      "上行段輸卵管",
+      "卵巢固有韌帶",
+      "卵巢囊開口",
+      "子宮角"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_187",
+    "type": "sa",
+    "q": "母犬的卵巢被一個薄壁的腹膜囊包住，打開腹腔時通常看不到卵巢本身。請依講義 Female p.37、p.74（右上縱切小圖）與 Evans 解剖指引說明：(1) 這個囊的囊壁由闊韌帶的哪兩部分構成；(2) 它與腹膜腔相通的開口位在哪一面、形狀如何；(3) 從外側把囊切開後，囊內可以看到哪兩個構造。",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral",
+    "showImage": false,
+    "explain": "⚡ 精簡版：卵巢囊（ovarian bursa）＝卵巢繫膜＋輸卵管繫膜圍成；內側面有狹縫狀開口通腹膜腔；囊內有卵巢與輸卵管漏斗部（帶繖）。\n\n完整解析：(1) 講義 Female p.74 右上 Ovarian bursa 縱切圖中，d 為 Mesovarium（闊韌帶卵巢部）、e 為 Mesosalpinx（闊韌帶輸卵管部），兩者圍住卵巢（標號 9）。Evans 解剖指引 8th p.168、p.170：卵巢囊由卵巢繫膜與輸卵管繫膜構成。(2) Evans p.168：卵巢囊以內側面一道狹縫狀開口與腹膜腔相通；講義 p.37 右圖（內側觀）標出 Opening of the ovarian bursa，p.74 標號 2 Ostium of ovarian bursa。(3) Evans p.168：在輸卵管背側做外側切口打開囊，可檢視卵巢與漏斗部（infundibulum，輸卵管靠卵巢那端的膨大部，邊緣有繖）；講義 p.74 縱切小圖囊內可見卵巢（9）與輸卵管（10）帶繖的頭端。輸卵管本身則走在囊的外側壁內（Evans p.168；講義 Female p.37、p.74）。",
+    "units": [
+      "ovarian-bursa",
+      "ostium-of-ovarian-bursa",
+      "mesosalpinx"
+    ],
+    "keyConcepts": [
+      "囊壁由卵巢繫膜與輸卵管繫膜構成（mesovarium + mesosalpinx）",
+      "內側面有狹縫狀開口與腹膜腔相通（slit-like opening on the medial surface）",
+      "囊內有卵巢與輸卵管漏斗部（ovary and infundibulum with fimbriae inside the bursa）"
+    ]
+  },
+  {
+    "id": "q_ai_cl_188",
+    "type": "cloze",
+    "q": "講義 Female p.37 母犬卵巢區的左圖（Lateral view，外側觀）中，有一個標籤的引線指到卵巢外側面上那條彎彎曲曲的管子（輸卵管的一段）。這個標籤的英文名稱為 ______。（提示：3 個英文字，10＋7＋4 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "lat",
+    "showImage": false,
+    "explain": "答案 Descending（Descending uterine tube，輸卵管下行段）。Evans 解剖指引 8th p.168：母犬輸卵管在卵巢囊的外側壁內先往頭側走、再往尾側走到子宮角；p.169 Fig. 4-25A、B 外側觀把往尾側走、接到子宮角（tubouterine junction）的那段標為 Descending uterine tube，往頭側走的那段在內側觀標為 Ascending uterine tube。講義 p.37 的兩張圖正是這兩個角度（講義 Female p.37；Evans 8th p.168–169）。",
+    "units": [
+      "descending-uterine-tube",
+      "ovarian-bursa"
+    ],
+    "clozeAns": "Descending uterine tube",
+    "clozeAccept": [
+      "Descending uterine tube",
+      "descending uterine tube",
+      "Descending",
+      "descending",
+      "descending part of uterine tube",
+      "descending part",
+      "descending limb"
+    ]
+  },
+  {
+    "id": "q_ai_cl_189",
+    "type": "mc",
+    "q": "講義 Female p.62 母犬生殖道背側觀（生殖道已從背側切開）中，腔內標出了幾個開口或凹窩。由頭側（子宮那端）往尾側（陰門那端），下列排列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_tract",
+    "view": "bitch_plate_p62",
+    "showImage": false,
+    "explain": "答案 B。p.62 中段的子宮頸縱切小圖標出標號 21 Ext. uterine ostium（子宮外口），子宮頸由此開口於陰道；往尾側經過陰道（30）後，標號 29 Vaginal ostium（陰道口）指在陰道與前庭交界那道弧線上；標號 28 Ext. urethral ostium（尿道外口）在它稍尾側的前庭底壁；標號 26 Clitoral fossa（陰蒂窩）在最尾端、靠近陰門。Evans 解剖指引 8th p.195–196：陰道在尿道開口的高度接上前庭，尿道外口開在前庭頭側部底壁的尿道結節上、位在陰道前庭交界的尾側；陰蒂窩在前庭底壁近陰門處。A 錯：把尿道外口放到陰道口頭側，尿道就開在陰道內了。C 錯：陰道口不可能在子宮外口頭側。D 錯：陰蒂窩在最尾端，尿道外口在它頭側（講義 Female p.62；Evans 8th p.195–196）。",
+    "units": [
+      "vaginal-ostium",
+      "external-urethral-ostium",
+      "clitoral-fossa"
+    ],
+    "opts": [
+      "子宮外口 → 尿道外口 → 陰道口 → 陰蒂窩",
+      "子宮外口 → 陰道口 → 尿道外口 → 陰蒂窩",
+      "陰道口 → 子宮外口 → 尿道外口 → 陰蒂窩",
+      "子宮外口 → 陰道口 → 陰蒂窩 → 尿道外口"
+    ],
+    "ans": 1
+  },
+  {
+    "id": "q_ai_cl_190",
+    "type": "mc",
+    "q": "講義 Female p.62 母犬生殖道背側觀的左側，標號 17（Uterine part）與 18 的引線都往下指到圖左下角。標號 18 的標籤寫 Uterine ostium and uterine papilla，它指的開口位在哪裡？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_tract",
+    "view": "bitch_plate_p62",
+    "showImage": false,
+    "explain": "答案 A。p.62 左側標號 13–18 是同一組，列在 Uterine tube 標題下（13 Ampulla、14 Infundibulum、15 Abdominal ostium and fimbriae、16 Isthmus、17 Uterine part、18 Uterine ostium and uterine papilla），所以標號 18 是輸卵管的子宮端開口（輸卵管子宮口）：引線指在輸卵管接上子宮角頭端之處（已看圖），標籤同時寫出此處的子宮乳頭（uterine papilla），即開口所在的小隆起。注意它和子宮頸外口不是同一個構造。Evans 解剖指引 8th p.169：輸卵管短而細，在 tubouterine junction 開口於寬得多的子宮角。B 錯：子宮頸尾端突入陰道、開口於陰道的是 p.62 中段子宮頸縱切小圖的標號 20、21（Ext. uterine ostium）。C 錯：子宮頸管頭端通子宮體的是標號 23 Internal uterine ostium。D 錯：輸卵管靠卵巢那端、帶繖的開口是標號 15 Abdominal ostium and fimbriae（講義 Female p.62；Evans 8th p.169）。",
+    "units": [
+      "uterine-ostium-and-uterine-papilla",
+      "uterine-part-of-uterine-tube",
+      "uterine-horn"
+    ],
+    "opts": [
+      "輸卵管末端接上子宮角頭端之處，輸卵管由此開口於子宮角",
+      "子宮頸尾端突入陰道之處，子宮頸管由此開口於陰道",
+      "子宮頸管頭端，子宮頸管由此通往子宮體",
+      "輸卵管靠卵巢那一端、邊緣有繖的開口，輸卵管由此通卵巢囊"
+    ],
+    "ans": 0
+  },
+  {
+    "id": "q_ai_cl_207",
+    "type": "mc",
+    "q": "Evans 解剖指引說，打開母犬卵巢囊可以看到輸卵管頭端邊緣的繖（fimbriae），其中幾條繖會從卵巢囊通腹膜腔的那個開口伸出去。依該書，這些伸出去的繖在排卵時有什麼作用？",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "ventral",
+    "showImage": false,
+    "explain": "答案 D。Evans 解剖指引 8th p.168–169：漏斗部有繖狀邊緣，排卵後負責包住、接住卵母細胞；有幾條繖從卵巢囊開口伸到腹膜腔，活體時這些繖在排卵時把通腹膜腔的開口封住，防止卵母細胞經腹膜腔遷移（transperitoneal migration）。A 錯：繖不負責分泌激素，卵巢囊開口也不是靠激素撐開。B 錯：書中說的作用正好相反，是不讓卵母細胞跑到對側或腹膜腔。C 錯：書中沒有說繖會排出濾泡液、調節囊內壓力。講義 Female p.74 右上卵巢囊縱切小圖可見繖（標號 10 旁紅色部分）位在囊內、靠近開口（Evans 8th p.168–169；講義 Female p.74）。",
+    "units": [
+      "ovarian-bursa",
+      "ostium-of-ovarian-bursa",
+      "uterine-tube"
+    ],
+    "opts": [
+      "分泌雌激素，讓開口在發情期保持張開",
+      "伸到腹膜腔去撿拾對側卵巢排出的卵母細胞，送進同側輸卵管",
+      "把卵巢囊內的濾泡液排到腹膜腔，降低囊內壓力",
+      "把開口封住，防止卵母細胞經腹膜腔遷移"
+    ],
+    "ans": 3
+  },
+  {
+    "id": "q_ai_cl_208",
+    "type": "mc",
+    "q": "講義 Female p.37 兩張母犬卵巢區圖：左圖（外側觀）與右圖（內側觀）各標出輸卵管的一段。綜合兩圖與 Evans 解剖指引 Fig. 4-25，輸卵管從卵巢囊開口附近出發、到子宮角為止，走法何者正確？",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_bitch_bursa",
+    "view": "lat",
+    "showImage": false,
+    "explain": "答案 B。Evans 解剖指引 8th p.168：輸卵管在卵巢囊外側壁內「先往頭側、再往尾側」走到子宮角。p.169 Fig. 4-25：漏斗部（腹腔口）在卵巢囊開口附近，接著是 Ascending uterine tube（往頭側），繞過卵巢頭端後成為 Descending uterine tube（往尾側），在 tubouterine junction 接到子宮角。講義 p.37 右圖內側觀標的是上行段，左圖外側觀標的是沿卵巢外側面彎曲往下的下行段。A 錯：少了往頭側的那一段。C 錯：方向顛倒，先往尾側再往頭側就到不了子宮角頭端。D 錯：講義 p.74 縱切小圖與 Evans 都顯示輸卵管走在卵巢囊壁（輸卵管繫膜）內（講義 Female p.37、p.74；Evans 8th p.168–169）。",
+    "units": [
+      "ovarian-bursa",
+      "descending-uterine-tube"
+    ],
+    "opts": [
+      "出發後直接沿卵巢內側往尾側走到子宮角，不繞過卵巢頭端",
+      "出發後先在囊壁內往頭側走、繞過卵巢頭端，再沿卵巢外側往尾側走，接到子宮角頭端",
+      "出發後先沿卵巢外側往尾側走，繞過卵巢尾端，再往頭側走接到子宮角",
+      "出發後離開卵巢囊，在子宮繫膜中直線走到子宮角，與卵巢囊壁沒有接觸"
+    ],
+    "ans": 1
+  }
+]

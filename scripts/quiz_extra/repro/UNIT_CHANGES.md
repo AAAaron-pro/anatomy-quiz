@@ -306,6 +306,15 @@
 | 17 | gartner-s-duct | 母牛常見於前庭側壁為明顯盲囊 | 母牛常見於陰道底壁，為成對盲管，開口在尿道外口兩旁 | 詳見 r17.review.md | 講義有寫 |
 | 17 | gartner-s-duct | 成為前庭側壁的上皮管狀殘留結構 | 成為陰道底壁的上皮管狀殘留結構 | 詳見 r17.review.md | 講義有寫 |
 | 17 | constrictor-vestibuli-muscle | 位於陰道前庭腹側壁，為一環狀橫紋肌束 | 位於陰道前庭壁內、外陰收縮肌頭側，為一環狀橫紋肌束 | 詳見 r17.review.md | 講義有寫 |
+| 19 | uterine-ostium-and-uterine-papilla | 子宮口（uterine ostium）位於子宮頸管（cervical canal… | 子宮口（uterine ostium，輸卵管子宮口）是輸卵管（uterine tube）末端開口於子宮角（uterine… | 詳見 r19.review.md | 講義有寫 |
+| 19 | uterine-ostium-and-uterine-papilla | 子宮口（uterine ostium）即子宮頸外口（external cervi… | 此處子宮口指輸卵管開口於子宮角的輸卵管子宮口，勿與子宮頸外口（p.62 標號 21 Ext. uterine ostiu… | 詳見 r19.review.md | 講義有寫 |
+| 19 | uterine-ostium-and-uterine-papilla | 子宮口即為子宮頸外口，兩者為同一構造不同稱呼 | 兩者不同：此子宮口在輸卵管與子宮角交界，子宮頸外口在子宮頸尾端、開口於陰道（p.62 標號 21） | 詳見 r19.review.md | 講義有寫 |
+| 19 | vaginal-ostium | 背側與子宮頸外口連續，腹側鄰近外尿道口與小前庭腺口 | 頭側隔著整段陰道與子宮頸外口相對，尾側緊接前庭底壁的外尿道口（尿道結節） | 詳見 r19.review.md | 講義有寫 |
+| 19 | vaginal-ostium | 外尿道口位於陰道口腹側，兩者間無明顯隔膜 | 外尿道口位於陰道口稍尾側的前庭底壁，開在尿道結節上 | 詳見 r19.review.md | 講義有寫 |
+| 19 | ovarian-bursa | 卵巢囊位於骨盆腔側壁 | 卵巢囊位於腹腔內、腎臟尾極附近 | 詳見 r19.review.md | 講義有寫 |
+| 19 | genitofemoral-nerve | 位於深腹股溝動脈、靜脈及股外側皮神經內側 | 位於旋髂深動脈、靜脈及股外側皮神經內側 | 詳見 r19.review.md | 講義有寫 |
+| 19 | genitofemoral-nerve | 位於深腹股溝動靜脈及股外側皮神經內側 | 位於旋髂深動靜脈及股外側皮神經內側 | 詳見 r19.review.md | 講義有寫 |
+| 19 | descending-uterine-tube | 輸卵管下行段位於輸卵管峽部與子宮輸卵管接合部（UTJ）之間，管壁平滑肌層極厚、管… | 輸卵管下行段是母犬輸卵管在卵巢囊外側壁內繞過卵巢頭端後、沿卵巢外側面往尾側走，在子宮輸卵管接合部（UTJ）接到子宮角的那… | 詳見 r19.review.md | 講義有寫 |
 
 ## 待使用者決定（教科書與講義原文衝突，單元先不改）
 
@@ -491,3 +500,8 @@
 | 17 | cranial-vaginal-fornix | 存在但較淺，非精子屏障 | 子宮頸像小火山突入陰道，四周有明顯穹窿，但不是精子屏障 | 講義沒寫，只依教科書 |
 | 17 | internal-uterine-bifurcation | IUB 為黏膜層構造，EUB 為漿膜層構造，解剖層次不同。 | IUB 是子宮腔內左右兩角腔會合處，EUB 是外觀上兩角分開處；反芻類兩者相距一段距離。 | 講義沒寫，只依教科書 |
 | 17 | constrictor-vestibuli-muscle | 母犬極明顯，構成明顯的陰道前庭括約肌帶，為導尿與內視鏡定位關鍵地標。 | 母犬的前庭收縮肌圍住前庭頭段，位於外陰收縮肌頭側。 | 講義沒寫，只依教科書 |
+| 19 | uterine-ostium-and-uterine-papilla | 母犬背側視解剖圖顯示子宮體（uterine body）末端投射入陰道，其開口即為… | 母犬背側觀解剖圖（p.62）中，輸卵管子宮部（標號 17）接上子宮角頭端，開口處即子宮口與子宮乳頭（標號 18）。 | 講義沒寫，只依教科書 |
+| 19 | uterine-ostium-and-uterine-papilla | 母犬發情期子宮乳頭充血腫大、突入陰道，為發情判斷重要指標 | 講義 Female p.62 標號 18：輸卵管以子宮口開口於子宮角頭端，開口處為子宮乳頭 | 講義沒寫，只依教科書 |
+| 19 | vaginal-ostium | 陰道口與外尿道口、小前庭腺口的相對位置關係（背→腹：陰道口 → 外尿道口 → 小… | 陰道口、外尿道口、陰蒂窩的頭尾順序（p.62：29 陰道口 → 28 外尿道口 → 26 陰蒂窩） | 講義沒寫，只依教科書 |
+| 19 | hypogastric-nerves | 母犬：腹下神經存在，伴隨內髂動脈進入盆腔。 | 母犬：左右腹下神經離開後腸繫膜神經節，靠近輸尿管、在結腸繫膜內往尾側走入骨盆腔。 | 講義沒寫，只依教科書 |
+| 19 | genitofemoral-nerve | 混合神經但以感覺為主，無主要運動功能。 | 以感覺為主，另支配提睪肌（公犬）。 | 講義沒寫，只依教科書 |
