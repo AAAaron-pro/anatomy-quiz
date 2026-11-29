@@ -121,6 +121,20 @@ def apply_fixes(uid: str, d: dict) -> None:
         put(json.loads(text.replace(find, repl)))
 
 
+def apply_mark_fixes(uid: str, d: dict) -> None:
+    """套用 scripts/mark_fixes.json：拿掉 OCR 雜訊誤配的標籤框。每項 {fig, view, u, box}，box 要和資料一致（四捨五入到 0.1）；圖不存在就報錯，框已不在就印出略過。"""
+    p = ROOT / "scripts" / "mark_fixes.json"
+    if not p.exists():
+        return
+    for fx in json.loads(p.read_text(encoding="utf-8")).get(uid, []):
+        v = next((v for v in d["figs"].get(fx["fig"], {}).get("views", []) if v["id"] == fx["view"]), None)
+        assert v, f"[{uid}] 標記修正層找不到圖 {fx['fig']}/{fx['view']}"
+        hit = [m for m in v["marks"] if m["u"] == fx["u"] and [round(x, 1) for x in m["box"]] == [round(x, 1) for x in fx["box"]]]
+        if not hit:  # 來源資料已經拿掉（例如生殖系統 build_app 的 mark_fixes）就不用再處理，但要讓人看得到
+            print(f"[{uid}] 標記修正層：{fx['fig']}/{fx['view']} {fx['u']} 已不在資料裡，略過")
+        v["marks"] = [m for m in v["marks"] if m not in hit]
+
+
 def study_total(d: dict) -> int:
     return sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
 
@@ -138,6 +152,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     if uid == "bone":  # 骨骼跑台考是「實物上標一處、寫名稱」：開指認頁（填空／選擇、整張圖順逆時針巡覽）
         meta["spot"] = True
     apply_fixes(uid, d)
+    apply_mark_fixes(uid, d)
     extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []
     extra = [f for f in extra if f.with_name(f.stem + ".review.md").exists()]  # 只收已經過獨立審查的輪次
     for f in extra:  # 人工補題（每輪一個檔，q_ai_cl_* 附加在原題庫後面；格式檢查在 tests/quiz_extra.test.mjs）
