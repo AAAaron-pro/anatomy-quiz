@@ -139,6 +139,15 @@ def _initials(en: str) -> str:
     return "".join(w[0] for w in re.findall(r"[a-z]+", en.lower()) if w not in STOP)
 
 
+def _abbr_ok(ab: str, en: str) -> bool:
+    """縮寫和英文名相符：字首縮寫（OCR 可能多讀一個字母，UB→UBJ），或依序取自名稱且首字母相同（Ve→vestibule）。"""
+    ini, n = _initials(en), re.sub(r"[^a-z]", "", en.lower())
+    if len(ini) >= 2 and (ab.startswith(ini) or ini.startswith(ab)):
+        return True
+    it = iter(n)
+    return bool(n) and ab[0] == n[0] and all(c in it for c in ab)
+
+
 def cloud_corrected(module: str) -> set:
     url = f"https://firestore.googleapis.com/v1/projects/anatomy-quiz-7cb36/databases/(default)/documents/corrections/{module}/views?pageSize=300"
     with urllib.request.urlopen(url, timeout=20) as r:
@@ -203,11 +212,15 @@ def mapping_suspects(uid, d, raws):
                     got.append({"rule": "M1", **base, "why": hit})
                     continue
                 if re.fullmatch(r"[A-Za-z]{1,4}", raw) and any(c.isupper() for c in raw):  # 圖上縮寫：對同一張圖的圖例找字首相符的單元
+                    # 有圖例的圖：縮寫配到的單元要出現在同圖圖例（寫全名的框）裡；不在就找圖例中字首相符的（母馬 p52：UB 配成子宮膀胱交界、Ve 配成精囊腺）
                     ab = raw.lower()
-                    if _initials(u["en"]) != ab:
-                        alt = [k for k in view_units if k != m["u"] and _initials(units[k]["en"]) == ab]
-                        if alt:
-                            got.append({"rule": "M3", **base, "set": {"u": alt[0]}, "why": f"縮寫 {raw} 的字首對應同圖的 {units[alt[0]]['en']}，不是 {u['en']}"})
+                    legend = {x["u"] for x in v["marks"] if len(raws.get((x["u"], tuple(round(y, 1) for y in x["box"])), "").strip()) > 4}
+                    is_abbr = len(raw) >= 2 and (sum(c.isupper() for c in raw) >= 2 or len(raw) == 2) and _norm(raw) not in (_norm(u["en"]), _norm(m["u"]))
+                    if is_abbr and len(legend) >= 3 and m["u"] not in legend:
+                        alt = [k for k in legend if _abbr_ok(ab, units[k]["en"])]
+                        if alt:  # 好幾個都相符（UB＝urinary bladder 或 uterine bifurcation）就不替人選
+                            got.append({"rule": "M3", **base, **({"set": {"u": alt[0]}} if len(alt) == 1 else {}),
+                                        "why": f"縮寫 {raw} 配成 {u['en']}，但同圖圖例沒有這個構造；圖例裡相符的是 " + "、".join(units[k]["en"] for k in alt)})
                     continue
                 cjk = "".join(re.findall(r"[㐀-鿿]", raw))
                 zh_of = lambda x: re.split(r"[（(]", x["zh"])[0]

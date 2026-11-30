@@ -141,8 +141,17 @@ def apply_mark_fixes(uid: str, d: dict) -> None:
             assert all(k in ("u", "box") for k in fx["set"]) and d["units"].get(fx["set"].get("u", fx["u"])), f"[{uid}] 標記修正層：{fx} 的 set 不合法"
             for m in hit:
                 m.update(fx["set"])
-            continue
-        v["marks"] = [m for m in v["marks"] if m not in hit]
+        else:
+            v["marks"] = [m for m in v["marks"] if m not in hit]
+        # 單元頁的「出現在」靠 apps：改配或刪除後，這張圖不再有舊單元就拿掉，新單元補上
+        for k in {fx["u"], fx.get("set", {}).get("u", fx["u"])}:
+            app = {"fig": fx["fig"], "view": fx["view"]}
+            apps = d["units"][k].setdefault("apps", [])
+            has = any(m["u"] == k for m in v["marks"])
+            if not has and app in apps:
+                apps.remove(app)
+            elif has and app not in apps:
+                apps.append(app)
 
 
 def study_total(d: dict) -> int:
