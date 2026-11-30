@@ -366,6 +366,28 @@ for (const u of READY) {
   await q.close();
 }
 
+// 縮圖列：點縮圖後整列重繪，不能捲回開頭、不能帶著整頁跳；→ 換到看不到的那張要捲到看得見
+for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portrait', 820, 1180, true]]) {
+  if (!READY.some((u) => u.id === 'repro')) break;
+  const q = await page(w, h, touch);
+  await check(`[${label}] 縮圖列點選後維持捲動位置、鍵盤換頁時選中縮圖可見`, async () => {
+    await q.goto(srv.baseUrl + '/repro/#atlas/m_dog_ospenis'); await sleep(1500);
+    const st = () => ev(q, () => { const s = document.querySelector('#stage .strip'), c = s.querySelector('[aria-current="true"]'), a = s.getBoundingClientRect(), b = c.getBoundingClientRect(); return { x: Math.round(s.scrollLeft), i: [...s.children].indexOf(c), n: s.children.length, vis: b.left >= a.left - 1 && b.right <= a.right + 1, y: scrollY }; });
+    const pt = await ev(q, () => {
+      const s = document.querySelector('#stage .strip'); s.scrollLeft = Math.round((s.scrollWidth - s.clientWidth) / 2);
+      const a = s.getBoundingClientRect(), ts = [...s.children], t = ts.filter((x) => { const r = x.getBoundingClientRect(); return r.left >= a.left && r.right <= a.right; }).pop(), r = t.getBoundingClientRect();
+      return [r.left + 20, r.top + r.height / 2, s.scrollLeft, ts.indexOf(t), scrollY];
+    });
+    assert(pt[2] > 0, '這個目錄的縮圖列沒有溢出，測不到');
+    await sleep(150); await q.clickPoint(pt[0], pt[1], { useTouch: touch }); await sleep(1000);
+    let s = await st(); assert(s.i === pt[3] && s.x === pt[2] && s.y === pt[4], `點第 ${pt[3]} 張後縮圖列從 ${pt[2]} 跳到 ${s.x}（頁面 y ${pt[4]}→${s.y}）`);
+    await ev(q, () => document.querySelector('#stage .strip .thumb').click()); await sleep(700);
+    for (let i = 1; i < s.n; i++) { await q.pressKey('ArrowRight'); await sleep(450); }
+    s = await st(); assert(s.i === s.n - 1 && s.vis && s.x > 0, '→ 走到最後一張，選中縮圖不在可視範圍：' + JSON.stringify(s));
+  });
+  await q.close();
+}
+
 for (const u of READY) {
   for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portrait', 820, 1180, true]]) {
     const q = await page(w, h, touch);

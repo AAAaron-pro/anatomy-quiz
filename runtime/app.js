@@ -300,6 +300,7 @@
     if (lastViewKey !== R.fig + '|' + R.view) { revealed = {}; lastViewKey = R.fig + '|' + R.view; }
     if (!R.unit && railTab === 'units' && !v.marks.length) railTab = 'figs';
     renderRail(RAIL_ON, railViewUnits(v));
+    var old = $('#stage .strip'), sameFig = !!old && old.dataset.fig === R.fig, keepX = sameFig ? old.scrollLeft : 0;
     $('#main').className = 'page cols page-atlas';
     $('#stage').hidden = false; $('#ins').hidden = false; $('#rail').hidden = false; $('#work').hidden = true;
     $('#stage').innerHTML =
@@ -307,15 +308,21 @@
       '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button>' + (window.HUB_ADMIN ? '<button data-mode="edit" aria-pressed="' + (mode === 'edit') + '">校正</button>' : '') + '</div></div>' +
       '<div class="plate-wrap" id="plateWrap"><div class="plate" id="plate"><img id="plateImg" alt="' + esc(f.title + '：' + v.label) + '" draggable="false" ' + isrc(v) + '><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
       (mode === 'cover' ? '<span class="plate-hint">點灰色字框作答後翻開；<kbd>R</kbd> 重新遮住</span>' : '') + '</div>' +
-      '<div class="strip" aria-label="同一主題的其他視角">' + f.views.map(function (x) {
+      '<div class="strip" data-fig="' + R.fig + '" aria-label="同一主題的其他視角">' + f.views.map(function (x) {
         return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(x) + '><span title="' + esc(x.label) + '">' + esc(vEn(x)) + '</span></a>';
       }).join('') + '</div>';
     if (mode === 'edit') edInit(v); else buildMarkers(v);
     fitPlate();
     drawPlate();
     renderInspector();
-    var cur = $('.thumb[aria-current="true"]');
-    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // 整列重繪會把縮圖列捲回開頭：先還原原本位置，再只捲縮圖列讓選中的剛好可見（scrollIntoView 會連整頁一起捲）
+    var strip = $('#stage .strip'), cur = $('.thumb[aria-current="true"]', strip);
+    strip.scrollLeft = keepX;
+    if (cur) {
+      var sr = strip.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+      var dx = cr.left < sr.left ? cr.left - sr.left : cr.right > sr.right ? cr.right - sr.right : 0;
+      if (dx) strip.scrollBy({ left: dx, behavior: sameFig && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+    }
   }
   function fitPlate() {
     var wrap = $('#plateWrap'), plate = $('#plate'), v = atlasView();
