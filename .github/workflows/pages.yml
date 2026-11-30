@@ -1,4 +1,4 @@
-# GitHub Pages：main → 網站根目錄（正式版），hub-v1 → /preview/（預覽版，所有單元全開）。
+# GitHub Pages：main → 網站根目錄（正式版），hub-v1 → /preview/（預覽版）；兩邊都依 shared/release.js 上鎖。
 # 前提：Settings → Pages → Source＝GitHub Actions（2026-11-30 已改）。
 # github-pages 環境只允許 main 部署，所以 hub-v1 的推送由 preview-ping.yml 觸發，再由這支以 main 的身分部署（workflow_run 一律跑在預設分支）。
 name: Pages（正式版＋預覽版）
@@ -29,7 +29,7 @@ jobs:
         with: { ref: main, path: _site }
       - uses: actions/checkout@v4
         with: { ref: hub-v1, path: _site/preview }
-      - name: 預覽版解鎖、正式版拿掉上鎖單元的資料檔（scripts/pages_prep.sh，優先用 main 的版本）
+      - name: 正式版與預覽版都拿掉上鎖單元的資料檔（scripts/pages_prep.sh，優先用 main 的版本）
         run: |
           p=_site/scripts/pages_prep.sh; [ -f "$p" ] || p=_site/preview/scripts/pages_prep.sh
           cp "$p" "$RUNNER_TEMP/prep.sh" && bash "$RUNNER_TEMP/prep.sh" _site
