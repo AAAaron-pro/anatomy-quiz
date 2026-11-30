@@ -398,3 +398,14 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   /* 總覽：今天要做的放最上面 */
   .page-home .work-body>section:last-child{order:-1}
 }
+/* 測驗模式（刷單題／10、30 分鐘／整份考古題）：倒數、開始畫面、成績與錯題回顧 */
+.tmodes .chip[aria-pressed="true"]{font-weight:600}
+.tclock{font:600 15px var(--f-mono,monospace);min-width:3.2em;text-align:right}.tclock.low{color:var(--carmine)}
+.tstart{max-width:560px}.tstart p{margin:10px 0}
+.tsum{display:grid;gap:12px;max-width:900px;margin:0 auto;align-content:start}
+.tsum h2{font:600 16px var(--f-display);margin:8px 0 0}
+.tscore{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.tscore b{font:600 34px var(--f-display)}.tscore span{color:var(--muted)}
+.tmiss{border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel)}
+.tmiss>summary{min-height:44px;padding:10px 0;cursor:pointer;touch-action:manipulation;line-height:1.45}
+.tmiss-b{display:grid;gap:12px;padding:0 0 14px}
+.tmiss .qimg img{max-height:60dvh}
