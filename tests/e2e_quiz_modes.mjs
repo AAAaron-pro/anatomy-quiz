@@ -32,9 +32,11 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
   await check(`[${label}] 生殖：四種模式都在；刷單題即時對錯，刷完一輪自動接下一輪`, async () => {
     const s = await state(p);
     assert(s.modes.join() === 'drill*,t10,t30,paper', '模式列：' + s.modes);
-    await click(p, '[data-opt="0"], #clozeIn ~ [data-cloze]'); await sleep(200);
-    const n = +(await state(p)).count.split('/')[1];
-    for (let i = 0; i < n; i++) await click(p, '[data-qnav="1"]'); // 第 n 下從最後一題接回新一輪的第 1 題
+    for (let i = 0; i < 20 && !(await ev(p, () => !!document.querySelector('[data-opt]'))); i++) await click(p, '[data-qnav="1"]'); // 第一題可能是簡答／配對，找一題選擇題
+    await click(p, '[data-opt="0"]'); await sleep(200);
+    assert((await state(p)).verdict, '刷單題沒有即時對錯');
+    const [cur, n] = (await state(p)).count.split('/').map(Number);
+    for (let i = cur; i <= n; i++) await click(p, '[data-qnav="1"]'); // 最後一題再按下一題＝接回新一輪的第 1 題
     await sleep(200);
     const c = (await state(p)).count; assert(/^\s*1 \/ /.test(c) && !(await state(p)).verdict, '刷完一輪沒有接新一輪：' + c);
   });
