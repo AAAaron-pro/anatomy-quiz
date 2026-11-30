@@ -6813,7 +6813,7 @@
   "deep-vaginal-ring": {
    "fnMain": [
     "即鞘膜環（講義 p.15、p.69 標作 Vaginal ring）：作為腹膜進入腹股溝管的入口，構成鞘膜腔通往腹膜腔的開口，允許精索內容物（輸精管、睪丸血管與神經）通過並連接腹腔與睪丸；提睪肌在環外、壁層鞘膜外側伴行，不穿過此環。",
-    "Same structure as the vaginal ring (labeled Vaginal ring on handout p.15 and p.69): entrance of the peritoneum into the inguinal canal; the opening of the vaginal cavity into the peritoneal cavity; allows passage of spermatic cord contents (ductus deferens, testicular vessels and nerves), connecting the abdominal cavity and testis; the cremaster muscle runs outside the ring, lateral to the parietal vaginal tunic, and does not pass through it."
+    "Same structure as the vaginal ring (labeled Vaginal ring on handout p.15 and p.69): entrance of the peritoneum into the inguinal canal; the opening of the vaginal cavity into the peritoneal cavity; allows passage of spermatic cord contents (ductus deferens, testicular vessels and nerves), connecting the abdominal cavity and testis; the cremaster muscle runs outside the ring, on the outer surface of the parietal vaginal tunic, and does not pass through it."
    ],
    "exam": [
     [
@@ -10229,8 +10229,8 @@
      "Proper ligament of ovary connects the ovary (caudal/uterine pole) to the cranial end of the uterine horn"
     ],
     [
-     "易混淆：卵巢懸韌帶連接卵巢外側極與橫膈膜/腰部；子宮圓韌帶自子宮角頭端經腹股溝管（母犬）延伸至腹股溝區",
-     "Easily confused: suspensory ligament of the ovary connects the lateral pole of the ovary to the diaphragm/lumbar region; round ligament of uterus runs from the cranial end of the uterine horn through the inguinal canal (bitch) to the inguinal region"
+     "易混淆：卵巢懸韌帶連接卵巢的輸卵管端（頭端）與橫膈膜/腰部；子宮圓韌帶自子宮角頭端經腹股溝管（母犬）延伸至腹股溝區",
+     "Easily confused: suspensory ligament of the ovary connects the tubal (cranial) extremity of the ovary to the diaphragm/lumbar region; round ligament of uterus runs from the cranial end of the uterine horn through the inguinal canal (bitch) to the inguinal region"
     ],
     [
      "卵巢切除術（Ovariectomy）結紮卵巢蒂時，需將卵巢固有韌帶與卵巢血管、懸韌帶一併納入結紮範圍",
@@ -10774,7 +10774,7 @@
    "exam": [
     [
      "陰道前庭黏膜為複層鱗狀上皮，與前陰道柱狀上皮交界於尿道外口處的陰道前庭括約肌（陰瓣）",
-     "Vestibule mucosa is stratified squamous epithelium; it meets the columnar epithelium of the anterior vagina at the vulvovaginal sphincter at the external urethral orifice (hymen)"
+     "Vestibule mucosa is stratified squamous epithelium; it meets the columnar epithelium of the anterior vagina at the vulvovaginal sphincter (hymen), located at the external urethral orifice"
     ],
     [
      "易混淆：陰道屬生殖道；陰道前庭屬泌尿生殖共同通路；講義 p.31 前陰道為柱狀上皮、前庭為複層鱗狀上皮（多數教科書寫家畜陰道為複層鱗狀上皮，考試以講義為準）",
@@ -11233,8 +11233,8 @@
      "Confusable: IUB is a mucosal structure, EUB a serosal structure; different anatomical layers."
     ],
     [
-     "牛、羊的外子宮分叉（EUB）位於內子宮分叉（IUB）頭側，因兩角內腔在子宮體內仍以中隔（羊為子宮帆）分開，外觀子宮體比實際內腔長。",
-     "In cattle and sheep the external uterine bifurcation (EUB) lies cranial to the internal uterine bifurcation (IUB), because the two horn lumina are still separated within the uterine body by a septum (the uterine velum in sheep); externally the uterine body looks longer than its actual lumen."
+     "牛、羊的外子宮分叉（EUB）位於內子宮分叉（IUB）頭側，因兩角內腔在子宮體內仍以中隔（子宮帆，講義 p.45 標在母羊圖上）分開，外觀子宮體比實際內腔長。",
+     "In cattle and sheep the external uterine bifurcation (EUB) lies cranial to the internal uterine bifurcation (IUB), because the two horn lumina are still separated within the uterine body by a septum (the uterine velum, labeled on the ewe figure in handout p.45); externally the uterine body looks longer than its actual lumen."
     ]
    ]
   },
@@ -15835,8 +15835,8 @@
      "Anterior vs posterior air sacs (caudal thoracic, abdominal): differ in position and in the bronchial sites they connect to; easily confused"
     ],
     [
-     "前氣囊炎常見於呼吸道感染；內視鏡通常由左側體壁（最後肋骨後方）進入胸氣囊，檢視氣囊壁",
-     "Anterior airsacculitis is common in respiratory infections; the endoscope is usually introduced through the left body wall (caudal to the last rib) into the thoracic air sac to view the air sac wall"
+     "前氣囊炎常見於呼吸道感染；內視鏡通常由左側體壁（最後肋骨後方）進入後胸氣囊，檢視氣囊壁",
+     "Anterior airsacculitis is common in respiratory infections; the endoscope is usually introduced through the left body wall (caudal to the last rib) into the caudal thoracic air sac to view the air sac wall"
     ]
    ]
   },
@@ -17507,7 +17507,7 @@
      "Bone marrow (hematopoiesis, B cell production) vs cloacal bursa (B cell differentiation and maturation) vs thymus (T cell maturation): three different roles"
     ],
     [
-     "骨髓抑制（毒素、病毒、營養缺乏）導致貧血、白血球減少、血小板減少",
+     "骨髓抑制（毒素、病毒、營養缺乏）導致貧血、白血球減少、凝血細胞減少",
      "Bone marrow suppression (toxins, viruses, nutritional deficiency) causes anemia, leukopenia, thrombocytopenia"
     ]
    ]
