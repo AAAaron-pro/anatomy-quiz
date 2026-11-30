@@ -377,6 +377,30 @@ if (first) {
   await q.close();
 }
 
+// 公開網站的講義圖是加密檔：模擬明文 404、cloud.js 換成直接給金鑰的假模組。重繪（換視角）時不能再先打明文網址拿 404
+const KEYF = path.resolve(ROOT, '..', '_private_backups', 'hub_image_key.txt');
+if (fs.existsSync(KEYF)) {
+  const KEY = fs.readFileSync(KEYF, 'utf8').trim();
+  const stub = 'export function onUser(f){setTimeout(()=>f({uid:"t"}),300);return()=>{}}export async function getImageKey(){return ' + JSON.stringify(KEY) + '}' +
+    ['isReady', 'takeRedirectError', 'signIn', 'signOut', 'getProgress', 'putProgress', 'putExamDate', 'touchUser', 'getCorrections', 'putCorrection', 'isAdmin'].map((n) => 'export async function ' + n + '(){return null}').join('');
+  const p = await page(1440, 900, false); let plain = 0;
+  p.client.onSession(p.sessionId, (m, a) => {
+    if (m !== 'Fetch.requestPaused') return;
+    if (/\/shared\/cloud\.js/.test(a.request.url)) p.send('Fetch.fulfillRequest', { requestId: a.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/javascript' }], body: Buffer.from(stub).toString('base64') });
+    else { plain++; p.send('Fetch.fulfillRequest', { requestId: a.requestId, responseCode: 404, body: '' }); }
+  });
+  await check('加密講義圖：重繪時直接用解密好的圖，不再先拿明文 404', async () => {
+    await p.send('Fetch.enable', { patterns: [{ urlPattern: '*/shared/cloud.js*' }, { urlPattern: '*/repro/images/*' }] });
+    await p.goto(srv.baseUrl + '/repro/#atlas'); await sleep(3500);
+    const n0 = plain;
+    for (let i = 0; i < 4; i++) { await p.pressKey(i % 2 ? 'ArrowLeft' : 'ArrowRight'); await sleep(1200); }
+    const s = await ev(p, () => ({ src: document.getElementById('plateImg').src.slice(0, 5), w: document.getElementById('plateImg').naturalWidth }));
+    assert(s.src === 'blob:' && s.w > 10, '圖沒有解密顯示：' + JSON.stringify(s));
+    assert(plain === n0, '重繪時又打了 ' + (plain - n0) + ' 次明文網址');
+  });
+  await p.close();
+} else console.log('SKIP  沒有講義圖金鑰，略過加密圖重繪檢查');
+
 await br.close(); srv.close();
 for (const r of results) console.log(r.join('  '));
 console.log(`\n${results.length - failures}/${results.length} passed`);
