@@ -177,13 +177,13 @@
   // 講義圖網址：公開網站沒有明文圖（shared/imgcrypt.js 會解密）。知道是加密站後，重繪時直接用解密好的圖，
   // 還沒解密完就先放透明圖，不要每次重繪都先打一次明文網址拿 404 再換圖
   var BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-  function isrc(p) {
-    var u = IMG_BASE + p, h = window.HubImg, b = h && h.cached(u), enc = false;
+  function isrc(v) { // v：圖（view），占位圖照圖的比例佔位，題目圖才不會縮成一個點
+    var u = IMG_BASE + v.img, h = window.HubImg, b = h && h.cached(u), enc = false;
     if (b) return 'src="' + b + '"';
     try { enc = sessionStorage.getItem('hub_img_enc') === '1'; } catch (e) {}
-    return enc ? 'src="' + BLANK + '" data-isrc="' + esc(u) + '"' : 'src="' + esc(u) + '"';
+    return enc ? 'src="' + BLANK + '" data-isrc="' + esc(u) + '" class="enc-ph" style="--ar:' + (v.w || 4) + '/' + (v.h || 3) + '"' : 'src="' + esc(u) + '"';
   }
-  function toast(t) { var el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 2400); }
+  function toast(t) { $$('.toast').forEach(function (x) { x.parentNode.removeChild(x); }); var el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 2400); }
   function unitViews(k) {
     var seen = {}, out = [];
     U[k].apps.forEach(function (a) { var id = a.fig + '|' + a.view; if (!seen[id] && VIEW[id]) { seen[id] = 1; out.push(VIEW[id]); } });
@@ -296,10 +296,10 @@
     $('#stage').innerHTML =
       '<div class="stage-head"><h1>' + esc(f.title) + '</h1><span class="cite">' + esc(v.label) + ' · ' + esc(cite(v)) + '</span>' +
       '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button>' + (window.HUB_ADMIN ? '<button data-mode="edit" aria-pressed="' + (mode === 'edit') + '">校正</button>' : '') + '</div></div>' +
-      '<div class="plate-wrap" id="plateWrap"><div class="plate" id="plate"><img id="plateImg" alt="' + esc(f.title + '：' + v.label) + '" draggable="false" ' + isrc(v.img) + '><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
+      '<div class="plate-wrap" id="plateWrap"><div class="plate" id="plate"><img id="plateImg" alt="' + esc(f.title + '：' + v.label) + '" draggable="false" ' + isrc(v) + '><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
       (mode === 'cover' ? '<span class="plate-hint">點灰色字框作答後翻開；<kbd>R</kbd> 重新遮住</span>' : '') + '</div>' +
       '<div class="strip" aria-label="同一主題的其他視角">' + f.views.map(function (x) {
-        return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(x.img) + '><span>' + esc(x.label) + '</span></a>';
+        return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(x) + '><span>' + esc(x.label) + '</span></a>';
       }).join('') + '</div>';
     if (mode === 'edit') edInit(v); else buildMarkers(v);
     fitPlate();
@@ -532,7 +532,7 @@
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1>' + esc(u.zh) + '</h1><span class="en">' + esc(enName(u)) + '</span></div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
       '<a class="btn ghost" href="#map/' + k + '">關聯圖</a>' + (c ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div></div>' + body +
-      '<div class="unit-foot"><span class="lbl">出現在</span><div class="strip">' + vs.map(function (v) { return '<a class="thumb" href="#atlas/' + v.fig + '/' + v.id + '/' + k + '"><img loading="lazy" alt="" ' + isrc(v.img) + '><span>' + esc(v.label) + '</span></a>'; }).join('') + '</div>' +
+      '<div class="unit-foot"><span class="lbl">出現在</span><div class="strip">' + vs.map(function (v) { return '<a class="thumb" href="#atlas/' + v.fig + '/' + v.id + '/' + k + '"><img loading="lazy" alt="" ' + isrc(v) + '><span>' + esc(v.label) + '</span></a>'; }).join('') + '</div>' +
       (rl.length ? '<span class="lbl">關聯</span><div class="chiprow">' + rl.slice(0, 10).map(function (r) { return '<a class="rel" href="#unit/' + r.k + '" title="' + esc(r.text) + '"><em>' + r.type + '</em>' + esc(U[r.k].zh) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   }
 
@@ -633,7 +633,7 @@
     var img = q.fig && q.view && VIEW[q.fig + '|' + q.view] && q.showImage !== false;
     var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + '<span>' + { mc: '單選', cloze: '填空', sa: '簡答', matching: '配對', essay: '申論' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">多解題</span>' : '') + '</div>';
     var body = '<div class="qgrid' + (img ? '' : ' noimg') + '"><div style="display:grid;gap:14px">' + meta + '<p class="qstem">' + esc(q.q) + '</p>' + quizInput(q, a) + (a ? quizFeedback(q, a) : '') + '</div>' +
-      (img ? '<button class="qimg" id="qimg" aria-label="放大圖片"><img alt="題目圖片" ' + isrc(VIEW[q.fig + '|' + q.view].img) + '><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="qov" aria-hidden="true"></svg></button>' : '') + '</div>';
+      (img ? '<button class="qimg" id="qimg" aria-label="放大圖片"><img alt="題目圖片" ' + isrc(VIEW[q.fig + '|' + q.view]) + '><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="qov" aria-hidden="true"></svg></button>' : '') + '</div>';
     w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">上一題 <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? '下一題' : '跳過') + ' <kbd>Enter</kbd></button></div>';
     if (img) {
       var v = VIEW[q.fig + '|' + q.view];
@@ -773,7 +773,7 @@
     }
     var fb = a ? '<div class="verdict ' + (a.ok ? 'ok">答對了' : 'no">答錯了') + '</div><div class="explain"><p><b>' + esc(spotName(it.u)) + '</b>　' + esc(u.zh) + '</p><p class="muted">' + esc(u.content.intro[0]) + '</p><div class="chiprow"><a class="rel" href="#unit/' + it.u + '"><em>單元</em>' + esc(u.zh) + '</a></div></div>' : '';
     w.innerHTML = head + '<div class="work-body"><div class="qgrid"><div style="display:grid;gap:14px;align-content:start"><div class="qmeta"><span>' + esc(FIGS[it.fig].title + '｜' + v.label) + '</span></div><p class="qstem">圖上深色框指的是什麼構造？</p>' + ans + fb + '</div>' +
-      '<button class="qimg" id="qimg" aria-label="放大圖片"><img alt="指認圖片" ' + isrc(v.img) + '><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="spov" aria-hidden="true"></svg></button></div></div>' +
+      '<button class="qimg" id="qimg" aria-label="放大圖片"><img alt="指認圖片" ' + isrc(v) + '><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="spov" aria-hidden="true"></svg></button></div></div>' +
       '<div class="work-foot"><button class="btn" data-sp-go="1">' + (a ? '下一題' : '跳過') + ' <kbd class="kbd-only">Enter</kbd></button></div>';
     drawMarks($('#spov'), v, it.u, a ? { noQ: true, noSpot: true, id: 's' } : { coverAll: true, blind: true, noQ: true, noSpot: true, id: 's' });
     if (!a && SP.type === 'fill') { var inp = $('#spIn'); if (inp && matchMedia('(pointer:fine)').matches) inp.focus(); }
@@ -925,7 +925,7 @@
       var nx = fsrs(f, r[0], now).due - now;
       return '<button class="r' + r[0] + '" data-rate="' + r[0] + '">' + r[1] + ' <kbd>' + r[0] + '</kbd><small>' + ivl(nx) + '</small></button>';
     }).join('') + '</div>' : '<button class="btn" data-flip="1" style="min-width:200px">翻面 <kbd>Space</kbd></button>' + (f ? '' : '<span class="muted" style="font-size:13px">新單元</span>');
-    w.innerHTML = head + '<div class="work-body"><div class="card-stage"><button class="qimg" id="qimg" aria-label="放大圖片"><img alt="複習圖片" ' + isrc(v.img) + '><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="rvov" aria-hidden="true"></svg></button>' + ans + '</div></div><div class="work-foot">' + foot + '</div>';
+    w.innerHTML = head + '<div class="work-body"><div class="card-stage"><button class="qimg" id="qimg" aria-label="放大圖片"><img alt="複習圖片" ' + isrc(v) + '><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="rvov" aria-hidden="true"></svg></button>' + ans + '</div></div><div class="work-foot">' + foot + '</div>';
     var ov = $('#rvov');
     drawMarks(ov, v, k, { coverAll: RV.flipped ? false : cover, blind: !RV.flipped, noQ: true, noSpot: true, hideOthers: true, id: 'rv' });
   }

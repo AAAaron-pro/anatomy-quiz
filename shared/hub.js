@@ -97,7 +97,7 @@
     var wN = m.measureText('NTU').width / 100, wV = m.measureText('VM').width / 100;
     var px = narrow ? Math.min(W * 0.86 / wN, H * 0.3) : Math.min((W * 0.94 - gap) / (wN + wV), H * 0.62);
     var a = drawJelly(hero[0].cv, 'NTU', px, 0, (wN + wV) * px + gap), b = drawJelly(hero[1].cv, 'VM', px, wN * px + gap, (wN + wV) * px + gap);
-    if (narrow) { hero[0].o.nx = 0; hero[0].o.ny = -0.165; hero[1].o.nx = 0; hero[1].o.ny = 0.095; } // 使用者要 NTUVM 再低一點、更置中
+    if (narrow) { hero[0].o.nx = 0; hero[0].o.ny = -0.165; hero[1].o.nx = 0; hero[1].o.ny = 0.085; } // 使用者要 NTUVM 再低一點、更置中
     else {
       var total = a.w + b.w + gap - px * 0.16;
       hero[0].o.fx = (-total / 2 + a.w / 2) / W; hero[1].o.fx = (total / 2 - b.w / 2) / W;
@@ -128,7 +128,7 @@
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
     if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
     add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，走進森林找單元 ↓</div>',
-      'hello', -40, 0, 0.36, 0, 0.365);
+      'hello', -40, 0, 0.36, 0, 0.345);
 
     layers.push({ name: '森林', tint: '#4d6b1f' }); // 單元藏在森林裡（shared/forest.js），這一層只有森林本身
     // 最後一層：各單元進度與選填的考試日期（填了就算出到 100% 的每日計畫）

@@ -399,6 +399,20 @@ if (fs.existsSync(KEYF)) {
     assert(plain === n0, '重繪時又打了 ' + (plain - n0) + ' 次明文網址');
   });
   await p.close();
+  const o = await page(1440, 900, false), nokey = stub.replace('return ' + JSON.stringify(KEY), 'return null');
+  o.client.onSession(o.sessionId, (m, a) => {
+    if (m !== 'Fetch.requestPaused') return;
+    if (/\/shared\/cloud\.js/.test(a.request.url)) o.send('Fetch.fulfillRequest', { requestId: a.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/javascript' }], body: Buffer.from(nokey).toString('base64') });
+    else o.send('Fetch.fulfillRequest', { requestId: a.requestId, responseCode: 404, body: '' });
+  });
+  await check('加密講義圖：沒登入時題目圖占位照圖的比例，不會縮成一個點', async () => {
+    await o.send('Fetch.enable', { patterns: [{ urlPattern: '*/shared/cloud.js*' }, { urlPattern: '*/repro/images/*' }] });
+    await o.goto(srv.baseUrl + '/repro/#atlas'); await sleep(1800);
+    await o.goto(srv.baseUrl + '/repro/#review'); await sleep(1500);
+    const r = await ev(o, () => { const i = document.querySelector('#qimg img'); if (!i) return null; const b = i.getBoundingClientRect(); return [b.width, b.height, i.className]; });
+    assert(!r || (r[0] > 200 && r[1] > 100), '占位圖太小：' + JSON.stringify(r));
+  });
+  await o.close();
 } else console.log('SKIP  沒有講義圖金鑰，略過加密圖重繪檢查');
 
 await br.close(); srv.close();

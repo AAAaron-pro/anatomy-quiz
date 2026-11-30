@@ -251,6 +251,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   // 上鎖的：不聚焦、不進入，只讓圖示冒一下、鎖鍊晃一下，泡泡說「校正中」
   function sayLocked(id) {
     var sp = spotEl(id); if (!sp) return;
+    root.querySelectorAll('.spot.say').forEach(function (o) { if (o !== sp) o.classList.toggle('say', false); }); // 一次只留一個泡泡
     show(id, 3000); sp.classList.add('say', 'nope');
     clearTimeout(sp._say); sp._say = setTimeout(function () { sp.classList.remove('say', 'nope'); }, 2800);
   }

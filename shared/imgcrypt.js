@@ -34,20 +34,25 @@ async function fix(img) {
   const src = want(img), url = encUrl(src);
   if (!url) return;
   if (!key) { for (const im of waiting.keys()) if (!im.isConnected) waiting.delete(im); waiting.set(img, src); notice(); return; }
-  try { const b = await decrypt(url); if (want(img) === src) { img.src = b; delete img.dataset.isrc; } } // 等待期間被換成別張圖就不蓋
+  try { const b = await decrypt(url); if (want(img) === src) { img.src = b; delete img.dataset.isrc; img.classList.toggle('enc-ph', false); } } // 等待期間被換成別張圖就不蓋
   catch (e) { console.warn('講義圖解密失敗：', url, e && e.message); }
 }
 
 addEventListener('error', (e) => { const t = e.target; if (t && t.tagName === 'IMG' && !/^blob:/.test(t.src)) { if (encUrl(t.src)) try { sessionStorage.setItem('hub_img_enc', '1'); } catch (er) {} fix(t); } }, true); // 明文圖 404＝加密站，之後重繪不再先打明文網址
-new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) for (const im of (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img[data-isrc]'))) if (im.dataset.isrc) fix(im); }).observe(document.documentElement, { childList: true, subtree: true });
-for (const im of document.querySelectorAll('img[data-isrc]')) fix(im);
+// 占位圖：loading=lazy 的縮圖等捲到附近才解密，其他馬上解
+const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); fix(e.target); } }, { rootMargin: '300px' });
+const queue = (im) => { if (im.loading === 'lazy') io.observe(im); else fix(im); };
+new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) for (const im of (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img[data-isrc]'))) if (im.dataset.isrc) queue(im); }).observe(document.documentElement, { childList: true, subtree: true });
+for (const im of document.querySelectorAll('img[data-isrc]')) queue(im);
 window.HubImg = { cached: (u) => { const e = encUrl(abs(u)); return (e && done.get(e)) || null; } };
 for (const im of document.images) if (im.complete && !im.naturalWidth && im.src) fix(im); // 這支 module 執行前就失敗的圖
 
 let seq = 0;
 async function loadKey(user, tries = 0) {
   const my = ++seq;
-  key = null; // 登出或換帳號：舊金鑰立刻作廢
+  key = null; // 登出或換帳號：舊金鑰立刻作廢，解密過的圖也不再拿來重繪
+  for (const u of done.values()) URL.revokeObjectURL(u);
+  done.clear(); blobs.clear();
   let b64 = null;
   try { b64 = user ? await getImageKey() : null; }
   catch (e) { if (my === seq && tries < 4) setTimeout(() => { if (my === seq) loadKey(user, tries + 1); }, 3000 * (tries + 1)); return; } // 離線或暫時失敗：稍後重試

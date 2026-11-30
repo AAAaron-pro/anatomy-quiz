@@ -236,6 +236,8 @@ table.sp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
 .explain p{margin:0 0 8px}
 .qimg{position:relative;background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in;border:0;padding:0;display:inline-block;width:auto;max-width:100%;justify-self:start;line-height:0}
 .qimg img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 250px)}
+img.enc-ph{background:color-mix(in srgb,currentColor 8%,transparent)} /* 加密講義圖解密前的占位 */
+.qimg img.enc-ph{width:min(720px,86vw);aspect-ratio:var(--ar)} /* .qimg 是縮到內容寬的 inline-block，百分比會算成 0，要用視窗寬 */
 .qimg svg{position:absolute;inset:0;width:100%;height:100%}
 .field{min-height:48px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px}
 textarea.field{min-height:120px;resize:vertical}
