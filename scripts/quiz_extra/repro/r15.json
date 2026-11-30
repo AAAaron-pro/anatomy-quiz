@@ -1,0 +1,211 @@
+[
+  {
+    "id": "q_ai_cl_141",
+    "type": "mc",
+    "q": "講義 Female p.10 卵巢模式圖左上的紅框標出 Degenerating corpus luteum（corpus albicans，白體）。在母牛、母羊等反芻類，若這個發情週期沒有懷孕，促使黃體退化、最後變成白體的主要訊號是下列哪一個？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "opts": [
+      "下視丘分泌的促性腺激素釋放素（GnRH）",
+      "腦下垂體前葉分泌的黃體生成素（LH）",
+      "腦下垂體前葉分泌的濾泡刺激素（FSH）",
+      "子宮分泌的前列腺素 F2α（PGF2α）"
+    ],
+    "ans": 3,
+    "explain": "正解 D。講義 p.26 把「Cause regression of the corpus luteum – PGF2」列為子宮的功能之一：未懷孕時，子宮內膜分泌 PGF2α，使黃體細胞凋亡、血管退縮，黃體停止分泌助孕素，最後由結締組織取代，成為顏色淡白的疤痕狀白體。講義 p.9 也把排卵後的濾泡依序列為出血體（Corpus hemorrhagicum）→ 黃體（Corpus luteum）→ 白體（Corpus albicans）。A 錯：GnRH 作用在腦下垂體，促進 LH、FSH 分泌，不直接使黃體退化。B 錯：LH 高峰引發排卵與濾泡壁細胞黃體化，LH 是支持黃體的激素，不是溶解黃體的訊號。C 錯：FSH 促進濾泡生長，與黃體退化無關。補充：母犬的黃體退化不靠子宮的 PGF2α（切除子宮不會延長黃體壽命），物種間有差異，所以題幹限定反芻類（Senger, Pathways to Pregnancy and Parturition 黃體溶解一章）。出處：Female p.9、p.10、p.26。",
+    "units": ["degenerating-corpus-luteum-corpus-albicans", "corpus-luteum"]
+  },
+  {
+    "id": "q_ai_cl_142",
+    "type": "mc",
+    "q": "講義 Female p.10 卵巢模式圖上方，紅框 Primary follicles 的引線指到皮質裡幾顆小濾泡；最左側另一個紅框則是比它們更早的階段。和更早的那一階段相比，初級濾泡最主要的改變是什麼？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "opts": [
+      "濾泡細胞之間出現充滿液體的大腔，把卵母細胞推到濾泡一側",
+      "濾泡移到卵巢髓質，靠近卵巢門的大血管",
+      "卵母細胞外圍那一圈濾泡細胞由扁平變成立方形",
+      "卵巢表面的生殖上皮下陷，把卵母細胞包起來形成新的濾泡"
+    ],
+    "ans": 2,
+    "explain": "正解 C。最左側紅框是原始濾泡（Primordial follicles），卵母細胞外只圍著一層扁平的濾泡細胞；這層細胞轉成立方形（之後稱顆粒細胞）時，就進入初級濾泡（Primary follicles）。講義 p.10 圖上原始濾泡在皮質最外緣、最小，初級濾泡略大、外圍那圈細胞較厚；Dellmann 獸醫組織學（Eurell & Frappier, Dellmann's Textbook of Veterinary Histology，卵巢一章）以「單層立方或柱狀濾泡細胞」定義初級濾泡。A 錯：出現大型充液濾泡腔、卵母細胞被推到一側，是葛氏濾泡（Vesicular (Graafian) follicle，p.10 右側）的特徵。B 錯：各期濾泡都在皮質，p.10 圖上的髓質（Medulla/Zona vasculosa）是血管區，沒有濾泡。D 錯：Germinal epithelium 只是名稱，這層表面上皮不會產生卵母細胞或新的濾泡；原始濾泡的數量在出生前後就已決定。出處：Female p.10；Dellmann 獸醫組織學卵巢一章。",
+    "units": ["primary-follicles", "primordial-follicles"]
+  },
+  {
+    "id": "q_ai_cl_143",
+    "type": "cloze",
+    "q": "講義 Female p.10 卵巢模式圖右上角，粗大的紅、藍血管由卵巢右上方一個柄狀突起進入卵巢，標籤寫成「______ and blood vessels」。空格的英文名稱為？（提示：1 個英文字，10 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "clozeAns": "Mesovarium",
+    "clozeAccept": ["Mesovarium", "mesovarium", "Mesovarioum", "卵巢繫膜"],
+    "explain": "答案：Mesovarium（卵巢繫膜）。講義 p.34 寫闊韌帶（Broad ligament）依懸吊的器官分成子宮繫膜（Mesometrium，子宮）、輸卵管繫膜（Mesosalpinx，輸卵管）與卵巢繫膜（講義拼作 Mesovarioum，卵巢）三部分。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.169：卵巢繫膜是子宮繫膜往頭側的延續，為闊韌帶的頭側部，把卵巢與卵巢的韌帶連到腰下區外側；輸卵管繫膜則把輸卵管連到卵巢繫膜上。卵巢繫膜附著處就是卵巢門（Hilus，講義 p.8），卵巢的血管、淋巴管與神經都經由它進出，所以 p.10 把它和血管標在一起。母犬的卵巢繫膜與輸卵管繫膜共同圍成卵巢囊（Guide p.168）。易混淆：p.10 圖左側的 Ovarian ligament（卵巢固有韌帶）是連到輸卵管末端（子宮角尖端）的索狀韌帶，不是繫膜。出處：Female p.8、p.10、p.34；Guide 8th ed. p.168–169。",
+    "units": ["mesovarium", "broad-ligament-of-uterus"]
+  },
+  {
+    "id": "q_ai_cl_144",
+    "type": "mc",
+    "q": "講義 Female p.10 卵巢模式圖上方，紅框 Secondary follicle 所指的濾泡比左邊 Primary follicles 所指的濾泡大得多。依講義圖與獸醫組織學，次級濾泡和初級濾泡相比，最主要的差別是什麼？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "opts": [
+      "濾泡已鼓出卵巢表面，濾泡壁變得很薄，即將破裂排卵",
+      "顆粒細胞由一層增生成多層，外圍的基質細胞開始排列成濾泡鞘膜",
+      "卵母細胞已完成第一次減數分裂，排出第一極體",
+      "濾泡壁細胞開始黃體化，改為分泌助孕素"
+    ],
+    "ans": 1,
+    "explain": "正解 B。講義 p.10 的次級濾泡（Secondary follicle）顆粒細胞層明顯變厚、由許多層細胞組成，濾泡外圍也開始出現一圈由卵巢基質細胞排列成的濾泡鞘膜（Theca folliculi）。Dellmann 獸醫組織學卵巢一章：次級濾泡的特徵是多層顆粒細胞，並且開始形成鞘膜；之後顆粒細胞間的液體聚成濾泡腔，就進入有腔的濾泡階段。講義這張圖（人體組織學教科書的圖）在次級濾泡裡已畫出一道新月形的小液腔，表示液腔正在出現；不同教科書對「次級」「三級」的分界略有不同，但多層顆粒細胞一定是次級濾泡的特徵。A 錯：鼓出卵巢表面、壁薄、即將排卵，是成熟的葛氏濾泡（Vesicular (Graafian) follicle）。C 錯：多數家畜的卵母細胞要到排卵前 LH 高峰之後才完成第一次減數分裂。D 錯：黃體化發生在排卵之後，形成 p.10 下方的 Developing corpus luteum。出處：Female p.10；Dellmann 獸醫組織學卵巢一章。",
+    "units": ["secondary-follicle", "primary-follicles", "theca-folliculi"]
+  },
+  {
+    "id": "q_ai_cl_145",
+    "type": "mc",
+    "q": "講義 Female p.10 卵巢模式圖上方 Granulosa cells 標籤所指的那層細胞，和外圍的濾泡鞘膜（Theca folliculi）之間隔著一層基底膜。排卵前，這兩層的血液供應情形何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "opts": [
+      "顆粒層內沒有血管，微血管只分布到基底膜外的濾泡鞘膜（尤其內層）；排卵後血管才長進顆粒層",
+      "微血管穿過基底膜，分布到每一顆顆粒細胞之間，濾泡鞘膜反而沒有血管",
+      "顆粒層與濾泡鞘膜都沒有血管，整個濾泡只靠濾泡液取得養分",
+      "顆粒層與濾泡鞘膜都布滿微血管，基底膜在排卵前就已消失"
+    ],
+    "ans": 0,
+    "explain": "正解 A。顆粒層（membrana granulosa）在排卵前沒有血管，養分與激素前驅物要從基底膜外、血管豐富的濾泡鞘膜內層（theca interna）擴散進來；排卵時基底膜破裂，鞘膜的血管才長入原本的顆粒層，濾泡壁變成血管豐富的黃體（Dellmann 獸醫組織學卵巢一章）。講義 p.10 圖上，紅、藍小血管只畫在濾泡外圍的基質裡，沒有畫進顆粒層；p.9 寫明卵巢的內分泌功能由 theca interna 與 granulosa 細胞執行。B 錯：把兩層的血管分布對調了；鞘膜內層是富含血管的內分泌層。C 錯：濾泡鞘膜有豐富血管，濾泡不是只靠濾泡液取得養分。D 錯：排卵前基底膜完整，把顆粒層和鞘膜分開。出處：Female p.9、p.10；Dellmann 獸醫組織學卵巢一章。",
+    "units": ["granulosa-cells", "theca-folliculi"]
+  },
+  {
+    "id": "q_ai_cl_146",
+    "type": "cloze",
+    "q": "講義 Female p.17 輸卵管分段圖左下，卵巢表面紅色濾泡旁有一團藍色、中央帶紫點的構造，正好在漏斗部下緣；它的標籤在圖左側、分成兩行，第二行是「and Oocyte」。第一行的英文名稱為 ______。（提示：2 個英文字，7＋8 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_oviduct",
+    "view": "regions_and_histology",
+    "showImage": false,
+    "clozeAns": "Cumulus oophorus",
+    "clozeAccept": ["Cumulus oophorus", "cumulus oophorus", "cumulus oophorous", "cumulus", "卵丘"],
+    "explain": "答案：Cumulus oophorus（卵丘）。卵丘是葛氏濾泡內，一團把卵母細胞托住、突入濾泡腔的顆粒細胞；緊貼透明帶的最內層就是放射冠（Corona radiata，講義 p.10 右下 Ovulated oocyte 外圍那圈）。排卵時卵丘細胞跟著卵母細胞一起排出，成為卵丘－卵母細胞複合體；講義 p.17 把它畫在濾泡破口旁、漏斗部的繖（Fimbriae）下方，表示它正被漏斗部承接、經 Ostium 進入輸卵管。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.168：漏斗部邊緣成繖狀，排卵後負責把卵母細胞收進管內。易混淆：Cumulus 是卵母細胞外圍的整團顆粒細胞，Corona radiata 只是其中緊貼透明帶的那一層。出處：Female p.10、p.17；Guide 8th ed. p.168。",
+    "units": ["cumulus-oophorus-and-oocyte", "granulosa-cells"]
+  },
+  {
+    "id": "q_ai_cl_147",
+    "type": "mc",
+    "q": "講義 Female p.17 輸卵管分段圖中，Ostium 的引線指到漏斗部中央的開口。輸卵管在卵巢這一端，經由這個開口和哪個空間相通？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_oviduct",
+    "view": "regions_and_histology",
+    "showImage": false,
+    "opts": [
+      "子宮角的管腔",
+      "腹膜腔",
+      "卵巢內的濾泡腔",
+      "骨盆腔內腹膜外的結締組織間隙"
+    ],
+    "ans": 1,
+    "explain": "正解 B。漏斗部中央這個開口是輸卵管的腹腔口（abdominal ostium），輸卵管經由它開向腹膜腔；所以母畜生殖道是經由輸卵管、子宮、子宮頸、陰道與體外相通的一條通道，這也是排出的卵丘－卵母細胞複合體能被收進管內的原因（講義 p.17）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.168–169：母犬的卵巢與漏斗部包在卵巢囊內，卵巢囊內側面有裂隙狀開口通到腹膜腔，有些繖會從這個開口伸出；排卵時繖會把開口封住，防止卵母細胞跑進腹膜腔（transperitoneal migration）。A 錯：輸卵管通子宮角的是另一端，在子宮輸卵管連接處（Utero-Tubal Junction，p.17 圖上方）。C 錯：濾泡腔在卵巢內，濾泡破裂後卵母細胞才離開卵巢，輸卵管不與濾泡腔直接相連。D 錯：開口外面是有腹膜襯裡的腹膜腔，不是腹膜外的間隙。出處：Female p.17；Guide 8th ed. p.168–169。",
+    "units": ["ostium-of-uterine-tube", "infundibulum-of-uterine-tube", "fimbriae-of-uterine-tube"]
+  },
+  {
+    "id": "q_ai_cl_148",
+    "type": "sa",
+    "q": "講義 Female p.17 右側有兩張輸卵管橫切片：上方那張由靠子宮端的綠線（峽部）拉出，下方那張由靠卵巢端的綠線（壺腹部）拉出，紅色箭頭標出兩者的 Villi。請比較這兩段在 (1) 黏膜皺襞、(2) 管腔、(3) 肌層三方面的差異，並說明實驗課拿到一張沒有標示的輸卵管切片時，怎麼判斷它取自哪一段。",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_oviduct",
+    "view": "regions_and_histology",
+    "showImage": false,
+    "keyConcepts": [
+      "Ampulla: tall, highly branched mucosal folds (villi) fill a wide lumen（壺腹部：黏膜皺襞高而多分支，幾乎塞滿寬大的管腔）",
+      "Isthmus: fewer, lower, less branched folds and a narrow lumen（峽部：皺襞較少、較矮、分支少，管腔窄）",
+      "Muscular layer thin in the ampulla, thick in the isthmus（肌層壺腹部薄、峽部厚）"
+    ],
+    "explain": "⚡ 精簡版：壺腹部＝皺襞高、分支多、管腔寬、肌層薄；峽部＝皺襞少而矮、管腔窄、肌層厚。看切片先看黏膜皺襞的分支程度，再看管壁肌層的厚度。\n\n完整解析：(1) 黏膜皺襞：講義 p.17 下方（壺腹部）切片的 Villi 又高又多分支，像樹枝般塞滿管腔；上方（峽部）切片的皺襞較少、較矮，分支簡單。(2) 管腔：壺腹部管徑粗，p.17 左側的大體圖上這一段也明顯較寬、彎曲；峽部是靠子宮端細窄的一段（p.18 標本照片也標出峽部緊接 UT Junction 與子宮角）。(3) 肌層：壺腹部的平滑肌層薄，峽部的肌層明顯較厚，所以 p.17 上方切片的管壁外圈較寬。判斷方法：皺襞高而複雜、管壁薄 → 壺腹部；皺襞簡單、管壁肌層厚、管腔小 → 峽部；介於兩者之間、逐漸轉變的那一段是壺腹峽部連接處（Ampullary-Isthmic Junction）。出處：Female p.17、p.18；Dellmann 獸醫組織學輸卵管一節。",
+    "units": ["ampulla-of-uterine-tube", "isthmus-of-uterine-tube", "villi"]
+  },
+  {
+    "id": "q_ai_cl_149",
+    "type": "mc",
+    "q": "看圖指認：講義 Female p.17 輸卵管分段圖中，深色框是哪一個構造？（提示：深色框在圖左側中段，沿它的藍色箭頭看指到輸卵管的哪個位置）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_oviduct",
+    "view": "regions_and_histology",
+    "showImage": true,
+    "target": "ampullary-isthmic-junction",
+    "opts": [
+      "輸卵管峽部（Isthmus）",
+      "輸卵管壺腹（Ampulla）",
+      "壺腹峽部連接處（Ampullary-isthmic junction）",
+      "子宮輸卵管連接處（Utero-tubal junction）"
+    ],
+    "ans": 2,
+    "explain": "正解 C。深色框蓋住的是 Ampullary-Isthmic Junction（壺腹峽部連接處）的標籤；它的藍色箭頭指到輸卵管由粗大彎曲的壺腹部轉成細窄峽部的那一段。講義 p.17 由卵巢往子宮依序標出 Infundibulum → Ampulla → Ampullary-Isthmic Junction → Isthmus → Utero-Tubal Junction → Uterine Horn。它是兩段之間的過渡區，管徑、黏膜皺襞與肌層厚度在這裡逐漸改變，沒有明顯的外觀界線。A 錯：Isthmus 的標籤在圖上方，兩支藍色箭頭指到靠子宮端那段細窄、彎彎曲曲的管子。B 錯：Ampulla 的標籤在圖右側中段，箭頭指到較粗、大幅彎曲的那一段。D 錯：Utero-Tubal Junction 的標籤在圖左上，箭頭指到輸卵管接上子宮角（Uterine Horn）的地方。出處：Female p.17。",
+    "units": ["ampullary-isthmic-junction", "ampulla-of-uterine-tube", "isthmus-of-uterine-tube"]
+  },
+  {
+    "id": "q_ai_cl_150",
+    "type": "mc",
+    "q": "講義 Female p.16 把精子運輸列為輸卵管的功能之一。在牛、豬等家畜，交配後進入輸卵管的精子，排卵前會先大量停留在輸卵管的哪一段，黏附在上皮上延長存活，等到排卵前後才陸續釋放、往卵巢端移動？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_oviduct",
+    "view": "regions_and_histology",
+    "showImage": false,
+    "opts": [
+      "峽部（Isthmus）",
+      "壺腹部（Ampulla）",
+      "漏斗部（Infundibulum）",
+      "繖（Fimbriae）"
+    ],
+    "ans": 0,
+    "explain": "正解 A。峽部是輸卵管靠子宮端、管腔窄、肌層厚的一段（講義 p.17、p.18）。在牛、豬等家畜，精子通過子宮輸卵管連接處後，會黏附在峽部的上皮上，形成精子貯存庫（oviductal sperm reservoir），在這裡保持活力、延緩獲能；接近排卵時才逐漸釋放，往卵巢端移動與卵母細胞相遇（Senger, Pathways to Pregnancy and Parturition 精子運輸一章）。B 錯：壺腹部管腔寬、皺襞高而分支多，是卵母細胞進入輸卵管後停留的地方，不是排卵前貯存精子的部位。C 錯：漏斗部在卵巢端，負責承接排出的卵丘－卵母細胞複合體（p.17）。D 錯：繖是漏斗部邊緣的指狀突起，位在管外，排卵時掃過卵巢表面，不是精子停留的管段。出處：Female p.16、p.17、p.18；Senger, Pathways to Pregnancy and Parturition。",
+    "units": ["isthmus-of-uterine-tube", "utero-tubal-junction"]
+  },
+  {
+    "id": "q_ai_cl_203",
+    "type": "mc",
+    "q": "講義 Female p.7 寫卵巢「Remain in abdominal throughout life」（終生留在腹腔，不像睪丸會下降）。做母犬卵巢子宮摘除術時要先找到卵巢。依 Evans 解剖指引，母犬左右卵巢在腹腔內的位置，下列何者正確？",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_comparative_tract",
+    "view": "dorsal_overview",
+    "showImage": false,
+    "opts": [
+      "兩側卵巢都在骨盆腔入口、膀胱頸的背側",
+      "兩側卵巢都在腹底壁、腹股溝管內口附近",
+      "約在同側腎臟尾端附近；左卵巢比右卵巢更靠頭側",
+      "約在同側腎臟尾端附近；右卵巢比左卵巢更靠頭側"
+    ],
+    "ans": 3,
+    "explain": "正解 D。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.168：卵巢位在腎臟尾端附近；右卵巢比左卵巢靠頭側，位在降十二指腸背側；左卵巢位在降結腸與腹壁之間；每個卵巢都包在由卵巢繫膜與輸卵管繫膜形成的卵巢囊內。卵巢能維持在這麼頭側、靠背側的位置，是因為卵巢懸韌帶把它連到橫膈（講義 Female p.34：Suspensory ligament: ovary and diaphragm），手術時常要撥斷這條韌帶才能把卵巢拉出切口。C 錯：左右顛倒；和腎臟一樣，右側的卵巢比左側靠頭側。A 錯：骨盆腔入口、膀胱背側是子宮體與子宮頸的位置，不是卵巢。B 錯：腹股溝管內口附近是子宮圓韌帶伴著腹膜鞘突穿出的地方（講義 p.34），卵巢不會下降到這裡。出處：Female p.7、p.34；Guide 8th ed. p.168。",
+    "units": ["ovary", "suspensory-ligament-of-ovary"]
+  }
+]

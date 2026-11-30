@@ -1,0 +1,245 @@
+[
+ {
+  "id": "q_ai_cl_061",
+  "type": "mc",
+  "q": "講義 Male p.78 公犬陰莖 D 切面（龜頭球段）的腹側，標出一個 Anastomosis（吻合），表示龜頭球就在這個切面上和另一個勃起組織相通。依講義的標示，這個勃起組織是下列哪一個？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "penis_xsec_ae_p78",
+  "showImage": false,
+  "explain": "正解 C。講義 Male p.78 犬陰莖 D 切面的標籤全文是 Anastomosis of bulbus glandis and corpus spongiosum（龜頭球與尿道海綿體吻合），位置在切面腹側、尿道周圍。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194 說明：龜頭球（Bulbus glandis）是尿道海綿體往背側延伸出來、可以膨大的血管性構造；在龜頭球這一段，尿道海綿體與龜頭球彼此相通。A 錯：陰莖海綿體（Corpus cavernosum penis）是另一套成對的勃起體，外包厚白膜（p.78 C 切面），講義沒有標出它和龜頭球的吻合。B 錯：陰莖球（Bulb of penis）是尿道海綿體在陰莖根部、坐骨弓處的近端膨大（p.78 A 切面），不在 D 切面上；它和龜頭球名字相近，是常見的混淆。D 錯：龜頭長部（Pars longa glandis）在更遠側（E 切面）；Guide p.194 指出它和尿道海綿體沒有直接的動脈相通，和龜頭球之間隔著一層結締組織，只有靜脈穿過這層結締組織流入龜頭球，講義在 D 切面標的吻合不是它。出處：Male p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.194。",
+  "units": [
+   "anastomosis-of-bulbus-glandis-and-corpus-spongiosum-penis",
+   "bulbus-glandis",
+   "corpus-spongiosum-penis"
+  ],
+  "opts": [
+   "陰莖海綿體（Corpus cavernosum penis）",
+   "陰莖球（Bulb of penis）",
+   "尿道海綿體（Corpus spongiosum penis）",
+   "龜頭長部（Pars longa glandis）"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_062",
+  "type": "mc",
+  "q": "在活體公犬觸診陰莖根（可對照講義 Male p.74 左圖：公犬會陰淺層肌肉尾面觀），坐骨弓下方可以摸到正中一團隆起的肌肉，左右兩側各有一條肌肉夾著它。這三條肌肉各是什麼？底下各蓋著什麼構造？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_pelv_musc_p74",
+  "showImage": false,
+  "explain": "正解 A。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.196 的活體觸診步驟寫明：在陰莖根可以摸到坐骨海綿體肌（Ischiocavernosus）蓋著左右陰莖海綿體腳（Crus of corpus cavernosum），夾在蓋住陰莖球（Bulb of penis）的球海綿體肌（Bulbospongiosus）兩側；p.193 也說球海綿體肌隆起在兩條坐骨海綿體肌之間。講義 Male p.74 左圖（即該書 Fig. 4-47A）正中隆起的是球海綿體肌、兩側是坐骨海綿體肌；p.78 A 切面可見球海綿體肌包著雙葉的陰莖球，B 切面可見坐骨海綿體肌包著左右陰莖海綿體腳。每條陰莖腳起於同側的坐骨結節，所以分在左右兩側。B 錯：把兩組肌肉與底下的構造左右對調了。C 錯：陰莖縮肌（Retractor penis）只是沿球海綿體肌表面正中往下走的一條細肌帶，不是那團隆起；坐骨尿道肌（Ischiourethralis）是起於坐骨結節背面、在骨盆聯合處和對側圍成纖維環、包住陰莖背靜脈總幹的一小條橫向肌（p.193），不包陰莖腳。D 錯：正中的描述正確，但兩側包住陰莖腳的是坐骨海綿體肌，不是坐骨尿道肌。出處：Male p.74、p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.193、p.196。",
+  "units": [
+   "crus-of-corpus-cavernosum-penis",
+   "ischiocavernosus-muscle",
+   "bulbospongiosus-muscle"
+  ],
+  "opts": [
+   "正中是球海綿體肌，底下是陰莖球；兩側是坐骨海綿體肌，各蓋住一條陰莖海綿體腳",
+   "正中是坐骨海綿體肌，底下是左右陰莖海綿體腳；兩側是球海綿體肌，各蓋住一葉陰莖球",
+   "正中是陰莖縮肌，底下是陰莖體；兩側是坐骨尿道肌，各蓋住一條陰莖海綿體腳",
+   "正中是球海綿體肌，底下是陰莖球；兩側是坐骨尿道肌，各蓋住一條陰莖海綿體腳"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_063",
+  "type": "mc",
+  "q": "公犬龜頭最尖端可以同時看到陰莖骨的末端與尿道外口（講義 Male p.78 犬陰莖縱切圖右下角、p.57 犬陰莖縱切圖 805）。在龜頭尖端，陰莖骨的末端與尿道、尿道外口的位置關係為何？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "penis_planes_ae_p78",
+  "showImage": false,
+  "explain": "正解 D。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194：陰莖骨在龜頭尖端結束成一段長而尖的末端，位置在尿道開口的背側；陰莖骨基部與骨體的腹面有尿道溝，從三面圍住尿道與尿道海綿體。講義 Male p.78 縱切圖中，尿道一路走在陰莖骨下方（腹側）直到龜頭尖端開口；p.57 縱切圖（805）也可見外尿道口開在龜頭尖端的腹側，陰莖骨在它上方。A 錯：背腹顛倒，尿道在陰莖骨的腹側，不是背側。B 錯：陰莖骨腹面是開口朝向腹側的溝，不是完整的骨管（p.78 Fig. 4-51 的兩個橫切面都是開口朝下的倒 U 形），末端也沒有捲成管。C 錯：兩張縱切圖都是正中切面，陰莖骨末端與尿道外口都在正中線上，呈上下（背腹）排列，不是左右並排。出處：Male p.57、p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.194。",
+  "units": [
+   "fibrocartilaginous-end-of-os-penis",
+   "os-penis",
+   "external-urethral-ostium"
+  ],
+  "opts": [
+   "陰莖骨末端在尿道外口的腹側；尿道沿陰莖骨背面走到尖端開口",
+   "陰莖骨末端捲成管狀包住尿道末段，尿道從它的中央穿出開口",
+   "陰莖骨末端偏在一側；尿道外口開在它的外側面，與它左右並排",
+   "陰莖骨末端在尿道外口的背側；尿道沿陰莖骨腹面走到尖端開口"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_064",
+  "type": "mc",
+  "q": "公犬陰莖骨（講義 Male p.78 的 Fig. 4-51 分為 Base、Body、Apex 三段）在整條陰莖中分布在哪一段？請對照同頁的犬陰莖縱切圖與 A–E 五個橫切面。",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "penis_planes_ae_p78",
+  "showImage": false,
+  "explain": "正解 B。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194：陰莖骨幾乎整根都位在龜頭（Glans penis）內，陰莖骨體（Body of os penis）貫穿龜頭。講義 Male p.78 縱切圖中，陰莖骨從龜頭球所在處才開始出現，一路到龜頭尖端；A–E 橫切面裡，A（陰莖球、尿道海綿體、球海綿體肌）、B（陰莖海綿體腳、坐骨海綿體肌）、C（成對陰莖海綿體、白膜、尿道與尿道海綿體、陰莖縮肌）都沒有骨，到 D、E 才標出 Os penis。A 錯：陰莖骨不貫穿陰莖全長，A–C 切面都沒有它。C 錯：陰莖根由左右陰莖腳與陰莖球構成，沒有骨。D 錯：陰莖體段左右陰莖海綿體之間是結締組織構成的中隔（C 切面），沒有骨；陰莖骨出現在更遠側的 D、E 切面。出處：Male p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.194。",
+  "units": [
+   "body-of-os-penis",
+   "os-penis",
+   "glans-penis"
+  ],
+  "opts": [
+   "從坐骨弓處的陰莖根一路延伸到龜頭尖端，A–E 五個切面都切得到它",
+   "幾乎全段都在龜頭內；屬於陰莖體的 C 切面，背側仍是成對的陰莖海綿體，還沒有骨",
+   "只在陰莖根，夾在左右陰莖海綿體腳之間、坐骨弓的腹側；陰莖體與龜頭內沒有骨",
+   "只在陰莖體中段，取代左右陰莖海綿體之間的中隔；進入龜頭後就沒有骨"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_065",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.78 公犬陰莖骨左側面觀；提示：順著深色框的引線，看它指到陰莖骨的哪一段）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "os_miller_p78",
+  "showImage": true,
+  "target": "apex-of-os-penis",
+  "explain": "正解 C。這張是講義 Male p.78 的 Fig. 4-51（Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.193；本書舊版名為 Miller's Guide to the Dissection of the Dog），公犬陰莖骨左側面觀。先判斷方向：右端膨大、表面粗糙、末端截平，是近端；左端逐漸變細，最後接一小段顏色較深的尖細末端，是遠端（龜頭尖端方向）。深色框的引線往上指到陰莖骨骨質部分的遠端、變細的那一段，標籤是 Apex（陰莖骨尖端）；再往左還有一小段顏色較深的尖細末端，那是另一個標籤。A 錯：Body（陰莖骨體）的引線指在骨的中段，是最長的一段。B 錯：Base（陰莖骨基部）在最右端，膨大、表面粗糙、末端截平，是陰莖骨的近端。D 錯：Urethral groove（尿道溝）的引線指的是右下方兩個橫切面上開口朝下的凹槽，不是側面觀上的某一段骨。出處：Male p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.193–194。",
+  "units": [
+   "apex-of-os-penis",
+   "body-of-os-penis",
+   "base-of-os-penis"
+  ],
+  "opts": [
+   "陰莖骨體（Body of os penis）",
+   "陰莖骨基部（Base of os penis）",
+   "陰莖骨尖端（Apex of os penis）",
+   "尿道溝（Urethral groove）"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_066",
+  "type": "cloze",
+  "q": "公犬陰莖骨的骨質部分在龜頭尖端附近結束後，還往遠側延伸出一段長而尖的末端（講義 Male p.78 Fig. 4-51 最左端那一小段，圖上顏色較深）。這段末端由哪一種組織構成？請寫出這種組織的英文名稱 ______。（提示：1 個英文字，14 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "os_miller_p78",
+  "showImage": false,
+  "explain": "答案 fibrocartilage（纖維軟骨）。講義 Male p.78 Fig. 4-51 把陰莖骨最遠端這一小段直接標為 Fibrocartilage，同頁縱切圖則標為 Fibrocartilaginous end of os penis（陰莖骨纖維軟骨端）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194 也寫陰莖骨在龜頭尖端以一段長而尖的纖維軟骨結束。它是陰莖骨往遠端延續的軟骨性部分，不是骨質；只寫 cartilage（9 個字母）不夠精確。出處：Male p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.194。",
+  "units": [
+   "fibrocartilage",
+   "fibrocartilaginous-end-of-os-penis",
+   "os-penis"
+  ],
+  "clozeAns": "fibrocartilage",
+  "clozeAccept": [
+   "fibrocartilage",
+   "Fibrocartilage",
+   "fibro-cartilage",
+   "fibrous cartilage",
+   "fibrocartilago",
+   "cartilago fibrosa"
+  ]
+ },
+ {
+  "id": "q_ai_cl_067",
+  "type": "mc",
+  "q": "講義 Male p.78 Fig. 4-51 中，公犬陰莖骨標為 Base 的那一端膨大、表面粗糙、末端截平。對照同頁的犬陰莖縱切圖，陰莖骨的基部和哪一個構造相連？這也反映陰莖骨是怎麼形成的。下列何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "os_miller_p78",
+  "showImage": false,
+  "explain": "正解 A。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194：陰莖骨約在出生後一個月形成，是左右陰莖海綿體（Corpus cavernosum penis）融合的遠端骨化而成；膨大、粗糙、截平的基部（Base of os penis）起於陰莖海綿體的白膜。講義 Male p.78 縱切圖中，Corpus cavernosum penis 往遠側直接接到 Os penis；Guide p.196 的活體觸診也要求摸出陰莖海綿體與陰莖骨的交界。B 錯：尿道海綿體（Corpus spongiosum penis）一路保持海綿組織、包住尿道，講義各切面都畫成海綿組織，沒有骨化。C 錯：陰莖骨不是籽骨；陰莖縮肌（Retractor penis）沿陰莖腹面往遠側走到龜頭的高度才止（Guide p.193），不是骨的起點。D 錯：附著在坐骨弓（坐骨結節）上的是陰莖根的左右陰莖腳；陰莖骨基部並沒有韌帶連到骨盆。出處：Male p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.193、p.194、p.196。",
+  "units": [
+   "base-of-os-penis",
+   "os-penis",
+   "corpus-cavernosum-penis"
+  ],
+  "opts": [
+   "與陰莖海綿體相連：陰莖骨由左右陰莖海綿體融合的遠端骨化而成，基部起於其白膜",
+   "與尿道海綿體相連：陰莖骨由包住尿道的尿道海綿體骨化而成，基部是骨化起點",
+   "與陰莖縮肌相連：陰莖骨是陰莖縮肌止腱骨化形成的籽骨，基部是肌腱附著處",
+   "與坐骨弓相連：陰莖骨基部以韌帶固定在坐骨弓上，作為陰莖根的骨性支點"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_068",
+  "type": "cloze",
+  "q": "講義 Male p.67 公犬會陰部尾面繪圖的最下方，標出陰囊表面正中的一條縱線。Evans & de Lahunta《Guide to the Dissection of the Dog》描述：陰囊被外面這一條線與裡面的正中隔分成左右兩腔，每一腔各容納一側的睪丸、附睪與精索遠段。這條體表縱線的英文名稱為 ______。（提示：2 個英文字，xxxxxxx xxxxx）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "perineum_draw_p67",
+  "showImage": false,
+  "explain": "答案 scrotal raphe（陰囊縫；NAV 拉丁名 raphe scroti）。講義 Male p.67 公犬會陰部尾面繪圖右側最下方的標籤就是 Scrotal raphe，引線指向陰囊表面正中那條縱線。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.154：陰囊是一個囊袋，由外面的縫（external raphe）與裡面的正中中隔（internal median septum）分成兩腔，各容納一側睪丸、附睪與精索遠段。陰囊縫是體表皮膚上的標記，深面對應的是陰囊中隔（Scrotal septum），兩者層次不同，不要混為一談。出處：Male p.67；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.154。",
+  "units": [
+   "scrotal-raphe",
+   "scrotal-septum",
+   "scrotum"
+  ],
+  "clozeAns": "scrotal raphe",
+  "clozeAccept": [
+   "scrotal raphe",
+   "Scrotal raphe",
+   "raphe of scrotum",
+   "raphe of the scrotum",
+   "raphe scroti",
+   "median raphe of scrotum"
+  ]
+ },
+ {
+  "id": "q_ai_cl_069",
+  "type": "sa",
+  "q": "公犬的陰莖根（Root of penis）在講義 Male p.67（會陰部尾面繪圖）與 p.70（骨盆腔矢狀切面）都有標示。請說明：(1) 陰莖根位在哪裡、靠什麼固定在骨盆上；(2) 陰莖根由哪些構造組成；(3) 陰莖根往遠側到哪裡結束、接續成陰莖的哪一段。",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "perineum_draw_p67",
+  "showImage": false,
+  "explain": "⚡ 精簡版：陰莖根＝坐骨弓處的固定部 → 左右陰莖腳（各附著於同側坐骨結節）＋陰莖球（尿道由此進入陰莖）→ 兩腳在正中線會合處以遠就是陰莖體。\n\n完整解析：(1) 位置與固定：講義 Male p.70 矢狀切面中，Root of penis 的引線指在骨盆聯合（Symphysis pelvis）尾端、坐骨弓處，骨盆部尿道在這裡繞出骨盆、轉進陰莖；p.67 尾面繪圖中，陰莖根位在肛門腹側、兩側坐骨結節之間的泌尿生殖區，高度接近坐骨弓（Ischiadic arch）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.193：左右陰莖腳各自起於同側的坐骨結節（Ischiatic tuberosity），而且附著得很牢。(2) 組成：同頁寫明陰莖根包括兩條陰莖腳（Crus of corpus cavernosum，內部是陰莖海綿體的海綿組織，外包厚白膜）與陰莖球（Bulb of penis，尿道海綿體在坐骨弓處的雙葉膨大，尿道由此進入陰莖）；講義 p.78 A、B 切面分別切到陰莖球與陰莖腳。(3) 範圍：Guide p.193 寫陰莖根在左右陰莖腳於正中線會合的地方結束，以遠就是陰莖體（Body of penis）。常見錯誤：把龜頭球（Bulbus glandis）當成陰莖根的一部分；龜頭球在龜頭，與陰莖根的陰莖球是不同構造。出處：Male p.67、p.70、p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.193。",
+  "units": [
+   "root-of-penis",
+   "crus-of-corpus-cavernosum-penis",
+   "bulb-of-penis"
+  ],
+  "keyConcepts": [
+   "Located at the ischial arch, caudal to the pelvic symphysis; the paired crura are firmly attached to the ischiatic tuberosities（位於坐骨弓處，左右陰莖腳牢固附著於同側坐骨結節）",
+   "Root = paired crura of the corpus cavernosum + bulb of penis, where the urethra enters the penis（陰莖根＝左右陰莖海綿體腳＋陰莖球）",
+   "The root ends where the two crura blend on the midline; distal to this is the body of penis（兩腳在正中線會合處以遠為陰莖體）"
+  ]
+ },
+ {
+  "id": "q_ai_cl_070",
+  "type": "mc",
+  "q": "講義 Male p.58 犬交配第二階段（Second stage coitus，5–45 min）的矢狀圖中，公犬跨過母犬、轉身與母犬臀對臀之後，陰莖在兩犬之間標出一處彎折。這處彎折發生在陰莖的哪一段？為什麼可以這樣彎？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "mating_tie_p58",
+  "showImage": false,
+  "explain": "正解 D。講義 Male p.58 依序畫出犬交配的第一階段（First stage coitus，1–2 min）、轉身（The turn，2–5 sec）與第二階段（5–45 min）；第二階段圖中，龜頭球（Bulbus glandis）仍留在母犬陰道內，標為 Penile flexure 的彎折出現在陰道外、兩犬之間的那段陰莖。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.193：陰莖體起始的一段左右壓扁、外面包著一層厚膜，公犬下馬、仍維持鎖結時，這段可以彎折而不扭轉；p.196 也寫公犬轉向反方向時，陰莖在陰莖體的高度彎曲、不扭轉。A 錯：陰莖骨是硬骨，不會被扳彎，而且圖中的彎折在陰道外。B 錯：龜頭在陰道內保持伸直，第二階段圖中的彎折不在龜頭。C 錯：陰莖根固定在骨盆上，交配時不會鬆脫或翻出。出處：Male p.58；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.193、p.196。",
+  "units": [
+   "penile-flexure",
+   "body-of-penis",
+   "bulbus-glandis"
+  ],
+  "opts": [
+   "陰莖骨：轉身時陰莖骨被扳成 U 形，靠骨的彈性把龜頭球留在陰道內",
+   "龜頭內：龜頭球與龜頭長部之間對折，整段龜頭在陰道內摺成兩截",
+   "陰莖根：左右陰莖腳從坐骨上鬆脫，整個陰莖根連同陰莖球向後翻出",
+   "陰莖體起始段：在陰道外，這段左右壓扁、外包厚膜，能向後折而不扭轉"
+  ],
+  "ans": 3
+ }
+]

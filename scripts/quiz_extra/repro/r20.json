@@ -1,0 +1,300 @@
+[
+  {
+    "id": "q_ai_cl_191",
+    "type": "mc",
+    "q": "講義 Female p.17 輸卵管分段圖中，輸卵管最靠子宮的那一端接上 Uterine Horn 之處另標有一個交界名稱（p.18 照片也標了同一處）；p.62 母犬生殖道背側圖左下方的標號 17（Uterine part）就是這一段。依講義 p.17、p.18 與 Evans 解剖指引，關於這個交界，下列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_tract",
+    "view": "bitch_plate_p62",
+    "showImage": false,
+    "opts": [
+      "這個交界在 p.17 標為壺腹—峽部交界（Ampullary-isthmic junction），輸卵管由此開口於腹膜腔",
+      "這個交界在 p.17、p.18 標為 UT Junction（子宮輸卵管接合部）；精子與卵、胚胎經過這裡時會受到調控",
+      "輸卵管在這一段由細變粗，管徑比相接的子宮角還寬，方便胚胎快速通過",
+      "這一段位在卵巢囊內，以一圈突起包住卵巢，負責接住排出的卵"
+    ],
+    "ans": 1,
+    "explain": "正解 B。p.17 輸卵管分段圖由卵巢端往子宮端依序為 Infundibulum、Ampulla、Ampullary-Isthmic Junction、Isthmus，最後以 Utero-Tubal Junction 接上 Uterine Horn；p.18 也標 UT Junction。p.62 母犬圖的 17 Uterine part（輸卵管子宮部）就是輸卵管穿過子宮角壁的那一段，18 Uterine ostium and uterine papilla 是它在子宮角腔內的開口。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.169：輸卵管短而細，在 tubouterine junction 開口於寬得多的子宮角；精子與卵通過這裡時受到調控，生理上很重要。A 錯：壺腹—峽部交界在輸卵管中段（p.17）；輸卵管通往腹膜腔的開口在卵巢那一端，不在子宮端。C 錯：方向相反，輸卵管細、子宮角寬（Guide p.169）。D 錯：位在卵巢囊內、以繖接卵的是卵巢端的腹腔口與繖（p.62 標號 15）。出處：Female p.17、p.18、p.62；Guide 8th ed. p.169。",
+    "units": [
+      "uterine-part-of-uterine-tube",
+      "utero-tubal-junction",
+      "uterine-tube"
+    ]
+  },
+  {
+    "id": "q_ai_cl_192",
+    "type": "mc",
+    "q": "講義 Female p.17 輸卵管模式圖中，卵巢上的濾泡排出卵母細胞（連同包在它外面的一團細胞）；p.62 母犬生殖道背側圖左上方的標號 15，就是輸卵管在卵巢端迎接它的那個開口與開口邊緣的一圈細指狀突起。排出的卵母細胞主要靠什麼被送進這個開口？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_tract",
+    "view": "bitch_plate_p62",
+    "showImage": false,
+    "opts": [
+      "這些突起內含骨骼肌，會主動伸出去把卵母細胞抓回開口",
+      "開口處有一圈括約肌，排卵時放鬆，靠腹腔內壓把卵母細胞吸進去",
+      "卵母細胞本身具有鞭毛，會自己游進開口",
+      "這些突起貼近卵巢表面，表面上皮的纖毛朝開口方向擺動，把卵母細胞連同周圍細胞掃進開口"
+    ],
+    "ans": 3,
+    "explain": "正解 D。p.17 畫出 Fimbriae（繖）與 Ostium（開口）正對卵巢上的 Follicle，並標出排出的 Cumulus Oophorus and Oocyte；p.62 母犬圖標號 15 Abdominal ostium and Fimbriae（輸卵管腹腔口與繖）就是這個開口連同邊緣的繖。繖與漏斗部黏膜為具纖毛的柱狀上皮，纖毛朝腹腔口方向擺動，加上排卵時繖貼近卵巢表面，把卵母細胞與包在外面的細胞團掃進開口，再送往壺腹部（Dyce, Sack & Wensing 母畜生殖器章；Dellmann 獸醫組織學輸卵管章）。講義 p.16 也把配子運輸（Oocyte transport）列為輸卵管的功能。A 錯：繖是黏膜皺褶的延伸，沒有骨骼肌，不會主動抓取。B 錯：腹腔口沒有括約肌，也不是靠壓力吸入。C 錯：卵母細胞不會自己移動，有鞭毛的是精子。出處：Female p.16、p.17、p.62；Dyce 母畜生殖器章；Dellmann 輸卵管章。",
+    "units": [
+      "abdominal-ostium-and-fimbriae",
+      "infundibulum-of-uterine-tube"
+    ]
+  },
+  {
+    "id": "q_ai_cl_193",
+    "type": "mc",
+    "q": "講義 Female p.62 母犬生殖道背側圖右上方，標號 25 的引線指到前庭切開後、側壁斷面上的一個藍色構造。依此圖與 Evans 解剖指引，這個構造在前庭壁中的位置與組織性質，下列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_tract",
+    "view": "bitch_plate_p62",
+    "showImage": false,
+    "opts": [
+      "位於前庭底壁與腹外側壁的黏膜深面、緊貼前庭收縮肌內側；由勃起組織構成，左右各一條長形團塊",
+      "位於前庭收縮肌外側的皮下，是包在肌肉外面的脂肪墊，左右各一",
+      "位於前庭黏膜上皮內，是一列分泌黏液的小腺體，導管直接開口在前庭",
+      "位於陰道與前庭交界，是環繞管腔一圈的括約肌，收縮時關閉陰道口"
+    ],
+    "ans": 0,
+    "explain": "正解 A。p.62 右上角由上而下依序是 24 Constrictor vestibuli m.、25 Vestibular bulb（前庭球）、26 Clitoridal fossa；25 的引線指到紅色肌束（24）內側、較靠管腔的藍色構造。Guide to the Dissection of the Dog 8th ed. p.195：前庭底壁與腹外側壁、黏膜深面有兩團長形的勃起組織，就是前庭球，靠近陰蒂體；解剖時若切口沒有切過它們，不容易辨認。B 錯：前庭球在前庭收縮肌內側（較靠黏膜），不在肌肉外側，也不是脂肪。C 錯：這是小前庭腺（p.62 紅字 Orifices of Minor vestibular gland；p.33 母犬前庭腺小而多、開口排成一列）。D 錯：陰道與前庭交界的括約構造在講義 p.31 另標為 Vulva-Vaginal Sphincter，不是前庭球。出處：Female p.31、p.33、p.62；Guide 8th ed. p.195。",
+    "units": [
+      "vestibular-bulb",
+      "constrictor-vestibuli-muscle",
+      "vestibule"
+    ]
+  },
+  {
+    "id": "q_ai_cl_194",
+    "type": "mc",
+    "q": "母犬導尿時，前庭底壁上有一個凹窩常被誤認為尿道開口。講義 Female p.64 母犬離體生殖道（背側切開）照片在最下方以 CF 標出它，p.67 母貓照片也有標。依講義圖與 Evans 解剖指引，下列關於這個凹窩的敘述何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_tract",
+    "view": "excised_dorsal_opened",
+    "showImage": false,
+    "opts": [
+      "位於前庭頭端、陰道與前庭交界處，是尿道下憩室的開口",
+      "位於前庭頂壁正中，是小前庭腺導管匯集成的單一開口",
+      "位於陰道頭端、子宮頸周圍，是陰道壁往回折形成的盲凹",
+      "位於前庭底壁靠陰門的尾端，窩內有陰蒂頭；尿道則開口在它頭側、前庭頭端的尿道結節（UT）上"
+    ],
+    "ans": 3,
+    "explain": "正解 D。p.64 母犬照片：UT（Urethral Tubercle）在前庭（Ve）頭端、陰道與前庭交界處，CF 在最尾端、兩片陰唇（L）之間（該頁圖例寫 C = Clitoris fossa，照片上標 CF）；p.62 母犬圖 26 Clitoridal fossa 也畫在前庭最尾端、28 Ext. urethral ostium 的尾側；p.67 母貓圖例 CF: Clitoral Fossa。Guide to the Dissection of the Dog 8th ed. p.196：陰蒂頭（glans clitoridis）位在陰蒂窩（fossa clitoridis）內；這個窩是前庭底壁靠陰門處的凹陷，不要誤認為尿道開口；窩的背側壁部分蓋住陰蒂頭，與公犬包皮同源。Guide p.195：尿道結節在前庭頭段底壁，尿道開口在結節上。所以導尿時要往前庭頭端找尿道結節。A 錯：講義 p.38 列出有尿道下憩室的是反芻類、豬與駱駝科；母犬尿道開口在尿道結節上。B 錯：母犬小前庭腺小而多、開口排成一列（p.33），不是單一開口。C 錯：這是陰道穹窿（p.62 標號 19 Vaginal fornix）。出處：Female p.33、p.38、p.62、p.64、p.67；Guide 8th ed. p.195–196。",
+    "units": [
+      "clitoral-fossa",
+      "urethral-tubercle",
+      "external-urethral-ostium"
+    ]
+  },
+  {
+    "id": "q_ai_cl_195",
+    "type": "cloze",
+    "q": "講義 Female p.73 母犬發情前期會陰圖（右側線圖），Vulva 標題下第一個標籤的引線，指到陰門開口靠肛門的那一端（上端）。這個部位的英文名稱是 Dorsal ______。（提示：1 個英文字，10 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_lab_dissection",
+    "view": "vulva_estrus_p73",
+    "showImage": false,
+    "clozeAns": "commissure",
+    "clozeAccept": [
+      "commissure",
+      "Commissure",
+      "dorsal commissure",
+      "Dorsal commissure",
+      "dorsal commissure of vulva",
+      "dorsal labial commissure",
+      "commissura labiorum dorsalis"
+    ],
+    "explain": "答案：commissure（Dorsal commissure，陰門背側交合）。p.73 右側線圖在 Vulva: 底下由上而下列 Dorsal commissure、Cleft、Labium (swollen)，最下方另標 Bloody discharge in ventral labial commissure。Guide to the Dissection of the Dog 8th ed. p.196：陰門包括兩片陰唇與它們圍成的陰門裂（rima pudendi）；兩唇在裂的上、下端相連，形成背側與腹側交合（dorsal and ventral commissures）；背側交合位在通過骨盆聯合的背側平面之腹側，腹側交合朝向尾腹側。易混淆：講義圖上發情前期的血樣分泌物聚在另一端的腹側交合，不在背側交合；Cleft 是兩唇之間的裂隙本身，不是兩唇相連處。出處：Female p.73；Guide 8th ed. p.196。",
+    "units": [
+      "dorsal-commissure-of-vulva",
+      "vulva",
+      "cleft-of-vulva"
+    ]
+  },
+  {
+    "id": "q_ai_cl_196",
+    "type": "mc",
+    "q": "講義 Female p.78 母犬骨盆腔左側觀線圖，右側標籤 vaginal orifice at vaginovestibular junction 的引線指到生殖道尾段、前庭頭端的位置。依此圖與 Evans 解剖指引，下列關於這個開口位置的敘述何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_lab_dissection",
+    "view": "left_lateral_pelvic_p78",
+    "showImage": false,
+    "opts": [
+      "就在陰門開口內側不到 1 公分處，與陰門開口位在同一高度，撥開陰唇即可直接看到",
+      "位在骨盆腔內、約坐骨弓高度稍頭側，比陰門開口偏背側；從陰門往內，前庭朝頭背側斜行才到這裡",
+      "位在腹腔內、子宮頸的尾端，就是子宮頸伸入陰道的那個開口",
+      "位在骨盆聯合的腹側、比陰門更偏腹側，所以前庭由陰門往頭腹側走"
+    ],
+    "ans": 1,
+    "explain": "正解 B。p.78 線圖可見陰道與前庭在骨盆腔內往尾腹側斜行，vaginal orifice at vaginovestibular junction（陰道前庭交界處之陰道口）的引線指在前庭頭端；它的尾側依序標 vestibule, caudal wall removed、vulva, ventral labial commissure 與 clitoris。p.62 母犬背側圖也一樣：29 Vaginal ostium 在前庭頭端，28 Ext. urethral ostium 緊接在它尾側。Guide to the Dissection of the Dog 8th ed. p.195–196：陰道縱皺襞在背側止於尿道開口的高度，也就是陰道接前庭之處；陰道與前庭都向尾腹側傾斜；尿道結節在前庭頭段底壁、約坐骨弓高度，位在陰門裂（rima pudendi）背側；尿道接到陰道前庭交界的尾側。A 錯：陰門在更尾腹側，從陰門到陰道口之間還隔著整段前庭。C 錯：那是子宮頸的開口（p.62 標號 21），在陰道頭端。D 錯：方向相反，陰門才是較腹側的開口（Guide p.195 提醒注意尿道結節與位置較腹側的陰門的關係）。出處：Female p.62、p.78；Guide 8th ed. p.195–196。",
+    "units": [
+      "vaginal-orifice-at-vaginovestibular-junction",
+      "vestibule",
+      "urethral-tubercle"
+    ]
+  },
+  {
+    "id": "q_ai_cl_197",
+    "type": "mc",
+    "q": "講義 Female p.77 母犬腹腔深層解剖圖中，卵巢旁標出 v. ovarica（卵巢靜脈），與它伴行、走向卵巢的就是卵巢動脈。依 Evans 解剖指引，母犬的卵巢動脈和公犬的哪一條血管互為同源（homologous）構造？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "scope": "next-year",
+    "opts": [
+      "輸精管動脈（Artery of ductus deferens）",
+      "陰莖動脈（Artery of penis）",
+      "睪丸動脈（Testicular artery）",
+      "外陰部動脈（External pudendal artery）"
+    ],
+    "ans": 2,
+    "explain": "正解 C。Guide to the Dissection of the Dog 8th ed. p.179：母犬的卵巢動脈與公犬的睪丸動脈同源，是成對的血管；卵巢動脈在卵巢內側分成兩支以上，供應卵巢、卵巢囊、輸卵管與子宮角，往子宮角的分支與子宮動脈吻合。Guide Fig. 4-28 也把兩者畫在同一位置，標成 Testicular artery (ovarian artery)。卵巢終生留在腹腔（講義 Female p.7），睪丸則下降到陰囊，所以睪丸動脈要沿精索走很長一段，卵巢動脈則留在腹腔內。A 錯：輸精管動脈供應輸精管，不是卵巢動脈的同源血管。B 錯：公犬陰莖動脈在母犬的對應是陰蒂動脈（Guide p.184 髂動脈分支表：Artery of penis or artery of clitoris）。D 錯：外陰部動脈公、母犬都有，母犬供應乳腺與陰唇（Guide p.149），不是卵巢的血管。注意：講義 p.78 左側觀圖只標 v. ovarica，沒有標卵巢動脈。本題屬脈管學（下學年範圍），只考歸屬。出處：Female p.7、p.77；Guide 8th ed. p.149、p.179、p.184、Fig. 4-28。",
+    "units": [
+      "ovarian-artery",
+      "ovary"
+    ]
+  },
+  {
+    "id": "q_ai_cl_198",
+    "type": "mc",
+    "q": "看圖指認：講義 Female p.77 母犬腹腔深層解剖（右側為線圖）中，深色框是哪一個構造？（提示：線圖左側那一列標籤裡有兩個深色框，一個在 right kidney, caudal pole 下方，另一個再往下幾格；順著兩條引線看它們各指到哪裡）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_lab_dissection",
+    "view": "deep_retroperitoneal_p77",
+    "showImage": true,
+    "target": "ovarian-vein",
+    "scope": "next-year",
+    "opts": [
+      "尾腔靜脈（V. cava caudalis）",
+      "輸尿管（Ureter）",
+      "腹主動脈（Aorta abdominalis）",
+      "卵巢靜脈（V. ovarica）"
+    ],
+    "ans": 3,
+    "explain": "正解 D。p.77 線圖左列由上而下：vv. hepaticae、v. cava caudalis、liver caudate process、a. mesenterica cranialis、right kidney caudal pole、v. ovarica、ovary、v. cava caudalis、v. ovarica、ureter、aorta abdominalis。兩個 v. ovarica（卵巢靜脈）的引線都指到藍色的細靜脈：上面那條指右卵巢頭側一段剪斷的短靜脈；下面那條指從左卵巢往內側彎、伸向腹主動脈旁的靜脈（圖上沒有把它們的注入處畫完整）。Guide to the Dissection of the Dog 8th ed. p.179：右側卵巢靜脈注入尾腔靜脈，左側通常注入左腎靜脈，這在手術上很重要。A 錯：v. cava caudalis 有兩個標籤，引線指到中線那條粗大的藍色主幹。B 錯：ureter 指到從腎臟往尾側走、較細的淡綠色管子。C 錯：aorta abdominalis 指到尾腔靜脈旁那條紅色主幹。本題屬脈管學（下學年範圍），只考圖上指認。出處：Female p.77；Guide 8th ed. p.179。",
+    "units": [
+      "ovarian-vein",
+      "caudal-vena-cava",
+      "ovary"
+    ]
+  },
+  {
+    "id": "q_ai_cl_199",
+    "type": "cloze",
+    "q": "講義 Female p.28 母牛子宮頸縱切圖旁的紅字寫 Cow has 4-5 ______ rings，四個箭頭指向子宮頸管內一道道突入管腔的構造。空格是哪個英文字？（提示：1 個英文字，7 個字母）",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_cervix_comparative",
+    "view": "cow_rings_p28",
+    "showImage": false,
+    "clozeAns": "annular",
+    "clozeAccept": [
+      "annular",
+      "Annular",
+      "annular rings",
+      "Annular rings",
+      "cervical rings",
+      "Cervical rings"
+    ],
+    "explain": "答案：annular（annular rings，環狀褶）。p.28 原文 Cow has 4-5 annular rings，並寫 Cervix is composed of thick connective tissue；p.44 母牛子宮頸照片圖例 CR = Cervical Rings 指的是同一組構造（所以填 cervical rings 也算對）。這幾道彼此錯開、向管腔突出的環狀皺襞把子宮頸管隔成一段段，是母牛子宮頸的辨識特徵；p.30 把母牛列為子宮頸會阻礙精子運輸的物種。易混淆：母豬子宮頸管內是左右交錯咬合的肉墊（p.29、p.59），母馬子宮頸管沒有阻礙、只有縱褶（p.29）。出處：Female p.28、p.29、p.30、p.44、p.59。",
+    "units": [
+      "annular-rings",
+      "cervix-uteri"
+    ]
+  },
+  {
+    "id": "q_ai_cl_200",
+    "type": "mc",
+    "q": "講義 Female p.8 典型卵巢剖面示意圖把卵巢實質分成外圍的 c 與中央的 d 兩區，p.10 卵巢模式圖也把外圍那一圈與中央分開標示（中央那區另註 Zona vasculosa）。在母馬以外的家畜，外圍那一區主要含有下列哪些構造？",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "ovary_schematic_p08",
+    "showImage": false,
+    "opts": [
+      "各發育階段的濾泡（原始、初級、次級到葛氏濾泡），以及排卵後形成的黃體與退化的白體",
+      "由卵巢門進出的大型血管、淋巴管與神經，周圍是疏鬆結締組織",
+      "只有排卵後留下的黃體與白體；濾泡都在中央那一區發育",
+      "卵巢表面的單層上皮細胞，排卵時整層脫落後再生"
+    ],
+    "ans": 0,
+    "explain": "正解 A。p.7 列出卵巢構造 a. Superficial epithelium、b. Tunica albuginea、c. Cortex、d. Medulla；p.8 示意圖底部以大括號標 Hilus 與 Blood and lymphatic Vessels & nerves；p.10 模式圖紅字 Cortex 標外圍、Medulla/Zona vasculosa 標中央，Primordial follicles、Primary follicles、Secondary follicle、Vesicular (Graafian) follicle、Developing corpus luteum、Corpus luteum、Degenerating corpus luteum (corpus albicans) 都畫在外圍的皮質。B 錯：這是中央的髓質（血管帶），血管、淋巴管與神經經卵巢門進出（p.8、p.10 Mesovarium and blood vessels）。C 錯：濾泡在皮質發育，不在髓質。D 錯：這是皮質外面的表面上皮（p.7 a、p.8 Germinal Epithelium），不是皮質本身。母馬例外：皮質被包在內部、只在排卵窩露出（p.13–14）。出處：Female p.7、p.8、p.10、p.13–14。",
+    "units": [
+      "cortex-of-ovary",
+      "medulla-of-ovary",
+      "follicle"
+    ]
+  },
+  {
+    "id": "q_ai_cl_209",
+    "type": "mc",
+    "q": "講義 Female p.7 列出卵巢構造 a–f，p.8 卵巢剖面示意圖與 p.10 卵巢模式圖也都標出其中的 b。在母馬以外的典型家畜，b 這一層的組織性質與位置，下列何者正確？",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "ovary_schematic_p08",
+    "showImage": false,
+    "opts": [
+      "卵巢最外層的單層立方上皮，排卵時隨濾泡一起破裂",
+      "皮質與髓質之間的一層平滑肌，收縮時把成熟濾泡往表面推",
+      "表面上皮深面、包在皮質外圍的緻密結締組織膜；成熟濾泡排卵時要穿破它與表面上皮",
+      "包在每一個濾泡外面的細胞層，排卵後黃體化變成黃體細胞"
+    ],
+    "ans": 2,
+    "explain": "正解 C。p.7：a. Superficial epithelium、b. Tunica albuginea、c. Cortex、d. Medulla；p.8 示意圖由外而內標 a. Germinal Epithelium、b. Tunica Albuginea、c. Cortex、d. Medulla；p.10 模式圖 Tunica albuginea 的引線也指在 Germinal epithelium 正下方、皮質外圍。白膜是緻密結締組織（Dellmann's Textbook of Veterinary Histology 卵巢章）；典型家畜的成熟濾泡可從卵巢表面各處突出，穿破白膜與表面上皮排卵；母馬則因皮質內陷，只能在排卵窩排卵（p.13–14）。A 錯：這是 a 表面上皮（生殖上皮）。B 錯：p.7 雖另列 f. Smooth muscle，但白膜不是肌層，也不在皮質與髓質之間。D 錯：這是濾泡的顆粒細胞與濾泡膜（p.10 Granulosa cells、Theca folliculi），排卵後黃體化的是它們（p.9）。出處：Female p.7、p.8、p.9、p.10、p.13–14；Dellmann 卵巢章。",
+    "units": [
+      "tunica-albuginea-of-ovary",
+      "cortex-of-ovary"
+    ]
+  },
+  {
+    "id": "q_ai_cl_210",
+    "type": "sa",
+    "q": "陰蒂（Clitoris）在講義 Female p.45（母羊）、p.52 與 p.54（母馬）、p.56（母豬）、p.78（母犬）都有標出。請依講義圖與 Evans 解剖指引說明：(1) 陰蒂在生殖道的位置，以及它和尿道開口的前後關係；(2) 陰蒂的組成與它在公畜的同源構造；(3) 母馬與母犬陰蒂大小的差異。",
+    "sex": "F",
+    "badges": [
+      "important"
+    ],
+    "examRef": null,
+    "fig": "f_comparative_tract",
+    "view": "dorsal_overview",
+    "showImage": false,
+    "keyConcepts": [
+      "位置：前庭底壁最尾端、靠陰門腹側交合處，在尿道外口（尿道結節）的尾側",
+      "陰莖的同源構造（female homologue of the penis）；由成對陰蒂腳、短的陰蒂體與陰蒂頭組成，陰蒂頭藏在前庭底壁的凹窩內",
+      "母馬陰蒂大而明顯，位於陰門腹側交合處；母犬陰蒂很小、不易辨認"
+    ],
+    "explain": "⚡ 精簡版：陰蒂在前庭底壁最尾端、陰門腹側交合處，位在尿道外口尾側；是陰莖的同源構造，由陰蒂腳、陰蒂體、陰蒂頭組成，陰蒂頭藏在陰蒂窩；母馬陰蒂大而明顯，母犬很小。\n\n完整解析：(1) 位置：p.78 母犬左側觀線圖中 clitoris 標在 vulva, ventral labial commissure 下方、前庭最尾端的底壁；p.62 母犬圖 26 Clitoridal fossa 畫在前庭最尾端，28 Ext. urethral ostium 在它頭側；p.64 母犬照片 UT（尿道結節）在前庭頭端、CF 在尾端兩片陰唇之間。Guide to the Dissection of the Dog 8th ed. p.195–196：尿道結節在前庭頭段底壁，陰蒂是位於前庭底壁、靠近陰門的小構造。所以陰蒂在尿道開口的尾側，導尿時不要把陰蒂窩當成尿道開口。(2) 組成與同源：Guide p.196：陰蒂是陰莖的雌性同源構造，由成對的陰蒂腳（crura）、短的陰蒂體與陰蒂頭（glans clitoridis）組成，三者不易分辨；陰蒂頭是很小的勃起構造，位在陰蒂窩（fossa clitoridis）內，少數個體陰蒂頭內有陰蒂骨（os clitoridis）；陰蒂縮肌（retractor clitoridis）與公畜的陰莖縮肌同源。(3) 物種差異：p.52 母馬離體生殖道照片在陰門最尾端、兩片陰唇（L）之間標出 C = Clitoris，p.54 版畫也標 Clitoris；母馬陰蒂大，位於陰門腹側交合內的陰蒂窩（Dyce, Sack & Wensing 母畜生殖器章）；母犬陰蒂則小到不容易辨認（Guide p.196）。出處：Female p.45、p.52、p.54、p.56、p.62、p.64、p.78；Guide 8th ed. p.195–196；Dyce, Sack & Wensing 母畜生殖器章。",
+    "units": [
+      "clitoris",
+      "clitoral-fossa",
+      "vestibule"
+    ]
+  }
+]

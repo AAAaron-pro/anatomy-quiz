@@ -1,0 +1,191 @@
+[
+  {
+    "id": "q_ai_cl_011",
+    "type": "mc",
+    "q": "陰囊壁中有一層構造，天冷時收縮使陰囊皮膚皺縮、表面積減少，天熱時舒張使陰囊鬆弛下垂以利散熱。關於這一層的敘述，下列何者正確？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_general_scrotum_testis",
+    "view": "scrotum_transverse_layers",
+    "showImage": false,
+    "explain": "題幹描述的是肉膜（Tunica dartos）。肉膜由平滑肌與彈性纖維構成，與陰囊皮膚緊密結合（講義 Male p.7 第 1 層「Scrotal skin & tunica dartos」即把兩者列為同一層），收縮時陰囊皺縮、表面積變小以保溫，舒張時陰囊下垂以散熱。其他選項：(A) 屬橫紋肌、源自腹內斜肌尾側纖維的是提睪肌（Cremaster muscle），它調節睪丸高低而非陰囊皮膚皺褶；(C) 位於壁層鞘膜深面、直接貼覆睪丸白膜的是臟層鞘膜（Visceral vaginal tunic）；(D) 由腹外斜肌腱膜延伸而成的纖維鞘是精索外筋膜（External spermatic fascia），位於肉膜深面。出處：Male p.7–8；Dyce, Textbook of Veterinary Anatomy（陰囊與睪丸被膜）。",
+    "units": ["tunica-dartos", "scrotal-skin", "cremaster-muscle"],
+    "opts": [
+      "屬橫紋肌，由腹內斜肌尾側肌纖維分離而來，收縮時把睪丸拉向腹股溝",
+      "以平滑肌與彈性纖維為主，與陰囊皮膚緊密結合、不易分離",
+      "位於壁層鞘膜深面，直接貼覆睪丸白膜表面",
+      "由腹外斜肌腱膜延伸而成的纖維鞘，包覆提睪肌外側"
+    ],
+    "ans": 1
+  },
+  {
+    "id": "q_ai_cl_012",
+    "type": "mc",
+    "q": "講義 Male p.7 陰囊冠狀切面圖下方以綠字特別標註了陰囊最表層的一項外觀特徵。以一般家畜（如公牛）而言，這層構造的哪一組特徵最有利於睪丸散熱？",
+    "sex": "M",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "m_general_scrotum_testis",
+    "view": "scrotum_coronal_layers",
+    "showImage": false,
+    "explain": "陰囊皮膚（Scrotal skin）薄、毛髮稀少或無（講義綠字：Few or no hair on the scrotal skin），且富含汗腺，汗液蒸發可直接帶走熱量，配合肉膜舒張增加表面積，使睪丸維持低於體溫的生精溫度。其他選項：(A) 被毛濃密、皮膚厚會阻礙散熱，與講義所述相反；(B) 缺乏汗腺、以皮脂保溫不符合陰囊散熱的設計；(D) 陰囊皮下並無厚脂肪層，厚脂肪會隔熱、不利散熱（過度餵飼的年輕公牛陰囊溫度梯度變小、精液品質下降，Coulter et al., J Anim Sci 1997;75:1048，一般歸因於陰囊頸部脂肪堆積妨礙散熱）。注意：貓的陰囊被毛較密，屬物種例外，本題以講義公牛圖為準。出處：Male p.7（綠字 Few or no hair on the scrotal skin）；Dyce（陰囊皮膚）。",
+    "units": ["scrotal-skin", "tunica-dartos"],
+    "opts": [
+      "皮膚厚且被毛濃密，可阻擋外界熱輻射",
+      "缺乏汗腺，主要靠皮脂腺分泌油脂形成保護膜",
+      "毛髮稀少或無，且富含汗腺，可藉蒸發散熱",
+      "皮下有厚層脂肪墊，可緩衝並穩定睪丸溫度"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_013",
+    "type": "cloze",
+    "q": "陰囊由外而內的層次中，緊接在「陰囊皮膚與肉膜」深面、包在提睪肌外側的一層纖維性筋膜，一般認為是腹外斜肌腱膜在淺腹股溝環處延伸而成（講義 Male p.7 第 3 層）。這一層的英文名稱為 ______。（提示：3 個字，例如 xxx xxx fascia）",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_general_scrotum_testis",
+    "view": "scrotum_coronal_layers",
+    "showImage": false,
+    "explain": "答案：External spermatic fascia（精索外筋膜）。講義 Male p.7 冠狀切面的層次依序為 1. Scrotal skin & tunica dartos、2. Scrotal septum、3. External spermatic fascia、6. Cremaster muscle、4. 壁層鞘膜；p.56 公犬陰囊橫切面同樣可見 Skin and dartos → External spermatic fascia → Cremaster → Internal spermatic fascia → Parietal vaginal tunic。精索外筋膜源自腹外斜肌腱膜，而內精索筋膜（Internal spermatic fascia）則位於提睪肌深面、來自腹橫筋膜，兩者勿混淆。開放式去勢切開皮膚與肉膜後，首先遇到的筋膜就是這一層。出處：Male p.7、p.56；Dyce。",
+    "units": ["external-spermatic-fascia", "skin-and-dartos", "cremaster-muscle"],
+    "clozeAns": "external spermatic fascia",
+    "clozeAccept": ["external spermatic fascia", "External spermatic fascia", "fascia spermatica externa", "external spermatic fascia layer"]
+  },
+  {
+    "id": "q_ai_cl_014",
+    "type": "sa",
+    "q": "請參考講義 Male p.56 公犬陰囊橫切面，由外而內依序寫出從陰囊表面到睪丸實質所經過的各層（至少寫到睪丸白膜），並說明最外層「皮膚與肉膜」在睪丸溫度調節上的作用。",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_testes_cryptorchidism",
+    "view": "dog_scrot_xsec_p56",
+    "showImage": false,
+    "explain": "⚡ 精簡版：皮膚與肉膜 → 精索外筋膜 → 提睪肌 → 內精索筋膜 → 壁層鞘膜 → 鞘膜腔 → 臟層鞘膜 → 白膜；肉膜（平滑肌）冷縮熱舒，調節陰囊表面積。\n\n完整解析：Male p.56 公犬陰囊橫切面由外而內為：① 皮膚與肉膜（Skin and dartos）→ ② 精索外筋膜（External spermatic fascia）→ ③ 提睪肌（Cremaster）→ ④ 內精索筋膜（Internal spermatic fascia）→ ⑤ 壁層鞘膜（Parietal vaginal tunic）→ ⑥ 鞘膜腔（Vaginal cavity）→ ⑦ 臟層鞘膜（Visceral vaginal tunic）→ ⑧ 白膜（Tunica albuginea）→ 睪丸實質；左右兩側由正中的陰囊中隔（Scrotal septum）分開。溫度調節方面：陰囊皮膚薄、毛少、汗腺多，利於蒸發散熱；肉膜為平滑肌，遇冷收縮使陰囊皺縮、表面積變小以保溫，遇熱舒張使陰囊鬆弛下垂、表面積變大以散熱。肉膜調節的是陰囊「表面積」，提睪肌（橫紋肌）調節的是睪丸「高低」，兩者協同，再加上精索內蔓狀靜脈叢的逆流熱交換，使睪丸維持低於體溫的生精溫度。出處：Male p.7、p.32、p.56。",
+    "units": ["skin-and-dartos", "external-spermatic-fascia", "parietal-vaginal-tunic"],
+    "keyConcepts": [
+      "Skin and dartos → External spermatic fascia → Cremaster → Internal spermatic fascia（外層筋膜肌肉順序）",
+      "Parietal vaginal tunic → Vaginal cavity → Visceral vaginal tunic → Tunica albuginea（鞘膜與白膜順序）",
+      "Dartos 為平滑肌：冷時收縮使陰囊皺縮保溫、熱時舒張下垂散熱（調節表面積）"
+    ]
+  },
+  {
+    "id": "q_ai_cl_015",
+    "type": "mc",
+    "q": "關於講義 Male p.32 圖下方所標示的副睪尾韌帶（Ligament of tail of epididymis），下列敘述何者正確？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_shared_thermo",
+    "view": "cremaster_origin_p32",
+    "showImage": false,
+    "explain": "副睪尾韌帶連接副睪尾與壁層鞘膜，與睪丸固有韌帶（Proper ligament of testis，連接睪丸尾端與副睪尾）、陰囊韌帶（Scrotal ligament，連接壁層鞘膜與陰囊壁）同屬引帶殘留，為纖維性構造、不能收縮。其他選項：(A) 連接睪丸尾端與副睪尾的是睪丸固有韌帶，而且兩者都不是肌性構造；(B) 由腹內斜肌延伸、能收縮上提的是提睪肌，副睪尾韌帶不含肌纖維；(C) 這些韌帶都在睪丸／副睪的尾端，副睪頭端並無此韌帶，輸出小管也不靠韌帶引導。出處：Male p.32（圖下方 Proper ligament of testis、Ligament of tail of epididymis 標示）、p.56（公犬左睪丸內側觀）；König & Liebich, Veterinary Anatomy of Domestic Mammals（引帶衍生物）。",
+    "units": ["ligament-of-tail-of-epididymis", "proper-ligament-of-testis", "tail-of-epididymis"],
+    "opts": [
+      "連接睪丸尾端與副睪尾，屬於鞘膜腔內可收縮的肌性構造",
+      "由提睪肌尾端肌纖維延伸而成，收縮時可把副睪尾往上拉",
+      "連接副睪頭與壁層鞘膜，負責引導輸出小管進入副睪",
+      "連接副睪尾與壁層鞘膜，與睪丸固有韌帶、陰囊韌帶同為引帶的殘留"
+    ],
+    "ans": 3
+  },
+  {
+    "id": "q_ai_cl_016",
+    "type": "mc",
+    "q": "依講義 Male p.32 精索與陰囊示意圖，精索內容物（睪丸動靜脈、輸精管等）由腹腔下行進入陰囊時，依序通過的開口與通道為何？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_shared_thermo",
+    "view": "cremaster_origin_p32",
+    "showImage": false,
+    "explain": "精索內容物先在腹內斜肌層次經深鞘膜環（Deep vaginal ring，壁層腹膜在此外翻進入腹股溝管）離開腹腔，接著走過兩環之間的腹股溝管（Inguinal canal，講義圖中標註 between rings），最後在腹外斜肌層次經淺鞘膜環（Superficial vaginal ring，腹外斜肌腱膜的裂口）離開腹壁進入陰囊。其他選項：(B) 把深、淺環的順序顛倒，淺環在外側（靠陰囊），不會是入口；(C) 腹股溝管位於兩環「之間」，不會在兩環之後；(D) 腹股溝管不可能在深環之前，深環本身就是腹股溝管的腹腔端入口。腹股溝疝的腸管也沿同一路徑：經深環入管、經淺環出到陰囊。出處：Male p.32；Dyce（腹股溝管）。",
+    "units": ["superficial-vaginal-ring", "deep-vaginal-ring", "spermatic-cord"],
+    "opts": [
+      "深鞘膜環 → 腹股溝管 → 淺鞘膜環 → 陰囊",
+      "淺鞘膜環 → 腹股溝管 → 深鞘膜環 → 陰囊",
+      "深鞘膜環 → 淺鞘膜環 → 腹股溝管 → 陰囊",
+      "腹股溝管 → 深鞘膜環 → 淺鞘膜環 → 陰囊"
+    ],
+    "ans": 0
+  },
+  {
+    "id": "q_ai_cl_017",
+    "type": "cloze",
+    "q": "腹側腹壁三層扁平肌中最表層的一條，肌纖維由頭背側斜向尾腹側走行，其腱膜上的裂口形成淺腹股溝環（講義圖稱淺鞘膜環），也構成腹股溝管的外（淺）壁。這條肌肉的英文名稱為 ______。（提示：4 個字，最後一字為 muscle）",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_shared_thermo",
+    "view": "cremaster_origin_p32",
+    "showImage": false,
+    "explain": "答案：External abdominal oblique muscle（腹外斜肌）。腹壁扁平肌由淺至深為腹外斜肌 → 腹內斜肌 → 腹橫肌；腹外斜肌腱膜的裂口即淺腹股溝環，是精索與提睪肌穿出腹壁進入陰囊的出口，講義 Male p.32 圖中淺鞘膜環就畫在此肌的層次。易混淆：提睪肌源自腹內斜肌，不是腹外斜肌（2021 考古題 Q4 的陷阱選項）；精索外筋膜才是由腹外斜肌腱膜延伸而來。出處：Male p.32；Dyce（腹壁肌與腹股溝管）。",
+    "units": ["external-abdominal-oblique-muscle", "superficial-vaginal-ring"],
+    "clozeAns": "external abdominal oblique muscle",
+    "clozeAccept": ["external abdominal oblique muscle", "External abdominal oblique muscle", "external abdominal oblique", "external oblique muscle", "external oblique", "obliquus externus abdominis", "musculus obliquus externus abdominis", "m. obliquus externus abdominis"]
+  },
+  {
+    "id": "q_ai_cl_018",
+    "type": "mc",
+    "q": "看圖指認：圖中深色框遮住的標籤是哪一個構造？（提示：順著引線看它指到精索穿過腹壁時的哪一個位置）",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_shared_thermo",
+    "view": "cremaster_origin_p32",
+    "showImage": true,
+    "target": "deep-vaginal-ring",
+    "explain": "深色框是深鞘膜環（Deep vaginal ring）。講義 Male p.32 由上而下的標示依序為壁層腹膜 → 腹內斜肌 → 深鞘膜環 → 腹外斜肌 → 腹股溝管（兩環之間）→ 淺鞘膜環 → 提睪肌；深鞘膜環是壁層腹膜在腹內斜肌層次向外翻入腹股溝管所形成的開口，也是鞘膜腔與腹膜腔相通之處，間接型腹股溝疝即由此入管。其他選項：淺鞘膜環（Superficial vaginal ring）位於腹外斜肌層次、是腹股溝管的陰囊端出口；壁層腹膜（Parietal peritoneum）是襯在腹腔壁內面的漿膜本身，不是開口；腹內斜肌（Internal abdominal oblique muscle）是肌肉層，標示在深鞘膜環的上一列。出處：Male p.32。",
+    "units": ["deep-vaginal-ring", "superficial-vaginal-ring", "parietal-peritoneum"],
+    "opts": [
+      "淺鞘膜環（Superficial vaginal ring）",
+      "深鞘膜環（Deep vaginal ring）",
+      "壁層腹膜（Parietal peritoneum）",
+      "腹內斜肌（Internal abdominal oblique muscle）"
+    ],
+    "ans": 1
+  },
+  {
+    "id": "q_ai_cl_019",
+    "type": "mc",
+    "q": "進行犬隻腹股溝疝修補或隱睪手術時，必須認識精索所走的腹股溝管。家畜的腹股溝管是位於哪兩層構造之間的潛在間隙？",
+    "sex": "M",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "m_shared_thermo",
+    "view": "cremaster_origin_p32",
+    "showImage": false,
+    "explain": "家畜腹股溝管是腹內斜肌（Internal abdominal oblique muscle，構成深／內壁）與腹外斜肌腱膜（構成淺／外壁）之間的潛在間隙；腹內斜肌尾側緣界定深腹股溝環，腹外斜肌腱膜裂口形成淺腹股溝環。腹內斜肌另有一個重要角色：其尾側肌纖維分出提睪肌，隨精索經腹股溝管下行。其他選項：(A) 家畜的腹橫肌不延伸到腹股溝區，不參與構成腹股溝管；(B) 腹直肌外緣只參與界定深腹股溝環的內側界，加上腹橫肌不在此處，兩者之間不是腹股溝管；(D) 壁層腹膜與腹橫筋膜之間屬腹膜外組織，不是腹股溝管。出處：Male p.32（腹內斜肌、深淺兩環與 Inguinal canal between rings 的層次）；Dyce, Textbook of Veterinary Anatomy（The inguinal canal）。",
+    "units": ["internal-abdominal-oblique-muscle", "external-abdominal-oblique-muscle", "cremaster-muscle"],
+    "opts": [
+      "腹橫肌與腹內斜肌之間",
+      "腹直肌與腹橫肌之間",
+      "腹內斜肌與腹外斜肌腱膜之間",
+      "壁層腹膜與腹橫筋膜之間"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_020",
+    "type": "mc",
+    "q": "在精索內高度盤曲前行、外圍被蔓狀靜脈叢包繞，負責供應睪丸主要血液的那條動脈，是由下列哪一條血管直接分出？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_shared_thermo",
+    "view": "cremaster_origin_p32",
+    "showImage": false,
+    "explain": "題幹所指為睪丸動脈（Testicular artery），由腹主動脈（Abdominal aorta）在腎動脈稍尾側的腰部直接分出，沿腹腔下行經鞘膜環進入精索，在精索內高度盤曲並與蔓狀靜脈叢形成逆流熱交換，讓進入睪丸的血液先降溫（講義 Male p.32 圖頂端標示 Testicular artery and vein）。其他選項：(B) 髂內動脈系統的分支供應骨盆腔器官，伴隨輸精管的輸精管動脈（Artery of ductus deferens）由此系統而來（反芻類、馬經臍動脈，犬經前列腺動脈），而非睪丸動脈；(C) 陰部外動脈（經陰部腹壁幹來自股深動脈）穿過腹股溝管，分布於陰囊壁與包皮（公馬另供應陰莖前部），供應的是陰囊壁而不是睪丸實質；(D) 髂外動脈主要往後肢供血。去勢時若精索結紮不牢、睪丸動脈斷端縮回腹腔，會造成大量腹腔內出血，因為它是直接發自腹主動脈的高壓血管。出處：Male p.12–13、p.32；Dyce（睪丸的血管）。",
+    "units": ["testicular-artery-and-vein", "pampiniform-plexus", "spermatic-cord"],
+    "opts": [
+      "腹主動脈（Abdominal aorta）",
+      "髂內動脈（Internal iliac artery）",
+      "陰部外動脈（External pudendal artery）",
+      "髂外動脈（External iliac artery）"
+    ],
+    "ans": 0
+  }
+]

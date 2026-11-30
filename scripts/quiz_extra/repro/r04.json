@@ -1,0 +1,206 @@
+[
+ {
+  "id": "q_ai_cl_031",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（Male p.28 雄性副性腺矢狀模式圖；提示：順著深色框的引線，看它的末端落在哪裡）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_general_accessory_glands",
+  "view": "accessory_overview",
+  "showImage": true,
+  "target": "penile-urethra",
+  "explain": "答案：(B) 陰莖部尿道（Penile urethra）。Male p.28 這張模式圖由左到右是膀胱 → 骨盆部尿道 → 陰莖部尿道。深色框的引線水平向右，末端落在橘色肌肉團裡的那條白色管道上，位置已經越過綠色的尿道球腺（講義標 Cowper's Gland）。尿道在坐骨弓處繞出骨盆、轉向陰莖，從這裡開始外面改由尿道海綿體（起始膨大部就是陰莖球）與球海綿體肌包覆，這一段一路延伸到龜頭上的尿道外口，就是陰莖部尿道。其他選項：(A) 骨盆部尿道是膀胱頸到坐骨弓之間的一段，圖中位在前列腺下方、精阜與尿道球腺之間，外面包的是尿道肌（Male p.6 標號 4）；(C) 球海綿體肌是外面那整團橘色肌肉，它的引線從圖下方往上指進肌肉本身，不是指管道，功能是射精時協助排空尿道（Male p.6 標號 5）；(D) 尿道球腺是骨盆部尿道末端背側的綠色腺體，導管開口在骨盆部尿道，本身不是尿道。出處：Male p.6、p.28；Dyce, Sack & Wensing 雄性尿道段落。",
+  "units": ["penile-urethra", "pelvic-urethra", "bulbospongiosus-muscle"],
+  "opts": [
+   "骨盆部尿道（Pelvic urethra）",
+   "陰莖部尿道（Penile urethra）",
+   "球海綿體肌（Bulbospongiosus muscle）",
+   "尿道球腺（Bulbourethral gland）"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_032",
+  "type": "mc",
+  "q": "講義 Male p.28 模式圖在膀胱與陰莖之間標出一段骨盆部尿道（Pelvic urethra）。關於這一段尿道，下列敘述何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_general_accessory_glands",
+  "view": "accessory_overview",
+  "showImage": false,
+  "explain": "答案：(D)。骨盆部尿道從膀胱頸（尿道內口）開始，沿骨盆底往尾側走到坐骨弓為止。Male p.6 標號 4 寫明尿道肌（Urethral muscle / Urethralis）包圍骨盆部尿道，p.33 說它協助尿液與精液通過骨盆部尿道。Male p.28 模式圖可以看到輸精管壺腹與儲精囊在精阜（Colliculus seminalis）處開口，前列腺體部與散在部的導管開口在這一段，尿道球腺位在它的末端，所以副性腺分泌物都是在骨盆部尿道與精子混合（各物種具備哪幾種腺體不同，例如公犬只有前列腺與壺腹腺，Male p.65）。其他選項：(A) 由尿道海綿體包覆、交配時隨陰莖伸出包皮口的是陰莖部尿道；骨盆部尿道一直留在骨盆腔內（它的黏膜下雖有一層血管性的海綿層，但成形的尿道海綿體要到坐骨弓的陰莖球才開始）；(B) 從坐骨弓延伸到龜頭尿道外口、走在陰莖海綿體腹側溝內的也是陰莖部尿道；(C) 反芻類的尿道結石最常卡在公羊細長的尿道突（Male p.45）與牛、羊乙狀彎曲的遠端（MSD Veterinary Manual：Urolithiasis in Ruminants），不在骨盆部尿道；骨盆部尿道外圍是尿道肌與副性腺，也不是直接被骨壁箍住。附註：尿道肌屬哪一類肌肉，教科書（Dyce；Fletcher, Univ. of Minnesota 下泌尿道講義）寫橫紋肌，講義 p.33 則寫它由膀胱平滑肌延續而來，說法不同，所以本題不考肌肉類型。出處：Male p.6、p.28、p.33、p.45、p.65；Dyce, Sack & Wensing；MSD Veterinary Manual。",
+  "units": ["pelvic-urethra", "urethralis-muscle", "colliculus-seminalis"],
+  "opts": [
+   "外圍由尿道海綿體包覆，勃起、交配時隨陰莖一起伸出包皮口外",
+   "起自坐骨弓，向遠側一路延伸到龜頭上的尿道外口，全程走在陰莖海綿體腹側的溝內",
+   "是公羊與閹公牛尿道結石最常卡住的部位，因為這一段被骨盆的骨壁包圍、無法擴張",
+   "外圍由尿道肌包圍；輸精管、儲精囊、前列腺與尿道球腺的導管都開口在這一段"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_033",
+  "type": "mc",
+  "q": "講義 Male p.65 用同一套編號，從背側比較公馬、公牛、公豬、公犬的副性腺，其中標號 6 是前列腺體部（Body of prostate）。依此圖與講義，下列物種敘述何者正確？",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_shared_dorsal_glands",
+  "view": "dorsal",
+  "showImage": false,
+  "explain": "答案：(C)。Male p.65 公犬那一格只畫出很小的標號 4（壺腹腺）與又大又圓的 6（前列腺體部），沒有 5（儲精囊），也沒有 7（尿道球腺）。公犬的前列腺左右兩葉合成球狀，整圈包住膀胱頸後方的骨盆部尿道（Male p.73），所以老年公犬前列腺增生時會壓迫直腸與尿道，臨床上可經直腸觸診評估（Male p.53）。其他選項：(A) 左右兩葉以峽部相連、只有體部沒有散在部，是公馬的前列腺（Male p.41、p.65）；公牛的前列腺體部小、散在部發達（Male p.35 同時標出 Body of Prostate 與 Disseminate Prostate；p.37）。(B) 公豬的前列腺體部很小，從背側看大半被巨大的儲精囊（5）遮住，尿道球腺（7）則是在更尾側、沿骨盆部尿道兩旁的長條（Male p.48、p.65）。(D) 只有埋在尿道壁內的散在部、沒有體部的是公羊（Male p.44）；公馬正好相反，只有體部。出處：Male p.28、p.35、p.37、p.41、p.44、p.48、p.53、p.65、p.73；Dyce, Sack & Wensing 副性腺比較段落。",
+  "units": ["body-of-prostate", "prostate", "disseminate-prostate"],
+  "opts": [
+   "公牛的前列腺體部分成左右兩葉、中間以峽部相連，而且沒有散在部",
+   "公豬的前列腺體部是四種之中最大的，從背側看會把儲精囊整個蓋住",
+   "公犬的前列腺體部呈大型球狀，包住膀胱頸後方的骨盆部尿道；公犬沒有儲精囊與尿道球腺",
+   "公馬的前列腺只有埋在尿道壁內的散在部，從背側看不到體部"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_034",
+  "type": "cloze",
+  "q": "尿道海綿體在陰莖根部、左右兩條陰莖海綿體起始段之間的坐骨弓處，形成一段膨大的起始部，尿道由此進入陰莖；它外面包著射精時負責排空尿道的那條橫紋肌（Male p.65 背側比較圖標號 9；p.78 犬陰莖 A 切面）。這個膨大部的英文名稱為 ______。（提示：3 個英文字，xxxx of xxxxx）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "penis_xsec_ae_p78",
+  "showImage": false,
+  "explain": "答案：Bulb of penis（陰莖球）。陰莖球是尿道海綿體（Corpus spongiosum penis）近端在坐骨弓處的膨大部，夾在左右陰莖腳之間，外面由球海綿體肌（Bulbospongiosus muscle）包覆。Male p.78 犬陰莖 A 切面可以看到尿道與薄薄的尿道海綿體下方有兩團膨大的海綿組織（Bulb of penis），外圍是紅色的球海綿體肌；再往遠側的 B 切面才出現被坐骨海綿體肌包住的陰莖海綿體腳。球海綿體肌收縮時擠壓陰莖球與尿道，協助排空尿道（Male p.6 標號 5：assist in emptying the urethra）；陰莖球的血液由陰莖動脈的終末支球動脈（Artery of bulb）供應（Male p.71–72）。容易混淆：龜頭球（Bulbus glandis）在公犬陰莖遠端、包住陰莖骨近段，交配鎖結時才大幅膨大（Male p.58、p.78 D 切面），和陰莖根部的陰莖球是兩回事；尿道球腺（Bulbourethral gland）是開口在骨盆部尿道末端的副性腺，不是勃起組織。出處：Male p.6、p.58、p.65、p.71–72、p.78；Dyce, Sack & Wensing。",
+  "units": ["bulb-of-penis", "corpus-spongiosum-penis", "bulbospongiosus-muscle"],
+  "clozeAns": "bulb of penis",
+  "clozeAccept": [
+   "bulb of penis",
+   "Bulb of penis",
+   "bulb of the penis",
+   "bulbus penis",
+   "penile bulb"
+  ]
+ },
+ {
+  "id": "q_ai_cl_035",
+  "type": "mc",
+  "q": "講義 Male p.6 公牛外生殖器圖的標號 9（Preputial membrane and cavity），是套在陰莖游離端外面的皮膚鞘與它圍出的腔；陰莖弛緩時就收在這個腔裡。公牛勃起、乙狀彎曲伸直，陰莖由包皮口向前伸出時，包皮腔的內襯會怎樣？",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_general_genital_muscles",
+  "view": "bull_muscles_1_to_9",
+  "showImage": false,
+  "explain": "答案：(A)。包皮（Prepuce）是皮膚形成的管狀鞘：外層是一般皮膚，內層（包皮內層，即講義所稱的包皮膜）襯在包皮腔裡，到腔底（包皮穹窿）再反折、成為陰莖游離部的表面。陰莖弛緩時由陰莖縮肌拉回、收在包皮腔內（Male p.6 標號 7、9）；勃起時陰莖縮肌放鬆、乙狀彎曲伸直，陰莖往前推出，原本襯在腔內的包皮內層被一起拉出、翻轉展開，成為伸出陰莖近段（游離部後方那一段）的表面覆蓋，所以陰莖完全伸出時包皮腔幾乎被拉平；交配後陰莖縮回，內層再摺回腔內。其他選項：(B) 包皮內層和陰莖游離部的表面是連續的同一層，陰莖伸出時一定會被拉出，不可能維持原狀；(C) 壓迫陰莖腳、阻斷海綿體靜脈回流的是坐骨海綿體肌（Male p.6 標號 6），包皮沒有這個功能；(D) 尿道開口在龜頭上，包皮腔不是尿道的一部分，交配時陰莖已經伸出，精液直接射入母畜生殖道，不會先存在包皮腔。出處：Male p.6；Dyce, Sack & Wensing 反芻類雄性生殖器（陰莖伸出時包皮內層外翻成為陰莖的覆蓋）；Koziol J., Clinical Theriogenology 2023;15:9642（陰莖伸出時，陰莖游離部與包皮內層一起滑出包皮口）。",
+  "units": ["preputial-membrane-and-cavity", "prepuce", "retractor-penis-muscle"],
+  "opts": [
+   "被往外拉出、翻轉展開，成為伸出陰莖近段的表面覆蓋，包皮腔隨之幾乎拉平",
+   "維持原位不動，陰莖頭直接穿過包皮腔伸出，包皮腔的大小與內襯位置都不變",
+   "主動向內收緊、箍住陰莖根部，阻斷海綿體的靜脈回流以維持勃起",
+   "成為尿道末端的延伸，射精前精液先蓄積在包皮腔，再由包皮口排出"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_036",
+  "type": "mc",
+  "q": "Male p.36 公牛離體標本標為 PS（Penile shaft）、p.42 公馬縱切模式圖標為 Body of penis 的那一段陰莖，下列敘述何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_bull_tract",
+  "view": "specimen",
+  "showImage": false,
+  "explain": "答案：(D)。陰莖由近到遠分成陰莖根（左右陰莖腳＋陰莖球，固定在坐骨弓）、陰莖體與陰莖頭（龜頭）。陰莖體是中段主幹：左右陰莖腳在坐骨弓遠側合併成陰莖海綿體，位於背側、外包白膜；腹側的溝內是包住尿道的尿道海綿體（Male p.38、p.42 橫切面）。公牛、公羊的陰莖體在陰囊後方折成乙狀彎曲（Male p.35；p.36 標 SF），勃起時伸直讓陰莖延長；公馬沒有乙狀彎曲，陰莖體靠海綿體充血變長變粗（Male p.42–43）。其他選項：(A) 固定在坐骨弓、外覆坐骨海綿體肌的是陰莖腳（Male p.36 標 CP，旁邊就是 IcM）；(B) 最遠端的游離膨大部是龜頭（Glans penis），公馬勃起時龜頭膨大成鐘形、緊貼母馬子宮頸外口（Male p.41、p.43）；(C) 皮膚鞘是包皮（Prepuce），公牛的包皮口開在腹壁臍部附近、周圍有長毛（Male p.6 標號 9 圖中可見包皮口的毛叢），它屬於陰莖外面的被覆，不是陰莖本身的一段。出處：Male p.6、p.35、p.36、p.38、p.41、p.42、p.43；Dyce, Sack & Wensing。",
+  "units": ["body-of-penis", "sigmoid-flexure-of-penis", "corpus-cavernosum-penis"],
+  "opts": [
+   "陰莖固定在坐骨弓上的起始部，左右各一，外面由坐骨海綿體肌覆蓋，肌肉收縮時壓迫它以阻斷靜脈回流",
+   "陰莖最遠端的游離膨大部，尿道外口開在這裡；公馬這一段在勃起時膨大成鐘形，緊貼母馬的子宮頸外口",
+   "套在陰莖游離端外面的皮膚鞘，陰莖弛緩時收在它的腔內；公牛的開口位在腹壁臍部附近，周圍有一叢長毛",
+   "左右陰莖海綿體會合後向前延伸的主幹，背側為陰莖海綿體、腹側為包住尿道的尿道海綿體；公牛這段在陰囊後方折成乙狀彎曲"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_037",
+  "type": "cloze",
+  "q": "陰莖海綿體的近端在陰莖根部分成左右兩條，各自附著在坐骨弓（Ischial arch）上，外面由坐骨海綿體肌（Ischiocavernosus muscle）覆蓋；兩條往遠側會合後，才成為陰莖體內的陰莖海綿體（Male p.36 公牛標本、p.42 公馬縱切模式圖）。這兩條起始段之一（單數）的英文名稱為 ______。（提示：2 個英文字，xxxx penis）",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_bull_tract",
+  "view": "specimen",
+  "showImage": false,
+  "explain": "答案：Crus penis（陰莖腳，複數 crura penis）。陰莖海綿體（Corpus cavernosum penis）在陰莖根部分成左右兩腳，分別附著在坐骨弓（坐骨後緣）上，外面各由一條坐骨海綿體肌覆蓋；兩腳往前會合，形成陰莖體內的陰莖海綿體。勃起時坐骨海綿體肌收縮，把陰莖腳壓向坐骨弓，阻斷海綿體的靜脈回流並把血液擠向遠側（Male p.6 標號 6：assist in the erection process）。講義圖例：Male p.36 公牛標本的 CP（Crus penis）緊鄰 IcM（坐骨海綿體肌）；p.42 公馬縱切模式圖的 Crus penis 由 Ischium 處發出；p.78 犬陰莖 B 切面的 Crus of corpus cavernosum 兩側被坐骨海綿體肌包住。容易混淆：夾在兩腳之間、屬於尿道海綿體的膨大部是陰莖球，外覆球海綿體肌，不是坐骨海綿體肌。出處：Male p.6、p.36、p.42、p.78；Dyce, Sack & Wensing。",
+  "units": ["crus-of-penis", "ischiocavernosus-muscle", "corpus-cavernosum-penis"],
+  "clozeAns": "crus penis",
+  "clozeAccept": [
+   "crus penis",
+   "Crus penis",
+   "crus of penis",
+   "crus of the penis",
+   "crura penis",
+   "crus of corpus cavernosum",
+   "crus of corpus cavernosum penis",
+   "penile crus"
+  ]
+ },
+ {
+  "id": "q_ai_cl_038",
+  "type": "sa",
+  "q": "家畜的陰莖依陰莖海綿體的構造可分為兩型（可對照 Male p.35 公牛與 p.42 公馬的圖）。請說明這兩型各是什麼、各舉代表物種，並比較兩型在構造與勃起時陰莖延長方式上的差異。",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_bull_tract",
+  "view": "sagittal",
+  "showImage": false,
+  "explain": "⚡ 精簡版：纖維彈性型（Fibroelastic）＝牛、羊、豬：白膜厚、海綿組織少＋乙狀彎曲，勃起靠乙狀彎曲伸直而延長，變粗有限；肌海綿體型（Musculocavernous／血管型）＝馬與肉食動物（犬、貓）：海綿腔大、沒有乙狀彎曲，勃起靠大量充血，變長也明顯變粗。\n\n完整解析：陰莖分型是教科書依陰莖海綿體構造所做的分類（Dyce, Sack & Wensing：纖維彈性型見於反芻類與豬，肌海綿體型見於馬與肉食動物）；講義沒有直接寫出這兩個名詞，但 p.35、p.38、p.42 的圖都看得到差別。① 纖維彈性型：反芻類與豬的陰莖白膜（Tunica albuginea）很厚、海綿組織相對少（Male p.38 公牛橫切面可見厚白膜包住陰莖海綿體），平時就相當堅硬。陰莖由成對的陰莖縮肌（Retractor penis muscle）拉成 S 形的乙狀彎曲收在包皮內；公牛、公羊的乙狀彎曲在陰囊後方，公豬因陰囊位在會陰部而在陰囊前方（Male p.35、p.44、p.47）。勃起時陰莖縮肌放鬆、乙狀彎曲伸直，陰莖迅速往前伸出，直徑只略為增加。② 肌海綿體型：公馬的陰莖海綿腔大而多（Male p.42 橫切面旁註 Contain large amount cavernous tissue）、沒有乙狀彎曲，勃起完全靠海綿體大量充血，長度與粗度都大幅增加，龜頭膨大成鐘形（Male p.41–43）；公犬同樣沒有乙狀彎曲、靠充血勃起，另有陰莖骨在插入時提供支撐，交配時龜頭球膨大形成鎖結（Male p.57–58）；公貓也屬肉食動物、沒有乙狀彎曲，教科書同樣歸在這一型。③ 共同點：兩型都由背側成對的陰莖海綿體與腹側包住尿道的尿道海綿體組成，射精後也都由陰莖縮肌把陰莖拉回包皮。出處：Male p.35、p.38、p.41–44、p.47、p.57–58；Dyce, Sack & Wensing 陰莖分型段落。",
+  "units": ["penis", "sigmoid-flexure-of-penis", "retractor-penis-muscle"],
+  "keyConcepts": [
+   "Fibroelastic type（公牛、公羊、公豬）：白膜厚、海綿組織少，平時以乙狀彎曲（sigmoid flexure）收在包皮內",
+   "纖維彈性型勃起：陰莖縮肌（retractor penis）放鬆、乙狀彎曲伸直使陰莖延長，直徑增加有限",
+   "Musculocavernous／vascular type（公馬、肉食動物如公犬）：海綿腔多、無乙狀彎曲，勃起時大量充血，長度與直徑都明顯增加"
+  ]
+ },
+ {
+  "id": "q_ai_cl_039",
+  "type": "mc",
+  "q": "講義有兩張圖都標出名稱裡有 urethral groove 的溝：Male p.38 公牛陰莖橫切面的 Penile urethral groove，以及 p.78 公犬陰莖骨（Miller 圖 4-51）的 Urethral groove。關於這兩條溝的比較，下列何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_bull_penis",
+  "view": "penis",
+  "showImage": false,
+  "explain": "答案：(B)。Male p.38 公牛陰莖橫切面：背側是外包厚白膜的陰莖海綿體，它的腹面向內凹成一條縱溝（Penile urethral groove），溝內躺著包住尿道的尿道海綿體，溝壁是白膜與海綿組織，屬軟組織。Male p.78 公犬陰莖骨的兩個橫切面都呈倒 U 字形，開口朝腹側的凹槽就是尿道溝（Urethral groove），溝壁是骨頭；p.78 犬陰莖 D、E 切面也可以看到包著尿道海綿體的尿道嵌在陰莖骨下方。其他選項：(A) 陰莖背側正中的凹溝在 p.38 另外標為 Penile Dorsal groove，和腹側的尿道溝是兩回事；(C) 公牛沒有陰莖骨，家畜中只有公犬具有大型陰莖骨（2021 考古 Q2；Male p.57），所以位置正好說反了；(D) 陰莖縮肌是沿陰莖腹面外側走的成對肌束（p.78 A–C 切面最下方的 Retractor penis），不在溝內，而且兩條溝都是在陰莖海綿體或陰莖骨上，不是在尿道海綿體表面。出處：Male p.38、p.57、p.78；Dyce, Sack & Wensing；Miller's Anatomy of the Dog 圖 4-51。",
+  "units": ["penile-urethral-groove", "urethral-groove", "corpus-spongiosum-penis"],
+  "opts": [
+   "兩者都位在陰莖背側正中，溝內走的是陰莖背側的血管與神經，與尿道沒有直接關係",
+   "公牛的是陰莖海綿體（厚白膜）腹面的軟組織凹溝，公犬的是陰莖骨腹面的骨性凹槽；溝內都是外包尿道海綿體的尿道",
+   "公牛的是陰莖骨腹面的骨性凹槽，公犬的是陰莖海綿體腹面的軟組織凹溝；兩者都位在陰莖腹側",
+   "兩者都是尿道海綿體表面的凹溝，溝內走的是成對的陰莖縮肌，負責把陰莖拉回包皮"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_040",
+  "type": "mc",
+  "q": "公犬的膀胱結石隨尿流往外移動時，最常卡在陰莖的哪個位置？主要原因為何？（參考 Male p.57 與 p.78 犬陰莖圖）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "os_miller_p78",
+  "showImage": false,
+  "explain": "答案：(A)。Male p.78（Miller 圖 4-51）陰莖骨的橫切面呈倒 U 字形，開口朝腹側的凹槽就是尿道溝（Urethral groove），包著尿道海綿體的尿道嵌在溝裡。尿道一進入這段骨性凹槽，溝壁是骨頭，管腔無法像其他段一樣撐開，所以結石最常卡在陰莖骨基部（後端）正後方，造成急性尿道阻塞（Male p.57、p.78；美國獸醫外科學院 ACVS 尿道結石說明：結石常卡在陰莖骨後方的尿道）；坐骨弓處也有阻塞的病例報告，但最常見的仍是陰莖骨後端。其他選項：(B) 纖維軟骨是陰莖骨最遠端的延續（p.78 Fibrocartilage），不會擺動夾住結石；(C) 公犬前列腺雖然整圈包住骨盆部尿道起始段，但它的臨床問題是老年增生，主要壓迫直腸造成排便困難（Male p.73），不是結石最常卡住的部位；(D) 龜頭球只在勃起、交配鎖結時才大量充血膨大（Male p.58），平時不會壓扁尿道。出處：Male p.57、p.58、p.73、p.78；Dyce, Sack & Wensing；Miller's Anatomy of the Dog；ACVS（American College of Veterinary Surgeons）Urethral Stones。",
+  "units": ["urethral-groove", "base-of-os-penis", "os-penis"],
+  "opts": [
+   "陰莖骨基部（後端）：尿道從這裡開始被陰莖骨的溝壁圍住，管腔無法隨尿流撐開",
+   "陰莖骨尖端的纖維軟骨段：纖維軟骨會隨尿流擺動，把結石夾住",
+   "前列腺包圍的骨盆部尿道起始段：前列腺把尿道箍成全程最窄的一段",
+   "龜頭球所在處：龜頭球平時就處於充血膨大狀態，持續壓扁尿道"
+  ],
+  "ans": 0
+ }
+]

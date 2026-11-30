@@ -1,0 +1,191 @@
+[
+ {
+  "id": "q_ai_cl_041",
+  "type": "mc",
+  "q": "公馬交配插入後，陰莖最遠端會再充血膨大成鐘形（蘑菇狀），緊抵母馬的子宮頸外口。依講義 Male p.42 公馬陰莖全段縱向模式圖，這個遠端膨大部（龜頭）的勃起組織，是由下列哪一個構造向遠端延續、擴大而成？",
+  "sex": "M",
+  "badges": ["important"],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "penis_long_p42",
+  "showImage": false,
+  "explain": "答案：(C) 尿道海綿體（Corpus spongiosum penis）。Male p.42 縱向模式圖中，尿道海綿體從坐骨弓（Ischium）旁的陰莖根部開始，沿陰莖體腹側包著尿道一路往前，到遠端擴大成龜頭（Glans penis），罩在陰莖體的末端；圖上龜頭與尿道海綿體用同一種點狀花紋畫成連續的組織。Male p.46 縱切標本的圖說寫得更直接：5 號 corpus spongiosum penis（continued as corpus spongiosum glandis, the erectile tissue of the glans），也就是龜頭的勃起組織（龜頭海綿體）是尿道海綿體的延續。公馬龜頭這團勃起組織在交配時充血，使龜頭膨大成蘑菇狀（講義卡片 c_stallion_glands 稱 Mushroom glans），貼住子宮頸外口做子宮內射精。同一原則也見於公犬：龜頭（龜頭球與龜頭長部）的勃起組織與尿道海綿體相通，Male p.78 就標出 Anastomosis of bulbus glandis and corpus spongiosum penis。其他選項：(A) 陰莖海綿體（Corpus cavernosum penis）是陰莖體背側、外包厚白膜的主要勃起組織，負責陰莖整體的硬度，它的遠端被龜頭罩住，本身不形成龜頭；(B) 陰莖腳（Crus penis）是陰莖海綿體在根部附著坐骨弓的左右起始段，位在最近端；(D) 陰莖白膜（Tunica albuginea）是包住海綿體的緻密結締組織鞘，本身不是勃起組織（p.46 圖說 6 號 corpus cavernosum penis 是 main erectile tissue of the penis，龜頭則另由 5 號延續而來）。出處：Male p.42、p.46、p.78；講義卡片 c_stallion_glands；Dyce, Sack & Wensing 雄性生殖器章（龜頭由尿道海綿體延續擴大而成）；König & Liebich。",
+  "units": ["corpus-spongiosum-penis", "glans-penis", "corpus-cavernosum-penis"],
+  "opts": [
+   "陰莖海綿體（Corpus cavernosum penis）",
+   "陰莖腳（Crus penis）",
+   "尿道海綿體（Corpus spongiosum penis）",
+   "陰莖白膜（Tunica albuginea of penis）"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_042",
+  "type": "mc",
+  "q": "講義 Male p.38 公牛與 p.42 公馬的陰莖橫切面上，都標有 Penile dorsal groove（Dorsal groove of penis）。關於這條溝，下列敘述何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_bull_penis",
+  "view": "penis",
+  "showImage": false,
+  "explain": "答案：(A)。Male p.38 公牛與 p.42 公馬的橫切面都是陰莖體（shaft）的切面，dorsal groove 是陰莖白膜（Tunica albuginea）背面正中的一道淺凹。陰莖海綿體起自左右兩條陰莖腳，往前會合成陰莖體，背溝就落在兩側會合的正中線上；p.42 公馬圖可以看到溝底的白膜往深部伸出一道縱向纖維隔、分隔左右陰莖海綿體，也就是陰莖中隔（Septum of penis；講義 p.42 中文標「陰莖中膈」）。背溝是白膜表面的凹痕，中隔是白膜向內伸出的隔板，兩者在同一條正中線上，但不是同一個構造。其他選項：(B) 描述的是腹側的尿道溝（Male p.38 的 Penile urethral groove）：尿道海綿體與尿道嵌在陰莖海綿體腹面的凹溝內，背溝裡沒有尿道；(C) 陰莖縮肌（Retractor penis muscle）是成對的平滑肌，沿陰莖腹面走（p.42 橫切面最下方標出 Retractor penis muscles），不在背側；(D) 背溝出現在陰莖體中段的橫切面上，不是只在陰莖根部，陰莖腳的分叉位於坐骨弓處，是另一回事。出處：Male p.38、p.42；Dyce, Sack & Wensing 雄性生殖器章（陰莖海綿體成對起始、正中有中隔，尿道海綿體位於腹側尿道溝內）。",
+  "units": ["penile-dorsal-groove", "septum-of-penis", "penile-urethral-groove"],
+  "opts": [
+   "陰莖白膜背面正中的縱向凹陷，位在左右陰莖海綿體會合的正中線上；公馬圖中可見溝底的白膜向深部伸出陰莖中隔",
+   "陰莖白膜上的縱溝，裡面嵌著包住尿道的尿道海綿體，精液由此通過",
+   "陰莖背側皮下的肌溝，容納把弛緩陰莖拉回包皮的陰莖縮肌",
+   "陰莖海綿體在根部分成左右兩腳的分叉凹口，只存在於坐骨弓附近的陰莖根"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_043",
+  "type": "mc",
+  "q": "從胚胎發生來看，講義 Female p.35 所列的母畜生殖道韌帶中，哪兩條與公畜睪丸下降時的引帶（Gubernaculum）同源、屬於引帶的殘留？",
+  "sex": "F",
+  "badges": [],
+  "examRef": null,
+  "fig": "f_ligaments_comparative",
+  "view": "dorsal_ligaments",
+  "showImage": false,
+  "explain": "答案：(B)。胚胎時引帶由生殖腺尾極延伸到腹股溝區。母畜的引帶在子宮角尖端（輸卵管與子宮交界處）附著在中腎旁管上，被分成前後兩段：頭側段成為卵巢固有韌帶（Female p.35：Proper lig.，ovary to the termination of oviduct），尾側段成為子宮圓韌帶（同頁 Round ligament：從 the termination of oviduct 往尾側伸向腹股溝區；Female p.34 原文註明它是 a remnant of the embryonic gubernaculum）。兩條韌帶在子宮角尖端前後相接，合起來相當於公畜的引帶殘留（睪丸固有韌帶、副睪尾韌帶、陰囊韌帶）。其他選項：卵巢懸韌帶（Suspensory lig.，ovary to diaphragm）由頭側生殖腺韌帶（cranial gonadal ligament）而來，不是引帶，所以 (A)、(D) 各錯一半；卵巢繫膜、子宮繫膜與輸卵管繫膜合稱闊韌帶，是把卵巢與生殖道懸吊在骨盆側壁的腹膜褶，也不是引帶 (C)。出處：Female p.34、p.35；cards c_gen_ligaments_pouches（子宮圓韌帶為胚胎引帶殘跡）；Dyce, Sack & Wensing 雌性生殖器章（卵巢固有韌帶與子宮圓韌帶合起來相當於雄性的引帶）；McGeady 等 Veterinary Embryology。",
+  "units": ["round-ligament-of-uterus", "proper-ligament-of-ovary", "suspensory-ligament-of-ovary"],
+  "opts": [
+   "卵巢懸韌帶（Suspensory ligament of ovary）與卵巢固有韌帶（Proper ligament of ovary）",
+   "卵巢固有韌帶（Proper ligament of ovary）與子宮圓韌帶（Round ligament of uterus）",
+   "卵巢繫膜（Mesovarium）與子宮繫膜（Mesometrium）",
+   "子宮圓韌帶（Round ligament of uterus）與卵巢懸韌帶（Suspensory ligament of ovary）"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_044",
+  "type": "sa",
+  "q": "講義 Male p.22 用 A、B、C 三張圖比較公馬睪丸的正常方位與精索扭轉（圖 A 另標出 Elongated ligament of the tail of epididymis）。請說明：(1) 正常時副睪頭、副睪尾（連同這條韌帶）各在睪丸的哪一端；(2) 180° 與 360° 扭轉時，副睪頭、尾的位置各變成怎樣；(3) 因此只靠陰囊觸診副睪尾（及其韌帶）的位置來判斷扭轉，有什麼限制？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_glands",
+  "view": "torsion_p22",
+  "showImage": false,
+  "explain": "⚡ 精簡版：正常＝副睪頭在頭側、副睪尾（連同韌帶）在尾側；180°＝頭尾對調，觸診摸得出來；360°＝轉一整圈回到原位，摸副睪方位抓不到，不能據此排除扭轉。\n\n完整解析：(1) 公馬睪丸長軸接近水平（cards c_stallion_glands）。Male p.22 圖 A（Anatomy of normal testis）中，副睪頭（Head of epididymis）在睪丸頭側端，副睪沿睪丸背緣往後，副睪尾（Tail of epididymis）在尾側端，再由副睪尾往尾側延伸出 Elongated ligament of the tail of epididymis；睪丸與副睪尾之間另有一小段睪丸固有韌帶（Proper ligament）。所以觸診時以副睪尾（及其韌帶）的位置辨認睪丸的尾端。(2) 圖 B：180° 扭轉時，副睪尾轉到頭側、副睪頭轉到尾側；圖 C：360° 扭轉時，精索絞了一整圈，但副睪頭、尾都回到正常位置。(3) 陰囊觸診若摸到副睪尾在頭側，可以判斷有 180° 扭轉；但副睪方位正常並不代表沒有扭轉，360° 扭轉照樣會絞住精索內的血管，要再配合精索腫脹、疼痛與超音波血流等檢查。補充：臨床上 180° 扭轉在健康公馬相當常見，多半沒有症狀、不影響生育力；360° 扭轉則常見急性陰囊疼痛與腫脹（Merck Veterinary Manual 公馬繁殖健康檢查章；AAEP Proceedings 2015, vol. 61）。副睪尾韌帶或睪丸固有韌帶過長、睪丸繫膜過長，被認為使公馬精索容易扭轉（AAEP Proceedings 2015）；Pozor 等（Equine Vet J 2016;48(4):490–495）的解剖研究發現，95% 隱睪與 34% 陰囊內睪丸有睪丸固有韌帶過長的情形。出處：Male p.21–22（p.22 圖下註 Veterinary Research Communications 46(1):1–11）；講義卡片 c_stallion_glands（公馬易發生 180° 或 360° 精索扭轉）。",
+  "units": ["elongated-ligament-of-the-tail-of-epididymis", "tail-of-epididymis", "head-of-epididymis"],
+  "keyConcepts": [
+   "Normal（0°）：head of epididymis 在頭側（cranial），tail of epididymis 與其韌帶在尾側（caudal）",
+   "180° torsion：tail of epididymis 轉到頭側、head 轉到尾側，觸診可摸出方位顛倒",
+   "360° torsion：head 與 tail 回到正常位置，觸診方位看似正常，不能據此排除扭轉"
+  ]
+ },
+ {
+  "id": "q_ai_cl_045",
+  "type": "cloze",
+  "q": "公馬陰莖游離端的最前端有一個深凹，短鈍的尿道突就藏在凹底中央，不像公羊那樣伸出在外；凹的背側另有一個盲囊（尿道竇），是馬豆（smegma bean）好發處（講義 Male p.42 縱向模式圖、p.46 縱切標本）。這個深凹的英文名稱為 ______。（提示：NAV 寫法 2 個字，5＋7 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "penis_long_p42",
+  "showImage": false,
+  "explain": "答案：Fossa glandis（龜頭窩；講義 Male p.42、p.43 圖上寫作 Glans fossa／fossa glandis，寫 glans fossa 也算對；臨床文件也常稱 urethral fossa，例如 Cornell 大學動物健康診斷中心的 CEM 採樣說明寫 fossa glandis（also called urethral fossa），WOAH 陸生動物手冊 CEM 章也用 urethral fossa，所以也收）。公馬龜頭（Glans penis）的游離面中央凹成一個深窩，尿道突（Urethral process）由窩底中央突出、完全藏在窩內（Male p.46 標號 1 尿道突、4 龜頭窩）；窩的背側再延伸出一個盲囊，就是尿道竇（Urethral sinus，p.46 標號 3）。脫落上皮、皮脂與分泌物會在龜頭窩與尿道竇內堆積、乾硬成馬豆，體積大時可能壓迫尿道突、影響排尿，所以清洗公馬包皮時要連龜頭窩與尿道竇一起清（c_stallion_penis）。比較：公羊的尿道突細長、游離伸出龜頭外，沒有這種窩（Male p.45）。易混淆：尿道竇是龜頭窩背側的盲囊，不是龜頭窩本身；包皮環（Preputial ring）是包皮內層的開口，和龜頭無關。出處：Male p.42、p.43、p.45、p.46；Dyce, Sack & Wensing 馬的生殖器章（fossa glandis、sinus urethralis）。",
+  "units": ["fossa-of-glans-penis", "urethral-process", "urethral-sinus"],
+  "clozeAns": "fossa glandis",
+  "clozeAccept": ["fossa glandis", "Fossa glandis", "glans fossa", "fossa of glans penis", "fossa of the glans", "fossa of glans", "fossa of the glans penis", "fossa glandis penis", "urethral fossa"]
+ },
+ {
+  "id": "q_ai_cl_046",
+  "type": "mc",
+  "q": "講義 Male p.43 公馬弛緩陰莖縱切圖上標出 inner layer of prepuce（包皮內層）。對照這張圖，講義所說的包皮內層是下列哪一種構造？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "flaccid_p43",
+  "showImage": false,
+  "explain": "答案：(D)。Male p.43 弛緩縱切圖的灰色部分有兩層摺疊：最外面那層由腹壁皮膚延續而來、開口是包皮口（preputial orifice），圖上標 outer layer of prepuce；它的內面往深處走到底，再往前摺出第二層完整的摺疊，圖上標 inner layer of prepuce，這層的游離緣圍成包皮環（preputial ring），龜頭、龜頭窩與尿道竇弛緩時就收在它圍出的腔裡。每一層摺疊都有朝外與朝內兩面，在各自的游離緣相接。所以講義的 outer／inner layer 指的是外、內兩層「摺疊」：outer layer 相當於教科書的外褶（包皮本身），inner layer 相當於內褶，也就是包皮褶（plica preputialis），這層內褶是馬特有的。要注意 NAV 的 lamina externa／lamina interna 是另一回事，指的是同一摺疊外表的有毛皮膚與內面的無毛襯裡。其他選項：(A) 描述的是外層摺疊內面的襯裡（NAV 的 lamina interna），它在包皮口與外表皮膚相連，但講義標成 inner layer 的是包在外層裡面、另外獨立的一層摺疊；(B) 緊貼陰莖、不能滑動的是陰莖游離部本身的被覆，不是可以展開的包皮摺疊；(C) 勃起時留在陰莖基部、靠近腹壁的是外層（p.43 勃起圖標 Prepuce (outer layer)），不是內層。出處：Male p.43（弛緩與勃起圖）、p.46；Dyce, Sack & Wensing 馬的生殖器章（包皮外褶、包皮褶 plica preputialis 與包皮環 anulus preputialis）；König & Liebich。",
+  "units": ["inner-layer-of-prepuce", "outer-layer-of-prepuce", "preputial-ring"],
+  "opts": [
+   "外層摺疊內面那片無毛的襯裡，在包皮口與外表的有毛皮膚相連，本身不另成一褶",
+   "緊貼在陰莖游離部與龜頭表面的被覆，和陰莖白膜之間沒有可以滑動的空間",
+   "包皮口外圍由腹壁皮膚增厚而成的一圈環狀皺褶，勃起時留在陰莖根部",
+   "外層摺疊深處再往前摺出的第二層完整摺疊，自己有內、外兩面，弛緩時把龜頭圍在它的腔裡"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_047",
+  "type": "mc",
+  "q": "講義 Male p.43 公馬弛緩陰莖縱切圖標出 preputial orifice 與 preputial ring 兩個開口。陰莖伸出時，龜頭穿過這兩個開口的先後順序，以及它們各屬於哪一層包皮，下列何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_penis",
+  "view": "flaccid_p43",
+  "showImage": false,
+  "explain": "答案：(B)。Male p.43 弛緩縱切圖：灰色的外層（Outer layer of prepuce）由腹壁皮膚延續而來，在最前端圍出包皮口（Preputial orifice），再往內反折成為外側包皮腔的內襯；外側包皮腔深處又摺出第二層，就是內層（Inner layer of prepuce），它的開口叫包皮環（Preputial ring），龜頭、尿道突與尿道竇都收在內層圍成的腔裡。所以陰莖伸出時，龜頭先穿出內層的包皮環，再穿出外層的包皮口。其他選項：(A) 順序顛倒；(C) 把兩個開口所屬的層次弄反；(D) 順序與層次都錯。記法：包皮口在最外面、屬外層；包皮環在裡面、屬內層。出處：Male p.43；Dyce, Sack & Wensing 馬的生殖器章（外褶開口為包皮口 ostium preputiale，內褶 plica preputialis 的開口由包皮環 anulus preputialis 圍繞）；König & Liebich。",
+  "units": ["outer-layer-of-prepuce", "inner-layer-of-prepuce", "preputial-ring"],
+  "opts": [
+   "先穿過包皮口（外層的開口），再穿過包皮環（內層的開口）",
+   "先穿過包皮環（內層的開口），再穿過包皮口（外層的開口）",
+   "先穿過包皮環（外層的開口），再穿過包皮口（內層的開口）",
+   "先穿過包皮口（內層的開口），再穿過包皮環（外層的開口）"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_048",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.43 公馬勃起陰莖；提示：順著深色框的引線，看它末端落在伸出陰莖的哪個位置）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_glands",
+  "view": "erect",
+  "showImage": true,
+  "target": "preputial-ring",
+  "explain": "答案：(C) 包皮環（Preputial ring）。Male p.43 勃起圖由左（腹壁）到右（遠端）依序是：留在基部的包皮外層 → 展開後呈皺褶網紋、鋪在陰莖近段的包皮內層 → 一圈明顯隆起的包皮環 → 表面平滑的陰莖體 → 最前端的龜頭與龜頭窩、尿道突。深色框的引線落在那一圈隆起上。包皮環就是包皮內層（內褶）的游離緣：弛緩時它圍出內層的開口、位在包皮口內側（p.43 弛緩縱切圖），勃起時內層被拉平，包皮環就移到陰莖體上成為一圈隆起。其他選項：(A) 包皮內層是包皮環近側那段皺褶網紋；(B) 陰莖體是包皮環遠側、表面平滑的那一段；(D) 龜頭在最前端、呈膨大的帽狀。出處：Male p.43；Dyce, Sack & Wensing 馬的生殖器章（包皮環 anulus preputialis 圍繞內褶的開口，勃起時移到陰莖體上）；König & Liebich。",
+  "units": ["preputial-ring", "inner-layer-of-prepuce", "body-of-penis"],
+  "opts": [
+   "包皮內層（Inner layer of prepuce）",
+   "陰莖體（Body of penis）",
+   "包皮環（Preputial ring）",
+   "龜頭（Glans penis）"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_049",
+  "type": "mc",
+  "q": "講義 Male p.39 與 p.43 都標出公馬的 Double fold of prepuce（包皮雙層褶）。從功能解剖來看，公馬的包皮為什麼要多摺一層？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_glands",
+  "view": "erect",
+  "showImage": false,
+  "explain": "答案：(A)。公馬陰莖屬血管海綿體型（肌海綿體型，Musculocavernous type；分型名稱依 Dyce，講義 Male p.42 橫切面旁註 Contain large amount cavernous tissue），海綿腔多、沒有乙狀彎曲，勃起靠大量充血，長度與粗度都大幅增加（講義卡片 c_stallion_glands：長度和粗度倍增）。弛緩時整條陰莖縮在包皮內，所以包皮做成外、內兩層摺疊（Male p.43 弛緩縱切圖：外層開口為包皮口、內層開口為包皮環）；勃起時兩層依序展開（p.43 勃起圖），像伸縮套管一樣提供額外的被覆，陰莖才能伸長而不被包皮牽制。講義只在公馬（Male p.39、p.43）標出 Double fold of prepuce；教科書也指出這種多一層內褶（包皮褶 plica preputialis）的包皮是馬特有（Dyce）。其他選項分別是別種公畜的特徵：(B) 乙狀彎曲加上陰莖縮肌放鬆伸直，是纖維彈性型陰莖（公牛、公羊、公豬）的延長方式，公馬沒有乙狀彎曲；(C) 包皮背側的盲囊收集尿液與脫落上皮、產生費洛蒙，是公豬的包皮憩室（Preputial diverticulum）；(D) 交配鎖結是公犬龜頭球（Bulbus glandis）充血膨大造成的（Male p.58），與包皮無關。出處：Male p.39、p.42、p.43、p.58；Dyce, Sack & Wensing 馬的生殖器章。",
+  "units": ["double-fold-of-prepuce", "prepuce"],
+  "opts": [
+   "公馬陰莖屬血管海綿體型，勃起時長度與粗度都大幅增加；多出的一層摺疊在勃起時展開，提供足夠的被覆讓陰莖伸出",
+   "公馬陰莖平時要折成乙狀彎曲收在包皮內，兩層摺疊提供折彎的空間，勃起時靠陰莖縮肌放鬆拉直",
+   "兩層之間形成背側盲囊，收集尿液與脫落上皮，產生吸引母馬的費洛蒙",
+   "交配時兩層摺疊夾緊龜頭基部形成鎖結，延長射精時間"
+  ],
+  "ans": 0
+ },
+ {
+  "id": "q_ai_cl_050",
+  "type": "cloze",
+  "q": "講義 Male p.41 公馬副性腺背側觀中，左右輸精管壺腹之間的生殖褶內有一條中線的盲端小管，圖上標為 Müllerian duct remains；它是雄性胚胎中，中腎旁管（繆勒氏管）尾段退化後留下的殘跡。這個構造的英文（拉丁）名稱為 ______。（提示：2 個字，6＋10 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_stallion_glands",
+  "view": "dorsal",
+  "showImage": false,
+  "explain": "答案：Uterus masculinus（雄性子宮；講義 Male p.41 標為 Müllerian duct remains male uterus，寫 male uterus 也算對）。胚胎時兩性都同時有中腎管（Wolffian duct）與中腎旁管（Müllerian duct）。雄性的中腎管發育成副睪管、輸精管與儲精囊；中腎旁管大多退化，但尾段可殘留成位於左右輸精管（壺腹）之間生殖褶內的小盲管，就是雄性子宮。它相當於雌性由左右中腎旁管尾段融合而成的子宮與陰道前部，是盲端，不參與精液輸送：輸精管開口在骨盆部尿道起始段背壁的精阜（Male p.41 腹側觀標 Orifice of deferent duct）。易混淆：雌性留下的是中腎管殘跡，也就是 Gartner 氏管（Gartner's duct），與雄性子宮剛好是兩性互換的殘留。另外，人體解剖的前列腺小囊（prostatic utricle）也是中腎旁管殘跡，但它是開在尿道精阜上的小凹，位置在尿道內；本題問的是生殖褶內、夾在兩條壺腹之間的那條盲管，答 prostatic utricle 不算對。出處：Male p.41；明尼蘇達大學大動物解剖教材（生殖褶內可見中腎旁管殘跡 uterus masculinus）；cards c_stallion_glands（兩側輸精管之間常留有中腎旁管殘跡）；Dyce, Sack & Wensing 馬的生殖器章（uterus masculinus 位於輸精管之間的生殖褶）；McGeady 等 Veterinary Embryology。",
+  "units": ["uterus-masculinus", "ampulla-of-ductus-deferens"],
+  "clozeAns": "uterus masculinus",
+  "clozeAccept": ["uterus masculinus", "Uterus masculinus", "male uterus", "masculine uterus"]
+ }
+]

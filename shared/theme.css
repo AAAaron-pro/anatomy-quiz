@@ -1,0 +1,53 @@
+/* 整合站的單元主題：沿用圖譜 runtime 的紙本底色，只把強調色換成各單元的單元色（淺色／深色各一組，對紙白與深底都 ≥ 4.5:1） */
+:root[data-unit="bone"]{--teal:#875600}
+:root[data-unit="repro"]{--teal:#0a6a6a}
+:root[data-unit="avian"]{--teal:#4d6b1f}
+:root[data-unit="neuro"]{--teal:#4c4f9c}
+:root[data-unit="muscle"]{--teal:#b3132b}
+@media (prefers-color-scheme:dark){
+  :root[data-unit="bone"]:not([data-theme="light"]){--teal:#e3aa4c}
+  :root[data-unit="repro"]:not([data-theme="light"]){--teal:#52c4c0}
+  :root[data-unit="avian"]:not([data-theme="light"]){--teal:#a9c96a}
+  :root[data-unit="neuro"]:not([data-theme="light"]){--teal:#a3a6ea}
+  :root[data-unit="muscle"]:not([data-theme="light"]){--teal:#f2677c}
+}
+:root[data-unit="bone"][data-theme="dark"]{--teal:#e3aa4c}
+:root[data-unit="repro"][data-theme="dark"]{--teal:#52c4c0}
+:root[data-unit="avian"][data-theme="dark"]{--teal:#a9c96a}
+:root[data-unit="neuro"][data-theme="dark"]{--teal:#a3a6ea}
+:root[data-unit="muscle"][data-theme="dark"]{--teal:#f2677c}
+
+/* 和首頁同一個質感：單元色的柔光背景、浮起的面板、圓角與分頁選取用單元色 */
+:root{--r:16px;--f-display:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
+body{background:radial-gradient(70% 60% at 60% 35%,color-mix(in srgb,var(--teal) 11%,transparent),transparent 70%) fixed,var(--ground)}
+.panel{border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(16,24,23,.05),0 18px 40px -28px rgba(16,24,23,.35)}
+nav.pages a{border-radius:999px}
+nav.pages a[aria-current="page"]{color:#fff;background:var(--teal);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.pages a[aria-current="page"]{color:var(--ground)}}
+:root[data-theme="dark"] nav.pages a[aria-current="page"]{color:var(--ground)}
+.row[aria-current="true"]{background:var(--teal)}
+.thumb[aria-current="true"]{outline-color:var(--teal)}
+.btn{border-radius:999px}
+.btn:not(.ghost){background:var(--ink);border-color:var(--ink)}
+h1,h2,h3,.brand{font-family:var(--f-display)}
+
+/* 對照表（遮格自測） */
+.tb-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.tb{border-collapse:collapse;width:100%;font-size:14.5px}
+.tb th{position:sticky;top:0;background:var(--soft);text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tb td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb td:first-child{font-weight:600;white-space:nowrap}
+.tb-cell{min-width:44px;min-height:44px;width:100%;border:1.5px dashed var(--teal);border-radius:10px;background:color-mix(in srgb,var(--teal) 8%,transparent);color:var(--teal);font-weight:700}
+
+/* 頂列：回首頁的 NTUVM 小字標與一條單元色細線，讓五個單元一眼就知道在哪裡 */
+.top{border-bottom:3px solid var(--teal)}
+.hub-link{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;font:700 15px/1 "Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:.02em;color:var(--teal);text-decoration:none;white-space:nowrap}
+.hub-link b{font-weight:700;opacity:.75;margin-left:1px}
+.hub-link:hover{background:var(--soft)}
+.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;margin:0 4px}
+.sync-dot[data-s="ok"]{background:var(--ok)}
+.sync-dot[data-s="err"]{background:var(--carmine)}
+@media (hover:none) and (pointer:coarse){.kbd-only{display:none}}
+/* 直向平板／手機：看圖題的圖放在選項上面，被問的框不會被擠到畫面外 */
+@media (max-width:900px){.qgrid .qimg{order:-1}}
+.btn{white-space:nowrap}

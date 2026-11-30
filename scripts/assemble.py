@@ -1,0 +1,220 @@
+"""把各單元的圖譜資料組成整合站（輸出到 repo 根目錄）。
+
+來源（各自的管線產物，本腳本只讀）：
+  骨骼  ../骨骼v2/app/data.js        圖片相對於 ../骨骼v2/
+  生殖  ../生殖系統/app/data.js      圖片相對於 ../生殖系統/
+  禽類  ../禽類解剖/app/data.js      圖片相對於 ../禽類解剖/
+  神經  ../神經/v2/app/data.js       圖片相對於 ../神經/v2/
+輸出：<unit>/index.html、<unit>/data.js、<unit>/images/**.webp（講義圖不進 git，見 .gitignore）、shared/units.js
+
+用法：python scripts/assemble.py [--only bone,repro]
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT.parent
+UNITS = [
+    # id, 中文名, 拉丁名, 來源資料夾, 預設 store（舊資料沒有 meta 時用）
+    ("bone", "骨骼", "Osteologia", SRC / "骨骼v2", None),
+    ("repro", "生殖系統", "Organa genitalia", SRC / "生殖系統", {"db": "VetRepro_DB_v1", "ls": "VetRepro_v2", "lsV1": "VetRepro_Fallback_v1", "file": "vet-repro-v2"}),
+    ("avian", "禽類", "Anatomia avium", SRC / "禽類解剖", None),
+    ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v2", None),
+    ("muscle", "肌肉", "Myologia", None, None),
+]
+SIMPLIFIED = re.compile(r"[体阴输肾产发经类图错题练习医兽动鸟猪猫马鸡与这们说时后会对过还没进开关见问记边复颅]")
+
+TEMPLATE = """<!doctype html>
+<html lang="zh-Hant-TW" data-unit="{id}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="../runtime/app.css">
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="hub-link" href="../#unit-{id}" aria-label="回到首頁">NTU<b>VM</b></a>
+    <button class="icon-btn" id="railBtn" aria-label="開啟目錄">☰</button>
+    <a class="brand" href="#home">{title}</a>
+    <nav class="pages" aria-label="頁面">
+      <a href="#home" data-p="home">總覽</a>
+      <a href="#atlas" data-p="atlas">圖譜</a>
+      <a href="#unit" data-p="unit">單元</a>
+      <a href="#map" data-p="map">關聯圖</a>
+      {quiz_link}
+      <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
+      <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
+    </nav>
+    <span class="spacer"></span>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="搜尋構造（中／英）" autocomplete="off" aria-label="搜尋構造">
+      <ul id="qlist" hidden></ul>
+    </div>
+    <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
+    <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
+  </header>
+  <div class="page" id="main">
+    <aside class="panel rail" id="rail" aria-label="目錄"></aside>
+    <section class="panel stage" id="stage" aria-label="講義圖版"></section>
+    <aside class="panel inspector" id="ins" aria-label="單元內容" aria-live="polite"></aside>
+    <section class="panel work" id="work" hidden></section>
+  </div>
+</div>
+<dialog id="zoom" class="zoom" aria-label="放大檢視"><div class="zbar"><button class="icon-btn" data-z="out" aria-label="縮小">−</button><button class="icon-btn" data-z="in" aria-label="放大">＋</button><button class="btn ghost" data-z="fit">重設</button><span class="zhint kbd-only">滾輪縮放、拖曳移動、雙擊放大，Esc 關閉</span><form method="dialog"><button class="icon-btn" aria-label="關閉">✕</button></form></div><div id="zoomStage" class="zstage"><div id="zoomBox" class="qimg"></div></div></dialog>
+<dialog id="settings"></dialog>
+<noscript>這個學習系統需要啟用 JavaScript。</noscript>
+<script src="data.js"></script>
+<script src="../shared/fixes.js"></script>
+<script src="../runtime/migrate.js"></script>
+<script src="../shared/merge.js"></script>
+<script src="../shared/plan.js"></script>
+<script src="../shared/release.js"></script>
+<script src="../runtime/app.js"></script>
+<script type="module" src="../shared/sync.js"></script>
+</body>
+</html>
+"""
+
+
+def load_data(p: Path) -> dict:
+    s = p.read_text(encoding="utf-8").strip()
+    s = s[s.index("{"): s.rindex("}") + 1]
+    return json.loads(s)
+
+
+def to_webp(src: Path, dst: Path) -> None:
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src)
+    im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+    if im.width > 1600:
+        im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+    im.save(dst, "WEBP", quality=82, method=5)
+
+
+def apply_fixes(uid: str, d: dict) -> None:
+    """套用 scripts/content_fixes.json：只在指定單元／題目的 JSON 裡找原文並取代；找不到就報錯。"""
+    p = ROOT / "scripts" / "content_fixes.json"
+    if not p.exists():
+        return
+    fixes = json.loads(p.read_text(encoding="utf-8")).get(uid, [])
+    quiz = {q["id"]: i for i, q in enumerate(d["quiz"])}
+    for key, find, repl in fixes:
+        if key in d["units"]:
+            get, put = (lambda k=key: d["units"][k]), (lambda v, k=key: d["units"].__setitem__(k, v))
+        elif key in quiz:
+            get, put = (lambda i=quiz[key]: d["quiz"][i]), (lambda v, i=quiz[key]: d["quiz"].__setitem__(i, v))
+        else:
+            raise AssertionError(f"[{uid}] 修正層找不到 {key}")
+        text = json.dumps(get(), ensure_ascii=False, separators=(",", ":"))
+        assert find in text, f"[{uid}] 修正層：{key} 裡找不到「{find}」"
+        put(json.loads(text.replace(find, repl)))
+
+
+def apply_mark_fixes(uid: str, d: dict) -> None:
+    """套用 scripts/mark_fixes.json：拿掉 OCR 雜訊誤配的標籤框。每項 {fig, view, u, box}，box 要和資料一致（四捨五入到 0.1）；圖不存在就報錯，框已不在就印出略過。"""
+    p = ROOT / "scripts" / "mark_fixes.json"
+    if not p.exists():
+        return
+    for fx in json.loads(p.read_text(encoding="utf-8")).get(uid, []):
+        v = next((v for v in d["figs"].get(fx["fig"], {}).get("views", []) if v["id"] == fx["view"]), None)
+        assert v, f"[{uid}] 標記修正層找不到圖 {fx['fig']}/{fx['view']}"
+        hit = [m for m in v["marks"] if m["u"] == fx["u"] and [round(x, 1) for x in m["box"]] == [round(x, 1) for x in fx["box"]]]
+        if not hit:  # 來源資料已經拿掉（例如生殖系統 build_app 的 mark_fixes）就不用再處理，但要讓人看得到
+            print(f"[{uid}] 標記修正層：{fx['fig']}/{fx['view']} {fx['u']} 已不在資料裡，略過")
+        v["marks"] = [m for m in v["marks"] if m not in hit]
+
+
+def study_total(d: dict) -> int:
+    return sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
+
+
+def build_unit(uid, zh, latin, src: Path, store) -> dict:
+    data_p = src / "app" / "data.js"
+    if not data_p.exists():
+        print(f"[{uid}] 略過：找不到 {data_p}")
+        return {"id": uid, "name": zh, "latin": latin, "ready": False}
+    d = load_data(data_p)
+    meta = d.setdefault("meta", {})
+    if store and not meta.get("store"):
+        meta["store"] = store
+    meta.update({"module": uid, "imgBase": "./"})
+    if uid == "bone":  # 骨骼跑台考是「實物上標一處、寫名稱」：開指認頁（填空／選擇、整張圖順逆時針巡覽）
+        meta["spot"] = True
+    apply_fixes(uid, d)
+    apply_mark_fixes(uid, d)
+    extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []
+    extra = [f for f in extra if f.with_name(f.stem + ".review.md").exists()]  # 只收已經過獨立審查的輪次
+    for f in extra:  # 人工補題（每輪一個檔，q_ai_cl_* 附加在原題庫後面；格式檢查在 tests/quiz_extra.test.mjs）
+        d["quiz"] += json.loads(f.read_text(encoding="utf-8"))
+    ids = [q["id"] for q in d["quiz"]]
+    assert len(ids) == len(set(ids)), f"[{uid}] 題目 id 重複"
+    if meta.get("spot"):
+        d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
+    meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
+    if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
+        meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")
+    out = ROOT / uid
+    missing = 0
+    for fig in d["figs"].values():
+        for v in fig["views"]:
+            img = v["img"]
+            s = src / img
+            if not s.exists():
+                missing += 1
+                continue
+            rel = Path(img).with_suffix(".webp")
+            to_webp(s, out / rel)
+            v["img"] = rel.as_posix()
+    text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    bad = SIMPLIFIED.findall(text)
+    assert not bad, f"[{uid}] 資料含簡體字：{sorted(set(bad))[:10]}"
+    assert missing == 0, f"[{uid}] 有 {missing} 張圖片找不到"
+    (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
+    link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
+    quiz_link = '<a href="#spot" data-p="spot">測驗</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">測驗</a>'
+    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link), encoding="utf-8")
+    total = study_total(d)
+    print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
+    return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "title": meta["title"]}
+
+
+def main() -> None:
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
+    reg_p = ROOT / "shared" / "units.js"
+    prev = {}
+    if reg_p.exists():
+        prev = {u["id"]: u for u in json.loads(reg_p.read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))}
+    reg = []
+    for uid, zh, latin, src, store in UNITS:
+        if src is None:
+            reg.append({"id": uid, "name": zh, "latin": latin, "ready": False})
+        elif only and uid not in only and uid in prev:
+            reg.append(prev[uid])
+        else:
+            reg.append(build_unit(uid, zh, latin, src, store))
+    reg_p.write_text("window.HUB_UNITS = " + json.dumps(reg, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    print("已寫入", reg_p)
+    # 講義圖加密檔（公開 repo 只放這個）；沒有金鑰的電腦略過，不影響本機預覽
+    if (ROOT.parent / "_private_backups" / "hub_image_key.txt").exists():
+        import subprocess
+        subprocess.run(["node", str(ROOT / "scripts" / "encrypt_images.mjs")], check=True)
+    else:
+        print("沒有講義圖金鑰（../_private_backups/hub_image_key.txt），略過 images.enc 更新")
+
+
+if __name__ == "__main__":
+    main()

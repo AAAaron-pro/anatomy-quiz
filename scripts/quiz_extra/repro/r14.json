@@ -1,0 +1,255 @@
+[
+  {
+    "id": "q_ai_cl_131",
+    "type": "cloze",
+    "q": "講義 Female p.10（卵巢與濾泡發育示意圖）右下角，有一顆剛離開卵巢的卵母細胞（標為 Ovulated oocyte）。圍在它外面那一圈細胞、標籤寫在它正下方的構造，英文名稱為 ______。（提示：2 個英文字，共 13 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "答案：corona radiata（輻射冠）。講義 p.10 右下角，Ovulated oocyte 的標籤在右側，Corona radiata 的標籤在正下方，引線指向卵母細胞外圍那一圈放射狀排列的細胞。輻射冠是卵丘（cumulus oophorus）最內層、緊貼透明帶外面的顆粒細胞，排卵時跟著卵母細胞一起離開濾泡；它來自顆粒細胞，不是濾泡膜（theca）細胞。受精時，精子要先穿過這層細胞，才碰得到透明帶。易混淆：(1) 透明帶（zona pellucida）是緊貼卵母細胞的無細胞醣蛋白層，在輻射冠的內側；(2) 卵丘（cumulus oophorus）是排卵前濾泡裡托住卵母細胞的那團顆粒細胞，輻射冠只是它最內層。出處：Female p.10；Dellmann's Textbook of Veterinary Histology（卵巢章）。",
+    "units": [
+      "corona-radiata",
+      "ovulated-oocyte"
+    ],
+    "clozeAns": "corona radiata",
+    "clozeAccept": [
+      "corona radiata",
+      "the corona radiata",
+      "coronaradiata"
+    ]
+  },
+  {
+    "id": "q_ai_cl_132",
+    "type": "mc",
+    "q": "多數家畜排卵時，從濾泡排出的卵母細胞，核期停在減數分裂的哪一階段？又有哪一種家畜是公認的例外？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "正解 C。多數家畜（牛、羊、豬、貓等）在排卵前的 LH 高峰後恢復減數分裂、完成第一次分裂並排出第一極體，排卵時是停在第二次減數分裂中期（MII）的次級卵母細胞，要等精子進入才完成第二次分裂。母犬（和狐）是例外：排出的是還沒完成第一次減數分裂的初級卵母細胞（生發泡期），要在輸卵管內再成熟約 2–3 天才能受精。A 錯：卵母細胞要到受精時才完成第二次減數分裂，排卵時還不是卵細胞；而且母豬排卵時也是 MII，不算例外。B 錯：停在第一次減數分裂前期是母犬排卵時的狀態，不是多數家畜；母牛排卵時是 MII，也談不上例外。D 錯：多數家畜是 MII 沒錯，但母貓（誘發排卵）排出的也是 MII 的次級卵母細胞，例外的是母犬。出處：Hafez & Hafez, Reproduction in Farm Animals 7th ed.（卵子發生、排卵章）；Concannon, Theriogenology 犬排卵生理相關文獻；本單元內容。",
+    "units": [
+      "ovulated-oocyte",
+      "oocyte"
+    ],
+    "opts": [
+      "已完成兩次減數分裂、成為單倍體卵細胞；母豬例外，排出時停在第二次減數分裂中期",
+      "第一次減數分裂前期；母牛例外，排出時已到第二次減數分裂中期",
+      "第二次減數分裂中期（MII）；母犬例外，排出的是尚未完成第一次減數分裂的初級卵母細胞",
+      "第二次減數分裂中期（MII）；母貓例外，排出的是尚未完成第一次減數分裂的初級卵母細胞"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_133",
+    "type": "mc",
+    "q": "講義 Female p.9 寫到，卵巢的內分泌功能由濾泡壁上的幾群細胞與間質腺（interstitial gland）負責。就成熟濾泡合成雌二醇（estradiol）來說，下列哪一種分工正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "正解 B。這是「雙細胞、雙促性腺激素」模式：濾泡膜內層（theca interna）細胞有 LH 受體，受 LH 刺激把膽固醇做成雄性素（androstenedione）；雄性素擴散進顆粒細胞，顆粒細胞在 FSH 誘導下表現芳香化酶，把雄性素轉成雌二醇。芳香化酶在顆粒細胞，不在濾泡膜。A 錯：把兩群細胞的角色顛倒了，製造雄性素的是濾泡膜內層，帶芳香化酶的是顆粒細胞。C 錯：濾泡膜外層（theca externa）是較緻密的結締組織，主要是支持，不負責合成類固醇。D 錯：濾泡膜內層受的是 LH 而不是 FSH 刺激，而且它缺芳香化酶，不能直接做出雌二醇；顆粒細胞除了分泌濾泡液，也是芳香化的地方。講義 p.9 把 theca interna 與 granulosa 並列為卵巢的內分泌細胞，正是因為兩者要合作才做得出雌二醇。出處：Female p.9；Hafez & Hafez, Reproduction in Farm Animals 7th ed.（卵巢類固醇生成）；Senger, Pathways to Pregnancy and Parturition（濾泡期章）。",
+    "units": [
+      "theca-folliculi",
+      "granulosa-cells"
+    ],
+    "opts": [
+      "顆粒細胞受 LH 刺激製造雄性素，再交給濾泡膜內層細胞，由它的芳香化酶轉成雌二醇",
+      "濾泡膜內層細胞受 LH 刺激製造雄性素，擴散到顆粒細胞後，由 FSH 誘導的芳香化酶轉成雌二醇",
+      "濾泡膜外層細胞受 FSH 刺激，獨自由膽固醇一路合成雌二醇",
+      "濾泡膜內層細胞受 FSH 刺激直接合成雌二醇，顆粒細胞只負責分泌濾泡液"
+    ],
+    "ans": 1
+  },
+  {
+    "id": "q_ai_cl_134",
+    "type": "mc",
+    "q": "講義 Female p.10 圖的左側，從卵巢一端伸出一條索狀構造，標為 Ovarian ligament（卵巢固有韌帶）。依講義 p.34 的母畜生殖道韌帶清單，這條韌帶把卵巢連到哪裡？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "正解 D。講義 p.34：Proper/ovarian ligament 連接 ovary and the termination of oviduct，也就是卵巢與輸卵管末端（輸卵管接上子宮角的地方）；p.35 母貓圖也寫 Proper lig.: ovary to the termination of oviduct。教科書通常寫成「卵巢的子宮端連到子宮角頭端」，指的是同一個位置。A 錯：連到兩側骨盆（腹腔）側壁的是子宮闊韌帶（broad ligament），講義 p.34 說它從骨盆側壁延伸、包住卵巢、輸卵管與子宮。B 錯：連到橫膈的是卵巢懸韌帶（suspensory ligament），講義 p.34 寫 ovary and diaphragm。C 錯：從輸卵管末端連到腹膜鞘突底部的是子宮圓韌帶（round ligament），講義 p.34 說它是胚胎引帶的殘留。比較：既有題 q_ai_cl_043 問哪些韌帶屬引帶殘留，q_gen_6 問 OHE 時撥斷哪一條韌帶；本題問卵巢固有韌帶的兩端。出處：Female p.10、p.34、p.35。",
+    "units": [
+      "proper-ligament-of-ovary",
+      "suspensory-ligament-of-ovary",
+      "round-ligament-of-uterus"
+    ],
+    "opts": [
+      "兩側的骨盆（腹腔）側壁",
+      "橫膈（diaphragm）",
+      "腹膜鞘突的底部（fundus of the vaginal process）",
+      "輸卵管的末端（輸卵管接上子宮角的地方）"
+    ],
+    "ans": 3
+  },
+  {
+    "id": "q_ai_cl_135",
+    "type": "mc",
+    "q": "看圖指認：圖中深色框是哪一個構造？（講義 Female p.10 卵巢與濾泡發育示意圖；提示：順著深色框的引線，看它指到圖右側那個大濾泡裡、卵母細胞周圍的哪一層）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": true,
+    "target": "zona-pellucida",
+    "explain": "正解 A。講義 p.10 右側的大濾泡（Vesicular follicle）旁，由上往下依序標了 Antrum、Oocyte、Zona pellucida、Theca folliculi。深色框是 Zona pellucida（透明帶）的標籤，引線指到卵母細胞外緣緊貼著的那一圈淡色薄層。透明帶是無細胞的醣蛋白層，夾在卵母細胞的細胞膜和外圍的顆粒細胞之間；受精時精子要和它結合、穿過它，受精後它會硬化，阻止其他精子進入。B 錯：Oocyte 的標籤在深色框正上方，引線指到的是卵母細胞本身（中央那顆細胞）。C 錯：Theca folliculi 的標籤在深色框下方，引線指到大濾泡的外圍，也就是包在顆粒層外面的那層。D 錯：Granulosa cells 的標籤在圖上方，指的是中間一顆生長中濾泡裡、圍著卵母細胞的多層細胞，不在右側大濾泡這組標籤裡。出處：Female p.10；Dellmann's Textbook of Veterinary Histology（卵巢章）。",
+    "units": [
+      "zona-pellucida",
+      "oocyte"
+    ],
+    "opts": [
+      "透明帶（Zona pellucida）",
+      "卵母細胞（Oocyte）",
+      "濾泡膜（Theca folliculi）",
+      "顆粒細胞（Granulosa cells）"
+    ],
+    "ans": 0
+  },
+  {
+    "id": "q_ai_cl_136",
+    "type": "mc",
+    "q": "卵母細胞在濾泡內會長時間停在減數分裂的某一期不往下走。這種停滯靠的是周圍那層濾泡細胞伸出突起、貼到卵母細胞表面，把 cGMP、cAMP 等小分子直接送進卵母細胞的細胞質；排卵前 LH 高峰之後這些連結斷開，減數分裂才恢復。負責這種細胞之間小分子傳遞的是哪一種細胞連結？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "正解 C。顆粒細胞的突起穿過透明帶，和卵母細胞的細胞膜之間形成間隙連結（gap junction）；間隙連結由連接子（connexin，卵巢主要是 Cx37、Cx43）組成通道，讓 cAMP、cGMP、胺基酸、核苷酸等小分子在兩個細胞的細胞質間直接流通。卵母細胞內 cAMP 維持高濃度，減數分裂就停在第一次分裂前期；LH 高峰後，顆粒細胞的間隙連結關閉、cGMP 供應下降，卵母細胞的 cAMP 降低，減數分裂恢復。A 錯：緊密連結（tight junction）的功能是封住細胞間隙、阻擋物質由細胞之間通過，不提供細胞質之間的通道。B 錯：橋粒（desmosome）是靠中間絲固定的點狀黏著，負責機械性連結，不傳遞小分子。D 錯：黏著小帶（zonula adherens）和肌動蛋白絲相連，也是機械性黏著，不傳遞訊號分子。出處：Junqueira's Basic Histology（細胞連結；卵巢章）；Hafez & Hafez, Reproduction in Farm Animals 7th ed.（卵母細胞成熟）。",
+    "units": [
+      "oocyte",
+      "granulosa-cells"
+    ],
+    "opts": [
+      "緊密連結（tight junction）",
+      "橋粒（desmosome）",
+      "間隙連結（gap junction）",
+      "黏著小帶（zonula adherens）"
+    ],
+    "ans": 2
+  },
+  {
+    "id": "q_ai_cl_137",
+    "type": "mc",
+    "q": "講義 Female p.10 圖右側紅框的那個大濾泡，裡面佔了大部分體積、標籤引線指在濾泡上半部的那個空間，下列哪一項描述正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "正解 A。這個空間是濾泡腔（antrum）。濾泡長大時，顆粒細胞之間先出現許多小液腔，再逐漸融合成一個大腔，腔內是濾泡液（由顆粒細胞分泌，加上從濾泡膜微血管滲出的血漿成分）；卵母細胞被擠到一側，坐在一團顆粒細胞上。超音波上，濾泡腔是無回聲的黑色圓區，常用它的直徑判斷濾泡大小。B 錯：卵母細胞細胞質內沒有這種大液泡；圖上卵母細胞只是濾泡一側的一顆小圓細胞。C 錯：卵母細胞細胞膜與外圍醣蛋白層之間的狹窄空隙是卵周隙（perivitelline space），非常窄，不會佔濾泡大部分體積。D 錯：排卵後濾泡塌陷、腔內積血形成的是出血體（corpus hemorrhagicum，講義 p.9），那是排卵之後的構造，不是排卵前濾泡裡的空間。比較：既有填空題 q_ai_gen_ovary_follicles_cl_cloze 問這個空間的英文名稱，本題問它怎麼形成、和其他空間怎麼區分。出處：Female p.9、p.10；Dellmann's Textbook of Veterinary Histology（卵巢章）。",
+    "units": [
+      "antrum",
+      "vesicular-graafian-follicle"
+    ],
+    "opts": [
+      "由顆粒細胞之間的許多小液腔逐漸融合成的大腔，裡面是濾泡液",
+      "卵母細胞細胞質內的一個大型液泡",
+      "卵母細胞細胞膜與外圍醣蛋白層之間的狹窄空隙",
+      "排卵後濾泡塌陷、被血塊填滿所形成的腔"
+    ],
+    "ans": 0
+  },
+  {
+    "id": "q_ai_cl_138",
+    "type": "cloze",
+    "q": "講義 Female p.10 圖最左側的紅框，引線分叉指到卵巢左緣、皮質最外圍、Ovarian ligament 標籤上方那幾顆最小的濾泡。這一類濾泡的英文名稱為 ______ follicles。（提示：空格是 1 個英文字，10 個字母）",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "答案：primordial（primordial follicles，原始濾泡）。講義 p.10 最左側紅框標的是 Primordial follicles，引線分叉指到卵巢左緣皮質最外圍的小濾泡；講義用紅框標出的濾泡發育階段依序是 Primordial → Primary → Secondary → Vesicular (Graafian)。原始濾泡是一顆停在第一次減數分裂前期的初級卵母細胞，外面只包一層扁平的濾泡細胞；家畜出生時原始濾泡的數量就已固定，之後只會被募集或閉鎖，不再新生。易混淆：(1) 不要寫成 primary（初級濾泡），初級濾泡的顆粒細胞已變成立方形，在講義圖上是上方紅框那幾顆較大的；(2) 不要和 primordial germ cell（原始生殖細胞）混淆，後者是胚胎期遷入生殖嵴、之後分化成卵原細胞的細胞。出處：Female p.10；Dellmann's Textbook of Veterinary Histology（卵巢章）。",
+    "units": [
+      "primordial-follicles",
+      "primary-follicles"
+    ],
+    "clozeAns": "primordial",
+    "clozeAccept": [
+      "primordial",
+      "primordial follicles",
+      "primordial follicle",
+      "primordial ovarian follicles"
+    ]
+  },
+  {
+    "id": "q_ai_cl_139",
+    "type": "sa",
+    "q": "講義 Female p.8 把卵巢最外面那一層標為 Germinal epithelium，p.7 的卵巢構造清單第一項則寫 Superficial epithelium，p.13 的示意圖寫 Surface germinal epithelium。請說明：(1) 為什麼「germinal」這個名稱容易讓人誤會（這層細胞實際來自哪裡、和卵母細胞有沒有關係）；(2) 它在卵巢與卵巢繫膜相接的地方和什麼構造連續；(3) 依講義 p.13，母馬卵巢上這層上皮的分布和人的卵巢有什麼不同。",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "⚡ 精簡版：名稱是舊說法，這層是改變過的腹膜間皮，不產生卵母細胞；在卵巢門和卵巢繫膜的間皮（mesothelium）連續；母馬只在排卵窩有這層上皮，其餘表面是腹膜漿膜。\n\n完整解析：(1) 早年認為卵子由卵巢表面上皮產生，所以叫「生殖上皮」；後來知道卵原細胞來自胚胎期由卵黃囊壁遷入生殖嵴的原始生殖細胞，表面上皮本身是體腔上皮（腹膜間皮）特化而來的單層扁平到立方上皮，不產生卵母細胞，所以講義 p.7 也用較中性的 Superficial epithelium。它的位置在白膜（tunica albuginea）外面，是卵巢最外層（講義 p.8）。(2) 卵巢靠卵巢繫膜（mesovarium）懸吊，表面上皮在卵巢門（hilus）處和卵巢繫膜的腹膜間皮相連；講義 p.13 兩個示意圖都在卵巢門那一端標了 Mesothelium。(3) 講義 p.13 的 Mare Ovary：皮質翻到卵巢內部，Surface germinal epithelium 的引線只指到卵巢凹面的排卵窩（ovulation fossa），卵巢其他表面是腹膜漿膜；人的卵巢則是整個表面都覆著這層上皮。這也是母馬只能從排卵窩排卵的原因之一（排卵窩的完整說明見既有題 q_sa3）。出處：Female p.7、p.8、p.13；Dyce, Sack & Wensing, Textbook of Veterinary Anatomy（母馬卵巢）；Dellmann's Textbook of Veterinary Histology（卵巢表面上皮）。",
+    "units": [
+      "germinal-epithelium",
+      "mesovarium"
+    ],
+    "keyConcepts": [
+      "來源是體腔上皮／腹膜間皮（modified mesothelium），不產生卵母細胞（卵原細胞來自遷入的原始生殖細胞）",
+      "在卵巢門（hilus）與卵巢繫膜（mesovarium）的腹膜間皮連續",
+      "母馬只侷限在排卵窩（ovulation fossa），其餘卵巢表面是腹膜漿膜；人則覆蓋整個表面"
+    ]
+  },
+  {
+    "id": "q_ai_cl_140",
+    "type": "mc",
+    "q": "講義 Female p.10 圖右側紅框的那個成熟濾泡，從卵巢基質往濾泡腔的方向（由外往內）看，濾泡壁各層的排列順序為何？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "正解 D。成熟（囊狀）濾泡的壁由外往內是：濾泡膜外層（theca externa，較緻密的結締組織，和卵巢基質相連）→ 濾泡膜內層（theca interna，富含微血管與分泌類固醇的細胞）→ 基底膜（basal lamina）→ 顆粒層（membrana granulosa），再往內才是濾泡腔。基底膜把有血管的濾泡膜和沒有血管的顆粒層分開，所以顆粒層的養分要靠濾泡膜內層的微血管擴散供應。講義 p.10 圖上只寫 Theca folliculi 一個標籤，指在顆粒層外圍；p.9 則點名 theca interna 為內分泌細胞。A 錯：內、外兩層濾泡膜的位置顛倒了。B 錯：這是由內往外的順序，和題目要的方向相反。C 錯：基底膜位在濾泡膜內層與顆粒層之間，不在兩層濾泡膜之間。出處：Female p.9、p.10；Dellmann's Textbook of Veterinary Histology（卵巢章）。",
+    "units": [
+      "vesicular-graafian-follicle",
+      "theca-folliculi",
+      "granulosa-cells"
+    ],
+    "opts": [
+      "濾泡膜內層 → 濾泡膜外層 → 基底膜 → 顆粒層",
+      "顆粒層 → 基底膜 → 濾泡膜內層 → 濾泡膜外層",
+      "濾泡膜外層 → 基底膜 → 濾泡膜內層 → 顆粒層",
+      "濾泡膜外層 → 濾泡膜內層 → 基底膜 → 顆粒層"
+    ],
+    "ans": 3
+  },
+  {
+    "id": "q_ai_cl_202",
+    "type": "mc",
+    "q": "講義 Female p.10 用紅框標出的濾泡發育最後一個階段（排卵前的成熟濾泡），在不同家畜的大小差很多；臨床上常用直腸觸診或超音波量它的直徑，來判斷配種時機。依母馬、母牛、母豬排卵前成熟濾泡的直徑由大到小排列，下列何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "explain": "正解 B。排卵前的囊狀（格拉夫氏）濾泡：母馬最大，直徑約 4–5 cm，一次通常只排 1 個；母牛約 1.5–2 cm，也是單排卵；母豬一次有十多個濾泡同時成熟，每個不到約 1 cm，所以卵巢外觀像一串葡萄（既有題 q_ai_sow_whole_tract_cloze）。濾泡大小主要取決於濾泡腔裡的濾泡液量，所以超音波上看到的無回聲黑色圓區直徑，就是判斷濾泡成熟度與排卵時機的依據（母牛約 1.5 cm、母馬約 3.5 cm 以上就接近排卵）。A 錯：母豬是多排卵動物，單個濾泡反而最小，排序整個顛倒。C 錯：母馬的濾泡比母牛大得多，母馬才是家畜中最大的。D 錯：三者差距達數倍，不是差不多大。比較：既有題 q_ai_cl_201 比較濾泡與黃體的外觀，q_ai_cl_128 問濾泡發育順序；本題比較成熟濾泡的物種大小。出處：Female p.10；Hafez & Hafez, Reproduction in Farm Animals 7th ed.（各物種卵巢特徵表）；Senger, Pathways to Pregnancy and Parturition（濾泡期章）。",
+    "units": [
+      "vesicular-graafian-follicle",
+      "antrum"
+    ],
+    "opts": [
+      "母豬 > 母牛 > 母馬（母豬濾泡數多，單個也最大）",
+      "母馬（約 4–5 cm）> 母牛（約 1.5–2 cm）> 母豬（約 1 cm 以下）",
+      "母牛（約 4–5 cm）> 母馬（約 1.5–2 cm）> 母豬（約 1 cm 以下）",
+      "三者差不多，都約 1.5–2 cm"
+    ],
+    "ans": 1
+  }
+]

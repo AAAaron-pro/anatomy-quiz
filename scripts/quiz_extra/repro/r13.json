@@ -1,0 +1,211 @@
+[
+  {
+    "id": "q_ai_cl_121",
+    "type": "mc",
+    "q": "講義 Male p.74 左圖（公犬會陰淺層肌肉尾面觀，Evans 書 Fig. 4-47A）中，肛門被鉤子拉向一側，標籤指向環繞肛門那一圈肌肉。關於這條肌肉，下列敘述何者正確？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_pelv_musc_p74",
+    "showImage": false,
+    "opts": [
+      "屬平滑肌，是肛門管環形肌層的增厚，不能隨意控制",
+      "屬橫紋肌，可隨意收縮；它的深面另有一層平滑肌括約肌，兩者一起圍住肛門管",
+      "屬平滑肌，由直腸縱行肌層延續而來，往尾側附著在尾椎腹面",
+      "屬橫紋肌，起自坐骨棘、止於尾椎橫突，和內側的另一對肌肉一起構成骨盆膈"
+    ],
+    "ans": 1,
+    "explain": "正解 B。講義 p.74 左圖這圈肌肉標為 External anal sphincter（外肛門括約肌）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.189：肛門管外圍同時有平滑肌的內括約肌與橫紋肌的外括約肌；外括約肌由陰部神經的直腸後神經（caudal rectal nerve）支配，所以可以隨意收縮。A 錯：「環形平滑肌層增厚、不隨意」是內肛門括約肌（internal anal sphincter），Guide p.189 說它不如外括約肌明顯，p.74 圖上也沒有標出。C 錯：直腸縱行平滑肌往尾側延續到尾椎腹面的是直尾肌（Rectococcygeus，p.74 圖最上方正中那條）。D 錯：起自坐骨棘、止於第 2–4 尾椎橫突、和提肛肌一起構成骨盆膈的是尾肌（Coccygeus，Guide p.182）。補充：陰莖縮肌在肛門附近和外肛門括約肌交換肌纖維（Guide p.193）。出處：Male p.74；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.182、p.189、p.193。",
+    "units": ["external-anal-sphincter", "rectococcygeus-muscle", "coccygeus-muscle"]
+  },
+  {
+    "id": "q_ai_cl_122",
+    "type": "cloze",
+    "q": "講義 Male p.74 左圖（公犬會陰淺層肌肉尾面觀）中，標為 Coccygeus（尾肌）的肌肉內側，還有一對肌肉，兩者左右合起來構成骨盆膈（pelvic diaphragm）。這對位在尾肌內側的肌肉，英文名稱是 ______（兩個單字）。",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_pelv_musc_p74",
+    "showImage": false,
+    "clozeAns": "Levator ani",
+    "clozeAccept": ["Levator ani", "levator ani muscle", "M. levator ani", "musculus levator ani", "提肛肌"],
+    "explain": "答案：Levator ani（提肛肌）。講義 p.74 左圖由外往內依序標出 Coccygeus 與 Levator ani，右圖背切面也可看到兩者。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.182：提肛肌位在尾肌內側，是寬而薄的肌肉，起自髂骨體內側緣、恥骨背面與骨盆聯合，蓋住閉孔內肌頭側部，往尾側在尾肌之後露出，止於第 3–7 尾椎；尾肌在它外側，較短較厚，起自坐骨棘、止於第 2–4 尾椎橫突。左右兩側的提肛肌與尾肌合起來構成骨盆膈。易混淆：直尾肌（Rectococcygeus）是直腸縱行平滑肌的延續，不屬於骨盆膈。出處：Male p.74；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.182、p.189。",
+    "units": ["levator-ani-muscle", "coccygeus-muscle"]
+  },
+  {
+    "id": "q_ai_cl_123",
+    "type": "mc",
+    "q": "看圖指認：講義 Male p.74（公犬會陰淺層肌肉尾面觀與骨盆腔背切面）中，深色框標示的是哪一條肌肉？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_pelv_musc_p74",
+    "showImage": true,
+    "target": "coccygeus-muscle",
+    "opts": [
+      "提肛肌（Levator ani）",
+      "直尾肌（Rectococcygeus）",
+      "閉孔內肌（Internal obturator）",
+      "尾肌（Coccygeus）"
+    ],
+    "ans": 3,
+    "explain": "正解 D。深色框蓋住的是 Coccygeus（尾肌）的標籤；左圖引線指向尾根兩側最外側的肌肉，右圖背切面的引線指向骨盆腔兩側外緣。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.182：尾肌位在提肛肌外側，較短較厚，起自坐骨棘，止於第 2–4 尾椎橫突，和提肛肌一起構成骨盆膈。A 錯：提肛肌（Levator ani）的標籤在 Coccygeus 正下方，位在尾肌內側、往尾側在尾肌之後露出。B 錯：直尾肌（Rectococcygeus）標在圖最上方，是正中線上從直腸往尾巴走的細長肌肉。C 錯：閉孔內肌（Internal obturator）在更下方，位在坐骨結節頭側、骨盆底兩側。出處：Male p.74；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.182、Fig. 4-47。",
+    "units": ["coccygeus-muscle", "levator-ani-muscle", "rectococcygeus-muscle"]
+  },
+  {
+    "id": "q_ai_cl_124",
+    "type": "mc",
+    "q": "講義 Male p.74 左圖（公犬會陰淺層肌肉尾面觀）最上方、位於正中線、夾在左右兩側尾肌之間的那條細長肌肉，下列何者正確描述它？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_dog_pelvic_penile_vasculature_muscles",
+    "view": "dog_pelv_musc_p74",
+    "showImage": false,
+    "opts": [
+      "由直腸背面的縱行平滑肌往尾側延續而成，止於尾椎腹面；不屬於骨盆膈",
+      "平滑肌與橫紋肌混合的細長肌束，起自薦骨或前兩節尾椎腹面，在肛門附近和外括約肌交換肌纖維後，沿陰莖腹面走到龜頭",
+      "橫紋肌，起自髂骨體內側緣與恥骨背面，止於第 3–7 尾椎，構成骨盆膈的內側部分",
+      "肛門管環形平滑肌的增厚，圍住肛門管，比外括約肌不明顯"
+    ],
+    "ans": 0,
+    "explain": "正解 A。這條肌肉標為 Rectococcygeus（直尾肌）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.189：直尾肌把直腸的縱行平滑肌延續到尾巴腹面；它起自括約肌頭側的直腸背面，往尾側止於尾椎。它是平滑肌，和骨盆膈（提肛肌＋尾肌）是不同的構造。B 錯：這是陰莖縮肌（Retractor penis）的肌型與起止（Guide p.193：平滑肌與橫紋肌纖維混合），p.74 左圖標在下方陰莖腹面正中。C 錯：這是提肛肌（Levator ani，Guide p.182）。D 錯：這是內肛門括約肌（internal anal sphincter，Guide p.189）。出處：Male p.74；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.182、p.189、p.193。",
+    "units": ["rectococcygeus-muscle", "levator-ani-muscle", "external-anal-sphincter"]
+  },
+  {
+    "id": "q_ai_cl_125",
+    "type": "mc",
+    "q": "依講義 Male p.59 公貓骨盆腔矢狀圖（紅色虛線框為副性腺區），尿液由膀胱往體外排出時，沿尿道依序經過哪些構造？",
+    "sex": "M",
+    "badges": [],
+    "examRef": null,
+    "fig": "m_tom_spines",
+    "view": "tom_sag_col_p59",
+    "showImage": false,
+    "opts": [
+      "膀胱 → 前列腺 → 前列腺前尿道 → 尿道球腺 → 陰莖",
+      "膀胱 → 尿道球腺 → 前列腺前尿道 → 前列腺 → 陰莖",
+      "膀胱 → 前列腺前尿道 → 前列腺 → 尿道球腺 → 陰莖",
+      "膀胱 → 前列腺前尿道 → 尿道球腺 → 前列腺 → 陰莖"
+    ],
+    "ans": 2,
+    "explain": "正解 C。講義 p.59 圖上，膀胱頸之後先是一段相當長、還沒有腺體包圍的尿道，標為 Preprostatic urethra（前列腺前尿道）；接著是包圍尿道的 Prostate gland（前列腺），輸精管（Deferent duct）在這一帶匯入尿道；再往尾側，骨盆出口處有成對的 Bulbourethral gland（尿道球腺），最後進入陰莖（龜頭有棘狀乳頭，Glans penis covered in papillae）。公貓的副性腺只有前列腺與尿道球腺，沒有儲精囊（講義 p.61）。A 錯：前列腺前尿道在前列腺頭側，名稱就表示「前列腺之前」。B、D 錯：尿道球腺在骨盆部尿道的尾端、靠近骨盆出口，位在前列腺尾側，不會在前列腺之前。出處：Male p.59、p.61；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.189（骨盆部尿道分為前列腺前段與前列腺段）。",
+    "units": ["preprostatic-urethra", "prostate", "bulbourethral-gland"]
+  },
+  {
+    "id": "q_ai_cl_126",
+    "type": "mc",
+    "q": "講義 Female p.73（母犬發情前期會陰尾面觀）在 Vulva 這個標題下列出數個部位，左邊照片可見發情前期的外觀。依該圖與 Evans 解剖指引，下列何者正確描述母犬陰門（Vulva）的組成？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_bitch_lab_dissection",
+    "view": "vulva_estrus_p73",
+    "showImage": false,
+    "opts": [
+      "陰道後段的黏膜皺襞，位在尿道外口頭側，標記陰道與前庭的分界",
+      "前庭底壁與腹外側壁黏膜深面的兩團勃起組織，相當於公畜的陰莖球",
+      "由左右兩片陰唇與兩唇之間的裂隙構成，兩唇在上、下端相連，形成背側與腹側兩個聯合",
+      "從陰道延伸到體表的腔室，底壁有尿道結節與陰蒂窩"
+    ],
+    "ans": 2,
+    "explain": "正解 C。講義 p.73 在 Vulva 標題下標出 Dorsal commissure（背側聯合）、Cleft（陰門裂）、Labium（陰唇，發情前期腫脹），並在 ventral labial commissure（腹側聯合）處標出血樣分泌物。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.196：陰門包括兩片陰唇與它們圍成的外泌尿生殖口（rima pudendi，陰門裂）；兩唇在裂的上、下端相連，形成背側與腹側聯合，腹側聯合朝向尾腹側。A 錯：陰道與前庭的分界在尿道外口一帶（陰道前庭交界），不是陰門。B 錯：這是前庭球（vestibular bulb，Guide p.195），在前庭壁內，不在體表。D 錯：這是前庭（Vestibule），陰門是前庭通往體表的外口；尿道結節與陰蒂窩都在前庭底壁（Guide p.195–196）。出處：Female p.73；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.195–196。",
+    "units": ["vulva", "labium", "vestibule"]
+  },
+  {
+    "id": "q_ai_cl_127",
+    "type": "cloze",
+    "q": "講義 Female p.17 輸卵管分段圖中，最靠卵巢那一端、圖上另用紅字標出面積「20–30 cm²」的那一段，英文名稱是 ______（一個單字）。",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_oviduct",
+    "view": "regions_and_histology",
+    "showImage": false,
+    "clozeAns": "Infundibulum",
+    "clozeAccept": ["Infundibulum", "infundibulum of uterine tube", "infundibulum of oviduct", "infundibulum tubae uterinae", "漏斗部"],
+    "explain": "答案：Infundibulum（輸卵管漏斗部）。講義 p.17 由卵巢往子宮依序標出 Infundibulum（20–30 cm²）→ Ampulla → Ampullary-Isthmic Junction → Isthmus → Utero-Tubal Junction → Uterine Horn；漏斗部邊緣是 Fimbriae（繖），中央的開口是 Ostium，排出的 Cumulus oophorus and oocyte（卵丘與卵母細胞）由此進入輸卵管。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.168：漏斗部是輸卵管在卵巢端擴大的部分，邊緣成繖狀，排卵後負責把卵母細胞收進管內；母犬的漏斗部和卵巢一起包在卵巢囊內，有些繖會從卵巢囊開口伸出（p.168–169）。易混淆：Ampulla（壺腹部）是漏斗部之後管徑較粗的一段。出處：Female p.17；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.168–169。",
+    "units": ["infundibulum-of-uterine-tube", "fimbriae-of-uterine-tube", "ostium-of-uterine-tube"]
+  },
+  {
+    "id": "q_ai_cl_128",
+    "type": "mc",
+    "q": "講義 Female p.10 卵巢模式圖用紅框標出四種濾泡。依發育先後（由早到晚）排列，下列何者正確？",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "opts": [
+      "Primary → Primordial → Secondary → Vesicular (Graafian)",
+      "Primordial → Secondary → Primary → Vesicular (Graafian)",
+      "Primordial → Primary → Vesicular (Graafian) → Secondary",
+      "Primordial → Primary → Secondary → Vesicular (Graafian)"
+    ],
+    "ans": 3,
+    "explain": "正解 D：原始濾泡（Primordial follicles）→ 初級濾泡（Primary follicles）→ 次級濾泡（Secondary follicle）→ 水泡狀／葛氏濾泡（Vesicular (Graafian) follicle）。講義 p.10 圖上，原始濾泡在皮質最外緣、體積最小；初級與次級濾泡的顆粒細胞層逐漸增厚；葛氏濾泡最大，標出 Antrum（濾泡腔）、Zona pellucida（透明帶）、Theca folliculi（濾泡鞘膜），成熟後排出帶 Corona radiata（放射冠）的卵母細胞（Ovulated oocyte）。A 錯：原始濾泡是最早的階段，初級濾泡由它發育而來。B 錯：次級濾泡由初級濾泡發育而來，順序顛倒。C 錯：有濾泡腔的葛氏濾泡是排卵前最後一個階段，不會再退回次級濾泡。排卵後濾泡壁再依序變成發育中黃體、黃體、白體（p.9–10）。出處：Female p.9–10。",
+    "units": ["follicle", "vesicular-graafian-follicle", "primordial-follicles"]
+  },
+  {
+    "id": "q_ai_cl_129",
+    "type": "mc",
+    "q": "講義 Female p.8 典型卵巢剖面示意圖的底部，以大括號標出 Hilus（卵巢門）。下列關於這個部位的敘述何者正確？",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "ovary_schematic_p08",
+    "showImage": false,
+    "opts": [
+      "母馬卵巢上唯一能排卵的凹陷，皮質只在這裡露出表面",
+      "卵巢繫膜附著處；血管、淋巴管與神經在這裡進出卵巢，往內直接通到髓質",
+      "表面覆蓋生殖上皮、成熟濾泡由此突出排卵的區域",
+      "輸卵管漏斗部的繖附著在卵巢上的位置，卵母細胞由此進入輸卵管"
+    ],
+    "ans": 1,
+    "explain": "正解 B。講義 p.8 圖上，Blood and lymphatic vessels & nerves 由底部 Hilus 進入卵巢，往內分支進入中央的 d. Medulla（髓質）；p.10 的血管則從右上方標為 Mesovarium and blood vessels（卵巢繫膜與血管）的地方進入卵巢、往中央髓質分支，可見卵巢門就是卵巢繫膜附著、血管神經出入的地方。A 錯：這是母馬的排卵窩（Ovulation fossa，Female p.13–14），母馬皮質在內、髓質在外，只有排卵窩處皮質露出表面。C 錯：生殖上皮（a. Germinal epithelium）與含濾泡的皮質（c. Cortex）在卵巢的游離面；p.8 圖中卵巢門是血管束進出的柄狀部位，不是排卵處。D 錯：繖並不附著在卵巢門，而是位在輸卵管漏斗部的邊緣，排卵時靠近卵巢表面承接卵母細胞（Female p.17）。出處：Female p.8、p.10、p.13–14、p.17。",
+    "units": ["hilus-of-ovary", "medulla-of-ovary", "blood-and-lymphatic-vessels"]
+  },
+  {
+    "id": "q_ai_cl_130",
+    "type": "sa",
+    "q": "講義 Female p.10 卵巢模式圖下方中間標著 Developing corpus luteum（發育中黃體）。請說明：(1) 它由什麼構造、哪些細胞變來；(2) 它接下來發育成什麼、分泌什麼激素；(3) 若未懷孕，最後會變成同一張圖上的哪個構造。",
+    "sex": "F",
+    "badges": [],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "folliculogenesis_cycle",
+    "showImage": false,
+    "keyConcepts": [
+      "Forms from the ovulated (ruptured) Graafian follicle: remaining granulosa and theca interna cells luteinize（排卵後的濾泡壁，顆粒細胞與內鞘膜細胞黃體化）",
+      "Matures into the corpus luteum, which secretes progesterone（發育成黃體，分泌助孕素）",
+      "Without pregnancy it regresses to the corpus albicans (degenerating corpus luteum)（未懷孕則退化為白體）"
+    ],
+    "explain": "⚡ 精簡版：葛氏濾泡排卵 → 留下的顆粒細胞＋內鞘膜細胞黃體化 → 發育中黃體 → 黃體（分泌 Progesterone）→ 未懷孕則退化為白體（Corpus albicans）。\n\n完整解析：(1) 講義 p.10 右側的 Vesicular (Graafian) follicle 排出帶放射冠的卵母細胞（Ovulated oocyte）後，剩下的濾泡壁塌陷，留在原處的顆粒細胞（Granulosa cells）與濾泡鞘膜（Theca folliculi，主要是內鞘膜）細胞黃體化，形成圖下方的 Developing corpus luteum（細胞來源講義沒有明寫，依 Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》4th ed. ch.5）。講義 p.9 也寫明卵巢的內分泌功能由 theca interna、granulosa 細胞與間質腺執行，並把排卵後的濾泡依序列為 a. Corpus hemorrhagicum、b. Corpus luteum（Yellow body）、c. Corpus albicans 三個階段。(2) 發育中黃體繼續長大成為圖左下的 Corpus luteum；講義 p.12 的黃體縱切標本旁標出 Progesterone，表示黃體的主要產物是助孕素。(3) 若沒有懷孕，黃體退化，成為圖左上的 Degenerating corpus luteum（corpus albicans，白體）。出處：Female p.9、p.10、p.12；Dyce, Sack & Wensing, Textbook of Veterinary Anatomy 4th ed. ch.5。",
+    "units": ["developing-corpus-luteum", "corpus-luteum", "degenerating-corpus-luteum-corpus-albicans"]
+  },
+  {
+    "id": "q_ai_cl_201",
+    "type": "mc",
+    "q": "講義 Female p.12 有三張卵巢標本照片：左上照片箭頭指向卵巢表面一個圓形、顏色較暗的突起（標為 Follicle）；右上照片箭頭指向一個紅褐色的突起（標為 Corpus Luteum）。比較這兩種構造，下列何者正確？",
+    "sex": "F",
+    "badges": ["important"],
+    "examRef": null,
+    "fig": "f_ovary_general",
+    "view": "ovary_cl_spec_p12",
+    "showImage": false,
+    "opts": [
+      "左上是內含濾泡液的薄壁囊泡，以分泌雌激素為主；右上是實心的腺體組織，分泌助孕素",
+      "左上是實心的腺體組織，分泌助孕素；右上是內含液體的薄壁囊泡，分泌雌激素",
+      "兩者都是內含液體的囊泡，右上只是體積較大、即將排卵的成熟濾泡",
+      "左上是排卵後的出血體（Corpus hemorrhagicum），右上是退化後的白體（Corpus albicans）"
+    ],
+    "ans": 0,
+    "explain": "正解 A。講義 p.10 的葛氏濾泡（Vesicular (Graafian) follicle）中央是充滿液體的濾泡腔（Antrum），所以 p.12 左上的濾泡外觀是薄壁、半透明、顏色較暗的水泡狀突起；講義 p.11 列出卵巢的激素功能為 Estrogen 與 Progesterone，p.9 寫明內分泌功能由 theca interna 與 granulosa 細胞執行。講義沒寫濾泡以哪種激素為主；依 Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》4th ed. ch.5，排卵前濾泡的內鞘膜細胞製造雄激素前驅物、顆粒細胞再把它轉成雌激素，所以濾泡以分泌雌激素為主。右上的黃體是排卵後濾泡壁細胞黃體化形成的實心組織，p.12 下方縱切標本可見切面是實心的組織，旁邊標出 Progesterone。B 錯：把兩者的構造與激素對調了。C 錯：黃體不是囊泡，縱切面是實心組織（p.12 下圖）。D 錯：講義 p.9 把出血體、黃體、白體列為排卵後濾泡的不同階段；左上箭頭明確標為 Follicle（排卵前），右上標為 Corpus Luteum，都不是白體。出處：Female p.9、p.10、p.11、p.12。",
+    "units": ["follicle", "corpus-luteum", "ovary"]
+  }
+]

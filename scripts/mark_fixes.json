@@ -1,0 +1,257 @@
+{
+ "_說明": "組裝時拿掉的圖上標籤框（OCR 雜訊誤配成構造）。每項 {fig, view, u, box, why}。套用順序：① 來源資料 → ② 這個檔（組裝時，產出 <單元>/data.js 的原始標籤）→ ③ 管理員在校正模式存到雲端的 corrections（執行時，整張圖覆蓋）。③ 是以整張圖為單位存檔，所以某張圖一旦在雲端存過校正，就會完全取代 ① ② 的結果；之後在這裡新增的修正不會影響那張圖，要在校正模式裡同樣刪掉。2026-11-29 檢查時雲端還沒有任何校正。",
+ "repro": [
+  {
+   "fig": "m_bull_tract",
+   "view": "sagittal",
+   "u": "urethra",
+   "box": [
+    55.1,
+    46.2,
+    5.4,
+    2.6
+   ],
+   "why": "OCR 把脊椎骨形狀讀成「2s ur」誤配成尿道；這張圖沒有尿道標籤（使用者回報）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "urethral-groove",
+   "box": [
+    10.5,
+    63.4,
+    24.7,
+    13.2
+   ],
+   "why": "框在原書編號 14 上，不是尿道溝標籤（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "tunica-albuginea",
+   "box": [
+    22.6,
+    0,
+    11.2,
+    7.5
+   ],
+   "why": "OCR 雜訊 rurnica，框在空白處（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "tunica-albuginea",
+   "box": [
+    20.8,
+    6.5,
+    15.7,
+    9.5
+   ],
+   "why": "與正確框重複且偏移（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    67.3,
+    9.4,
+    8.1,
+    5.7
+   ],
+   "why": "OCR 雜訊 Orsa/，框在切面邊緣（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "penile-dorsal-groove",
+   "box": [
+    75.6,
+    12.9,
+    11.3,
+    7.2
+   ],
+   "why": "OCR 雜訊 groove，框在切面邊緣（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "corpus-spongiosum-penis",
+   "box": [
+    1.8,
+    59.9,
+    7.8,
+    5.7
+   ],
+   "why": "OCR 雜訊 enne，框在空白處（r04 審查）"
+  },
+  {
+   "fig": "m_bull_penis",
+   "view": "penis",
+   "u": "urethra",
+   "box": [
+    55.1,
+    91.5,
+    10.6,
+    8.5
+   ],
+   "why": "OCR 雜訊 Ureth，蓋到 spongiosum 字尾（r04 審查）"
+  },
+  {
+   "fig": "m_stallion_glands",
+   "view": "dorsal",
+   "u": "round-ligament-of-uterus",
+   "box": [
+    58.9,
+    13.5,
+    6.1,
+    5.7
+   ],
+   "why": "Male p.41 公馬背側觀的 Round ligament 是膀胱圓韌帶（臍動脈殘跡），公馬沒有子宮；正確 key 為 round-ligament-of-urinary-bladder，改對應需在校正模式做（r05 審查）"
+  },
+  {
+   "fig": "m_stallion_glands",
+   "view": "dorsal",
+   "u": "round-ligament-of-uterus",
+   "box": [
+    94.1,
+    16.3,
+    4.9,
+    2.6
+   ],
+   "why": "Male p.41 公馬腹側觀的 Round ligament 是膀胱圓韌帶，不是子宮圓韌帶；此框也只蓋到 Round 一行（r05 審查）"
+  },
+  {
+   "fig": "m_stallion_penis",
+   "view": "penis_xsec_p42",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    75.8,
+    53,
+    13.4,
+    3.3
+   ],
+   "why": "OCR 把兩行的中文標籤「海綿體小柱」拆開，上一行「海綿體」誤配成陰莖海綿體；這個框屬於 trabecula-of-corpus-cavernosum-penis（r06 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "penis",
+   "box": [
+    91.1,
+    0,
+    5.1,
+    4.5
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），OCR 把同頁橫切面圖的標籤誤配到這張裁切圖（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    90.4,
+    6,
+    7.3,
+    6.2
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有陰莖海綿體標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "os-penis",
+   "box": [
+    91.1,
+    28.2,
+    7.8,
+    5.8
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有陰莖骨標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "urethra",
+   "box": [
+    96.4,
+    57.9,
+    3.6,
+    5.4
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有尿道標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_sag_p57",
+   "u": "corpus-cavernosum-penis",
+   "box": [
+    96.4,
+    64.8,
+    3.6,
+    6.2
+   ],
+   "why": "框在 813A 右緣空白處（像素全白），813A 沒有陰莖海綿體標籤（r08 審查）"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "prepuce_draw_p68",
+   "u": "scrotum",
+   "box": [
+    5,
+    77.9,
+    5.4,
+    2.6
+   ],
+   "why": "空白處的重複框（像素全白），scrotum 字樣已有正確的框 [5.7,83.8,5.4,2.6]（r08 審查）"
+  },
+  {
+   "fig": "m_dog_tract_and_pelvis",
+   "view": "dog_bl_dors_p73",
+   "u": "glans-penis",
+   "box": [
+    26.9,
+    32.8,
+    3.6,
+    2.6
+   ],
+   "why": "OCR 雜訊，框在膀胱背面紋理上，底下沒有標籤；這張膀胱前列腺背側觀沒有龜頭（r10 審查）"
+  },
+  {
+   "fig": "m_dog_testes_cryptorchidism",
+   "view": "dog_rt_lat_p56",
+   "u": "testis",
+   "box": [
+    1.3,
+    83.7,
+    16.7,
+    5.6
+   ],
+   "why": "框在圖名「Rt. Testis, Lateral aspect」上，不是構造標籤；正確的 Testis 框是 [41.6,92.9,7.7,4.1]（r11 審查）"
+  },
+  {
+   "fig": "f_vagina_vestibule",
+   "view": "suburethral_schem_p38",
+   "u": "external-cervical-os",
+   "box": [
+    55.4,
+    78.3,
+    5.2,
+    7.6
+   ],
+   "why": "框在 bladder 字上，不是子宮頸外口標籤（r16 審查）"
+  },
+  {
+   "fig": "f_vagina_vestibule",
+   "view": "suburethral_probe_p39",
+   "u": "suburethral-diverticulum",
+   "box": [
+    26.8,
+    93.6,
+    10.4,
+    2.6
+   ],
+   "why": "框在 Shelf between utethra & diverticulum 標籤最後一行，屬 urethral-shelf，不是憩室標籤（r16 審查）"
+  }
+ ]
+}

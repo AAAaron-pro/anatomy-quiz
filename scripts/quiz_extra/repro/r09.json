@@ -1,0 +1,261 @@
+[
+ {
+  "id": "q_ai_cl_081",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.75 公犬離體陰莖血管圖；提示：深色框有兩條引線，分別指到一條紅色、一條藍色血管，看它們沿陰莖的哪一面走）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_iso_vasc_p75",
+  "showImage": true,
+  "explain": "正解 C。兩條引線指到沿陰莖體背面一路往龜頭球走的動脈（紅）與靜脈（藍），標籤為 Dorsal artery and vein of penis；p.72、p.76 也畫出它們走在陰莖背面。(A) 陰莖深動、靜脈與 (B) 陰莖球動、靜脈的引線都指在圖上方陰莖根部（坐骨弓處）。(D) 迴旋支是繞在陰莖海綿體上的小分支。出處：Male p.72、p.75、p.76。",
+  "units": [
+   "dorsal-artery-and-vein-of-penis",
+   "dorsal-vein-of-penis",
+   "dorsal-artery-of-penis"
+  ],
+  "opts": [
+   "陰莖深靜脈與陰莖深動脈（Deep vein and artery of penis）",
+   "陰莖球靜脈與動脈（Vein and artery of bulbus penis）",
+   "陰莖背動、靜脈（Dorsal artery and vein of penis）",
+   "背動脈迴旋支（Circumflex branch of dorsal artery）"
+  ],
+  "ans": 2,
+  "target": "dorsal-artery-and-vein-of-penis",
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_082",
+  "type": "mc",
+  "q": "公犬的腹股溝管裡，除了包在鞘膜內的精索（含睪丸動、靜脈與輸精管）之外，還有哪一組血管也穿過腹股溝管，並在淺腹股溝環處位在精索的尾內側（講義 Male p.72 圖右側）？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "vessels",
+  "showImage": false,
+  "explain": "正解 C。講義 Male p.72 右側的 External pudendal artery and vein 從腹股溝區穿出，往下分布到包皮與陰囊；Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.151、p.154：外陰部血管通過腹股溝管，在淺腹股溝環處位於精索的尾內側。(A) 內陰部動、靜脈在骨盆後部、坐骨弓附近（p.72 圖上方）。(B) 股動、靜脈經血管腔隙到大腿，不走腹股溝管。(D) 尾腹壁動、靜脈留在腹腔內、沿腹直肌背面走。出處：Male p.72；Guide 8th ed. p.151、p.154。",
+  "units": [
+   "external-pudendal-artery-and-vein",
+   "inguinal-canal",
+   "spermatic-cord"
+  ],
+  "opts": [
+   "內陰部動、靜脈",
+   "股動、靜脈",
+   "外陰部動、靜脈",
+   "尾腹壁動、靜脈"
+  ],
+  "ans": 2,
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_083",
+  "type": "cloze",
+  "q": "講義 Male p.72 左側，在 Artery of bulb（球動脈）標籤正上方那個標籤，指向坐骨弓處、從陰莖腳出來的一條靜脈；p.75 把它和伴行的動脈合標一組並畫綠線。這條靜脈的英文名稱為 ______。（提示：4 個英文字，4＋4＋2＋5 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "vessels",
+  "showImage": false,
+  "explain": "答案 deep vein of penis（陰莖深靜脈）。p.72 左側 Deep vein of penis 的引線指到坐骨弓處、從陰莖腳出來的靜脈；p.75 綠線標為 Deep vein and artery of penis，p.77 在陰莖根部也標出 Deep artery and vein of penis。易混淆：Deep vein of glans（龜頭深靜脈）在龜頭長部裡面，位置完全不同。出處：Male p.72、p.75、p.76、p.77。",
+  "units": [
+   "deep-vein-of-penis",
+   "common-trunk-of-deep-vein-of-penis-and-vein-of-bulbus-penis",
+   "vein-of-bulbus-penis"
+  ],
+  "clozeAns": "deep vein of penis",
+  "clozeAccept": [
+   "deep vein of penis",
+   "Deep vein of penis",
+   "deep vein of the penis",
+   "deep penile vein",
+   "vena profunda penis",
+   "v. profunda penis"
+  ],
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_084",
+  "type": "cloze",
+  "q": "講義 Male p.71（公犬骨盆動脈右側面觀）左側的綠線標籤中，夾在 Urethral 與 Artery of bulb 兩個標籤之間的那一個，指向一條不進入陰莖、往尾側（圖的左方）走，分布到肛門與陰囊之間那一區皮膚的動脈。它的英文名稱為 ______。（提示：3 個英文字，7＋8＋6 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "vessels",
+  "showImage": false,
+  "explain": "答案 ventral perineal artery（腹側會陰動脈）。p.71 左側綠線標籤由上而下為 Internal pudendal、Artery of penis、Urethral、Ventral perineal、Artery of bulb；Ventral perineal 指的動脈在坐骨弓附近往尾側走，分布到會陰區（肛門與陰囊之間）皮膚。p.72 把伴行的動、靜脈標為 Perineal artery and vein，p.75 標為 Ventral perineal artery and vein，所以寫 perineal artery 也算對。出處：Male p.71、p.72、p.75。",
+  "units": [
+   "perineal-artery-and-vein",
+   "ventral-perineal-artery",
+   "internal-pudendal-artery"
+  ],
+  "clozeAns": "ventral perineal artery",
+  "clozeAccept": [
+   "ventral perineal artery",
+   "Ventral perineal artery",
+   "ventral perineal a.",
+   "ventral perineal artery and vein",
+   "perineal artery",
+   "arteria perinealis ventralis",
+   "a. perinealis ventralis"
+  ],
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_085",
+  "type": "mc",
+  "q": "講義 Male p.71（公犬骨盆動脈右側面觀）在尿道附近有兩個名稱相近的標籤：左側綠線的 Urethral，以及圖下方的 Urethral branch。依兩者引線所指的位置，下列何者正確？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "vessels",
+  "showImage": false,
+  "explain": "正解 D。p.71 左側 Urethral 的引線往右下指到陰莖球（Artery of bulb 標籤所指處）頭側、骨盆部尿道後段的一條小動脈，p.72 把它和伴行靜脈標為 Urethral artery and vein，位置同在坐骨弓附近。圖下方 Urethral branch 的引線往上指到前列腺（Prostate）尾側旁的血管。(A) 兩者都不在膀胱頭側或陰莖體遠段。(B) 兩條引線指的是不同位置的血管。(C) 把兩者位置對調了。本題只考圖上位置，不考兩者的起源。出處：Male p.71、p.72。",
+  "units": [
+   "urethral-artery-and-vein",
+   "urethral-artery",
+   "urethral-branch"
+  ],
+  "opts": [
+   "Urethral 指在膀胱頸頭側；Urethral branch 指在陰莖體遠段",
+   "兩者的引線指到前列腺旁的同一條血管",
+   "Urethral 指在前列腺旁；Urethral branch 指在陰莖球頭側、靠近坐骨弓處",
+   "Urethral 指在陰莖球頭側、靠近坐骨弓處的骨盆部尿道後段；Urethral branch 指在前列腺旁"
+  ],
+  "ans": 3,
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_086",
+  "type": "mc",
+  "q": "公犬的內陰部靜脈（Internal pudendal vein；講義 Male p.72 圖上方標示）位在哪裡？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "vessels",
+  "showImage": false,
+  "explain": "正解 B。p.72 上方 Internal pudendal vein（藍）與 Internal pudendal artery（紅）緊貼並行，位在骨盆後部、往坐骨弓（陰莖根部）方向走；p.75、p.77 上方也合標為 Internal pudendal artery and vein。(A) 走在精索內的是睪丸靜脈（蔓狀靜脈叢）。(C) 股三角內的是股動、靜脈（p.72 右上 Femoral artery and vein，在骨盆外）。(D) 沿腰椎腹側走的是後腔靜脈。本題只考位置，不考回流去向。出處：Male p.72、p.75、p.77。",
+  "units": [
+   "internal-pudendal-vein",
+   "internal-pudendal-artery"
+  ],
+  "opts": [
+   "走在精索內、經鞘膜環進出腹腔",
+   "在骨盆後部側壁、沿坐骨棘內側往坐骨弓走，與同名動脈並行",
+   "在大腿內側的股三角內",
+   "在腹腔內、沿腰椎腹側走"
+  ],
+  "ans": 1,
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_087",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.71 公犬骨盆動脈右側面觀，右下方是膀胱與前列腺；提示：深色框在圖最下方，有綠色底線）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "artery",
+  "showImage": true,
+  "explain": "正解 C。圖最下方、綠色底線的標籤是 Artery of ductus deferens，引線往左上指到膀胱頸背側附近的一條動脈。(A) Caudal vesical 在它右上方、沒有底線。(B) Middle rectal 在它左側，引線往上指到直腸。(D) 下方的 Prostatic 在更左側、引線指向前列腺。本題只考圖上指認，不考起源（犬與大動物不同屬下學年脈管學內容）。出處：Male p.71。",
+  "units": [
+   "artery-of-ductus-deferens",
+   "prostatic-artery",
+   "ductus-deferens"
+  ],
+  "opts": [
+   "尾膀胱動脈（Caudal vesical）",
+   "中直腸動脈（Middle rectal）",
+   "輸精管動脈（Artery of ductus deferens）",
+   "前列腺動脈（Prostatic）"
+  ],
+  "ans": 2,
+  "target": "artery-of-ductus-deferens",
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_088",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.71 公犬骨盆動脈右側面觀；提示：順著深色框的引線，看它指到膀胱的哪一段）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "artery",
+  "showImage": true,
+  "explain": "正解 B。深色框在膀胱右下方，引線往左上指到膀胱尾側、靠近膀胱頸與前列腺的血管，標籤為 Caudal vesical。(A) Cranial vesical 在它上方，引線指到由上往下接到膀胱頭側部的血管。(C) Ureteral branch 在它正下方。(D) Umbilical 在圖右上方，引線指到從背側往膀胱走的血管。出處：Male p.71。",
+  "units": [
+   "caudal-vesical-artery",
+   "cranial-vesical-artery",
+   "artery-of-ductus-deferens"
+  ],
+  "opts": [
+   "頭膀胱動脈（Cranial vesical）",
+   "尾膀胱動脈（Caudal vesical）",
+   "輸尿管支（Ureteral branch）",
+   "臍動脈（Umbilical）"
+  ],
+  "ans": 1,
+  "target": "caudal-vesical-artery",
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_089",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.71 公犬骨盆動脈右側面觀，左下方是坐骨弓處的陰莖根與往下彎的陰莖近段；提示：順著深色框的引線，看它指到的動脈沿陰莖往哪裡走）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "artery",
+  "showImage": true,
+  "target": "dorsal-artery-of-penis",
+  "explain": "正解 D。深色框在圖左下角（原標籤為 Right dorsal artery of penis，綠線），引線往右上指到沿陰莖彎曲凹側（陰莖背面）一路往遠側走的長動脈；p.72、p.75 也可看到它沿陰莖體背面往龜頭走。(A) 球動脈（Artery of bulb）的引線指在坐骨弓處的陰莖球。(B) 陰莖動脈（Artery of penis）的引線指在分支前的主幹。(C) 尿道動脈（Urethral）的引線指在坐骨弓附近往尿道走的小分支。出處：Male p.71、p.72、p.75。",
+  "units": [
+   "dorsal-artery-of-penis",
+   "artery-of-penis",
+   "dorsal-artery-and-vein-of-penis"
+  ],
+  "opts": [
+   "球動脈（Artery of bulb）",
+   "陰莖動脈（Artery of penis）",
+   "尿道動脈（Urethral artery）",
+   "陰莖背動脈（Dorsal artery of penis）"
+  ],
+  "ans": 3,
+  "scope": "next-year"
+ },
+ {
+  "id": "q_ai_cl_090",
+  "type": "mc",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.71 公犬骨盆動脈右側面觀，右下方是膀胱；提示：深色框在圖右側，引線指到一條從上方垂直往下接到膀胱的血管）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_ospenis",
+  "view": "artery",
+  "showImage": true,
+  "explain": "正解 C。深色框在 Prostatic 與 Ductus deferens 兩個標籤之間，引線往左上指到從上方往下接到膀胱頭側部背面的那段血管，標籤為 Cranial vesical。(A) 右側的 Prostatic 在它正上方，引線指向骨盆內較上方的前列腺動脈。(B) Umbilical 在圖右上方，引線指的是更上段、還沒到膀胱的血管。(D) Caudal vesical 在膀胱右下方，指到膀胱尾側。本題只考圖上指認，不考起源與胚胎殘跡。出處：Male p.71。",
+  "units": [
+   "cranial-vesical-artery",
+   "umbilical-artery",
+   "caudal-vesical-artery"
+  ],
+  "target": "cranial-vesical-artery",
+  "opts": [
+   "前列腺動脈（Prostatic）",
+   "臍動脈（Umbilical）",
+   "頭膀胱動脈（Cranial vesical）",
+   "尾膀胱動脈（Caudal vesical）"
+  ],
+  "ans": 2,
+  "scope": "next-year"
+ }
+]

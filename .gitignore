@@ -15,4 +15,16 @@ canine_skeleton.glb
 canine_skeleton_data.js
 
 
-master_canine_skeleton.glb
+
+master_canine_skeleton.glb
+
+# 整合站：明文講義圖不進公開 repo；只放加密檔 <unit>/images.enc/（scripts/encrypt_images.mjs），金鑰在 repo 外 ../_private_backups/
+repro/images/
+avian/images/
+neuro/images/
+tests/screenshots/
+__pycache__/
+
+# 含 Firebase uid 的完整題庫備份只留本機
+bone_quiz_backup_*.json
+hub_image_key*

@@ -1,0 +1,126 @@
+[
+ {
+  "id": "q_ai_cl_111",
+  "type": "mc",
+  "q": "公犬弛緩時，龜頭完全收在包皮裡。講義 Male p.76 上圖（包皮已縱向切開）標出 Fornix of prepuce（包皮穹窿），p.57 813A 則以中文標為「包皮底部」。公犬勃起、陰莖由包皮口伸出之後，這個構造會怎樣？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_gl_vasc_p76",
+  "showImage": false,
+  "explain": "正解 C。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.191：包皮有平滑的內層與有毛的外層，兩層在包皮口相接；在包皮腔最深處，也就是包皮穹窿，內層折返到龜頭上，成為龜頭的皮膚。勃起時穹窿就消失了，因為包皮外層緊貼在陰莖體上。講義 p.57 813A（弛緩狀態）的「包皮底部」與 p.76 上圖的 Fornix of prepuce，都畫在包皮腔最尾側、龜頭球旁邊，那是弛緩時才有的深凹。A 錯：龜頭球膨大是在陰莖伸出之後，穹窿這時已經不存在，不會加深去容納龜頭球。B 錯：Guide 明寫勃起時穹窿消失，不會留下一道固定的環狀溝。D 錯：包皮口是內、外兩層相接的開口，位置在包皮的頭側端；穹窿在最尾側，兩者是包皮的兩端，穹窿不會變成包皮口。比較：既有題 q_ai_cl_035 問的是公牛乙狀彎曲伸直時包皮腔內襯的變化，本題問的是公犬包皮最深處這個凹陷在勃起時的變化；q_ai_cl_071 問的是弛緩時包皮內襯在穹窿怎樣延續（折返到龜頭），本題詳解雖重述這點，但考點不同。出處：Male p.57（813A）、p.76；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.191。",
+  "units": [
+   "fornix-of-prepuce",
+   "prepuce",
+   "glans-penis"
+  ],
+  "opts": [
+   "加深成囊袋，用來容納充血膨大的龜頭球",
+   "位置不變，成為勃起陰莖表面一道固定的環狀溝",
+   "消失：包皮外層緊貼在陰莖體上，不再有這個深凹",
+   "往遠側翻出，變成包皮口的邊緣"
+  ],
+  "ans": 2
+ },
+ {
+  "id": "q_ai_cl_112",
+  "type": "cloze",
+  "q": "講義 Male p.74 左圖（公犬會陰淺層肌肉尾面觀，Evans & de Lahunta Fig. 4-47A）在坐骨弓這一區，由背側往腹側依序標出幾條肌肉：最背側是 Internal obturator（內閉孔肌），最腹側是正中的 Bulbospongiosus 與 Retractor penis。夾在內閉孔肌與「蓋住陰莖腳起始處的那條肌肉」之間、左右成對的一條小橫肌，英文名稱為 ______。（提示：1 個英文字，16 個字母）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_pelv_musc_p74",
+  "showImage": false,
+  "explain": "答案：ischiourethralis（坐骨尿道肌；M. ischiourethralis）。講義 p.74 左圖的標籤由上而下是 Internal obturator、Ischiourethralis、Ischiocavernosus、Bulbospongiosus、Retractor penis；尾面觀的上方是背側，所以這條肌肉位在內閉孔肌腹側、坐骨海綿體肌背側。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.193：坐骨尿道肌是一條小的橫肌，起自坐骨結節背面的外側；同頁也寫坐骨海綿體肌起自坐骨結節、蓋住陰莖腳的起始處，就是題幹說的「蓋住陰莖腳起始處的那條肌肉」。易混淆：(1) 不要寫成 ischiocavernosus（坐骨海綿體肌），它在坐骨尿道肌的腹側，包著陰莖腳；(2) 名稱裡雖有「尿道」，包住骨盆部尿道、當尿道外括約肌的是講義 p.73 的 Urethral muscle（尿道肌），不是這一條。出處：Male p.73、p.74；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.193。",
+  "units": [
+   "ischiourethralis-muscle",
+   "ischiocavernosus-muscle",
+   "internal-obturator-muscle"
+  ],
+  "clozeAns": "ischiourethralis",
+  "clozeAccept": [
+   "ischiourethralis",
+   "ischiourethralis muscle",
+   "m. ischiourethralis",
+   "musculus ischiourethralis",
+   "ischiourethral muscle"
+  ]
+ },
+ {
+  "id": "q_ai_cl_113",
+  "type": "mc",
+  "scope": "next-year",
+  "q": "講義 Male p.75（公犬陰莖血管半模式圖，Evans & de Lahunta Fig. 4-48）與 p.76 圖 A（龜頭球側面的動脈）都標出陰莖背動脈的 Circumflex branch（迴旋支）。依這兩張圖，這條分支畫在陰莖的哪一段、往哪個方向走？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_iso_vasc_p75",
+  "showImage": false,
+  "explain": "正解 B。講義 p.75：陰莖背動、靜脈沿陰莖背面（圖中陰莖彎曲的內側）往遠側走；Circumflex branch of dorsal artery 的引線指在陰莖體中段，一條從背動脈分出、橫過陰莖海綿體側面往另一面走的細小紅色分支，位置在龜頭球的近側。p.76 圖 A：Circumflex branch 標在圖的最左端（近側），龜頭球還在它的遠側；那條小分支從背動脈往下彎、繞著陰莖體走。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.186 也寫，陰莖背動脈沿背面走到龜頭球高度才分支，送出到包皮與龜頭長部的分支（就是圖上的包皮支、淺支、深支），所以迴旋支是在這之前、陰莖體上的分支。A 錯：龜頭長部尖端只有背動脈深支的末段（p.75、p.76 上圖），圖上沒有在尿道外口繞成環的分支。C 錯：在龜頭球高度分出的是包皮支、淺支、深支；圖上也沒有畫出左右迴旋支吻合成的「龜頭動脈弓」。D 錯：背動脈本身是在坐骨弓高度由陰莖動脈分出的三支之一（Guide p.186），陰莖根部進入陰莖腳的是陰莖深動脈，不是背動脈的分支。本題只考圖上位置，屬下學年脈管學範圍。出處：Male p.75、p.76 圖 A；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、Fig. 4-48。",
+  "units": [
+   "circumflex-branch-of-dorsal-artery",
+   "dorsal-artery-and-vein-of-penis",
+   "bulbus-glandis"
+  ],
+  "opts": [
+   "在龜頭長部尖端由背動脈末段分出，繞過尿道外口與對側吻合成環",
+   "在陰莖體上、龜頭球的近側由背動脈分出，從陰莖背面繞過側面往腹側走",
+   "在龜頭球的高度由背動脈分出，繞過龜頭球表面，與對側吻合成龜頭動脈弓",
+   "在陰莖根部的坐骨弓處由背動脈分出，繞過陰莖腳進入陰莖海綿體"
+  ],
+  "ans": 1
+ },
+ {
+  "id": "q_ai_cl_114",
+  "type": "mc",
+  "scope": "next-year",
+  "q": "看圖指認：圖中深色框是哪一個構造？（講義 Male p.75 公犬陰莖血管半模式圖，陰莖根在圖的左上方；提示：順著深色框的引線，看它指到的那一對血管是分布到陰莖，還是只從陰莖根部外面經過）",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_iso_vasc_p75",
+  "showImage": true,
+  "target": "ventral-perineal-artery-and-vein",
+  "explain": "正解 D。深色框在圖的左上角（原標籤 Ventral perineal artery and vein），兩條引線指到從上方主幹往圖的左方分出、再沿陰莖根部外緣外面往下走的一紅一藍兩條血管；它們始終畫在陰莖外面，沒有進入勃起組織。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.186：腹側會陰動脈往尾側走，分布到直腸、肛門以及會陰與陰囊的皮膚，不進入陰莖，所以圖上它是四個選項中唯一不往陰莖分布、只從陰莖根部外面經過的那一對。A 錯：內陰部動、靜脈（Internal pudendal artery and vein）的標籤在圖正上方，引線指到最上端、所有血管會合的那兩條主幹。B 錯：陰莖深靜脈與陰莖球靜脈共同幹（Common trunk）的引線指到主幹左側一段藍色靜脈，它是往下接到陰莖根的。C 錯：陰莖背動、靜脈（Dorsal artery and vein of penis）的引線指到沿陰莖彎曲內側（背面）一路往龜頭走的那一對粗血管。本題只考圖上指認，屬下學年脈管學範圍。出處：Male p.75；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、Fig. 4-48。",
+  "units": [
+   "ventral-perineal-artery-and-vein",
+   "internal-pudendal-artery-and-vein"
+  ],
+  "opts": [
+   "內陰部動、靜脈（Internal pudendal artery and vein）",
+   "陰莖深靜脈與陰莖球靜脈共同幹（Common trunk of deep vein of penis and vein of bulbus penis）",
+   "陰莖背動、靜脈（Dorsal artery and vein of penis）",
+   "腹側會陰動、靜脈（Ventral perineal artery and vein）"
+  ],
+  "ans": 3
+ },
+ {
+  "id": "q_ai_cl_115",
+  "type": "mc",
+  "scope": "next-year",
+  "q": "講義 Male p.75 在陰莖根部（圖左上方、坐骨弓處）標出 Deep vein and artery of penis（講義加綠線）。依這張圖與 Evans 解剖指引，這組血管在陰莖根部進出的是下列哪一個構造？",
+  "sex": "M",
+  "badges": [],
+  "examRef": null,
+  "fig": "m_dog_pelvic_penile_vasculature_muscles",
+  "view": "dog_iso_vasc_p75",
+  "showImage": false,
+  "explain": "正解 A。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.186：陰莖深動脈在陰莖球動脈附近分出，在坐骨弓高度、陰莖球的外側，由陰莖腳進入陰莖海綿體；p.193：每一條陰莖腳都由陰莖海綿體構成，由陰莖深動脈供應。伴行的陰莖深靜脈也從這裡離開。講義 p.75 的 Deep vein and artery of penis 兩條引線就指在陰莖根部、往兩側的陰莖腳去的血管。B 錯：陰莖球由同圖另一組 Vein and artery of bulbus penis 進出（Guide p.186、p.193：陰莖球由球動脈供應）。C 錯：龜頭球在陰莖遠端，由背動脈的分支供應（Guide p.186）。D 錯：沿陰莖體包住尿道的尿道海綿體，主要由球動脈往遠側延續供應（Guide p.186）。本題只考血管進出的位置，屬下學年脈管學範圍；陰莖深動脈在切斷面上的位置另見 q_ai_cl_091（p.77）。出處：Male p.75、p.77；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、p.193。",
+  "units": [
+   "deep-vein-and-artery-of-penis",
+   "crus-of-penis",
+   "corpus-cavernosum-penis"
+  ],
+  "opts": [
+   "陰莖腳（陰莖海綿體的近端），位在陰莖球外側",
+   "陰莖球（尿道海綿體在坐骨弓處的膨大），位在左右陰莖腳之間",
+   "龜頭球（包住陰莖骨近端的勃起組織）",
+   "沿陰莖體包住尿道的那一層尿道海綿體"
+  ],
+  "ans": 0
+ }
+]
