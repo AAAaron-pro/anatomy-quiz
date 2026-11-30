@@ -71,6 +71,7 @@
     var kc = k.getContext('2d'); kc.shadowColor = color; kc.shadowBlur = blur; kc.shadowOffsetX = w * 2; kc.drawImage(g, -w * 2, 0); // 只畫出影子
     kc.globalCompositeOperation = 'destination-in'; kc.shadowColor = 'transparent'; kc.drawImage(mask, 0, 0);
     target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.drawImage(k, 0, 0); target.restore();
+    g.width = g.height = k.width = k.height = 0; // 暫存畫布馬上釋放（iPad Safari 的畫布記憶體有上限）
   }
   // 折射：像水底光紋的斜向交錯光網（兩組不同斜率、粗細不一、帶一點起伏）＋一道斜過的彩虹光帶＋幾團強亮光。
   // 全部照整串 NTUVM 的座標畫，字母之間接得起來；呼叫端再用字形遮罩裁掉外面
@@ -173,6 +174,7 @@
     }
     o.globalCompositeOperation = 'source-over'; o.lineWidth = Math.max(1.2, px * 0.008); o.strokeStyle = 'rgba(255,255,255,.7)'; o.strokeText(text, bx, by);
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
+    [dc, dm, sc, off, rc].forEach(function (t) { t.width = t.height = 0; }); // 暫存畫布馬上釋放
     return { w: W, h: H, bx: bx, cy: H / 2 - (by - px * 0.36) }; // cy：字形中心比 canvas 中心高多少
   }
   // 第一頁背景的潑漆：用跟字（薄荷、藍紫、粉）互補的珊瑚紅、琥珀黃、橘，幾團亂潑的漆＋噴濺小點＋甩出去的長條。
@@ -406,7 +408,8 @@
     var rx = 6 - (e.clientY / innerHeight - 0.5) * 12, ry = (e.clientX / innerWidth - 0.5) * 16;
     document.querySelectorAll('.jwrap canvas').forEach(function (j) { j.style.setProperty('--rx', rx + 'deg'); j.style.setProperty('--ry', ry + 'deg'); });
   });
-  var rt, lastW = innerWidth; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW || innerWidth >= 900 || !heroDrawn) { lastW = innerWidth; layoutHero(); } dirty = true; }, 150); }); // iOS 網址列收合只改高度，不重畫果凍字
+  // 只有寬度變了、或高度差很多（不是 iPad／iPhone 網址列收合那一點）才重畫果凍字與潑漆
+  var rt, lastW = innerWidth, lastH = innerHeight; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140 || !heroDrawn) { lastW = innerWidth; lastH = innerHeight; layoutHero(); } dirty = true; }, 150); });
 
   // ---------- 進入單元：鏡頭推進標本片，單元色布幕蓋上後換頁 ----------
   function isLocked(id) { return !!(window.hubLocked && window.hubLocked(id)); }
