@@ -18,6 +18,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import box_rules
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT.parent
 UNITS = [
@@ -123,7 +125,8 @@ def apply_fixes(uid: str, d: dict) -> None:
 
 
 def apply_mark_fixes(uid: str, d: dict) -> None:
-    """套用 scripts/mark_fixes.json：拿掉 OCR 雜訊誤配的標籤框。每項 {fig, view, u, box}，box 要和資料一致（四捨五入到 0.1）；圖不存在就報錯，框已不在就印出略過。"""
+    """套用 scripts/mark_fixes.json：拿掉 OCR 雜訊誤配的標籤框。每項 {fig, view, u, box}，box 要和資料一致（四捨五入到 0.1）；圖不存在就報錯，框已不在就印出略過。
+    有 "set"（例如 {"u": "bladder"} 或 {"box": [...]}）就改這個框而不刪除；box_rules.py 的建議經使用者確認後照原樣搬進來。"""
     p = ROOT / "scripts" / "mark_fixes.json"
     if not p.exists():
         return
@@ -133,6 +136,11 @@ def apply_mark_fixes(uid: str, d: dict) -> None:
         hit = [m for m in v["marks"] if m["u"] == fx["u"] and [round(x, 1) for x in m["box"]] == [round(x, 1) for x in fx["box"]]]
         if not hit:  # 來源資料已經拿掉（例如生殖系統 build_app 的 mark_fixes）就不用再處理，但要讓人看得到
             print(f"[{uid}] 標記修正層：{fx['fig']}/{fx['view']} {fx['u']} 已不在資料裡，略過")
+        if fx.get("set"):
+            assert all(k in ("u", "box") for k in fx["set"]) and d["units"].get(fx["set"].get("u", fx["u"])), f"[{uid}] 標記修正層：{fx} 的 set 不合法"
+            for m in hit:
+                m.update(fx["set"])
+            continue
         v["marks"] = [m for m in v["marks"] if m not in hit]
 
 
@@ -154,6 +162,8 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
         meta["spot"] = True
     apply_fixes(uid, d)
     apply_mark_fixes(uid, d)
+    if uid in box_rules.TIDY_UNITS:  # 依管理員校正歸納的框規則（補邊、併重複框）；雲端校正過的圖執行時整張覆蓋，不受影響
+        print(f"[{uid}] 標籤框規則：", box_rules.tidy(d, src))
     extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []
     extra = [f for f in extra if f.with_name(f.stem + ".review.md").exists()]  # 只收已經過獨立審查的輪次
     for f in extra:  # 人工補題（每輪一個檔，q_ai_cl_* 附加在原題庫後面；格式檢查在 tests/quiz_extra.test.mjs）

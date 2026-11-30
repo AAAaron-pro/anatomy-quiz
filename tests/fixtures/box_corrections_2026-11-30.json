@@ -1,0 +1,1454 @@
+{
+ "_說明": "管理員在正式版校正模式存的框（2026-11-30 從 Firestore corrections/repro 公開讀取，已去掉 by/uid），和組裝當時的原始框。tests/box_rules_test.py 用它驗證 box_rules 的規則。",
+ "views": {
+  "m_boar_divert|lateral": {
+   "w": 2114,
+   "h": 1548,
+   "orig": [
+    {
+     "u": "parietal-vaginal-tunic",
+     "box": [
+      77,
+      75,
+      23,
+      6.8
+     ]
+    },
+    {
+     "u": "cremaster-muscle",
+     "box": [
+      75.9,
+      19.6,
+      20.7,
+      2.6
+     ]
+    },
+    {
+     "u": "ductus-deferens",
+     "box": [
+      75.9,
+      27.4,
+      19.1,
+      2.6
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      75.4,
+      82.9,
+      20.7,
+      2.8
+     ]
+    },
+    {
+     "u": "scrotum",
+     "box": [
+      26.5,
+      46.6,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "testis",
+     "box": [
+      74,
+      67.1,
+      23.2,
+      2.9
+     ]
+    },
+    {
+     "u": "head-of-epididymis",
+     "box": [
+      75.8,
+      35.5,
+      22.1,
+      2.8
+     ]
+    },
+    {
+     "u": "body-of-epididymis",
+     "box": [
+      75.7,
+      3.8,
+      22.1,
+      2.8
+     ]
+    },
+    {
+     "u": "body-of-epididymis",
+     "box": [
+      49.7,
+      55,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "spermatic-cord",
+     "box": [
+      75.8,
+      63.2,
+      18,
+      2.8
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      21.6,
+      6.6,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      26.6,
+      30.3,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      75.6,
+      94.7,
+      18.4,
+      2.6
+     ]
+    },
+    {
+     "u": "ampulla-of-ductus-deferens",
+     "box": [
+      2.9,
+      4.6,
+      12.7,
+      3.2
+     ]
+    },
+    {
+     "u": "bulbourethral-gland",
+     "box": [
+      46.9,
+      5,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "bulbourethral-gland",
+     "box": [
+      76.7,
+      15.6,
+      22.2,
+      2.6
+     ]
+    },
+    {
+     "u": "prostate",
+     "box": [
+      75.8,
+      47.2,
+      17.5,
+      2.6
+     ]
+    },
+    {
+     "u": "bladder",
+     "box": [
+      75.8,
+      86.9,
+      18.7,
+      2.8
+     ]
+    },
+    {
+     "u": "bulbospongiosus-muscle",
+     "box": [
+      76.9,
+      7.8,
+      18.7,
+      2.8
+     ]
+    },
+    {
+     "u": "bulbospongiosus-muscle",
+     "box": [
+      63.8,
+      19.1,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "urethralis-muscle",
+     "box": [
+      75.7,
+      90.7,
+      20.5,
+      2.6
+     ]
+    },
+    {
+     "u": "ischiocavernosus-muscle",
+     "box": [
+      61.9,
+      34.9,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "ischiocavernosus-muscle",
+     "box": [
+      76.7,
+      39.2,
+      18.9,
+      2.6
+     ]
+    },
+    {
+     "u": "retractor-penis-muscle",
+     "box": [
+      44.6,
+      41.2,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "retractor-penis-muscle",
+     "box": [
+      76.6,
+      55.1,
+      17.8,
+      2.6
+     ]
+    },
+    {
+     "u": "glans-penis",
+     "box": [
+      75.8,
+      31.4,
+      14.3,
+      2.6
+     ]
+    },
+    {
+     "u": "crus-of-penis",
+     "box": [
+      75.8,
+      23.5,
+      13.1,
+      2.6
+     ]
+    },
+    {
+     "u": "body-of-penis",
+     "box": [
+      75.7,
+      51.2,
+      14.8,
+      2.6
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "u": "parietal-vaginal-tunic",
+     "box": [
+      75.49,
+      70.53,
+      24.97,
+      11.73
+     ]
+    },
+    {
+     "u": "cremaster-muscle",
+     "box": [
+      75.9,
+      19.6,
+      20.7,
+      2.6
+     ]
+    },
+    {
+     "u": "ductus-deferens",
+     "box": [
+      75.9,
+      27.4,
+      19.1,
+      2.6
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      76.16,
+      82.33,
+      21.04,
+      3.72
+     ]
+    },
+    {
+     "u": "scrotum",
+     "box": [
+      26.5,
+      46.6,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "testis",
+     "box": [
+      75.85,
+      66.41,
+      9.16,
+      4.28
+     ]
+    },
+    {
+     "u": "head-of-epididymis",
+     "box": [
+      75.8,
+      35.5,
+      22.1,
+      2.8
+     ]
+    },
+    {
+     "u": "body-of-epididymis",
+     "box": [
+      75.7,
+      3.8,
+      22.1,
+      2.8
+     ]
+    },
+    {
+     "u": "body-of-epididymis",
+     "box": [
+      49.7,
+      55,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "spermatic-cord",
+     "box": [
+      75.8,
+      63.2,
+      18,
+      2.8
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      21.6,
+      6.6,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      26.6,
+      30.3,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      76.19,
+      94.01,
+      19.83,
+      4.21
+     ]
+    },
+    {
+     "u": "ampulla-of-ductus-deferens",
+     "box": [
+      2.9,
+      4.6,
+      12.7,
+      3.2
+     ]
+    },
+    {
+     "u": "bulbourethral-gland",
+     "box": [
+      46.9,
+      5,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "bulbourethral-gland",
+     "box": [
+      76.7,
+      15.6,
+      22.2,
+      2.6
+     ]
+    },
+    {
+     "u": "prostate",
+     "box": [
+      75.8,
+      47.2,
+      17.5,
+      2.6
+     ]
+    },
+    {
+     "u": "bladder",
+     "box": [
+      75.97,
+      86.1,
+      20.47,
+      4.06
+     ]
+    },
+    {
+     "u": "bulbospongiosus-muscle",
+     "box": [
+      76.9,
+      7.8,
+      18.7,
+      2.8
+     ]
+    },
+    {
+     "u": "bulbospongiosus-muscle",
+     "box": [
+      63.8,
+      19.1,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "urethralis-muscle",
+     "box": [
+      75.95,
+      90.36,
+      21.26,
+      3.63
+     ]
+    },
+    {
+     "u": "ischiocavernosus-muscle",
+     "box": [
+      61.9,
+      34.9,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "ischiocavernosus-muscle",
+     "box": [
+      76.45,
+      38.97,
+      20.08,
+      7.65
+     ]
+    },
+    {
+     "u": "retractor-penis-muscle",
+     "box": [
+      44.6,
+      41.2,
+      3.6,
+      2.6
+     ]
+    },
+    {
+     "u": "retractor-penis-muscle",
+     "box": [
+      76.6,
+      55.1,
+      17.8,
+      2.6
+     ]
+    },
+    {
+     "u": "glans-penis",
+     "box": [
+      75.8,
+      31.4,
+      14.3,
+      2.6
+     ]
+    },
+    {
+     "u": "crus-of-penis",
+     "box": [
+      75.8,
+      23.5,
+      13.1,
+      2.6
+     ]
+    },
+    {
+     "u": "body-of-penis",
+     "box": [
+      75.7,
+      51.2,
+      14.8,
+      2.6
+     ]
+    }
+   ],
+   "img": "repro/images/male/m_boar_specimen_p48.webp"
+  },
+  "m_general_scrotum_testis|scrotum_transverse_layers": {
+   "w": 1898,
+   "h": 1207,
+   "orig": [
+    {
+     "u": "scrotal-septum",
+     "box": [
+      5,
+      73.1,
+      27.1,
+      6
+     ]
+    },
+    {
+     "u": "parietal-vaginal-tunic",
+     "box": [
+      69.5,
+      21.6,
+      4.4,
+      2.6
+     ]
+    },
+    {
+     "u": "visceral-vaginal-tunic",
+     "box": [
+      69.4,
+      24.3,
+      4.8,
+      2.6
+     ]
+    },
+    {
+     "u": "scrotum",
+     "box": [
+      5.2,
+      9.2,
+      50.3,
+      6.3
+     ]
+    },
+    {
+     "u": "tunica-dartos",
+     "box": [
+      59.5,
+      16.5,
+      8.2,
+      2.6
+     ]
+    },
+    {
+     "u": "tunica-vaginalis",
+     "box": [
+      5.4,
+      42.2,
+      28.9,
+      6
+     ]
+    },
+    {
+     "u": "peritoneum",
+     "box": [
+      5.2,
+      50.1,
+      38.2,
+      3.8
+     ]
+    },
+    {
+     "u": "transversus-abdominis-muscle",
+     "box": [
+      8.4,
+      56,
+      34.6,
+      4.1
+     ]
+    },
+    {
+     "u": "tunica-albuginea",
+     "box": [
+      5.4,
+      64.1,
+      30.9,
+      6
+     ]
+    },
+    {
+     "u": "testis",
+     "box": [
+      5.4,
+      82.5,
+      10.7,
+      4.5
+     ]
+    },
+    {
+     "u": "mediastinum-testis",
+     "box": [
+      91,
+      89.1,
+      8.1,
+      2.6
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "u": "scrotal-septum",
+     "box": [
+      5,
+      73.1,
+      27.1,
+      6
+     ]
+    },
+    {
+     "u": "parietal-vaginal-tunic",
+     "box": [
+      68.95,
+      21.48,
+      5.5,
+      5.57
+     ]
+    },
+    {
+     "u": "scrotum",
+     "box": [
+      5.2,
+      9.2,
+      50.3,
+      6.3
+     ]
+    },
+    {
+     "u": "tunica-dartos",
+     "box": [
+      59.5,
+      16.5,
+      8.2,
+      2.6
+     ]
+    },
+    {
+     "u": "tunica-vaginalis",
+     "box": [
+      5.4,
+      42.2,
+      28.9,
+      6
+     ]
+    },
+    {
+     "u": "peritoneum",
+     "box": [
+      5.2,
+      50.1,
+      38.2,
+      3.8
+     ]
+    },
+    {
+     "u": "transversus-abdominis-muscle",
+     "box": [
+      8.4,
+      56,
+      34.6,
+      4.1
+     ]
+    },
+    {
+     "u": "tunica-albuginea",
+     "box": [
+      5.4,
+      64.1,
+      30.9,
+      6
+     ]
+    },
+    {
+     "u": "testis",
+     "box": [
+      5.4,
+      82.5,
+      10.7,
+      4.5
+     ]
+    },
+    {
+     "u": "mediastinum-testis",
+     "box": [
+      91,
+      89.1,
+      8.1,
+      2.6
+     ]
+    }
+   ],
+   "img": "repro/images/male/m_general_scrotum_layers_p08.webp"
+  },
+  "m_general_scrotum_testis|seminiferous_tubule_3d": {
+   "w": 1242,
+   "h": 1134,
+   "orig": [
+    {
+     "u": "ductus-deferens",
+     "box": [
+      0,
+      9.6,
+      16.3,
+      2.6
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      4.2,
+      25.3,
+      9.8,
+      5.2
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      9.9,
+      84.5,
+      16.9,
+      2.6
+     ]
+    },
+    {
+     "u": "rete-testis",
+     "box": [
+      1.6,
+      36.2,
+      12.1,
+      5.4
+     ]
+    },
+    {
+     "u": "seminiferous-tubule",
+     "box": [
+      67.8,
+      4.8,
+      18.9,
+      8.1
+     ]
+    },
+    {
+     "u": "seminiferous-tubule",
+     "box": [
+      2.3,
+      54.3,
+      12.3,
+      4.9
+     ]
+    },
+    {
+     "u": "testicular-fluid",
+     "box": [
+      87.7,
+      40.4,
+      11.4,
+      5.5
+     ]
+    },
+    {
+     "u": "expanded-portion",
+     "box": [
+      72.6,
+      48.3,
+      9.3,
+      5.5
+     ]
+    },
+    {
+     "u": "germ-cell",
+     "box": [
+      53.9,
+      71.9,
+      5.2,
+      4.9
+     ]
+    },
+    {
+     "u": "sertoli-cell",
+     "box": [
+      57.2,
+      96.3,
+      10.7,
+      2.6
+     ]
+    },
+    {
+     "u": "myoid-cell",
+     "box": [
+      84,
+      96.2,
+      9.4,
+      2.6
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "u": "ductus-deferens",
+     "box": [
+      0,
+      8.05,
+      17.72,
+      5.51
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      2.96,
+      24.33,
+      12.99,
+      6.95
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      8.31,
+      83.53,
+      20.27,
+      4.35
+     ]
+    },
+    {
+     "u": "rete-testis",
+     "box": [
+      0,
+      35.23,
+      14.76,
+      6.76
+     ]
+    },
+    {
+     "u": "seminiferous-tubule",
+     "box": [
+      67.27,
+      4.22,
+      20.67,
+      9.85
+     ]
+    },
+    {
+     "u": "seminiferous-tubule",
+     "box": [
+      1.24,
+      53.91,
+      14.43,
+      6.07
+     ]
+    },
+    {
+     "u": "testicular-fluid",
+     "box": [
+      86.82,
+      39.43,
+      13.11,
+      7.06
+     ]
+    },
+    {
+     "u": "expanded-portion",
+     "box": [
+      71.54,
+      47.72,
+      11.96,
+      6.67
+     ]
+    },
+    {
+     "u": "germ-cell",
+     "box": [
+      52.3,
+      71.32,
+      8.22,
+      6.07
+     ]
+    },
+    {
+     "u": "sertoli-cell",
+     "box": [
+      56.14,
+      95.72,
+      12.65,
+      3.57
+     ]
+    },
+    {
+     "u": "myoid-cell",
+     "box": [
+      81.52,
+      95.23,
+      14.37,
+      4.58
+     ]
+    }
+   ],
+   "img": "repro/images/male/m_general_tubule_3d_p09.webp"
+  },
+  "m_general_scrotum_testis|testis_sagittal_duct_system": {
+   "w": 1040,
+   "h": 1029,
+   "orig": [
+    {
+     "u": "ductus-deferens",
+     "box": [
+      82.4,
+      51.6,
+      17.4,
+      2.6
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      86,
+      68.5,
+      11.7,
+      5.9
+     ]
+    },
+    {
+     "u": "tunica-albuginea",
+     "box": [
+      5.4,
+      27.1,
+      7,
+      2.6
+     ]
+    },
+    {
+     "u": "head-of-epididymis",
+     "box": [
+      70.1,
+      2.1,
+      20.6,
+      2.6
+     ]
+    },
+    {
+     "u": "efferent-ductules",
+     "box": [
+      3.6,
+      10.8,
+      14.7,
+      2.6
+     ]
+    },
+    {
+     "u": "body-of-epididymis",
+     "box": [
+      70.9,
+      22.6,
+      24.9,
+      2.9
+     ]
+    },
+    {
+     "u": "rete-testis",
+     "box": [
+      2.9,
+      37.8,
+      10.9,
+      2.6
+     ]
+    },
+    {
+     "u": "septa-testis",
+     "box": [
+      3.6,
+      48.9,
+      6,
+      2.6
+     ]
+    },
+    {
+     "u": "rete-testis-fluid",
+     "box": [
+      82.2,
+      81.8,
+      14.5,
+      5.9
+     ]
+    },
+    {
+     "u": "seminiferous-tubule",
+     "box": [
+      1.2,
+      57.1,
+      14,
+      4.7
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "u": "ductus-deferens",
+     "box": [
+      81.71,
+      52.3,
+      18.88,
+      3.58
+     ]
+    },
+    {
+     "u": "tail-of-epididymis",
+     "box": [
+      84.48,
+      68.78,
+      13.77,
+      7.43
+     ]
+    },
+    {
+     "u": "tunica-albuginea",
+     "box": [
+      3.09,
+      26.91,
+      12.58,
+      7.07
+     ]
+    },
+    {
+     "u": "head-of-epididymis",
+     "box": [
+      70.1,
+      2.1,
+      23.77,
+      4.41
+     ]
+    },
+    {
+     "u": "efferent-ductules",
+     "box": [
+      3.73,
+      9.27,
+      17.04,
+      3.44
+     ]
+    },
+    {
+     "u": "body-of-epididymis",
+     "box": [
+      75.45,
+      22.6,
+      21.86,
+      4.85
+     ]
+    },
+    {
+     "u": "rete-testis",
+     "box": [
+      2.13,
+      37.41,
+      12.44,
+      3.57
+     ]
+    },
+    {
+     "u": "septa-testis",
+     "box": [
+      2.5,
+      46.95,
+      8.76,
+      4.13
+     ]
+    },
+    {
+     "u": "rete-testis-fluid",
+     "box": [
+      81.37,
+      81.1,
+      15.19,
+      7.44
+     ]
+    },
+    {
+     "u": "seminiferous-tubule",
+     "box": [
+      0.65,
+      56.54,
+      15.38,
+      5.67
+     ]
+    }
+   ],
+   "img": "repro/images/male/m_general_testis_sagittal_p09.webp"
+  },
+  "m_ram_penis|ram_dorsal_p44": {
+   "w": 1177,
+   "h": 1523,
+   "orig": [
+    {
+     "u": "inguinal-canal",
+     "box": [
+      1.2,
+      12.2,
+      17.2,
+      2.6
+     ]
+    },
+    {
+     "u": "inguinal-canal",
+     "box": [
+      0,
+      13.9,
+      16,
+      2.7
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      74.9,
+      20.1,
+      10.8,
+      4.4
+     ]
+    },
+    {
+     "u": "bulbourethral-gland",
+     "box": [
+      71.4,
+      36.5,
+      12.4,
+      2.6
+     ]
+    },
+    {
+     "u": "bulbourethral-gland",
+     "box": [
+      71.4,
+      39.2,
+      7.2,
+      2.6
+     ]
+    },
+    {
+     "u": "prostate",
+     "box": [
+      72.8,
+      27.3,
+      10.4,
+      2.6
+     ]
+    },
+    {
+     "u": "prostate",
+     "box": [
+      74.4,
+      28.6,
+      10.3,
+      2.6
+     ]
+    },
+    {
+     "u": "glans-penis",
+     "box": [
+      81.1,
+      64.8,
+      14.5,
+      2.6
+     ]
+    },
+    {
+     "u": "glans-penis",
+     "box": [
+      80,
+      66.5,
+      14.4,
+      2.6
+     ]
+    },
+    {
+     "u": "corpus-spongiosum-penis",
+     "box": [
+      67.7,
+      45.2,
+      13.8,
+      3.8
+     ]
+    },
+    {
+     "u": "penis",
+     "box": [
+      64.3,
+      64.1,
+      6.4,
+      2.6
+     ]
+    },
+    {
+     "u": "penis",
+     "box": [
+      79.7,
+      83.8,
+      6.6,
+      2.6
+     ]
+    },
+    {
+     "u": "penis",
+     "box": [
+      77.2,
+      85.1,
+      6.4,
+      2.6
+     ]
+    },
+    {
+     "u": "prepuce",
+     "box": [
+      81.3,
+      69.5,
+      10.7,
+      2.6
+     ]
+    },
+    {
+     "u": "prepuce",
+     "box": [
+      79.9,
+      71,
+      10.5,
+      2.6
+     ]
+    },
+    {
+     "u": "internal-pudendal-artery",
+     "box": [
+      16.9,
+      0.6,
+      16.8,
+      2.6
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "u": "inguinal-canal",
+     "box": [
+      0.19,
+      11.62,
+      19.21,
+      3.77
+     ]
+    },
+    {
+     "u": "vesicular-gland",
+     "box": [
+      72.63,
+      19.33,
+      15.83,
+      6.15
+     ]
+    },
+    {
+     "u": "bulbourethral-gland",
+     "box": [
+      69.64,
+      36.5,
+      15.67,
+      5.71
+     ]
+    },
+    {
+     "u": "prostate",
+     "box": [
+      73.14,
+      27.82,
+      12.82,
+      3.96
+     ]
+    },
+    {
+     "u": "glans-penis",
+     "box": [
+      78.99,
+      65.72,
+      17.67,
+      3.77
+     ]
+    },
+    {
+     "u": "corpus-spongiosum-penis",
+     "box": [
+      65.94,
+      44.62,
+      16.57,
+      5.16
+     ]
+    },
+    {
+     "u": "penis",
+     "box": [
+      62.79,
+      63.32,
+      9.17,
+      3.96
+     ]
+    },
+    {
+     "u": "penis",
+     "box": [
+      76.19,
+      84.71,
+      10.43,
+      3.96
+     ]
+    },
+    {
+     "u": "prepuce",
+     "box": [
+      78.14,
+      70.22,
+      16.79,
+      3.96
+     ]
+    },
+    {
+     "u": "internal-pudendal-artery",
+     "box": [
+      14.37,
+      0.41,
+      21.08,
+      5.52
+     ]
+    }
+   ],
+   "img": "repro/images/male/m_ram_dorsal_p44.webp"
+  },
+  "m_ram_penis|ram_drawing_p45": {
+   "w": 915,
+   "h": 1380,
+   "orig": [
+    {
+     "u": "glans-penis",
+     "box": [
+      66.5,
+      32.4,
+      21.6,
+      2.6
+     ]
+    },
+    {
+     "u": "urethral-process",
+     "box": [
+      61.5,
+      10.1,
+      31,
+      2.6
+     ]
+    },
+    {
+     "u": "prepuce",
+     "box": [
+      72.8,
+      84,
+      15.1,
+      2.6
+     ]
+    },
+    {
+     "u": "free-end-of-penis",
+     "box": [
+      66.2,
+      56.2,
+      32.2,
+      2.6
+     ]
+    },
+    {
+     "u": "tendinous-cord",
+     "box": [
+      1.4,
+      61.2,
+      28.3,
+      2.6
+     ]
+    }
+   ],
+   "fixed": [
+    {
+     "u": "glans-penis",
+     "box": [
+      64.74,
+      31.23,
+      26,
+      5.51
+     ]
+    },
+    {
+     "u": "urethral-process",
+     "box": [
+      59.74,
+      9.32,
+      34.22,
+      4.54
+     ]
+    },
+    {
+     "u": "prepuce",
+     "box": [
+      70.75,
+      82.64,
+      20.37,
+      4.54
+     ]
+    },
+    {
+     "u": "free-end-of-penis",
+     "box": [
+      64.44,
+      55.03,
+      35.53,
+      5.12
+     ]
+    },
+    {
+     "u": "tendinous-cord",
+     "box": [
+      0,
+      60.03,
+      31.52,
+      5.12
+     ]
+    }
+   ],
+   "img": "repro/images/male/m_ram_penis_drawing_p45.webp"
+  }
+ }
+}

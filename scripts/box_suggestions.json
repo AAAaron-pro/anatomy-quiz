@@ -1,0 +1,895 @@
+{
+ "repro": [
+  {
+   "rule": "M5",
+   "fig": "m_stallion_glands",
+   "view": "dorsal",
+   "u": "ampulla-of-ductus-deferens",
+   "box": [
+    92.1,
+    34.8,
+    6,
+    2.6
+   ],
+   "raw": "儲精囊 Seminal",
+   "set": {
+    "u": "vesicular-gland"
+   },
+   "why": "原文的中文「儲精囊」是 vesicular gland，不是 輸精管壺腹"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_ram_penis",
+   "view": "schematic",
+   "u": "disseminate-prostate",
+   "box": [
+    21.8,
+    90.7,
+    55.1,
+    6.8
+   ],
+   "raw": "No Body of the Prostate",
+   "set": {
+    "u": "body-of-prostate"
+   },
+   "why": "標籤「No Body of the Prostate」完整對上 body of prostate，比目前的 disseminate prostate 更貼切"
+  },
+  {
+   "rule": "M4",
+   "fig": "m_boar_divert",
+   "view": "boar_erect_spiral_p50",
+   "u": "prepuce",
+   "box": [
+    8.9,
+    7.1,
+    5.9,
+    2.6
+   ],
+   "raw": "PEN'S",
+   "set": {
+    "u": "penis"
+   },
+   "why": "標籤「PEN'S」像是 penis（相似度 0.89），和目前的 prepuce 不像（0.36）"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_bg_vasc_a_p76",
+   "u": "vein-of-the-penis",
+   "box": [
+    0.6,
+    6.3,
+    47.7,
+    11.5
+   ],
+   "raw": "Right dorsal artery of dorsal artery Bulbus glandis and vein of penis",
+   "set": {
+    "u": "dorsal-artery-and-vein-of-penis"
+   },
+   "why": "標籤「Right dorsal artery of dorsal artery Bulbus glandis and vein of penis」完整對上 right dorsal artery and vein of penis，比目前的 vein of the penis 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_root_vasc_p77",
+   "u": "internal-pudendal-vein",
+   "box": [
+    10.1,
+    1.2,
+    33.4,
+    3.3
+   ],
+   "raw": "Internal pudendal artery and vein",
+   "set": {
+    "u": "internal-pudendal-artery-and-vein"
+   },
+   "why": "標籤「Internal pudendal artery and vein」完整對上 internal pudendal artery and vein，比目前的 internal pudendal vein 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_root_vasc_p77",
+   "u": "deep-vein-of-penis",
+   "box": [
+    5.7,
+    31.8,
+    16.2,
+    7
+   ],
+   "raw": "Deep artery and vein of penis",
+   "set": {
+    "u": "deep-vein-and-artery-of-penis"
+   },
+   "why": "標籤「Deep artery and vein of penis」完整對上 deep vein and artery of penis，比目前的 deep vein of penis 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_root_vasc_p77",
+   "u": "ventral-perineal-vein",
+   "box": [
+    11.5,
+    11.2,
+    15.6,
+    7
+   ],
+   "raw": "Ventral perineal artery and vein",
+   "set": {
+    "u": "ventral-perineal-artery-and-vein"
+   },
+   "why": "標籤「Ventral perineal artery and vein」完整對上 ventral perineal artery and vein，比目前的 ventral perineal vein 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_root_vasc_p77",
+   "u": "vein-of-bulbus-penis",
+   "box": [
+    68.3,
+    25,
+    15.6,
+    6.9
+   ],
+   "raw": "Artery and vein of bulbus penis",
+   "set": {
+    "u": "vein-and-artery-of-bulbus-penis"
+   },
+   "why": "標籤「Artery and vein of bulbus penis」完整對上 vein and artery of bulbus penis，比目前的 vein of bulbus penis 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_tom_spines",
+   "view": "tom_sag_col_p59",
+   "u": "ductus-deferens",
+   "box": [
+    42.3,
+    95.3,
+    12.3,
+    3
+   ],
+   "raw": "pubic symphysis",
+   "set": {
+    "u": "pubic-symphysis"
+   },
+   "why": "標籤「pubic symphysis」完整對上 pubic symphysis，比目前的 ductus deferens 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_tom_spines",
+   "view": "tom_sag_col_p59",
+   "u": "prostate",
+   "box": [
+    51.7,
+    2.1,
+    6.1,
+    2.6
+   ],
+   "raw": "Urethra",
+   "set": {
+    "u": "urethra"
+   },
+   "why": "標籤「Urethra」完整對上 urethra，比目前的 prostate 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_tom_spines",
+   "view": "tom_sag_col_p59",
+   "u": "urethra",
+   "box": [
+    93,
+    65.4,
+    6.4,
+    2.6
+   ],
+   "raw": "Testis in",
+   "set": {
+    "u": "testis"
+   },
+   "why": "標籤「Testis in」完整對上 testis，比目前的 urethra 更貼切"
+  },
+  {
+   "rule": "M4",
+   "fig": "m_tom_spines",
+   "view": "tom_sag_col_p59",
+   "u": "glans-penis",
+   "box": [
+    8.8,
+    95.2,
+    5.9,
+    2.6
+   ],
+   "raw": "Bladder",
+   "set": {
+    "u": "bladder"
+   },
+   "why": "標籤「Bladder」像是 urinary bladder（相似度 1.00），和目前的 glans penis 不像（0.35）"
+  },
+  {
+   "rule": "M2",
+   "fig": "m_tom_spines",
+   "view": "tom_sag_col_p59",
+   "u": "pubic-symphysis",
+   "box": [
+    86.6,
+    95.4,
+    8,
+    2.9
+   ],
+   "raw": "Epididymis",
+   "set": {
+    "u": "epididymis"
+   },
+   "why": "標籤「Epididymis」完整對上 epididymis，比目前的 pubic symphysis 更貼切"
+  },
+  {
+   "rule": "M6",
+   "fig": "m_tom_spines",
+   "view": "tom_sag_col_p59",
+   "u": "testis",
+   "box": [
+    57.6,
+    95.1,
+    23.8,
+    2.9
+   ],
+   "raw": "Glans peris covered in papillae",
+   "why": "這張圖已有 5 處配錯，這個框的原文「Glans peris covered in papillae」也和 testis 不像"
+  },
+  {
+   "rule": "M4",
+   "fig": "f_ligaments_comparative",
+   "view": "dorsal_ligaments",
+   "u": "vagina",
+   "box": [
+    76.7,
+    88.5,
+    3.8,
+    2.6
+   ],
+   "raw": "VLAva",
+   "set": {
+    "u": "vulva"
+   },
+   "why": "標籤「VLAva」像是 vulva（相似度 0.80），和目前的 vagina 不像（0.36）"
+  },
+  {
+   "rule": "M3",
+   "fig": "f_ewe_tract",
+   "view": "ewe_opened_p46",
+   "u": "uterine-body",
+   "box": [
+    62.4,
+    56.5,
+    10.5,
+    7.6
+   ],
+   "raw": "UB",
+   "set": {
+    "u": "bladder"
+   },
+   "why": "縮寫 UB 的字首對應同圖的 urinary bladder，不是 body of uterus"
+  },
+  {
+   "rule": "M3",
+   "fig": "f_sow_tract",
+   "view": "excised_dorsal_intact_vs_opened",
+   "u": "bladder",
+   "box": [
+    64.3,
+    14.9,
+    3.6,
+    2.6
+   ],
+   "raw": "BL",
+   "set": {
+    "u": "broad-ligament-of-uterus"
+   },
+   "why": "縮寫 BL 的字首對應同圖的 broad ligament，不是 urinary bladder"
+  },
+  {
+   "rule": "M3",
+   "fig": "f_sow_tract",
+   "view": "excised_dorsal_intact_vs_opened",
+   "u": "uterine-body",
+   "box": [
+    26.4,
+    6.5,
+    3.6,
+    2.6
+   ],
+   "raw": "EUB",
+   "set": {
+    "u": "external-uterine-bifurcation"
+   },
+   "why": "縮寫 EUB 的字首對應同圖的 external uterine bifurcation，不是 body of uterus"
+  },
+  {
+   "rule": "M6",
+   "fig": "f_sow_tract",
+   "view": "excised_dorsal_intact_vs_opened",
+   "u": "bladder",
+   "box": [
+    34.9,
+    47.5,
+    3.6,
+    2.6
+   ],
+   "raw": "UB",
+   "why": "這張圖已有 2 處配錯，這個框的原文「UB」也和 urinary bladder 不像"
+  },
+  {
+   "rule": "M6",
+   "fig": "f_sow_tract",
+   "view": "excised_dorsal_intact_vs_opened",
+   "u": "ovary",
+   "box": [
+    66.3,
+    26,
+    3.6,
+    2.6
+   ],
+   "raw": "OD",
+   "why": "這張圖已有 3 處配錯，這個框的原文「OD」也和 right ovary 不像"
+  },
+  {
+   "rule": "M6",
+   "fig": "f_sow_tract",
+   "view": "excised_dorsal_intact_vs_opened",
+   "u": "ovary",
+   "box": [
+    42.4,
+    32.2,
+    3.6,
+    2.6
+   ],
+   "raw": "OD",
+   "why": "這張圖已有 4 處配錯，這個框的原文「OD」也和 right ovary 不像"
+  },
+  {
+   "rule": "M6",
+   "fig": "f_sow_tract",
+   "view": "excised_dorsal_intact_vs_opened",
+   "u": "uterine-tube",
+   "box": [
+    42.6,
+    84.3,
+    8.7,
+    2.6
+   ],
+   "raw": "Oviduct",
+   "why": "這張圖已有 5 處配錯，這個框的原文「Oviduct」也和 uterine tube 不像"
+  },
+  {
+   "rule": "M6",
+   "fig": "f_sow_tract",
+   "view": "excised_dorsal_intact_vs_opened",
+   "u": "uterine-horn",
+   "box": [
+    76.6,
+    25.1,
+    4.6,
+    2.6
+   ],
+   "raw": "tB OD",
+   "why": "這張圖已有 6 處配錯，這個框的原文「tB OD」也和 right uterine horn 不像"
+  },
+  {
+   "rule": "M2",
+   "fig": "f_bitch_bursa",
+   "view": "ventral",
+   "u": "intercornual-ligament",
+   "box": [
+    3.8,
+    74.8,
+    19.5,
+    13.1
+   ],
+   "raw": "g. Intercornual lig. h. Vaginal ring i. Vaginal process of peritoneum",
+   "set": {
+    "u": "vaginal-process-of-peritoneum"
+   },
+   "why": "標籤「g. Intercornual lig. h. Vaginal ring i. Vaginal process of peritoneum」完整對上 vaginal process of peritoneum，比目前的 intercornual ligament 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "f_bitch_tract",
+   "view": "excised_dorsal_opened",
+   "u": "mesometrium",
+   "box": [
+    8.5,
+    6.7,
+    27.7,
+    7.3
+   ],
+   "raw": "Broad Ligament mesometrium",
+   "set": {
+    "u": "broad-ligament-of-uterus"
+   },
+   "why": "標籤「Broad Ligament mesometrium」完整對上 broad ligament，比目前的 mesometrium 更貼切"
+  },
+  {
+   "rule": "M1",
+   "fig": "f_bitch_lab_dissection",
+   "view": "left_lateral_pelvic_p78",
+   "u": "inguinal-canal",
+   "box": [
+    45.7,
+    59.4,
+    3.6,
+    2.6
+   ],
+   "raw": "In. cohca",
+   "why": "字首 ln.＝淋巴結（OCR 常讀成 In.），卻配成非淋巴構造"
+  },
+  {
+   "rule": "M1",
+   "fig": "f_bitch_lab_dissection",
+   "view": "left_lateral_pelvic_p78",
+   "u": "ovarian-artery",
+   "box": [
+    23,
+    11.7,
+    3.6,
+    2.6
+   ],
+   "raw": "v. ovarica",
+   "why": "字首 v.＝靜脈，卻配成動脈"
+  },
+  {
+   "rule": "R3",
+   "fig": "m_general_scrotum_testis",
+   "view": "epididymis_testis_histology",
+   "u": "epididymis",
+   "box": [
+    51.5,
+    32.3,
+    19.4,
+    2.7
+   ],
+   "set": {
+    "box": [
+     51.5,
+     32.3,
+     19.4,
+     6.49
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  },
+  {
+   "rule": "R3",
+   "fig": "m_shared_thermo",
+   "view": "descent_4_stages_p15",
+   "u": "visceral-growth",
+   "box": [
+    62.5,
+    59.1,
+    3.6,
+    2.6
+   ],
+   "set": {
+    "box": [
+     62.5,
+     59.1,
+     3.6,
+     6.6
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  },
+  {
+   "rule": "R3",
+   "fig": "m_dog_tract_and_pelvis",
+   "view": "dog_specimen_p54",
+   "u": "bulbospongiosus-muscle",
+   "box": [
+    76.2,
+    10.2,
+    19.6,
+    2.9
+   ],
+   "set": {
+    "box": [
+     76.2,
+     10.2,
+     19.6,
+     6.57
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  },
+  {
+   "rule": "R3",
+   "fig": "m_tom_spines",
+   "view": "tom_sag_col_p59",
+   "u": "urethra",
+   "box": [
+    93,
+    65.4,
+    6.4,
+    2.6
+   ],
+   "set": {
+    "box": [
+     93.0,
+     65.4,
+     6.4,
+     5.95
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  },
+  {
+   "rule": "R3",
+   "fig": "f_ovary_general",
+   "view": "ovary_cl_spec_p12",
+   "u": "follicle",
+   "box": [
+    49.4,
+    4.3,
+    10.8,
+    3.5
+   ],
+   "set": {
+    "box": [
+     49.4,
+     4.3,
+     10.8,
+     9.06
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  },
+  {
+   "rule": "R3",
+   "fig": "f_oviduct",
+   "view": "regions_and_histology",
+   "u": "infundibulum-of-uterine-tube",
+   "box": [
+    21.7,
+    53.2,
+    16.2,
+    2.7
+   ],
+   "set": {
+    "box": [
+     21.7,
+     53.2,
+     16.2,
+     7.57
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  },
+  {
+   "rule": "R3",
+   "fig": "f_bitch_tract",
+   "view": "bitch_cx_open_p65",
+   "u": "cervix-uteri",
+   "box": [
+    43.4,
+    50.8,
+    4.5,
+    2.6
+   ],
+   "set": {
+    "box": [
+     43.4,
+     50.8,
+     4.5,
+     7.13
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  },
+  {
+   "rule": "R3",
+   "fig": "f_bitch_lab_dissection",
+   "view": "left_lateral_pelvic_p78",
+   "u": "cranial-gluteal-artery",
+   "box": [
+    81,
+    1.1,
+    3.8,
+    2.8
+   ],
+   "set": {
+    "box": [
+     81.0,
+     1.1,
+     3.8,
+     6.49
+    ]
+   },
+   "why": "框下方緊接著一行字，像是同一個標籤的第二行"
+  }
+ ],
+ "avian": [
+  {
+   "rule": "M4",
+   "fig": "a_skin",
+   "view": "p23",
+   "u": "uropygial-gland-papilla",
+   "box": [
+    8.37,
+    89.7,
+    8.5,
+    3.81
+   ],
+   "raw": "papilla",
+   "set": {
+    "u": "lingual-papilla"
+   },
+   "why": "標籤「papilla」像是 lingual papilla（相似度 0.90），和目前的 uropygial gland papilla 不像（0.50）"
+  },
+  {
+   "rule": "M2",
+   "fig": "a_gi_overview",
+   "view": "p28",
+   "u": "ventriculus",
+   "box": [
+    62.5,
+    55.9,
+    6,
+    1.8
+   ],
+   "raw": "Stomach",
+   "set": {
+    "u": "stomach"
+   },
+   "why": "標籤「Stomach」完整對上 stomach，比目前的 ventriculus 更貼切"
+  },
+  {
+   "rule": "M4",
+   "fig": "a_gi_overview",
+   "view": "p29",
+   "u": "supracoracoideus-muscle",
+   "box": [
+    19.7,
+    89.3,
+    6.8,
+    2.4
+   ],
+   "raw": "muscle",
+   "set": {
+    "u": "thigh-muscle"
+   },
+   "why": "標籤「muscle」像是 thigh muscle（相似度 0.90），和目前的 supracoracoideus muscle 不像（0.43）"
+  },
+  {
+   "rule": "M2",
+   "fig": "a_crop",
+   "view": "p30",
+   "u": "thymus",
+   "box": [
+    4.65,
+    32.37,
+    11.39,
+    3.09
+   ],
+   "raw": "Lobes of",
+   "set": {
+    "u": "lobe"
+   },
+   "why": "標籤「Lobes of」完整對上 lobe，比目前的 thymus 更貼切"
+  },
+  {
+   "rule": "M4",
+   "fig": "a_respiration",
+   "view": "p44",
+   "u": "caudal-thoracic-air-sac",
+   "box": [
+    40.8,
+    60.4,
+    9.7,
+    2.6
+   ],
+   "raw": "posterior",
+   "set": {
+    "u": "posterior-air-sac"
+   },
+   "why": "標籤「posterior」像是 posterior air sac（相似度 0.90），和目前的 caudal thoracic air sac 不像（0.21）"
+  },
+  {
+   "rule": "M2",
+   "fig": "a_veins",
+   "view": "p63",
+   "u": "renal-vein",
+   "box": [
+    12.31,
+    89.76,
+    23.14,
+    2.53
+   ],
+   "raw": "renal & renal portal veins",
+   "set": {
+    "u": "renal-portal-vein"
+   },
+   "why": "標籤「renal & renal portal veins」完整對上 renal portal vein，比目前的 renal vein 更貼切"
+  },
+  {
+   "rule": "M2",
+   "fig": "a_veins",
+   "view": "p63",
+   "u": "femoral-vein",
+   "box": [
+    12.2,
+    81.4,
+    24.95,
+    2.58
+   ],
+   "raw": "femoral/external iliac veins",
+   "set": {
+    "u": "external-iliac-vein"
+   },
+   "why": "標籤「femoral/external iliac veins」完整對上 external iliac vein，比目前的 femoral vein 更貼切"
+  }
+ ],
+ "neuro": [
+  {
+   "rule": "N1",
+   "fig": "f_meninges",
+   "view": "p07",
+   "u": "arachnoid",
+   "box": [
+    81.51,
+    81.67,
+    5.57,
+    1.3
+   ],
+   "raw": "Subarachnoid",
+   "drop": true,
+   "why": "框在「Subarachnoid」字中間（前面還有「Sub」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_ventricles",
+   "view": "p08",
+   "u": "arachnoid",
+   "box": [
+    17.97,
+    90.74,
+    9.1,
+    2.72
+   ],
+   "raw": "（subarachnoid",
+   "drop": true,
+   "why": "框在「（subarachnoid」字中間（前面還有「sub」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_ventricles",
+   "view": "p09",
+   "u": "arachnoid",
+   "box": [
+    85.85,
+    25.09,
+    6.09,
+    1.48
+   ],
+   "raw": "Subarachnoid",
+   "drop": true,
+   "why": "框在「Subarachnoid」字中間（前面還有「Sub」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_ventricles",
+   "view": "p09",
+   "u": "arachnoid",
+   "box": [
+    7.57,
+    72.96,
+    5.2,
+    1.11
+   ],
+   "raw": "subarachnoid",
+   "drop": true,
+   "why": "框在「subarachnoid」字中間（前面還有「sub」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_ventricles",
+   "view": "p09",
+   "u": "arachnoid",
+   "box": [
+    16.82,
+    77.31,
+    5.26,
+    1.2
+   ],
+   "raw": "subarachnoid",
+   "drop": true,
+   "why": "框在「subarachnoid」字中間（前面還有「sub」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_sagittal",
+   "view": "p11",
+   "u": "pituitary-gland",
+   "box": [
+    66.78,
+    70.65,
+    6.66,
+    1.94
+   ],
+   "raw": "(Neurohypophysis)",
+   "drop": true,
+   "why": "框在「(Neurohypophysis)」字中間（前面還有「Neuro」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_dien",
+   "view": "p22",
+   "u": "pituitary-gland",
+   "box": [
+    60.6,
+    80.28,
+    11.76,
+    2.5
+   ],
+   "raw": "neurohypophysis",
+   "drop": true,
+   "why": "框在「neurohypophysis」字中間（前面還有「neuro」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_dien_dorsal",
+   "view": "p26",
+   "u": "thalamus",
+   "box": [
+    24.71,
+    45.09,
+    6.89,
+    3.33
+   ],
+   "raw": "epithalamus",
+   "drop": true,
+   "why": "框在「epithalamus」字中間（前面還有「epith」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_tongue",
+   "view": "p73",
+   "u": "vallate-papillae",
+   "box": [
+    23.68,
+    19.56,
+    15.04,
+    4.36
+   ],
+   "raw": "⮚Circumvallate",
+   "drop": true,
+   "why": "框在「⮚Circumvallate」字中間（前面還有「⮚Circum」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_eyem",
+   "view": "p82",
+   "u": "optic-chiasm",
+   "box": [
+    57.41,
+    47.77,
+    8.63,
+    3.27
+   ],
+   "raw": "prechiasmatic",
+   "drop": true,
+   "why": "框在「prechiasmatic」字中間（前面還有「pre」）"
+  },
+  {
+   "rule": "N1",
+   "fig": "f_eyeball",
+   "view": "p86",
+   "u": "scleral-venous-sinus",
+   "box": [
+    25.64,
+    22.24,
+    9.12,
+    3.4
+   ],
+   "raw": "室(櫛狀韌帶)由鞏膜靜脈竇回至靜脈",
+   "drop": true,
+   "why": "「室(櫛狀韌帶)由鞏膜靜脈竇回至靜脈」是另一個構造（後接「竇」）"
+  }
+ ]
+}
