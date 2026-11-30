@@ -145,7 +145,7 @@ details.br>summary:hover{background:var(--soft)}
 .ins-head{padding:14px 18px 8px;display:grid;gap:3px}
 .ins-head .tier{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.06em;color:var(--tc)}
 .ins-head h2{font:600 26px/1.2 var(--f-display);margin:0}
-.ins-head .en{font:italic 16px var(--f-display);color:var(--muted)}
+.ins-head .zh{font:400 15px var(--f-body);color:var(--muted)}
 .ins-head .src{font:11.5px var(--f-mono);color:var(--muted)}
 .vbadge{font:11px var(--f-body);color:var(--ok);border:1px solid currentColor;border-radius:4px;padding:0 5px;letter-spacing:0}
 .vbadge.warn{color:var(--ochre)}
@@ -182,7 +182,7 @@ table.sp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
 .unit-main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 .unit-head{display:flex;align-items:flex-end;gap:8px 18px;flex-wrap:wrap;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
 .unit-head h1{font:600 32px/1.15 var(--f-display);margin:0}
-.unit-head .en{font:italic 18px var(--f-display);color:var(--muted)}
+.unit-head .zh{font:400 17px var(--f-body);color:var(--muted)}
 .unit-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
 .unit-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0;min-height:0;overflow:auto}
 .unit-grid section{padding:14px 20px;border-right:1px solid var(--line);min-width:0}
@@ -211,7 +211,7 @@ table.sp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
 .map-more{position:absolute;right:12px;bottom:8px;font-size:12px}
 /* 目錄是彈性直欄：項目不可被壓縮，否則長學名會溢出蓋到隔壁列 */
 .rail-body>*,.tier-list>*,details.br>*{flex-shrink:0}
-.row .nm,.row i,.ins-head h2,.ins-head .en,.unit-head h1,.unit-head .en,.answer h2,.answer .en{overflow-wrap:anywhere}
+.row .nm,.row i,.ins-head h2,.ins-head .zh,.unit-head h1,.unit-head .zh,.answer h2,.answer .zh{overflow-wrap:anywhere}
 
 /* quiz / review / mistakes */
 .work{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
@@ -259,7 +259,7 @@ textarea.field{min-height:120px;resize:vertical}
 .rate .r1{border-color:var(--carmine)} .rate .r4{border-color:var(--ok)}
 .card-stage{display:grid;grid-template-columns:minmax(0,max-content) minmax(300px,1fr);gap:28px;align-items:start} /* 圖照原比例佔它需要的寬度，答案緊貼在右邊，不留大片空白 */
 .answer h2{font:600 28px/1.2 var(--f-display);margin:0}
-.answer .en{font:italic 16px var(--f-display);color:var(--muted)}
+.answer .zh{font:400 15px var(--f-body);color:var(--muted)}
 .stats{display:flex;gap:18px;flex-wrap:wrap}
 .stat{display:grid}
 .stat b{font:600 22px var(--f-display);font-variant-numeric:tabular-nums}
@@ -289,7 +289,7 @@ dialog::backdrop{background:var(--dim)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;z-index:90;font-size:14px;max-width:90vw}
 
 /* tablet & phone */
-@media (max-width:1180px){.cols{grid-template-columns:228px minmax(0,1fr) 360px}.search input{width:160px}}
+@media (max-width:1180px){.cols{grid-template-columns:228px minmax(0,1fr) 360px}.search input{width:160px}.top{flex-wrap:wrap;gap:6px 10px}nav.pages{order:5;width:100%;overflow-x:auto}} /* 英文品牌＋雙語選單較寬，iPad 橫向也讓選單換到第二列 */
 @media (max-width:1023px){
   body{overflow:auto}
   .app{height:auto;min-height:100dvh}
@@ -324,3 +324,11 @@ dialog::backdrop{background:var(--dim)}
 @media (pointer:fine){.mk{min-width:0;min-height:0}.mk.at{min-width:28px;min-height:28px}}
 .node[data-col="up"],.node[data-col="down"]{width:min(200px,19%)}
 @media (max-width:1280px){.tabs kbd{display:none}.tabs button{min-width:0;padding:0 4px;font-size:13px}}
+/* 英文為主、中文為輔（2026-11-30）：中文是名稱後的小字；選單、分頁、品牌把中文疊在英文下一行 */
+small.zh{font-size:.72em;font-weight:400;color:var(--muted);margin-left:.45em;letter-spacing:0}
+i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
+.bi{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.bi small.zh,.rail-tabs small.zh{display:block;margin:1px 0 0;font-size:10.5px}
+.brand .bi{align-items:flex-start}
+.row .nm i.zh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[aria-current="page"] small.zh,[aria-selected="true"] small.zh{color:inherit;opacity:.8}
