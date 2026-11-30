@@ -70,19 +70,28 @@
     var body = c.createLinearGradient(0, 0, 0, H);
     body.addColorStop(0, '#5fd3c7'); body.addColorStop(0.55, '#1d9488'); body.addColorStop(1, '#0b4f4a');
     c.fillStyle = body;
-    for (var i = 40; i >= 1; i--) { var t = i / 40; c.globalAlpha = 0.05 + 0.07 * (1 - t); c.fillText(text, bx + dx * t, by + dy * t); }
+    for (var i = 40; i >= 1; i--) { var t = i / 40; c.globalAlpha = 0.025 + 0.045 * (1 - t); c.fillText(text, bx + dx * t, by + dy * t); } // 厚度淡一點：透得到後面
     var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
     var o = off.getContext('2d'); o.scale(dpr, dpr); o.font = font;
     var face = o.createLinearGradient(-offsetX, 0, spanW - offsetX, 0);
     face.addColorStop(0, '#b9f6ec'); face.addColorStop(0.35, '#5cc9bd'); face.addColorStop(0.65, '#9fb0f2'); face.addColorStop(1, '#f5b8cb');
-    o.globalAlpha = 0.8; o.fillStyle = face; o.fillText(text, bx, by);
+    o.globalAlpha = 0.52; o.fillStyle = face; o.fillText(text, bx, by); // 表面半透明
     o.globalAlpha = 1; o.globalCompositeOperation = 'source-atop';
+    // 果凍的內緣亮邊：沿字的邊緣往內透光
+    o.save(); o.lineJoin = 'round'; o.shadowColor = 'rgba(255,255,255,.7)'; o.shadowBlur = px * 0.09; o.lineWidth = px * 0.05; o.strokeStyle = 'rgba(255,255,255,.4)'; o.strokeText(text, bx, by); o.restore();
     var shade = o.createLinearGradient(0, by - px * 0.72, 0, by);
     shade.addColorStop(0, 'rgba(255,255,255,.75)'); shade.addColorStop(0.28, 'rgba(255,255,255,.12)'); shade.addColorStop(0.7, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(6,70,66,.28)');
     o.fillStyle = shade; o.fillRect(0, 0, W, H);
     var spec = o.createRadialGradient(W * 0.28, by - px * 0.62, 0, W * 0.28, by - px * 0.62, px * 0.5);
     spec.addColorStop(0, 'rgba(255,255,255,.7)'); spec.addColorStop(1, 'rgba(255,255,255,0)');
     o.fillStyle = spec; o.fillRect(0, 0, W, H);
+    // 光穿過果凍在底部聚成的亮帶（焦散），和一道銳利的小高光
+    var cau = o.createRadialGradient(W * 0.62, by - px * 0.1, 0, W * 0.62, by - px * 0.1, px * 0.55);
+    cau.addColorStop(0, 'rgba(225,255,248,.55)'); cau.addColorStop(1, 'rgba(225,255,248,0)');
+    o.fillStyle = cau; o.fillRect(0, 0, W, H);
+    o.save(); o.translate(W * 0.2, by - px * 0.6); o.rotate(-0.35); o.scale(1, 0.28);
+    var gl = o.createRadialGradient(0, 0, 0, 0, 0, px * 0.16); gl.addColorStop(0, 'rgba(255,255,255,.95)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+    o.fillStyle = gl; o.fillRect(-px * 0.2, -px * 0.2, px * 0.4, px * 0.4); o.restore();
     o.globalCompositeOperation = 'source-over'; o.lineJoin = 'round'; o.lineWidth = Math.max(1.5, px * 0.01); o.strokeStyle = 'rgba(255,255,255,.6)'; o.strokeText(text, bx, by);
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
     return { w: W, h: H };
@@ -95,13 +104,15 @@
     var W = innerWidth, H = innerHeight, narrow = W < 900, gap = narrow ? 0 : W * 0.06;
     var m = document.createElement('canvas').getContext('2d'); m.font = JFONT.replace('{px}', 100);
     var wN = m.measureText('NTU').width / 100, wV = m.measureText('VM').width / 100;
-    var px = narrow ? Math.min(W * 0.86 / wN, H * 0.3) : Math.min((W * 0.94 - gap) / (wN + wV), H * 0.62);
+    var px = narrow ? Math.min(W * 0.7 / wN, H * 0.25) : Math.min((W * 0.76 - gap) / (wN + wV), H * 0.5); // 使用者：小一點
     var a = drawJelly(hero[0].cv, 'NTU', px, 0, (wN + wV) * px + gap), b = drawJelly(hero[1].cv, 'VM', px, wN * px + gap, (wN + wV) * px + gap);
-    if (narrow) { hero[0].o.nx = 0; hero[0].o.ny = -0.165; hero[1].o.nx = 0; hero[1].o.ny = 0.085; } // 使用者要 NTUVM 再低一點、更置中
+    // 字形中心比 canvas 中心高約 0.18 字高；把字放在第一頁上方空間的正中間（下面是按鈕區）
+    var lift = 0.18 * px / H;
+    if (narrow) { hero[0].o.nx = 0; hero[0].o.ny = -0.155 + lift; hero[1].o.nx = 0; hero[1].o.ny = -0.155 + lift + px * 1.0 / H; }
     else {
       var total = a.w + b.w + gap - px * 0.16;
       hero[0].o.fx = (-total / 2 + a.w / 2) / W; hero[1].o.fx = (total / 2 - b.w / 2) / W;
-      hero[0].o.fy = hero[1].o.fy = 0.02;
+      hero[0].o.fy = hero[1].o.fy = -0.08 + lift;
     }
     dirty = true;
   }

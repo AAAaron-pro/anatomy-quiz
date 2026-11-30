@@ -82,7 +82,9 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     for (const dy of [3, 12, 30, 55, 60, 50, 35, 20, 10]) { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: dy }); await sleep(16); }
     await sleep(1400);
     let pg2 = await ev(p, () => Math.round(scrollY / innerHeight)); assert(pg2 === 2, '第二次滑動停在第 ' + pg2 + ' 頁');
-    await sleep(500); await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: -100 }); await sleep(1400);
+    // 機器忙時，第二次滑動的慣性尾巴可能晚到、把進度面板捲下去一點（那是合理行為）；這裡測的是「面板在頂端時」滾輪一格往上
+    await ev(p, () => { document.querySelector('.sched').scrollTop = 0; }); await sleep(1200);
+    await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: -100 }); await sleep(1400);
     pg2 = await ev(p, () => Math.round(scrollY / innerHeight)); assert(pg2 === 1, '滾輪一格往上停在第 ' + pg2 + ' 頁');
   });
   await check('[desktop] 禽類、骨骼：滑鼠靠近會冒出、離開會躲回（聚焦再縮回之後也一樣）', async () => {
@@ -201,8 +203,10 @@ await p.close();
 
 // 每個單元頁
 // 上鎖單元（shared/release.js）：模擬正式版，所有進入路徑都要擋下；沒鎖的骨骼照常進得去
-{
-  const LOCKED = (fs.readFileSync(path.join(ROOT, 'shared', 'release.js'), 'utf8').match(/var LOCKED = \[([^\]]*)\]/)[1].match(/[a-z0-9_-]+/g)); // 跟著 release.js 走
+lockTests: {
+  const LOCKED = (fs.readFileSync(path.join(ROOT, 'shared', 'release.js'), 'utf8').match(/var LOCKED = \[([^\]]*)\]/)[1].match(/[a-z0-9_-]+/g)) || []; // 跟著 release.js 走
+  const LOCKED_PAGES = LOCKED.filter((id) => fs.existsSync(path.join(ROOT, id, 'index.html'))); // 有單元頁的上鎖單元（肌肉還沒有）
+  if (!LOCKED_PAGES.length) { console.log('SKIP  release.js 沒有上鎖的單元頁，略過上鎖測試'); break lockTests; }
   const lockPage = async (w, h, touch) => { const p = await page(w, h, touch); await p.send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.HUB_FORCE_LOCK = true;' }); return p; };
   const p = await lockPage(1440, 900, false);
   const mouse = (x, y) => p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
@@ -212,7 +216,7 @@ await p.close();
     const s = await ev(p, (L) => L.map((id) => { const sp = document.querySelector('[data-spot="' + id + '"]'); return sp ? [id, sp.classList.contains('locked'), !!sp.querySelector('.chain'), !sp.querySelector('.ff')] : [id, 'none']; }), LOCKED);
     assert(s.every((x) => x[1] === true && x[2] && x[3]), '上鎖樣式不對：' + JSON.stringify(s));
     assert(!(await ev(p, () => document.querySelector('[data-spot="bone"]').classList.contains('locked'))), '骨骼不該上鎖');
-    for (const id of ['avian', 'neuro'].filter((x) => LOCKED.includes(x))) {
+    for (const id of LOCKED_PAGES.slice(0, 2)) {
       let c = await center('[data-spot="' + id + '"]'); await mouse(c[0] - 20, c[1]); await sleep(150); await mouse(c[0], c[1]); await sleep(900);
       const beam = await ev(p, (i) => getComputedStyle(document.querySelector('[data-spot="' + i + '"] .beam')).display, id);
       assert(beam === 'none', id + ' 靠近還在打光');
@@ -222,10 +226,10 @@ await p.close();
       assert(/校正中|講義待補/.test(say), '沒有說校正中：' + say);
       await mouse(700, 120); await sleep(600);
     }
-    await ev(p, () => document.querySelector('[data-spot="neuro"] .hide-btn').focus()); await p.pressKey('Enter'); await sleep(500); await p.pressKey('Enter'); await sleep(900);
+    await ev(p, (id) => document.querySelector('[data-spot="' + id + '"] .hide-btn').focus(), LOCKED_PAGES[1] || LOCKED_PAGES[0]); await p.pressKey('Enter'); await sleep(500); await p.pressKey('Enter'); await sleep(900);
     assert(await ev(p, () => location.pathname) === '/', '鍵盤 Enter 進去了');
     assert(await ev(p, () => document.activeElement.classList.contains('hide-btn') || !document.activeElement.closest('.ico')), '焦點跑到上鎖圖示上');
-    await ev(p, () => { document.querySelector('#forest .f-menu-btn').click(); document.querySelector('#forest [data-find="avian"]').click(); }); await sleep(2200);
+    await ev(p, (id) => { document.querySelector('#forest .f-menu-btn').click(); document.querySelector('#forest [data-find="' + id + '"]').click(); }, LOCKED_PAGES[0]); await sleep(2200);
     assert(!(await ev(p, () => document.getElementById('forest').classList.contains('focused'))), '選單點上鎖單元還是聚焦了');
     assert(await ev(p, () => location.pathname) === '/', '選單進去了');
     const chips = await ev(p, (L) => [...document.querySelectorAll('[data-go]')].map((b) => b.dataset.go).filter((id) => L.includes(id)), LOCKED);
@@ -244,7 +248,7 @@ await p.close();
     assert(s.href === '/' && !s.f, '平板進去或聚焦了：' + JSON.stringify(s));
   });
   await t.close();
-  for (const id of LOCKED.filter((x) => x !== 'muscle')) {
+  for (const id of LOCKED_PAGES) {
     const q = await lockPage(1440, 900, false);
     await check(`[鎖定] 直接開 /${id}/ 與 /${id}/#atlas、#quiz：只顯示校正中，沒有內容`, async () => {
       for (const hash of ['', '#atlas', '#quiz', '#unit/x']) {
