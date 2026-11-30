@@ -119,11 +119,18 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     await p.clickPoint(chip[0], chip[1]); await sleep(300);
     assert(!(await ev(p, () => document.querySelectorAll('.ripple').length)), '點按鈕也出現漣漪');
     await p.clickPoint(600, 320); await sleep(250);
-    const s = await ev(p, () => ({ rip: document.querySelectorAll('.ripple').length, moved: [...document.querySelectorAll('.jwrap')].some((e) => /\) translate\(/.test(e.style.transform)) }));
+    const s = await ev(p, () => ({ rip: document.querySelectorAll('.ripple').length, moved: [...document.querySelectorAll('.jwrap')].some((e) => /deg\) translate\(/.test(e.style.transform)) }));
     assert(s.rip === 1 && s.moved, '沒有漣漪或字母沒彈開：' + JSON.stringify(s));
     await sleep(2800);
     const pg = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
     assert(pg[0] === 1 && pg[1] === 0, '沒有滑到森林或漣漪沒清掉：' + pg);
+    // 點擊後、視角還在滑的時候用觸控板滑一下：慣性尾巴拖到滑完之後也不能把頁面衝到第三頁；連點只算一次
+    await p.goto(srv.baseUrl + '/'); await sleep(1500);
+    await p.clickPoint(600, 320); await sleep(80); await p.clickPoint(620, 330); await sleep(300);
+    assert(await ev(p, () => document.querySelectorAll('.ripple').length) === 1, '連點出現兩圈漣漪');
+    for (let i = 0; i < 60; i++) { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: Math.max(1, 60 - i) }); await sleep(40); }
+    await sleep(1500);
+    assert(await ev(p, () => Math.round(scrollY / innerHeight)) === 1, '滑行中的慣性把頁面衝過頭了');
     await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await p.goto(srv.baseUrl + '/'); await sleep(1200); await p.clickPoint(600, 320); await sleep(600);
     const rm = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
@@ -415,7 +422,7 @@ if (first) {
     const s = await ev(q, () => ({ head: document.querySelector('.work-head').innerText, front: document.querySelector('.answer').innerText, ans: null }));
     assert(/依考試計畫/.test(s.head), '複習頁沒有採用考試計畫：' + s.head.slice(0, 120));
     await ev(q, () => document.querySelector('[data-flip]').click()); await sleep(300);
-    const name = await ev(q, () => [document.querySelector('.answer h2').innerText.trim(), document.querySelector('.answer .en').innerText.trim()]);
+    const name = await ev(q, () => [document.querySelector('.answer h2').innerText.trim(), document.querySelector('.answer .zh').innerText.trim()]);
     assert(name[0] && !s.front.includes(name[0]), '翻面前的提示就含答案「' + name[0] + '」');
     assert(!name[1] || name[1].length < 3 || !s.front.toLowerCase().includes(name[1].toLowerCase()), '翻面前的提示就含英文答案「' + name[1] + '」');
     await ev(q, () => localStorage.removeItem('hub_unit_exams_v1'));

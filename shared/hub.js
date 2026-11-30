@@ -216,7 +216,7 @@
   // 用事件自己的時間戳：主執行緒卡住時（森林第一次繪製）Date.now() 照走，會誤以為 wheel 已經停了
   addEventListener('wheel', function (e) {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // 縮放與左右滑（瀏覽器上一頁）不攔
-    if (autoNav) { e.preventDefault(); return; } // 點擊後視角正在滑，不要被滾輪打斷
+    if (autoNav) { e.preventDefault(); lastT = e.timeStamp; lastD = Math.abs(e.deltaY); pageLock = e.timeStamp + 200; return; } // 點擊後視角正在滑：吃掉滾輪，並記住慣性，滑完後的尾巴不能當新手勢
     var now = e.timeStamp, d = Math.abs(e.deltaY), gap = now - lastT, prevD = lastD;
     lastT = now; lastD = d;
     if (now < pageLock) { e.preventDefault(); pageLock = Math.max(pageLock, now + 200); return; } // 換頁中：慣性全部吃掉，也不捲進度面板
@@ -231,6 +231,7 @@
     page(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
   addEventListener('keydown', function (e) {
+    if (autoNav) return;
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.sched,.f-menu')) return; // 進度面板裡的方向鍵留給面板自己捲
     if (e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); page(1); }
     else if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); page(-1); }
@@ -271,8 +272,10 @@
   }
   document.addEventListener('click', function (e) {
     if (autoNav || e.button || camZ > SP * 0.25 || override != null) return;
+    if (getSelection && !getSelection().isCollapsed) return; // 拖曳選字放開不算點擊
     if (e.target.closest && e.target.closest('button,a,input,select,label,.hud,#forest,dialog,.sched')) return; // 按鈕照常做自己的事
     if (RM) { jump(1); return; }
+    autoNav = true; // 連點、延遲期間的滾輪都擋掉
     ripple(e.clientX, e.clientY); hit(e.clientX, e.clientY);
     setTimeout(function () { glide(1); }, 420);
   });
