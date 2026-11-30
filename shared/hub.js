@@ -73,15 +73,21 @@
     var mid = palAt(DEEP, (offsetX + tw / 2) / spanW);
     // 1. 光穿過果凍，在地上投出這個字母顏色的光影（加上一圈淡淡的陰影）
     c.save(); c.translate(W / 2, by + dy + px * 0.08); c.scale(1, 0.16);
-    var fl = c.createRadialGradient(0, 0, 0, 0, 0, W * 0.47); // 半徑小於半張圖，邊緣淡到 0 才不會在字母之間看到切邊 fl.addColorStop(0, rgba(mid, 0.42)); fl.addColorStop(0.55, rgba(mid, 0.16)); fl.addColorStop(1, rgba(mid, 0));
+    // 半徑小於半張圖，邊緣淡到 0 才不會在字母之間看到切邊
+    var fl = c.createRadialGradient(0, 0, 0, 0, 0, W * 0.47); fl.addColorStop(0, rgba(mid, 0.42)); fl.addColorStop(0.55, rgba(mid, 0.16)); fl.addColorStop(1, rgba(mid, 0));
     c.fillStyle = fl; c.fillRect(-W, -W, W * 2, W * 2); c.restore();
-    // 2. 厚度：一層層往後疊，顏色照色系、越後面越深；再用由上到下的明暗做出側面
-    for (var i = 56; i >= 1; i--) { var t = i / 56; c.globalAlpha = 0.02 + 0.045 * (1 - t); c.fillStyle = palGrad(c, DEEP, 1, offsetX, spanW); c.fillText(text, bx + dx * t, by + dy * t); }
-    c.globalAlpha = 1; c.save(); c.globalCompositeOperation = 'source-atop';
-    var wall = c.createLinearGradient(0, by - px * 0.75, 0, by + dy); wall.addColorStop(0, 'rgba(255,255,255,.28)'); wall.addColorStop(0.6, 'rgba(255,255,255,0)'); wall.addColorStop(1, 'rgba(10,50,70,.32)');
-    c.fillStyle = wall; c.fillRect(0, 0, W, H);
-    var exitL = c.createLinearGradient(0, by - px * 0.2, 0, by + dy); exitL.addColorStop(0, 'rgba(240,255,252,0)'); exitL.addColorStop(1, 'rgba(240,255,252,.5)'); // 光從底部穿出的亮帶
-    c.fillStyle = exitL; c.fillRect(0, 0, W, H); c.restore();
+    // 2. 厚度：在另一張圖上一層層實心往後疊（每層至少隔一個裝置像素，才不會出現條紋），
+    //    做好側面明暗與底部透出的亮帶，再整張半透明貼回來
+    var dc = document.createElement('canvas'); dc.width = cv.width; dc.height = cv.height;
+    var d = dc.getContext('2d'); d.scale(dpr, dpr); d.font = font; d.fillStyle = palGrad(d, DEEP, 1, offsetX, spanW);
+    var n = Math.max(8, Math.ceil(Math.hypot(dx, dy) * dpr));
+    for (var i = n; i >= 1; i--) d.fillText(text, bx + dx * i / n, by + dy * i / n);
+    d.globalCompositeOperation = 'source-atop';
+    var wall = d.createLinearGradient(0, by - px * 0.75, 0, by + dy); wall.addColorStop(0, 'rgba(255,255,255,.35)'); wall.addColorStop(0.55, 'rgba(255,255,255,0)'); wall.addColorStop(1, rgba(palAt(DEEP, (offsetX + tw / 2) / spanW).map(function (v) { return Math.round(v * 0.45); }), 0.55));
+    d.fillStyle = wall; d.fillRect(0, 0, W, H);
+    var exitL = d.createLinearGradient(0, by - px * 0.15, 0, by + dy); exitL.addColorStop(0, 'rgba(240,255,252,0)'); exitL.addColorStop(1, 'rgba(240,255,252,.55)'); // 光從底部穿出的亮帶
+    d.fillStyle = exitL; d.fillRect(0, 0, W, H);
+    c.globalAlpha = 0.55; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr);
     // 3. 正面
     var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
     var o = off.getContext('2d'); o.scale(dpr, dpr); o.font = font; o.lineJoin = 'round';
@@ -89,23 +95,27 @@
     o.globalAlpha = 1; o.globalCompositeOperation = 'source-atop';
     // 邊緣顏色深、中間透：像玻璃和果凍，光在邊緣多走一段路
     o.save(); o.lineWidth = px * 0.12; o.strokeStyle = palGrad(o, DEEP, 0.62, offsetX, spanW); o.shadowColor = rgba(mid, 0.7); o.shadowBlur = px * 0.1; o.strokeText(text, bx, by); o.restore();
-    // 裡面流動的折射光紋：在整串字的座標裡畫幾條起伏的亮帶，字母之間接得起來
+    // 裡面流動的折射光紋：幾條大起伏、斜斜的亮帶（照整串字的座標畫，字母之間接得起來），用這個字母的色系、以濾色疊上去
     var rc = document.createElement('canvas'); rc.width = off.width; rc.height = off.height;
     var r = rc.getContext('2d'); r.scale(dpr, dpr); r.lineCap = 'round';
-    for (var k = 0; k < 7; k++) {
-      var y0 = by - px * (0.08 + 0.105 * k), amp = px * (0.035 + 0.02 * (k % 3)), wl = px * (0.42 + 0.09 * (k % 4)), ph = k * 1.9;
-      r.beginPath();
-      for (var x = -4; x <= W + 4; x += 3) { var sx = x - bx + offsetX, yy = y0 + amp * Math.sin(sx / wl + ph) + amp * 0.45 * Math.sin(sx / (wl * 0.37) + ph * 2.3); if (x < -3) r.moveTo(x, yy); else r.lineTo(x, yy); }
-      r.lineWidth = px * (0.018 + 0.016 * (k % 3)); r.strokeStyle = k % 3 === 1 ? rgba(palAt(PAL, (offsetX + 40 * k) / spanW), 0.9) : 'rgba(255,255,255,.75)';
-      r.shadowColor = 'rgba(255,255,255,.9)'; r.shadowBlur = px * 0.08; r.stroke();
+    for (var k = 0; k < 4; k++) {
+      var y0 = by - px * (0.12 + 0.19 * k), amp = px * (0.07 + 0.025 * (k % 2)), wl = px * (0.5 + 0.12 * k), ph = k * 2.1, pts = [];
+      for (var x = -6; x <= W + 6; x += 3) { var sx = x - bx + offsetX; pts.push([x, y0 + amp * Math.sin(sx / wl + ph) + amp * 0.9 * Math.sin(sx / (wl * 2.7) + ph * 1.3)]); } // 長波讓光紋自然斜過字
+      var lc = palAt(PAL, (offsetX + tw * (0.3 + 0.15 * k)) / spanW).map(function (v) { return Math.min(255, v + 45); });
+      [[px * 0.12, rgba(lc, 0.35), px * 0.12], [px * 0.016, 'rgba(255,255,255,.85)', px * 0.04]].forEach(function (st) { // 外面一圈柔光＋中間一條細亮線
+        r.beginPath(); pts.forEach(function (q, n) { if (n) r.lineTo(q[0], q[1]); else r.moveTo(q[0], q[1]); });
+        r.lineWidth = st[0]; r.strokeStyle = st[1]; r.shadowColor = st[1]; r.shadowBlur = st[2]; r.stroke();
+      });
     }
-    o.globalAlpha = 0.55; o.drawImage(rc, 0, 0, W, H); o.globalAlpha = 1;
+    r.globalCompositeOperation = 'destination-in'; r.shadowBlur = 0; r.fillStyle = '#000'; r.font = font; r.fillText(text, bx, by); // 只留字裡面的部分
+    o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.75; o.drawImage(rc, 0, 0, W, H); o.restore();
+    o.globalCompositeOperation = 'source-atop';
     // 中間偏左上的一團內部亮光（光從正面進來後散開）
     var gl0 = o.createRadialGradient(W * 0.36, by - px * 0.42, 0, W * 0.36, by - px * 0.42, px * 0.55); gl0.addColorStop(0, 'rgba(255,255,255,.45)'); gl0.addColorStop(1, 'rgba(255,255,255,0)');
     o.fillStyle = gl0; o.fillRect(0, 0, W, H);
     // 斜面：左上亮邊、右下暗邊（字看起來是鼓起來的）
     o.save(); o.lineWidth = px * 0.03; o.strokeStyle = 'rgba(255,255,255,.85)'; o.shadowColor = 'rgba(255,255,255,.9)'; o.shadowBlur = px * 0.04; o.strokeText(text, bx - px * 0.018, by - px * 0.024); o.restore();
-    o.save(); o.lineWidth = px * 0.035; o.strokeStyle = 'rgba(12,58,72,.32)'; o.shadowColor = 'rgba(12,58,72,.3)'; o.shadowBlur = px * 0.05; o.strokeText(text, bx + px * 0.022, by + px * 0.03); o.restore();
+    o.save(); o.lineWidth = px * 0.035; o.strokeStyle = rgba(mid, 0.45); o.shadowColor = rgba(mid, 0.4); o.shadowBlur = px * 0.05; o.strokeText(text, bx + px * 0.022, by + px * 0.03); o.restore(); // 暗邊用這個字母自己的深色，不要灰濁
     // 上緣反光、底部焦散、一道銳利小高光
     var shade = o.createLinearGradient(0, by - px * 0.72, 0, by);
     shade.addColorStop(0, 'rgba(255,255,255,.6)'); shade.addColorStop(0.25, 'rgba(255,255,255,.08)'); shade.addColorStop(0.75, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(255,255,255,.18)');
