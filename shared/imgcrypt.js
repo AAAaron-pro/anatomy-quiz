@@ -1,6 +1,7 @@
 /* 講義圖解密：公開網站上沒有明文講義圖（images/ 不進 git），<img> 載入失敗時改抓 images.enc/…webp.bin，
    用登入後從 Firestore secrets/images 取得的金鑰在瀏覽器解密，換成 blob 網址。本機開發有明文圖就不會觸發。
-   金鑰只留在記憶體，不存本機；登出後新開的頁面就看不到講義圖。格式見 scripts/encrypt_images.mjs。 */
+   金鑰只留在記憶體、不存本機，登出或換帳號就作廢。
+   限制：白名單帳號可以從瀏覽器拿到金鑰，而加密檔永遠留在公開的 git 歷史，金鑰外流就收不回來，白名單只能給信任的人。格式見 scripts/encrypt_images.mjs。 */
 import { onUser, getImageKey } from './cloud.js';
 
 let key = null, signedOut = false, warned = false;
@@ -29,7 +30,7 @@ function notice() {
 async function fix(img) {
   const src = img.currentSrc || img.src, url = encUrl(src);
   if (!url) return;
-  if (!key) { waiting.set(img, src); notice(); return; }
+  if (!key) { for (const im of waiting.keys()) if (!im.isConnected) waiting.delete(im); waiting.set(img, src); notice(); return; }
   try { const b = await decrypt(url); if ((img.currentSrc || img.src) === src) img.src = b; } // 等待期間被換成別張圖就不蓋
   catch (e) { console.warn('講義圖解密失敗：', url, e && e.message); }
 }
@@ -37,13 +38,22 @@ async function fix(img) {
 addEventListener('error', (e) => { const t = e.target; if (t && t.tagName === 'IMG' && !/^blob:/.test(t.src)) fix(t); }, true);
 for (const im of document.images) if (im.complete && !im.naturalWidth && im.src) fix(im); // 這支 module 執行前就失敗的圖
 
-onUser(async (user) => {
-  const b64 = user ? await getImageKey() : null;
+let seq = 0;
+async function loadKey(user, tries = 0) {
+  const my = ++seq;
+  key = null; // 登出或換帳號：舊金鑰立刻作廢
+  let b64 = null;
+  try { b64 = user ? await getImageKey() : null; }
+  catch (e) { if (my === seq && tries < 4) setTimeout(() => { if (my === seq) loadKey(user, tries + 1); }, 3000 * (tries + 1)); return; } // 離線或暫時失敗：稍後重試
+  if (my !== seq) return; // 等待期間登入狀態又變了
   signedOut = !b64;
   if (!b64) { if (waiting.size) notice(); return; }
   try {
-    key = await crypto.subtle.importKey('raw', Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+    const k = await crypto.subtle.importKey('raw', Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+    if (my !== seq) return;
+    key = k;
   } catch (e) { console.warn('講義圖金鑰格式錯誤'); return; }
   const list = [...waiting]; waiting.clear();
   for (const [img, src] of list) if (img.isConnected && (img.currentSrc || img.src) === src) fix(img);
-});
+}
+onUser((user) => loadKey(user));

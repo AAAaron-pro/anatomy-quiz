@@ -2,7 +2,7 @@
    格式＝12 bytes IV ＋ AES-256-GCM 密文（尾端含 16 bytes tag），瀏覽器用 WebCrypto 直接解（shared/imgcrypt.js）。
    IV 由 HMAC(金鑰, 明文) 推得：同一張圖每次輸出都一樣，改圖時 git 只會換有變動的檔。
    金鑰（32 bytes base64）放 repo 外：../_private_backups/hub_image_key.txt；第一次用 --new-key 產生。
-   用法：node scripts/encrypt_images.mjs [--new-key] */
+   用法：node scripts/encrypt_images.mjs [--new-key] [--prune] */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,7 +28,7 @@ export function decryptOne(key, buf) {
 const walk = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]) : [];
 
 // 回傳 {written, same, removed}；圖片資料夾不存在的單元整個略過（不刪它的 .bin）
-export function encryptAll(root, key, modules = MODULES) {
+export function encryptAll(root, key, modules = MODULES, prune = false) {
   const n = { written: 0, same: 0, removed: 0 };
   for (const m of modules) {
     const src = path.join(root, m, 'images'), dst = path.join(root, m, 'images.enc');
@@ -42,7 +42,10 @@ export function encryptAll(root, key, modules = MODULES) {
       fs.mkdirSync(path.dirname(out), { recursive: true });
       fs.writeFileSync(out, enc); n.written++;
     }
-    for (const f of walk(dst)) if (!want.has(f)) { fs.unlinkSync(f); n.removed++; } // 來源圖已刪掉的
+    const gone = walk(dst).filter((f) => !want.has(f)); // 來源圖已刪掉的
+    // 一次刪很多通常是 images/ 沒同步完整，不是真的刪圖：要加 --prune 才刪
+    if (gone.length > 5 && !prune) throw new Error(`[${m}] 有 ${gone.length} 個加密檔找不到來源圖；確定要刪請加 --prune`);
+    for (const f of gone) { fs.unlinkSync(f); n.removed++; }
   }
   return n;
 }
@@ -60,6 +63,6 @@ export function readKey(create) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const n = encryptAll(ROOT, readKey(process.argv.includes('--new-key')));
+  const n = encryptAll(ROOT, readKey(process.argv.includes('--new-key')), MODULES, process.argv.includes('--prune'));
   console.log(`加密完成：新寫入 ${n.written}、未變動 ${n.same}、刪除 ${n.removed}`);
 }

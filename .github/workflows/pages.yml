@@ -18,6 +18,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    # workflow_run 只接受本 repo hub-v1 推送成功觸發的（擋 fork PR 冒名 preview-ping）
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'hub-v1' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -27,17 +29,10 @@ jobs:
         with: { ref: main, path: _site }
       - uses: actions/checkout@v4
         with: { ref: hub-v1, path: _site/preview }
-      - name: 預覽版解除單元上鎖；正式版不放上鎖單元的資料檔；拿掉 git 資料
+      - name: 預覽版解鎖、正式版拿掉上鎖單元的資料檔（scripts/pages_prep.sh，優先用 main 的版本）
         run: |
-          f=_site/preview/shared/release.js
-          if [ -f "$f" ]; then sed -i -E 's/(var LOCKED = )\[[^]]*\]/\1[]/' "$f"; grep -q "var LOCKED = \[\];" "$f" || { echo "預覽版解鎖失敗"; exit 1; }; fi
-          r=_site/shared/release.js
-          if [ -f "$r" ]; then
-            for m in $(grep -oE "var LOCKED = \[[^]]*\]" "$r" | grep -oE "[a-z]+" | grep -v -e '^var$' -e '^LOCKED$'); do
-              echo "正式版上鎖：$m"; rm -rf "_site/$m/data.js" "_site/$m/images.enc"
-            done
-          fi
-          rm -rf _site/.git _site/preview/.git _site/.github _site/preview/.github
+          p=_site/scripts/pages_prep.sh; [ -f "$p" ] || p=_site/preview/scripts/pages_prep.sh
+          cp "$p" "$RUNNER_TEMP/prep.sh" && bash "$RUNNER_TEMP/prep.sh" _site
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - id: deploy

@@ -103,8 +103,10 @@ export async function isAdmin() {
   try { return (await f.fs.getDoc(f.fs.doc(f.D, 'admins', user.uid))).exists(); } catch (e) { return false; }
 }
 
-// ---- 講義圖解密金鑰：secrets/images.key，只有 firestore.rules 白名單（admins／viewers）讀得到；沒權限回 null ----
+// ---- 講義圖解密金鑰：secrets/images.key，只有 firestore.rules 白名單（admins／viewers）讀得到；沒權限回 null、其他錯誤丟出 ----
 export async function getImageKey() {
   const f = await load(); if (!f || !user) return null;
-  try { const s = await f.fs.getDoc(f.fs.doc(f.D, 'secrets', 'images')); return s.exists() ? s.data().key || null : null; } catch (e) { return null; }
+  // 沒權限＝null；離線或暫時失敗就丟錯，讓呼叫端稍後重試、不要誤報「未授權」
+  try { const s = await f.fs.getDoc(f.fs.doc(f.D, 'secrets', 'images')); return s.exists() ? s.data().key || null : null; }
+  catch (e) { if (e && e.code === 'permission-denied') return null; throw e; }
 }
