@@ -180,6 +180,8 @@
   function biHtml(en, zh) { return en ? esc(en) + zhTag(String(zh).replace(/\s*\/?\s+[A-Za-z][A-Za-z ]*$/, '')) : esc(zh); } // 目錄的中文常帶英文尾巴（「公牛 Bull」），英文已在前就拿掉
   function enZh(en, zh) { return en ? '<span class="en-line">' + esc(en) + '</span><span class="zh-line">' + esc(zh) + '</span>' : esc(zh); } // 功能與考點：英文在上、中文緊接在下（使用者中文理解較快，兩個都留）
   function examLi(c) { return c.exam.map(function (x, i) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + enZh((c.examEn || [])[i], x[1]) + '</li>'; }).join(''); }
+  function relNm(k) { return '<span class="rel-nm">' + esc(enName(U[k])) + zhTag(U[k].zh) + '</span>'; } // chip 裡英文在上、中文小字在下（iPad 沒有滑鼠，title 提示點不出來）
+  function vZh(v) { return v.en ? '<small class="zh">' + esc(v.label.replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '')) + '</small>' : ''; }
   function figEn(f) { return f.en || f.title; }
   function vEn(v) { return v.en || v.label; }
   function enName(u) { return u.en.replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }).replace(/ Of /g, ' of ').replace(/ And /g, ' and '); }
@@ -336,7 +338,7 @@
       '<div class="plate-wrap" id="plateWrap"><div class="plate" id="plate"><img id="plateImg" alt="' + esc(f.title + '：' + v.label) + '" draggable="false" ' + isrc(v) + '><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
       (mode === 'cover' ? '<span class="plate-hint">點灰色字框作答後翻開；<kbd>R</kbd> 重新遮住</span>' : '') + '</div>' +
       '<div class="strip" data-fig="' + R.fig + '" aria-label="同一主題的其他視角">' + f.views.map(function (x) {
-        return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(x) + '><span title="' + esc(x.label) + '">' + esc(vEn(x)) + '</span></a>';
+        return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(x) + '><span>' + esc(vEn(x)) + '</span>' + vZh(x) + '</a>';
       }).join('') + '</div>';
     if (mode === 'edit') edInit(v); else buildMarkers(v);
     fitPlate();
@@ -506,7 +508,7 @@
       '<h2>' + esc(enName(u)) + '</h2><span class="zh">' + esc(u.zh) + '</span><span class="src">' + esc((unitViews(k)[0] || {}).cite || '') + '</span></div>' +
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="pane" role="tabpanel">' + panes[facet][1]() + '</div>' +
-      '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(U[r.k].zh + '：' + r.text) + '"><em>' + r.type + '</em>' + esc(enName(U[r.k])) + '</button>'; }).join('') +
+      '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(U[r.k].zh + '：' + r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</button>'; }).join('') +
       (u.content ? '<a class="rel primary" href="#unit/' + k + '">單元頁</a>' : '') + '</div>';
   }
   function selectUnit(k) {
@@ -577,8 +579,8 @@
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1>' + esc(enName(u)) + '</h1><span class="zh">' + esc(u.zh) + '</span></div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
       '<a class="btn ghost" href="#map/' + k + '">關聯圖</a>' + (c ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div></div>' + body +
-      '<div class="unit-foot"><span class="lbl">出現在</span><div class="strip">' + vs.map(function (v) { return '<a class="thumb" href="#atlas/' + v.fig + '/' + v.id + '/' + k + '"><img loading="lazy" alt="" ' + isrc(v) + '><span title="' + esc(v.label) + '">' + esc(vEn(v)) + '</span></a>'; }).join('') + '</div>' +
-      (rl.length ? '<span class="lbl">關聯</span><div class="chiprow">' + rl.slice(0, 10).map(function (r) { return '<a class="rel" href="#unit/' + r.k + '" title="' + esc(U[r.k].zh + '：' + r.text) + '"><em>' + r.type + '</em>' + esc(enName(U[r.k])) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+      '<div class="unit-foot"><span class="lbl">出現在</span><div class="strip">' + vs.map(function (v) { return '<a class="thumb" href="#atlas/' + v.fig + '/' + v.id + '/' + k + '"><img loading="lazy" alt="" ' + isrc(v) + '><span>' + esc(vEn(v)) + '</span>' + vZh(v) + '</a>'; }).join('') + '</div>' +
+      (rl.length ? '<span class="lbl">關聯</span><div class="chiprow">' + rl.slice(0, 10).map(function (r) { return '<a class="rel" href="#unit/' + r.k + '" title="' + esc(U[r.k].zh + '：' + r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   }
 
   // ---------- relation map (ego network) ----------
@@ -1088,9 +1090,9 @@
     }).join('');
     w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個單元 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotCount() + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span></div>' +
       '<div class="work-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.8fr);align-items:start">' + cols +
-      '<div class="explain" style="display:grid;gap:8px;grid-column:1/3;grid-row:2"><b style="font:600 16px var(--f-display)">考古題出現過的構造</b><div class="chiprow">' + Object.keys(U).filter(function (k) { return U[k].exam && U[k].content && !U[k].generic; }).sort(function (a, b) { return enName(U[a]).localeCompare(enName(U[b]), 'en'); }).map(function (k) { return '<a class="rel" href="#unit/' + k + '" title="' + esc(U[k].zh) + '">' + esc(enName(U[k])) + '</a>'; }).join('') + '</div></div>' +
+      '<div class="explain" style="display:grid;gap:8px;grid-column:1/3;grid-row:2"><b style="font:600 16px var(--f-display)">考古題出現過的構造</b><div class="chiprow">' + Object.keys(U).filter(function (k) { return U[k].exam && U[k].content && !U[k].generic; }).sort(function (a, b) { return enName(U[a]).localeCompare(enName(U[b]), 'en'); }).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '</div></div>' +
       '<section style="display:grid;gap:12px;grid-row:1/3;grid-column:3"><div class="explain" style="display:grid;gap:10px"><b style="font:600 16px var(--f-display)">今天</b><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期複習</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>新單元</span></div><div class="stat"><b>' + studied + '</b><span>已學單元</span></div></div><a class="btn" href="#review">開始複習</a>' + (last ? '<a class="btn ghost" href="#atlas/' + esc(last) + '">回到上次看的圖</a>' : '<a class="btn ghost" href="#atlas/' + (META.startFig || 'm_general_accessory_glands') + '">' + esc(META.startLabel || '從副性腺開始看圖') + '</a>') + '</div>' +
-      '<div class="explain" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">弱點 ' + ws.length + '</b>' + (ws.length ? ws.slice(0, 5).map(function (k) { return '<a class="rel" href="#unit/' + k + '" title="' + esc(U[k].zh) + '">' + esc(enName(U[k])) + '</a>'; }).join('') + '<a href="#mistakes" style="font-size:13px">看全部</a>' : '<span class="muted" style="font-size:13px">還沒有。測驗或複習答錯的單元會出現在這裡。</span>') + '</div>' +
+      '<div class="explain" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">弱點 ' + ws.length + '</b>' + (ws.length ? ws.slice(0, 5).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '<a href="#mistakes" style="font-size:13px">看全部</a>' : '<span class="muted" style="font-size:13px">還沒有。測驗或複習答錯的單元會出現在這裡。</span>') + '</div>' +
       '<div class="muted" style="font-size:12.5px;line-height:1.7">怎麼用：<br>1. 圖譜：點講義圖上的字，看它指的構造和五面向重點。<br>2. 遮字自測：把字蓋住，點了再翻開。<br>3. 複習：每天到期的單元會在圖上考你。<br>4. 測驗：歷屆與延伸題，答錯會記到弱點。</div></section></div>';
   }
 

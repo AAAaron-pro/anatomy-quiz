@@ -331,7 +331,9 @@ small.zh{font-size:.72em;font-weight:400;color:var(--muted);margin-left:.45em;le
 i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .en-line,.zh-line{display:block}
 .zh-line{font-size:.9em;font-weight:400;color:var(--muted);margin-top:2px}
-.row .nm i.zh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rel-nm{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;padding:4px 0;text-align:left}
+.rel-nm small.zh{margin:0;font-size:11px}
+.thumb small.zh{margin:0;font-size:10.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 [aria-current="page"] small.zh,[aria-selected="true"] small.zh{color:inherit;opacity:.8}
 
 /* 題目圖的局部放大外框（桌機、平板不放大，只當定位容器） */
