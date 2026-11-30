@@ -97,11 +97,11 @@
     var wN = m.measureText('NTU').width / 100, wV = m.measureText('VM').width / 100;
     var px = narrow ? Math.min(W * 0.86 / wN, H * 0.3) : Math.min((W * 0.94 - gap) / (wN + wV), H * 0.62);
     var a = drawJelly(hero[0].cv, 'NTU', px, 0, (wN + wV) * px + gap), b = drawJelly(hero[1].cv, 'VM', px, wN * px + gap, (wN + wV) * px + gap);
-    if (narrow) { hero[0].o.nx = 0; hero[0].o.ny = -0.2; hero[1].o.nx = 0; hero[1].o.ny = 0.06; }
+    if (narrow) { hero[0].o.nx = 0; hero[0].o.ny = -0.165; hero[1].o.nx = 0; hero[1].o.ny = 0.095; } // 使用者要 NTUVM 再低一點、更置中
     else {
       var total = a.w + b.w + gap - px * 0.16;
       hero[0].o.fx = (-total / 2 + a.w / 2) / W; hero[1].o.fx = (total / 2 - b.w / 2) / W;
-      hero[0].o.fy = hero[1].o.fy = -0.07;
+      hero[0].o.fy = hero[1].o.fy = 0.02;
     }
     dirty = true;
   }
@@ -109,7 +109,7 @@
 
   function build() {
     els.forEach(function (o) { o.el.remove(); }); els = []; layers = []; hero = [];
-    var live = UNITS.filter(function (u) { return u.ready; });
+    var live = UNITS.filter(function (u) { return u.ready && !isLocked(u.id); }); // 首頁的快捷按鈕不能指向上鎖的單元
     var totalDue = live.reduce(function (s, u) { return s + u.sum.due; }, 0);
     var mostDue = live.slice().sort(function (a, b) { return b.sum.due - a.sum.due; })[0];
     var lastId = lastVisited(), lastU = live.filter(function (u) { return u.id === lastId; })[0] ||
@@ -128,7 +128,7 @@
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
     if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
     add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，走進森林找單元 ↓</div>',
-      'hello', -40, 0, 0.36, 0, 0.34);
+      'hello', -40, 0, 0.36, 0, 0.365);
 
     layers.push({ name: '森林', tint: '#4d6b1f' }); // 單元藏在森林裡（shared/forest.js），這一層只有森林本身
     // 最後一層：各單元進度與選填的考試日期（填了就算出到 100% 的每日計畫）
@@ -137,7 +137,7 @@
     add(LS, '<h2>進度與考試日期</h2><p class="sub">考試日期選填；填了就照「考前全部掌握」幫你算每天的量，單元裡的複習會照這個排。</p>' +
       UNITS.map(function (u) {
         var s = u.sum, c = col(u.id);
-        if (!u.ready) return '<div class="srow soon" style="--c:' + c + '"><div class="sname"><i></i>' + esc(u.name) + '</div><div class="facts">講義待補</div></div>';
+        if (!u.ready || isLocked(u.id)) return '<div class="srow soon" style="--c:' + c + '"><div class="sname"><i></i>' + esc(u.name) + '</div><div class="facts">' + (u.ready ? '🔒 校正中' : '講義待補') + '</div></div>';
         var m = s.total ? Math.round(s.mastered / s.total * 100) : 0;
         return '<div class="srow" style="--c:' + c + '"><div class="sname"><i></i>' + esc(u.name) + '<b class="num">' + m + '%</b></div>' +
           '<div class="bar"><i style="width:' + m + '%"></i></div>' +
@@ -226,7 +226,9 @@
   var rt, lastW = innerWidth; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW || innerWidth >= 900 || !heroDrawn) { lastW = innerWidth; layoutHero(); } dirty = true; }, 150); }); // iOS 網址列收合只改高度，不重畫果凍字
 
   // ---------- 進入單元：鏡頭推進標本片，單元色布幕蓋上後換頁 ----------
+  function isLocked(id) { return !!(window.hubLocked && window.hubLocked(id)); }
   function enter(id, page) {
+    if (isLocked(id)) { toast('這個單元還在校正中，暫時不能進入'); return; }
     try { localStorage.setItem('hub_last_unit', JSON.stringify(id)); } catch (e) {}
     var href = id + '/' + (page && page !== 'home' ? '#' + page : '');
     document.documentElement.style.setProperty('--tint', col(id));
@@ -316,7 +318,7 @@
   if (document.fonts) document.fonts.load('700 100px Fredoka').then(layoutHero, layoutHero);
   var mh = /^#l(\d(?:\.\d+)?)$/.exec(location.hash), mu = /^#unit-(\w+)$/.exec(location.hash);
   if (mh) { override = +mh[1] * SP; camZ = override; }
-  else if (mu && idx(mu[1]) > 0) { camZ = SP; scrollTo(0, innerHeight); if (window.HubForest) HubForest.open(mu[1], true); history.replaceState(null, '', location.pathname); } // 從單元回來：停在森林，那個單元已經是打開的
+  else if (mu && idx(mu[1]) > 0 && !isLocked(mu[1])) { camZ = SP; scrollTo(0, innerHeight); if (window.HubForest) HubForest.open(mu[1], true); history.replaceState(null, '', location.pathname); } // 從單元回來：停在森林，那個單元已經是打開的
   else if (!RM && !scrollY) camZ = -SP * 0.6;
   requestAnimationFrame(frame);
 })();

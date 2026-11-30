@@ -75,6 +75,15 @@ cloud: `<g class="F"><path d="M40 130c-16 0-26-12-22-26 4-12 18-16 28-10 4-20 26
   hill: `<path d="M0 185c30-50 70-85 110-85s70 35 90 85z" style="fill:var(--tf);stroke:none"/><path d="M0 185c30-50 70-85 110-85s70 35 90 85"/><path d="M40 150c10-4 20-4 30 0M120 130c10-4 20-4 30 2" class="thin"/>`,
 log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="12" ry="15"/></g><ellipse cx="160" cy="155" rx="5" ry="7" class="thin"/><path d="M50 150h40M70 160h50" class="thin"/>`
 });
+  // 上鎖單元的鎖鍊：兩條斜纏的鏈環＋一個鎖頭，線條風格，蓋在圖示上
+  var CHAIN = (function () {
+    var o = '';
+    [[22, 46, 178, 160], [178, 46, 22, 160]].forEach(function (l) {
+      var a = Math.atan2(l[3] - l[1], l[2] - l[0]) * 180 / Math.PI;
+      for (var i = 0; i <= 8; i++) { var x = l[0] + (l[2] - l[0]) * i / 8, y = l[1] + (l[3] - l[1]) * i / 8; o += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (i % 2 ? 9 : 10.5) + '" ry="' + (i % 2 ? 2.2 : 5.5) + '" transform="rotate(' + a.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>'; }
+    });
+    return '<svg class="chain" viewBox="0 0 200 200" aria-hidden="true">' + o + '<path d="M88 112v-12a12 12 0 0 1 24 0v12"/><rect x="80" y="112" width="40" height="32" rx="6"/><path d="M100 124v8"/></svg>';
+  })();
   function art(k, extra) { return '<svg viewBox="' + (k === 'hill' ? '0 95 200 90" preserveAspectRatio="none' : '0 0 200 200') + '" aria-hidden="true"' + (extra || '') + '>' + (LINE[k] || '') + '</svg>'; }
   // 單元圖標：五層同一張線稿往後推成立體線框；T 是管狀（外框＋內襯）
   function icon(id, draw) {
@@ -130,13 +139,15 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
 
   var root, world, units = {}, onEnter, focused = null, view = 0, bound = false;
   function col(u) { return 'var(--u-' + u + ')'; }
+  function locked(id) { return !!(window.hubLocked && window.hubLocked(id)); }
+  function lockTxt(id) { return units[id] && units[id].ready ? '校正中，還不能進入' : '講義待補，還不能進入'; }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
 
   function mount(list, enter) {
     onEnter = enter;
     list.forEach(function (u) { units[u.id] = u; });
     root = document.getElementById('forest');
-    var stars = ''; for (var i = 0; i < 60; i++) stars += '<i style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * 17.9) % 50).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
+    var stars = ''; for (var i = 0; i < 60; i++) stars += '<i' + (i % 3 ? ' class="s"' : '') + ' style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * 17.9) % 50).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
     var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" class="dark"/><path class="lit" d=""/></svg></div><div class="world"><div class="scene">';
     [0, 1, 2].forEach(function (b) {
       h += '<div class="band b' + b + '" data-band="' + b + '">';
@@ -144,12 +155,14 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       RUN.forEach(function (r) { if (r[7] === b) h += '<div class="runner" style="bottom:' + r[1] + '%;width:calc(var(--fw) * ' + r[2] + ');--from:calc(var(--fw) * ' + r[3] + ');--to:calc(var(--fw) * ' + r[4] + ');--dur:' + r[5] + 's;--del:' + r[6] + 's;--c:' + col(r[8]) + '"><div class="face">' + art(r[0]) + '</div></div>'; });
       Object.keys(SPOTS).forEach(function (id) {
         var s = SPOTS[id], u = units[id]; if (s.band !== b || !u) return;
-        h += '<div class="spot how-' + s.how + (u.ready ? '' : ' soon') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--py:' + (s.py == null ? s.y : s.py) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + col(id) + ';--gd:-' + (s.x % 5) + 's">' +
-          '<button type="button" class="hide-btn" data-spot-open="' + id + '" aria-label="找找看：' + u.name + '"></button>' +
-          '<div class="win"><button type="button" class="ico" data-enter="' + id + '"' + (u.ready ? '' : ' aria-disabled="true"') + ' aria-label="進入' + u.name + '" tabindex="-1">' +
-          '<span class="beam"></span><span class="shadow"></span><span class="tilt"><span class="float">' + icon(id, s.how === 'draw') + '</span></span></button></div>' +
-          '<div class="ico-cap"><b>' + u.name + '</b><i>' + u.latin + (u.ready ? ' · 已學 ' + u.sum.learned + '/' + u.sum.total : ' · 講義待補') + '</i></div>' +
-          '<div class="hint-txt">' + s.hint[0] + '</div></div>';
+        var lk = locked(id);
+        h += '<div class="spot how-' + s.how + (u.ready ? '' : ' soon') + (lk ? ' locked' : '') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--py:' + (s.py == null ? s.y : s.py) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + (lk ? 'var(--lock)' : col(id)) + ';--gd:-' + ((s.x % 15) / 10).toFixed(1) + 's">' +
+          '<button type="button" class="hide-btn" data-spot-open="' + id + '" aria-label="' + (lk ? u.name + '：' + lockTxt(id) : '找找看：' + u.name) + '"></button>' +
+          '<div class="win"><button type="button" class="ico" data-enter="' + id + '"' + (u.ready && !lk ? '' : ' aria-disabled="true"') + ' aria-label="' + (lk ? u.name + '（' + lockTxt(id) + '）' : '進入' + u.name) + '" tabindex="-1">' +
+          '<span class="beam"></span><span class="shadow"></span><span class="tilt"><span class="float">' + icon(id, s.how === 'draw') + '</span></span>' + (lk ? CHAIN : '') + '</button></div>' +
+          '<div class="ico-cap"><b>' + u.name + '</b><i>' + (lk ? (u.ready ? '校正中' : '講義待補') : u.latin + (u.ready ? ' · 已學 ' + u.sum.learned + '/' + u.sum.total : ' · 講義待補')) + '</i></div>' +
+          (lk ? '' : '<i class="ff"></i><i class="ff f2"></i>') + // 夜裡繞著藏身處飛的螢火蟲（上鎖的沒有）
+          '<div class="hint-txt">' + (lk ? lockTxt(id) : s.hint[0]) + '</div></div>';
       });
       if (b === 0) CLOUD.forEach(function (c) { h += '<div class="cloud" style="left:' + c[0] + '%;top:' + c[1] + '%;width:calc(var(--fw) * ' + c[2] + ');--dur:' + c[3] + 's;--del:' + c[4] + 's">' + art('cloud') + '</div>'; });
       if (b === 2) FLY.forEach(function (f) { h += '<div class="flyby" style="top:' + (100 - f[1]) + '%;width:calc(var(--fw) * ' + f[2] + ');--dur:' + f[3] + 's;--del:' + f[4] + 's">' + art(f[0]) + '</div>'; });
@@ -158,7 +171,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     });
     h += '</div></div><button type="button" class="f-menu-btn" aria-expanded="false" aria-controls="fMenu">☰ 單元</button>' +
       '<nav class="f-menu" id="fMenu" aria-label="單元" hidden><div class="f-menu-h">在森林裡找單元</div>' +
-      list.map(function (u) { return '<button type="button" data-find="' + u.id + '" style="--c:' + col(u.id) + '"><i></i><span>' + u.name + '</span><small>' + (u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
+      list.map(function (u) { var lk = locked(u.id); return '<button type="button" data-find="' + u.id + '"' + (lk ? ' aria-disabled="true" class="lk"' : '') + ' style="--c:' + (lk ? 'var(--lock)' : col(u.id)) + '"><i></i><span>' + u.name + '</span><small>' + (lk ? (u.ready ? '🔒 校正中' : '🔒 講義待補') : u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
       '</nav><button type="button" class="f-reset" hidden>↩ 縮回全景</button><div class="f-guide" role="status"></div>';
     root.innerHTML = h;
     world = root.querySelector('.world'); focused = null; centers = null; bands = [].slice.call(root.querySelectorAll('.band'));
@@ -235,8 +248,15 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     root.classList.add('focused'); root.querySelector('.f-reset').hidden = false;
     root.querySelector('.f-guide').classList.remove('on'); // 聚焦後只留「再點一下」那句，不要兩句提示
   }
+  // 上鎖的：不聚焦、不進入，只讓圖示冒一下、鎖鍊晃一下，泡泡說「校正中」
+  function sayLocked(id) {
+    var sp = spotEl(id); if (!sp) return;
+    show(id, 3000); sp.classList.add('say', 'nope');
+    clearTimeout(sp._say); sp._say = setTimeout(function () { sp.classList.remove('say', 'nope'); }, 2800);
+  }
   function find(id) {
     var u = units[id]; if (!u) return;
+    if (locked(id)) { setMenu(false); sayLocked(id); return; }
     setMenu(false); setFocus(id);
     var sp = spotEl(id);
     sp.querySelector('.hint-txt').textContent = u.ready ? '再點一下圖示就進入' : '講義待補，還不能進入';
@@ -255,7 +275,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     var sp = spotEl(id); if (!sp) return;
     clearTimeout(timers[id]);
     sp.classList.add('near'); requestAnimationFrame(function () { sp.classList.add('open'); });
-    sp.querySelector('.ico').tabIndex = 0;
+    if (!locked(id)) sp.querySelector('.ico').tabIndex = 0;
     if (ms) timers[id] = setTimeout(function () { hide(id); }, ms);
   }
   function hideNow(id) { var sp = spotEl(id); if (!sp) return; sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1; setTimeout(function () { sp.classList.remove('away'); }, 900); }
@@ -287,7 +307,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   var tipN = 0, guided = false;
   function tip() {
     if (view < 0.9 || document.hidden || focused) return;
-    var ids = Object.keys(SPOTS).filter(function (id) { var sp = spotEl(id); return sp && !sp.classList.contains('open'); });
+    var ids = Object.keys(SPOTS).filter(function (id) { var sp = spotEl(id); return sp && !sp.classList.contains('open') && !locked(id); });
     if (!ids.length) return;
     var id = ids[tipN % ids.length], sp = spotEl(id), hs = SPOTS[id].hint;
     sp.querySelector('.hint-txt').textContent = hs[Math.floor(tipN / Object.keys(SPOTS).length) % hs.length];
@@ -314,6 +334,8 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if ((x = t.closest('.f-menu-btn'))) { setMenu(root.querySelector('.f-menu').hidden); return; }
       if ((x = t.closest('[data-find]'))) { find(x.dataset.find); return; }
       if (t.closest('.f-reset')) { setFocus(null); return; }
+      if ((x = t.closest('[data-enter]')) && locked(x.dataset.enter)) { sayLocked(x.dataset.enter); return; }
+      if ((x = t.closest('[data-spot-open]')) && locked(x.dataset.spotOpen)) { sayLocked(x.dataset.spotOpen); return; }
       if ((x = t.closest('[data-enter]'))) {
         var sp = x.closest('.spot');
         if (!sp.classList.contains('open')) { show(x.dataset.enter, 6000); return; }

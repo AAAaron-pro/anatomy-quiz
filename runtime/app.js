@@ -2,6 +2,13 @@
 (function () {
   'use strict';
   var D = window.VR_DATA;
+  // 上鎖的單元（shared/release.js）：直接開網址或改 hash 也只看到「校正中」，不載入內容
+  var UID = document.documentElement.dataset.unit;
+  if (window.hubLocked && UID && window.hubLocked(UID)) {
+    document.title = '校正中';
+    document.body.innerHTML = '<main class="locked-page" data-testid="locked-page" style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center"><div><h1 style="margin:0 0 8px">這個單元還在校正中</h1><p style="margin:0 0 20px">內容確認完成後就會開放。</p><a href="../" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid currentColor;text-decoration:none">回首頁</a></div></main>';
+    return;
+  }
   var META = D.meta || {}; // 沒有 meta 時沿用生殖系統的預設值
   var REF_TEXT = META.refText || '非生殖構造，在圖上用來定位鄰近的生殖器官。';
   var GROUPS = META.groups || [['M', '公畜'], ['F', '母畜']];
