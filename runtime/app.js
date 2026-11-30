@@ -357,7 +357,8 @@
     var t = Math.min(tx, ty, 1);
     return [cx + dx * t, cy + dy * t * AR];
   }
-  // 框照資料（校正模式）的大小畫，不再外擴；密集排列的字才不會互相重疊。空白交給 scripts/box_rules.py 組裝時留
+  // 畫框時四邊外擴（% 圖寬／圖高）：使用者要舊值 0.3／0.6 的 40%，太大密集排列的字會互相重疊
+  var PADX = .12, PADY = .24;
   function drawMarks(ov, v, sel, opts) {
     opts = opts || {};
     ov.textContent = '';
@@ -376,7 +377,7 @@
     if (opts.blind) (v.blind || []).forEach(function (b) { ov.appendChild(svgEl('rect', { x: b[0], y: b[1], width: b[2], height: b[3], fill: '#dfe6e4' })); });
     v.marks.forEach(function (m, mi) {
       var u = U[m.u], vt = viewTier(m), c = 'var(--p-' + vt + ')', on = m.u === sel;
-      var x = m.box[0], y = m.box[1], w = m.box[2], h = m.box[3];
+      var x = m.box[0] - PADX, y = m.box[1] - PADY, w = m.box[2] + 2 * PADX, h = m.box[3] + 2 * PADY;
       var covered = ('coverAll' in opts) ? (opts.coverAll === true || !!(opts.coverAll && opts.coverAll[m.u])) : (mode === 'cover' && !revealed[mi]);
       if (covered) {
         ov.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, rx: .4, fill: on ? '#17201f' : '#dfe6e4', stroke: c, 'stroke-width': on ? 1.5 : 1, 'vector-effect': 'non-scaling-stroke' }));
@@ -415,7 +416,7 @@
     var v = atlasView(), m = v.marks[i];
     if (!m || !m.at || m.u === R.unit || (mode === 'cover' && !revealed[i])) return;
     var AR = v.w / v.h, g = svgEl('g', { id: 'hov' });
-    var s = rectEdge(m.box, m.at, AR);
+    var s = rectEdge([m.box[0] - PADX, m.box[1] - PADY, m.box[2] + 2 * PADX, m.box[3] + 2 * PADY], m.at, AR);
     g.appendChild(svgEl('line', { x1: s[0], y1: s[1], x2: m.at[0], y2: m.at[1], stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', 'vector-effect': 'non-scaling-stroke', fill: 'none' }));
     g.appendChild(svgEl('ellipse', { cx: m.at[0], cy: m.at[1], rx: .7, ry: .7 * AR, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
     ov.appendChild(g);
