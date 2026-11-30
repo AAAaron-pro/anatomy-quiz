@@ -23,7 +23,7 @@
   };
   var SPECIES = META.species || { M: ['公牛', '公羊', '公豬', '公馬', '公犬', '公貓'], F: ['母牛', '母羊', '母豬', '母馬', '母犬', '母貓'] };
   var GLYPH = { y: '●', n: '○', s: '◐', u: '–' };
-  var TAGS = { past: '重點', mix: '易混', clin: '臨床' };
+  var TAGS = { past: '重點', mix: '易混', clin: '臨床', extra: '補充' }; // extra＝講義沒寫、依文獻或臨床常規補充（使用者 2026-11-30：要和講義內容分開標示）
   var RELCLS = { '空間': 'sp', '功能': 'fn', '流向': 'fl' };
   var RAIL_ON = '本圖單元', RAIL_IDX = '單元索引';
 
@@ -179,7 +179,11 @@
   function nmHtml(k) { return esc(enName(U[k])) + '<i class="zh">' + esc(U[k].zh) + '</i>'; }
   function biHtml(en, zh) { return en ? esc(en) + zhTag(String(zh).replace(/\s*\/?\s+[A-Za-z][A-Za-z ]*$/, '')) : esc(zh); } // 目錄的中文常帶英文尾巴（「公牛 Bull」），英文已在前就拿掉
   function enZh(en, zh) { return en ? '<span class="en-line">' + esc(en) + '</span><span class="zh-line">' + esc(zh) + '</span>' : esc(zh); } // 功能與考點：英文在上、中文緊接在下（使用者中文理解較快，兩個都留）
-  function examLi(c) { return c.exam.map(function (x, i) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + enZh((c.examEn || [])[i], x[1]) + '</li>'; }).join(''); }
+  function examLi(c) {
+    var li = function (x, i) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + enZh((c.examEn || [])[i], x[1]) + '</li>'; }, main = '', extra = '';
+    c.exam.forEach(function (x, i) { if (x[0] === 'extra') extra += li(x, i); else main += li(x, i); });
+    return main + (extra ? '<li class="extra-head">補充（講義未提及）</li>' + extra : '');
+  }
   function relNm(k) { return '<span class="rel-nm">' + esc(enName(U[k])) + zhTag(U[k].zh) + '</span>'; } // chip 裡英文在上、中文小字在下（iPad 沒有滑鼠，title 提示點不出來）
   function vZh(v) { return v.en ? '<small class="zh">' + esc(v.label.replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '')) + '</small>' : ''; }
   function figEn(f) { return f.en || f.title; }
@@ -232,7 +236,7 @@
   function svgEl(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); return e; }
   function tierCls(k) { return 't-' + U[k].tier; }
   // 圖上樣式以「這一頁」是否醒目為準；其他頁醒目的單字降為「重要單字」
-  function viewTier(m) { var t = U[m.u].tier; return m.emph ? 'key' : (t === 'key' || t === 'note' ? 'note' : t); }
+  function viewTier(m) { if (window.HubFix) return HubFix.markTier(m); var t = U[m.u].tier; return m.emph ? 'key' : (t === 'key' || t === 'note' ? 'note' : t); }
   function cite(v) { return v.cite || ''; }
 
   // ---------- routing ----------
@@ -672,17 +676,18 @@
   }
   function renderQuiz() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
-    if (!Q.list.length || Q.stale) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
+    if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
-    var q = Q.list[Q.i];
-    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts"><div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div><span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span><div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div></div>';
-    if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>這個篩選沒有題目</strong>換個篩選，或先去做幾題累積弱點。</div></div></div><div class="work-foot"></div>'; return; }
+    var q = Q.list[Q.i], tp = testPanel('quiz');
+    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts">' + modeBar('quiz') + (T.mode === 'paper' || testRunning() ? '' : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>') + '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div>' : '') + '</div>';
+    if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
+    if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; return; }
     var a = Q.answered[q.id];
     var img = q.fig && q.view && VIEW[q.fig + '|' + q.view] && q.showImage !== false;
-    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + '<span>' + { mc: '單選', cloze: '填空', sa: '簡答', matching: '配對', essay: '申論' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">多解題</span>' : '') + '</div>';
+    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + '<span>' + { mc: 'Multiple choice', cloze: 'Fill in', sa: 'Short answer', matching: 'Matching', essay: 'Essay' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">More than one answer</span>' : '') + '</div>';
     var body = '<div class="qgrid' + (img ? '' : ' noimg') + '"><div style="display:grid;gap:14px">' + meta + '<p class="qstem">' + esc(q.q) + '</p>' + quizInput(q, a) + (a ? quizFeedback(q, a) : '') + '</div>' +
       (img ? qimgHtml(VIEW[q.fig + '|' + q.view], q.target && VIEW[q.fig + '|' + q.view].marks.filter(function (m) { return m.u === q.target; })[0], 'qov', '題目圖片') : '') + '</div>';
-    w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">上一題 <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? '下一題' : '跳過') + ' <kbd>Enter</kbd></button></div>';
+    w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">Previous <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? 'Next' : 'Skip') + ' <kbd>Enter</kbd></button></div>';
     if (img) {
       var v = VIEW[q.fig + '|' + q.view];
       drawMarks($('#qov'), v, q.target || null, { coverAll: true, blind: true, noQ: true, noSpot: true, id: 'q' }); // 看圖指認題標出被問的標籤
@@ -697,29 +702,29 @@
         return '<button class="opt' + cls + '" data-opt="' + i + '"' + (a ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span>' + (a && acc.indexOf(i) >= 0 ? '<span style="margin-left:auto">✓</span>' : (a && a.pick === i ? '<span style="margin-left:auto">✗</span>' : '')) + '</button>';
       }).join('') + '</div>';
     }
-    if (q.type === 'cloze') return '<div style="display:flex;gap:8px"><input class="field" id="clozeIn" autocomplete="off" placeholder="輸入答案（英文）" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-cloze="1"' + (a ? ' disabled' : '') + '>送出</button></div>';
+    if (q.type === 'cloze') return '<div style="display:flex;gap:8px"><input class="field" id="clozeIn" autocomplete="off" placeholder="Type the answer (English)" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-cloze="1"' + (a ? ' disabled' : '') + '>Submit</button></div>';
     if (q.type === 'matching') {
       return '<div class="match">' + q.pairs.map(function (p, i) {
         var pick = a ? a.picks[i] : '';
-        return '<label><span>' + esc(p.label) + '</span><select data-pair="' + i + '"' + (a ? ' disabled' : '') + '><option value="">請選擇</option>' + q.options.map(function (o) { return '<option' + (pick === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>' + (a ? '<span class="' + (pick === p.ans ? 'verdict ok">✓' : 'verdict no">✗ ' + esc(p.ans)) + '</span>' : '<span></span>') + '</label>';
-      }).join('') + '</div>' + (a ? '' : '<div><button class="btn" data-match="1">送出</button></div>');
+        return '<label><span>' + esc(p.label) + '</span><select data-pair="' + i + '"' + (a ? ' disabled' : '') + '><option value="">Choose</option>' + q.options.map(function (o) { return '<option' + (pick === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>' + (a ? '<span class="' + (pick === p.ans ? 'verdict ok">✓' : 'verdict no">✗ ' + esc(p.ans)) + '</span>' : '<span></span>') + '</label>';
+      }).join('') + '</div>' + (a ? '' : '<div><button class="btn" data-match="1">Submit</button></div>');
     }
     // sa / essay: self-graded against key concepts
-    return '<textarea class="field" id="saIn" placeholder="先用自己的話寫，再對照重點自評"' + (a ? ' readonly' : '') + '>' + (a ? esc(a.text) : '') + '</textarea>' + (a ? '' : '<div><button class="btn" data-sa="1">對照重點</button></div>');
+    return '<textarea class="field" id="saIn" placeholder="Write your answer first, then check it against the key points"' + (a ? ' readonly' : '') + '>' + (a ? esc(a.text) : '') + '</textarea>' + (a ? '' : '<div><button class="btn" data-sa="1">Check key points</button></div>');
   }
   function quizFeedback(q, a) {
     var ok = a.ok;
     var out = '';
-    if (q.type === 'mc') out += '<div class="verdict ' + (ok ? 'ok">答對了' : 'no">答錯了') + '　正解：' + (q.accept && q.accept.length > 1 ? q.accept.map(function (i) { return 'ABCD'[i]; }).join('、') : 'ABCD'[q.ans]) + '</div>';
-    if (q.type === 'cloze') out += '<div class="verdict ' + (ok ? 'ok">答對了' : 'no">答錯了') + '　正解：' + esc(q.clozeAns) + '</div>';
-    if (q.type === 'matching') out += '<div class="verdict ' + (ok ? 'ok">全對' : 'no">有錯') + '</div>';
+    if (q.type === 'mc') out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + (q.accept && q.accept.length > 1 ? q.accept.map(function (i) { return 'ABCD'[i]; }).join(', ') : 'ABCD'[q.ans]) + '</div>';
+    if (q.type === 'cloze') out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + esc(q.clozeAns) + '</div>';
+    if (q.type === 'matching') out += '<div class="verdict ' + (ok ? 'ok">All correct' : 'no">Some incorrect') + '</div>';
     if (q.type === 'sa' || q.type === 'essay') {
       out += '<div class="kc">' + (q.keyConcepts || []).map(function (k, i) { return '<span class="' + (a.hits && a.hits[i] ? 'hit' : '') + '">' + esc(k) + '</span>'; }).join('') + '</div>';
-      if (a.ok == null) out += '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted" style="align-self:center">自評：</span><button class="btn ghost" data-self="1">大致答到 <kbd>1</kbd></button><button class="btn ghost" data-self="0">漏掉重點 <kbd>2</kbd></button></div>';
-      else out += '<div class="verdict ' + (ok ? 'ok">自評：答到' : 'no">自評：漏掉重點') + '</div>';
-      if (q.rubric) out += '<div class="explain"><p><b>評分架構</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
+      if (a.ok == null) out += '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted" style="align-self:center">Self-check:</span><button class="btn ghost" data-self="1">Got the key points <kbd>1</kbd></button><button class="btn ghost" data-self="0">Missed key points <kbd>2</kbd></button></div>';
+      else out += '<div class="verdict ' + (ok ? 'ok">Self-check: got it' : 'no">Self-check: missed key points') + '</div>';
+      if (q.rubric) out += '<div class="explain"><p><b>Rubric</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
     }
-    out += '<div class="explain"><p>' + esc(q.explain || '') + '</p>' + ((q.units || []).length ? '<div class="chiprow">' + q.units.map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>單元</em>' + esc(enName(U[k])) + zhTag(U[k].zh) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+    out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).length ? '<div class="chiprow">' + q.units.map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhTag(U[k].zh) + '</a>'; }).join('') + '</div>' : '') + '</div>';
     return out;
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9一-鿿]+/g, ' ').trim(); }
@@ -727,10 +732,11 @@
     Store.mem.attempts.push({ qid: q.id, ok: ok, ts: Date.now() });
     if (ok) { if (Store.mem.qwrong[q.id]) Store.mem.qwrong[q.id] = { n: 0, ts: Date.now() }; (q.units || []).forEach(markRight); } // n:0 當作「已改正」的墓碑，跨裝置合併時才不會讓舊錯題復活
     else { Store.mem.qwrong[q.id] = { n: ((Store.mem.qwrong[q.id] || {}).n || 0) + 1, ts: Date.now() }; (q.units || []).forEach(function (k) { markWrong(k, '測驗：' + (q.examRef || String(q.q).replace(/^\[[^\]]*\]\s*/, '').slice(0, 18) + '…')); }); }
+    (q.units || []).forEach(function (k) { fsrsQuiz(k, ok); });
     Store.save(); navBadges();
   }
   function answerQuiz(kind, val) {
-    var q = Q.list[Q.i]; if (!q || Q.answered[q.id]) return;
+    var q = Q.list[Q.i]; if (!q || Q.answered[q.id] || T.done) return;
     var a;
     if (kind === 'mc') { var acc = q.accept && q.accept.length ? q.accept : [q.ans]; a = { pick: val, ok: acc.indexOf(val) >= 0 }; }
     else if (kind === 'cloze') { var t = $('#clozeIn').value; if (!t.trim()) return; a = { text: t, ok: (q.clozeAccept || [q.clozeAns]).some(function (x) { return norm(x) === norm(t); }) }; }
@@ -742,9 +748,101 @@
     }
     Q.answered[q.id] = a;
     if (a.ok != null) recordQuiz(q, a.ok);
+    if (timed()) { qStep(1); return; } // 計時測驗：作答後直接下一題，交卷才看對錯
     renderQuiz();
   }
   function selfGrade(ok) { var q = Q.list[Q.i], a = q && Q.answered[q.id]; if (!a || a.ok != null) return; a.ok = ok; recordQuiz(q, ok); renderQuiz(); }
+  function qStep(d) {
+    var n = Q.list.length;
+    if (timed()) { // 只在還沒作答的題目間移動；全部答完就交卷
+      for (var s = 1; s <= n; s++) { var j = ((Q.i + d * s) % n + n) % n; if (!Q.answered[Q.list[j].id]) { Q.i = j; renderQuiz(); return; } }
+      finishTest(); return;
+    }
+    if (d > 0 && Q.i >= n - 1 && n) {
+      if (testRunning()) { finishTest(); return; } // 考古卷最後一題再按下一題＝看成績
+      if (T.mode === 'drill') { Q.list = shuffle(quizPool()); Q.answered = {}; Q.i = 0; renderQuiz(); return; } // 刷單題：刷完一輪自動洗牌接著刷
+    }
+    Q.i = Math.max(0, Math.min(n - 1, Q.i + d)); renderQuiz();
+  }
+
+  // ---------- 測驗模式：刷單題（無限）／10、30 分鐘計時（交卷後成績與錯題回顧）／整份考古題（原卷順序、即時詳解、最後出成績） ----------
+  var T = { mode: 'drill', on: false, done: false, start: 0, end: 0, used: 0, tick: 0, page: '', log: [], draw: [], paper: '' };
+  var TMIN = { t10: 10, t30: 30 };
+  var PAPERS = {}; // examRef 開頭的年份＝一份考古卷
+  QUIZ.forEach(function (q) { var y = (/^(\d{4})\b/.exec(q.examRef || '') || [])[1]; if (y) (PAPERS[y] = PAPERS[y] || []).push(q); });
+  var PAPER_IDS = Object.keys(PAPERS).sort(); T.paper = PAPER_IDS[PAPER_IDS.length - 1] || '';
+  function paperKey(q) { var r = q.examRef.replace(/^\d{4}\s*/, ''); return (/^Q/i.test(r) ? 0 : /^SA/i.test(r) ? 2 : 1) * 1000 + +((r.match(/\d+/) || [0])[0]); } // 原卷順序：選擇 Q 號 → 配對 → 簡答 SA 號
+  function testRunning() { return T.on && !T.done; }
+  function timed() { return testRunning() && !!TMIN[T.mode]; }
+  function fmtLeft(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  // 測驗結果寫回單元 FSRS：答錯＝重來；答對只在到期或還沒學過時記「良好」（未到期答對不動排程）；同樣結果 10 分鐘內不重複記
+  function fsrsQuiz(k, ok) {
+    if (STUDY_UNITS.indexOf(k) < 0) return;
+    var s = Store.u(k), f = s.fsrs, now = Date.now(), r = ok ? 3 : 1;
+    if ((ok && f && f.due > now) || (f && f.lastRating === r && now - f.lastReview < 600000)) return;
+    s.fsrs = fsrs(f, r, now);
+  }
+  function setMode(m) { clearInterval(T.tick); T.mode = m; T.on = T.done = false; T.log = []; Q.answered = {}; Q.i = 0; Q.stale = true; SP.list = []; SP.built = false; }
+  function startTest(page) {
+    var n = TMIN[T.mode];
+    if (page === 'spot') { SP.scope = 'rand'; spotBuild(); SP.built = true; SP.list = SP.list.slice(0, n * 2); } // 指認約 30 秒一題
+    else Q.list = T.mode === 'paper' ? PAPERS[T.paper].slice().sort(function (a, b) { return paperKey(a) - paperKey(b); })
+      : shuffle(quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; })).slice(0, n * 1.5); // 約 40 秒一題；簡答申論要自評，不放進計時測驗
+    Q.i = 0; Q.answered = {}; T.log = []; T.on = true; T.done = false; T.page = page; T.start = Date.now(); T.end = n ? T.start + n * 60000 : 0;
+    clearInterval(T.tick); if (n) T.tick = setInterval(tickTest, 1000);
+  }
+  function tickTest() {
+    if (!timed()) { clearInterval(T.tick); return; }
+    var left = T.end - Date.now(), el = $('#tleft');
+    if (el) { el.textContent = fmtLeft(left); el.classList.toggle('low', left < 60000); }
+    if (left <= 0) finishTest();
+  }
+  function finishTest() { clearInterval(T.tick); T.done = true; T.used = Math.min(Date.now(), T.end || Infinity) - T.start; if (R.page === T.page) render(); }
+  function modeBar(page) {
+    var ms = [['drill', '刷單題'], ['t10', '10 分鐘測驗'], ['t30', '30 分鐘測驗']].concat(page === 'quiz' && PAPER_IDS.length ? [['paper', '整份考古題']] : []);
+    return '<div class="filter tmodes" style="padding:0" role="group" aria-label="測驗模式">' + ms.map(function (x) { return '<button class="chip" data-tmode="' + x[0] + '" aria-pressed="' + (T.mode === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  }
+  function testClock() {
+    if (!testRunning()) return '';
+    return (T.end ? '<span class="mono tclock" id="tleft" role="timer" aria-label="Time left">' + fmtLeft(T.end - Date.now()) + '</span>' : '') + '<button class="btn ghost" data-tfinish="1">' + (T.end ? 'Submit' : 'Finish') + '</button>';
+  }
+  function testDraw() { T.draw.forEach(function (d) { var s = $('#' + d[0]); if (s) drawMarks(s, d[1], d[2], { noQ: true, noSpot: true, id: d[0] }); }); T.draw = []; }
+  // 回傳測驗模式要畫的內容（開始畫面／成績）；null＝照一般作答畫面
+  function testPanel(page) {
+    if (T.mode === 'drill' || (testRunning() && T.page === page)) return null;
+    if (testRunning()) return '<div class="empty"><div><strong>A test is running in the other tab</strong><p><a class="btn" href="#' + T.page + '">Back to the test</a> <button class="btn ghost" data-tquit="1">Quit the test</button></p></div></div>';
+    if (T.done && T.page === page) return testSummary(page);
+    var n = TMIN[T.mode], intro;
+    if (T.mode === 'paper') intro = '<div class="filter" style="padding:0;justify-content:center">' + PAPER_IDS.map(function (y) { return '<button class="chip" data-tpaper="' + y + '" aria-pressed="' + (T.paper === y) + '">' + y + ' · ' + PAPERS[y].length + ' questions</button>'; }).join('') + '</div><p>The whole paper in its original order (multiple choice → matching → short answer). Each answer is marked right away; your score comes at the end.</p>';
+    else if (page === 'spot') intro = '<p>' + Math.min(n * 2, spotCount()) + ' labels · ' + n + ' minutes. Answer type and range follow the chips above. Answers are marked when you submit; then you see your score and every label you missed.</p>';
+    else intro = '<p>' + Math.min(n * 1.5, quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; }).length) + ' questions · ' + n + ' minutes (multiple choice and fill-in, range follows the chips above). Answers are marked when you submit; then you see your score and every question you missed.</p>';
+    return '<div class="empty"><div class="tstart"><strong>' + (n ? n + '-minute test' : 'Past paper ' + esc(T.paper)) + '</strong>' + intro + '<p><button class="btn" data-tstart="1">Start</button></p></div></div>';
+  }
+  function testSummary(page) {
+    var ok = 0, n, rows = [], skipped = 0; T.draw = [];
+    if (page === 'spot') {
+      n = SP.list.length;
+      SP.list.forEach(function (it, i) {
+        var a = (T.log.filter(function (x) { return x.it === it; })[0] || {}).a;
+        if (a && a.ok) { ok++; return; }
+        if (!a) { skipped++; if (i >= SP.i) return; } // 時間到還沒輪到的只計數，不列出
+        var v = VIEW[it.fig + '|' + it.view], id = 'ts' + i; T.draw.push([id, v, it.u]);
+        rows.push('<details class="tmiss"><summary><span class="tag past">' + (a ? 'Wrong' : 'Skipped') + '</span>' + esc(spotName(it.u)) + zhTag(U[it.u].zh) + '</summary><div class="tmiss-b"><p class="muted">' + esc(figEn(FIGS[it.fig]) + '｜' + vEn(v)) + (a ? '　Your answer: ' + esc(a.pick ? spotName(a.pick) : a.text) : '') + '</p>' + qimgHtml(v, v.marks.filter(function (m) { return m.u === it.u; })[0], id, '指認圖片') + '</div></details>');
+      });
+    } else {
+      n = Q.list.length;
+      Q.list.forEach(function (q, i) {
+        var a = Q.answered[q.id]; if (a && a.ok) { ok++; return; }
+        if (!a) skipped++;
+        var b = a ? Object.assign({}, a, { ok: false }) : { ok: false, text: '', picks: [], pick: -1, hits: [] };
+        var v = q.target && VIEW[q.fig + '|' + q.view], id = 'tq' + i; if (v) T.draw.push([id, v, q.target]);
+        rows.push('<details class="tmiss"><summary><span class="tag past">' + (a ? 'Wrong' : 'Skipped') + '</span>' + (q.examRef ? esc(q.examRef) + '　' : '') + esc(q.q) + '</summary><div class="tmiss-b">' + quizInput(q, b) + quizFeedback(q, b) + (v ? qimgHtml(v, v.marks.filter(function (m) { return m.u === q.target; })[0], id, '題目圖片') : '') + '</div></details>');
+      });
+    }
+    return '<div class="tsum"><div class="tscore"><b>' + ok + ' / ' + n + '</b><span>' + (n ? Math.round(ok / n * 100) : 0) + '% correct · ' + fmtLeft(T.used) + ' used' + (skipped ? ' · ' + skipped + ' not answered' : '') + '</span></div>' +
+      '<p><button class="btn" data-tstart="1">' + (T.mode === 'paper' ? 'Redo this paper' : 'New test') + '</button> <button class="btn ghost" data-tmode="drill">Back to practice</button></p>' +
+      (rows.length ? '<h2>Review (' + rows.length + ')</h2>' + rows.join('') : '<p>No misses. Well done.</p>') + '</div>';
+  }
 
 
   // ---------- 指認（META.spot）：模擬跑台考，圖上標出一處，寫出名稱；沿用舊版骨骼 App 的選擇／填空／整張圖巡覽 ----------
@@ -791,20 +889,23 @@
   }
   function renderSpot() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
+    if (T.mode === 'paper' && !testRunning()) setMode('drill'); // 考古卷只有文字題
     if (!SP.list.length && !SP.built) { SP.built = true; spotBuild(); }
     var w = $('#work'); w.className = 'panel work';
     var it = SP.list[SP.i], a = SP.a;
     var chip = function (attr, val, cur, label) { return '<button class="chip" ' + attr + '="' + val + '" aria-pressed="' + (cur === val) + '">' + label + '</button>'; };
     var views = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { views.push([fid + '|' + v.id, figEn(FIGS[fid]) + '｜' + vEn(v)]); }); });
-    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗：圖上指認</h1><div class="wh-opts">' +
-      '<div class="filter" style="padding:0">' + chip('data-sp-type', 'fill', SP.type, '填空') + chip('data-sp-type', 'mc4', SP.type === 'mc' && SP.opt === 4 ? 'mc4' : '', '4 選 1') + chip('data-sp-type', 'mc6', SP.type === 'mc' && SP.opt === 6 ? 'mc6' : '', '6 選 1') + '</div>' +
-      '<div class="filter" style="padding:0">' + chip('data-sp-scope', 'rand', SP.scope, '隨機出題') + chip('data-sp-scope', 'sheet', SP.scope, '整張圖') + '</div>' +
-      (SP.scope === 'sheet'
+    var drill = T.mode === 'drill', run = testRunning(), tp = testPanel('spot');
+    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗：圖上指認</h1><div class="wh-opts">' + modeBar('spot') + (run ? '' :
+      '<div class="filter" style="padding:0">' + chip('data-sp-type', 'fill', SP.type, '填空') + chip('data-sp-type', 'mc4', SP.type === 'mc' && SP.opt === 4 ? 'mc4' : '', '4 選 1') + chip('data-sp-type', 'mc6', SP.type === 'mc' && SP.opt === 6 ? 'mc6' : '', '6 選 1') + '</div>') +
+      (drill ? '<div class="filter" style="padding:0">' + chip('data-sp-scope', 'rand', SP.scope, '隨機出題') + chip('data-sp-scope', 'sheet', SP.scope, '整張圖') + '</div>' : '') +
+      (run ? '' : drill && SP.scope === 'sheet'
         ? '<select class="sp-sel" id="spView" aria-label="選圖">' + views.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === SP.view ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select><div class="filter" style="padding:0">' + [['topdown', '由上而下'], ['cw', '順時針'], ['ccw', '逆時針'], ['random', '隨機']].map(function (x) { return chip('data-sp-order', x[0], SP.order, x[1]); }).join('') + '</div>'
         : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(GROUPS, [['weak', '只考弱點']]).map(function (x) { return chip('data-sp-grp', x[0], SP.grp, x[1]); }).join('') + '</div>') +
-      '</div><span style="margin-left:auto" class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span></div>';
+      '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n && !run ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span>' + testClock() : '') + '</div>';
+    if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
     if (!it) {
-      w.innerHTML = head + '<div class="work-body"><div class="empty"><div>' + (SP.n ? '<strong>這一輪做完了：答對 ' + SP.ok + '/' + SP.n + '</strong>' : '<strong>這個範圍沒有可指認的標籤</strong>') + '<p><button class="btn" data-sp-again="1">再來一輪</button>' + (SP.scope === 'sheet' ? ' <button class="btn ghost" data-sp-next="1">下一張圖</button>' : '') + '</p></div></div></div><div class="work-foot"></div>';
+      w.innerHTML = head + '<div class="work-body"><div class="empty"><div>' + (SP.n ? '<strong>Round finished: ' + SP.ok + '/' + SP.n + ' correct</strong>' : '<strong>No labels to identify in this range</strong>') + '<p><button class="btn" data-sp-again="1">Another round</button>' + (SP.scope === 'sheet' ? ' <button class="btn ghost" data-sp-next="1">Next figure</button>' : '') + '</p></div></div></div><div class="work-foot"></div>';
       return;
     }
     var v = VIEW[it.fig + '|' + it.view], u = U[it.u], ans = '';
@@ -816,13 +917,13 @@
       }).join('') + '</div>';
     } else {
       var hint = spotName(it.u).split(' ').map(function (x) { return x[0] + x.slice(1).replace(/./g, '_'); }).join(' ');
-      ans = '<div style="display:flex;gap:8px"><input class="field" id="spIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="寫出英文名稱（中文也可以）" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-sp-send="1"' + (a ? ' disabled' : '') + '>送出</button></div>' +
-        (!a ? '<div class="muted" style="font-size:13px">' + (SP.hint ? '提示：<span class="mono">' + esc(hint) + '</span>' : '<button class="chip" data-sp-hint="1">看首字母提示 <kbd class="kbd-only">Tab</kbd></button>') + (SP.tries ? '　<span style="color:var(--carmine)">很接近了，只差 ' + SP.tries + ' 個字母，再試一次</span>' : '') + '</div>' : '');
+      ans = '<div style="display:flex;gap:8px"><input class="field" id="spIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Write the English name (Chinese is also accepted)" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-sp-send="1"' + (a ? ' disabled' : '') + '>Submit</button></div>' +
+        (!a ? '<div class="muted" style="font-size:13px">' + (SP.hint ? 'Hint: <span class="mono">' + esc(hint) + '</span>' : '<button class="chip" data-sp-hint="1">Show first letters <kbd class="kbd-only">Tab</kbd></button>') + (SP.tries ? '　<span style="color:var(--carmine)">Very close: off by ' + SP.tries + ' letter(s). Try again</span>' : '') + '</div>' : '');
     }
-    var fb = a ? '<div class="verdict ' + (a.ok ? 'ok">答對了' : 'no">答錯了') + '</div><div class="explain"><p><b>' + esc(spotName(it.u)) + '</b>　' + esc(u.zh) + '</p><p class="muted">' + esc(u.content.intro[0]) + '</p><div class="chiprow"><a class="rel" href="#unit/' + it.u + '"><em>單元</em>' + esc(enName(u)) + zhTag(u.zh) + '</a></div></div>' : '';
-    w.innerHTML = head + '<div class="work-body"><div class="qgrid"><div style="display:grid;gap:14px;align-content:start"><div class="qmeta"><span>' + esc(a ? figEn(FIGS[it.fig]) + '｜' + vEn(v) : maskName(figEn(FIGS[it.fig]) + '｜' + vEn(v), u)) + '</span></div><p class="qstem">圖上深色框指的是什麼構造？</p>' + ans + fb + '</div>' +
+    var fb = a ? '<div class="verdict ' + (a.ok ? 'ok">Correct' : 'no">Incorrect') + '</div><div class="explain"><p><b>' + esc(spotName(it.u)) + '</b>　' + esc(u.zh) + '</p><p class="muted">' + esc(u.content.intro[0]) + '</p><div class="chiprow"><a class="rel" href="#unit/' + it.u + '"><em>Unit</em>' + esc(enName(u)) + zhTag(u.zh) + '</a></div></div>' : '';
+    w.innerHTML = head + '<div class="work-body"><div class="qgrid"><div style="display:grid;gap:14px;align-content:start"><div class="qmeta"><span>' + esc(a ? figEn(FIGS[it.fig]) + '｜' + vEn(v) : maskName(figEn(FIGS[it.fig]) + '｜' + vEn(v), u)) + '</span></div><p class="qstem">Which structure is marked by the dark box?</p>' + ans + fb + '</div>' +
       qimgHtml(v, v.marks.filter(function (m) { return m.u === it.u; })[0], 'spov', '指認圖片') + '</div></div>' +
-      '<div class="work-foot"><button class="btn" data-sp-go="1">' + (a ? '下一題' : '跳過') + ' <kbd class="kbd-only">Enter</kbd></button></div>';
+      '<div class="work-foot"><button class="btn" data-sp-go="1">' + (a ? 'Next' : 'Skip') + ' <kbd class="kbd-only">Enter</kbd></button></div>';
     drawMarks($('#spov'), v, it.u, a ? { noQ: true, noSpot: true, id: 's' } : { coverAll: true, blind: true, noQ: true, noSpot: true, id: 's' });
     if (!a && SP.type === 'fill') { var inp = $('#spIn'); if (inp && matchMedia('(pointer:fine)').matches) inp.focus(); }
   }
@@ -837,9 +938,12 @@
     }
     SP.a = { text: text, pick: pick, ok: ok }; SP.n++; if (ok) SP.ok++;
     if (ok) markRight(it.u); else markWrong(it.u, '指認：' + FIGS[it.fig].title);
-    Store.save(); navBadges(); renderSpot();
+    fsrsQuiz(it.u, ok);
+    Store.save(); navBadges();
+    if (timed()) { T.log.push({ it: it, a: SP.a }); spotNext(); return; } // 計時測驗：直接下一題，交卷才看對錯
+    renderSpot();
   }
-  function spotNext() { SP.i++; SP.a = null; SP.opts = null; SP.tries = 0; SP.hint = false; renderSpot(); }
+  function spotNext() { SP.i++; SP.a = null; SP.opts = null; SP.tries = 0; SP.hint = false; if (timed() && SP.i >= SP.list.length) { finishTest(); return; } renderSpot(); }
 
 
   // ---------- 管理員校正（圖譜的「校正」模式）：拖框、改大小、拖引線端點、換構造、新增／刪除，存到雲端給所有人用 ----------
@@ -855,7 +959,7 @@
     plate.classList.add('editing'); plate.classList.toggle('ed-cross', !!ED.tool);
     ED.marks.forEach(function (m, i) {
       var on = i === ED.sel, b = document.createElement('div');
-      b.className = 'ed ed-box' + (on ? ' on' : '') + (U[m.u] ? '' : ' nou') + (m.hl === false ? ' nohl' : ''); b.dataset.ei = i;
+      b.className = 'ed ed-box' + (on ? ' on' : '') + (U[m.u] ? ' tv-' + viewTier(m) : ' nou') + (m.hl === false ? ' nohl' : ''); b.dataset.ei = i;
       b.style.cssText = 'left:' + m.box[0] + '%;top:' + m.box[1] + '%;width:' + m.box[2] + '%;height:' + m.box[3] + '%';
       b.innerHTML = '<span class="ed-name">' + esc(U[m.u] ? U[m.u].zh : '未指定') + '</span>' + (on ? '<i class="ed-h" data-eh="' + i + '"></i>' : '');
       plate.appendChild(b);
@@ -874,6 +978,8 @@
       (ED.dirty ? '　<b style="color:var(--carmine)">有未儲存的修改</b>' : (fixed ? '　目前是校正後的版本' : '')) + '</p>' +
       '<div class="ed-row"><button class="btn ghost" data-ed="add" aria-pressed="' + (ED.tool === 'add') + '">＋ 新增標籤</button></div>' +
       (m ? '<div class="ed-sel"><label>這個框是<input class="field" id="edUnit" list="edUnits" autocomplete="off" placeholder="輸入中文或英文名稱" value="' + esc(unitLabel(m.u)) + '"></label>' +
+        (U[m.u] && window.HubFix ? '<div class="ed-tier" role="group" aria-label="分級"><span>分級</span>' + ['key', 'note', 'base'].map(function (t) { return '<button class="btn ghost tv-' + t + '" data-ed="t:' + t + '" aria-pressed="' + (viewTier(m) === t) + '">' + TIER[t].label + '</button>'; }).join('') +
+          '<small class="muted">AI 判斷：' + TIER[HubFix.markTier(m, true)].label + (m.t ? '（已手動改）' : '') + '</small></div>' : '') +
         '<div class="ed-row"><button class="btn ghost" data-ed="at" aria-pressed="' + (ED.tool === 'at') + '">' + (m.at ? '重設引線端點' : '加上引線端點') + '</button>' + (m.at ? '<button class="btn ghost" data-ed="noat">移除端點</button>' : '') + '<button class="btn ghost" data-ed="hl" aria-pressed="' + (m.hl !== false) + '">打光：' + (m.hl === false ? '關' : '開') + '</button><button class="btn ghost" data-ed="del">刪除這個標籤</button></div>' +
         '<p class="muted" style="font-size:13px;margin:0">拖曳框移動（打光的位置）、拖右下角圓點改大小、拖白色圓點改引線端點；「打光」關掉就只在被問到時才標亮。方向鍵微調（Shift 加大），Delete 刪除。</p></div>'
         : '<p class="muted" style="margin:0">' + (ED.tool === 'add' ? '在圖上拖出新框的範圍。' : '點一個框來修改，或按「新增標籤」在圖上拖出新框。') + '</p>') +
@@ -887,6 +993,7 @@
     else if (a === 'at' && m) ED.tool = ED.tool === 'at' ? null : 'at';
     else if (a === 'noat' && m) { m.at = null; ED.dirty = true; }
     else if (a === 'hl' && m) { if (m.hl === false) delete m.hl; else m.hl = false; ED.dirty = true; }
+    else if (a.indexOf('t:') === 0 && m) { var t = a.slice(2); if (t === HubFix.markTier(m, true)) delete m.t; else m.t = t; ED.dirty = true; } // 和 AI 判斷相同就不存，AI 之後重判時跟著走
     else if (a === 'del' && m) { ED.marks.splice(ED.sel, 1); ED.sel = -1; ED.dirty = true; }
     else if (a === 'save') {
       if (ED.marks.some(function (x) { return !U[x.u]; })) { toast('還有框沒指定是哪個構造'); return; }
@@ -1152,14 +1259,19 @@
     if ((el = t.closest('[data-utier]'))) { unitFilter.tier = el.dataset.utier; renderRail(RAIL_IDX, unitIndexHtml()); return; }
     if ((el = t.closest('[data-drill]'))) { pendingDrill = el.dataset.drill; go('review'); return; }
     if ((el = t.closest('[data-pkf]'))) { PK.f = el.dataset.pkf; $$('[data-pkf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); }); $('#pkList').innerHTML = peekList(); return; }
+    if ((el = t.closest('[data-tmode]'))) { if (testRunning() && !confirm('Quit the running test?')) return; setMode(el.dataset.tmode); render(); return; }
+    if (t.closest('[data-tstart]')) { startTest(R.page); render(); return; }
+    if ((el = t.closest('[data-tpaper]'))) { T.paper = el.dataset.tpaper; render(); return; }
+    if (t.closest('[data-tfinish]')) { var left = R.page === 'spot' ? SP.list.length - SP.i : Q.list.filter(function (x) { return !Q.answered[x.id]; }).length; if (!left || confirm(left + ' not answered yet. Submit now?')) finishTest(); return; }
+    if (t.closest('[data-tquit]')) { setMode(T.mode); render(); return; }
     if ((el = t.closest('[data-qf]'))) { Q.filter = el.dataset.qf; Q.stale = true; Q.i = 0; Q.answered = {}; renderQuiz(); return; } // 換篩選＝重新測，不顯示舊作答
     if ((el = t.closest('[data-opt]'))) { answerQuiz('mc', +el.dataset.opt); return; }
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }
     if (t.closest('[data-match]')) { answerQuiz('match'); return; }
     if (t.closest('[data-sa]')) { answerQuiz('sa'); return; }
     if ((el = t.closest('[data-self]'))) { selfGrade(el.dataset.self === '1'); return; }
-    if ((el = t.closest('[data-qnav]'))) { Q.i = Math.max(0, Math.min(Q.list.length - 1, Q.i + +el.dataset.qnav)); renderQuiz(); return; }
-    if ((el = t.closest('[data-redo]'))) { Q.filter = 'all'; Q.list = quizPool(); Q.i = Math.max(0, Q.list.map(function (q) { return q.id; }).indexOf(el.dataset.redo)); delete Q.answered[el.dataset.redo]; go('quiz'); return; }
+    if ((el = t.closest('[data-qnav]'))) { qStep(+el.dataset.qnav); return; }
+    if ((el = t.closest('[data-redo]'))) { setMode('drill'); Q.stale = false; Q.filter = 'all'; Q.list = quizPool(); Q.i = Math.max(0, Q.list.map(function (q) { return q.id; }).indexOf(el.dataset.redo)); delete Q.answered[el.dataset.redo]; go('quiz'); return; }
     if (t.closest('[data-flip]')) { RV.flipped = true; renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
     if ((el = t.closest('[data-z]'))) { zoomBtn(el.dataset.z); return; }
@@ -1210,13 +1322,14 @@
       else if ((key === 'r' || key === 'R') && mode === 'cover') { revealed = {}; drawPlate(); }
     } else if (R.page === 'quiz') {
       var q = Q.list[Q.i];
-      if (!q) return;
+      if (!q || testPanel('quiz') != null) return; // 開始畫面／成績頁不接作答鍵
       var a = Q.answered[q.id];
       if (/^[1-4]$/.test(key) && q.type === 'mc' && !a) answerQuiz('mc', +key - 1);
       else if ((key === '1' || key === '2') && a && a.ok == null) selfGrade(key === '1');
-      else if ((key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) || key === 'j') { Q.i = Math.min(Q.list.length - 1, Q.i + 1); renderQuiz(); }
-      else if (key === 'k') { Q.i = Math.max(0, Q.i - 1); renderQuiz(); }
+      else if ((key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) || key === 'j') qStep(1);
+      else if (key === 'k') qStep(-1);
     } else if (R.page === 'spot') {
+      if (testPanel('spot') != null) return;
       var sit = SP.list[SP.i];
       if (sit && !SP.a && SP.type === 'mc' && SP.opts && /^[1-6]$/.test(key) && SP.opts[+key - 1]) spotAnswer(null, SP.opts[+key - 1]);
       else if (key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) spotNext();

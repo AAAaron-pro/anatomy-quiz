@@ -46,7 +46,10 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     if (SHOTS) await p.captureScreenshot(path.join(shotDir, `hub-${label}-0.png`));
   });
   await check(`[${label}] 首頁可點元件都 ≥ 44px、沒有橫向捲動`, async () => {
-    const s = await ev(p, smallTargets); assert(!s.length, s.join('; '));
+    // 開場鏡頭由遠拉近時按鈕會先小一點；機器忙時拉近較慢，等它停下來再量（最多 6 秒）
+    let s = await ev(p, smallTargets);
+    for (let i = 0; i < 12 && s.length; i++) { await sleep(500); s = await ev(p, smallTargets); }
+    assert(!s.length, s.join('; '));
     const ox = await ev(p, () => document.documentElement.scrollWidth - innerWidth); assert(ox <= 0, '橫向溢出 ' + ox);
   });
   for (let i = 0; i < REG.length; i++) {
@@ -426,6 +429,40 @@ for (const u of READY) {
     await check(`[${label}] ${u.name} 單元頁：可點元件 ≥ 44px（圖上標記除外）`, async () => { const s = (await ev(q, smallTargets)).filter((x) => !/^mk\b/.test(x)); assert(!s.length, s.slice(0, 8).join('; ')); });
     await q.close();
   }
+}
+
+// 管理員校正模式：平板上點框、改分級（醒目／重要／一般），存檔後圖上框色與單元分級跟著變，再點回 AI 判斷就取消手動
+if (READY.some((u) => u.id === 'repro')) {
+  const q = await page(820, 1180, true);
+  await check('[ipad-portrait] 生殖 校正模式：分級按鈕 ≥ 44px，改成一般單字後單元分級跟著改，點回 AI 判斷就還原', async () => {
+    await q.goto(srv.baseUrl + '/repro/#atlas'); await sleep(3500); // 載入後主執行緒還在解碼圖片，負載高時第一個 evaluate 會等很久
+    await ev(q, () => { localStorage.removeItem('hub_fix_repro'); localStorage.removeItem('hub_fix_pending_repro'); window.HUB_ADMIN = true; VR.render(); });
+    await sleep(300); assert(await ev(q, () => { const b = document.querySelector('[data-mode="edit"]'); if (b) b.click(); return !!b; }), '管理員看不到「校正」模式按鈕'); await sleep(500);
+    // 找一個 AI 判成醒目或重要的框，點它的中心
+    const pt = await ev(q, () => { const b = [...document.querySelectorAll('.ed-box')].find((x) => /tv-(key|note)/.test(x.className)); b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, +b.dataset.ei]; });
+    await sleep(300);
+    const pt2 = await ev(q, (i) => { const r = document.querySelector('[data-ei="' + i + '"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, pt[2]);
+    assert(pt2, '找不到框');
+    await q.clickPoint(pt2[0], pt2[1], { useTouch: true }); await sleep(400);
+    const s0 = await ev(q, () => ({ btn: [...document.querySelectorAll('.ed-tier button')].map((b) => { const r = b.getBoundingClientRect(); return [b.dataset.ed, b.getAttribute('aria-pressed'), r.width, r.height]; }) }));
+    assert(s0.btn.length === 3 && s0.btn.every((b) => b[2] >= 44 && b[3] >= 44), '分級按鈕不是 3 個或小於 44px：' + JSON.stringify(s0.btn));
+    const ai = s0.btn.find((b) => b[1] === 'true')[0].slice(2); // data-ed="t:note" → note
+    assert(await ev(q, () => { const b = document.querySelector('[data-ed="t:base"]'); if (b) b.click(); return !!b; }), '點框後沒有出現分級按鈕'); await sleep(200);
+    assert(await ev(q, () => { const b = document.querySelector('[data-ed="save"]'); if (b && !b.disabled) b.click(); return !!(b && !b.disabled); }), '改分級後「儲存」沒有亮'); await sleep(600);
+    const s1 = await ev(q, (i) => { const k = Object.keys(window.VR_DATA.figs).length && JSON.parse(localStorage.getItem('hub_fix_repro') || '{}'); const key = Object.keys(k)[0]; const m = k[key][i]; return { t: m.t, u: m.u, unitTier: window.VR_DATA.units[m.u].tier, marks: Object.values(window.VR_DATA.figs).flatMap((f) => f.views).flatMap((v) => v.marks).filter((x) => x.u === m.u).map((x) => HubFix.markTier(x)) }; }, pt[2]);
+    assert(s1.t === 'base', '存檔後框沒有記下手動分級：' + JSON.stringify(s1));
+    assert(s1.unitTier === s1.marks.reduce((a, t) => ({ key: 0, note: 1, base: 2 }[t] < { key: 0, note: 1, base: 2 }[a] ? t : a), 'base'), '單元分級沒有取所有框的最高級：' + JSON.stringify(s1));
+    const pt3 = await ev(q, (i) => { const b = document.querySelector('[data-ei="' + i + '"]'); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, pt[2]);
+    assert(pt3, '存檔後沒有停在校正模式');
+    await sleep(300); await q.clickPoint(pt3[0], pt3[1], { useTouch: true }); await sleep(400);
+    assert(await ev(q, (t) => { const b = document.querySelector('[data-ed="t:' + t + '"]'); if (b) b.click(); return !!b; }, ai), '再點框沒有出現分級按鈕'); await sleep(200);
+    assert(await ev(q, () => { const b = document.querySelector('[data-ed="save"]'); if (b && !b.disabled) b.click(); return !!(b && !b.disabled); }), '改回後「儲存」沒有亮'); await sleep(600);
+    const s2 = await ev(q, (i) => { const k = JSON.parse(localStorage.getItem('hub_fix_repro') || '{}'); return k[Object.keys(k)[0]][i]; }, pt[2]);
+    assert(!('t' in s2), '點回 AI 判斷的分級後應該取消手動：' + JSON.stringify(s2));
+    await ev(q, () => { localStorage.removeItem('hub_fix_repro'); localStorage.removeItem('hub_fix_pending_repro'); });
+    const e = errs(q).filter((x) => !/firestore|permission|auth/i.test(x)); assert(!e.length, e.join(' | '));
+  });
+  await q.close();
 }
 
 // 從單元頁點 NTUVM 回首頁，要回到同一個單元那一層

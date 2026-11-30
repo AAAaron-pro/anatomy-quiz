@@ -120,6 +120,11 @@ details.br>summary:hover{background:var(--soft)}
 .ed-box.on{border-color:var(--carmine);background:color-mix(in srgb,var(--carmine) 14%,transparent);z-index:2}
 .ed-box.nou{border-style:dashed;border-color:var(--carmine)}
 .ed-box.nohl{border-style:dotted;background:none}
+/* 校正模式：框線顏色＝這個框的分級；分級按鈕 44px 以上給平板點 */
+.ed-box.tv-key:not(.on){border-color:var(--p-key)}.ed-box.tv-note:not(.on){border-color:var(--p-note)}.ed-box.tv-base:not(.on){border-color:var(--p-base)}
+.ed-tier{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ed-tier>span{font-weight:600;width:100%}.ed-tier small{width:100%;font-size:12.5px}
+.ed-tier .btn{min-height:44px;flex:1 1 auto;padding:0 12px;touch-action:manipulation}
+.ed-tier .btn[aria-pressed="true"]{color:#fff;border-color:transparent}.ed-tier .tv-key[aria-pressed="true"]{background:var(--p-key)}.ed-tier .tv-note[aria-pressed="true"]{background:var(--p-note)}.ed-tier .tv-base[aria-pressed="true"]{background:var(--p-base)}
 .ed-name{position:absolute;left:0;bottom:100%;font-size:11px;line-height:1.35;background:var(--panel);color:var(--ink);padding:0 4px;border-radius:3px;white-space:nowrap;pointer-events:none;display:none}
 .ed-box.on .ed-name,.ed-box:hover .ed-name,.ed-box.nou .ed-name{display:block}
 .ed-h{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--carmine);border:2px solid #fff;cursor:nwse-resize}
@@ -330,6 +335,8 @@ dialog::backdrop{background:var(--dim)}
 small.zh{font-size:.72em;font-weight:400;color:var(--muted);margin-left:.45em;letter-spacing:0}
 i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .en-line,.zh-line{display:block}
+.tag.extra{background:none;border:1px dashed var(--muted);color:var(--muted)}
+.pts .extra-head{list-style:none;margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
 .zh-line{font-size:.9em;font-weight:400;color:var(--muted);margin-top:2px}
 .rel-nm{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;padding:4px 0;text-align:left}
 .rel-nm small.zh{margin:0;font-size:11px}
@@ -396,3 +403,14 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   /* 總覽：今天要做的放最上面 */
   .page-home .work-body>section:last-child{order:-1}
 }
+/* 測驗模式（刷單題／10、30 分鐘／整份考古題）：倒數、開始畫面、成績與錯題回顧 */
+.tmodes .chip[aria-pressed="true"]{font-weight:600}
+.tclock{font:600 15px var(--f-mono,monospace);min-width:3.2em;text-align:right}.tclock.low{color:var(--carmine)}
+.tstart{max-width:560px}.tstart p{margin:10px 0}
+.tsum{display:grid;gap:12px;max-width:900px;margin:0 auto;align-content:start}
+.tsum h2{font:600 16px var(--f-display);margin:8px 0 0}
+.tscore{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.tscore b{font:600 34px var(--f-display)}.tscore span{color:var(--muted)}
+.tmiss{border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel)}
+.tmiss>summary{min-height:44px;padding:10px 0;cursor:pointer;touch-action:manipulation;line-height:1.45}
+.tmiss-b{display:grid;gap:12px;padding:0 0 14px}
+.tmiss .qimg img{max-height:60dvh}
