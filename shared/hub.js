@@ -63,6 +63,28 @@
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   function palGrad(ctx, P, a, offsetX, spanW) { var g = ctx.createLinearGradient(-offsetX, 0, spanW - offsetX, 0); P.forEach(function (s) { g.addColorStop(s[0], rgba(s[1], a)); }); return g; }
   // 果凍字：canvas 畫一次，之後只做 GPU 位移縮放。由後往前：地上的彩色透光 → 厚度（側面明暗）→ 正面（邊深中透、裡面流動的折射光紋、斜面亮暗邊、高光）
+  // 內緣光：用「形狀外面」的影子投進形狀裡，只留在形狀內，做出外緣顏色重、中間透的效果（裝置像素座標）
+  function innerRim(target, mask, color, blur) {
+    var w = mask.width, h = mask.height, g = document.createElement('canvas'); g.width = w; g.height = h;
+    var gc = g.getContext('2d'); gc.fillRect(0, 0, w, h); gc.globalCompositeOperation = 'destination-out'; gc.drawImage(mask, 0, 0);
+    var k = document.createElement('canvas'); k.width = w; k.height = h;
+    var kc = k.getContext('2d'); kc.shadowColor = color; kc.shadowBlur = blur; kc.shadowOffsetX = w * 2; kc.drawImage(g, -w * 2, 0); // 只畫出影子
+    kc.globalCompositeOperation = 'destination-in'; kc.shadowColor = 'transparent'; kc.drawImage(mask, 0, 0);
+    target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.drawImage(k, 0, 0); target.restore();
+  }
+  // 折射光紋：幾條大起伏、自然斜過的亮帶（照整串字的座標畫，字母之間接得起來）
+  function ribbons(r, W, bx, by, px, tw, offsetX, spanW, y0s) {
+    y0s.forEach(function (y0, k) {
+      var amp = px * (0.07 + 0.025 * (k % 2)), wl = px * (0.5 + 0.12 * k), ph = k * 2.1 + y0 / px, pts = [];
+      for (var x = -6; x <= W + 6; x += 3) { var sx = x - bx + offsetX; pts.push([x, y0 + amp * Math.sin(sx / wl + ph) + amp * 0.9 * Math.sin(sx / (wl * 2.7) + ph * 1.3)]); }
+      var lc = palAt(PAL, (offsetX + tw * (0.3 + 0.15 * k)) / spanW).map(function (v) { return Math.min(255, v + 45); });
+      [[px * 0.12, rgba(lc, 0.35), px * 0.12], [px * 0.016, 'rgba(255,255,255,.85)', px * 0.04]].forEach(function (st) { // 外面一圈柔光＋中間一條細亮線
+        r.beginPath(); pts.forEach(function (q, n) { if (n) r.lineTo(q[0], q[1]); else r.moveTo(q[0], q[1]); });
+        r.lineWidth = st[0]; r.strokeStyle = st[1]; r.shadowColor = st[1]; r.shadowBlur = st[2]; r.stroke();
+      });
+    });
+    r.shadowBlur = 0;
+  }
   function drawJelly(cv, text, px, offsetX, spanW) {
     var dpr = Math.min(2, window.devicePixelRatio || 1), font = JFONT.replace('{px}', px);
     var m = document.createElement('canvas').getContext('2d'); m.font = font;
@@ -77,13 +99,25 @@
     var d = dc.getContext('2d'); d.scale(dpr, dpr); d.font = font; d.fillStyle = palGrad(d, DEEP, 1, offsetX, spanW);
     var n = Math.max(8, Math.ceil(Math.hypot(dx, dy) * dpr));
     for (var i = n; i >= 1; i--) d.fillText(text, bx + dx * i / n, by + dy * i / n);
+    var dm = document.createElement('canvas'); dm.width = dc.width; dm.height = dc.height; dm.getContext('2d').drawImage(dc, 0, 0); // 厚度的形狀（遮罩）
+    // 側面也要透：整體先淡到四成，再用內緣光把外緣補成飽和的深色
+    d.globalCompositeOperation = 'destination-out'; d.fillStyle = 'rgba(0,0,0,.6)'; d.fillRect(0, 0, W, H); d.globalCompositeOperation = 'source-over';
+    innerRim(d, dm, rgba(mid, 1), px * 0.09 * dpr);
     d.globalCompositeOperation = 'source-atop';
     var wall = d.createLinearGradient(0, by - px * 0.75, 0, by + dy); wall.addColorStop(0, 'rgba(255,255,255,.35)'); wall.addColorStop(0.55, 'rgba(255,255,255,0)'); wall.addColorStop(1, rgba(palAt(DEEP, (offsetX + tw / 2) / spanW).map(function (v) { return Math.round(v * 0.5); }), 0.72));
     d.fillStyle = wall; d.fillRect(0, 0, W, H);
     var exitL = d.createLinearGradient(0, by + dy * 0.35, 0, by + dy); exitL.addColorStop(0, 'rgba(240,255,252,0)'); exitL.addColorStop(1, 'rgba(240,255,252,.45)'); // 光從底部穿出的亮帶
     d.fillStyle = exitL; d.fillRect(0, 0, W, H);
+    // 側面的折射光紋與底部光穿出來的亮點（只留在厚度裡、以濾色疊上）
+    var sc = document.createElement('canvas'); sc.width = dc.width; sc.height = dc.height;
+    var sx2 = sc.getContext('2d'); sx2.scale(dpr, dpr); sx2.lineCap = 'round';
+    ribbons(sx2, W, bx, by, px, tw, offsetX + px * 0.3, spanW, [by + dy * 0.2, by - px * 0.4]);
+    var R = (function (seed) { return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; })(Math.round(offsetX) + 11);
+    for (i = 0; i < 9; i++) { var ex = bx + dx + R() * tw, ey = by + dy * (0.7 + R() * 0.3), er = px * (0.03 + R() * 0.05), eg = sx2.createRadialGradient(ex, ey, 0, ex, ey, er * 2.2); eg.addColorStop(0, 'rgba(255,255,255,.95)'); eg.addColorStop(0.4, rgba(palAt(PAL, (offsetX + ex - bx) / spanW), 0.7)); eg.addColorStop(1, 'rgba(255,255,255,0)'); sx2.fillStyle = eg; sx2.fillRect(ex - er * 3, ey - er * 3, er * 6, er * 6); }
+    sx2.setTransform(1, 0, 0, 1, 0, 0); sx2.globalCompositeOperation = 'destination-in'; sx2.drawImage(dm, 0, 0);
+    d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'screen'; d.globalAlpha = 0.6; d.drawImage(sc, 0, 0); d.restore();
     d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.8; d.fillText(text, bx, by); d.globalAlpha = 1; // 正面後面挖空：中間透得到背景，厚度只在側面看到
-    c.globalAlpha = 0.82; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr);
+    c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr);
     // 3. 正面
     var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
     var o = off.getContext('2d'); o.scale(dpr, dpr); o.font = font; o.lineJoin = 'round';
@@ -94,17 +128,9 @@
     // 裡面流動的折射光紋：幾條大起伏、斜斜的亮帶（照整串字的座標畫，字母之間接得起來），用這個字母的色系、以濾色疊上去
     var rc = document.createElement('canvas'); rc.width = off.width; rc.height = off.height;
     var r = rc.getContext('2d'); r.scale(dpr, dpr); r.lineCap = 'round';
-    for (var k = 0; k < 4; k++) {
-      var y0 = by - px * (0.12 + 0.19 * k), amp = px * (0.07 + 0.025 * (k % 2)), wl = px * (0.5 + 0.12 * k), ph = k * 2.1, pts = [];
-      for (var x = -6; x <= W + 6; x += 3) { var sx = x - bx + offsetX; pts.push([x, y0 + amp * Math.sin(sx / wl + ph) + amp * 0.9 * Math.sin(sx / (wl * 2.7) + ph * 1.3)]); } // 長波讓光紋自然斜過字
-      var lc = palAt(PAL, (offsetX + tw * (0.3 + 0.15 * k)) / spanW).map(function (v) { return Math.min(255, v + 45); });
-      [[px * 0.12, rgba(lc, 0.35), px * 0.12], [px * 0.016, 'rgba(255,255,255,.85)', px * 0.04]].forEach(function (st) { // 外面一圈柔光＋中間一條細亮線
-        r.beginPath(); pts.forEach(function (q, n) { if (n) r.lineTo(q[0], q[1]); else r.moveTo(q[0], q[1]); });
-        r.lineWidth = st[0]; r.strokeStyle = st[1]; r.shadowColor = st[1]; r.shadowBlur = st[2]; r.stroke();
-      });
-    }
+    ribbons(r, W, bx, by, px, tw, offsetX, spanW, [0, 1, 2, 3].map(function (k) { return by - px * (0.12 + 0.19 * k); }));
     r.globalCompositeOperation = 'destination-in'; r.shadowBlur = 0; r.fillStyle = '#000'; r.font = font; r.fillText(text, bx, by); // 只留字裡面的部分
-    o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.75; o.drawImage(rc, 0, 0, W, H); o.restore();
+    o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.6; o.drawImage(rc, 0, 0, W, H); o.restore();
     o.globalCompositeOperation = 'source-atop';
     // 中間偏左上的一團內部亮光（光從正面進來後散開）
     var gl0 = o.createRadialGradient(W * 0.36, by - px * 0.42, 0, W * 0.36, by - px * 0.42, px * 0.55); gl0.addColorStop(0, 'rgba(255,255,255,.28)'); gl0.addColorStop(1, 'rgba(255,255,255,0)');
@@ -122,6 +148,16 @@
     o.save(); o.translate(bx + tw * 0.18, by - px * 0.6); o.rotate(-0.35); o.scale(1, 0.28);
     var sp = o.createRadialGradient(0, 0, 0, 0, 0, px * 0.16); sp.addColorStop(0, 'rgba(255,255,255,.95)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
     o.fillStyle = sp; o.fillRect(-px * 0.2, -px * 0.2, px * 0.4, px * 0.4); o.restore();
+    // 邊緣像稜鏡一樣分出一點青與洋紅（色散）
+    o.save(); o.lineWidth = px * 0.018; o.strokeStyle = 'rgba(120,255,250,.55)'; o.strokeText(text, bx - px * 0.012, by - px * 0.01); o.strokeStyle = 'rgba(255,120,210,.45)'; o.strokeText(text, bx + px * 0.012, by + px * 0.012); o.restore();
+    // 散落的折射亮點：細細的四芒星
+    var G = (function (seed) { return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; })(Math.round(offsetX) + 3);
+    for (var g = 0; g < 3; g++) {
+      var gx = bx + G() * tw, gy = by - px * (0.1 + G() * 0.6), gs = px * (0.04 + G() * 0.05);
+      o.save(); o.translate(gx, gy); o.fillStyle = 'rgba(255,255,255,.95)'; o.shadowColor = '#fff'; o.shadowBlur = px * 0.04;
+      for (var a = 0; a < 2; a++) { o.beginPath(); o.ellipse(0, 0, gs, gs * 0.12, a * Math.PI / 2, 0, Math.PI * 2); o.fill(); }
+      o.restore();
+    }
     o.globalCompositeOperation = 'source-over'; o.lineWidth = Math.max(1.2, px * 0.008); o.strokeStyle = 'rgba(255,255,255,.7)'; o.strokeText(text, bx, by);
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
     return { w: W, h: H, bx: bx, cy: H / 2 - (by - px * 0.36) }; // cy：字形中心比 canvas 中心高多少
