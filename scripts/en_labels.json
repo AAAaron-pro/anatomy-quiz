@@ -1,0 +1,2422 @@
+{
+ "bone": {
+  "tree": {
+   "sex:A": [
+    "中軸骨骼",
+    "Axial skeleton"
+   ],
+   "head": [
+    "頭骨",
+    "Skull"
+   ],
+   "spine": [
+    "脊柱",
+    "Vertebral column"
+   ],
+   "thorax": [
+    "胸廓",
+    "Thorax"
+   ],
+   "sex:B": [
+    "四肢骨骼",
+    "Appendicular skeleton"
+   ],
+   "fore": [
+    "前肢",
+    "Thoracic limb"
+   ],
+   "hind": [
+    "骨盆與後肢",
+    "Pelvis and pelvic limb"
+   ]
+  },
+  "figs": {
+   "b_skull_bones": {
+    "zh": "頭骨的骨塊",
+    "en": "Bones of the skull"
+   },
+   "b_skull_foramina": {
+    "zh": "頭骨的孔、裂與標誌",
+    "en": "Skull foramina, fissures and landmarks"
+   },
+   "b_cranial_cavity": {
+    "zh": "顱腔、鼻腔與篩骨",
+    "en": "Cranial cavity, nasal cavity and ethmoid"
+   },
+   "b_mandible": {
+    "zh": "下頜骨",
+    "en": "Mandible"
+   },
+   "b_cervical": {
+    "zh": "頸椎（寰椎、樞椎、C5、C7）",
+    "en": "Cervical vertebrae (atlas, axis, C5, C7)"
+   },
+   "b_thoracic": {
+    "zh": "胸椎",
+    "en": "Thoracic vertebrae"
+   },
+   "b_lumbar": {
+    "zh": "腰椎與椎間盤",
+    "en": "Lumbar vertebrae and intervertebral disc"
+   },
+   "b_sacrum": {
+    "zh": "薦骨",
+    "en": "Sacrum"
+   },
+   "b_caudal": {
+    "zh": "尾椎",
+    "en": "Caudal vertebrae"
+   },
+   "b_ribs": {
+    "zh": "肋骨與胸骨",
+    "en": "Ribs and sternum"
+   },
+   "b_scapula": {
+    "zh": "肩胛骨",
+    "en": "Scapula"
+   },
+   "b_humerus": {
+    "zh": "肱骨",
+    "en": "Humerus"
+   },
+   "b_radius_ulna": {
+    "zh": "橈骨與尺骨",
+    "en": "Radius and ulna"
+   },
+   "b_forepaw": {
+    "zh": "前腳掌（腕骨、掌骨、指骨）",
+    "en": "Forepaw (carpals, metacarpals, phalanges)"
+   },
+   "b_hip": {
+    "zh": "髖骨與骨盆",
+    "en": "Hip bone and pelvis"
+   },
+   "b_femur": {
+    "zh": "股骨",
+    "en": "Femur"
+   },
+   "b_tibia": {
+    "zh": "脛骨與腓骨",
+    "en": "Tibia and fibula"
+   },
+   "b_tarsus": {
+    "zh": "跗骨與蹠骨",
+    "en": "Tarsals and metatarsals"
+   }
+  },
+  "views": {
+   "b_skull_bones/skull_lateral": [
+    "頭骨、舌器與喉 外側觀",
+    "Skull, hyoid apparatus and larynx, lateral view"
+   ],
+   "b_skull_bones/head_lateral": [
+    "頭骨骨塊 外側觀（移除顴弓）",
+    "Bones of the skull, lateral view (zygomatic arch removed)"
+   ],
+   "b_skull_bones/head_dorsal": [
+    "頭骨骨塊 背側觀",
+    "Bones of the skull, dorsal view"
+   ],
+   "b_skull_bones/skullbone_ventral": [
+    "頭骨骨塊 腹側觀",
+    "Bones of the skull, ventral view"
+   ],
+   "b_skull_bones/disarticulated_skull_ventral": [
+    "幼犬分離頭骨 腹側觀",
+    "Disarticulated puppy skull, ventral view"
+   ],
+   "b_skull_foramina/skull_foramina_lateral": [
+    "頭骨孔裂 外側觀",
+    "Skull foramina and fissures, lateral view"
+   ],
+   "b_skull_foramina/skull_ventral_view": [
+    "頭骨 腹側觀（移除右鼓泡）",
+    "Skull, ventral view (right tympanic bulla removed)"
+   ],
+   "b_skull_foramina/skull_nerve": [
+    "腦神經出顱位置 腹外側觀",
+    "Exits of the cranial nerves, ventrolateral view"
+   ],
+   "b_cranial_cavity/skull_dorsal": [
+    "移除顱蓋 背側觀",
+    "Calvaria removed, dorsal view"
+   ],
+   "b_cranial_cavity/sagittal_skull_medial": [
+    "頭骨矢狀切面 內側觀",
+    "Sagittal section of the skull, medial view"
+   ],
+   "b_cranial_cavity/vomer_ethmoid_lateral": [
+    "犁骨與篩骨",
+    "Vomer and ethmoid bone"
+   ],
+   "b_mandible/mandibles_dorsal_lateral": [
+    "左右下頜骨 背外側觀",
+    "Left and right mandibles, dorsolateral view"
+   ],
+   "b_cervical/atlas_dorsal_c1": [
+    "寰椎 背側觀",
+    "Atlas, dorsal view"
+   ],
+   "b_cervical/atlantoaxial_c1_c2": [
+    "寰樞關節 前外側觀",
+    "Atlantoaxial joint, craniolateral view"
+   ],
+   "b_cervical/axis_left_lateral_c2": [
+    "樞椎 左外側觀",
+    "Axis, left lateral view"
+   ],
+   "b_cervical/c5_craniolateral": [
+    "第五頸椎 前外側觀",
+    "Fifth cervical vertebra, craniolateral view"
+   ],
+   "b_cervical/c7_caudal": [
+    "第七頸椎 後面觀",
+    "Seventh cervical vertebra, caudal view"
+   ],
+   "b_thoracic/t6_t12_13": [
+    "T6 與 T12–T13",
+    "T6 and T12–T13"
+   ],
+   "b_lumbar/l4_l5_intervertebral_disc": [
+    "L4、L5 與椎間盤",
+    "L4, L5 and intervertebral disc"
+   ],
+   "b_sacrum/sacrum": [
+    "薦骨 腹側（骨盆面）",
+    "Sacrum, ventral (pelvic) surface"
+   ],
+   "b_sacrum/sacrum_dorsal": [
+    "薦骨 背側觀",
+    "Sacrum, dorsal view"
+   ],
+   "b_sacrum/sacrum_caudal_lateral": [
+    "薦骨 後外側觀",
+    "Sacrum, caudolateral view"
+   ],
+   "b_caudal/3rd_caudal_ver": [
+    "第三尾椎 背側觀",
+    "Third caudal vertebra, dorsal view"
+   ],
+   "b_caudal/4th_caudal_ver": [
+    "第四尾椎 前面觀",
+    "Fourth caudal vertebra, cranial view"
+   ],
+   "b_caudal/6th_caudal_ver": [
+    "第六尾椎 背側與外側觀",
+    "Sixth caudal vertebra, dorsal and lateral views"
+   ],
+   "b_ribs/rib_lateral": [
+    "胸廓 右外側觀",
+    "Thoracic skeleton, right lateral view"
+   ],
+   "b_ribs/rib_ventral": [
+    "胸廓與胸骨 腹側觀",
+    "Thoracic skeleton and sternum, ventral view"
+   ],
+   "b_scapula/l_scapula": [
+    "左肩胛骨 外側面與內側面",
+    "Left scapula, lateral and medial surfaces"
+   ],
+   "b_scapula/l_scapula_ventral": [
+    "左肩胛骨 腹側角",
+    "Left scapula, ventral angle"
+   ],
+   "b_humerus/l_humerus": [
+    "左肱骨 前面與後面觀",
+    "Left humerus, cranial and caudal views"
+   ],
+   "b_radius_ulna/l_radius_caudal": [
+    "左橈骨 後面觀",
+    "Left radius, caudal view"
+   ],
+   "b_radius_ulna/l_ulna": [
+    "左尺骨 前面觀",
+    "Left ulna, cranial view"
+   ],
+   "b_forepaw/paw_dorsal": [
+    "左前腳掌 背側觀",
+    "Left forepaw, dorsal view"
+   ],
+   "b_forepaw/paw_palmar": [
+    "左前腳掌 掌側觀",
+    "Left forepaw, palmar view"
+   ],
+   "b_hip/l_hip": [
+    "幼犬左髖骨（15 週齡米格魯）",
+    "Left hip bone of a puppy (15-week-old Beagle)"
+   ],
+   "b_hip/l_hip_lateral": [
+    "左髖骨 外側觀",
+    "Left hip bone, lateral view"
+   ],
+   "b_hip/l_hip_medial": [
+    "左髖骨 內側觀",
+    "Left hip bone, medial view"
+   ],
+   "b_hip/pelvis_sacrum_caudodorsal": [
+    "骨盆與薦骨 後背側觀",
+    "Pelvis and sacrum, caudodorsal view"
+   ],
+   "b_femur/l_femur": [
+    "左股骨 前面與後面觀",
+    "Left femur, cranial and caudal views"
+   ],
+   "b_tibia/l_tibia_fibula": [
+    "左脛骨與腓骨",
+    "Left tibia and fibula"
+   ],
+   "b_tarsus/l_tarsal_dorsal": [
+    "左跗部 背側觀",
+    "Left tarsus, dorsal view"
+   ],
+   "b_tarsus/l_tarsal_medial": [
+    "左跗部 內側觀",
+    "Left tarsus, medial view"
+   ]
+  }
+ },
+ "repro": {
+  "tree": {
+   "sex:M": [
+    "公畜生殖系統 Male",
+    "Male reproductive system"
+   ],
+   "m_comp": [
+    "公畜通論",
+    "Male: general"
+   ],
+   "sp_bull": [
+    "公牛 Bull",
+    "Bull"
+   ],
+   "sp_stallion": [
+    "公馬 Stallion",
+    "Stallion"
+   ],
+   "sp_ram": [
+    "公羊 Ram",
+    "Ram"
+   ],
+   "sp_boar": [
+    "公豬 Boar",
+    "Boar"
+   ],
+   "sp_dog": [
+    "公犬 Dog",
+    "Dog"
+   ],
+   "sp_tom": [
+    "公貓 Tom",
+    "Tom"
+   ],
+   "sex:F": [
+    "母畜生殖系統 Female",
+    "Female reproductive system"
+   ],
+   "f_comp": [
+    "母畜通論",
+    "Female: general"
+   ],
+   "sp_cow": [
+    "母牛 Cow",
+    "Cow"
+   ],
+   "sp_ewe": [
+    "母羊 Ewe",
+    "Ewe"
+   ],
+   "sp_mare": [
+    "母馬 Mare",
+    "Mare"
+   ],
+   "sp_sow": [
+    "母豬 Sow",
+    "Sow"
+   ],
+   "sp_bitch": [
+    "母犬 Bitch",
+    "Bitch"
+   ],
+   "sp_queen": [
+    "母貓 Queen",
+    "Queen"
+   ]
+  },
+  "figs": {
+   "m_general_scrotum_testis": {
+    "zh": "通論 1 · 陰囊、固有鞘膜層次 (1–9)、睪丸管道與曲細精管組織學",
+    "en": "General 1 · Scrotum, vaginal tunic layers (1–9), testicular ducts and seminiferous tubule histology",
+    "zhShort": "通論 1 · 陰囊鞘膜層次、睪丸管道與曲細精管組織",
+    "enShort": "General 1 · Scrotal layers, testicular ducts and seminiferous tubules"
+   },
+   "m_shared_thermo": {
+    "zh": "通論 2 · 精索調溫構造、提睪肌起源、睪丸下降與隱睪症 / Testicond",
+    "en": "General 2 · Thermoregulation of the spermatic cord, origin of the cremaster, testicular descent and cryptorchidism / Testicond",
+    "zhShort": "通論 2 · 精索調溫、提睪肌、睪丸下降與隱睪 / Testicond",
+    "enShort": "General 2 · Thermoregulation, cremaster, testicular descent and cryptorchidism / Testicond"
+   },
+   "m_comparative_testes_all": {
+    "zh": "通論 3 · 跨物種睪丸位置 (貓/豬/犬/牛)、尺寸重量與切面縱隔比較",
+    "en": "General 3 · Testis position across species (cat/pig/dog/bull), size and weight, and mediastinum on cut section",
+    "zhShort": "通論 3 · 跨物種睪丸位置、重量與切面縱隔比較",
+    "enShort": "General 3 · Testis position, weight and mediastinum across species"
+   },
+   "m_general_accessory_glands": {
+    "zh": "通論 4 · 輸精管、精阜與四大副性腺通論 (壺腹/儲精囊/前列腺/尿道球腺)",
+    "en": "General 4 · Ductus deferens, colliculus seminalis and the four accessory sex glands (ampulla/vesicular gland/prostate/bulbourethral gland)",
+    "zhShort": "通論 4 · 輸精管與四大副性腺通論：壺腹/儲精囊/前列腺/球腺",
+    "enShort": "General 4 · Ductus deferens and the four accessory sex glands"
+   },
+   "m_shared_dorsal_glands": {
+    "zh": "通論 5 · 公畜四物種副性腺背側比較圖",
+    "en": "General 5 · Accessory sex glands of four male species, dorsal comparison",
+    "zhShort": "通論 5 · 副性腺背側比較圖：Stallion/Bull/Boar/Dog",
+    "enShort": "General 5 · Accessory glands, dorsal comparison: Stallion/Bull/Boar/Dog"
+   },
+   "m_general_genital_muscles": {
+    "zh": "通論 6 · 雄性外生殖肌群 (1–9) 機制：尿道肌、球海綿體肌、坐骨海綿體肌與陰莖縮肌",
+    "en": "General 6 · Male external genital muscles (1–9): urethralis, bulbospongiosus, ischiocavernosus and retractor penis",
+    "zhShort": "通論 6 · 雄性四大外生殖肌群機制 1–9",
+    "enShort": "General 6 · Male external genital muscles 1–9"
+   },
+   "m_bull_tract": {
+    "zh": "公牛 Bull 全套生殖道總覽、16 項離體標本與分葉狀副性腺",
+    "en": "Bull · Overview of the reproductive tract, excised tract with 16 labeled structures and lobulated accessory glands",
+    "zhShort": "Bull 公牛全套生殖道、16 項離體標本與副性腺",
+    "enShort": "Bull · Reproductive tract, excised tract (16 labeled structures) and accessory glands"
+   },
+   "m_bull_penis": {
+    "zh": "公牛 Bull 纖維彈性陰莖、游離端龜頭、勃起伸直機制與橫切面",
+    "en": "Bull · Fibroelastic penis, free end and glans, erection by straightening, and cross section",
+    "zhShort": "Bull 公牛纖維彈性陰莖、龜頭與勃起伸直橫切面",
+    "enShort": "Bull · Fibroelastic penis, glans and erection, cross section"
+   },
+   "m_stallion_glands": {
+    "zh": "公馬 Stallion 全套生殖道總覽、16 項離體標本、背腹側副性腺與精索扭轉",
+    "en": "Stallion · Overview of the reproductive tract, excised tract with 16 labeled structures, accessory glands (dorsal/ventral) and testicular torsion",
+    "zhShort": "Stallion 公馬全套生殖道、副性腺與精索扭轉",
+    "enShort": "Stallion · Reproductive tract, accessory glands and testicular torsion"
+   },
+   "m_stallion_penis": {
+    "zh": "公馬 Stallion 血管海綿體陰莖縱橫切面、雙層包皮與龜頭窩尿道竇",
+    "en": "Stallion · Musculocavernous penis in longitudinal and cross section, double prepuce, fossa glandis and urethral sinus",
+    "zhShort": "Stallion 公馬血管海綿體陰莖、雙層包皮與龜頭窩尿道竇",
+    "enShort": "Stallion · Musculocavernous penis, double prepuce and urethral sinus"
+   },
+   "m_ram_penis": {
+    "zh": "公羊 Ram 全套生殖道總覽、無體部前列腺與細長游離尿道突 UP",
+    "en": "Ram · Overview of the reproductive tract, prostate without a body, and long urethral process (UP)",
+    "zhShort": "Ram 公羊全套生殖道、無體部前列腺與尿道突 UP",
+    "enShort": "Ram · Reproductive tract, no prostate body, urethral process UP"
+   },
+   "m_boar_divert": {
+    "zh": "公豬 Boar 全套生殖道總覽、18 項離體標本、螺旋龜頭與包皮憩室",
+    "en": "Boar · Overview of the reproductive tract, excised tract with 18 labeled structures, spiral glans and preputial diverticulum",
+    "zhShort": "Boar 公豬全套生殖道、螺旋龜頭與包皮憩室",
+    "enShort": "Boar · Reproductive tract, spiral glans and preputial diverticulum"
+   },
+   "m_boar_testes_pathology": {
+    "zh": "公豬 Boar 睪丸副睪構造、睪丸萎縮與腹股溝赫尼亞 (1/200)",
+    "en": "Boar · Testis and epididymis, testicular atrophy and inguinal hernia (1/200)",
+    "zhShort": "Boar 公豬倒置睪丸、萎縮與腹股溝赫尼亞 1/200",
+    "enShort": "Boar · Inverted testis, atrophy and inguinal hernia 1/200"
+   },
+   "m_dog_ospenis": {
+    "zh": "公犬 Dog 陰莖骨 (Os Penis)、龜頭球交配鎖結、連續橫切面與骨盆動脈供給",
+    "en": "Dog · Os penis, bulbus glandis and copulatory tie, serial cross sections and pelvic arterial supply",
+    "zhShort": "Dog 公犬陰莖骨 Os Penis、交配鎖結與骨盆動脈",
+    "enShort": "Dog · Os penis, copulatory tie and pelvic arteries"
+   },
+   "m_dog_tract_and_pelvis": {
+    "zh": "公犬 Dog 全套生殖道總覽、直腸觸診前列腺、17 項離體標本與膀胱精阜解剖",
+    "en": "Dog · Overview of the reproductive tract, rectal palpation of the prostate, excised tract with 17 labeled structures, bladder and colliculus seminalis",
+    "zhShort": "Dog 公犬全套生殖道、直腸觸診前列腺與精阜",
+    "enShort": "Dog · Reproductive tract, rectal palpation of prostate and colliculus"
+   },
+   "m_dog_testes_cryptorchidism": {
+    "zh": "公犬 Dog 陰囊橫切面、左右睪丸觀與單側/鼠蹊皮下隱睪臨床照",
+    "en": "Dog · Scrotal cross section, views of both testes, and clinical photos of unilateral/inguinal subcutaneous cryptorchidism",
+    "zhShort": "Dog 公犬陰囊橫切面與單側/鼠蹊隱睪臨床",
+    "enShort": "Dog · Scrotal cross section and unilateral/inguinal cryptorchidism"
+   },
+   "m_dog_pelvic_penile_vasculature_muscles": {
+    "zh": "公犬 Dog 骨盆膈肌群、離體陰莖血管與龜頭球動靜脈吻合細部解剖板",
+    "en": "Dog · Pelvic diaphragm muscles, excised penile vessels and detailed plates of the vessels and anastomoses of the bulbus glandis",
+    "zhShort": "Dog 公犬骨盆膈肌群與深層陰莖血管實習",
+    "enShort": "Dog · Pelvic diaphragm and deep penile vessels (lab)"
+   },
+   "m_tom_spines": {
+    "zh": "公貓 Tom 全套生殖道總覽、11 項離體標本、大體腹面解剖、陰莖棘與噴尿/交配轉向",
+    "en": "Tom · Overview of the reproductive tract, excised tract with 11 labeled structures, ventral gross dissection, penile spines and urine spraying/mating orientation",
+    "zhShort": "Tom 公貓全套生殖道、陰莖棘、去勢對照與副性腺",
+    "enShort": "Tom · Reproductive tract, penile spines, castration comparison and accessory glands"
+   },
+   "f_comparative_tract": {
+    "zh": "通論 1 · 雌性生殖道背面比較解剖總覽與管壁四層立體組織構造",
+    "en": "General 1 · Comparative dorsal overview of the female tract and the four layers of the tract wall",
+    "zhShort": "通論 1 · 雌性生殖道背面總覽與管壁四層組織",
+    "enShort": "General 1 · Female tract dorsal overview and four wall layers"
+   },
+   "f_ovary_general": {
+    "zh": "通論 2 · 卵巢皮質髓質構造、濾泡發育四階段與黃體退化週期標本",
+    "en": "General 2 · Ovarian cortex and medulla, four stages of follicular development and the corpus luteum cycle in specimens",
+    "zhShort": "通論 2 · 卵巢皮質髓質、濾泡發育與黃體週期",
+    "enShort": "General 2 · Ovarian cortex and medulla, follicles and luteal cycle"
+   },
+   "f_oviduct": {
+    "zh": "通論 3 · 輸卵管四分區 (繖部/漏斗/壺腹/峽部/UTJ) 與壺腹 vs 峽部組織切片",
+    "en": "General 3 · Regions of the uterine tube (fimbriae/infundibulum/ampulla/isthmus/UTJ) and ampulla vs isthmus histology",
+    "zhShort": "通論 3 · 輸卵管四分區、AIJ 受精與組織切片",
+    "enShort": "General 3 · Uterine tube regions, AIJ fertilization and histology"
+   },
+   "f_shared_uterus": {
+    "zh": "通論 4 · 比較子宮型態 (Simplex / Bicornuate / Duplex) 與禽類不對稱左卵巢",
+    "en": "General 4 · Comparative uterine types (Simplex / Bicornuate / Duplex) and the asymmetric left ovary of birds",
+    "zhShort": "通論 4 · 比較子宮型態 Duplex/Simplex/Bicornuate 與禽類左卵巢",
+    "enShort": "General 4 · Uterine types Duplex/Simplex/Bicornuate and the avian left ovary"
+   },
+   "f_cervix_comparative": {
+    "zh": "通論 5 · 跨物種子宮頸構造與精子屏障比較 (牛 4–5 環狀褶 vs 馬縱褶 vs 豬交錯軟墊)",
+    "en": "General 5 · Cervix and sperm barrier across species (cow 4–5 annular rings vs mare longitudinal folds vs sow interdigitating pads)",
+    "zhShort": "通論 5 · 跨物種子宮頸構造與精子屏障比較",
+    "enShort": "General 5 · Cervix and sperm barrier across species"
+   },
+   "f_vagina_vestibule": {
+    "zh": "通論 6 · 前後陰道上皮分界、陰道前庭括約肌與尿道下憩室探針示蹤",
+    "en": "General 6 · Epithelial boundary between anterior and posterior vagina, vulvovaginal sphincter and probing of the suburethral diverticulum",
+    "zhShort": "通論 6 · 前後陰道上皮、前庭括約肌與尿道下憩室",
+    "enShort": "General 6 · Vaginal epithelium, vulvovaginal sphincter and suburethral diverticulum"
+   },
+   "f_ligaments_comparative": {
+    "zh": "通論 7 · 生殖道四大韌帶 (懸韌帶/固有韌帶/闊韌帶三部/圓韌帶) 與骨盆三大腹膜囊",
+    "en": "General 7 · Four ligaments of the genital tract (suspensory/proper/three parts of the broad ligament/round) and the three pelvic peritoneal pouches",
+    "zhShort": "通論 7 · 四大生殖韌帶與骨盆三大腹膜囊",
+    "enShort": "General 7 · Four genital ligaments and three pelvic peritoneal pouches"
+   },
+   "f_mammary_comparative": {
+    "zh": "通論 8 · 跨物種乳腺位置、對數與乳頭導管數總覽 (Part 1 有蹄類 & Part 2 多胎/胸位)",
+    "en": "General 8 · Mammary gland position, number of pairs and teat ducts across species (Part 1 ungulates & Part 2 multiparous/thoracic)",
+    "zhShort": "通論 8 · 跨物種乳腺位置、對數與乳頭管數總覽",
+    "enShort": "General 8 · Mammary position, pairs and teat ducts across species"
+   },
+   "f_cow_cervix": {
+    "zh": "母牛 Cow 子宮頸 4–5 道環狀褶 (p.28)、切開凸面子宮阜 CR/FV/C (p.44) 與乳房對數",
+    "en": "Cow · Cervix with 4–5 annular rings (p.28), opened convex caruncles CR/FV/C (p.44) and number of mammary gland pairs",
+    "zhShort": "Cow 母牛子宮頸 4–5 環狀褶、凸面肉阜與乳房 2 對",
+    "enShort": "Cow · Cervix with 4–5 rings, convex caruncles and 2 pairs of mammary glands"
+   },
+   "f_cow_tract": {
+    "zh": "母牛 Cow 全套生殖道總覽：骨盆原位矢狀/側/背視圖、直腸觸診、加特納管版畫與離體完整/切開全圖",
+    "en": "Cow · Overview of the reproductive tract: in situ sagittal/lateral/dorsal views, rectal palpation, Gartner's duct plate and excised intact/opened tract",
+    "zhShort": "Cow 母牛全套生殖道原位、直腸觸診與離體標本",
+    "enShort": "Cow · Reproductive tract in situ, rectal palpation and excised specimens"
+   },
+   "f_ewe_tract": {
+    "zh": "母綿羊 Ewe 全套生殖道總覽、右側卵巢優勢、凹面杯狀肉阜與前庭腺註記",
+    "en": "Ewe · Overview of the reproductive tract, right-ovary dominance, concave cup-shaped caruncles and vestibular glands",
+    "zhShort": "Ewe 母羊全套生殖道、凹面黑色素肉阜與前庭腺",
+    "enShort": "Ewe · Reproductive tract, concave pigmented caruncles and vestibular glands"
+   },
+   "f_mare_ovary": {
+    "zh": "母馬 Mare 倒置卵巢與排卵窩 (Ovulation Fossa) 模式圖與縱切標本",
+    "en": "Mare · Inverted ovary and ovulation fossa, schematic and longitudinal specimens",
+    "zhShort": "Mare 母馬倒置卵巢與排卵窩 Ovulation Fossa",
+    "enShort": "Mare · Inverted ovary and ovulation fossa"
+   },
+   "f_mare_cervix": {
+    "zh": "母馬 Mare 子宮頸縱向皺褶 (非精子屏障 p.29) 與「小火山」外口實物",
+    "en": "Mare · Longitudinal folds of the cervix (not a sperm barrier, p.29) and the 'little volcano' external os",
+    "zhShort": "Mare 母馬子宮頸縱褶 (非精子屏障) 與小火山外口",
+    "enShort": "Mare · Longitudinal cervical folds (no sperm barrier) and 'volcano' external os"
+   },
+   "f_mare_tract": {
+    "zh": "母馬 Mare 全套生殖道總覽：骨盆側/背面原位圖、直腸超音波、原位解剖 (1–17) 與離體完整/切開全圖",
+    "en": "Mare · Overview of the reproductive tract: in situ lateral/dorsal pelvic views, transrectal ultrasound, in situ dissection (1–17) and excised intact/opened tract",
+    "zhShort": "Mare 母馬全套生殖道、大子宮體與原位解剖",
+    "enShort": "Mare · Reproductive tract, large uterine body and in situ dissection"
+   },
+   "f_sow_cervix": {
+    "zh": "母豬 Sow 交叉指狀子宮頸墊 (Interdigitating Prominences)、無陰道穹窿與左卵巢優勢",
+    "en": "Sow · Interdigitating prominences of the cervix, no vaginal fornix and left-ovary dominance",
+    "zhShort": "Sow 母豬交叉指狀子宮頸墊、無穹窿與左卵巢優勢",
+    "enShort": "Sow · Interdigitating cervical pads, no fornix and left-ovary dominance"
+   },
+   "f_sow_tract": {
+    "zh": "母豬 Sow 全套生殖道總覽：側/背面原位圖、內膜皺襞、葡萄狀卵巢、長盤曲子宮角與完整/切開對照",
+    "en": "Sow · Overview of the reproductive tract: in situ lateral/dorsal views, endometrial folds, grape-like ovary, long coiled uterine horns and intact/opened comparison",
+    "zhShort": "Sow 母豬全套生殖道、葡萄狀卵巢與盤曲子宮角",
+    "enShort": "Sow · Reproductive tract, grape-like ovary and coiled uterine horns"
+   },
+   "f_bitch_bursa": {
+    "zh": "母犬 Bitch 卵巢囊 (Ovarian Bursa)、陰道前庭括約肌與腹面完整血管神經韌帶圖譜",
+    "en": "Bitch · Ovarian bursa, vulvovaginal sphincter and ventral atlas of vessels, nerves and ligaments",
+    "zhShort": "Bitch 母犬脂肪性卵巢囊、陰道突與血管神經韌帶",
+    "enShort": "Bitch · Fatty ovarian bursa, vaginal process and vessels, nerves, ligaments"
+   },
+   "f_bitch_tract": {
+    "zh": "母犬 Bitch 全套生殖道總覽：側/背面原位圖、背面精細圖、離體完整/切開標本 (含尿道結節 UT) 與子宮角橫切",
+    "en": "Bitch · Overview of the reproductive tract: in situ lateral/dorsal views, detailed dorsal plate, excised intact/opened specimens (with urethral tubercle UT) and uterine horn cross section",
+    "zhShort": "Bitch 母犬全套生殖道、V 型子宮角與尿道結節 UT",
+    "enShort": "Bitch · Reproductive tract, V-shaped uterine horns and urethral tubercle UT"
+   },
+   "f_bitch_lab_dissection": {
+    "zh": "母犬 Bitch 實驗室大體逐層解剖：會陰與發情陰門、大網膜掀開、闊韌帶脂肪、深層腹膜後血管與骨盆剖面",
+    "en": "Bitch · Layer-by-layer lab dissection: perineum and estrous vulva, greater omentum reflected, broad ligament fat, deep retroperitoneal vessels and pelvic section",
+    "zhShort": "Bitch 母犬實驗室逐層大體解剖：大網膜至骨盆血管",
+    "enShort": "Bitch · Lab dissection layer by layer: greater omentum to pelvic vessels"
+   },
+   "f_queen_tract": {
+    "zh": "母貓 Queen 全套生殖道總覽、雙角子宮、環帶胎盤痕 (PS)、誘發排卵與腹骨盆原位解剖",
+    "en": "Queen · Overview of the reproductive tract, bicornuate uterus, zonary placental scars (PS), induced ovulation and in situ abdominopelvic dissection",
+    "zhShort": "Queen 母貓全套生殖道、環帶胎盤痕 PS 與原位解剖",
+    "enShort": "Queen · Reproductive tract, zonary placental scars PS and in situ dissection"
+   }
+  },
+  "views": {
+   "m_general_scrotum_testis/scrotum_coronal_layers": [
+    "陰囊與鞘膜冠狀切面 1–9 (p.7)",
+    "Coronal section of scrotum and vaginal tunics 1–9 (p.7)"
+   ],
+   "m_general_scrotum_testis/scrotum_external_photo": [
+    "陰囊尾腹面外觀與陰囊縫 (p.7)",
+    "Scrotum, caudoventral external view and scrotal raphe (p.7)"
+   ],
+   "m_general_scrotum_testis/scrotum_transverse_layers": [
+    "陰囊由外而內層次與橫切面 (p.8)",
+    "Scrotal layers from outside in, and cross section (p.8)"
+   ],
+   "m_general_scrotum_testis/testis_sagittal_duct_system": [
+    "睪丸縱切與內部管道路徑 (p.9)",
+    "Longitudinal section of testis and internal duct pathway (p.9)"
+   ],
+   "m_general_scrotum_testis/seminiferous_tubule_3d": [
+    "曲細精管 3D 立體剖面 (p.9)",
+    "3D section of a seminiferous tubule (p.9)"
+   ],
+   "m_general_scrotum_testis/seminiferous_epithelium_drawing": [
+    "曲細精管上皮與萊氏細胞繪圖 (p.10)",
+    "Seminiferous epithelium and Leydig cells, drawing (p.10)"
+   ],
+   "m_general_scrotum_testis/epididymis_testis_histology": [
+    "副睪與睪丸 H&E 組織切片 (p.11)",
+    "Epididymis and testis, H&E histology (p.11)"
+   ],
+   "m_shared_thermo/thermo": [
+    "提睪肌與肉膜調溫機制 (p.14)",
+    "Thermoregulation by cremaster muscle and tunica dartos (p.14)"
+   ],
+   "m_shared_thermo/descent": [
+    "睪丸下降時機與終生腹腔隱睪 Testicond (p.16/26)",
+    "Timing of testicular descent and lifelong abdominal testes, Testicond (p.16/26)"
+   ],
+   "m_shared_thermo/heat_exchanger_p12": [
+    "精索蔓狀靜脈叢逆流熱交換 39°C→34°C (p.12)",
+    "Countercurrent heat exchange of the pampiniform plexus, 39°C→34°C (p.12)"
+   ],
+   "m_shared_thermo/sc_specimen_p13": [
+    "精索離體實物標本 (p.13)",
+    "Excised spermatic cord specimen (p.13)"
+   ],
+   "m_shared_thermo/sc_3d_p13": [
+    "精索 3D 橫切面立體圖 (p.13)",
+    "3D cross section of the spermatic cord (p.13)"
+   ],
+   "m_shared_thermo/descent_4_stages_p15": [
+    "睪丸胚胎下降四階段與引帶發育 (p.15)",
+    "Four embryonic stages of testicular descent and development of the gubernaculum (p.15)"
+   ],
+   "m_shared_thermo/cremaster_origin_p32": [
+    "提睪肌起源於腹內斜肌與腹股溝管 (p.32)",
+    "Cremaster muscle arising from the internal abdominal oblique and the inguinal canal (p.32)"
+   ],
+   "m_comparative_testes_all/testes_position_4species": [
+    "四物種陰囊位置比較：會陰 vs 中間 vs 腹股溝 (p.20)",
+    "Scrotal position in four species: perineal vs intermediate vs inguinal (p.20)"
+   ],
+   "m_comparative_testes_all/dims_all_3species": [
+    "羊 (250g) / 牛 (300g) / 馬 (225–300g) 睪丸尺寸與方向 (p.21)",
+    "Ram (250 g) / bull (300 g) / stallion (225–300 g) testis size and orientation (p.21)"
+   ],
+   "m_comparative_testes_all/ram_testis_p21": [
+    "公羊左側睪丸繪圖 250g (p.21)",
+    "Ram left testis, drawing, 250 g (p.21)"
+   ],
+   "m_comparative_testes_all/bull_testis_p21": [
+    "公牛右側睪丸繪圖 300g (p.21)",
+    "Bull right testis, drawing, 300 g (p.21)"
+   ],
+   "m_comparative_testes_all/stallion_testis_p21": [
+    "公馬右側睪丸繪圖與扭轉軸 (p.21)",
+    "Stallion right testis, drawing and axis of torsion (p.21)"
+   ],
+   "m_comparative_testes_all/cut_bull_p25": [
+    "公牛睪丸縱切面：明顯中央縱隔 (p.25)",
+    "Bull testis, longitudinal section: distinct central mediastinum (p.25)"
+   ],
+   "m_comparative_testes_all/cut_boar_p25": [
+    "公豬睪丸縱切面：中央縱隔 (p.25)",
+    "Boar testis, longitudinal section: central mediastinum (p.25)"
+   ],
+   "m_comparative_testes_all/cut_horse_p25": [
+    "公馬睪丸切面：中央縱隔退化 (p.25)",
+    "Stallion testis, cut section: reduced central mediastinum (p.25)"
+   ],
+   "m_comparative_testes_all/cut_specimen_p25": [
+    "離體切開睪丸實物標本白線縱隔 (p.25)",
+    "Excised testis cut open, white line of the mediastinum (p.25)"
+   ],
+   "m_general_accessory_glands/accessory_overview": [
+    "雄性四大副性腺矢狀總覽圖 (p.28)",
+    "Four male accessory sex glands, sagittal overview (p.28)"
+   ],
+   "m_general_accessory_glands/deferent_duct_ampulla": [
+    "輸精管路徑與壺腹比較重點 (p.27)",
+    "Course of the ductus deferens and comparison of the ampulla (p.27)"
+   ],
+   "m_general_accessory_glands/vesicular_gland_note": [
+    "儲精囊重點與犬貓缺乏對照 (p.29)",
+    "Vesicular gland key points and its absence in dog and cat (p.29)"
+   ],
+   "m_general_accessory_glands/prostate_note": [
+    "前列腺體部與散在部結構重點 (p.30)",
+    "Prostate body and disseminate part, key points (p.30)"
+   ],
+   "m_general_accessory_glands/bulbourethral_gland_note": [
+    "尿道球腺 (Cowper's) 與公犬缺乏重點 (p.31)",
+    "Bulbourethral (Cowper's) gland and its absence in the dog (p.31)"
+   ],
+   "m_shared_dorsal_glands/dorsal": [
+    "背側比較全圖 Stallion / Bull / Boar / Dog (p.65)",
+    "Dorsal comparison, Stallion / Bull / Boar / Dog (p.65)"
+   ],
+   "m_general_genital_muscles/bull_muscles_1_to_9": [
+    "雄性外生殖肌群 1–9 標示全圖 (p.6)",
+    "Male external genital muscles 1–9, full labeled figure (p.6)"
+   ],
+   "m_general_genital_muscles/urethralis_bulbospongiosus": [
+    "尿道肌 (4) 與球海綿體肌 (5) 特寫 (p.33)",
+    "Urethralis (4) and bulbospongiosus (5), close-up (p.33)"
+   ],
+   "m_general_genital_muscles/ischiocavernosus_retractor": [
+    "坐骨海綿體肌 (6) 與陰莖縮肌 (7) 特寫 (p.34)",
+    "Ischiocavernosus (6) and retractor penis (7), close-up (p.34)"
+   ],
+   "m_bull_tract/sagittal": [
+    "矢狀模式圖 (p.35)",
+    "Sagittal schematic (p.35)"
+   ],
+   "m_bull_tract/specimen": [
+    "16 項離體全套解剖標本 (p.36)",
+    "Excised complete tract with 16 labeled structures (p.36)"
+   ],
+   "m_bull_tract/glands": [
+    "副性腺背側觀繪圖 (p.37)",
+    "Accessory glands, dorsal view, drawing (p.37)"
+   ],
+   "m_bull_tract/bull_sagittal_p05": [
+    "公牛骨盆生殖道矢狀詳圖 Bull-I (p.5)",
+    "Bull pelvic genital tract, detailed sagittal figure Bull-I (p.5)"
+   ],
+   "m_bull_tract/sv_histology_p37": [
+    "公牛儲精囊組織切面繪圖 (p.37)",
+    "Bull vesicular gland, histology drawing (p.37)"
+   ],
+   "m_bull_penis/penis": [
+    "公牛纖維彈性陰莖橫切面 (p.38)",
+    "Bull fibroelastic penis, cross section (p.38)"
+   ],
+   "m_bull_penis/glans_drawing_p38": [
+    "公牛龜頭與包皮側面繪圖 Fig.809 (p.38)",
+    "Bull glans and prepuce, lateral drawing Fig.809 (p.38)"
+   ],
+   "m_bull_penis/glans_photo_p38": [
+    "公牛陰莖游離端與龜頭實物標本照 (p.38)",
+    "Bull free end of penis and glans, specimen photo (p.38)"
+   ],
+   "m_bull_penis/erection_p38": [
+    "公牛非勃起 S 型折疊 vs 勃起伸直模式圖 (p.38)",
+    "Bull non-erect sigmoid flexure vs straightened erection, schematic (p.38)"
+   ],
+   "m_stallion_glands/dorsal": [
+    "副性腺背腹側觀與儲精囊組織 (p.41)",
+    "Accessory glands, dorsal/ventral views and vesicular gland histology (p.41)"
+   ],
+   "m_stallion_glands/erect": [
+    "勃起陰莖與雙層包皮展開 (p.43)",
+    "Erect penis with the double prepuce unfolded (p.43)"
+   ],
+   "m_stallion_glands/silhouette_p39": [
+    "公馬全體輪廓與矢狀模式圖 (p.39)",
+    "Stallion body outline and sagittal schematic (p.39)"
+   ],
+   "m_stallion_glands/specimen_p40": [
+    "公馬 16 項離體生殖道實物標本 (p.40)",
+    "Stallion, excised genital tract with 16 labeled structures (p.40)"
+   ],
+   "m_stallion_glands/torsion_p22": [
+    "公馬精索扭轉 0° / 180° / 360° 對照圖 (p.22)",
+    "Stallion testicular torsion 0° / 180° / 360° comparison (p.22)"
+   ],
+   "m_stallion_penis/glans_longitudinal_photo": [
+    "公馬龜頭縱切標本 1–6：尿道突與尿道竇 (p.46)",
+    "Stallion glans, longitudinal section 1–6: urethral process and urethral sinus (p.46)"
+   ],
+   "m_stallion_penis/penis_long_p42": [
+    "公馬陰莖全段縱向模式圖 (p.42)",
+    "Stallion penis, full-length longitudinal schematic (p.42)"
+   ],
+   "m_stallion_penis/penis_xsec_p42": [
+    "公馬血管肌型陰莖橫切面圖 (p.42)",
+    "Stallion musculocavernous penis, cross section (p.42)"
+   ],
+   "m_stallion_penis/flaccid_p43": [
+    "公馬弛緩狀態雙層包皮縱切圖 (p.43)",
+    "Stallion double prepuce in the flaccid state, longitudinal section (p.43)"
+   ],
+   "m_ram_penis/schematic": [
+    "副性腺模式圖：無前列腺體部 (p.44)",
+    "Accessory glands schematic: no prostate body (p.44)"
+   ],
+   "m_ram_penis/specimen": [
+    "實物標本 UP/F/PF — 2021 考古圖 1 (p.45)",
+    "Specimen UP/F/PF — 2021 past exam figure 1 (p.45)"
+   ],
+   "m_ram_penis/ram_sagittal_p44": [
+    "公羊骨盆與陰囊彩色矢狀全圖 (p.44)",
+    "Ram pelvis and scrotum, color sagittal figure (p.44)"
+   ],
+   "m_ram_penis/ram_dorsal_p44": [
+    "公羊完整生殖道背面全圖 Fig.798 (p.44)",
+    "Ram complete genital tract, dorsal view Fig.798 (p.44)"
+   ],
+   "m_ram_penis/ram_drawing_p45": [
+    "公羊陰莖末端與尿道突繪圖 Fig.807 (p.45)",
+    "Ram distal penis and urethral process, drawing Fig.807 (p.45)"
+   ],
+   "m_ram_penis/ram_intact_p46": [
+    "公羊完整未切開陰莖末端標本 1,2,7 (p.46)",
+    "Ram intact distal penis, uncut specimen 1, 2, 7 (p.46)"
+   ],
+   "m_boar_divert/lateral": [
+    "18 項離體全套標本：缺壺腹與巨型副性腺 (p.48)",
+    "Excised complete tract with 18 labeled structures: no ampulla, giant accessory glands (p.48)"
+   ],
+   "m_boar_divert/divert": [
+    "公豬雙葉包皮憩室與臨床功能 (p.51)",
+    "Boar bilobed preputial diverticulum and its clinical role (p.51)"
+   ],
+   "m_boar_divert/boar_silhouette_p47": [
+    "公豬全體輪廓與矢狀模式圖 (p.47)",
+    "Boar body outline and sagittal schematic (p.47)"
+   ],
+   "m_boar_divert/boar_dorsal_p49": [
+    "公豬生殖系統背面全圖 Fig.800 (p.49)",
+    "Boar reproductive system, dorsal view Fig.800 (p.49)"
+   ],
+   "m_boar_divert/boar_glans_photo_p50": [
+    "公豬螺旋狀陰莖末端實物標本照 (p.50)",
+    "Boar spiral distal penis, specimen photo (p.50)"
+   ],
+   "m_boar_divert/boar_glans_draw_p50": [
+    "公豬螺旋狀龜頭側面繪圖 Fig.808 (p.50)",
+    "Boar spiral glans, lateral drawing Fig.808 (p.50)"
+   ],
+   "m_boar_divert/boar_erect_spiral_p50": [
+    "公豬非勃起與勃起螺旋狀態模式圖 (p.50)",
+    "Boar non-erect and erect spiral states, schematic (p.50)"
+   ],
+   "m_boar_testes_pathology/inguinal_hernia_clinical": [
+    "公豬腹股溝赫尼亞臨床外觀 (發生率 1/200) (p.19)",
+    "Boar inguinal hernia, clinical appearance (incidence 1/200) (p.19)"
+   ],
+   "m_boar_testes_pathology/inguinal_hernia_surgical": [
+    "公豬腹股溝赫尼亞手術與離體標本 SI/PTV/T (p.19)",
+    "Boar inguinal hernia surgery and excised specimen SI/PTV/T (p.19)"
+   ],
+   "m_boar_testes_pathology/inguinal_hernia_schematic": [
+    "小腸脫入鞘膜腔模式圖 (p.19)",
+    "Small intestine herniated into the vaginal cavity, schematic (p.19)"
+   ],
+   "m_boar_testes_pathology/boar_testis_lat_p23": [
+    "公豬睪丸側面觀繪圖 Fig.775 (p.23)",
+    "Boar testis, lateral view drawing Fig.775 (p.23)"
+   ],
+   "m_boar_testes_pathology/boar_testis_dors_p23": [
+    "公豬睪丸背面觀：副睪尾紅圈標示 (p.23)",
+    "Boar testis, dorsal view: tail of epididymis circled in red (p.23)"
+   ],
+   "m_boar_testes_pathology/boar_atrophy_p24": [
+    "公豬正常 vs 萎縮睪丸實物對照 (p.24)",
+    "Boar normal vs atrophic testis, specimen comparison (p.24)"
+   ],
+   "m_dog_ospenis/ospenis": [
+    "陰莖骨側面與腹溝 (p.57)",
+    "Os penis, lateral view and ventral groove (p.57)"
+   ],
+   "m_dog_ospenis/artery": [
+    "骨盆動脈路徑 (p.71)",
+    "Course of the pelvic arteries (p.71)"
+   ],
+   "m_dog_ospenis/vessels": [
+    "陰莖深層血管與淋巴結 (p.72)",
+    "Deep penile vessels and lymph nodes (p.72)"
+   ],
+   "m_dog_ospenis/os_isolated_p57": [
+    "離體陰莖骨與腹側尿道溝 (p.57)",
+    "Excised os penis and ventral urethral groove (p.57)"
+   ],
+   "m_dog_ospenis/glans_xsec_p57": [
+    "公犬龜頭橫切面：陰莖骨包護尿道 (p.57)",
+    "Dog glans, cross section: os penis enclosing the urethra (p.57)"
+   ],
+   "m_dog_ospenis/prepuce_sag_p57": [
+    "公犬陰莖與包皮矢狀圖 813A (p.57)",
+    "Dog penis and prepuce, sagittal figure 813A (p.57)"
+   ],
+   "m_dog_ospenis/mating_stage1_p58": [
+    "犬交配第一階段與跨步轉身 (p.58)",
+    "Canine mating, stage 1 and stepping over to turn (p.58)"
+   ],
+   "m_dog_ospenis/mating_tie_p58": [
+    "犬交配第二階段 (鎖結 5–45 min) 矢狀圖 (p.58)",
+    "Canine mating, stage 2 (tie 5–45 min), sagittal figure (p.58)"
+   ],
+   "m_dog_ospenis/perineum_photo_p67": [
+    "公犬會陰部與外生殖器大體照 (p.67)",
+    "Dog perineum and external genitalia, gross photo (p.67)"
+   ],
+   "m_dog_ospenis/perineum_draw_p67": [
+    "公犬會陰部五分區尾面繪圖 (p.67)",
+    "Dog perineum, five regions, caudal view drawing (p.67)"
+   ],
+   "m_dog_ospenis/prepuce_photos_p68": [
+    "公犬包皮與翻出龜頭實物對照照 (p.68)",
+    "Dog prepuce and extruded glans, specimen photos (p.68)"
+   ],
+   "m_dog_ospenis/prepuce_draw_p68": [
+    "公犬包皮與龜頭腹面線條繪圖 (p.68)",
+    "Dog prepuce and glans, ventral line drawing (p.68)"
+   ],
+   "m_dog_ospenis/os_miller_p78": [
+    "離體陰莖骨左側面觀 Miller 4-51 (p.78)",
+    "Excised os penis, left lateral view, Miller 4-51 (p.78)"
+   ],
+   "m_dog_ospenis/penis_planes_ae_p78": [
+    "犬陰莖縱切全段與 A–E 切面位置圖 (p.78)",
+    "Canine penis, full longitudinal section and planes A–E (p.78)"
+   ],
+   "m_dog_ospenis/penis_xsec_ae_p78": [
+    "犬陰莖 A–E 五段連續橫切面圖 (p.78)",
+    "Canine penis, serial cross sections A–E (p.78)"
+   ],
+   "m_dog_tract_and_pelvis/dog_specimen_p54": [
+    "公犬 17 項離體生殖道實物標本 (p.54)",
+    "Dog, excised genital tract with 17 labeled structures (p.54)"
+   ],
+   "m_dog_tract_and_pelvis/dog_silhouette_p52": [
+    "公犬全體輪廓與矢狀模式圖 (p.52)",
+    "Dog body outline and sagittal schematic (p.52)"
+   ],
+   "m_dog_tract_and_pelvis/dog_palpation_p53": [
+    "公犬骨盆側面與直腸指診觸摸前列腺 (p.53)",
+    "Dog pelvis, lateral view, and digital rectal palpation of the prostate (p.53)"
+   ],
+   "m_dog_tract_and_pelvis/dog_pelvic_dorsal_p55": [
+    "公犬骨盆段生殖道背面剖視圖 (p.55)",
+    "Dog pelvic genital tract, dorsal cutaway (p.55)"
+   ],
+   "m_dog_tract_and_pelvis/dog_full_draw_p55": [
+    "公犬完整生殖系統解剖繪圖 796/797 (p.55)",
+    "Dog complete reproductive system, drawing 796/797 (p.55)"
+   ],
+   "m_dog_tract_and_pelvis/dog_abd_ing_p69": [
+    "公犬腹腔、鞘膜環 (4) 與陰囊腹面解剖板 (p.69)",
+    "Dog abdomen, vaginal ring (4) and scrotum, ventral dissection plate (p.69)"
+   ],
+   "m_dog_tract_and_pelvis/dog_pelv_sag_p70": [
+    "公犬骨盆腔矢狀切面解剖板 (p.70)",
+    "Dog pelvic cavity, sagittal section plate (p.70)"
+   ],
+   "m_dog_tract_and_pelvis/dog_bl_dors_p73": [
+    "公犬膀胱、生殖褶與前列腺背面觀 (p.73)",
+    "Dog bladder, genital fold and prostate, dorsal view (p.73)"
+   ],
+   "m_dog_tract_and_pelvis/bladder_prostate_ventral_opened": [
+    "公犬膀胱三角與精阜腹面切開觀 (p.73)",
+    "Dog trigone of the bladder and colliculus seminalis, opened ventrally (p.73)"
+   ],
+   "m_dog_testes_cryptorchidism/dog_scrot_xsec_p56": [
+    "公犬陰囊與雙側睪丸橫切面 (p.56)",
+    "Dog scrotum and both testes, cross section (p.56)"
+   ],
+   "m_dog_testes_cryptorchidism/dog_rt_lat_p56": [
+    "公犬右側睪丸外側面觀 (p.56)",
+    "Dog right testis, lateral view (p.56)"
+   ],
+   "m_dog_testes_cryptorchidism/dog_lt_med_p56": [
+    "公犬左側睪丸內側面觀與韌帶 (p.56)",
+    "Dog left testis, medial view and ligaments (p.56)"
+   ],
+   "m_dog_testes_cryptorchidism/dog_norm_testes_p18": [
+    "正常成犬雙側陰囊睪丸臨床照 (p.18)",
+    "Normal adult dog with both testes in the scrotum, clinical photo (p.18)"
+   ],
+   "m_dog_testes_cryptorchidism/dog_ing_crypt_p18": [
+    "公犬右側腹股溝皮下隱睪腹面照 (p.18)",
+    "Dog right inguinal subcutaneous cryptorchid testis, ventral photo (p.18)"
+   ],
+   "m_dog_testes_cryptorchidism/dog_uni_crypt_p18": [
+    "9 月齡犬單側右側隱睪臨床照 (p.18)",
+    "9-month-old dog with unilateral right cryptorchidism, clinical photo (p.18)"
+   ],
+   "m_dog_pelvic_penile_vasculature_muscles/dog_pelv_musc_p74": [
+    "公犬骨盆膈與陰莖根部肌群尾/背面 (p.74)",
+    "Dog pelvic diaphragm and muscles of the penile root, caudal/dorsal view (p.74)"
+   ],
+   "m_dog_pelvic_penile_vasculature_muscles/dog_iso_vasc_p75": [
+    "公犬離體陰莖血管與海綿體全圖 (p.75)",
+    "Dog excised penile vessels and cavernous bodies (p.75)"
+   ],
+   "m_dog_pelvic_penile_vasculature_muscles/dog_gl_vasc_p76": [
+    "公犬龜頭長部側面深淺靜脈與陰莖骨 (p.76)",
+    "Dog pars longa glandis, lateral view: deep and superficial veins and os penis (p.76)"
+   ],
+   "m_dog_pelvic_penile_vasculature_muscles/dog_bg_vasc_a_p76": [
+    "公犬龜頭球側面血管吻合圖 A (p.76)",
+    "Dog bulbus glandis, lateral view of vascular anastomoses A (p.76)"
+   ],
+   "m_dog_pelvic_penile_vasculature_muscles/dog_bg_vasc_b_p76": [
+    "公犬龜頭球背面血管與陰莖骨槽圖 B (p.76)",
+    "Dog bulbus glandis, dorsal view of vessels and groove of os penis B (p.76)"
+   ],
+   "m_dog_pelvic_penile_vasculature_muscles/dog_root_vasc_p77": [
+    "公犬陰莖根部深動脈與球動脈吻合近照 (p.77)",
+    "Dog penile root: anastomosis of deep artery and artery of the bulb, close-up (p.77)"
+   ],
+   "m_tom_spines/spines": [
+    "正常陰莖棘近拍標本 (p.62)",
+    "Normal penile spines, close-up specimen (p.62)"
+   ],
+   "m_tom_spines/castrated": [
+    "去勢後平滑龜頭對照照 (p.63)",
+    "Smooth glans after castration, comparison photo (p.63)"
+   ],
+   "m_tom_spines/tom_specimen_p60": [
+    "公貓 11 項離體全套生殖道標本 (p.60)",
+    "Tom, excised complete tract with 11 labeled structures (p.60)"
+   ],
+   "m_tom_spines/tom_cadaver_p61": [
+    "公貓原位大體腹面解剖照 1–13 (p.61)",
+    "Tom in situ gross dissection, ventral view 1–13 (p.61)"
+   ],
+   "m_tom_spines/tom_silhouette_p59": [
+    "公貓全體輪廓與會陰矢狀模式圖 (p.59)",
+    "Tom body outline and perineal sagittal schematic (p.59)"
+   ],
+   "m_tom_spines/tom_sag_col_p59": [
+    "公貓骨盆腔與陰莖棘彩色矢狀圖 (p.59)",
+    "Tom pelvic cavity and penile spines, color sagittal figure (p.59)"
+   ],
+   "m_tom_spines/tom_vent_draw_p62": [
+    "公貓泌尿生殖道腹面繪圖：紅框雙腺體 (p.62)",
+    "Tom urogenital tract, ventral drawing: two glands boxed in red (p.62)"
+   ],
+   "m_tom_spines/tom_glands_long_p62": [
+    "公貓陰莖與雙腺體縱向繪圖 (p.62)",
+    "Tom penis and the two glands, longitudinal drawing (p.62)"
+   ],
+   "m_tom_spines/tom_intact_p63": [
+    "未絕育公貓陰莖棘臨床實照 (p.63)",
+    "Intact tom penile spines, clinical photo (p.63)"
+   ],
+   "m_tom_spines/tom_orient_p64": [
+    "公貓噴尿向後 vs 交配向前轉向圖 (p.64)",
+    "Tom orientation: caudal for urine spraying vs cranial for mating (p.64)"
+   ],
+   "f_comparative_tract/dorsal_overview": [
+    "雌性生殖道背面比較解剖總覽圖 (p.3)",
+    "Female genital tract, comparative dorsal overview (p.3)"
+   ],
+   "f_comparative_tract/wall_layers_3d": [
+    "雌性生殖道管壁四層立體切面圖 (p.4)",
+    "Four layers of the female tract wall, 3D section (p.4)"
+   ],
+   "f_ovary_general/folliculogenesis_cycle": [
+    "濾泡發育與黃體週期切面全圖 (p.10)",
+    "Follicular development and luteal cycle, sectional overview (p.10)"
+   ],
+   "f_ovary_general/ovary_schematic_p08": [
+    "典型卵巢四層剖面示意圖 a–d (p.8)",
+    "Typical ovary, four-layer section schematic a–d (p.8)"
+   ],
+   "f_ovary_general/ovary_intact_p11": [
+    "完整卵巢與成熟突出濾泡實體標本 (p.11)",
+    "Intact ovary with protruding mature follicle, specimen (p.11)"
+   ],
+   "f_ovary_general/ovary_cl_spec_p12": [
+    "濾泡、排卵冠黃體與縱切黃體標本比較 (p.12)",
+    "Follicle, corpus luteum protruding from the surface (CL crown) and sectioned corpus luteum, specimen comparison (p.12)"
+   ],
+   "f_oviduct/regions_and_histology": [
+    "輸卵管四分區與壺腹/峽部組織切片比較 (p.17)",
+    "Four regions of the uterine tube and ampulla/isthmus histology (p.17)"
+   ],
+   "f_oviduct/oviduct_in_situ_p16": [
+    "輸卵管與輸卵管繫膜實體近照 (p.16)",
+    "Uterine tube and mesosalpinx, close-up (p.16)"
+   ],
+   "f_oviduct/oviduct_specimen_p18": [
+    "離體輸卵管各段實體標本標註 (p.18)",
+    "Excised uterine tube, labeled segments (p.18)"
+   ],
+   "f_shared_uterus/simplex": [
+    "Simplex 單純子宮：人與靈長類 (p.21)",
+    "Simplex uterus: human and primates (p.21)"
+   ],
+   "f_shared_uterus/duplex": [
+    "Duplex 雙子宮 (p.25) 與禽類左側卵巢 (p.6)",
+    "Duplex uterus (p.25) and the avian left ovary (p.6)"
+   ],
+   "f_shared_uterus/bicornuate_ungulates_p22": [
+    "Bicornuate 雙角子宮：綿羊、牛、豬比較 (p.22)",
+    "Bicornuate uterus: ewe, cow and sow compared (p.22)"
+   ],
+   "f_shared_uterus/bicornuate_mare_p23": [
+    "Bicornuate 雙角子宮：母馬大子宮體、短子宮角 (p.23)",
+    "Bicornuate uterus: mare with large uterine body and short horns (p.23)"
+   ],
+   "f_shared_uterus/bicornuate_carnivores_p24": [
+    "Bicornuate 雙角子宮：犬貓短子宮體、長直子宮角 (p.24)",
+    "Bicornuate uterus: dog and cat with short body and long straight horns (p.24)"
+   ],
+   "f_cervix_comparative/cow_rings_p28": [
+    "母牛子宮頸 4–5 環狀褶與 Figure 2 穹窿特寫 (p.28)",
+    "Cow cervix with 4–5 annular rings and Figure 2 fornix close-up (p.28)"
+   ],
+   "f_cervix_comparative/mare_vs_sow_p29": [
+    "母馬平滑縱褶 (無障礙) vs 母豬交錯軟墊 (無穹窿) (p.29)",
+    "Mare smooth longitudinal folds (no barrier) vs sow interdigitating pads (no fornix) (p.29)"
+   ],
+   "f_vagina_vestibule/epithelium_zones": [
+    "前陰道 (柱狀上皮) 與前庭 (複層扁平上皮) 分界圖 (p.31)",
+    "Boundary between the anterior vagina (columnar epithelium) and the vestibule (stratified squamous epithelium) (p.31)"
+   ],
+   "f_vagina_vestibule/suburethral_schem_p38": [
+    "尿道下憩室矢狀模式圖 (p.38)",
+    "Suburethral diverticulum, sagittal schematic (p.38)"
+   ],
+   "f_vagina_vestibule/suburethral_vest_p39": [
+    "母牛前庭切開與尿道下憩室標本背面觀 (p.39)",
+    "Cow vestibule opened, suburethral diverticulum specimen, dorsal view (p.39)"
+   ],
+   "f_vagina_vestibule/suburethral_probe_p39": [
+    "母牛尿道下憩室探針示蹤縱切標本 (p.39)",
+    "Cow suburethral diverticulum traced with a probe, longitudinal specimen (p.39)"
+   ],
+   "f_ligaments_comparative/dorsal_ligaments": [
+    "生殖道四大韌帶分類與附著位置全圖 (p.35)",
+    "Four ligaments of the genital tract and their attachments (p.35)"
+   ],
+   "f_ligaments_comparative/sagittal_pouches_p36": [
+    "骨盆腔矢狀切面：三大腹膜囊與母犬陰道突 (p.36)",
+    "Pelvic cavity, sagittal section: three peritoneal pouches and the vaginal process of the bitch (p.36)"
+   ],
+   "f_mammary_comparative/ungulates_part1": [
+    "Part 1：羊/馬 (1對)、牛/駱駝 (2對)、豬 (胸腹鼠蹊多對) 與乳頭管數 (p.69)",
+    "Part 1: ewe/mare (1 pair), cow/camel (2 pairs), sow (many thoracic-abdominal-inguinal pairs) and teat duct numbers (p.69)"
+   ],
+   "f_mammary_comparative/multiparous_part2": [
+    "Part 2：犬/貓/鼠/兔 (4–5對, 5–6條管) 與靈長類/象 (胸位 1對, 8–10條管) (p.70)",
+    "Part 2: dog/cat/rat/rabbit (4–5 pairs, 5–6 ducts) and primates/elephant (thoracic, 1 pair, 8–10 ducts) (p.70)"
+   ],
+   "f_cow_cervix/cervix": [
+    "母牛子宮頸 4–5 環狀褶 (p.28)",
+    "Cow cervix with 4–5 annular rings (p.28)"
+   ],
+   "f_cow_cervix/mammary": [
+    "母牛乳房 2 對與 1 條乳頭管 (p.69)",
+    "Cow udder: 2 pairs of glands and 1 teat duct (p.69)"
+   ],
+   "f_cow_cervix/opened_caruncles_p44": [
+    "母牛切開子宮頸環 (CR) 與凸面子宮阜 (C) 特寫 (p.44)",
+    "Cow opened cervical rings (CR) and convex caruncles (C), close-up (p.44)"
+   ],
+   "f_cow_tract/excised_dorsal_opened": [
+    "母牛離體生殖道縱向切開背面全圖 BL–Vu (p.43)",
+    "Cow excised tract opened longitudinally, dorsal view BL–Vu (p.43)"
+   ],
+   "f_cow_tract/excised_dorsal_intact": [
+    "母牛離體生殖道完整未切開背面全圖 BL–Vu (p.43)",
+    "Cow excised tract intact, dorsal view BL–Vu (p.43)"
+   ],
+   "f_cow_tract/in_situ_sagittal_p02": [
+    "母牛骨盆腔原位矢狀切面全圖 (p.2)",
+    "Cow pelvic cavity in situ, sagittal section (p.2)"
+   ],
+   "f_cow_tract/lateral_in_situ_p40": [
+    "母牛骨盆腔側面位置與局部放大圖 (p.40)",
+    "Cow pelvic cavity, lateral position with enlargement (p.40)"
+   ],
+   "f_cow_tract/dorsal_in_situ_p40": [
+    "母牛骨盆腔背面位置與局部放大圖 (p.40)",
+    "Cow pelvic cavity, dorsal position with enlargement (p.40)"
+   ],
+   "f_cow_tract/rectal_palpation_p41": [
+    "母牛直腸觸診妊娠/卵巢檢查示意圖與實照 (p.41)",
+    "Cow rectal palpation for pregnancy/ovarian examination, diagram and photo (p.41)"
+   ],
+   "f_cow_tract/cervical_os_p42": [
+    "母牛子宮頸外口突出陰道穹窿實體照 (p.42)",
+    "Cow external cervical os protruding into the vaginal fornix, photo (p.42)"
+   ],
+   "f_cow_tract/plate_832_p42": [
+    "母牛生殖道教科書版畫 832/833：加特納管與大前庭腺 (p.42)",
+    "Cow genital tract, textbook plates 832/833: Gartner's duct and greater vestibular gland (p.42)"
+   ],
+   "f_ewe_tract/ewe_lat": [
+    "教科書解剖版畫 834–836：子宮帆與前庭註記 (p.45)",
+    "Textbook plates 834–836: uterine velum and vestibule notes (p.45)"
+   ],
+   "f_ewe_tract/ewe_open": [
+    "切開標本：凹面杯狀子宮阜與子宮頸環 (p.47)",
+    "Opened specimen: concave cup-shaped caruncles and cervical rings (p.47)"
+   ],
+   "f_ewe_tract/ewe_intact_p46": [
+    "母綿羊離體生殖道完整未切開背面全圖 BL–Vu (p.46)",
+    "Ewe excised tract intact, dorsal view BL–Vu (p.46)"
+   ],
+   "f_ewe_tract/ewe_opened_p46": [
+    "母綿羊離體生殖道縱向切開背面全圖 BL–Vu (p.46)",
+    "Ewe excised tract opened longitudinally, dorsal view BL–Vu (p.46)"
+   ],
+   "f_ewe_tract/ewe_pigmented_p48": [
+    "母綿羊切開子宮標本：黑色素沉著肉阜 (p.48)",
+    "Ewe opened uterus: pigmented caruncles (p.48)"
+   ],
+   "f_mare_ovary/schematic": [
+    "人類 vs 母馬倒置皮質髓質模式圖 (p.13)",
+    "Human vs mare: inverted cortex and medulla, schematic (p.13)"
+   ],
+   "f_mare_ovary/bisected": [
+    "新鮮縱切實物標本與排卵窩探針 (p.14)",
+    "Fresh longitudinal specimen with a probe in the ovulation fossa (p.14)"
+   ],
+   "f_mare_ovary/intact_fossa_p14": [
+    "母馬完整腎形卵巢外觀與腹側排卵窩凹陷 (p.14)",
+    "Mare intact kidney-shaped ovary and ventral ovulation fossa (p.14)"
+   ],
+   "f_mare_ovary/bisected_fixed_p14": [
+    "母馬固定縱切卵巢：厚白膜與排卵窩 (p.14)",
+    "Mare fixed ovary, longitudinal section: thick tunica albuginea and ovulation fossa (p.14)"
+   ],
+   "f_mare_cervix/comp": [
+    "縱褶與無障礙對比 (p.29)",
+    "Longitudinal folds without a barrier, comparison (p.29)"
+   ],
+   "f_mare_cervix/volcano": [
+    "小火山開口與縱褶實物 (p.53)",
+    "'Little volcano' opening and longitudinal folds, specimen (p.53)"
+   ],
+   "f_mare_tract/mare_excised_intact_p52": [
+    "母馬離體生殖道完整背面全圖 BL–Vu (p.52)",
+    "Mare excised tract intact, dorsal view BL–Vu (p.52)"
+   ],
+   "f_mare_tract/mare_excised_opened_p52": [
+    "母馬離體生殖道縱向切開背面全圖 BL–Vu (p.52)",
+    "Mare excised tract opened longitudinally, dorsal view BL–Vu (p.52)"
+   ],
+   "f_mare_tract/mare_pelvic_dissect_p51": [
+    "母馬腹骨盆腔原位解剖 1–17：韌帶與腹面排卵窩 (p.51)",
+    "Mare abdominopelvic cavity in situ dissection 1–17: ligaments and ventral ovulation fossa (p.51)"
+   ],
+   "f_mare_tract/mare_lat_p49": [
+    "母馬骨盆腔側面原位圖與放大圖 (p.49)",
+    "Mare pelvic cavity in situ, lateral view with enlargement (p.49)"
+   ],
+   "f_mare_tract/mare_dors_p49": [
+    "母馬骨盆腔背面原位圖與放大圖 (p.49)",
+    "Mare pelvic cavity in situ, dorsal view with enlargement (p.49)"
+   ],
+   "f_mare_tract/mare_palp_p50": [
+    "母馬保定架直腸觸診與經直腸超音波檢查 (p.50)",
+    "Mare in stocks: rectal palpation and transrectal ultrasound (p.50)"
+   ],
+   "f_mare_tract/mare_plate831_p54": [
+    "母馬教科書版畫 831：橫褶、小前庭腺開口與陰蒂 (p.54)",
+    "Mare textbook plate 831: transverse fold, openings of minor vestibular glands and clitoris (p.54)"
+   ],
+   "f_sow_cervix/sow_diag": [
+    "模式圖與無穹窿版畫 837/838 (p.56)",
+    "Schematic and plates 837/838 showing no fornix (p.56)"
+   ],
+   "f_sow_cervix/sow_open": [
+    "切開子宮頸 Interdigitating Prominences (p.59)",
+    "Opened cervix, interdigitating prominences (p.59)"
+   ],
+   "f_sow_tract/excised_dorsal_intact_vs_opened": [
+    "母豬離體生殖道背面比較：左完整 vs 右縱向切開 (p.58)",
+    "Sow excised tract, dorsal comparison: left intact vs right opened longitudinally (p.58)"
+   ],
+   "f_sow_tract/sow_ovary_p57": [
+    "母豬多排卵「葡萄狀」卵巢特寫近照 (p.57)",
+    "Sow polyovulatory 'grape-like' ovary, close-up (p.57)"
+   ],
+   "f_sow_tract/sow_spread_p57": [
+    "母豬離體全套生殖道攤開標本 (p.57)",
+    "Sow excised complete tract, spread specimen (p.57)"
+   ],
+   "f_sow_tract/sow_lat_p55": [
+    "母豬骨盆腔側面原位圖與放大圖 (p.55)",
+    "Sow pelvic cavity in situ, lateral view with enlargement (p.55)"
+   ],
+   "f_sow_tract/sow_dors_p55": [
+    "母豬骨盆腔背面原位圖與放大圖 (p.55)",
+    "Sow pelvic cavity in situ, dorsal view with enlargement (p.55)"
+   ],
+   "f_sow_tract/sow_ef_p56": [
+    "母豬子宮內膜皺襞 (EF) 與肌層 (M) 標本特寫 (p.56)",
+    "Sow endometrial folds (EF) and myometrium (M), specimen close-up (p.56)"
+   ],
+   "f_bitch_bursa/lat": [
+    "卵巢囊外側面觀 A (p.37)",
+    "Ovarian bursa, lateral view A (p.37)"
+   ],
+   "f_bitch_bursa/ventral": [
+    "母犬生殖道腹側觀與陰道突 a–i (p.63)",
+    "Bitch genital tract, ventral view and vaginal process a–i (p.63)"
+   ],
+   "f_bitch_bursa/bursa_medial_p37": [
+    "母犬卵巢囊內側面觀 B：囊開口與卵巢固有韌帶 (p.37)",
+    "Bitch ovarian bursa, medial view B: bursal opening and proper ligament of the ovary (p.37)"
+   ],
+   "f_bitch_bursa/ventral_full_p74": [
+    "母犬腹面原位完整血管、神經與韌帶圖譜 a–r (p.74)",
+    "Bitch ventral in situ atlas of vessels, nerves and ligaments a–r (p.74)"
+   ],
+   "f_bitch_tract/excised_dorsal_opened": [
+    "母犬離體生殖道縱向切開背面全圖：尿道結節 UT (p.64)",
+    "Bitch excised tract opened longitudinally, dorsal view: urethral tubercle UT (p.64)"
+   ],
+   "f_bitch_tract/excised_dorsal_intact_p64": [
+    "母犬離體生殖道完整背面全圖：脂肪性卵巢囊 Ad (p.64)",
+    "Bitch excised tract intact, dorsal view: fatty ovarian bursa Ad (p.64)"
+   ],
+   "f_bitch_tract/bitch_lat_p60": [
+    "母犬骨盆腔側面原位圖與放大圖 (p.60)",
+    "Bitch pelvic cavity in situ, lateral view with enlargement (p.60)"
+   ],
+   "f_bitch_tract/bitch_dors_p60": [
+    "母犬骨盆腔背面原位圖與尿道結節 (p.60)",
+    "Bitch pelvic cavity in situ, dorsal view and urethral tubercle (p.60)"
+   ],
+   "f_bitch_tract/bitch_schem_p61": [
+    "母犬生殖道背面解剖示意圖 (p.61)",
+    "Bitch genital tract, dorsal anatomical schematic (p.61)"
+   ],
+   "f_bitch_tract/bitch_plate_p62": [
+    "母犬背面精細解剖圖：含子宮頸縱切與前庭縮肌 (p.62)",
+    "Bitch detailed dorsal plate: cervix in longitudinal section and constrictor vestibuli (p.62)"
+   ],
+   "f_bitch_tract/bitch_cx_open_p65": [
+    "母犬切開子宮體、子宮頸與前陰道標本 (p.65)",
+    "Bitch opened uterine body, cervix and cranial vagina, specimen (p.65)"
+   ],
+   "f_bitch_tract/bitch_horn_xsec_p65": [
+    "母犬子宮角橫切面：內膜 (E) 與內環外縱肌層 (M) (p.65)",
+    "Bitch uterine horn, cross section: endometrium (E) and inner circular/outer longitudinal myometrium (M) (p.65)"
+   ],
+   "f_bitch_lab_dissection/omentum_reflected_uterus": [
+    "掀開大網膜顯露左右子宮角、闊韌帶脂肪與輸尿管 (p.76)",
+    "Greater omentum reflected: left and right uterine horns, broad ligament fat and ureter (p.76)"
+   ],
+   "f_bitch_lab_dissection/deep_retroperitoneal_p77": [
+    "深層腹膜後解剖：卵巢、卵巢靜脈、後腔靜脈與腹主動脈 (p.77)",
+    "Deep retroperitoneal dissection: ovary, ovarian vein, caudal vena cava and abdominal aorta (p.77)"
+   ],
+   "f_bitch_lab_dissection/left_lateral_pelvic_p78": [
+    "左側骨盆腔剖面解剖：陰道前庭交界、子宮頸與內外髂血管 (p.78)",
+    "Left pelvic cavity dissection: vagino-vestibular junction, cervix and internal/external iliac vessels (p.78)"
+   ],
+   "f_bitch_lab_dissection/greater_omentum_p75": [
+    "腹腔開腹第一層：大網膜覆蓋與掀開對照 (p.75)",
+    "Abdomen opened, first layer: greater omentum in place and reflected (p.75)"
+   ],
+   "f_bitch_lab_dissection/perineum_normal_p72": [
+    "母犬會陰部局部解剖圖與實照 (p.72)",
+    "Bitch perineum, regional anatomy drawing and photo (p.72)"
+   ],
+   "f_bitch_lab_dissection/vulva_estrus_p73": [
+    "母犬發情前期陰門腫脹與血樣分泌物圖解 (p.73)",
+    "Bitch proestrus: swollen vulva and bloody discharge, illustrated (p.73)"
+   ],
+   "f_queen_tract/queen_lat": [
+    "側面原位模式圖 (p.66)",
+    "Lateral in situ schematic (p.66)"
+   ],
+   "f_queen_tract/queen_dors": [
+    "背側離體完整全圖 BL–Vu (p.67)",
+    "Dorsal view of the excised intact tract BL–Vu (p.67)"
+   ],
+   "f_queen_tract/queen_dorsal_in_situ_p66": [
+    "母貓骨盆腔背面原位圖與放大圖 (p.66)",
+    "Queen pelvic cavity in situ, dorsal view with enlargement (p.66)"
+   ],
+   "f_queen_tract/queen_placental_scars_p67": [
+    "母貓切開子宮角：環帶狀胎盤痕 PS (p.67)",
+    "Queen opened uterine horn: zonary placental scars PS (p.67)"
+   ],
+   "f_queen_tract/queen_vestibule_p67": [
+    "母貓切開前庭：尿道開口 UO 與陰蒂窩 CF (p.67)",
+    "Queen opened vestibule: urethral opening UO and clitoral fossa CF (p.67)"
+   ],
+   "f_queen_tract/queen_in_situ_p79": [
+    "母貓腹骨盆腔大體原位解剖 1–11 (p.79)",
+    "Queen abdominopelvic cavity, gross in situ dissection 1–11 (p.79)"
+   ]
+  }
+ },
+ "avian": {
+  "tree": {
+   "sex:A": [
+    "體表、運動與消化",
+    "Body surface, locomotion and digestion"
+   ],
+   "gen": [
+    "總論",
+    "General"
+   ],
+   "integ": [
+    "外皮系統",
+    "Integumentary system"
+   ],
+   "musc": [
+    "肌肉系統",
+    "Muscular system"
+   ],
+   "dig": [
+    "消化系統",
+    "Digestive system"
+   ],
+   "sex:B": [
+    "內臟與調控",
+    "Viscera and regulation"
+   ],
+   "resp": [
+    "呼吸系統",
+    "Respiratory system"
+   ],
+   "uro": [
+    "泌尿生殖系統",
+    "Urogenital system"
+   ],
+   "circ": [
+    "循環系統",
+    "Circulatory system"
+   ],
+   "imm": [
+    "免疫系統",
+    "Immune system"
+   ],
+   "neuro": [
+    "神經與感覺",
+    "Nervous system and senses"
+   ],
+   "endo": [
+    "內分泌系統",
+    "Endocrine system"
+   ]
+  },
+  "figs": {
+   "a_overview": {
+    "zh": "鳥類與哺乳類的差異",
+    "en": "Birds vs mammals"
+   },
+   "a_body_regions": {
+    "zh": "體表部位",
+    "en": "Body regions"
+   },
+   "a_head_beak": {
+    "zh": "頭部：雞冠、蠟膜與喙",
+    "en": "Head: comb, cere and beak"
+   },
+   "a_mouth": {
+    "zh": "口腔：後鼻孔裂與舌",
+    "en": "Oral cavity: choanal cleft and tongue"
+   },
+   "a_feathers": {
+    "zh": "羽毛構造、類型與換羽",
+    "en": "Feather structure, types and molting"
+   },
+   "a_feet": {
+    "zh": "腳、趾與鱗片",
+    "en": "Feet, digits and scales"
+   },
+   "a_skin": {
+    "zh": "皮膚與尾脂腺",
+    "en": "Skin and uropygial gland"
+   },
+   "a_flight_muscles": {
+    "zh": "飛行肌",
+    "en": "Flight muscles"
+   },
+   "a_gi_overview": {
+    "zh": "消化道全貌",
+    "en": "Digestive tract overview"
+   },
+   "a_crop": {
+    "zh": "食道與嗉囊",
+    "en": "Esophagus and crop"
+   },
+   "a_stomach": {
+    "zh": "胸腹腔與胃",
+    "en": "Pleuroperitoneal cavity and stomach"
+   },
+   "a_liver_pancreas": {
+    "zh": "十二指腸、胰臟與肝臟",
+    "en": "Duodenum, pancreas and liver"
+   },
+   "a_intestine": {
+    "zh": "小腸、大腸與盲腸",
+    "en": "Small intestine, large intestine and ceca"
+   },
+   "a_cloaca": {
+    "zh": "泄殖腔",
+    "en": "Cloaca"
+   },
+   "a_respiration": {
+    "zh": "氣囊與呼吸",
+    "en": "Air sacs and respiration"
+   },
+   "a_urinary": {
+    "zh": "泌尿系統",
+    "en": "Urinary system"
+   },
+   "a_male": {
+    "zh": "公禽生殖系統",
+    "en": "Male reproductive system"
+   },
+   "a_female": {
+    "zh": "母禽生殖系統",
+    "en": "Female reproductive system"
+   },
+   "a_heart_arteries": {
+    "zh": "心臟與動脈",
+    "en": "Heart and arteries"
+   },
+   "a_veins": {
+    "zh": "靜脈與採血",
+    "en": "Veins and blood collection"
+   },
+   "a_immune": {
+    "zh": "免疫器官",
+    "en": "Immune organs"
+   },
+   "a_nerve_eye": {
+    "zh": "神經系統與眼",
+    "en": "Nervous system and eye"
+   },
+   "a_endocrine": {
+    "zh": "內分泌腺",
+    "en": "Endocrine glands"
+   }
+  },
+  "views": {
+   "a_overview/p03": [
+    "鳥類與哺乳類解剖差異總論 (p.3)",
+    "Anatomical differences between birds and mammals, overview (p.3)"
+   ],
+   "a_body_regions/p04": [
+    "鳥類外皮系統體區與翅膀標示 (p.4)",
+    "Body regions and wing landmarks of the integument (p.4)"
+   ],
+   "a_head_beak/p05": [
+    "公雞雛頭部外觀構造 (p.5)",
+    "Head of a male chick, external structures (p.5)"
+   ],
+   "a_head_beak/p06": [
+    "鸚鵡蠟膜與喙部構造 (p.6)",
+    "Parrot cere and beak (p.6)"
+   ],
+   "a_head_beak/p07": [
+    "鳥類喙部解剖結構 (p.7)",
+    "Anatomy of the avian beak (p.7)"
+   ],
+   "a_head_beak/p08": [
+    "鳥類喙型態分類 (p.8)",
+    "Classification of beak shapes (p.8)"
+   ],
+   "a_mouth/p09": [
+    "鳥類口腔鴻溝與周邊構造 (p.9)",
+    "The choana in the avian mouth and surrounding structures (p.9)"
+   ],
+   "a_mouth/p10": [
+    "口腔：後鼻孔裂與舌 (p.10)",
+    "Oral cavity: choanal cleft and tongue (p.10)"
+   ],
+   "a_mouth/p11": [
+    "鴨喙與舌解剖 (p.11)",
+    "Duck beak and tongue anatomy (p.11)"
+   ],
+   "a_feathers/p12": [
+    "鳥類外皮系統：羽毛結構 (p.12)",
+    "Integumentary system: feather structure (p.12)"
+   ],
+   "a_feathers/p13": [
+    "鳥類輪廓羽結構 (p.13)",
+    "Structure of a contour feather (p.13)"
+   ],
+   "a_feathers/p14": [
+    "鳥類輪廓羽微細結構 (p.14)",
+    "Microstructure of a contour feather (p.14)"
+   ],
+   "a_feathers/p15": [
+    "鳥類外皮系統與羽毛類型 (p.15)",
+    "Integumentary system and feather types (p.15)"
+   ],
+   "a_feathers/p16": [
+    "飛羽與尾羽 (p.16)",
+    "Flight feathers and tail feathers (p.16)"
+   ],
+   "a_feathers/p17": [
+    "鳥類外皮系統與羽毛更換 (p.17)",
+    "Integumentary system and molting (p.17)"
+   ],
+   "a_feet/p18": [
+    "雞腿足鱗片與趾骨構造 (p.18)",
+    "Chicken leg and foot: scales and phalanges (p.18)"
+   ],
+   "a_feet/p19": [
+    "鴨腳鱗片與蹼結構 (p.19)",
+    "Duck foot: scales and web (p.19)"
+   ],
+   "a_skin/p20": [
+    "鳥類皮膚與羽毛結構 (p.20)",
+    "Avian skin and feather structure (p.20)"
+   ],
+   "a_skin/p21": [
+    "鳥類皮膚特徵與皮下注射部位 (p.21)",
+    "Features of avian skin and subcutaneous injection sites (p.21)"
+   ],
+   "a_skin/p22": [
+    "鳥類尾脂腺解剖與功能 (p.22)",
+    "Uropygial gland: anatomy and function (p.22)"
+   ],
+   "a_skin/p23": [
+    "鳥類尾脂腺乳頭外觀 (p.23)",
+    "Papilla of the uropygial gland, external view (p.23)"
+   ],
+   "a_flight_muscles/p24": [
+    "鳥類肌肉系統：飛行肌群 (p.24)",
+    "Muscular system: flight muscles (p.24)"
+   ],
+   "a_flight_muscles/p25": [
+    "鳥類飛行肌肉（頭側視圖） (p.25)",
+    "Flight muscles, cranial view (p.25)"
+   ],
+   "a_flight_muscles/p26": [
+    "鳥類肌肉系統與手術應用 (p.26)",
+    "Muscular system and surgical applications (p.26)"
+   ],
+   "a_gi_overview/p27": [
+    "禽類消化系統解剖圖譜 (p.27)",
+    "Avian digestive system, anatomical atlas (p.27)"
+   ],
+   "a_gi_overview/p28": [
+    "禽類消化系統腹側觀 (p.28)",
+    "Avian digestive system, ventral view (p.28)"
+   ],
+   "a_gi_overview/p29": [
+    "禽類消化系統側視圖 (p.29)",
+    "Avian digestive system, lateral view (p.29)"
+   ],
+   "a_crop/p30": [
+    "食道與嗉囊內部構造 (p.30)",
+    "Esophagus and crop, internal structure (p.30)"
+   ],
+   "a_crop/p31": [
+    "嗉囊類型與構造差異 (p.31)",
+    "Types and structural differences of the crop (p.31)"
+   ],
+   "a_crop/p32": [
+    "鳥類食道與嗉囊比較 (p.32)",
+    "Esophagus and crop compared across birds (p.32)"
+   ],
+   "a_stomach/p33": [
+    "雞胸腹腔解剖標示圖 (p.33)",
+    "Thorax and abdomen of the chicken, labeled dissection (p.33)"
+   ],
+   "a_stomach/p34": [
+    "雞胸腹腔消化器官標示圖 (p.34)",
+    "Thorax and abdomen of the chicken, labeled digestive organs (p.34)"
+   ],
+   "a_stomach/p35": [
+    "雞胃內部構造 (p.35)",
+    "Internal structure of the chicken stomach (p.35)"
+   ],
+   "a_liver_pancreas/p36": [
+    "禽類十二指腸與胰臟解剖 (p.36)",
+    "Avian duodenum and pancreas (p.36)"
+   ],
+   "a_liver_pancreas/p37": [
+    "雞肝臟解剖結構 (p.37)",
+    "Chicken liver anatomy (p.37)"
+   ],
+   "a_liver_pancreas/p38": [
+    "雞胰管與膽管解剖圖 (p.38)",
+    "Chicken pancreatic and bile ducts (p.38)"
+   ],
+   "a_intestine/p39": [
+    "雞空腸與迴腸 (p.39)",
+    "Chicken jejunum and ileum (p.39)"
+   ],
+   "a_intestine/p40": [
+    "鴨大腸與盲囊解剖 (p.40)",
+    "Duck large intestine and ceca (p.40)"
+   ],
+   "a_intestine/p41": [
+    "金絲雀與鴿子盲囊比較 (p.41)",
+    "Ceca of the canary and pigeon compared (p.41)"
+   ],
+   "a_cloaca/p42": [
+    "雞總排泄腔正中剖面圖 (p.42)",
+    "Chicken cloaca, median section (p.42)"
+   ],
+   "a_respiration/p43": [
+    "鳥類呼吸系統概觀 (p.43)",
+    "Avian respiratory system, overview (p.43)"
+   ],
+   "a_respiration/p44": [
+    "鳥類氣囊與呼吸道解剖 (p.44)",
+    "Avian air sacs and airways (p.44)"
+   ],
+   "a_respiration/p45": [
+    "鳥類氣囊分類與分布 (p.45)",
+    "Classification and distribution of air sacs (p.45)"
+   ],
+   "a_respiration/p46": [
+    "鳥類呼吸系統氣囊與肺 (p.46)",
+    "Air sacs and lungs of the avian respiratory system (p.46)"
+   ],
+   "a_respiration/p47": [
+    "禽類氣囊與呼吸氣流 (p.47)",
+    "Avian air sacs and respiratory airflow (p.47)"
+   ],
+   "a_respiration/p48": [
+    "鳥類呼吸氣流與發聲器 (p.48)",
+    "Respiratory airflow and the syrinx (p.48)"
+   ],
+   "a_respiration/p49": [
+    "呼吸系統：肋骨與胸骨運動 (p.49)",
+    "Respiratory system: movement of ribs and sternum (p.49)"
+   ],
+   "a_respiration/p50": [
+    "鳥類呼吸系統概述 (p.50)",
+    "Avian respiratory system, summary (p.50)"
+   ],
+   "a_urinary/p51": [
+    "鳥類泌尿生殖系統：泌尿系統 (p.51)",
+    "Urogenital system: urinary system (p.51)"
+   ],
+   "a_male/p52": [
+    "鳥類雄性生殖系統概述 (p.52)",
+    "Avian male reproductive system, overview (p.52)"
+   ],
+   "a_male/p53": [
+    "鳥類泌尿生殖系統解剖 (p.53)",
+    "Avian urogenital anatomy (p.53)"
+   ],
+   "a_male/p54": [
+    "雞睾丸與腎臟解剖 (p.54)",
+    "Chicken testes and kidneys (p.54)"
+   ],
+   "a_female/p55": [
+    "鳥類泌尿生殖系統解剖 (p.55)",
+    "Avian urogenital anatomy (p.55)"
+   ],
+   "a_female/p56": [
+    "雌性生殖系統：輸卵管五區段 (p.56)",
+    "Female reproductive system: five regions of the oviduct (p.56)"
+   ],
+   "a_female/p57": [
+    "產蛋雞卵巢與輸卵管解剖 (p.57)",
+    "Laying hen ovary and oviduct (p.57)"
+   ],
+   "a_female/p58": [
+    "產蛋雞卵巢與非產蛋期卵巢 (p.58)",
+    "Ovary of a laying hen vs a non-laying hen (p.58)"
+   ],
+   "a_female/p59": [
+    "產蛋雞卵巢與輸卵管解剖 (p.59)",
+    "Laying hen ovary and oviduct (p.59)"
+   ],
+   "a_female/p60": [
+    "母禽精子儲存管與輸卵管解剖 (p.60)",
+    "Hen sperm storage tubules and oviduct (p.60)"
+   ],
+   "a_heart_arteries/p61": [
+    "鳥類循環系統與心臟結構 (p.61)",
+    "Avian circulatory system and heart structure (p.61)"
+   ],
+   "a_heart_arteries/p62": [
+    "鳥類動脈系統解剖圖 (p.62)",
+    "Avian arterial system (p.62)"
+   ],
+   "a_veins/p63": [
+    "鳥類靜脈系統解剖圖譜 (p.63)",
+    "Avian venous system (p.63)"
+   ],
+   "a_veins/p64": [
+    "鳥類循環系統與採血部位 (p.64)",
+    "Avian circulatory system and blood collection sites (p.64)"
+   ],
+   "a_veins/p65": [
+    "禽類靜脈注射部位 (p.65)",
+    "Intravenous injection sites in birds (p.65)"
+   ],
+   "a_immune/p66": [
+    "禽類免疫系統器官 (p.66)",
+    "Avian immune organs (p.66)"
+   ],
+   "a_immune/p67": [
+    "禽類免疫系統器官概覽 (p.67)",
+    "Avian immune organs, overview (p.67)"
+   ],
+   "a_immune/p68": [
+    "禽類免疫系統脾臟與消化道 (p.68)",
+    "Avian immune system: spleen and gut (p.68)"
+   ],
+   "a_immune/p69": [
+    "禽類免疫系統器官分布 (p.69)",
+    "Distribution of avian immune organs (p.69)"
+   ],
+   "a_nerve_eye/p70": [
+    "鳥類神經與感覺系統概述 (p.70)",
+    "Avian nervous and sensory systems, overview (p.70)"
+   ],
+   "a_nerve_eye/p71": [
+    "鳥類眼球與眼瞼解剖 (p.71)",
+    "Avian eyeball and eyelids (p.71)"
+   ],
+   "a_endocrine/p72": [
+    "鳥類內分泌系統解剖位置 (p.72)",
+    "Positions of the avian endocrine glands (p.72)"
+   ],
+   "a_endocrine/p73": [
+    "禽類內分泌系統頸部解剖 (p.73)",
+    "Avian endocrine glands of the neck (p.73)"
+   ],
+   "a_endocrine/p74": [
+    "禽類內分泌與頸部血管解剖 (p.74)",
+    "Avian endocrine glands and cervical vessels (p.74)"
+   ]
+  }
+ },
+ "neuro": {
+  "tree": {
+   "sex:A": [
+    "腦的構造",
+    "Brain"
+   ],
+   "n1": [
+    "N1 神經細胞與白質",
+    "N1 Neurons and white matter"
+   ],
+   "n2": [
+    "N2 端腦・基底核・邊緣與腦脊髓液",
+    "N2 Telencephalon · basal nuclei · limbic system and CSF"
+   ],
+   "n3": [
+    "N3 間腦與視丘核群",
+    "N3 Diencephalon and thalamic nuclei"
+   ],
+   "n4": [
+    "N4 中腦・橋腦・小腦・延腦",
+    "N4 Midbrain · pons · cerebellum · medulla"
+   ],
+   "sex:B": [
+    "脊髓與腦神經",
+    "Spinal cord and cranial nerves"
+   ],
+   "n5": [
+    "N5 瀰漫調節・脊髓與自律神經",
+    "N5 Diffuse modulatory systems · spinal cord and autonomic nervous system"
+   ],
+   "n6": [
+    "N6 十二對腦神經與顱孔",
+    "N6 Twelve cranial nerves and skull foramina"
+   ],
+   "sex:C": [
+    "感覺器官",
+    "Sense organs"
+   ],
+   "n7": [
+    "N7 一般感覺與味覺",
+    "N7 General senses and taste"
+   ],
+   "n8": [
+    "N8 視覺與眼眶",
+    "N8 Vision and the orbit"
+   ],
+   "n9": [
+    "N9 嗅覺・聽覺與平衡覺",
+    "N9 Olfaction · hearing and balance"
+   ]
+  },
+  "figs": {
+   "f_neuron": {
+    "zh": "神經元型態",
+    "en": "Neuron morphology"
+   },
+   "f_cells": {
+    "zh": "錐體細胞與浦金氏細胞",
+    "en": "Pyramidal cells and Purkinje cells"
+   },
+   "f_white": {
+    "zh": "白質與纖維名詞",
+    "en": "White matter and fiber terms"
+   },
+   "f_meninges": {
+    "zh": "腦脊髓膜",
+    "en": "Meninges"
+   },
+   "f_ventricles": {
+    "zh": "腦室與腦脊髓液",
+    "en": "Ventricles and cerebrospinal fluid"
+   },
+   "f_sagittal": {
+    "zh": "腦正中矢狀切面",
+    "en": "Median sagittal section of the brain"
+   },
+   "f_cortex": {
+    "zh": "大腦外觀與腦溝",
+    "en": "Cerebrum: external features and sulci"
+   },
+   "f_basal": {
+    "zh": "基底核",
+    "en": "Basal nuclei"
+   },
+   "f_lamina": {
+    "zh": "終板與吻側連合",
+    "en": "Lamina terminalis and rostral commissure"
+   },
+   "f_limbic": {
+    "zh": "嗅腦與邊緣系統",
+    "en": "Rhinencephalon and limbic system"
+   },
+   "f_trans_tel": {
+    "zh": "端腦橫切面",
+    "en": "Telencephalon, transverse sections"
+   },
+   "f_dien": {
+    "zh": "間腦正中觀",
+    "en": "Diencephalon, median view"
+   },
+   "f_hypo": {
+    "zh": "下視丘",
+    "en": "Hypothalamus"
+   },
+   "f_dien_dorsal": {
+    "zh": "間腦背面觀",
+    "en": "Diencephalon, dorsal view"
+   },
+   "f_trans_dien": {
+    "zh": "間腦橫切面",
+    "en": "Diencephalon, transverse sections"
+   },
+   "f_midbrain": {
+    "zh": "中腦外觀與切面",
+    "en": "Midbrain: external view and sections"
+   },
+   "f_trans_mid": {
+    "zh": "中腦橫切面",
+    "en": "Midbrain, transverse sections"
+   },
+   "f_cbm": {
+    "zh": "小腦分葉",
+    "en": "Lobes of the cerebellum"
+   },
+   "f_cbcortex": {
+    "zh": "小腦皮質",
+    "en": "Cerebellar cortex"
+   },
+   "f_ped": {
+    "zh": "小腦腳",
+    "en": "Cerebellar peduncles"
+   },
+   "f_medulla": {
+    "zh": "延腦與後段橫切面",
+    "en": "Medulla oblongata and caudal transverse sections"
+   },
+   "f_modul": {
+    "zh": "瀰漫調節系統",
+    "en": "Diffuse modulatory systems"
+   },
+   "f_spinal": {
+    "zh": "脊髓",
+    "en": "Spinal cord"
+   },
+   "f_ans": {
+    "zh": "自律神經",
+    "en": "Autonomic nervous system"
+   },
+   "f_cn_brain": {
+    "zh": "腦神經出腦位置",
+    "en": "Cranial nerve origins on the brain"
+   },
+   "f_cn_skull": {
+    "zh": "腦神經出顱孔",
+    "en": "Cranial nerve foramina of the skull"
+   },
+   "f_cn5": {
+    "zh": "三叉神經分支",
+    "en": "Branches of the trigeminal nerve"
+   },
+   "f_cn7": {
+    "zh": "顏面神經與耳部神經",
+    "en": "Facial nerve and nerves of the ear"
+   },
+   "f_receptors": {
+    "zh": "一般感覺受器",
+    "en": "General sensory receptors"
+   },
+   "f_skin": {
+    "zh": "皮膚觸覺受器",
+    "en": "Tactile receptors of the skin"
+   },
+   "f_tongue": {
+    "zh": "舌乳頭",
+    "en": "Lingual papillae"
+   },
+   "f_taste": {
+    "zh": "味覺路徑",
+    "en": "Gustatory pathway"
+   },
+   "f_orbit": {
+    "zh": "眼眶",
+    "en": "Orbit"
+   },
+   "f_eyem": {
+    "zh": "眼外肌與附屬構造",
+    "en": "Extraocular muscles and accessory structures of the eye"
+   },
+   "f_eyeball": {
+    "zh": "眼球構造",
+    "en": "Structure of the eyeball"
+   },
+   "f_retina": {
+    "zh": "視網膜",
+    "en": "Retina"
+   },
+   "f_olf": {
+    "zh": "嗅覺",
+    "en": "Olfaction"
+   },
+   "f_ear": {
+    "zh": "外耳與中耳",
+    "en": "External and middle ear"
+   },
+   "f_inner": {
+    "zh": "內耳",
+    "en": "Inner ear"
+   }
+  },
+  "views": {
+   "f_neuron/p01": [
+    "多極神經元、浦金氏細胞與錐體細胞 (C p.11)",
+    "Multipolar neuron, Purkinje cell and pyramidal cell (C p.11)"
+   ],
+   "f_cells/p02": [
+    "錐體細胞的功能 (C p.12)",
+    "Function of pyramidal cells (C p.12)"
+   ],
+   "f_cells/p03": [
+    "浦金氏細胞的功能 (C p.13)",
+    "Function of Purkinje cells (C p.13)"
+   ],
+   "f_white/p04": [
+    "白質 (C p.14)",
+    "White matter (C p.14)"
+   ],
+   "f_white/p05": [
+    "七個白質纖維名詞 (C p.15)",
+    "Seven white matter fiber terms (C p.15)"
+   ],
+   "f_white/p06": [
+    "大腦白質纖維束冠狀切面 (C p.16)",
+    "Cerebral white matter tracts, coronal section (C p.16)"
+   ],
+   "f_meninges/p07": [
+    "腦與脊髓的腦脊髓膜 (C p.18)",
+    "Meninges of the brain and spinal cord (C p.18)"
+   ],
+   "f_ventricles/p08": [
+    "腦室系統 (C p.22)",
+    "Ventricular system (C p.22)"
+   ],
+   "f_ventricles/p09": [
+    "腦脊髓液循環 (C p.23)",
+    "Circulation of cerebrospinal fluid (C p.23)"
+   ],
+   "f_sagittal/p10": [
+    "正中矢狀切面與連合 (C p.29)",
+    "Median sagittal section and commissures (C p.29)"
+   ],
+   "f_sagittal/p11": [
+    "腦與腦膜正中切面（lab） (L p.3)",
+    "Brain and meninges, median section (lab) (L p.3)"
+   ],
+   "f_cortex/p12": [
+    "犬大腦外側觀：腦葉與嗅腦 (C p.33)",
+    "Canine cerebrum, lateral view: lobes and rhinencephalon (C p.33)"
+   ],
+   "f_cortex/p13": [
+    "犬大腦背側觀：十字溝與冠狀溝 (C p.34)",
+    "Canine cerebrum, dorsal view: cruciate and coronal sulci (C p.34)"
+   ],
+   "f_basal/p14": [
+    "基底核與紋狀體 (C p.37)",
+    "Basal nuclei and corpus striatum (C p.37)"
+   ],
+   "f_lamina/p15": [
+    "扣帶迴、穹窿與終板 (C p.40)",
+    "Cingulate gyrus, fornix and lamina terminalis (C p.40)"
+   ],
+   "f_lamina/p16": [
+    "終板血管器（OVLT） (C p.41)",
+    "Organum vasculosum of the lamina terminalis (OVLT) (C p.41)"
+   ],
+   "f_limbic/p17": [
+    "嗅腦腹側觀 (C p.42)",
+    "Rhinencephalon, ventral view (C p.42)"
+   ],
+   "f_limbic/p18": [
+    "深部嗅腦構造：海馬與穹窿 (C p.44)",
+    "Deep rhinencephalic structures: hippocampus and fornix (C p.44)"
+   ],
+   "f_limbic/p19": [
+    "邊緣系統組成 (C p.47)",
+    "Components of the limbic system (C p.47)"
+   ],
+   "f_trans_tel/p20": [
+    "Transection 1：大腦半球 (C p.50)",
+    "Transection 1: cerebral hemispheres (C p.50)"
+   ],
+   "f_trans_tel/p21": [
+    "Transection 2：視交叉與端腦 (C p.59)",
+    "Transection 2: optic chiasm and telencephalon (C p.59)"
+   ],
+   "f_dien/p22": [
+    "犬間腦正中觀 (C p.51)",
+    "Canine diencephalon, median view (C p.51)"
+   ],
+   "f_dien/p23": [
+    "間腦正中切面（中英標示） (C p.55)",
+    "Diencephalon, median section (labeled in Chinese and English) (C p.55)"
+   ],
+   "f_hypo/p24": [
+    "下視丘腹側觀 (C p.54)",
+    "Hypothalamus, ventral view (C p.54)"
+   ],
+   "f_hypo/p25": [
+    "灰結節的功能 (C p.56)",
+    "Function of the tuber cinereum (C p.56)"
+   ],
+   "f_dien_dorsal/p26": [
+    "去除大腦後的背面觀 (C p.58)",
+    "Dorsal view with the cerebrum removed (C p.58)"
+   ],
+   "f_trans_dien/p27": [
+    "Transection 3：韁核與梨狀葉 (C p.60)",
+    "Transection 3: habenular nucleus and piriform lobe (C p.60)"
+   ],
+   "f_trans_dien/p28": [
+    "Transection 4：乳頭體 (C p.61)",
+    "Transection 4: mamillary body (C p.61)"
+   ],
+   "f_trans_dien/p29": [
+    "Transection 5：間腦與中腦交界 (C p.62)",
+    "Transection 5: diencephalon–midbrain junction (C p.62)"
+   ],
+   "f_midbrain/p30": [
+    "腦幹背面觀 (C p.63)",
+    "Brainstem, dorsal view (C p.63)"
+   ],
+   "f_midbrain/p32": [
+    "中腦外側觀（lab） (L p.9)",
+    "Midbrain, lateral view (lab) (L p.9)"
+   ],
+   "f_midbrain/p31": [
+    "中腦橫切面示意 (C p.65)",
+    "Midbrain, transverse section diagram (C p.65)"
+   ],
+   "f_trans_mid/p33": [
+    "Transection 5：頂蓋前區 (C p.67)",
+    "Transection 5: pretectal region (C p.67)"
+   ],
+   "f_trans_mid/p34": [
+    "Transection 5–6：動眼神經核與紅核 (C p.68)",
+    "Transection 5–6: oculomotor nucleus and red nucleus (C p.68)"
+   ],
+   "f_trans_mid/p35": [
+    "Transection 7：尾側丘與橋腦 (C p.69)",
+    "Transection 7: caudal colliculus and pons (C p.69)"
+   ],
+   "f_trans_mid/p36": [
+    "Transection 7–8：滑車神經核 (C p.70)",
+    "Transection 7–8: trochlear nucleus (C p.70)"
+   ],
+   "f_cbm/p37": [
+    "後腦：橋腦與小腦（馬） (C p.71)",
+    "Metencephalon: pons and cerebellum (horse) (C p.71)"
+   ],
+   "f_cbm/p38": [
+    "小腦三葉與功能 (C p.74)",
+    "Three lobes of the cerebellum and their functions (C p.74)"
+   ],
+   "f_cbcortex/p39": [
+    "小腦皮質分層與細胞 (C p.75)",
+    "Cerebellar cortex: layers and cells (C p.75)"
+   ],
+   "f_cbcortex/p40": [
+    "小腦皮質細胞功能表 (C p.76)",
+    "Cerebellar cortex: table of cell functions (C p.76)"
+   ],
+   "f_ped/p41": [
+    "三對小腦腳 (C p.77)",
+    "Three pairs of cerebellar peduncles (C p.77)"
+   ],
+   "f_ped/p42": [
+    "小腦腳的連接與功能 (C p.78)",
+    "Cerebellar peduncles: connections and functions (C p.78)"
+   ],
+   "f_ped/p43": [
+    "小腦腳背面觀（標本插針） (C p.79)",
+    "Cerebellar peduncles, dorsal view (pinned specimen) (C p.79)"
+   ],
+   "f_medulla/p44": [
+    "延腦重點 (C p.80)",
+    "Medulla oblongata, key points (C p.80)"
+   ],
+   "f_medulla/p45": [
+    "Transection 8–9：斜方體 (C p.82)",
+    "Transection 8–9: trapezoid body (C p.82)"
+   ],
+   "f_medulla/p46": [
+    "Transection 10：小腦 (C p.83)",
+    "Transection 10: cerebellum (C p.83)"
+   ],
+   "f_medulla/p47": [
+    "Transection 12：錐體交叉 (C p.86)",
+    "Transection 12: pyramidal decussation (C p.86)"
+   ],
+   "f_modul/p48": [
+    "正腎上腺素與血清素系統 (C p.87)",
+    "Noradrenergic and serotonergic systems (C p.87)"
+   ],
+   "f_modul/p49": [
+    "多巴胺與乙醯膽鹼系統 (C p.88)",
+    "Dopaminergic and cholinergic systems (C p.88)"
+   ],
+   "f_modul/p50": [
+    "多巴胺路徑 (C p.117)",
+    "Dopaminergic pathways (C p.117)"
+   ],
+   "f_spinal/p51": [
+    "各物種脊髓節段 (C p.102)",
+    "Spinal cord segments across species (C p.102)"
+   ],
+   "f_spinal/p52": [
+    "脊髓白質三索 (C p.107)",
+    "Three funiculi of spinal white matter (C p.107)"
+   ],
+   "f_spinal/p53": [
+    "T10 脊髓灰質 (C p.108)",
+    "Spinal gray matter at T10 (C p.108)"
+   ],
+   "f_spinal/p54": [
+    "上行與下行路徑 (C p.111)",
+    "Ascending and descending pathways (C p.111)"
+   ],
+   "f_ans/p55": [
+    "交感與副交感輸出 (C p.114)",
+    "Sympathetic and parasympathetic outflow (C p.114)"
+   ],
+   "f_cn_brain/p56": [
+    "犬腦腹側觀與腦神經 (C p.96)",
+    "Canine brain, ventral view, and cranial nerves (C p.96)"
+   ],
+   "f_cn_brain/p57": [
+    "犬腦幹腹側觀：CN I–XII (C p.97)",
+    "Canine brainstem, ventral view: CN I–XII (C p.97)"
+   ],
+   "f_cn_skull/p58": [
+    "腦神經離開頭骨 (C p.99)",
+    "Cranial nerves leaving the skull (C p.99)"
+   ],
+   "f_cn_skull/p59": [
+    "頭骨的腦神經孔（中英標示） (S2 p.31)",
+    "Cranial nerve foramina of the skull (labeled in Chinese and English) (S2 p.31)"
+   ],
+   "f_cn5/p60": [
+    "V1 眼神經 (S2 p.35)",
+    "V1 ophthalmic nerve (S2 p.35)"
+   ],
+   "f_cn5/p61": [
+    "V2 上頜神經 (S2 p.36)",
+    "V2 maxillary nerve (S2 p.36)"
+   ],
+   "f_cn5/p62": [
+    "V3 下頜神經 (S2 p.37)",
+    "V3 mandibular nerve (S2 p.37)"
+   ],
+   "f_cn7/p63": [
+    "顏面神經在顳骨內的分支 (S2 p.40)",
+    "Branches of the facial nerve within the temporal bone (S2 p.40)"
+   ],
+   "f_cn7/p64": [
+    "面部神經與莖乳突孔 (S2 p.41)",
+    "Facial nerve and stylomastoid foramen (S2 p.41)"
+   ],
+   "f_cn7/p65": [
+    "外耳的血管與耳大神經 (S2 p.42)",
+    "Vessels of the external ear and great auricular nerve (S2 p.42)"
+   ],
+   "f_receptors/p66": [
+    "痛覺受器 (S1 p.3)",
+    "Nociceptors (S1 p.3)"
+   ],
+   "f_receptors/p78": [
+    "溫度受器 (S1 p.5)",
+    "Thermoreceptors (S1 p.5)"
+   ],
+   "f_receptors/p67": [
+    "機械受器與本體感覺 (S1 p.7)",
+    "Mechanoreceptors and proprioception (S1 p.7)"
+   ],
+   "f_receptors/p70": [
+    "壓覺（伸張）受器 (S1 p.12)",
+    "Baroreceptors (stretch receptors) (S1 p.12)"
+   ],
+   "f_receptors/p71": [
+    "化學受器 (S1 p.13)",
+    "Chemoreceptors (S1 p.13)"
+   ],
+   "f_skin/p68": [
+    "觸覺受器分類 (S1 p.8)",
+    "Classification of tactile receptors (S1 p.8)"
+   ],
+   "f_skin/p69": [
+    "皮膚中的觸覺受器 (S1 p.9)",
+    "Tactile receptors in the skin (S1 p.9)"
+   ],
+   "f_tongue/p72": [
+    "絲狀與蕈狀乳頭 (S1 p.15)",
+    "Filiform and fungiform papillae (S1 p.15)"
+   ],
+   "f_tongue/p73": [
+    "輪廓與葉狀乳頭 (S1 p.16)",
+    "Circumvallate and foliate papillae (S1 p.16)"
+   ],
+   "f_tongue/p74": [
+    "圓錐與邊緣乳頭 (S1 p.17)",
+    "Conical and marginal papillae (S1 p.17)"
+   ],
+   "f_tongue/p75": [
+    "犬舌背面觀 (S1 p.18)",
+    "Canine tongue, dorsal view (S1 p.18)"
+   ],
+   "f_taste/p76": [
+    "味覺傳導路徑 (S1 p.20)",
+    "Gustatory pathway (S1 p.20)"
+   ],
+   "f_orbit/p77": [
+    "眼眶壁 (S1 p.22)",
+    "Walls of the orbit (S1 p.22)"
+   ],
+   "f_orbit/p79": [
+    "眼眶尾側三孔 (S1 p.25)",
+    "Three openings in the caudal part of the orbit (S1 p.25)"
+   ],
+   "f_orbit/p80": [
+    "眶骨膜 (S1 p.26)",
+    "Periorbita (S1 p.26)"
+   ],
+   "f_eyem/p81": [
+    "眼的附屬構造 (S1 p.27)",
+    "Accessory structures of the eye (S1 p.27)"
+   ],
+   "f_eyem/p82": [
+    "眼球外在肌 (S1 p.31)",
+    "Extrinsic muscles of the eyeball (S1 p.31)"
+   ],
+   "f_eyem/p83": [
+    "眼外肌示意圖 (S1 p.32)",
+    "Extraocular muscles, diagram (S1 p.32)"
+   ],
+   "f_eyeball/p84": [
+    "眼球纖維層與血管層 (S1 p.36)",
+    "Fibrous and vascular tunics of the eyeball (S1 p.36)"
+   ],
+   "f_eyeball/p85": [
+    "眼球矢狀切面 (S1 p.37)",
+    "Eyeball, sagittal section (S1 p.37)"
+   ],
+   "f_eyeball/p86": [
+    "房水循環與網膜盲部 (S1 p.38)",
+    "Aqueous humor circulation and pars caeca retinae (S1 p.38)"
+   ],
+   "f_eyeball/p87": [
+    "虹膜平滑肌的自律支配 (S1 p.39)",
+    "Autonomic innervation of the smooth muscles of the iris (S1 p.39)"
+   ],
+   "f_retina/p88": [
+    "視網膜分層與細胞 (S1 p.41)",
+    "Retinal layers and cells (S1 p.41)"
+   ],
+   "f_olf/p89": [
+    "嗅上皮 (S2 p.3)",
+    "Olfactory epithelium (S2 p.3)"
+   ],
+   "f_olf/p90": [
+    "嗅神經與犁鼻器 (S2 p.4)",
+    "Olfactory nerves and vomeronasal organ (S2 p.4)"
+   ],
+   "f_olf/p91": [
+    "大腦腹側觀：嗅球與嗅紋 (S2 p.6)",
+    "Cerebrum, ventral view: olfactory bulb and olfactory striae (S2 p.6)"
+   ],
+   "f_ear/p92": [
+    "耳的三個區域 (S2 p.8)",
+    "Three regions of the ear (S2 p.8)"
+   ],
+   "f_ear/p93": [
+    "中耳聽小骨與肌肉 (S2 p.12)",
+    "Auditory ossicles and muscles of the middle ear (S2 p.12)"
+   ],
+   "f_ear/p94": [
+    "犬外耳道 (S2 p.16)",
+    "Canine external acoustic meatus (S2 p.16)"
+   ],
+   "f_inner/p95": [
+    "內耳與膜性迷路 (S2 p.17)",
+    "Inner ear and membranous labyrinth (S2 p.17)"
+   ],
+   "f_inner/p96": [
+    "毛細胞 (S2 p.19)",
+    "Hair cells (S2 p.19)"
+   ],
+   "f_inner/p97": [
+    "耳蝸與螺旋器 (S2 p.21)",
+    "Cochlea and spiral organ (S2 p.21)"
+   ],
+   "f_inner/p98": [
+    "橢圓囊斑 (S2 p.24)",
+    "Utricular macula (S2 p.24)"
+   ],
+   "f_inner/p99": [
+    "壺腹嵴 (S2 p.26)",
+    "Crista ampullaris (S2 p.26)"
+   ]
+  }
+ }
+}

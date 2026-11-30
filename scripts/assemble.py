@@ -18,6 +18,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import box_rules
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT.parent
 UNITS = [
@@ -28,6 +30,7 @@ UNITS = [
     ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v2", None),
     ("muscle", "肌肉", "Myologia", None, None),
 ]
+# 學習內容英文為主、中文為輔（使用者 2026-11-30）：圖版標題英文對照在 scripts/en_labels.json；介面文字維持中文
 SIMPLIFIED = re.compile(r"[体阴输肾产发经类图错题练习医兽动鸟猪猫马鸡与这们说时后会对过还没进开关见问记边复颅]")
 
 TEMPLATE = """<!doctype html>
@@ -57,7 +60,7 @@ TEMPLATE = """<!doctype html>
     </nav>
     <span class="spacer"></span>
     <div class="search" role="search">
-      <input id="q" type="search" placeholder="搜尋構造（中／英）" autocomplete="off" aria-label="搜尋構造">
+      <input id="q" type="search" placeholder="搜尋構造（英／中）" autocomplete="off" aria-label="搜尋構造">
       <ul id="qlist" hidden></ul>
     </div>
     <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
@@ -123,7 +126,8 @@ def apply_fixes(uid: str, d: dict) -> None:
 
 
 def apply_mark_fixes(uid: str, d: dict) -> None:
-    """套用 scripts/mark_fixes.json：拿掉 OCR 雜訊誤配的標籤框。每項 {fig, view, u, box}，box 要和資料一致（四捨五入到 0.1）；圖不存在就報錯，框已不在就印出略過。"""
+    """套用 scripts/mark_fixes.json：拿掉 OCR 雜訊誤配的標籤框。每項 {fig, view, u, box}，box 要和資料一致（四捨五入到 0.1）；圖不存在就報錯，框已不在就印出略過。
+    有 "set"（例如 {"u": "bladder"} 或 {"box": [...]}）就改這個框而不刪除；box_rules.py 的建議經使用者確認後照原樣搬進來。"""
     p = ROOT / "scripts" / "mark_fixes.json"
     if not p.exists():
         return
@@ -133,11 +137,100 @@ def apply_mark_fixes(uid: str, d: dict) -> None:
         hit = [m for m in v["marks"] if m["u"] == fx["u"] and [round(x, 1) for x in m["box"]] == [round(x, 1) for x in fx["box"]]]
         if not hit:  # 來源資料已經拿掉（例如生殖系統 build_app 的 mark_fixes）就不用再處理，但要讓人看得到
             print(f"[{uid}] 標記修正層：{fx['fig']}/{fx['view']} {fx['u']} 已不在資料裡，略過")
-        v["marks"] = [m for m in v["marks"] if m not in hit]
+        if fx.get("set"):
+            assert all(k in ("u", "box") for k in fx["set"]) and d["units"].get(fx["set"].get("u", fx["u"])), f"[{uid}] 標記修正層：{fx} 的 set 不合法"
+            for m in hit:
+                m.update(fx["set"])
+        else:
+            v["marks"] = [m for m in v["marks"] if m not in hit]
+        # 單元頁的「出現在」靠 apps：改配或刪除後，這張圖不再有舊單元就拿掉，新單元補上
+        for k in {fx["u"], fx.get("set", {}).get("u", fx["u"])}:
+            app = {"fig": fx["fig"], "view": fx["view"]}
+            apps = d["units"][k].setdefault("apps", [])
+            has = any(m["u"] == k for m in v["marks"])
+            if not has and app in apps:
+                apps.remove(app)
+            elif has and app not in apps:
+                apps.append(app)
 
 
 def study_total(d: dict) -> int:
     return sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
+
+
+def apply_en(uid: str, d: dict) -> None:
+    """把 scripts/en_labels.json 的英文對照寫進目錄（tree）、圖版（fig）與視角（view）的 en 欄位。
+    每筆存了翻譯當時的中文；中文已改（來源重組或修正）就不套，印出來提醒重譯，畫面退回只顯示中文。"""
+    p = ROOT / "scripts" / "en_labels.json"
+    m = json.loads(p.read_text(encoding="utf-8")).get(uid) if p.exists() else None
+    if not m:
+        return
+    stale = []
+    def put(obj, field, pair, key, en_field="en"):
+        if pair and obj.get(field) == pair[0]:
+            obj[en_field] = pair[1]
+        else:
+            stale.append(key)
+    for sx in d["tree"]:
+        put(sx, "label", m["tree"].get("sex:" + sx["sex"]), "tree sex:" + sx["sex"])
+        for br in sx["branches"]:
+            put(br, "label", m["tree"].get(br["id"]), "tree " + br["id"])
+    for fid, f in d["figs"].items():
+        e = m["figs"].get(fid) or {}
+        put(f, "title", [e.get("zh"), e.get("en")] if e else None, "fig " + fid)
+        if f.get("short") and f["short"] != f["title"]:
+            put(f, "short", [e.get("zhShort"), e.get("enShort")] if e.get("enShort") else None, "fig short " + fid, "enShort")
+        for v in f["views"]:
+            put(v, "label", m["views"].get(fid + "/" + v["id"]), "view " + fid + "/" + v["id"])
+    if stale:
+        print(f"[{uid}] 英文對照缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_labels.json）：", stale[:8])
+
+
+def apply_tree_intro(uid: str, d: dict) -> None:
+    """scripts/tree_intro.json：圖版目錄每個大分類與分組的中文介紹，說明這幾張圖為什麼放在同一組（使用者 2026-11-30）。
+    鍵是 sex:<代號> 或分組 id；目錄重組後對不上的鍵印出來提醒更新。"""
+    p = ROOT / "scripts" / "tree_intro.json"
+    m = json.loads(p.read_text(encoding="utf-8")).get(uid) if p.exists() else None
+    if not m:
+        return
+    seen = set()
+    for sx in d["tree"]:
+        k = "sex:" + sx["sex"]
+        if m.get(k):
+            sx["intro"] = m[k]
+            seen.add(k)
+        for br in sx["branches"]:
+            if m.get(br["id"]):
+                br["intro"] = m[br["id"]]
+                seen.add(br["id"])
+    miss = sorted(set(m) - seen)
+    if miss:
+        print(f"[{uid}] 目錄介紹有 {len(miss)} 個鍵對不上目前的目錄（請更新 scripts/tree_intro.json）：", miss)
+
+
+def apply_en_content(uid: str, d: dict) -> None:
+    """scripts/en_content.json：功能一句話與考點的英文版（使用者 2026-11-30 只要這兩項，其他內文維持中文）。
+    每筆存翻譯時的中文；中文已改就不套（畫面只顯示中文），並印出提醒重譯。"""
+    p = ROOT / "scripts" / "en_content.json"
+    m = json.loads(p.read_text(encoding="utf-8")).get(uid) if p.exists() else None
+    if not m:
+        return
+    stale = []
+    for k, e in m.items():
+        c = (d["units"].get(k) or {}).get("content")
+        if not c:
+            stale.append(k)
+            continue
+        if e["fnMain"][0] == c["fnMain"]:
+            c["fnMainEn"] = e["fnMain"][1]
+        else:
+            stale.append(k + ".fnMain")
+        zh = [x[1] for x in c["exam"]]
+        en = dict(e["exam"])
+        c["examEn"] = [en.get(z) for z in zh]
+        stale += [f"{k}.exam{i}" for i, z in enumerate(zh) if z not in en]
+    if stale:
+        print(f"[{uid}] 功能／考點英文缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_content.json）：", stale[:8])
 
 
 def build_unit(uid, zh, latin, src: Path, store) -> dict:
@@ -154,6 +247,11 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
         meta["spot"] = True
     apply_fixes(uid, d)
     apply_mark_fixes(uid, d)
+    apply_en(uid, d)
+    apply_en_content(uid, d)
+    apply_tree_intro(uid, d)
+    if uid in box_rules.TIDY_UNITS:  # 依管理員校正歸納的框規則（補邊、併重複框）；雲端校正過的圖執行時整張覆蓋，不受影響
+        print(f"[{uid}] 標籤框規則：", box_rules.tidy(d, src))
     extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []
     extra = [f for f in extra if f.with_name(f.stem + ".review.md").exists()]  # 只收已經過獨立審查的輪次
     for f in extra:  # 人工補題（每輪一個檔，q_ai_cl_* 附加在原題庫後面；格式檢查在 tests/quiz_extra.test.mjs）

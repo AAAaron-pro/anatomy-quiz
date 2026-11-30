@@ -37,7 +37,9 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
   await check(`[${label}] 首頁載入、果凍字畫好、沒有錯誤`, async () => {
     await p.goto(srv.baseUrl + '/'); await sleep(1500);
     const s = await ev(p, () => ({ cv: [...document.querySelectorAll('.jwrap canvas')].map((c) => c.width), layers: document.querySelectorAll('#depth button').length, text: document.body.innerText }));
-    assert(s.cv.length === 2 && s.cv.every((x) => x > 100), '果凍字 canvas 沒畫出來：' + s.cv);
+    assert(s.cv.length === 5 && s.cv.every((x) => x > 40), '果凍字 canvas 沒畫出來（每個字母一張）：' + s.cv);
+    const sp = await ev(p, () => { const c = document.getElementById('splash'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 20) n++; return [c.width, n]; });
+    assert(sp[0] > 100 && sp[1] > 50, '背景潑漆沒畫出來：' + sp);
     assert(s.layers === 3, '深度導覽層數不對：' + s.layers); // 首頁＋森林＋進度與考試日期
     assert(!SIMPLIFIED.test(s.text), '首頁出現簡體字');
     const e = errs(p); assert(!e.length, e.join(' | '));
@@ -111,6 +113,31 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     await sleep(1200);
     const s = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelector('.sched').scrollTop]);
     assert(s[0] === 2 && s[1] === 0, '頁 ' + s[0] + '、面板 scrollTop ' + s[1]);
+  });
+  await check('[desktop] 第一頁點一下：漣漪、字母彈開、視角滑到森林；點按鈕不會觸發', async () => {
+    await p.goto(srv.baseUrl + '/'); await sleep(1500);
+    await ev(p, () => { document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', (e) => e.stopImmediatePropagation(), true)); }); // 只測「按鈕不觸發漣漪」，不要真的進單元
+    const chip = await ev(p, () => { const r = document.querySelector('.chip').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await p.clickPoint(chip[0], chip[1]); await sleep(300);
+    assert(!(await ev(p, () => document.querySelectorAll('.ripple').length)), '點按鈕也出現漣漪');
+    await p.clickPoint(600, 320); await sleep(250);
+    const s = await ev(p, () => ({ rip: document.querySelectorAll('.ripple').length, moved: [...document.querySelectorAll('.jwrap')].some((e) => /deg\) translate\(/.test(e.style.transform)) }));
+    assert(s.rip === 1 && s.moved, '沒有漣漪或字母沒彈開：' + JSON.stringify(s));
+    await sleep(2800);
+    const pg = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
+    assert(pg[0] === 1 && pg[1] === 0, '沒有滑到森林或漣漪沒清掉：' + pg);
+    // 點擊後、視角還在滑的時候用觸控板滑一下：慣性尾巴拖到滑完之後也不能把頁面衝到第三頁；連點只算一次
+    await p.goto(srv.baseUrl + '/'); await sleep(1500);
+    await p.clickPoint(600, 320); await sleep(80); await p.clickPoint(620, 330); await sleep(300);
+    assert(await ev(p, () => document.querySelectorAll('.ripple').length) === 1, '連點出現兩圈漣漪');
+    for (let i = 0; i < 60; i++) { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: Math.max(1, 60 - i) }); await sleep(40); }
+    await sleep(1500);
+    assert(await ev(p, () => Math.round(scrollY / innerHeight)) === 1, '滑行中的慣性把頁面衝過頭了');
+    await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await p.goto(srv.baseUrl + '/'); await sleep(1200); await p.clickPoint(600, 320); await sleep(600);
+    const rm = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
+    await p.send('Emulation.setEmulatedMedia', { features: [] });
+    assert(rm[0] === 1 && rm[1] === 0, '減少動態時應直接換頁、不出漣漪：' + rm);
   });
   await check('[desktop] 鏡頭還在進森林的途中就按選單找單元，也會聚焦並冒出', async () => {
     await p.goto(srv.baseUrl + '/?at=2026-11-30T23:00:00%2B08:00'); await sleep(900);
@@ -303,6 +330,24 @@ for (const [label, w, h] of [['desktop', 1440, 900], ['laptop', 1280, 720], ['ip
   await p.close();
 }
 
+// 圖版目錄：每個大分類與分組都有中文介紹（說明這幾張圖為什麼同一組），分組介紹收在展開後
+for (const u of READY) {
+  const q = await page(1440, 900, false);
+  await check(`${u.name} 圖版目錄每個分類與分組都有中文介紹`, async () => {
+    await q.goto(srv.baseUrl + '/' + u.id + '/#atlas'); await sleep(1200);
+    const s = await ev(q, () => {
+      const T = window.VR_DATA.tree;
+      document.querySelectorAll('#rail details.br').forEach((d) => { d.open = true; });
+      const intros = [...document.querySelectorAll('#rail .tree-intro, #rail .br-intro')];
+      return { want: T.length + T.reduce((n, sx) => n + sx.branches.length, 0), got: intros.length, hidden: intros.filter((e) => !e.offsetHeight).length, text: intros.map((e) => e.textContent).join('') };
+    });
+    assert(s.got === s.want, `介紹 ${s.got} 段，應為 ${s.want} 段`);
+    assert(!s.hidden, s.hidden + ' 段展開後仍看不到');
+    assert(!SIMPLIFIED.test(s.text), '介紹含簡體字：' + s.text.match(SIMPLIFIED));
+  });
+  await q.close();
+}
+
 // 圖譜頁鍵盤：J/K 換目錄、←/→ 換頁（到底接下一個目錄）、↑/↓ 換單元；輸入框裡不觸發
 for (const u of READY) {
   const q = await page(1440, 900, false);
@@ -335,6 +380,28 @@ for (const u of READY) {
     await key('j'); await key('ArrowRight');
     assert((await at()).join('/') === before, '輸入框裡按鍵也換頁了');
     const e = errs(q); assert(!e.length, e.join(' | '));
+  });
+  await q.close();
+}
+
+// 縮圖列：點縮圖後整列重繪，不能捲回開頭、不能帶著整頁跳；→ 換到看不到的那張要捲到看得見
+for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portrait', 820, 1180, true]]) {
+  if (!READY.some((u) => u.id === 'repro')) break;
+  const q = await page(w, h, touch);
+  await check(`[${label}] 縮圖列點選後維持捲動位置、鍵盤換頁時選中縮圖可見`, async () => {
+    await q.goto(srv.baseUrl + '/repro/#atlas/m_dog_ospenis'); await sleep(1500);
+    const st = () => ev(q, () => { const s = document.querySelector('#stage .strip'), c = s.querySelector('[aria-current="true"]'), a = s.getBoundingClientRect(), b = c.getBoundingClientRect(); return { x: Math.round(s.scrollLeft), i: [...s.children].indexOf(c), n: s.children.length, vis: b.left >= a.left - 1 && b.right <= a.right + 1, y: scrollY }; });
+    const pt = await ev(q, () => {
+      const s = document.querySelector('#stage .strip'); s.scrollLeft = Math.round((s.scrollWidth - s.clientWidth) / 2);
+      const a = s.getBoundingClientRect(), ts = [...s.children], t = ts.filter((x) => { const r = x.getBoundingClientRect(); return r.left >= a.left && r.right <= a.right; }).pop(), r = t.getBoundingClientRect();
+      return [r.left + 20, r.top + r.height / 2, s.scrollLeft, ts.indexOf(t), scrollY];
+    });
+    assert(pt[2] > 0, '這個目錄的縮圖列沒有溢出，測不到');
+    await sleep(150); await q.clickPoint(pt[0], pt[1], { useTouch: touch }); await sleep(1000);
+    let s = await st(); assert(s.i === pt[3] && s.x === pt[2] && s.y === pt[4], `點第 ${pt[3]} 張後縮圖列從 ${pt[2]} 跳到 ${s.x}（頁面 y ${pt[4]}→${s.y}）`);
+    await ev(q, () => document.querySelector('#stage .strip .thumb').click()); await sleep(700);
+    for (let i = 1; i < s.n; i++) { await q.pressKey('ArrowRight'); await sleep(450); }
+    s = await st(); assert(s.i === s.n - 1 && s.vis && s.x > 0, '→ 走到最後一張，選中縮圖不在可視範圍：' + JSON.stringify(s));
   });
   await q.close();
 }
@@ -374,6 +441,21 @@ for (const u of READY.slice(0, 2)) {
   });
   await q.close();
 }
+// 跨物種表格的圖例只能有一條（使用者回報上下各一條、措辭不同）：每個單元挑一個有物種差異的構造檢查
+{
+  const q = await page(1440, 900, false);
+  for (const u of READY) {
+    await check(`${u.name} 跨物種表：圖例只有一條`, async () => {
+      await q.goto(srv.baseUrl + '/' + u.id + '/#home'); await sleep(800);
+      const k = await ev(q, () => Object.keys(VR_DATA.units).find((k) => { const c = VR_DATA.units[k].content; return c && c.sp && new Set(c.sp.map((s) => s.join('|'))).size > 1; }));
+      if (!k) return; // 沒有物種差異的單元（全部收成一行）就沒有表格
+      await q.goto(srv.baseUrl + '/' + u.id + '/#unit/' + k); await sleep(500);
+      const [n, table] = await ev(q, () => [[...document.querySelectorAll('#work p')].filter((p) => /●.*○/.test(p.textContent)).length, !!document.querySelector('#work table.sp')]);
+      assert(table && n === 1, k + ' 的圖例有 ' + n + ' 條（有表格：' + table + '）');
+    });
+  }
+  await q.close();
+}
 // 神經的對照表：遮一欄後出現可點的格子，點開會顯示原文
 if (READY.some((u) => u.id === 'neuro')) {
   const q = await page(1440, 900, false);
@@ -397,9 +479,9 @@ if (first) {
     const s = await ev(q, () => ({ head: document.querySelector('.work-head').innerText, front: document.querySelector('.answer').innerText, ans: null }));
     assert(/依考試計畫/.test(s.head), '複習頁沒有採用考試計畫：' + s.head.slice(0, 120));
     await ev(q, () => document.querySelector('[data-flip]').click()); await sleep(300);
-    const name = await ev(q, () => [document.querySelector('.answer h2').innerText.trim(), document.querySelector('.answer .en').innerText.trim()]);
-    assert(name[0] && !s.front.includes(name[0]), '翻面前的提示就含答案「' + name[0] + '」');
-    assert(!name[1] || name[1].length < 3 || !s.front.toLowerCase().includes(name[1].toLowerCase()), '翻面前的提示就含英文答案「' + name[1] + '」');
+    const name = await ev(q, () => [document.querySelector('.answer h2').innerText.trim(), document.querySelector('.answer .zh').innerText.trim()]);
+    assert(name[0] && !s.front.toLowerCase().includes(name[0].toLowerCase()), '翻面前的提示就含英文答案「' + name[0] + '」'); // 單元頁英文為主：h2 英文、.zh 中文
+    assert(!name[1] || name[1].length < 2 || !s.front.includes(name[1]), '翻面前的提示就含中文答案「' + name[1] + '」');
     await ev(q, () => localStorage.removeItem('hub_unit_exams_v1'));
   });
   await check(`${first.name} 複習：按「忘了」的卡不會立刻重出`, async () => {
