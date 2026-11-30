@@ -200,6 +200,42 @@ if (first) {
 await p.close();
 
 // 每個單元頁
+// 圖譜頁鍵盤：J/K 換目錄、←/→ 換頁（到底接下一個目錄）、↑/↓ 換單元；輸入框裡不觸發
+for (const u of READY) {
+  const q = await page(1440, 900, false);
+  await check(`${u.name} 圖譜鍵盤：J/K 換目錄、←→ 換頁並跨目錄、↑↓ 換單元、輸入框不觸發`, async () => {
+    await q.goto(srv.baseUrl + '/' + u.id + '/#atlas'); await sleep(1200);
+    const at = () => ev(q, () => location.hash.replace(/^#/, '').split('/'));
+    const key = async (k) => { await q.pressKey(k); await sleep(450); };
+    await key('j'); await key('k'); // 只開 #atlas 時網址沒有目錄名，先走一步讓網址完整
+    let h = await at(); const f0 = h[1]; assert(f0, '沒有目錄：' + h.join('/'));
+    await key('j'); h = await at(); assert(h[1] !== f0, 'J 沒有換目錄：' + h.join('/'));
+    const f1 = h[1], v1 = h[2];
+    await key('k'); h = await at(); assert(h[1] === f0, 'K 沒有回上一個目錄：' + h.join('/'));
+    // 走到 f0 的最後一頁，再按 → 要到 f1 的第一頁；再按 ← 回 f0 最後一頁
+    let guard = 0; while ((await at())[1] === f0 && guard++ < 60) { const before = (await at()).join('/'); await key('ArrowRight'); if ((await at()).join('/') === before) break; }
+    h = await at(); assert(h[1] === f1 && h[2] === v1, '最後一頁按 → 沒接到下一個目錄第一頁：' + h.join('/'));
+    await key('ArrowLeft'); h = await at(); assert(h[1] === f0, '第一頁按 ← 沒回上一個目錄：' + h.join('/'));
+    const last = await ev(q, () => [...document.querySelectorAll('.strip .thumb')].pop().getAttribute('href').split('/').pop());
+    assert(h[2] === last, '← 應該回到上一個目錄的最後一頁：' + h.join('/') + ' vs ' + last);
+    await key('ArrowDown'); h = await at();
+    const first = await ev(q, () => (document.querySelector('#rail [data-unit]') || {}).dataset?.unit || null);
+    if (first) {
+      assert(h[3], '↓ 沒有選到單元：' + h.join('/'));
+      const railFirst = await ev(q, () => { document.querySelector('[data-rt="units"]').click(); return document.querySelector('#rail [data-unit]').dataset.unit; });
+      assert(h[3] === railFirst, '↓ 應該選側欄清單第一個：' + h[3] + ' vs ' + railFirst);
+      await key('ArrowDown'); const h2 = await at(); assert(h2[3] && h2[3] !== h[3], '再按 ↓ 沒換單元');
+      await key('ArrowUp'); const h3 = await at(); assert(h3[3] === h[3], '↑ 沒回上一個單元');
+    }
+    const before = (await at()).join('/');
+    await ev(q, () => { const i = document.createElement('input'); i.id = '__t'; document.body.appendChild(i); i.focus(); });
+    await key('j'); await key('ArrowRight');
+    assert((await at()).join('/') === before, '輸入框裡按鍵也換頁了');
+    const e = errs(q); assert(!e.length, e.join(' | '));
+  });
+  await q.close();
+}
+
 for (const u of READY) {
   for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portrait', 820, 1180, true]]) {
     const q = await page(w, h, touch);

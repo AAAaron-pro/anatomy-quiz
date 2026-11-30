@@ -240,9 +240,14 @@
       }).join('');
     }).join('');
   }
-  function railViewUnits(v) {
+  // 本圖單元：依重要程度分組、組內照圖上先後；側欄清單和 ↑↓ 用同一個順序
+  function viewUnits(v) {
     var ks = [], seen = {}, vt = {}, rank = { key: 0, note: 1, base: 2, ref: 3 };
     v.marks.forEach(function (m) { var t = viewTier(m); if (!seen[m.u]) { seen[m.u] = 1; ks.push(m.u); vt[m.u] = t; } else if (rank[t] < rank[vt[m.u]]) vt[m.u] = t; });
+    return { vt: vt, order: ['key', 'note', 'base', 'ref'].reduce(function (a, t) { return a.concat(ks.filter(function (k) { return vt[k] === t; })); }, []) };
+  }
+  function railViewUnits(v) {
+    var vu = viewUnits(v), ks = vu.order, vt = vu.vt;
     var html = '';
     ['key', 'note', 'base', 'ref'].forEach(function (t) {
       var list = ks.filter(function (k) { return vt[k] === t; });
@@ -429,7 +434,7 @@
     var ins = $('#ins'), k = R.unit;
     document.body.classList.toggle('has-sel', !!k);
     if (!k) {
-      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。<br>點了會畫出它指向的構造。</p><p class="kbd-only"><kbd>J</kbd> <kbd>K</kbd> 切換單元　<kbd>1</kbd>–<kbd>5</kbd> 切換分頁</p></div></div>';
+      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。<br>點了會畫出它指向的構造。</p><p class="kbd-only"><kbd>J</kbd> <kbd>K</kbd> 上／下一個目錄　<kbd>↑</kbd> <kbd>↓</kbd> 切換單元　<kbd>←</kbd> <kbd>→</kbd> 換頁（到底接下一個目錄）　<kbd>1</kbd>–<kbd>5</kbd> 切換說明</p></div></div>';
       return;
     }
     var u = U[k], panes = facetPanes(k);
@@ -448,6 +453,20 @@
     setHashSilently('atlas/' + R.fig + '/' + R.view + (k ? '/' + k : ''));
     $$('#rail .row[data-unit]').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.unit === k)); });
     drawPlate(); renderInspector();
+  }
+  // 鍵盤換頁：←→ 在同一個目錄（圖版）的視角之間走，走到底接上一個／下一個目錄；J／K 直接跳目錄
+  function stepFig(dir) {
+    var fi = FIG_ORDER.indexOf(R.fig) + dir;
+    if (fi < 0 || fi >= FIG_ORDER.length) { toast(dir > 0 ? '已經是最後一個目錄' : '已經是第一個目錄'); return; }
+    go('atlas/' + FIG_ORDER[fi] + '/' + FIGS[FIG_ORDER[fi]].views[0].id);
+  }
+  function stepView(dir) {
+    var vs = FIGS[R.fig].views, i = vs.map(function (x) { return x.id; }).indexOf(R.view) + dir;
+    if (i >= 0 && i < vs.length) { go('atlas/' + R.fig + '/' + vs[i].id); return; }
+    var fi = FIG_ORDER.indexOf(R.fig) + dir;
+    if (fi < 0 || fi >= FIG_ORDER.length) { toast(dir > 0 ? '已經是最後一頁' : '已經是第一頁'); return; }
+    var nv = FIGS[FIG_ORDER[fi]].views;
+    go('atlas/' + FIG_ORDER[fi] + '/' + nv[dir > 0 ? 0 : nv.length - 1].id);
   }
   function selectRelated(k) {
     var v = atlasView();
@@ -1082,9 +1101,14 @@
       return;
     }
     if (R.page === 'atlas') {
-      var v = atlasView(), seen = {}, order = [];
-      v.marks.forEach(function (m) { if (!seen[m.u]) { seen[m.u] = 1; order.push(m.u); } });
-      if ((key === 'j' || key === 'k') && order.length) { var i = order.indexOf(R.unit); selectUnit(order[(i + (key === 'j' ? 1 : -1) + order.length) % order.length]); }
+      if (e.altKey || e.ctrlKey || e.metaKey) return; // Alt+← 是瀏覽器上一頁
+      var order = viewUnits(atlasView()).order, lk = key.toLowerCase();
+      if (lk === 'j' || lk === 'k') { e.preventDefault(); stepFig(lk === 'j' ? 1 : -1); }
+      else if (key === 'ArrowRight' || key === 'ArrowLeft') { e.preventDefault(); stepView(key === 'ArrowRight' ? 1 : -1); }
+      else if ((key === 'ArrowDown' || key === 'ArrowUp') && order.length && mode !== 'cover') { // 遮字自測時不切單元，免得直接看到答案
+        e.preventDefault(); var dn = key === 'ArrowDown' ? 1 : -1, i = order.indexOf(R.unit);
+        selectUnit(order[i < 0 ? (dn > 0 ? 0 : order.length - 1) : (i + dn + order.length) % order.length]);
+      }
       else if (/^[1-5]$/.test(key) && R.unit) { facet = +key - 1; renderInspector(); }
       else if (key === 'Escape') selectUnit(null);
       else if ((key === 'r' || key === 'R') && mode === 'cover') { revealed = {}; drawPlate(); }
