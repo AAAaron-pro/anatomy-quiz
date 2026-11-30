@@ -22,6 +22,13 @@ service cloud.firestore {
     match /admins/{uid} { allow read: if isOwner(uid); allow write: if false; }
     function isAdmin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
 
+    // 講義圖白名單：viewers/{uid} 也只能在控制台手動新增。secrets/images.key 是講義圖解密金鑰，只有管理員與白名單讀得到
+    match /viewers/{uid} { allow read: if isOwner(uid); allow write: if false; }
+    match /secrets/{id} {
+      allow read: if isAdmin() || (request.auth != null && exists(/databases/$(database)/documents/viewers/$(request.auth.uid)));
+      allow write: if false;
+    }
+
     // 管理員校正的標籤位置：每張圖一份 marks（JSON 字串），所有人可讀（離線版也會快取），只有管理員能寫
     match /corrections/{module}/views/{vid} {
       allow read: if true;

@@ -102,3 +102,9 @@ export async function isAdmin() {
   const f = await load(); if (!f || !user) return false;
   try { return (await f.fs.getDoc(f.fs.doc(f.D, 'admins', user.uid))).exists(); } catch (e) { return false; }
 }
+
+// ---- 講義圖解密金鑰：secrets/images.key，只有 firestore.rules 白名單（admins／viewers）讀得到；沒權限回 null ----
+export async function getImageKey() {
+  const f = await load(); if (!f || !user) return null;
+  try { const s = await f.fs.getDoc(f.fs.doc(f.D, 'secrets', 'images')); return s.exists() ? s.data().key || null : null; } catch (e) { return null; }
+}

@@ -1,0 +1,49 @@
+/* 講義圖解密：公開網站上沒有明文講義圖（images/ 不進 git），<img> 載入失敗時改抓 images.enc/…webp.bin，
+   用登入後從 Firestore secrets/images 取得的金鑰在瀏覽器解密，換成 blob 網址。本機開發有明文圖就不會觸發。
+   金鑰只留在記憶體，不存本機；登出後新開的頁面就看不到講義圖。格式見 scripts/encrypt_images.mjs。 */
+import { onUser, getImageKey } from './cloud.js';
+
+let key = null, signedOut = false, warned = false;
+const waiting = new Map(), blobs = new Map();
+
+const encUrl = (src) => { const m = /^(.*\/)images\/([^?#]+\.webp)(?:[?#].*)?$/.exec(src); return m && m[1] + 'images.enc/' + m[2] + '.bin'; };
+
+function decrypt(url) {
+  if (!blobs.has(url)) blobs.set(url, (async () => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const b = new Uint8Array(await r.arrayBuffer());
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, key, b.subarray(12));
+    return URL.createObjectURL(new Blob([pt], { type: 'image/webp' }));
+  })().catch((e) => { blobs.delete(url); throw e; }));
+  return blobs.get(url);
+}
+
+function notice() {
+  if (warned || !signedOut) return;
+  warned = true;
+  const t = window.VR && window.VR.toast;
+  if (t) t('講義圖需要用已授權的帳號登入才看得到');
+}
+
+async function fix(img) {
+  const src = img.currentSrc || img.src, url = encUrl(src);
+  if (!url) return;
+  if (!key) { waiting.set(img, src); notice(); return; }
+  try { const b = await decrypt(url); if ((img.currentSrc || img.src) === src) img.src = b; } // 等待期間被換成別張圖就不蓋
+  catch (e) { console.warn('講義圖解密失敗：', url, e && e.message); }
+}
+
+addEventListener('error', (e) => { const t = e.target; if (t && t.tagName === 'IMG' && !/^blob:/.test(t.src)) fix(t); }, true);
+for (const im of document.images) if (im.complete && !im.naturalWidth && im.src) fix(im); // 這支 module 執行前就失敗的圖
+
+onUser(async (user) => {
+  const b64 = user ? await getImageKey() : null;
+  signedOut = !b64;
+  if (!b64) { if (waiting.size) notice(); return; }
+  try {
+    key = await crypto.subtle.importKey('raw', Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+  } catch (e) { console.warn('講義圖金鑰格式錯誤'); return; }
+  const list = [...waiting]; waiting.clear();
+  for (const [img, src] of list) if (img.isConnected && (img.currentSrc || img.src) === src) fix(img);
+});

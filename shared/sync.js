@@ -1,6 +1,7 @@
 /* 單元頁的雲端同步：登入時先把雲端紀錄併進本機，之後本機存檔就（延遲）上傳；上傳前一律先讀雲端再合併，
    兩台裝置交錯作答也不會互相覆蓋。本機紀錄記住屬於哪個帳號，換帳號時不合併、不上傳。沒登入或離線時什麼都不做。 */
 import { onUser, getProgress, putProgress, getCorrections, putCorrection, isAdmin } from './cloud.js';
+import './imgcrypt.js'; // 公開網站上的講義圖是加密檔，登入後在瀏覽器解密
 
 const MOD = (window.VR_DATA && window.VR_DATA.meta && window.VR_DATA.meta.module) || '';
 const M = window.HubMerge;

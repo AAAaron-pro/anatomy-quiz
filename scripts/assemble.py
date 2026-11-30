@@ -207,6 +207,12 @@ def main() -> None:
             reg.append(build_unit(uid, zh, latin, src, store))
     reg_p.write_text("window.HUB_UNITS = " + json.dumps(reg, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     print("已寫入", reg_p)
+    # 講義圖加密檔（公開 repo 只放這個）；沒有金鑰的電腦略過，不影響本機預覽
+    if (ROOT.parent / "_private_backups" / "hub_image_key.txt").exists():
+        import subprocess
+        subprocess.run(["node", str(ROOT / "scripts" / "encrypt_images.mjs")], check=True)
+    else:
+        print("沒有講義圖金鑰（../_private_backups/hub_image_key.txt），略過 images.enc 更新")
 
 
 if __name__ == "__main__":
