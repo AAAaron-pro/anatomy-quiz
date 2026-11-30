@@ -354,6 +354,7 @@
     var t = Math.min(tx, ty, 1);
     return [cx + dx * t, cy + dy * t * AR];
   }
+  // 框照資料（校正模式）的大小畫，不再外擴；密集排列的字才不會互相重疊。空白交給 scripts/box_rules.py 組裝時留
   function drawMarks(ov, v, sel, opts) {
     opts = opts || {};
     ov.textContent = '';
@@ -363,19 +364,19 @@
     mask.appendChild(svgEl('rect', { x: 0, y: 0, width: 100, height: 100, fill: '#fff' }));
     selMarks.forEach(function (m) {
       if (m.at) mask.appendChild(svgEl('ellipse', { cx: m.at[0], cy: m.at[1], rx: 6, ry: 6 * AR, fill: '#000' }));
-      mask.appendChild(svgEl('rect', { x: m.box[0] - .6, y: m.box[1] - 1.2, width: m.box[2] + 1.2, height: m.box[3] + 2.4, rx: .8, fill: '#000' }));
+      mask.appendChild(svgEl('rect', { x: m.box[0] - .3, y: m.box[1] - .5, width: m.box[2] + .6, height: m.box[3] + 1, rx: .6, fill: '#000' }));
     });
     defs.appendChild(mask); ov.appendChild(defs);
     var spot = svgEl('rect', { 'class': 'spot', x: 0, y: 0, width: 100, height: 100, fill: 'var(--dim)', mask: 'url(#spot' + (opts.id || '') + ')' });
     spot.style.opacity = selMarks.length && !opts.noSpot ? 0.5 : 0;
     ov.appendChild(spot);
-    if (opts.blind) (v.blind || []).forEach(function (b) { ov.appendChild(svgEl('rect', { x: b[0] - .3, y: b[1] - .6, width: b[2] + .6, height: b[3] + 1.2, fill: '#dfe6e4' })); });
+    if (opts.blind) (v.blind || []).forEach(function (b) { ov.appendChild(svgEl('rect', { x: b[0], y: b[1], width: b[2], height: b[3], fill: '#dfe6e4' })); });
     v.marks.forEach(function (m, mi) {
       var u = U[m.u], vt = viewTier(m), c = 'var(--p-' + vt + ')', on = m.u === sel;
       var x = m.box[0], y = m.box[1], w = m.box[2], h = m.box[3];
       var covered = ('coverAll' in opts) ? (opts.coverAll === true || !!(opts.coverAll && opts.coverAll[m.u])) : (mode === 'cover' && !revealed[mi]);
       if (covered) {
-        ov.appendChild(svgEl('rect', { x: x - .3, y: y - .6, width: w + .6, height: h + 1.2, rx: .5, fill: on ? '#17201f' : '#dfe6e4', stroke: c, 'stroke-width': on ? 2.5 : 1.5, 'vector-effect': 'non-scaling-stroke' }));
+        ov.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, rx: .4, fill: on ? '#17201f' : '#dfe6e4', stroke: c, 'stroke-width': on ? 1.5 : 1, 'vector-effect': 'non-scaling-stroke' }));
         if (!opts.noQ) {
           var t = svgEl('text', { x: x + w / 2, y: y + h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.min(h * 0.7, 3.2), fill: on ? '#fff' : '#36597a', 'font-family': 'system-ui' });
           t.setAttribute('transform', 'translate(' + (x + w / 2) + ' ' + (y + h / 2) + ') scale(' + (1 / AR) + ' 1) translate(' + -(x + w / 2) + ' ' + -(y + h / 2) + ')');
@@ -383,15 +384,15 @@
         }
       } else if ((!opts.hideOthers || on) && !(m.hl === false && !on)) { // 管理員可以把某個標籤設成不打光
         if (vt === 'key' || vt === 'note') {
-          ov.appendChild(svgEl('rect', { 'class': 'hl', x: x - .3, y: y - .6, width: w + .6, height: h + 1.2, rx: .6, fill: c, 'fill-opacity': on ? .22 : .09, stroke: c, 'stroke-width': on ? 2.5 : 1.4, 'vector-effect': 'non-scaling-stroke' }));
+          ov.appendChild(svgEl('rect', { 'class': 'hl', x: x, y: y, width: w, height: h, rx: .4, fill: c, 'fill-opacity': on ? .22 : .09, stroke: c, 'stroke-width': on ? 1.5 : 1, 'vector-effect': 'non-scaling-stroke' }));
         } else if (on) {
-          ov.appendChild(svgEl('rect', { 'class': 'hl', x: x - .3, y: y - .6, width: w + .6, height: h + 1.2, rx: .6, fill: c, 'fill-opacity': .18, stroke: c, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
+          ov.appendChild(svgEl('rect', { 'class': 'hl', x: x, y: y, width: w, height: h, rx: .4, fill: c, 'fill-opacity': .18, stroke: c, 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
         } else {
           ov.appendChild(svgEl('rect', { 'class': 'hl', x: x, y: y + h - .25, width: w, height: .9, fill: c, 'fill-opacity': vt === 'ref' ? .3 : .7 }));
         }
       }
       if (on && m.at) {
-        var s = rectEdge([x - .3, y - .6, w + .6, h + 1.2], m.at, AR);
+        var s = rectEdge([x, y, w, h], m.at, AR);
         var len = Math.hypot((m.at[0] - s[0]) * plate.clientWidth / 100, (m.at[1] - s[1]) * plate.clientHeight / 100);
         var ln = svgEl('line', { 'class': 'lead on', x1: s[0], y1: s[1], x2: m.at[0], y2: m.at[1], stroke: c, 'vector-effect': 'non-scaling-stroke' });
         ln.style.setProperty('--len', Math.ceil(len) || 1);
@@ -411,7 +412,7 @@
     var v = atlasView(), m = v.marks[i];
     if (!m || !m.at || m.u === R.unit || (mode === 'cover' && !revealed[i])) return;
     var AR = v.w / v.h, g = svgEl('g', { id: 'hov' });
-    var s = rectEdge([m.box[0] - .3, m.box[1] - .6, m.box[2] + .6, m.box[3] + 1.2], m.at, AR);
+    var s = rectEdge(m.box, m.at, AR);
     g.appendChild(svgEl('line', { x1: s[0], y1: s[1], x2: m.at[0], y2: m.at[1], stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', 'vector-effect': 'non-scaling-stroke', fill: 'none' }));
     g.appendChild(svgEl('ellipse', { cx: m.at[0], cy: m.at[1], rx: .7, ry: .7 * AR, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }));
     ov.appendChild(g);

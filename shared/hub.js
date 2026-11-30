@@ -58,7 +58,7 @@
   var JFONT = '700 {px}px Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif';
   // 色系：薄荷 → 青綠 → 藍紫 → 粉，照整串 NTUVM 的位置取色，字母之間接得起來
   var PAL = [[0, [185, 246, 236]], [0.35, [92, 201, 189]], [0.65, [159, 176, 242]], [1, [245, 184, 203]]];
-  var DEEP = [[0, [47, 179, 164]], [0.35, [26, 150, 138]], [0.65, [92, 110, 214]], [1, [214, 112, 150]]];
+  var DEEP = [[0, [10, 170, 150]], [0.35, [0, 128, 122]], [0.65, [62, 72, 214]], [1, [216, 58, 128]]]; // 飽和的深色：邊緣、厚度用（該重的地方要重）
   function palAt(P, t) { t = Math.max(0, Math.min(1, t)); for (var i = 1; i < P.length; i++) if (t <= P[i][0]) { var a = P[i - 1], b = P[i], k = (t - a[0]) / (b[0] - a[0]); return a[1].map(function (v, j) { return Math.round(v + (b[1][j] - v) * k); }); } return P[P.length - 1][1]; }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   function palGrad(ctx, P, a, offsetX, spanW) { var g = ctx.createLinearGradient(-offsetX, 0, spanW - offsetX, 0); P.forEach(function (s) { g.addColorStop(s[0], rgba(s[1], a)); }); return g; }
@@ -78,18 +78,19 @@
     var n = Math.max(8, Math.ceil(Math.hypot(dx, dy) * dpr));
     for (var i = n; i >= 1; i--) d.fillText(text, bx + dx * i / n, by + dy * i / n);
     d.globalCompositeOperation = 'source-atop';
-    var wall = d.createLinearGradient(0, by - px * 0.75, 0, by + dy); wall.addColorStop(0, 'rgba(255,255,255,.35)'); wall.addColorStop(0.55, 'rgba(255,255,255,0)'); wall.addColorStop(1, rgba(palAt(DEEP, (offsetX + tw / 2) / spanW).map(function (v) { return Math.round(v * 0.45); }), 0.55));
+    var wall = d.createLinearGradient(0, by - px * 0.75, 0, by + dy); wall.addColorStop(0, 'rgba(255,255,255,.35)'); wall.addColorStop(0.55, 'rgba(255,255,255,0)'); wall.addColorStop(1, rgba(palAt(DEEP, (offsetX + tw / 2) / spanW).map(function (v) { return Math.round(v * 0.5); }), 0.72));
     d.fillStyle = wall; d.fillRect(0, 0, W, H);
-    var exitL = d.createLinearGradient(0, by - px * 0.15, 0, by + dy); exitL.addColorStop(0, 'rgba(240,255,252,0)'); exitL.addColorStop(1, 'rgba(240,255,252,.55)'); // 光從底部穿出的亮帶
+    var exitL = d.createLinearGradient(0, by + dy * 0.35, 0, by + dy); exitL.addColorStop(0, 'rgba(240,255,252,0)'); exitL.addColorStop(1, 'rgba(240,255,252,.45)'); // 光從底部穿出的亮帶
     d.fillStyle = exitL; d.fillRect(0, 0, W, H);
-    c.globalAlpha = 0.55; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr);
+    d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.8; d.fillText(text, bx, by); d.globalAlpha = 1; // 正面後面挖空：中間透得到背景，厚度只在側面看到
+    c.globalAlpha = 0.82; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr);
     // 3. 正面
     var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
     var o = off.getContext('2d'); o.scale(dpr, dpr); o.font = font; o.lineJoin = 'round';
-    o.globalAlpha = 0.5; o.fillStyle = palGrad(o, PAL, 1, offsetX, spanW); o.fillText(text, bx, by);
+    o.globalAlpha = 0.24; o.fillStyle = palGrad(o, PAL, 1, offsetX, spanW); o.fillText(text, bx, by); // 中間要透（該透的地方要透）
     o.globalAlpha = 1; o.globalCompositeOperation = 'source-atop';
     // 邊緣顏色深、中間透：像玻璃和果凍，光在邊緣多走一段路
-    o.save(); o.lineWidth = px * 0.12; o.strokeStyle = palGrad(o, DEEP, 0.62, offsetX, spanW); o.shadowColor = rgba(mid, 0.7); o.shadowBlur = px * 0.1; o.strokeText(text, bx, by); o.restore();
+    o.save(); o.lineWidth = px * 0.12; o.strokeStyle = palGrad(o, DEEP, 0.95, offsetX, spanW); o.shadowColor = rgba(mid, 0.95); o.shadowBlur = px * 0.1; o.strokeText(text, bx, by); o.restore();
     // 裡面流動的折射光紋：幾條大起伏、斜斜的亮帶（照整串字的座標畫，字母之間接得起來），用這個字母的色系、以濾色疊上去
     var rc = document.createElement('canvas'); rc.width = off.width; rc.height = off.height;
     var r = rc.getContext('2d'); r.scale(dpr, dpr); r.lineCap = 'round';
@@ -106,7 +107,7 @@
     o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.75; o.drawImage(rc, 0, 0, W, H); o.restore();
     o.globalCompositeOperation = 'source-atop';
     // 中間偏左上的一團內部亮光（光從正面進來後散開）
-    var gl0 = o.createRadialGradient(W * 0.36, by - px * 0.42, 0, W * 0.36, by - px * 0.42, px * 0.55); gl0.addColorStop(0, 'rgba(255,255,255,.45)'); gl0.addColorStop(1, 'rgba(255,255,255,0)');
+    var gl0 = o.createRadialGradient(W * 0.36, by - px * 0.42, 0, W * 0.36, by - px * 0.42, px * 0.55); gl0.addColorStop(0, 'rgba(255,255,255,.28)'); gl0.addColorStop(1, 'rgba(255,255,255,0)');
     o.fillStyle = gl0; o.fillRect(0, 0, W, H);
     // 斜面：左上亮邊、右下暗邊（字看起來是鼓起來的）
     o.save(); o.lineWidth = px * 0.03; o.strokeStyle = 'rgba(255,255,255,.85)'; o.shadowColor = 'rgba(255,255,255,.9)'; o.shadowBlur = px * 0.04; o.strokeText(text, bx - px * 0.018, by - px * 0.024); o.restore();
