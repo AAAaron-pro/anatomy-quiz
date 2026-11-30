@@ -27,10 +27,16 @@ jobs:
         with: { ref: main, path: _site }
       - uses: actions/checkout@v4
         with: { ref: hub-v1, path: _site/preview }
-      - name: 預覽版解除單元上鎖、拿掉 git 資料
+      - name: 預覽版解除單元上鎖；正式版不放上鎖單元的資料檔；拿掉 git 資料
         run: |
           f=_site/preview/shared/release.js
-          if [ -f "$f" ]; then sed -i -E 's/(LOCKED[^=]*=[[:space:]]*)\[[^]]*\]/\1[]/' "$f"; grep -n LOCKED "$f"; fi
+          if [ -f "$f" ]; then sed -i -E 's/(var LOCKED = )\[[^]]*\]/\1[]/' "$f"; grep -q "var LOCKED = \[\];" "$f" || { echo "預覽版解鎖失敗"; exit 1; }; fi
+          r=_site/shared/release.js
+          if [ -f "$r" ]; then
+            for m in $(grep -oE "var LOCKED = \[[^]]*\]" "$r" | grep -oE "[a-z]+" | grep -v -e '^var$' -e '^LOCKED$'); do
+              echo "正式版上鎖：$m"; rm -rf "_site/$m/data.js" "_site/$m/images.enc"
+            done
+          fi
           rm -rf _site/.git _site/preview/.git _site/.github _site/preview/.github
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

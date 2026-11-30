@@ -78,6 +78,7 @@ TEMPLATE = """<!doctype html>
 <script src="../runtime/migrate.js"></script>
 <script src="../shared/merge.js"></script>
 <script src="../shared/plan.js"></script>
+<script src="../shared/release.js"></script>
 <script src="../runtime/app.js"></script>
 <script type="module" src="../shared/sync.js"></script>
 </body>
