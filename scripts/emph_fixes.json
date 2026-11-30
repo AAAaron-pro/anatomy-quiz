@@ -388,5 +388,425 @@
     5.74
    ]
   }
+ ],
+ "avian": [
+  {
+   "fig": "a_head_beak",
+   "view": "p07",
+   "op": "add",
+   "u": "upper-beak",
+   "text": "Upper beak",
+   "box": [
+    11.16,
+    60.65,
+    15.79,
+    3.89
+   ]
+  },
+  {
+   "fig": "a_head_beak",
+   "view": "p07",
+   "op": "add",
+   "u": "lower-beak",
+   "text": "Lower beak",
+   "box": [
+    11.13,
+    76.76,
+    15.65,
+    2.96
+   ]
+  },
+  {
+   "fig": "a_mouth",
+   "view": "p10",
+   "op": "add",
+   "u": "nostril",
+   "text": "nostrils",
+   "box": [
+    55.25,
+    25.93,
+    8.26,
+    2.69
+   ]
+  },
+  {
+   "fig": "a_mouth",
+   "view": "p10",
+   "op": "add",
+   "u": "trachea",
+   "text": "trachea",
+   "box": [
+    58.73,
+    29.91,
+    8.47,
+    2.69
+   ]
+  },
+  {
+   "fig": "a_feathers",
+   "view": "p12",
+   "op": "add",
+   "u": "feather",
+   "text": "Feathers",
+   "box": [
+    50.53,
+    21.02,
+    15.6,
+    4.35
+   ]
+  },
+  {
+   "fig": "a_feathers",
+   "view": "p16",
+   "op": "add",
+   "u": "feather",
+   "text": "12 tail feathers",
+   "box": [
+    35.83,
+    91.67,
+    12.52,
+    4.26
+   ]
+  },
+  {
+   "fig": "a_feathers",
+   "view": "p17",
+   "op": "add",
+   "u": "feather",
+   "text": "Feather replacement (moult)",
+   "box": [
+    13.89,
+    22.87,
+    13.77,
+    5.37
+   ]
+  },
+  {
+   "fig": "a_feet",
+   "view": "p18",
+   "op": "add",
+   "u": "scale",
+   "text": "(covered w/ scales)",
+   "box": [
+    27.89,
+    29.91,
+    10.09,
+    4.35
+   ]
+  },
+  {
+   "fig": "a_skin",
+   "view": "p20",
+   "op": "add",
+   "u": "dermis",
+   "text": "thicker underlying dermis",
+   "box": [
+    45.28,
+    35.19,
+    10.07,
+    4.17
+   ]
+  },
+  {
+   "fig": "a_skin",
+   "view": "p20",
+   "op": "add",
+   "u": "uropygial-gland",
+   "text": "Trueglands",
+   "box": [
+    18.7,
+    42.04,
+    9.51,
+    4.26
+   ]
+  },
+  {
+   "fig": "a_skin",
+   "view": "p22",
+   "op": "add",
+   "u": "feather",
+   "text": "feather waterproof",
+   "box": [
+    5.49,
+    66.76,
+    9.95,
+    3.98
+   ]
+  },
+  {
+   "fig": "a_respiration",
+   "view": "p50",
+   "op": "add",
+   "u": "rib-cage",
+   "text": "the rib cage",
+   "box": [
+    42.87,
+    43.89,
+    12.29,
+    4.44
+   ]
+  },
+  {
+   "fig": "a_respiration",
+   "view": "p50",
+   "op": "add",
+   "u": "sternum",
+   "text": "sternum",
+   "box": [
+    63.31,
+    44.26,
+    13.15,
+    3.33
+   ]
+  },
+  {
+   "fig": "a_urinary",
+   "view": "p51",
+   "op": "emph",
+   "u": "lobe",
+   "line": [
+    49.51,
+    48.24,
+    12.85,
+    4.17
+   ],
+   "text": "3 lobes"
+  },
+  {
+   "fig": "a_urinary",
+   "view": "p51",
+   "op": "emph",
+   "u": "pelvic-part-of-ureter",
+   "line": [
+    71.53,
+    63.89,
+    19.17,
+    5.28
+   ],
+   "text": "pelvic part"
+  },
+  {
+   "fig": "a_female",
+   "view": "p60",
+   "op": "add",
+   "u": "sperm-storage-tubule",
+   "text": "Sperm storage in SSTs",
+   "box": [
+    40.67,
+    60.74,
+    11.5,
+    2.22
+   ]
+  },
+  {
+   "fig": "a_heart_arteries",
+   "view": "p61",
+   "op": "add",
+   "u": "ventricle",
+   "text": "(2 atria & 2 ventricles)",
+   "box": [
+    33.87,
+    32.04,
+    14.21,
+    3.98
+   ]
+  },
+  {
+   "fig": "a_heart_arteries",
+   "view": "p62",
+   "op": "add",
+   "u": "descending-aorta",
+   "text": "descending) aorta",
+   "box": [
+    7.92,
+    46.11,
+    18.36,
+    2.87
+   ]
+  },
+  {
+   "fig": "a_immune",
+   "view": "p66",
+   "op": "emph",
+   "u": "thymus",
+   "line": [
+    6.39,
+    28.15,
+    17.71,
+    5.09
+   ],
+   "text": "•Thymus"
+  },
+  {
+   "fig": "a_immune",
+   "view": "p67",
+   "op": "emph",
+   "u": "spleen",
+   "line": [
+    6.39,
+    27.41,
+    15.62,
+    5.19
+   ],
+   "text": "•Spleen"
+  },
+  {
+   "fig": "a_immune",
+   "view": "p67",
+   "op": "emph",
+   "u": "lymph-node",
+   "line": [
+    6.39,
+    61.67,
+    27.64,
+    5.19
+   ],
+   "text": "O Lymph nodes"
+  },
+  {
+   "fig": "a_immune",
+   "view": "p68",
+   "op": "emph",
+   "u": "spleen",
+   "line": [
+    62.92,
+    47.41,
+    35.35,
+    6.39
+   ],
+   "text": "Spleen of Avian"
+  },
+  {
+   "fig": "a_endocrine",
+   "view": "p74",
+   "op": "emph",
+   "u": "thyroid-gland",
+   "line": [
+    9.31,
+    69.63,
+    16.32,
+    2.96
+   ],
+   "text": "T' Thyroid gland"
+  }
+ ],
+ "neuro": [
+  {
+   "fig": "f_white",
+   "view": "p06",
+   "op": "emph",
+   "u": "commissure",
+   "line": [
+    47.71,
+    39.91,
+    12.78,
+    1.39
+   ],
+   "text": "Commissural fibers"
+  },
+  {
+   "fig": "f_cortex",
+   "view": "p13",
+   "op": "emph",
+   "u": "coronal-sulcus",
+   "line": [
+    65.83,
+    12.5,
+    24.79,
+    3.24
+   ],
+   "text": "coronal sulcus"
+  },
+  {
+   "fig": "f_limbic",
+   "view": "p18",
+   "op": "add",
+   "u": "commissure",
+   "text": "commissure",
+   "box": [
+    3.06,
+    96.39,
+    12.36,
+    1.85
+   ]
+  },
+  {
+   "fig": "f_orbit",
+   "view": "p79",
+   "op": "add",
+   "u": "optic-canal",
+   "text": "the optic canal, the orbital fissure, and the rostral ajar foramen",
+   "box": [
+    16.85,
+    69.63,
+    11.37,
+    2.96
+   ]
+  },
+  {
+   "fig": "f_orbit",
+   "view": "p79",
+   "op": "add",
+   "u": "orbital-fissure",
+   "text": "the optic canal, the orbital fissure, and the rostral ajar foramen",
+   "box": [
+    33.03,
+    69.63,
+    14.42,
+    2.96
+   ]
+  },
+  {
+   "fig": "f_orbit",
+   "view": "p79",
+   "op": "add",
+   "u": "ophthalmic-nerve",
+   "text": "Ill), trochlear (CV IV), abducent (CV VI), and ophthalmic nerves (CNVI, the three",
+   "box": [
+    57.41,
+    85.65,
+    18.66,
+    2.96
+   ]
+  },
+  {
+   "fig": "f_eyem",
+   "view": "p82",
+   "op": "emph",
+   "u": "dorsal-oblique",
+   "line": [
+    13.47,
+    65.56,
+    12.43,
+    3.06
+   ],
+   "text": "dorsal o"
+  },
+  {
+   "fig": "f_eyem",
+   "view": "p82",
+   "op": "emph",
+   "u": "trochlear-nerve",
+   "line": [
+    55.42,
+    72.22,
+    26.88,
+    3.33
+   ],
+   "text": "trochlear nerve (CV IV)"
+  },
+  {
+   "fig": "f_eyeball",
+   "view": "p86",
+   "op": "add",
+   "u": "ciliary-body",
+   "text": "眼房液睫狀體上皮分泌至後房",
+   "box": [
+    7.36,
+    14.26,
+    32.92,
+    2.96
+   ]
+  }
  ]
 }

@@ -179,7 +179,15 @@ def apply_emph_fixes(uid: str, d: dict) -> None:
             print(f"[{uid}] 醒目修正：找不到 {fx['fig']}/{fx['view']} 或單元 {fx['u']}，略過")
             continue
         if fx["op"] == "add":
-            if any(m["u"] == fx["u"] and hit(m["box"], fx["box"]) for m in v["marks"]):
+            same = [m for m in v["marks"] if m["u"] == fx["u"] and hit(m["box"], fx["box"])]
+            if same:  # 已經有這個構造的框（只是沒標醒目）：改成醒目就好，不重複補框
+                for m in same:
+                    if "t" not in m:
+                        m["emph"] = "color"
+                fx = dict(fx, op="emph")
+                n["emph"] += 1
+                if d["units"][fx["u"]].get("tier") in ("base", "note"):
+                    d["units"][fx["u"]]["tier"] = "key"
                 continue
             v["marks"].append({"u": fx["u"], "box": fx["box"], "at": None, "emph": "color", "card": None})
             app = {"fig": fx["fig"], "view": fx["view"]}

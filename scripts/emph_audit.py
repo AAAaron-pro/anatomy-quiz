@@ -20,13 +20,15 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+# 禽類、神經講義的標題本身是彩色的（生殖不是）：--titles 時排除標題、只收亮紅；生殖的 emph_fixes 是不加這個參數跑的
+NO_TITLE = BRIGHT = "--titles" in sys.argv
 
 
 def color_mask(rgb: np.ndarray) -> np.ndarray:
     """紅字（含深紅 #C00000）與綠字。HSV：OpenCV 的 H 是 0–179。"""
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
     h, s, v = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
-    red = ((h <= 8) | (h >= 170)) & (s >= 120) & (v >= 90)
+    red = ((h <= 8) | (h >= 170)) & (s >= 120) & (v >= (150 if BRIGHT else 90))  # 神經講義章節標題是暗紅色（V≈140），醒目字是亮紅
     green = (h >= 40) & (h <= 85) & (s >= 110) & (v >= 70)
     return red | green
 
@@ -93,6 +95,8 @@ def audit_view(img: Path, v: dict) -> dict:
     mask = color_mask(rgb)
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     lines = [l for l in text_lines(mask) if text_like(gray, mask, l)]
+    if NO_TITLE:  # 投影片標題（上方 22% 內的大字，字高 ≥ 4.2% 圖高）整行都是彩色，不是醒目標示
+        lines = [l for l in lines if not (l[1] < 0.22 * H and (l[3] - l[1]) >= 0.042 * H)]
     rects = [[m["box"][0] / 100 * W, m["box"][1] / 100 * H, (m["box"][0] + m["box"][2]) / 100 * W, (m["box"][1] + m["box"][3]) / 100 * H] for m in v["marks"]]
     out = {"covered_key": [], "covered_plain": [], "missing": [], "false_key": []}
     hit_marks = set()
@@ -262,7 +266,7 @@ def main() -> None:
                     res[uid][key] = r
                 for k in tot:
                     tot[k] += len(r[k])
-                for x in r["false_key"]:
+                for x in ([] if BRIGHT else r["false_key"]):  # 只收亮紅時，暗紅原有的醒目不算錯
                     m = v["marks"][x["i"]]
                     fixes[uid].append({"fig": fid, "view": v["id"], "op": "unemph", "u": m["u"], "line": m["box"]})
                 if r["missing"] or r["covered_plain"]:  # 有框但沒標醒目的也要讀字：彩色的是不是這個構造的名字（不是編號、物種名、箭頭）
