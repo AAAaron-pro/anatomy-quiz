@@ -121,7 +121,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     ['vine', 58, 20, 11, 1, 'neuro', 'vine'], ['fern', 69, 18, 8, 1, 'neuro', 'sway s2'], ['deer', 60, 15, 11, 1, 'neuro', 'graze'],
     ['bush', 4, 14, 12, 1, 'repro', ''], ['mushroom', 30, 15, 5, 1, 'bone', ''], ['log', 22, 11, 11, 1, 'bone', ''],
     ['oak', -9, -4, 38, 2, 'avian', 'sway big'], ['oak', 74, -6, 34, 2, 'bone', 'sway big s2'],
-    ['dog', 66, 4, 11, 2, 'bone', 'dig'], ['cow', 52, 6, 13, 2, 'repro', 'graze'], ['cow', 45, 6, 8, 2, 'repro', 'graze s2'],
+    ['dog', 71, 4, 11, 2, 'bone', 'dig'], ['cow', 41, 6, 13, 2, 'repro', 'graze'], ['cow', 55, 4, 8, 2, 'repro', 'graze s2'], // 大牛在左、小牛在右：不要蓋到神經的字
     ['flower', 30, 2, 6, 2, 'repro', 'sway s3'], ['flower', 34, 3, 5, 2, 'avian', 'sway'], ['flower', 42, 2, 6, 2, 'muscle', 'sway s2'], ['flower', 47, 1, 5, 2, 'neuro', 'sway s3'],
     ['grass', 0, -2, 14, 2, 'bone', 'sway fast'], ['grass', 22, -3, 12, 2, 'repro', 'sway fast s2'], ['grass', 58, -3, 13, 2, 'avian', 'sway fast'], ['grass', 92, -2, 12, 2, 'neuro', 'sway fast s3'],
     ['fern', 12, 0, 9, 2, 'neuro', 'sway s2'], ['bush', 96, 2, 10, 2, 'muscle', ''],
@@ -135,7 +135,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   ];
   var CLOUD = [[8, 14, 16, 90, 0], [46, 8, 12, 120, -40], [70, 22, 14, 100, -70]];
   var FLY = [['flyer', 74, 5, 22, 0], ['flyer', 80, 3.5, 30, -9], ['flyer', 70, 4, 26, -17]];
-  var BUTTERFLY = [[33, 14, 0], [44, 10, -2.4], [62, 30, -4.1]];
+  var BUTTERFLY = [[33, 14, 0], [44, 10, -2.4], [77, 36, -4.1]]; // 第三隻原本在神經圖示上飛
 
   var root, world, units = {}, onEnter, focused = null, view = 0, bound = false;
   function col(u) { return 'var(--u-' + u + ')'; }
