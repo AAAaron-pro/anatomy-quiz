@@ -1,0 +1,392 @@
+{
+ "repro": [
+  {
+   "fig": "m_tom_spines",
+   "view": "tom_vent_draw_p62",
+   "op": "unemph",
+   "u": "cat-reproductive-tract",
+   "line": [
+    81.7,
+    0,
+    18.3,
+    2.6
+   ]
+  },
+  {
+   "fig": "f_queen_tract",
+   "view": "queen_dors",
+   "op": "unemph",
+   "u": "external-uterine-bifurcation",
+   "line": [
+    5.09,
+    46.22,
+    41.38,
+    7.39
+   ]
+  },
+  {
+   "fig": "m_general_scrotum_testis",
+   "view": "scrotum_coronal_layers",
+   "op": "emph",
+   "u": "visceral-vaginal-tunic",
+   "line": [
+    74.25,
+    51.42,
+    24.94,
+    5.68
+   ],
+   "text": "tunica vaginalis"
+  },
+  {
+   "fig": "m_shared_thermo",
+   "view": "thermo",
+   "op": "add",
+   "u": "cremaster-muscle",
+   "text": "Cremaster muscle",
+   "box": [
+    0.94,
+    2.41,
+    33.31,
+    5.71
+   ]
+  },
+  {
+   "fig": "m_shared_thermo",
+   "view": "thermo",
+   "op": "add",
+   "u": "tunica-dartos",
+   "text": "cooperate w/ tunica dartos",
+   "box": [
+    27.25,
+    11.75,
+    24.62,
+    7.24
+   ]
+  },
+  {
+   "fig": "m_shared_thermo",
+   "view": "thermo",
+   "op": "add",
+   "u": "testis",
+   "text": "testes",
+   "box": [
+    0.79,
+    36.22,
+    10.42,
+    4.83
+   ]
+  },
+  {
+   "fig": "m_shared_thermo",
+   "view": "heat_exchanger_p12",
+   "op": "add",
+   "u": "ductus-deferens",
+   "text": "nerves deferent duct",
+   "box": [
+    38.38,
+    30.45,
+    23.75,
+    4.92
+   ]
+  },
+  {
+   "fig": "m_shared_thermo",
+   "view": "heat_exchanger_p12",
+   "op": "add",
+   "u": "cremaster-muscle",
+   "text": "cremaster muscle (derived from",
+   "box": [
+    10.0,
+    37.99,
+    30.9,
+    5.83
+   ]
+  },
+  {
+   "fig": "m_shared_thermo",
+   "view": "descent_4_stages_p15",
+   "op": "add",
+   "u": "testis",
+   "text": "the Testes",
+   "box": [
+    9.88,
+    22.26,
+    13.65,
+    4.8
+   ]
+  },
+  {
+   "fig": "m_comparative_testes_all",
+   "view": "dims_all_3species",
+   "op": "emph",
+   "u": "testis-of-bull",
+   "line": [
+    55.25,
+    76.79,
+    4.56,
+    3.38
+   ],
+   "text": "bull"
+  },
+  {
+   "fig": "m_comparative_testes_all",
+   "view": "dims_all_3species",
+   "op": "emph",
+   "u": "testis-of-ram",
+   "line": [
+    21.0,
+    78.95,
+    4.81,
+    2.44
+   ],
+   "text": "ram"
+  },
+  {
+   "fig": "m_general_accessory_glands",
+   "view": "deferent_duct_ampulla",
+   "op": "add",
+   "u": "inguinal-canal",
+   "text": "inguinal canal",
+   "box": [
+    19.96,
+    12.29,
+    24.27,
+    6.36
+   ]
+  },
+  {
+   "fig": "m_general_accessory_glands",
+   "view": "vesicular_gland_note",
+   "op": "add",
+   "u": "vesicular-gland",
+   "text": "Vesicular Gland",
+   "box": [
+    16.6,
+    0.99,
+    38.83,
+    6.22
+   ]
+  },
+  {
+   "fig": "m_general_accessory_glands",
+   "view": "vesicular_gland_note",
+   "op": "add",
+   "u": "urethra",
+   "text": "entry of urethra",
+   "box": [
+    19.62,
+    38.41,
+    13.06,
+    5.41
+   ]
+  },
+  {
+   "fig": "m_general_accessory_glands",
+   "view": "vesicular_gland_note",
+   "op": "add",
+   "u": "vesicular-gland",
+   "text": "There is no seminal vesicles in cat and dog",
+   "box": [
+    25.17,
+    94.23,
+    28.15,
+    5.41
+   ]
+  },
+  {
+   "fig": "m_stallion_glands",
+   "view": "torsion_p22",
+   "op": "add",
+   "u": "tail-of-epididymis",
+   "text": "the tail of the epididymis",
+   "box": [
+    50.23,
+    66.41,
+    22.96,
+    4.21
+   ]
+  },
+  {
+   "fig": "m_stallion_glands",
+   "view": "torsion_p22",
+   "op": "add",
+   "u": "tail-of-epididymis",
+   "text": "the tail of the epididymis",
+   "box": [
+    53.92,
+    77.54,
+    22.9,
+    4.0
+   ]
+  },
+  {
+   "fig": "m_stallion_glands",
+   "view": "torsion_p22",
+   "op": "add",
+   "u": "tail-of-epididymis",
+   "text": "the head and tail of the epididymis",
+   "box": [
+    64.56,
+    88.34,
+    22.94,
+    4.0
+   ]
+  },
+  {
+   "fig": "m_boar_divert",
+   "view": "divert",
+   "op": "add",
+   "u": "prepuce",
+   "text": "Prepuce Diverticulum",
+   "box": [
+    1.56,
+    2.81,
+    19.96,
+    7.76
+   ]
+  },
+  {
+   "fig": "m_boar_divert",
+   "view": "boar_dorsal_p49",
+   "op": "add",
+   "u": "vesicular-gland",
+   "text": "Seminal vesicles and Cowper's gland",
+   "box": [
+    5.04,
+    35.27,
+    17.46,
+    3.07
+   ]
+  },
+  {
+   "fig": "m_boar_divert",
+   "view": "boar_dorsal_p49",
+   "op": "add",
+   "u": "bulbourethral-gland",
+   "text": "Seminal vesicles and Cowper's gland",
+   "box": [
+    27.94,
+    35.27,
+    16.38,
+    3.07
+   ]
+  },
+  {
+   "fig": "f_ligaments_comparative",
+   "view": "dorsal_ligaments",
+   "op": "emph",
+   "u": "proper-ligament-of-ovary",
+   "line": [
+    0.94,
+    51.64,
+    13.5,
+    3.65
+   ],
+   "text": "Proper lig"
+  },
+  {
+   "fig": "f_cow_cervix",
+   "view": "opened_caruncles_p44",
+   "op": "add",
+   "u": "cervix-uteri",
+   "text": "Cervix of Cow",
+   "box": [
+    54.0,
+    7.21,
+    17.96,
+    5.5
+   ]
+  },
+  {
+   "fig": "f_cow_tract",
+   "view": "plate_832_p42",
+   "op": "emph",
+   "u": "orifice-of-greater-vestibular-gland",
+   "line": [
+    67.09,
+    78.24,
+    10.92,
+    1.75
+   ],
+   "text": "Orifice of"
+  },
+  {
+   "fig": "f_mare_cervix",
+   "view": "volcano",
+   "op": "add",
+   "u": "vagina",
+   "text": "The cervix protrudes into the vagina",
+   "box": [
+    88.04,
+    88.09,
+    9.23,
+    3.43
+   ]
+  },
+  {
+   "fig": "f_mare_cervix",
+   "view": "volcano",
+   "op": "add",
+   "u": "cervix-uteri",
+   "text": "The cervix protrudes into the vagina",
+   "box": [
+    52.44,
+    88.09,
+    8.33,
+    3.43
+   ]
+  },
+  {
+   "fig": "f_mare_tract",
+   "view": "mare_plate831_p54",
+   "op": "emph",
+   "u": "orifice-of-minor-vestibular-gland",
+   "line": [
+    70.73,
+    77.45,
+    12.86,
+    1.83
+   ],
+   "text": "Orifices of"
+  },
+  {
+   "fig": "f_sow_cervix",
+   "view": "sow_diag",
+   "op": "add",
+   "u": "gartner-s-duct",
+   "text": "Gartners ducts-blind sacs",
+   "box": [
+    61.64,
+    85.32,
+    31.32,
+    1.67
+   ]
+  },
+  {
+   "fig": "f_sow_cervix",
+   "view": "sow_diag",
+   "op": "emph",
+   "u": "orifice-of-minor-vestibular-gland",
+   "line": [
+    65.83,
+    78.59,
+    12.81,
+    1.73
+   ],
+   "text": "Orifices of"
+  },
+  {
+   "fig": "f_sow_cervix",
+   "view": "sow_open",
+   "op": "add",
+   "u": "cervix-uteri",
+   "text": "Cervix of Sow",
+   "box": [
+    64.44,
+    7.05,
+    15.65,
+    5.74
+   ]
+  }
+ ]
+}

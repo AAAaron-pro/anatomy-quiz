@@ -537,6 +537,36 @@
     "u": "female-urethra"
    },
    "why": "母畜圖上的 Urethra 原本連到公畜尿道（內容講射精、乙狀彎曲）：改連新增的母畜尿道（2026-12-01 掃描公母同名誤併）"
+  },
+  {
+   "fig": "f_mare_ovary",
+   "view": "intact_fossa_p14",
+   "u": "corpus-luteum",
+   "box": [
+    64.7,
+    2.4,
+    26.1,
+    5.3
+   ],
+   "set": {
+    "emph": "color"
+   },
+   "why": "紅字在深綠底上，顏色偵測讀不到字；人工確認是醒目標示（2026-12-01 醒目稽核）"
+  },
+  {
+   "fig": "f_mare_ovary",
+   "view": "intact_fossa_p14",
+   "u": "ovulation-fossa",
+   "box": [
+    2.6,
+    41.4,
+    17.1,
+    10.2
+   ],
+   "set": {
+    "emph": "color"
+   },
+   "why": "紅字在深綠底上，顏色偵測讀不到字；人工確認是醒目標示（2026-12-01 醒目稽核）"
   }
  ],
  "drop_units": {

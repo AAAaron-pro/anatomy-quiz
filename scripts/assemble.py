@@ -139,9 +139,11 @@ def apply_mark_fixes(uid: str, d: dict) -> None:
         if not hit:  # 來源資料已經拿掉（例如生殖系統 build_app 的 mark_fixes）就不用再處理，但要讓人看得到
             print(f"[{uid}] 標記修正層：{fx['fig']}/{fx['view']} {fx['u']} 已不在資料裡，略過")
         if fx.get("set"):
-            assert all(k in ("u", "box") for k in fx["set"]) and d["units"].get(fx["set"].get("u", fx["u"])), f"[{uid}] 標記修正層：{fx} 的 set 不合法"
+            assert all(k in ("u", "box", "emph") for k in fx["set"]) and d["units"].get(fx["set"].get("u", fx["u"])), f"[{uid}] 標記修正層：{fx} 的 set 不合法"
             for m in hit:
                 m.update(fx["set"])
+            if fx["set"].get("emph") and hit and d["units"][hit[0]["u"]].get("tier") in ("base", "note"):  # 有醒目標示的單元，單元分級也升為醒目
+                d["units"][hit[0]["u"]]["tier"] = "key"
         else:
             v["marks"] = [m for m in v["marks"] if m not in hit]
         # 單元頁的「出現在」靠 apps：改配或刪除後，這張圖不再有舊單元就拿掉，新單元補上
@@ -162,6 +164,40 @@ def apply_mark_fixes(uid: str, d: dict) -> None:
         for ks in (d.get("legacy") or {}).get("cardUnits", {}).values():
             if k in ks:
                 ks.remove(k)
+
+
+def apply_emph_fixes(uid: str, d: dict) -> None:
+    """scripts/emph_fixes.json（scripts/emph_audit.py --write 產生）：講義紅綠字（醒目標示）補框、把框設成醒目、取消沒有彩色字的醒目。
+    用位置比對（和框重疊就算），不靠框的精確數字；手動在校正模式設過分級（t）的框不動。"""
+    p = ROOT / "scripts" / "emph_fixes.json"
+    fx_all = json.loads(p.read_text(encoding="utf-8")).get(uid, []) if p.exists() else []
+    hit = lambda a, b: min(a[0] + a[2], b[0] + b[2]) > max(a[0], b[0]) and min(a[1] + a[3], b[1] + b[3]) > max(a[1], b[1])
+    n = {"emph": 0, "unemph": 0, "add": 0}
+    for fx in fx_all:
+        v = next((v for v in d["figs"].get(fx["fig"], {}).get("views", []) if v["id"] == fx["view"]), None)
+        if not v or fx["u"] not in d["units"]:
+            print(f"[{uid}] 醒目修正：找不到 {fx['fig']}/{fx['view']} 或單元 {fx['u']}，略過")
+            continue
+        if fx["op"] == "add":
+            if any(m["u"] == fx["u"] and hit(m["box"], fx["box"]) for m in v["marks"]):
+                continue
+            v["marks"].append({"u": fx["u"], "box": fx["box"], "at": None, "emph": "color", "card": None})
+            app = {"fig": fx["fig"], "view": fx["view"]}
+            apps = d["units"][fx["u"]].setdefault("apps", [])
+            if app not in apps:
+                apps.append(app)
+            n["add"] += 1
+            if d["units"][fx["u"]].get("tier") in ("base", "note"):  # 單元在講義上有醒目標示，單元頁的分級、篩選、複習排序也跟著升為醒目
+                d["units"][fx["u"]]["tier"] = "key"
+            continue
+        for m in v["marks"]:
+            if m["u"] == fx["u"] and hit(m["box"], fx["line"]) and "t" not in m:
+                m["emph"] = "color" if fx["op"] == "emph" else None
+                n[fx["op"]] += 1
+                if fx["op"] == "emph" and d["units"][fx["u"]].get("tier") in ("base", "note"):
+                    d["units"][fx["u"]]["tier"] = "key"
+    if fx_all:
+        print(f"[{uid}] 醒目修正：", n)
 
 
 def study_total(d: dict) -> int:
@@ -332,6 +368,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
         d["units"][k] = u
     apply_fixes(uid, d)
     apply_mark_fixes(uid, d)
+    apply_emph_fixes(uid, d)
     apply_en(uid, d)
     apply_en_content(uid, d)
     apply_tree_intro(uid, d)
