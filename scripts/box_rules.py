@@ -1,7 +1,7 @@
 """標籤框規則：從管理員校正紀錄歸納（2026-11-30，生殖 6 張圖、74 個框，說明與證據見 scripts/BOX_RULES.md）。
 
 兩種用法：
-  1. assemble.py 組裝時呼叫 tidy(d, src)：自動套用 R1 字被切到才補邊、R2 併重複框（生殖、禽類、神經；骨骼的框來自舊版像素遮罩，不套）。
+  1. assemble.py 組裝時呼叫 tidy(d, src)：自動套用 R1 框包住整個字並留 0.15 字高空白、R2 併重複框（生殖、禽類、神經；骨骼的框來自舊版像素遮罩，不套）。
   2. python scripts/box_rules.py [--only repro,avian,neuro]
      產出「待使用者確認」的建議，不改任何資料：
        scripts/box_suggestions.json  每項是 mark_fixes.json 的格式（box＝組裝前的框），確認後搬進 mark_fixes.json 就會生效
@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SNAP = (1.5, 0.6, 1.5, 0.6)  # 左、上、右、下最多長幾個行高：使用者改過的框，左右最多長約 1.3 行高、上下（不含多行）約 0.7
 DUP_DY, DUP_DX = 0.8, 0.5  # 同單元兩框：中心上下差 < 0.8 行高、左右重疊 > 較窄框的一半 → 同一個標籤被讀了兩次
+MARGIN = 0.15  # 字和框邊的距離（× 字高）
 TIDY_UNITS = ("repro", "avian", "neuro")
 
 
@@ -98,10 +99,17 @@ def pad(v, img) -> int:
             while x1 + 1 <= lim[2] and col(img[y0:y1, x1]): x1 += 1
             while y0 - 1 >= lim[1] and row(img[y0 - 1, x0:x1]): y0 -= 1
             while y1 + 1 <= lim[3] and row(img[y1, x0:x1]): y1 += 1
-        if (x0, y0, x1, y1) == (X0, Y0, X1, Y1):
+        # 字四周留 0.15 字高的空白（使用者手框的骨骼約 0.1–0.3、生殖校正約 0.13–0.3）；原本就比這寬的框不縮，碰到鄰框一樣停在中間
+        on_g = on(img[y0:y1, x0:x1])
+        if not on_g.any():
             continue
-        m = 0.15 * lh  # 長過的邊留一點空白（使用者改過的框四周都留了空白；0.25 行高會壓到上下行）
-        nb = [max(lim[0], x0 - m * (x0 < X0)), max(lim[1], y0 - m * (y0 < Y0)), min(lim[2], x1 + m * (x1 > X1)), min(lim[3], y1 + m * (y1 > Y1))]
+        ys, xs = np.nonzero(on_g.any(axis=1))[0], np.nonzero(on_g.any(axis=0))[0]
+        ix0, iy0, ix1, iy1 = x0 + xs[0], y0 + ys[0], x0 + xs[-1] + 1, y0 + ys[-1] + 1
+        m = MARGIN * min(iy1 - iy0, lh)
+        nb = [max(lim[0], min(X0, ix0 - m)), max(lim[1], min(Y0, iy0 - m)), min(lim[2], max(X1, ix1 + m)), min(lim[3], max(Y1, iy1 + m))]
+        nb = [min(nb[0], X0), min(nb[1], Y0), max(nb[2], X1), max(nb[3], Y1)]  # 不比原框小
+        if nb == [X0, Y0, X1, Y1]:
+            continue
         v["marks"][i]["box"] = _box([nb[0] / sx, nb[1] / sy, nb[2] / sx, nb[3] / sy], v)
         n += 1
     return n
