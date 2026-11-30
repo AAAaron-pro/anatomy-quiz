@@ -72,18 +72,31 @@
     kc.globalCompositeOperation = 'destination-in'; kc.shadowColor = 'transparent'; kc.drawImage(mask, 0, 0);
     target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.drawImage(k, 0, 0); target.restore();
   }
-  // 折射光紋：幾條大起伏、自然斜過的亮帶（照整串字的座標畫，字母之間接得起來）
-  function ribbons(r, W, bx, by, px, tw, offsetX, spanW, y0s) {
-    y0s.forEach(function (y0, k) {
-      var amp = px * (0.07 + 0.025 * (k % 2)), wl = px * (0.5 + 0.12 * k), ph = k * 2.1 + y0 / px, pts = [];
-      for (var x = -6; x <= W + 6; x += 3) { var sx = x - bx + offsetX; pts.push([x, y0 + amp * Math.sin(sx / wl + ph) + amp * 0.9 * Math.sin(sx / (wl * 2.7) + ph * 1.3)]); }
-      var lc = palAt(PAL, (offsetX + tw * (0.3 + 0.15 * k)) / spanW).map(function (v) { return Math.min(255, v + 45); });
-      [[px * 0.12, rgba(lc, 0.35), px * 0.12], [px * 0.016, 'rgba(255,255,255,.85)', px * 0.04]].forEach(function (st) { // 外面一圈柔光＋中間一條細亮線
-        r.beginPath(); pts.forEach(function (q, n) { if (n) r.lineTo(q[0], q[1]); else r.moveTo(q[0], q[1]); });
-        r.lineWidth = st[0]; r.strokeStyle = st[1]; r.shadowColor = st[1]; r.shadowBlur = st[2]; r.stroke();
-      });
+  // 折射：像水底光紋的斜向交錯光網（兩組不同斜率、粗細不一、帶一點起伏）＋一道斜過的彩虹光帶＋幾團強亮光。
+  // 全部照整串 NTUVM 的座標畫，字母之間接得起來；呼叫端再用字形遮罩裁掉外面
+  function caustics(r, W, H, bx, by, px, tw, offsetX, spanW, top, bottom, seed) {
+    var R = (function (q) { return function () { q = q * 16807 % 2147483647; return (q - 1) / 2147483646; }; })(seed);
+    var s0 = offsetX - bx, s1 = s0 + W; // 這張圖在整串座標裡的範圍
+    [[0.75, px * 0.62, 0], [-1.05, px * 0.8, 1.7]].forEach(function (fam) {
+      var m = fam[0], gap = fam[1];
+      for (var jj = Math.floor((s0 - H / Math.abs(m)) / gap) - 1; jj * gap < s1 + H / Math.abs(m) + gap; jj++) {
+        // 大起伏＋小抖動，像水底光紋，不要像格子
+        var c0 = jj * gap, w = px * (0.008 + 0.022 * Math.abs(Math.sin(jj * 1.7 + fam[2]))), pts = [];
+        for (var x = -6; x <= W + 6; x += 3) { var sx = x + s0, y = by - px * 0.35 + m * (sx - c0) + px * 0.13 * Math.sin(sx / (px * 0.3) + jj * 1.3 + fam[2]) + px * 0.06 * Math.sin(sx / (px * 0.11) + jj); if (y > top - px * 0.1 && y < bottom + px * 0.1) pts.push([x, y]); else if (pts.length) break; }
+        if (pts.length < 2) continue;
+        [[w * 5, 'rgba(210,255,250,.22)', px * 0.06], [w, 'rgba(255,255,255,.95)', px * 0.03]].forEach(function (st) {
+          r.beginPath(); pts.forEach(function (q, n) { if (n) r.lineTo(q[0], q[1]); else r.moveTo(q[0], q[1]); });
+          r.lineWidth = st[0]; r.strokeStyle = st[1]; r.shadowColor = st[1]; r.shadowBlur = st[2]; r.stroke();
+        });
+      }
     });
     r.shadowBlur = 0;
+    // 彩虹光帶：斜斜一道，像光被果凍分開
+    var g = r.createLinearGradient(-s0 + spanW * 0.15, top, -s0 + spanW * 0.15 + px * 1.1, bottom + px * 0.6);
+    [[0, 'rgba(255,255,255,0)'], [0.36, 'rgba(110,255,240,.0)'], [0.42, 'rgba(110,255,240,.55)'], [0.5, 'rgba(255,240,120,.55)'], [0.58, 'rgba(255,120,220,.55)'], [0.64, 'rgba(255,120,220,0)'], [1, 'rgba(255,255,255,0)']].forEach(function (st) { g.addColorStop(st[0], st[1]); });
+    r.fillStyle = g; r.fillRect(0, 0, W, H);
+    // 幾團強亮光
+    for (var k = 0; k < 2; k++) { var ex = bx + R() * tw, ey = top + (bottom - top) * (0.2 + R() * 0.6), er = px * (0.12 + R() * 0.1), eg = r.createRadialGradient(ex, ey, 0, ex, ey, er); eg.addColorStop(0, 'rgba(255,255,255,.9)'); eg.addColorStop(0.35, rgba(palAt(PAL, (offsetX + ex - bx) / spanW).map(function (v) { return Math.min(255, v + 60); }), 0.6)); eg.addColorStop(1, 'rgba(255,255,255,0)'); r.fillStyle = eg; r.fillRect(ex - er, ey - er, er * 2, er * 2); }
   }
   function drawJelly(cv, text, px, offsetX, spanW) {
     var dpr = Math.min(2, window.devicePixelRatio || 1), font = JFONT.replace('{px}', px);
@@ -101,8 +114,8 @@
     for (var i = n; i >= 1; i--) d.fillText(text, bx + dx * i / n, by + dy * i / n);
     var dm = document.createElement('canvas'); dm.width = dc.width; dm.height = dc.height; dm.getContext('2d').drawImage(dc, 0, 0); // 厚度的形狀（遮罩）
     // 側面也要透：整體先淡到四成，再用內緣光把外緣補成飽和的深色
-    d.globalCompositeOperation = 'destination-out'; d.fillStyle = 'rgba(0,0,0,.6)'; d.fillRect(0, 0, W, H); d.globalCompositeOperation = 'source-over';
-    innerRim(d, dm, rgba(mid, 1), px * 0.09 * dpr);
+    d.globalCompositeOperation = 'destination-out'; d.fillStyle = 'rgba(0,0,0,.5)'; d.fillRect(0, 0, W, H); d.globalCompositeOperation = 'source-over';
+    innerRim(d, dm, rgba(mid, 1), px * 0.13 * dpr); innerRim(d, dm, rgba(mid.map(function (v) { return Math.round(v * 0.7); }), 0.9), px * 0.05 * dpr); // 外緣兩層：寬的飽和色＋窄的深色，分量感比較重
     d.globalCompositeOperation = 'source-atop';
     var wall = d.createLinearGradient(0, by - px * 0.75, 0, by + dy); wall.addColorStop(0, 'rgba(255,255,255,.35)'); wall.addColorStop(0.55, 'rgba(255,255,255,0)'); wall.addColorStop(1, rgba(palAt(DEEP, (offsetX + tw / 2) / spanW).map(function (v) { return Math.round(v * 0.5); }), 0.72));
     d.fillStyle = wall; d.fillRect(0, 0, W, H);
@@ -111,11 +124,11 @@
     // 側面的折射光紋與底部光穿出來的亮點（只留在厚度裡、以濾色疊上）
     var sc = document.createElement('canvas'); sc.width = dc.width; sc.height = dc.height;
     var sx2 = sc.getContext('2d'); sx2.scale(dpr, dpr); sx2.lineCap = 'round';
-    ribbons(sx2, W, bx, by, px, tw, offsetX + px * 0.3, spanW, [by + dy * 0.2, by - px * 0.4]);
+    caustics(sx2, W, H, bx + dx, by + dy, px, tw, offsetX, spanW, by - px * 0.72 + dy * 0.3, by + dy, Math.round(offsetX) + 29);
     var R = (function (seed) { return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; })(Math.round(offsetX) + 11);
     for (i = 0; i < 9; i++) { var ex = bx + dx + R() * tw, ey = by + dy * (0.7 + R() * 0.3), er = px * (0.03 + R() * 0.05), eg = sx2.createRadialGradient(ex, ey, 0, ex, ey, er * 2.2); eg.addColorStop(0, 'rgba(255,255,255,.95)'); eg.addColorStop(0.4, rgba(palAt(PAL, (offsetX + ex - bx) / spanW), 0.7)); eg.addColorStop(1, 'rgba(255,255,255,0)'); sx2.fillStyle = eg; sx2.fillRect(ex - er * 3, ey - er * 3, er * 6, er * 6); }
     sx2.setTransform(1, 0, 0, 1, 0, 0); sx2.globalCompositeOperation = 'destination-in'; sx2.drawImage(dm, 0, 0);
-    d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'screen'; d.globalAlpha = 0.6; d.drawImage(sc, 0, 0); d.restore();
+    d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'screen'; d.globalAlpha = 0.85; d.drawImage(sc, 0, 0); d.restore();
     d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.8; d.fillText(text, bx, by); d.globalAlpha = 1; // 正面後面挖空：中間透得到背景，厚度只在側面看到
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr);
     // 3. 正面
@@ -124,13 +137,13 @@
     o.globalAlpha = 0.24; o.fillStyle = palGrad(o, PAL, 1, offsetX, spanW); o.fillText(text, bx, by); // 中間要透（該透的地方要透）
     o.globalAlpha = 1; o.globalCompositeOperation = 'source-atop';
     // 邊緣顏色深、中間透：像玻璃和果凍，光在邊緣多走一段路
-    o.save(); o.lineWidth = px * 0.12; o.strokeStyle = palGrad(o, DEEP, 0.95, offsetX, spanW); o.shadowColor = rgba(mid, 0.95); o.shadowBlur = px * 0.1; o.strokeText(text, bx, by); o.restore();
+    o.save(); o.lineWidth = px * 0.15; o.strokeStyle = palGrad(o, DEEP, 1, offsetX, spanW); o.shadowColor = rgba(mid, 1); o.shadowBlur = px * 0.12; o.strokeText(text, bx, by); o.lineWidth = px * 0.05; o.strokeStyle = rgba(mid.map(function (v) { return Math.round(v * 0.75); }), 0.9); o.shadowBlur = 0; o.strokeText(text, bx, by); o.restore(); // 邊緣不透明、分量重
     // 裡面流動的折射光紋：幾條大起伏、斜斜的亮帶（照整串字的座標畫，字母之間接得起來），用這個字母的色系、以濾色疊上去
     var rc = document.createElement('canvas'); rc.width = off.width; rc.height = off.height;
     var r = rc.getContext('2d'); r.scale(dpr, dpr); r.lineCap = 'round';
-    ribbons(r, W, bx, by, px, tw, offsetX, spanW, [0, 1, 2, 3].map(function (k) { return by - px * (0.12 + 0.19 * k); }));
+    caustics(r, W, H, bx, by, px, tw, offsetX, spanW, by - px * 0.74, by + px * 0.02, Math.round(offsetX) + 5);
     r.globalCompositeOperation = 'destination-in'; r.shadowBlur = 0; r.fillStyle = '#000'; r.font = font; r.fillText(text, bx, by); // 只留字裡面的部分
-    o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.6; o.drawImage(rc, 0, 0, W, H); o.restore();
+    o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.9; o.drawImage(rc, 0, 0, W, H); o.restore();
     o.globalCompositeOperation = 'source-atop';
     // 中間偏左上的一團內部亮光（光從正面進來後散開）
     var gl0 = o.createRadialGradient(W * 0.36, by - px * 0.42, 0, W * 0.36, by - px * 0.42, px * 0.55); gl0.addColorStop(0, 'rgba(255,255,255,.28)'); gl0.addColorStop(1, 'rgba(255,255,255,0)');
