@@ -202,7 +202,7 @@ await p.close();
 // 每個單元頁
 // 上鎖單元（shared/release.js）：模擬正式版，所有進入路徑都要擋下；沒鎖的骨骼照常進得去
 {
-  const LOCKED = ['muscle', 'avian', 'neuro', 'repro'];
+  const LOCKED = (fs.readFileSync(path.join(ROOT, 'shared', 'release.js'), 'utf8').match(/var LOCKED = \[([^\]]*)\]/)[1].match(/[a-z0-9_-]+/g)); // 跟著 release.js 走
   const lockPage = async (w, h, touch) => { const p = await page(w, h, touch); await p.send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.HUB_FORCE_LOCK = true;' }); return p; };
   const p = await lockPage(1440, 900, false);
   const mouse = (x, y) => p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
@@ -212,7 +212,7 @@ await p.close();
     const s = await ev(p, (L) => L.map((id) => { const sp = document.querySelector('[data-spot="' + id + '"]'); return sp ? [id, sp.classList.contains('locked'), !!sp.querySelector('.chain'), !sp.querySelector('.ff')] : [id, 'none']; }), LOCKED);
     assert(s.every((x) => x[1] === true && x[2] && x[3]), '上鎖樣式不對：' + JSON.stringify(s));
     assert(!(await ev(p, () => document.querySelector('[data-spot="bone"]').classList.contains('locked'))), '骨骼不該上鎖');
-    for (const id of ['avian', 'repro']) {
+    for (const id of ['avian', 'neuro'].filter((x) => LOCKED.includes(x))) {
       let c = await center('[data-spot="' + id + '"]'); await mouse(c[0] - 20, c[1]); await sleep(150); await mouse(c[0], c[1]); await sleep(900);
       const beam = await ev(p, (i) => getComputedStyle(document.querySelector('[data-spot="' + i + '"] .beam')).display, id);
       assert(beam === 'none', id + ' 靠近還在打光');
@@ -225,7 +225,7 @@ await p.close();
     await ev(p, () => document.querySelector('[data-spot="neuro"] .hide-btn').focus()); await p.pressKey('Enter'); await sleep(500); await p.pressKey('Enter'); await sleep(900);
     assert(await ev(p, () => location.pathname) === '/', '鍵盤 Enter 進去了');
     assert(await ev(p, () => document.activeElement.classList.contains('hide-btn') || !document.activeElement.closest('.ico')), '焦點跑到上鎖圖示上');
-    await ev(p, () => { document.querySelector('#forest .f-menu-btn').click(); document.querySelector('#forest [data-find="repro"]').click(); }); await sleep(2200);
+    await ev(p, () => { document.querySelector('#forest .f-menu-btn').click(); document.querySelector('#forest [data-find="avian"]').click(); }); await sleep(2200);
     assert(!(await ev(p, () => document.getElementById('forest').classList.contains('focused'))), '選單點上鎖單元還是聚焦了');
     assert(await ev(p, () => location.pathname) === '/', '選單進去了');
     const chips = await ev(p, (L) => [...document.querySelectorAll('[data-go]')].map((b) => b.dataset.go).filter((id) => L.includes(id)), LOCKED);
@@ -244,7 +244,7 @@ await p.close();
     assert(s.href === '/' && !s.f, '平板進去或聚焦了：' + JSON.stringify(s));
   });
   await t.close();
-  for (const id of ['avian', 'neuro', 'repro']) {
+  for (const id of LOCKED.filter((x) => x !== 'muscle')) {
     const q = await lockPage(1440, 900, false);
     await check(`[鎖定] 直接開 /${id}/ 與 /${id}/#atlas、#quiz：只顯示校正中，沒有內容`, async () => {
       for (const hash of ['', '#atlas', '#quiz', '#unit/x']) {
@@ -263,6 +263,40 @@ await p.close();
     assert(await ev(ok, () => !document.querySelector('[data-testid="locked-page"]') && !!document.querySelector('.plate')), '骨骼被擋了');
   });
   await ok.close();
+}
+
+// 前景（band 較大）的道具、動物不能蓋住後排單元的字和圖示（使用者回報：牛擋住神經的字）。動物會動，取 4 個時間點
+for (const [label, w, h] of [['desktop', 1440, 900], ['laptop', 1280, 720], ['ipad-portrait', 820, 1180], ['ipad-landscape', 1180, 820]]) {
+  const p = await page(w, h, false);
+  await check(`[${label}] 森林：前景的動物和植物不蓋住單元的字與圖示`, async () => {
+    await p.goto(srv.baseUrl + '/?at=2026-11-30T23:00:00%2B08:00'); await sleep(800);
+    await ev(p, () => scrollTo(0, innerHeight)); await sleep(2200);
+    await ev(p, () => ['bone', 'repro', 'avian', 'neuro', 'muscle'].forEach((id) => HubForest.open(id, true))); await sleep(1500);
+    const bad = new Set();
+    for (let t = 0; t < 4; t++) {
+      (await ev(p, () => {
+        const out = [], box = (e) => e.getBoundingClientRect();
+        for (const sp of document.querySelectorAll('#forest .spot')) {
+          const band = +sp.closest('.band').dataset.band;
+          for (const part of [sp.querySelector('.ico-cap b'), sp.querySelector('.ico-cap i'), sp.querySelector('.ico')]) {
+            const a = box(part);
+            for (const b of document.querySelectorAll('#forest .band')) {
+              if (+b.dataset.band <= band) continue;
+              for (const el of b.querySelectorAll('.prop,.runner,.bfly,.flyby')) {
+                const c = box(el.querySelector('svg') || el); // 線稿四周有留白：方框左右縮 15%、上縮 25%、下縮 10%
+                const ix = Math.min(a.right, c.right - c.width * .15) - Math.max(a.left, c.left + c.width * .15), iy = Math.min(a.bottom, c.bottom - c.height * .1) - Math.max(a.top, c.top + c.height * .25);
+                if (ix > 4 && iy > 4) out.push(sp.dataset.spot + ' ← ' + el.className.replace(/\s+/g, ' '));
+              }
+            }
+          }
+        }
+        return out;
+      })).forEach((x) => bad.add(x));
+      await sleep(2000);
+    }
+    assert(!bad.size, [...bad].join('; '));
+  });
+  await p.close();
 }
 
 // 圖譜頁鍵盤：J/K 換目錄、←/→ 換頁（到底接下一個目錄）、↑/↓ 換單元；輸入框裡不觸發
