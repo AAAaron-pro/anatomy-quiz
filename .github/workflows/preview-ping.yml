@@ -1,0 +1,10 @@
+# hub-v1 有新推送時通知 pages.yml 重新部署（包含 /preview/）。本身不部署。
+name: preview-ping
+on:
+  push:
+    branches: [hub-v1]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hub-v1 更新 ${{ github.sha }}，交給 pages.yml 部署"
