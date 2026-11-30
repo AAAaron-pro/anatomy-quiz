@@ -364,6 +364,11 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   .mtabs .badge{position:absolute;top:4px;left:calc(50% + 6px)}
   .work-foot{bottom:var(--tabh)}
   .inspector{bottom:var(--tabh);height:min(50dvh,calc(100dvh - var(--tabh) - 60px));transform:translateY(calc(100% + var(--tabh) + 12px))}
+  /* 底部面板整塊捲動：分頁列黏在頂端，說明內容佔主要空間，關聯排在最後（往下滑才看到） */
+  .inspector{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .inspector .pane{overflow:visible}
+  .inspector .tabs{position:sticky;top:0;z-index:2;background:var(--panel)}
+  .inspector .rels{padding-bottom:16px}
   .toast{bottom:calc(var(--tabh) + 12px)}
   .work,.page{grid-template-columns:minmax(0,1fr)}
   .work-head{padding:10px 12px;gap:8px}
