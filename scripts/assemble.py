@@ -178,6 +178,8 @@ def apply_en(uid: str, d: dict) -> None:
     def put(obj, field, pair, key, en_field="en"):
         if pair and obj.get(field) == pair[0]:
             obj[en_field] = pair[1]
+            if len(pair) > 2:  # 第三個值＝查證後改正的中文（例如禽類 p.9「鴻溝」→「後鼻孔裂」），連中文一起換
+                obj[field] = pair[2]
         else:
             stale.append(key)
     for sx in d["tree"]:
