@@ -60,25 +60,29 @@
   function drawJelly(cv, text, px, offsetX, spanW) {
     var dpr = Math.min(2, window.devicePixelRatio || 1), font = JFONT.replace('{px}', px);
     var m = document.createElement('canvas').getContext('2d'); m.font = font;
-    var tw = m.measureText(text).width, depth = px * 0.17, dx = depth * 0.16, dy = depth * 0.6;
+    var tw = m.measureText(text).width, depth = px * 0.24, dx = depth * 0.16, dy = depth * 0.6; // 厚一點＝更立體
     var W = Math.ceil(tw + px * 0.16 + dx), H = Math.ceil(px * 1.02 + dy + px * 0.22), bx = px * 0.08, by = px * 0.84;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     var c = cv.getContext('2d'); c.scale(dpr, dpr); c.font = font;
     var sh = c.createRadialGradient(W / 2, H - px * 0.1, 0, W / 2, H - px * 0.1, W / 2);
     sh.addColorStop(0, 'rgba(10,90,85,.28)'); sh.addColorStop(1, 'rgba(10,90,85,0)');
     c.save(); c.scale(1, 0.12); c.fillStyle = sh; c.fillRect(0, (H - px * 0.22) / 0.12, W, px * 0.4 / 0.12); c.restore();
-    var body = c.createLinearGradient(0, 0, 0, H);
-    body.addColorStop(0, '#5fd3c7'); body.addColorStop(0.55, '#1d9488'); body.addColorStop(1, '#0b4f4a');
+    var body = c.createLinearGradient(-offsetX, 0, spanW - offsetX, 0); // 厚度也照整串的顏色走（薄荷→藍紫→粉），透光時顏色不會只剩綠
+    body.addColorStop(0, '#5fd8c8'); body.addColorStop(0.35, '#22a596'); body.addColorStop(0.65, '#6e85d8'); body.addColorStop(1, '#d987a6');
     c.fillStyle = body;
-    for (var i = 40; i >= 1; i--) { var t = i / 40; c.globalAlpha = 0.025 + 0.045 * (1 - t); c.fillText(text, bx + dx * t, by + dy * t); } // 厚度淡一點：透得到後面
+    for (var i = 48; i >= 1; i--) { var t = i / 48; c.globalAlpha = 0.018 + 0.034 * (1 - t); c.fillText(text, bx + dx * t, by + dy * t); } // 厚度很淡：透得到後面
+    // 光從正面穿過果凍、在厚度的底部聚成亮帶
+    c.save(); c.globalCompositeOperation = 'source-atop'; c.globalAlpha = 1;
+    var tl = c.createLinearGradient(0, by - px * 0.3, 0, by + dy); tl.addColorStop(0, 'rgba(210,255,246,0)'); tl.addColorStop(1, 'rgba(210,255,246,.45)');
+    c.fillStyle = tl; c.fillRect(0, 0, W, H); c.restore();
     var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
     var o = off.getContext('2d'); o.scale(dpr, dpr); o.font = font;
     var face = o.createLinearGradient(-offsetX, 0, spanW - offsetX, 0);
     face.addColorStop(0, '#b9f6ec'); face.addColorStop(0.35, '#5cc9bd'); face.addColorStop(0.65, '#9fb0f2'); face.addColorStop(1, '#f5b8cb');
-    o.globalAlpha = 0.52; o.fillStyle = face; o.fillText(text, bx, by); // 表面半透明
+    o.globalAlpha = 0.5; o.fillStyle = face; o.fillText(text, bx, by); // 表面半透明
     o.globalAlpha = 1; o.globalCompositeOperation = 'source-atop';
     // 果凍的內緣亮邊：沿字的邊緣往內透光
-    o.save(); o.lineJoin = 'round'; o.shadowColor = 'rgba(255,255,255,.7)'; o.shadowBlur = px * 0.09; o.lineWidth = px * 0.05; o.strokeStyle = 'rgba(255,255,255,.4)'; o.strokeText(text, bx, by); o.restore();
+    o.save(); o.lineJoin = 'round'; o.shadowColor = 'rgba(255,255,255,.85)'; o.shadowBlur = px * 0.12; o.lineWidth = px * 0.06; o.strokeStyle = 'rgba(255,255,255,.5)'; o.strokeText(text, bx, by); o.restore();
     var shade = o.createLinearGradient(0, by - px * 0.72, 0, by);
     shade.addColorStop(0, 'rgba(255,255,255,.75)'); shade.addColorStop(0.28, 'rgba(255,255,255,.12)'); shade.addColorStop(0.7, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(6,70,66,.28)');
     o.fillStyle = shade; o.fillRect(0, 0, W, H);
@@ -87,7 +91,7 @@
     o.fillStyle = spec; o.fillRect(0, 0, W, H);
     // 光穿過果凍在底部聚成的亮帶（焦散），和一道銳利的小高光
     var cau = o.createRadialGradient(W * 0.62, by - px * 0.1, 0, W * 0.62, by - px * 0.1, px * 0.55);
-    cau.addColorStop(0, 'rgba(225,255,248,.55)'); cau.addColorStop(1, 'rgba(225,255,248,0)');
+    cau.addColorStop(0, 'rgba(225,255,248,.75)'); cau.addColorStop(1, 'rgba(225,255,248,0)');
     o.fillStyle = cau; o.fillRect(0, 0, W, H);
     o.save(); o.translate(W * 0.2, by - px * 0.6); o.rotate(-0.35); o.scale(1, 0.28);
     var gl = o.createRadialGradient(0, 0, 0, 0, 0, px * 0.16); gl.addColorStop(0, 'rgba(255,255,255,.95)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
@@ -103,17 +107,16 @@
     heroDrawn = true;
     var W = innerWidth, H = innerHeight, narrow = W < 900, gap = narrow ? 0 : W * 0.06;
     var m = document.createElement('canvas').getContext('2d'); m.font = JFONT.replace('{px}', 100);
-    var wN = m.measureText('NTU').width / 100, wV = m.measureText('VM').width / 100;
+    var wd = ['NTU', 'VM'].map(function (w) { return m.measureText(w).width / 100; }), wN = wd[0], wV = wd[1];
     var px = narrow ? Math.min(W * 0.7 / wN, H * 0.25) : Math.min((W * 0.76 - gap) / (wN + wV), H * 0.5); // 使用者：小一點
-    var a = drawJelly(hero[0].cv, 'NTU', px, 0, (wN + wV) * px + gap), b = drawJelly(hero[1].cv, 'VM', px, wN * px + gap, (wN + wV) * px + gap);
-    // 字形中心比 canvas 中心高約 0.18 字高；把字放在第一頁上方空間的正中間（下面是按鈕區）
-    var lift = 0.18 * px / H;
-    if (narrow) { hero[0].o.nx = 0; hero[0].o.ny = -0.155 + lift; hero[1].o.nx = 0; hero[1].o.ny = -0.155 + lift + px * 1.0 / H; }
-    else {
-      var total = a.w + b.w + gap - px * 0.16;
-      hero[0].o.fx = (-total / 2 + a.w / 2) / W; hero[1].o.fx = (total / 2 - b.w / 2) / W;
-      hero[0].o.fy = hero[1].o.fy = -0.08 + lift;
-    }
+    var spanW = (wN + wV) * px + gap, bx = px * 0.08, lift = 0.18 * px / H; // 字形中心比 canvas 中心高約 0.18 字高
+    // 每個字母一張 canvas（被點到時才能各自彈開）；表面漸層照整串 NTUVM 的位置接起來
+    hero.forEach(function (h) {
+      var pre = m.measureText(h.word.slice(0, h.k)).width / 100 * px, gx = (h.wi ? wN * px + gap : 0) + pre;
+      var r = drawJelly(h.cv, h.t, px, gx, spanW);
+      if (narrow) { h.o.nx = (-wd[h.wi] * px / 2 + pre - bx + r.w / 2) / W; h.o.ny = -0.155 + lift + (h.wi ? px / H : 0); }
+      else { h.o.fx = (-spanW / 2 + gx - bx + r.w / 2) / W; h.o.fy = -0.08 + lift; }
+    });
     dirty = true;
   }
 
@@ -128,9 +131,14 @@
     var started = lastU && lastU.sum.last;
 
     layers.push({ name: '首頁', tint: '#0a6a6a' });
-    hero = ['NTU', 'VM'].map(function (t, i) {
-      var o = add(0, '<div class="wob' + (i ? ' b' : '') + '"><canvas role="img" aria-label="' + t + '"></canvas></div>', 'jwrap', 0, 0, 0, 0, 0, { far: true });
-      o.jelly = true; o.noRef = true; return { o: o, cv: o.el.querySelector('canvas') };
+    hero = [];
+    ['NTU', 'VM'].forEach(function (w, wi) {
+      w.split('').forEach(function (t, k) {
+        var n = hero.length; // 每個字母自己的晃動節奏，看起來比較軟Q
+        var o = add(0, '<div class="wob" style="animation-delay:-' + (n * 1.13).toFixed(2) + 's;animation-duration:' + (5.2 + (n % 3) * 0.7).toFixed(1) + 's"><canvas' + (n ? ' aria-hidden="true"' : ' role="img" aria-label="NTU VM"') + '></canvas></div>', 'jwrap', 0, 0, 0, 0, 0, { far: true });
+        o.jelly = true; o.noRef = true; o.hx = o.hy = o.hr = o.hs = o.vx = o.vy = o.vr = o.vs = 0;
+        hero.push({ o: o, cv: o.el.querySelector('canvas'), t: t, word: w, wi: wi, k: k });
+      });
     });
     layoutHero();
     var chips = '';
@@ -138,7 +146,7 @@
     if (mostDue && totalDue) chips += '<button type="button" class="chip" data-go="' + mostDue.id + '" data-open="review" style="--c:' + col(mostDue.id) + '"><i></i>今天到期 <b>' + totalDue + '</b> 張，從' + esc(mostDue.name) + '開始</button>';
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
     if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
-    add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑，走進森林找單元 ↓</div>',
+    add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑或點一下畫面，走進森林找單元 ↓</div>',
       'hello', -40, 0, 0.36, 0, 0.345);
 
     layers.push({ name: '森林', tint: '#4d6b1f' }); // 單元藏在森林裡（shared/forest.js），這一層只有森林本身
@@ -168,6 +176,7 @@
     var tgt = override != null ? override : scrollY / Math.max(1, innerHeight) * SP;
     camZ += (tgt - camZ) * (RM ? 1 : 0.14);
     if (Math.abs(tgt - camZ) < 0.5) camZ = tgt;
+    if (springing) springStep();
     if (camZ === lastZ && !dirty) { requestAnimationFrame(frame); return; }
     lastZ = camZ; dirty = false;
     // 滑過 NTUVM 一半後森林慢慢清楚；到了最後一層（進度與考試日期）森林退到後面變淡
@@ -182,7 +191,8 @@
       var op = d < 0 ? Math.max(0, 1 + d / (P * (o.jelly ? 0.75 : 0.45)))
         : Math.max(0, Math.min(1, o.far ? 1 - (d - SP * 0.6) / (SP * 1.1) : 1 - (d - SP * 0.2) / (SP * 0.5)));
       var x = fx * W * s, y = (narrow ? o.ny : o.fy) * H * s;
-      o.el.style.transform = 'translate3d(-50%,-50%,0) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s * (o.noRef ? 1 : ref)).toFixed(4) + ') rotate(' + rot.toFixed(2) + 'deg)';
+      o.el.style.transform = 'translate3d(-50%,-50%,0) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s * (o.noRef ? 1 : ref)).toFixed(4) + ') rotate(' + rot.toFixed(2) + 'deg)' +
+        (o.jelly && (o.hx || o.hy || o.hr || o.hs) ? ' translate(' + o.hx.toFixed(1) + 'px,' + o.hy.toFixed(1) + 'px) rotate(' + o.hr.toFixed(1) + 'deg) scale(' + (1 + o.hs).toFixed(3) + ',' + (1 - o.hs).toFixed(3) + ')' : '');
       o.el.style.opacity = op.toFixed(3);
       var pe = Math.abs(d) < SP * 0.45 && op > 0.5 ? 'auto' : 'none';
       if (o.pe !== pe) { o.el.style.pointerEvents = pe; o.pe = pe; }
@@ -206,6 +216,7 @@
   // 用事件自己的時間戳：主執行緒卡住時（森林第一次繪製）Date.now() 照走，會誤以為 wheel 已經停了
   addEventListener('wheel', function (e) {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // 縮放與左右滑（瀏覽器上一頁）不攔
+    if (autoNav) { e.preventDefault(); return; } // 點擊後視角正在滑，不要被滾輪打斷
     var now = e.timeStamp, d = Math.abs(e.deltaY), gap = now - lastT, prevD = lastD;
     lastT = now; lastD = d;
     if (now < pageLock) { e.preventDefault(); pageLock = Math.max(pageLock, now + 200); return; } // 換頁中：慣性全部吃掉，也不捲進度面板
@@ -224,6 +235,46 @@
     if (e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); page(1); }
     else if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); page(-1); }
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); jump(e.key === 'Home' ? 0 : layers.length - 1); }
+  });
+  // ---------- 第一頁點一下：點擊處水面漣漪 → 字母像被打到的果凍彈開 → 視角慢慢滑到森林 ----------
+  var springing = false, springT = 0, autoNav = false;
+  function springStep() { // 彈簧：位移往回拉、速度阻尼；壓扁用比較硬的彈簧，抖得快一點
+    var now = performance.now(), dt = Math.min(0.033, (now - springT) / 1000), live = false; springT = now;
+    hero.forEach(function (h) {
+      var o = h.o;
+      o.vx += (-55 * o.hx - 4.5 * o.vx) * dt; o.vy += (-55 * o.hy - 4.5 * o.vy) * dt; o.vr += (-55 * o.hr - 4.5 * o.vr) * dt; o.vs += (-260 * o.hs - 7 * o.vs) * dt;
+      o.hx += o.vx * dt; o.hy += o.vy * dt; o.hr += o.vr * dt; o.hs += o.vs * dt;
+      if (Math.abs(o.hx) + Math.abs(o.hy) + Math.abs(o.vx) + Math.abs(o.vy) + Math.abs(o.hs) * 100 + Math.abs(o.vs) * 10 > 0.6) live = true;
+      else o.hx = o.hy = o.hr = o.hs = o.vx = o.vy = o.vr = o.vs = 0;
+    });
+    springing = live; dirty = true;
+  }
+  function hit(cx, cy) {
+    hero.forEach(function (h) {
+      var r = h.o.el.getBoundingClientRect(), x = r.left + r.width / 2 - cx, y = r.top + r.height / 2 - cy, d = Math.hypot(x, y) || 1, f = 1500 * Math.exp(-d / 650) + 380;
+      h.o.vx += x / d * f; h.o.vy += y / d * f - 220; h.o.vr += (x > 0 ? 1 : -1) * (70 + Math.random() * 90); h.o.vs += 4 + 3 * Math.exp(-d / 400);
+    });
+    springing = true; springT = performance.now();
+  }
+  function ripple(x, y) {
+    var r = document.createElement('div'); r.className = 'ripple'; r.style.left = x + 'px'; r.style.top = y + 'px'; r.innerHTML = '<i></i><i></i><i></i>';
+    document.body.appendChild(r); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 1800);
+  }
+  function glide(to) { // 約 1.7 秒慢慢滑過去，結束時把捲動位置對上
+    var from = camZ, t0 = performance.now(), D = 1700;
+    autoNav = true;
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / D), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      override = from + (to * SP - from) * e; dirty = true;
+      if (k < 1) requestAnimationFrame(step); else { scrollTo(0, to * innerHeight); override = null; autoNav = false; }
+    })(t0);
+  }
+  document.addEventListener('click', function (e) {
+    if (autoNav || e.button || camZ > SP * 0.25 || override != null) return;
+    if (e.target.closest && e.target.closest('button,a,input,select,label,.hud,#forest,dialog,.sched')) return; // 按鈕照常做自己的事
+    if (RM) { jump(1); return; }
+    ripple(e.clientX, e.clientY); hit(e.clientX, e.clientY);
+    setTimeout(function () { glide(1); }, 420);
   });
   function jump(i, then) { scrollTo({ top: i * innerHeight, behavior: RM ? 'auto' : 'smooth' }); if (then) setTimeout(then, RM ? 0 : 900); }
   var idx = function (id) { return UNITS.findIndex(function (u) { return u.id === id; }) + 1; };

@@ -37,7 +37,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
   await check(`[${label}] 首頁載入、果凍字畫好、沒有錯誤`, async () => {
     await p.goto(srv.baseUrl + '/'); await sleep(1500);
     const s = await ev(p, () => ({ cv: [...document.querySelectorAll('.jwrap canvas')].map((c) => c.width), layers: document.querySelectorAll('#depth button').length, text: document.body.innerText }));
-    assert(s.cv.length === 2 && s.cv.every((x) => x > 100), '果凍字 canvas 沒畫出來：' + s.cv);
+    assert(s.cv.length === 5 && s.cv.every((x) => x > 40), '果凍字 canvas 沒畫出來（每個字母一張）：' + s.cv);
     assert(s.layers === 3, '深度導覽層數不對：' + s.layers); // 首頁＋森林＋進度與考試日期
     assert(!SIMPLIFIED.test(s.text), '首頁出現簡體字');
     const e = errs(p); assert(!e.length, e.join(' | '));
@@ -111,6 +111,24 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     await sleep(1200);
     const s = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelector('.sched').scrollTop]);
     assert(s[0] === 2 && s[1] === 0, '頁 ' + s[0] + '、面板 scrollTop ' + s[1]);
+  });
+  await check('[desktop] 第一頁點一下：漣漪、字母彈開、視角滑到森林；點按鈕不會觸發', async () => {
+    await p.goto(srv.baseUrl + '/'); await sleep(1500);
+    await ev(p, () => { document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', (e) => e.stopImmediatePropagation(), true)); }); // 只測「按鈕不觸發漣漪」，不要真的進單元
+    const chip = await ev(p, () => { const r = document.querySelector('.chip').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await p.clickPoint(chip[0], chip[1]); await sleep(300);
+    assert(!(await ev(p, () => document.querySelectorAll('.ripple').length)), '點按鈕也出現漣漪');
+    await p.clickPoint(600, 320); await sleep(250);
+    const s = await ev(p, () => ({ rip: document.querySelectorAll('.ripple').length, moved: [...document.querySelectorAll('.jwrap')].some((e) => /\) translate\(/.test(e.style.transform)) }));
+    assert(s.rip === 1 && s.moved, '沒有漣漪或字母沒彈開：' + JSON.stringify(s));
+    await sleep(2800);
+    const pg = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
+    assert(pg[0] === 1 && pg[1] === 0, '沒有滑到森林或漣漪沒清掉：' + pg);
+    await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await p.goto(srv.baseUrl + '/'); await sleep(1200); await p.clickPoint(600, 320); await sleep(600);
+    const rm = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
+    await p.send('Emulation.setEmulatedMedia', { features: [] });
+    assert(rm[0] === 1 && rm[1] === 0, '減少動態時應直接換頁、不出漣漪：' + rm);
   });
   await check('[desktop] 鏡頭還在進森林的途中就按選單找單元，也會聚焦並冒出', async () => {
     await p.goto(srv.baseUrl + '/?at=2026-11-30T23:00:00%2B08:00'); await sleep(900);
