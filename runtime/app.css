@@ -68,7 +68,9 @@ nav.pages a[aria-current="page"]{color:var(--ink);background:var(--panel);box-sh
 .rail-body{overflow:auto;padding:8px;display:flex;flex-direction:column;gap:2px;flex:1;min-height:0}
 .rail h3{font:600 12px var(--f-body);letter-spacing:.08em;color:var(--muted);margin:10px 8px 4px}
 .tree-sex{font:600 13px var(--f-display);margin:12px 8px 2px}
+.tree-intro{margin:0 8px 6px;font-size:12px;line-height:1.6;color:var(--muted)}
 details.br{border-radius:8px}
+.br-intro{margin:2px 8px 6px 26px;padding-left:8px;border-left:2px solid var(--line);font-size:12.5px;line-height:1.65;color:var(--muted)}
 details.br>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:8px;font-size:13.5px;cursor:pointer}
 details.br>summary::-webkit-details-marker{display:none}
 details.br>summary::before{content:"›";display:inline-block;width:10px;transition:transform .15s;color:var(--muted)}

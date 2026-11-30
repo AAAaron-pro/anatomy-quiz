@@ -177,6 +177,28 @@ def apply_en(uid: str, d: dict) -> None:
         print(f"[{uid}] 英文對照缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_labels.json）：", stale[:8])
 
 
+def apply_tree_intro(uid: str, d: dict) -> None:
+    """scripts/tree_intro.json：圖版目錄每個大分類與分組的中文介紹，說明這幾張圖為什麼放在同一組（使用者 2026-11-30）。
+    鍵是 sex:<代號> 或分組 id；目錄重組後對不上的鍵印出來提醒更新。"""
+    p = ROOT / "scripts" / "tree_intro.json"
+    m = json.loads(p.read_text(encoding="utf-8")).get(uid) if p.exists() else None
+    if not m:
+        return
+    seen = set()
+    for sx in d["tree"]:
+        k = "sex:" + sx["sex"]
+        if m.get(k):
+            sx["intro"] = m[k]
+            seen.add(k)
+        for br in sx["branches"]:
+            if m.get(br["id"]):
+                br["intro"] = m[br["id"]]
+                seen.add(br["id"])
+    miss = sorted(set(m) - seen)
+    if miss:
+        print(f"[{uid}] 目錄介紹有 {len(miss)} 個鍵對不上目前的目錄（請更新 scripts/tree_intro.json）：", miss)
+
+
 def apply_en_content(uid: str, d: dict) -> None:
     """scripts/en_content.json：功能一句話與考點的英文版（使用者 2026-11-30 只要這兩項，其他內文維持中文）。
     每筆存翻譯時的中文；中文已改就不套（畫面只顯示中文），並印出提醒重譯。"""
@@ -218,6 +240,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     apply_mark_fixes(uid, d)
     apply_en(uid, d)
     apply_en_content(uid, d)
+    apply_tree_intro(uid, d)
     if uid in box_rules.TIDY_UNITS:  # 依管理員校正歸納的框規則（補邊、併重複框）；雲端校正過的圖執行時整張覆蓋，不受影響
         print(f"[{uid}] 標籤框規則：", box_rules.tidy(d, src))
     extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []

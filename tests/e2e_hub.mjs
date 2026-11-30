@@ -330,6 +330,24 @@ for (const [label, w, h] of [['desktop', 1440, 900], ['laptop', 1280, 720], ['ip
   await p.close();
 }
 
+// 圖版目錄：每個大分類與分組都有中文介紹（說明這幾張圖為什麼同一組），分組介紹收在展開後
+for (const u of READY) {
+  const q = await page(1440, 900, false);
+  await check(`${u.name} 圖版目錄每個分類與分組都有中文介紹`, async () => {
+    await q.goto(srv.baseUrl + '/' + u.id + '/#atlas'); await sleep(1200);
+    const s = await ev(q, () => {
+      const T = window.VR_DATA.tree;
+      document.querySelectorAll('#rail details.br').forEach((d) => { d.open = true; });
+      const intros = [...document.querySelectorAll('#rail .tree-intro, #rail .br-intro')];
+      return { want: T.length + T.reduce((n, sx) => n + sx.branches.length, 0), got: intros.length, hidden: intros.filter((e) => !e.offsetHeight).length, text: intros.map((e) => e.textContent).join('') };
+    });
+    assert(s.got === s.want, `介紹 ${s.got} 段，應為 ${s.want} 段`);
+    assert(!s.hidden, s.hidden + ' 段展開後仍看不到');
+    assert(!SIMPLIFIED.test(s.text), '介紹含簡體字：' + s.text.match(SIMPLIFIED));
+  });
+  await q.close();
+}
+
 // 圖譜頁鍵盤：J/K 換目錄、←/→ 換頁（到底接下一個目錄）、↑/↓ 換單元；輸入框裡不觸發
 for (const u of READY) {
   const q = await page(1440, 900, false);

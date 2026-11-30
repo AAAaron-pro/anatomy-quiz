@@ -256,9 +256,9 @@
   var railTab = 'figs';
   function railFigs() {
     return D.tree.map(function (sx) {
-      return '<div class="tree-sex">' + esc(sx.label) + '</div>' + sx.branches.map(function (br) {
+      return '<div class="tree-sex">' + esc(sx.label) + '</div>' + (sx.intro ? '<p class="tree-intro">' + esc(sx.intro) + '</p>' : '') + sx.branches.map(function (br) {
         var open = br.figs.indexOf(R.fig) >= 0;
-        return '<details class="br"' + (open ? ' open' : '') + '><summary>' + esc(br.label) + '</summary>' + br.figs.map(function (fid) {
+        return '<details class="br"' + (open ? ' open' : '') + '><summary>' + esc(br.label) + '</summary>' + (br.intro ? '<p class="br-intro">' + esc(br.intro) + '</p>' : '') + br.figs.map(function (fid) {
           var f = FIGS[fid];
           return '<a class="row" href="#atlas/' + fid + '" aria-current="' + (fid === R.fig) + '"><span class="nm">' + esc(f.enShort || f.en || f.short || f.title) + '<i class="zh">' + esc(f.short || f.title) + '</i></span><span class="cnt">' + f.views.length + '</span></a>';
         }).join('') + '</details>';
