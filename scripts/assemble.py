@@ -326,6 +326,10 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     meta.update({"module": uid, "imgBase": "./"})
     if uid == "bone":  # 骨骼跑台考是「實物上標一處、寫名稱」：開指認頁（填空／選擇、整張圖順逆時針巡覽）
         meta["spot"] = True
+    extra_p = ROOT / "scripts" / "extra_units.json"  # 整合站補上的構造（例如母畜尿道）；要在修正層與框改配之前加進來
+    for k, u in (json.loads(extra_p.read_text(encoding="utf-8")).get(uid, {}) if extra_p.exists() else {}).items():
+        assert k not in d["units"] and u["key"] == k, f"[{uid}] extra_units：{k} 和既有構造重複或 key 不一致"
+        d["units"][k] = u
     apply_fixes(uid, d)
     apply_mark_fixes(uid, d)
     apply_en(uid, d)

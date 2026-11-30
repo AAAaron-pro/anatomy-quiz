@@ -12009,6 +12009,30 @@
      "Tearing of the dorsal commissure during parturition common with improper dystocia assistance; repair by layered suture."
     ]
    ]
+  },
+  "female-urethra": {
+   "fnMain": [
+    "把膀胱的尿液送到陰道前庭排出；只走尿液，不像公畜尿道兼作精液通道。",
+    "Carries urine from the bladder to the vestibule; conveys urine only, unlike the male urethra, which also conveys semen."
+   ],
+   "exam": [
+    [
+     "母畜尿道只走尿液；公畜尿道兼作排尿與射精的共同通道，兩者不要混淆",
+     "Female urethra conveys urine only; the male urethra is the common passage for urine and semen. Do not confuse them"
+    ],
+    [
+     "尿道外口位於陰道與前庭交界的底壁，是前陰道與後陰道（前庭）的分界標誌（Female p.31）",
+     "External urethral orifice lies on the floor at the vagina-vestibule junction; it marks the boundary between anterior vagina and posterior vagina (vestibule) (Female p.31)"
+    ],
+    [
+     "母牛、母豬導尿時導尿管易誤入尿道外口腹側的尿道下憩室；馬沒有尿道下憩室（Female p.38）",
+     "In the cow and sow a urinary catheter easily enters the suburethral diverticulum ventral to the external urethral orifice; the mare has no suburethral diverticulum (Female p.38)"
+    ],
+    [
+     "母犬的尿道外口開在尿道結節上，是導尿與陰道鏡檢查的地標（Female p.64）",
+     "In the bitch the external urethral orifice opens on the urethral tubercle, a landmark for catheterization and vaginoscopy (Female p.64)"
+    ]
+   ]
   }
  },
  "avian": {
