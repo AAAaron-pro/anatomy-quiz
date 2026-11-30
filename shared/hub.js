@@ -116,7 +116,7 @@
     var dm = document.createElement('canvas'); dm.width = dc.width; dm.height = dc.height; dm.getContext('2d').drawImage(dc, 0, 0); // 厚度的形狀（遮罩）
     // 側面也要透：整體先淡到四成，再用內緣光把外緣補成飽和的深色
     d.globalCompositeOperation = 'destination-out'; d.fillStyle = 'rgba(0,0,0,.5)'; d.fillRect(0, 0, W, H); d.globalCompositeOperation = 'source-over';
-    innerRim(d, dm, rgba(mid, 1), px * 0.13 * dpr); innerRim(d, dm, rgba(mid.map(function (v) { return Math.round(v * 0.7); }), 0.9), px * 0.05 * dpr); // 外緣兩層：寬的飽和色＋窄的深色，分量感比較重
+    innerRim(d, dm, rgba(mid, 1), px * 0.13 * dpr); innerRim(d, dm, rgba(mid.map(function (v) { return Math.round(v * 0.7); }), 0.9), px * 0.05 * dpr); innerRim(d, dm, rgba(mid.map(function (v) { return Math.round(v * 0.42); }), 1), px * 0.012 * dpr); // 側面也有一圈深色外框 // 外緣兩層：寬的飽和色＋窄的深色，分量感比較重
     d.globalCompositeOperation = 'source-atop';
     var wall = d.createLinearGradient(0, by - px * 0.75, 0, by + dy); wall.addColorStop(0, 'rgba(255,255,255,.35)'); wall.addColorStop(0.55, 'rgba(255,255,255,0)'); wall.addColorStop(1, rgba(palAt(DEEP, (offsetX + tw / 2) / spanW).map(function (v) { return Math.round(v * 0.5); }), 0.72));
     d.fillStyle = wall; d.fillRect(0, 0, W, H);
@@ -172,7 +172,8 @@
       for (var a = 0; a < 2; a++) { o.beginPath(); o.ellipse(0, 0, gs, gs * 0.12, a * Math.PI / 2, 0, Math.PI * 2); o.fill(); }
       o.restore();
     }
-    o.globalCompositeOperation = 'source-over'; o.lineWidth = Math.max(1.2, px * 0.008); o.strokeStyle = 'rgba(255,255,255,.7)'; o.strokeText(text, bx, by);
+    o.globalCompositeOperation = 'source-over'; o.lineWidth = Math.max(2.4, px * 0.022); o.strokeStyle = rgba(mid.map(function (v) { return Math.round(v * 0.42); }), 0.95); o.strokeText(text, bx, by); // 深色外框：字和背景的對比拉開
+    o.lineWidth = Math.max(1, px * 0.007); o.strokeStyle = 'rgba(255,255,255,.85)'; o.strokeText(text, bx, by);
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
     [dc, dm, sc, off, rc].forEach(function (t) { t.width = t.height = 0; }); // 暫存畫布馬上釋放
     return { w: W, h: H, bx: bx, cy: H / 2 - (by - px * 0.36) }; // cy：字形中心比 canvas 中心高多少
@@ -192,7 +193,7 @@
       : [[0.1, 0.22, 0.2], [0.88, 0.18, 0.17], [0.52, 0.42, 0.24], [0.24, 0.62, 0.12], [0.8, 0.6, 0.14], [0.36, 0.12, 0.09], [0.66, 0.2, 0.08], [0.06, 0.86, 0.07], [0.95, 0.9, 0.08]];
     SPOTS.forEach(function (sp, si) {
       var cx = sp[0] * W, cy = sp[1] * H, r = sp[2] * U, col = SPLASH[si % SPLASH.length];
-      c.fillStyle = col; c.globalAlpha = 0.34 + R() * 0.2;
+      c.fillStyle = col; c.globalAlpha = 0.26 + R() * 0.16; // 淡一點，字才跳出來
       // 主體：不規則的一團
       var n = 16, pts = [];
       for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, rr = r * (0.7 + R() * 0.55); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
@@ -213,6 +214,11 @@
     });
     // 下方標題與按鈕後面把潑漆擦淡，字才讀得清楚
     c.globalAlpha = 1; c.globalCompositeOperation = 'destination-out';
+    // 字後面的潑漆再擦淡一半，字和背景的對比拉開
+    c.globalCompositeOperation = 'destination-out';
+    var hy = H * (narrow ? 0.4 : 0.42), hr = Math.max(W * 0.42, 300), wash = c.createRadialGradient(W / 2, hy, 0, W / 2, hy, hr);
+    wash.addColorStop(0, 'rgba(0,0,0,.6)'); wash.addColorStop(0.7, 'rgba(0,0,0,.35)'); wash.addColorStop(1, 'rgba(0,0,0,0)');
+    c.save(); c.translate(0, hy); c.scale(1, narrow ? 1.1 : 0.6); c.translate(0, -hy); c.fillStyle = wash; c.fillRect(0, -H, W, H * 3); c.restore();
     var ey = H * (narrow ? 0.86 : 0.84), er = Math.max(W * 0.34, 260), fade = c.createRadialGradient(W / 2, ey, 0, W / 2, ey, er);
     fade.addColorStop(0, 'rgba(0,0,0,.92)'); fade.addColorStop(0.6, 'rgba(0,0,0,.6)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
     c.save(); c.translate(0, ey); c.scale(1, 0.55); c.translate(0, -ey); c.fillStyle = fade; c.fillRect(0, 0, W, H * 2); c.restore();
