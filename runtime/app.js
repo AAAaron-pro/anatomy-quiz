@@ -276,7 +276,7 @@
   // 手機刷題：看圖指認／選擇・填空切換（骨骼只有指認）
   function drillSeg() {
     if (META.spot || !PHONE.matches) return '';
-    return '<div class="seg" role="group" aria-label="題型">' + [['spot', '看圖指認'], ['quiz', '選擇・填空']].map(function (x) { return '<a href="#' + x[0] + '" aria-current="' + (R.page === x[0] ? 'page' : 'false') + '">' + x[1] + '</a>'; }).join('') + '</div>';
+    return '<div class="dseg" role="group" aria-label="題型">' + [['spot', '看圖指認'], ['quiz', '選擇・填空']].map(function (x) { return '<a href="#' + x[0] + '" aria-current="' + (R.page === x[0] ? 'page' : 'false') + '">' + x[1] + '</a>'; }).join('') + '</div>';
   }
 
   // ---------- rail (figure tree + unit index) ----------

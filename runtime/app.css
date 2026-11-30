@@ -333,3 +333,64 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .zh-line{font-size:.9em;font-weight:400;color:var(--muted);margin-top:2px}
 .row .nm i.zh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [aria-current="page"] small.zh,[aria-selected="true"] small.zh{color:inherit;opacity:.8}
+
+/* 題目圖的局部放大外框（桌機、平板不放大，只當定位容器） */
+.qimg .crop{display:block;position:relative}
+#zoomBox .crop{width:100%;height:100%;transform:none!important}
+.mtabs{display:none}
+/* 手機直向（≤640px）：頂列一行、底部分頁列、速查卡、題目圖局部放大。平板與桌機不套用 */
+@media (max-width:640px){
+  :root{--tabh:calc(58px + env(safe-area-inset-bottom,0px))}
+  .app{padding-bottom:calc(var(--tabh) + 8px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));gap:8px}
+  .top{flex-wrap:nowrap;min-height:52px;gap:4px}
+  .top nav.pages,.top .search{display:none}
+  .brand{flex:1;min-width:0;display:block;line-height:44px;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+  .top .spacer{display:none}
+  .hub-link{padding:0 6px}
+  .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;height:var(--tabh);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--panel) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .mtabs a{position:relative;display:grid;place-items:center;align-content:center;gap:2px;min-height:48px;color:var(--muted);text-decoration:none;font-size:11.5px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .mtabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mtabs a[aria-current="page"]{color:var(--teal);font-weight:600}
+  .mtabs a[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
+  .mtabs .badge{position:absolute;top:4px;left:calc(50% + 6px)}
+  .work-foot{bottom:var(--tabh)}
+  .inspector{bottom:var(--tabh);height:min(50dvh,calc(100dvh - var(--tabh) - 60px));transform:translateY(calc(100% + var(--tabh) + 12px))}
+  .toast{bottom:calc(var(--tabh) + 12px)}
+  .work,.page{grid-template-columns:minmax(0,1fr)}
+  .work-head{padding:10px 12px;gap:8px}
+  .work-head h1{font-size:16px}
+  .work-body{padding:12px}
+  .work-foot{padding:8px 12px max(8px,env(safe-area-inset-bottom,0px))}
+  .work-head .stats{gap:12px}.work-head .stat b{font-size:18px}
+  /* 題型、篩選收成一列可橫滑，不佔好幾行 */
+  .wh-opts{display:flex;gap:8px;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -12px;padding:0 12px;width:calc(100% + 24px)}
+  .wh-opts::-webkit-scrollbar{display:none}
+  .wh-opts .filter{flex-wrap:nowrap;flex:none}
+  .wh-opts .chip,.wh-opts .sp-sel{flex:none;min-height:44px}
+  .dseg{display:grid;grid-template-columns:1fr 1fr;width:100%;padding:3px;border-radius:999px;background:var(--soft)}
+  .dseg a{display:grid;place-items:center;min-height:44px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:14px}
+  .dseg~h1{display:none}
+  .dseg a[aria-current="page"]{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  /* 題目圖：放大到被問的框附近，點圖開放大檢視看全圖 */
+  .qimg{justify-self:stretch;display:block;width:100%;touch-action:manipulation}
+  .qimg img{max-height:52dvh;margin:0 auto}
+  .qimg.cropped .crop{transform-origin:var(--ox) var(--oy);transform:scale(var(--s))}
+  .qimg.cropped::after{content:"點圖看全圖";position:absolute;right:6px;bottom:6px;font:12px/1 var(--f-body);padding:6px 9px;border-radius:999px;background:rgba(16,24,23,.72);color:#fff}
+  .card-stage{gap:12px}
+  .answer h2{font-size:22px}
+  .qstem{font-size:16px}
+  .opt{min-height:52px;touch-action:manipulation}
+  .rate button{min-height:60px;touch-action:manipulation}
+  [data-flip]{width:100%;justify-content:center}
+  /* 速查 */
+  #pkIn{flex:1 1 160px;min-width:0}
+  .pk-n{margin:0;font-size:13px}
+  .pk{border:1px solid var(--line);border-left:4px solid var(--tc,var(--line));border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:var(--panel);content-visibility:auto;contain-intrinsic-size:auto 160px}
+  .pk-h{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;font:600 16px/1.3 var(--f-display)}
+  .pk-h .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+  .pk-h .zh{display:block;font:400 13px var(--f-body);color:var(--muted)}
+  .pk-fn{margin:0;font-size:14.5px;line-height:1.5}
+  .pk .pts{font-size:13.5px;gap:6px}
+  /* 總覽：今天要做的放最上面 */
+  .page-home .work-body>section:last-child{order:-1}
+}
