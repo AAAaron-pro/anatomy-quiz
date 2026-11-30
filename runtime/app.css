@@ -120,6 +120,11 @@ details.br>summary:hover{background:var(--soft)}
 .ed-box.on{border-color:var(--carmine);background:color-mix(in srgb,var(--carmine) 14%,transparent);z-index:2}
 .ed-box.nou{border-style:dashed;border-color:var(--carmine)}
 .ed-box.nohl{border-style:dotted;background:none}
+/* 校正模式：框線顏色＝這個框的分級；分級按鈕 44px 以上給平板點 */
+.ed-box.tv-key:not(.on){border-color:var(--p-key)}.ed-box.tv-note:not(.on){border-color:var(--p-note)}.ed-box.tv-base:not(.on){border-color:var(--p-base)}
+.ed-tier{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ed-tier>span{font-weight:600;width:100%}.ed-tier small{width:100%;font-size:12.5px}
+.ed-tier .btn{min-height:44px;flex:1 1 auto;padding:0 12px;touch-action:manipulation}
+.ed-tier .btn[aria-pressed="true"]{color:#fff;border-color:transparent}.ed-tier .tv-key[aria-pressed="true"]{background:var(--p-key)}.ed-tier .tv-note[aria-pressed="true"]{background:var(--p-note)}.ed-tier .tv-base[aria-pressed="true"]{background:var(--p-base)}
 .ed-name{position:absolute;left:0;bottom:100%;font-size:11px;line-height:1.35;background:var(--panel);color:var(--ink);padding:0 4px;border-radius:3px;white-space:nowrap;pointer-events:none;display:none}
 .ed-box.on .ed-name,.ed-box:hover .ed-name,.ed-box.nou .ed-name{display:block}
 .ed-h{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--carmine);border:2px solid #fff;cursor:nwse-resize}
@@ -330,13 +335,13 @@ dialog::backdrop{background:var(--dim)}
 small.zh{font-size:.72em;font-weight:400;color:var(--muted);margin-left:.45em;letter-spacing:0}
 i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .en-line,.zh-line{display:block}
+.tag.extra{background:none;border:1px dashed var(--muted);color:var(--muted)}
+.pts .extra-head{list-style:none;margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
 .zh-line{font-size:.9em;font-weight:400;color:var(--muted);margin-top:2px}
 .rel-nm{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;padding:4px 0;text-align:left}
 .rel-nm small.zh{margin:0;font-size:11px}
 .thumb small.zh{margin:0;font-size:10.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 [aria-current="page"] small.zh,[aria-selected="true"] small.zh{color:inherit;opacity:.8}
-.tag.extra{background:none;border:1px dashed var(--muted);color:var(--muted)}
-.pts .extra-head{list-style:none;margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
 
 /* 題目圖的局部放大外框（桌機、平板不放大，只當定位容器） */
 .qimg .crop{display:block;position:relative}

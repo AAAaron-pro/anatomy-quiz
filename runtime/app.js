@@ -236,7 +236,7 @@
   function svgEl(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); return e; }
   function tierCls(k) { return 't-' + U[k].tier; }
   // 圖上樣式以「這一頁」是否醒目為準；其他頁醒目的單字降為「重要單字」
-  function viewTier(m) { var t = U[m.u].tier; return m.emph ? 'key' : (t === 'key' || t === 'note' ? 'note' : t); }
+  function viewTier(m) { if (window.HubFix) return HubFix.markTier(m); var t = U[m.u].tier; return m.emph ? 'key' : (t === 'key' || t === 'note' ? 'note' : t); }
   function cite(v) { return v.cite || ''; }
 
   // ---------- routing ----------
@@ -959,7 +959,7 @@
     plate.classList.add('editing'); plate.classList.toggle('ed-cross', !!ED.tool);
     ED.marks.forEach(function (m, i) {
       var on = i === ED.sel, b = document.createElement('div');
-      b.className = 'ed ed-box' + (on ? ' on' : '') + (U[m.u] ? '' : ' nou') + (m.hl === false ? ' nohl' : ''); b.dataset.ei = i;
+      b.className = 'ed ed-box' + (on ? ' on' : '') + (U[m.u] ? ' tv-' + viewTier(m) : ' nou') + (m.hl === false ? ' nohl' : ''); b.dataset.ei = i;
       b.style.cssText = 'left:' + m.box[0] + '%;top:' + m.box[1] + '%;width:' + m.box[2] + '%;height:' + m.box[3] + '%';
       b.innerHTML = '<span class="ed-name">' + esc(U[m.u] ? U[m.u].zh : '未指定') + '</span>' + (on ? '<i class="ed-h" data-eh="' + i + '"></i>' : '');
       plate.appendChild(b);
@@ -978,6 +978,8 @@
       (ED.dirty ? '　<b style="color:var(--carmine)">有未儲存的修改</b>' : (fixed ? '　目前是校正後的版本' : '')) + '</p>' +
       '<div class="ed-row"><button class="btn ghost" data-ed="add" aria-pressed="' + (ED.tool === 'add') + '">＋ 新增標籤</button></div>' +
       (m ? '<div class="ed-sel"><label>這個框是<input class="field" id="edUnit" list="edUnits" autocomplete="off" placeholder="輸入中文或英文名稱" value="' + esc(unitLabel(m.u)) + '"></label>' +
+        (U[m.u] && window.HubFix ? '<div class="ed-tier" role="group" aria-label="分級"><span>分級</span>' + ['key', 'note', 'base'].map(function (t) { return '<button class="btn ghost tv-' + t + '" data-ed="t:' + t + '" aria-pressed="' + (viewTier(m) === t) + '">' + TIER[t].label + '</button>'; }).join('') +
+          '<small class="muted">AI 判斷：' + TIER[HubFix.markTier(m, true)].label + (m.t ? '（已手動改）' : '') + '</small></div>' : '') +
         '<div class="ed-row"><button class="btn ghost" data-ed="at" aria-pressed="' + (ED.tool === 'at') + '">' + (m.at ? '重設引線端點' : '加上引線端點') + '</button>' + (m.at ? '<button class="btn ghost" data-ed="noat">移除端點</button>' : '') + '<button class="btn ghost" data-ed="hl" aria-pressed="' + (m.hl !== false) + '">打光：' + (m.hl === false ? '關' : '開') + '</button><button class="btn ghost" data-ed="del">刪除這個標籤</button></div>' +
         '<p class="muted" style="font-size:13px;margin:0">拖曳框移動（打光的位置）、拖右下角圓點改大小、拖白色圓點改引線端點；「打光」關掉就只在被問到時才標亮。方向鍵微調（Shift 加大），Delete 刪除。</p></div>'
         : '<p class="muted" style="margin:0">' + (ED.tool === 'add' ? '在圖上拖出新框的範圍。' : '點一個框來修改，或按「新增標籤」在圖上拖出新框。') + '</p>') +
@@ -991,6 +993,7 @@
     else if (a === 'at' && m) ED.tool = ED.tool === 'at' ? null : 'at';
     else if (a === 'noat' && m) { m.at = null; ED.dirty = true; }
     else if (a === 'hl' && m) { if (m.hl === false) delete m.hl; else m.hl = false; ED.dirty = true; }
+    else if (a.indexOf('t:') === 0 && m) { var t = a.slice(2); if (t === HubFix.markTier(m, true)) delete m.t; else m.t = t; ED.dirty = true; } // 和 AI 判斷相同就不存，AI 之後重判時跟著走
     else if (a === 'del' && m) { ED.marks.splice(ED.sel, 1); ED.sel = -1; ED.dirty = true; }
     else if (a === 'save') {
       if (ED.marks.some(function (x) { return !U[x.u]; })) { toast('還有框沒指定是哪個構造'); return; }
