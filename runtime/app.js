@@ -182,6 +182,8 @@
   function zhTag(t) { return t ? '<small class="zh">' + esc(t) + '</small>' : ''; }
   function nmHtml(k) { return esc(enName(U[k])) + '<i class="zh">' + esc(U[k].zh) + '</i>'; }
   function biHtml(en, zh) { return en ? esc(en) + zhTag(String(zh).replace(/\s*\/?\s+[A-Za-z][A-Za-z ]*$/, '')) : esc(zh); } // 目錄的中文常帶英文尾巴（「公牛 Bull」），英文已在前就拿掉
+  function enZh(en, zh) { return en ? '<span class="en-line">' + esc(en) + '</span><span class="zh-line">' + esc(zh) + '</span>' : esc(zh); } // 功能與考點：英文在上、中文緊接在下（使用者中文理解較快，兩個都留）
+  function examLi(c) { return c.exam.map(function (x, i) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + enZh((c.examEn || [])[i], x[1]) + '</li>'; }).join(''); }
   function figEn(f) { return f.en || f.title; }
   function vEn(v) { return v.en || v.label; }
   function enName(u) { return u.en.replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }).replace(/ Of /g, ' of ').replace(/ And /g, ' and '); }
@@ -431,9 +433,9 @@
         if (!c.inter.length) return '<p class="muted">講義與教科書沒有特別描述這個構造的交互作用。</p>';
         return '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>';
       }],
-      ['<span class="bi">Function<small class="zh">功能</small></span>', function () { return '<p class="big">' + esc(c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'; }],
+      ['<span class="bi">Function<small class="zh">功能</small></span>', function () { return '<p class="big">' + enZh(c.fnMainEn, c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'; }],
       ['<span class="bi">Species<small class="zh">跨物種</small></span>', function () { return spTable(c, sex); }],
-      ['<span class="bi">Exam<small class="zh">考點</small></span>', function () { return '<ul class="pts plain">' + c.exam.map(function (x) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + esc(x[1]) + '</li>'; }).join('') + '</ul>'; }]
+      ['<span class="bi">Exam<small class="zh">考點</small></span>', function () { return '<ul class="pts plain">' + examLi(c) + '</ul>'; }]
     ];
   }
   // 六個物種寫的都一樣時，收成一行，避免灌水表格
@@ -442,8 +444,8 @@
     var core = c.sp.map(function (s, i) { return s[0] + '|' + s[1].replace(names[i], '').replace(/^[（(]?(公|母)?(牛|羊|豬|馬|犬|貓)[）)]?/, '').replace(/^(具有|具|有)/, '').trim(); });
     var uniq = core.filter(function (x, i) { return core.indexOf(x) === i; });
     if (uniq.length === 1) return '<p><span class="g ' + c.sp[0][0] + '">' + GLYPH[c.sp[0][0]] + '</span>' + (META.spAllSame || '六個物種都') + (c.sp[0][0] === 'n' ? '沒有' : '有') + '，講義與教科書沒有強調物種差異。</p>';
-    var legend = '<p class="muted" style="font-size:12.5px;margin:6px 0 0">● 有　◐ 有，但形態不同或較不發達　○ 沒有　– 資料不足</p>';
-    return legend + '<table class="sp"><tbody>' + c.sp.map(function (s, i) { return '<tr><th scope="row">' + names[i] + '</th><td><span class="g ' + s[0] + '">' + GLYPH[s[0]] + '</span>' + esc(s[1].replace(names[i] + '：', '').replace(/^(公|母)?(牛|羊|豬|馬|犬|貓)\s*[：:]\s*/, '')) + '</td></tr>'; }).join('') + '</tbody></table><p class="muted" style="font-size:12px;margin-top:8px">● 有　◐ 小或不明顯　○ 無　– 未明確記載</p>';
+    var legend = '<p class="muted sp-legend" style="font-size:12.5px;margin:6px 0 0">● 有　◐ 有，但形態不同或較不發達　○ 沒有　– 資料不足</p>';
+    return legend + '<table class="sp"><tbody>' + c.sp.map(function (s, i) { return '<tr><th scope="row">' + names[i] + '</th><td><span class="g ' + s[0] + '">' + GLYPH[s[0]] + '</span>' + esc(s[1].replace(names[i] + '：', '').replace(/^(公|母)?(牛|羊|豬|馬|犬|貓)\s*[：:]\s*/, '')) + '</td></tr>'; }).join('') + '</tbody></table>'; // 圖例只放表格上方一條（使用者回報上下兩條措辭不同很亂）
   }
   function appearList(k) {
     var vs = unitViews(k);
@@ -536,9 +538,9 @@
     } else {
       body = '<div class="unit-grid">' +
         '<section><h2>Overview<small class="zh">部位介紹</small></h2><div>' + c.intro.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
-        '<h2>Function<small class="zh">功能與重點功能</small></h2><div><p class="big">' + esc(c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></section>' +
+        '<h2>Function<small class="zh">功能與重點功能</small></h2><div><p class="big">' + enZh(c.fnMainEn, c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></section>' +
         '<section><h2>Physiological interactions<small class="zh">生理交互作用</small></h2><div>' + (c.inter.length ? '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>' : '<p class="muted">沒有特別記載。</p>') + '</div>' +
-        '<h2>Exam points<small class="zh">考試要點</small></h2><div><ul class="pts plain">' + c.exam.map(function (x) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + esc(x[1]) + '</li>'; }).join('') + '</ul></div></section>' +
+        '<h2>Exam points<small class="zh">考試要點</small></h2><div><ul class="pts plain">' + examLi(c) + '</ul></div></section>' +
         '<section><h2>Species comparison<small class="zh">跨物種比較</small></h2><div>' + spTable(c, sex) + '</div></section></div>';
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1>' + esc(enName(u)) + '</h1><span class="zh">' + esc(u.zh) + '</span></div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
@@ -935,7 +937,7 @@
     var k = RV.cur, u = U[k], bm = bestMark(k), v = bm.v;
     var f = (Store.mem.units[k] || {}).fsrs, now = Date.now();
     var cover = {}; cover[k] = 1;
-    var ans = RV.flipped ? '<div class="answer"><h2>' + esc(enName(u)) + '</h2><div class="zh">' + esc(u.zh) + '</div><p class="big" style="margin-top:12px">' + esc(u.content.fnMain) + '</p>' + (u.content.exam[0] ? '<p><span class="tag ' + u.content.exam[0][0] + '">' + TAGS[u.content.exam[0][0]] + '</span>' + esc(u.content.exam[0][1]) + '</p>' : '') + '<a class="rel" href="#unit/' + k + '"><em>Unit</em>看完整內容</a></div>'
+    var ans = RV.flipped ? '<div class="answer"><h2>' + esc(enName(u)) + '</h2><div class="zh">' + esc(u.zh) + '</div><p class="big" style="margin-top:12px">' + enZh(u.content.fnMainEn, u.content.fnMain) + '</p>' + (u.content.exam[0] ? '<p><span class="tag ' + u.content.exam[0][0] + '">' + TAGS[u.content.exam[0][0]] + '</span>' + enZh((u.content.examEn || [])[0], u.content.exam[0][1]) + '</p>' : '') + '<a class="rel" href="#unit/' + k + '"><em>Unit</em>看完整內容</a></div>'
       : '<div class="answer"><p class="qstem">圖上深色框住的是什麼構造？</p><p class="muted">先在心裡說出英文與中文名稱，再翻面。</p><p class="muted mono" style="font-size:12px">' + esc(maskName(figEn(FIGS[v.fig]), u)) + (FIGS[v.fig].en ? '<br>' + esc(maskName(FIGS[v.fig].title, u)) : '') + '</p></div>';
     var foot = RV.flipped ? '<div class="rate">' + [[1, 'Again 忘了'], [2, 'Hard 困難'], [3, 'Good 記得'], [4, 'Easy 很熟']].map(function (r) {
       var nx = fsrs(f, r[0], now).due - now;

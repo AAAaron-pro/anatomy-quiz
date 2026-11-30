@@ -178,6 +178,31 @@ def apply_en(uid: str, d: dict) -> None:
         print(f"[{uid}] 英文對照缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_labels.json）：", stale[:8])
 
 
+def apply_en_content(uid: str, d: dict) -> None:
+    """scripts/en_content.json：功能一句話與考點的英文版（使用者 2026-11-30 只要這兩項，其他內文維持中文）。
+    每筆存翻譯時的中文；中文已改就不套（畫面只顯示中文），並印出提醒重譯。"""
+    p = ROOT / "scripts" / "en_content.json"
+    m = json.loads(p.read_text(encoding="utf-8")).get(uid) if p.exists() else None
+    if not m:
+        return
+    stale = []
+    for k, e in m.items():
+        c = (d["units"].get(k) or {}).get("content")
+        if not c:
+            stale.append(k)
+            continue
+        if e["fnMain"][0] == c["fnMain"]:
+            c["fnMainEn"] = e["fnMain"][1]
+        else:
+            stale.append(k + ".fnMain")
+        zh = [x[1] for x in c["exam"]]
+        en = dict(e["exam"])
+        c["examEn"] = [en.get(z) for z in zh]
+        stale += [f"{k}.exam{i}" for i, z in enumerate(zh) if z not in en]
+    if stale:
+        print(f"[{uid}] 功能／考點英文缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_content.json）：", stale[:8])
+
+
 def build_unit(uid, zh, latin, src: Path, store) -> dict:
     data_p = src / "app" / "data.js"
     if not data_p.exists():
@@ -193,6 +218,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     apply_fixes(uid, d)
     apply_mark_fixes(uid, d)
     apply_en(uid, d)
+    apply_en_content(uid, d)
     if uid in box_rules.TIDY_UNITS:  # 依管理員校正歸納的框規則（補邊、併重複框）；雲端校正過的圖執行時整張覆蓋，不受影響
         print(f"[{uid}] 標籤框規則：", box_rules.tidy(d, src))
     extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []

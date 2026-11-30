@@ -399,6 +399,21 @@ for (const u of READY.slice(0, 2)) {
   });
   await q.close();
 }
+// 跨物種表格的圖例只能有一條（使用者回報上下各一條、措辭不同）：每個單元挑一個有物種差異的構造檢查
+{
+  const q = await page(1440, 900, false);
+  for (const u of READY) {
+    await check(`${u.name} 跨物種表：圖例只有一條`, async () => {
+      await q.goto(srv.baseUrl + '/' + u.id + '/#home'); await sleep(800);
+      const k = await ev(q, () => Object.keys(VR_DATA.units).find((k) => { const c = VR_DATA.units[k].content; return c && c.sp && new Set(c.sp.map((s) => s.join('|'))).size > 1; }));
+      if (!k) return; // 沒有物種差異的單元（全部收成一行）就沒有表格
+      await q.goto(srv.baseUrl + '/' + u.id + '/#unit/' + k); await sleep(500);
+      const [n, table] = await ev(q, () => [[...document.querySelectorAll('#work p')].filter((p) => /●.*○/.test(p.textContent)).length, !!document.querySelector('#work table.sp')]);
+      assert(table && n === 1, k + ' 的圖例有 ' + n + ' 條（有表格：' + table + '）');
+    });
+  }
+  await q.close();
+}
 // 神經的對照表：遮一欄後出現可點的格子，點開會顯示原文
 if (READY.some((u) => u.id === 'neuro')) {
   const q = await page(1440, 900, false);

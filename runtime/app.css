@@ -330,5 +330,7 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .bi{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
 .bi small.zh,.rail-tabs small.zh{display:block;margin:1px 0 0;font-size:10.5px}
 .brand .bi{align-items:flex-start}
+.en-line,.zh-line{display:block}
+.zh-line{font-size:.9em;font-weight:400;color:var(--muted);margin-top:2px}
 .row .nm i.zh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [aria-current="page"] small.zh,[aria-selected="true"] small.zh{color:inherit;opacity:.8}
