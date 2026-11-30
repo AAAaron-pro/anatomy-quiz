@@ -38,6 +38,8 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     await p.goto(srv.baseUrl + '/'); await sleep(1500);
     const s = await ev(p, () => ({ cv: [...document.querySelectorAll('.jwrap canvas')].map((c) => c.width), layers: document.querySelectorAll('#depth button').length, text: document.body.innerText }));
     assert(s.cv.length === 5 && s.cv.every((x) => x > 40), '果凍字 canvas 沒畫出來（每個字母一張）：' + s.cv);
+    const sp = await ev(p, () => { const c = document.getElementById('splash'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 20) n++; return [c.width, n]; });
+    assert(sp[0] > 100 && sp[1] > 50, '背景潑漆沒畫出來：' + sp);
     assert(s.layers === 3, '深度導覽層數不對：' + s.layers); // 首頁＋森林＋進度與考試日期
     assert(!SIMPLIFIED.test(s.text), '首頁出現簡體字');
     const e = errs(p); assert(!e.length, e.join(' | '));

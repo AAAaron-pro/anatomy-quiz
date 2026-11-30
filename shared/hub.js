@@ -71,11 +71,6 @@
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     var c = cv.getContext('2d'); c.scale(dpr, dpr); c.font = font;
     var mid = palAt(DEEP, (offsetX + tw / 2) / spanW);
-    // 1. 光穿過果凍，在地上投出這個字母顏色的光影（加上一圈淡淡的陰影）
-    c.save(); c.translate(W / 2, by + dy + px * 0.08); c.scale(1, 0.16);
-    // 半徑小於半張圖，邊緣淡到 0 才不會在字母之間看到切邊
-    var fl = c.createRadialGradient(0, 0, 0, 0, 0, W * 0.47); fl.addColorStop(0, rgba(mid, 0.42)); fl.addColorStop(0.55, rgba(mid, 0.16)); fl.addColorStop(1, rgba(mid, 0));
-    c.fillStyle = fl; c.fillRect(-W, -W, W * 2, W * 2); c.restore();
     // 2. 厚度：在另一張圖上一層層實心往後疊（每層至少隔一個裝置像素，才不會出現條紋），
     //    做好側面明暗與底部透出的亮帶，再整張半透明貼回來
     var dc = document.createElement('canvas'); dc.width = cv.width; dc.height = cv.height;
@@ -130,8 +125,50 @@
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
     return { w: W, h: H, bx: bx, cy: H / 2 - (by - px * 0.36) }; // cy：字形中心比 canvas 中心高多少
   }
+  // 第一頁背景的潑漆：用跟字（薄荷、藍紫、粉）互補的珊瑚紅、琥珀黃、橘，幾團亂潑的漆＋噴濺小點＋甩出去的長條。
+  // 固定亂數種子，每次畫出來都一樣；只在換尺寸時重畫一次
+  var SPLASH = ['#ff7a59', '#ffbf3c', '#ff9a3c', '#ff6b6b'];
+  function drawSplash() {
+    var cv = $('splash'); if (!cv) return;
+    var W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1), seed = 7;
+    var R = function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; };
+    cv.width = W * dpr; cv.height = H * dpr;
+    var c = cv.getContext('2d'); c.scale(dpr, dpr); c.clearRect(0, 0, W, H);
+    var U = Math.min(W, H), narrow = W < 900;
+    // [x, y, 大小]：大的在字的兩側與角落，下方的按鈕區只放小點
+    var SPOTS = narrow ? [[0.1, 0.16, 0.22], [0.9, 0.3, 0.2], [0.5, 0.5, 0.26], [0.15, 0.68, 0.14], [0.86, 0.62, 0.12], [0.62, 0.12, 0.1], [0.3, 0.9, 0.06], [0.8, 0.92, 0.05]]
+      : [[0.1, 0.22, 0.2], [0.88, 0.18, 0.17], [0.52, 0.42, 0.24], [0.24, 0.62, 0.12], [0.8, 0.6, 0.14], [0.36, 0.12, 0.09], [0.66, 0.2, 0.08], [0.06, 0.86, 0.07], [0.95, 0.9, 0.08]];
+    SPOTS.forEach(function (sp, si) {
+      var cx = sp[0] * W, cy = sp[1] * H, r = sp[2] * U, col = SPLASH[si % SPLASH.length];
+      c.fillStyle = col; c.globalAlpha = 0.34 + R() * 0.2;
+      // 主體：不規則的一團
+      var n = 16, pts = [];
+      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, rr = r * (0.7 + R() * 0.55); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+      c.beginPath(); c.moveTo((pts[0][0] + pts[n - 1][0]) / 2, (pts[0][1] + pts[n - 1][1]) / 2);
+      for (i = 0; i < n; i++) { var p = pts[i], q = pts[(i + 1) % n]; c.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); }
+      c.fill();
+      // 從邊緣甩出去的漆：短短一截、越往外越細，末端一顆圓圓的漆滴
+      for (i = 0; i < 5; i++) {
+        var aa = R() * Math.PI * 2, len = r * (0.25 + R() * 0.55), w = r * (0.07 + R() * 0.07), b0 = r * 0.72;
+        c.save(); c.translate(cx, cy); c.rotate(aa); c.beginPath();
+        c.moveTo(b0, -w); c.bezierCurveTo(b0 + len * 0.5, -w * 0.9, b0 + len * 0.8, -w * 0.35, b0 + len, -w * 0.3);
+        c.arc(b0 + len, 0, w * 0.3, -Math.PI / 2, Math.PI / 2);
+        c.bezierCurveTo(b0 + len * 0.8, w * 0.35, b0 + len * 0.5, w * 0.9, b0, w); c.fill();
+        c.beginPath(); c.arc(b0 + len + w * 0.9, 0, w * 0.55, 0, Math.PI * 2); c.fill(); c.restore();
+      }
+      // 噴濺小點
+      for (i = 0; i < 22; i++) { var b = R() * Math.PI * 2, d = r * (1.0 + R() * 1.5), s = r * (0.012 + R() * R() * 0.09); c.beginPath(); c.arc(cx + Math.cos(b) * d, cy + Math.sin(b) * d, s, 0, Math.PI * 2); c.fill(); }
+    });
+    // 下方標題與按鈕後面把潑漆擦淡，字才讀得清楚
+    c.globalAlpha = 1; c.globalCompositeOperation = 'destination-out';
+    var ey = H * (narrow ? 0.86 : 0.84), er = Math.max(W * 0.34, 260), fade = c.createRadialGradient(W / 2, ey, 0, W / 2, ey, er);
+    fade.addColorStop(0, 'rgba(0,0,0,.92)'); fade.addColorStop(0.6, 'rgba(0,0,0,.6)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+    c.save(); c.translate(0, ey); c.scale(1, 0.55); c.translate(0, -ey); c.fillStyle = fade; c.fillRect(0, 0, W, H * 2); c.restore();
+    c.globalCompositeOperation = 'source-over';
+  }
   var heroDrawn = false;
   function layoutHero() {
+    drawSplash();
     heroDrawn = false;
     if (!hero.length || !innerWidth || !innerHeight) return; // 背景分頁或隱藏時視窗可能是 0×0，等 resize 再畫
     heroDrawn = true;
@@ -233,6 +270,7 @@
       document.querySelectorAll('#depth button').forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.l === a)); });
     }
     $('brand').style.opacity = $('depth').style.opacity = camZ < SP * 0.4 ? 0 : 1;
+    $('splash').style.opacity = Math.max(0, 1 - camZ / (SP * 0.55)).toFixed(3); // 潑漆只屬於第一頁，往森林走就淡掉
     $('depth').style.pointerEvents = camZ < SP * 0.4 ? 'none' : ''; // 看不見時也不能被點到
     requestAnimationFrame(frame);
   }
