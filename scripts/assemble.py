@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -244,6 +245,75 @@ def apply_en_content(uid: str, d: dict) -> None:
         print(f"[{uid}] 功能／考點英文缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_content.json）：", stale[:8])
 
 
+def quiz_sig(q: dict) -> str:
+    """題目中文內容的指紋：中文題目改了，舊的英譯就不能再套。"""
+    src = [q["q"], q.get("opts"), q.get("explain"), q.get("keyConcepts"), q.get("rubric")]
+    return hashlib.sha1(json.dumps(src, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()[:12]
+
+
+QIMG_STEMS = {  # 神經看圖指認題的三種固定題幹
+    "看圖指認：圖中深色框（可能不只一處，皆為同一構造）是什麼？": "Identify on the figure: what is the structure in the dark box(es)? (There may be more than one box; all mark the same structure.)",
+    "看圖指認：圖中深色框的標籤是哪一個構造？": "Identify on the figure: which structure is the label in the dark box?",
+    "看圖指認：圖中深色框（引線指向處）的標籤是哪一個構造？": "Identify on the figure: which structure is the label in the dark box (where the leader line points)?",
+}
+
+
+def apply_en_quiz(uid: str, d: dict) -> None:
+    """測驗全英文（使用者 2026-11-30）。翻譯在 scripts/en_quiz.json（每題存中文指紋 sig）；
+    禽類「功能配構造」(av_fn_*) 與神經看圖指認 (qimg_*) 是程式產生的題目，直接用已查核的英文功能句與英文名重組。
+    原本的中文詳解留在 explainZh（畫面放在英文詳解下面的小字）。中文改了或沒有英譯的題目維持中文並印出提醒。"""
+    p = ROOT / "scripts" / "en_quiz.json"
+    m = (json.loads(p.read_text(encoding="utf-8")).get(uid) or {}) if p.exists() else {}
+    units, views, stale = d["units"], {}, []
+    for fid, f in d["figs"].items():
+        for v in f["views"]:
+            views[fid + "|" + v["id"]] = v
+    cap = lambda s: s[:1].upper() + s[1:]
+    opt_en = lambda o: (re.search(r"（([^（）]*)）\s*$", o) or [None, None])[1]
+
+    def auto(q):
+        k = q["id"].split("_", 2)[2] if q["id"].startswith("av_fn_") else (q.get("target") or (q.get("units") or [None])[0])
+        c = (units.get(k) or {}).get("content") or {}
+        opts = [opt_en(o) for o in q["opts"]]
+        if not c.get("fnMainEn") or not all(opts) or len(set(opts)) != len(opts):
+            return None
+        name = units[k]["en"]
+        if q["id"].startswith("av_fn_"):
+            if not q["q"].startswith("哪一個構造的主要功能是："):
+                return None
+            stem = c["fnMainEn"]
+            for n in sorted({opts[q["ans"]], name, re.sub(r"\s*\(.*?\)\s*", " ", name).strip(), (re.search(r"\(([^)]+)\)", name) or [None, ""])[1]}, key=len, reverse=True):
+                if len(n) > 1:  # 題幹不能出現自己的名字
+                    pat = re.escape(n) if len(n) > 3 else r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])"  # 短縮寫（UVJ）只遮整個字，免得遮到別的字裡面
+                    stem = re.sub(pat, "this structure", stem, flags=re.I)
+            ex = (c.get("examEn") or [None])[0]
+            return {"q": "Which structure has this main function: “" + stem + "”?", "opts": [cap(o) for o in opts],
+                    "explain": cap(name) + ": " + c["fnMainEn"] + ("  Exam point: " + ex if ex else "")}
+        if q["q"] not in QIMG_STEMS:
+            return None
+        v = views.get(str(q.get("fig")) + "|" + str(q.get("view"))) or {}
+        return {"q": QIMG_STEMS[q["q"]], "opts": [cap(o) for o in opts], "explain": cap(name) + ": " + c["fnMainEn"] + (" (" + v["en"] + ")" if v.get("en") else "")}
+
+    for q in d["quiz"]:
+        e = auto(q) if re.match(r"av_fn_|qimg_", q["id"]) else m.get(q["id"])
+        if not e or (e.get("sig") and e["sig"] != quiz_sig(q)):
+            stale.append(q["id"])
+            continue
+        if q.get("opts") is not None:
+            assert isinstance(e.get("opts"), list) and len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] 英譯題目 {q['id']} 的選項數不對或重複"
+        for k in ("keyConcepts", "rubric"):
+            if q.get(k):
+                assert len(e.get(k) or []) == len(q[k]), f"[{uid}] 英譯題目 {q['id']} 的 {k} 條數不對"
+                q[k] = e[k]
+        q["explainZh"], q["q"], q["explain"] = q.get("explain") or "", e["q"], e["explain"]
+        if q.get("opts") is not None:
+            q["opts"] = e["opts"]
+        if e.get("clozeAcceptAdd"):  # 填空：講義名與 NAV 別名都算對；原本接受的英文、中文答案照舊
+            q["clozeAccept"] = list(dict.fromkeys((q.get("clozeAccept") or [q["clozeAns"]]) + e["clozeAcceptAdd"]))
+    if stale:
+        print(f"[{uid}] 題目英譯缺 {len(stale)} 題（維持中文；中文改過或新題，請更新 scripts/en_quiz.json）：", stale[:8])
+
+
 def build_unit(uid, zh, latin, src: Path, store) -> dict:
     data_p = src / "app" / "data.js"
     if not data_p.exists():
@@ -271,6 +341,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     assert len(ids) == len(set(ids)), f"[{uid}] 題目 id 重複"
     if meta.get("spot"):
         d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
+    apply_en_quiz(uid, d)
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
     if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
         meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")

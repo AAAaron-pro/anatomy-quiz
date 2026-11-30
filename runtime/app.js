@@ -23,7 +23,7 @@
   };
   var SPECIES = META.species || { M: ['公牛', '公羊', '公豬', '公馬', '公犬', '公貓'], F: ['母牛', '母羊', '母豬', '母馬', '母犬', '母貓'] };
   var GLYPH = { y: '●', n: '○', s: '◐', u: '–' };
-  var TAGS = { past: '重點', mix: '易混', clin: '臨床' };
+  var TAGS = { past: '重點', mix: '易混', clin: '臨床', extra: '補充' }; // extra＝講義沒寫、依文獻或臨床常規補充（使用者 2026-11-30：要和講義內容分開標示）
   var RELCLS = { '空間': 'sp', '功能': 'fn', '流向': 'fl' };
   var RAIL_ON = '本圖單元', RAIL_IDX = '單元索引';
 
@@ -179,7 +179,11 @@
   function nmHtml(k) { return esc(enName(U[k])) + '<i class="zh">' + esc(U[k].zh) + '</i>'; }
   function biHtml(en, zh) { return en ? esc(en) + zhTag(String(zh).replace(/\s*\/?\s+[A-Za-z][A-Za-z ]*$/, '')) : esc(zh); } // 目錄的中文常帶英文尾巴（「公牛 Bull」），英文已在前就拿掉
   function enZh(en, zh) { return en ? '<span class="en-line">' + esc(en) + '</span><span class="zh-line">' + esc(zh) + '</span>' : esc(zh); } // 功能與考點：英文在上、中文緊接在下（使用者中文理解較快，兩個都留）
-  function examLi(c) { return c.exam.map(function (x, i) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + enZh((c.examEn || [])[i], x[1]) + '</li>'; }).join(''); }
+  function examLi(c) {
+    var li = function (x, i) { return '<li><span class="tag ' + x[0] + '">' + TAGS[x[0]] + '</span>' + enZh((c.examEn || [])[i], x[1]) + '</li>'; }, main = '', extra = '';
+    c.exam.forEach(function (x, i) { if (x[0] === 'extra') extra += li(x, i); else main += li(x, i); });
+    return main + (extra ? '<li class="extra-head">補充（講義未提及）</li>' + extra : '');
+  }
   function relNm(k) { return '<span class="rel-nm">' + esc(enName(U[k])) + zhTag(U[k].zh) + '</span>'; } // chip 裡英文在上、中文小字在下（iPad 沒有滑鼠，title 提示點不出來）
   function vZh(v) { return v.en ? '<small class="zh">' + esc(v.label.replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '')) + '</small>' : ''; }
   function figEn(f) { return f.en || f.title; }
@@ -676,13 +680,13 @@
     var w = $('#work'); w.className = 'panel work';
     var q = Q.list[Q.i];
     var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts"><div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div><span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span><div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div></div>';
-    if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>這個篩選沒有題目</strong>換個篩選，或先去做幾題累積弱點。</div></div></div><div class="work-foot"></div>'; return; }
+    if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; return; }
     var a = Q.answered[q.id];
     var img = q.fig && q.view && VIEW[q.fig + '|' + q.view] && q.showImage !== false;
-    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + '<span>' + { mc: '單選', cloze: '填空', sa: '簡答', matching: '配對', essay: '申論' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">多解題</span>' : '') + '</div>';
+    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + '<span>' + { mc: 'Multiple choice', cloze: 'Fill in', sa: 'Short answer', matching: 'Matching', essay: 'Essay' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">More than one answer</span>' : '') + '</div>';
     var body = '<div class="qgrid' + (img ? '' : ' noimg') + '"><div style="display:grid;gap:14px">' + meta + '<p class="qstem">' + esc(q.q) + '</p>' + quizInput(q, a) + (a ? quizFeedback(q, a) : '') + '</div>' +
       (img ? qimgHtml(VIEW[q.fig + '|' + q.view], q.target && VIEW[q.fig + '|' + q.view].marks.filter(function (m) { return m.u === q.target; })[0], 'qov', '題目圖片') : '') + '</div>';
-    w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">上一題 <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? '下一題' : '跳過') + ' <kbd>Enter</kbd></button></div>';
+    w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">Previous <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? 'Next' : 'Skip') + ' <kbd>Enter</kbd></button></div>';
     if (img) {
       var v = VIEW[q.fig + '|' + q.view];
       drawMarks($('#qov'), v, q.target || null, { coverAll: true, blind: true, noQ: true, noSpot: true, id: 'q' }); // 看圖指認題標出被問的標籤
@@ -697,29 +701,29 @@
         return '<button class="opt' + cls + '" data-opt="' + i + '"' + (a ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span>' + (a && acc.indexOf(i) >= 0 ? '<span style="margin-left:auto">✓</span>' : (a && a.pick === i ? '<span style="margin-left:auto">✗</span>' : '')) + '</button>';
       }).join('') + '</div>';
     }
-    if (q.type === 'cloze') return '<div style="display:flex;gap:8px"><input class="field" id="clozeIn" autocomplete="off" placeholder="輸入答案（英文）" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-cloze="1"' + (a ? ' disabled' : '') + '>送出</button></div>';
+    if (q.type === 'cloze') return '<div style="display:flex;gap:8px"><input class="field" id="clozeIn" autocomplete="off" placeholder="Type the answer (English)" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-cloze="1"' + (a ? ' disabled' : '') + '>Submit</button></div>';
     if (q.type === 'matching') {
       return '<div class="match">' + q.pairs.map(function (p, i) {
         var pick = a ? a.picks[i] : '';
-        return '<label><span>' + esc(p.label) + '</span><select data-pair="' + i + '"' + (a ? ' disabled' : '') + '><option value="">請選擇</option>' + q.options.map(function (o) { return '<option' + (pick === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>' + (a ? '<span class="' + (pick === p.ans ? 'verdict ok">✓' : 'verdict no">✗ ' + esc(p.ans)) + '</span>' : '<span></span>') + '</label>';
-      }).join('') + '</div>' + (a ? '' : '<div><button class="btn" data-match="1">送出</button></div>');
+        return '<label><span>' + esc(p.label) + '</span><select data-pair="' + i + '"' + (a ? ' disabled' : '') + '><option value="">Choose</option>' + q.options.map(function (o) { return '<option' + (pick === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>' + (a ? '<span class="' + (pick === p.ans ? 'verdict ok">✓' : 'verdict no">✗ ' + esc(p.ans)) + '</span>' : '<span></span>') + '</label>';
+      }).join('') + '</div>' + (a ? '' : '<div><button class="btn" data-match="1">Submit</button></div>');
     }
     // sa / essay: self-graded against key concepts
-    return '<textarea class="field" id="saIn" placeholder="先用自己的話寫，再對照重點自評"' + (a ? ' readonly' : '') + '>' + (a ? esc(a.text) : '') + '</textarea>' + (a ? '' : '<div><button class="btn" data-sa="1">對照重點</button></div>');
+    return '<textarea class="field" id="saIn" placeholder="Write your answer first, then check it against the key points"' + (a ? ' readonly' : '') + '>' + (a ? esc(a.text) : '') + '</textarea>' + (a ? '' : '<div><button class="btn" data-sa="1">Check key points</button></div>');
   }
   function quizFeedback(q, a) {
     var ok = a.ok;
     var out = '';
-    if (q.type === 'mc') out += '<div class="verdict ' + (ok ? 'ok">答對了' : 'no">答錯了') + '　正解：' + (q.accept && q.accept.length > 1 ? q.accept.map(function (i) { return 'ABCD'[i]; }).join('、') : 'ABCD'[q.ans]) + '</div>';
-    if (q.type === 'cloze') out += '<div class="verdict ' + (ok ? 'ok">答對了' : 'no">答錯了') + '　正解：' + esc(q.clozeAns) + '</div>';
-    if (q.type === 'matching') out += '<div class="verdict ' + (ok ? 'ok">全對' : 'no">有錯') + '</div>';
+    if (q.type === 'mc') out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + (q.accept && q.accept.length > 1 ? q.accept.map(function (i) { return 'ABCD'[i]; }).join(', ') : 'ABCD'[q.ans]) + '</div>';
+    if (q.type === 'cloze') out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + esc(q.clozeAns) + '</div>';
+    if (q.type === 'matching') out += '<div class="verdict ' + (ok ? 'ok">All correct' : 'no">Some incorrect') + '</div>';
     if (q.type === 'sa' || q.type === 'essay') {
       out += '<div class="kc">' + (q.keyConcepts || []).map(function (k, i) { return '<span class="' + (a.hits && a.hits[i] ? 'hit' : '') + '">' + esc(k) + '</span>'; }).join('') + '</div>';
-      if (a.ok == null) out += '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted" style="align-self:center">自評：</span><button class="btn ghost" data-self="1">大致答到 <kbd>1</kbd></button><button class="btn ghost" data-self="0">漏掉重點 <kbd>2</kbd></button></div>';
-      else out += '<div class="verdict ' + (ok ? 'ok">自評：答到' : 'no">自評：漏掉重點') + '</div>';
-      if (q.rubric) out += '<div class="explain"><p><b>評分架構</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
+      if (a.ok == null) out += '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted" style="align-self:center">Self-check:</span><button class="btn ghost" data-self="1">Got the key points <kbd>1</kbd></button><button class="btn ghost" data-self="0">Missed key points <kbd>2</kbd></button></div>';
+      else out += '<div class="verdict ' + (ok ? 'ok">Self-check: got it' : 'no">Self-check: missed key points') + '</div>';
+      if (q.rubric) out += '<div class="explain"><p><b>Rubric</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
     }
-    out += '<div class="explain"><p>' + esc(q.explain || '') + '</p>' + ((q.units || []).length ? '<div class="chiprow">' + q.units.map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>單元</em>' + esc(enName(U[k])) + zhTag(U[k].zh) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+    out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).length ? '<div class="chiprow">' + q.units.map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhTag(U[k].zh) + '</a>'; }).join('') + '</div>' : '') + '</div>';
     return out;
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9一-鿿]+/g, ' ').trim(); }
@@ -804,7 +808,7 @@
         : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(GROUPS, [['weak', '只考弱點']]).map(function (x) { return chip('data-sp-grp', x[0], SP.grp, x[1]); }).join('') + '</div>') +
       '</div><span style="margin-left:auto" class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span></div>';
     if (!it) {
-      w.innerHTML = head + '<div class="work-body"><div class="empty"><div>' + (SP.n ? '<strong>這一輪做完了：答對 ' + SP.ok + '/' + SP.n + '</strong>' : '<strong>這個範圍沒有可指認的標籤</strong>') + '<p><button class="btn" data-sp-again="1">再來一輪</button>' + (SP.scope === 'sheet' ? ' <button class="btn ghost" data-sp-next="1">下一張圖</button>' : '') + '</p></div></div></div><div class="work-foot"></div>';
+      w.innerHTML = head + '<div class="work-body"><div class="empty"><div>' + (SP.n ? '<strong>Round finished: ' + SP.ok + '/' + SP.n + ' correct</strong>' : '<strong>No labels to identify in this range</strong>') + '<p><button class="btn" data-sp-again="1">Another round</button>' + (SP.scope === 'sheet' ? ' <button class="btn ghost" data-sp-next="1">Next figure</button>' : '') + '</p></div></div></div><div class="work-foot"></div>';
       return;
     }
     var v = VIEW[it.fig + '|' + it.view], u = U[it.u], ans = '';
@@ -816,13 +820,13 @@
       }).join('') + '</div>';
     } else {
       var hint = spotName(it.u).split(' ').map(function (x) { return x[0] + x.slice(1).replace(/./g, '_'); }).join(' ');
-      ans = '<div style="display:flex;gap:8px"><input class="field" id="spIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="寫出英文名稱（中文也可以）" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-sp-send="1"' + (a ? ' disabled' : '') + '>送出</button></div>' +
-        (!a ? '<div class="muted" style="font-size:13px">' + (SP.hint ? '提示：<span class="mono">' + esc(hint) + '</span>' : '<button class="chip" data-sp-hint="1">看首字母提示 <kbd class="kbd-only">Tab</kbd></button>') + (SP.tries ? '　<span style="color:var(--carmine)">很接近了，只差 ' + SP.tries + ' 個字母，再試一次</span>' : '') + '</div>' : '');
+      ans = '<div style="display:flex;gap:8px"><input class="field" id="spIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Write the English name (Chinese is also accepted)" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-sp-send="1"' + (a ? ' disabled' : '') + '>Submit</button></div>' +
+        (!a ? '<div class="muted" style="font-size:13px">' + (SP.hint ? 'Hint: <span class="mono">' + esc(hint) + '</span>' : '<button class="chip" data-sp-hint="1">Show first letters <kbd class="kbd-only">Tab</kbd></button>') + (SP.tries ? '　<span style="color:var(--carmine)">Very close: off by ' + SP.tries + ' letter(s). Try again</span>' : '') + '</div>' : '');
     }
-    var fb = a ? '<div class="verdict ' + (a.ok ? 'ok">答對了' : 'no">答錯了') + '</div><div class="explain"><p><b>' + esc(spotName(it.u)) + '</b>　' + esc(u.zh) + '</p><p class="muted">' + esc(u.content.intro[0]) + '</p><div class="chiprow"><a class="rel" href="#unit/' + it.u + '"><em>單元</em>' + esc(enName(u)) + zhTag(u.zh) + '</a></div></div>' : '';
-    w.innerHTML = head + '<div class="work-body"><div class="qgrid"><div style="display:grid;gap:14px;align-content:start"><div class="qmeta"><span>' + esc(a ? figEn(FIGS[it.fig]) + '｜' + vEn(v) : maskName(figEn(FIGS[it.fig]) + '｜' + vEn(v), u)) + '</span></div><p class="qstem">圖上深色框指的是什麼構造？</p>' + ans + fb + '</div>' +
+    var fb = a ? '<div class="verdict ' + (a.ok ? 'ok">Correct' : 'no">Incorrect') + '</div><div class="explain"><p><b>' + esc(spotName(it.u)) + '</b>　' + esc(u.zh) + '</p><p class="muted">' + esc(u.content.intro[0]) + '</p><div class="chiprow"><a class="rel" href="#unit/' + it.u + '"><em>Unit</em>' + esc(enName(u)) + zhTag(u.zh) + '</a></div></div>' : '';
+    w.innerHTML = head + '<div class="work-body"><div class="qgrid"><div style="display:grid;gap:14px;align-content:start"><div class="qmeta"><span>' + esc(a ? figEn(FIGS[it.fig]) + '｜' + vEn(v) : maskName(figEn(FIGS[it.fig]) + '｜' + vEn(v), u)) + '</span></div><p class="qstem">Which structure is marked by the dark box?</p>' + ans + fb + '</div>' +
       qimgHtml(v, v.marks.filter(function (m) { return m.u === it.u; })[0], 'spov', '指認圖片') + '</div></div>' +
-      '<div class="work-foot"><button class="btn" data-sp-go="1">' + (a ? '下一題' : '跳過') + ' <kbd class="kbd-only">Enter</kbd></button></div>';
+      '<div class="work-foot"><button class="btn" data-sp-go="1">' + (a ? 'Next' : 'Skip') + ' <kbd class="kbd-only">Enter</kbd></button></div>';
     drawMarks($('#spov'), v, it.u, a ? { noQ: true, noSpot: true, id: 's' } : { coverAll: true, blind: true, noQ: true, noSpot: true, id: 's' });
     if (!a && SP.type === 'fill') { var inp = $('#spIn'); if (inp && matchMedia('(pointer:fine)').matches) inp.focus(); }
   }
