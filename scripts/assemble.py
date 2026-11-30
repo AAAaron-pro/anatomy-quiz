@@ -30,8 +30,7 @@ UNITS = [
     ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v2", None),
     ("muscle", "肌肉", "Myologia", None, None),
 ]
-# 單元頁英文為主、中文為輔（使用者 2026-11-30）：標題英文名；圖版／目錄英文對照在 scripts/en_labels.json
-TITLE_EN = {"bone": "Veterinary Osteology", "repro": "Veterinary Reproductive Anatomy", "avian": "Avian Anatomy", "neuro": "Veterinary Neuroanatomy"}
+# 學習內容英文為主、中文為輔（使用者 2026-11-30）：圖版標題英文對照在 scripts/en_labels.json；介面文字維持中文
 SIMPLIFIED = re.compile(r"[体阴输肾产发经类图错题练习医兽动鸟猪猫马鸡与这们说时后会对过还没进开关见问记边复颅]")
 
 TEMPLATE = """<!doctype html>
@@ -39,7 +38,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title_en}｜{title}</title>
+<title>{title}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="../runtime/app.css">
 <link rel="stylesheet" href="../shared/theme.css">
@@ -49,19 +48,19 @@ TEMPLATE = """<!doctype html>
   <header class="top">
     <a class="hub-link" href="../#unit-{id}" aria-label="回到首頁">NTU<b>VM</b></a>
     <button class="icon-btn" id="railBtn" aria-label="開啟目錄">☰</button>
-    <a class="brand" href="#home"><span class="bi">{title_en}<small class="zh">{title}</small></span></a>
+    <a class="brand" href="#home">{title}</a>
     <nav class="pages" aria-label="頁面">
-      <a href="#home" data-p="home"><span class="bi">Overview<small class="zh">總覽</small></span></a>
-      <a href="#atlas" data-p="atlas"><span class="bi">Atlas<small class="zh">圖譜</small></span></a>
-      <a href="#unit" data-p="unit"><span class="bi">Units<small class="zh">單元</small></span></a>
-      <a href="#map" data-p="map"><span class="bi">Map<small class="zh">關聯圖</small></span></a>
+      <a href="#home" data-p="home">總覽</a>
+      <a href="#atlas" data-p="atlas">圖譜</a>
+      <a href="#unit" data-p="unit">單元</a>
+      <a href="#map" data-p="map">關聯圖</a>
       {quiz_link}
-      <a href="#review" data-p="review"><span class="bi">Review<small class="zh">複習</small></span> <span class="badge soft" id="nb-review" hidden></span></a>
-      <a href="#mistakes" data-p="mistakes"><span class="bi">Mistakes<small class="zh">錯題</small></span> <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
+      <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
+      <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
     </nav>
     <span class="spacer"></span>
     <div class="search" role="search">
-      <input id="q" type="search" placeholder="Search 搜尋構造（英／中）" autocomplete="off" aria-label="搜尋構造">
+      <input id="q" type="search" placeholder="搜尋構造（英／中）" autocomplete="off" aria-label="搜尋構造">
       <ul id="qlist" hidden></ul>
     </div>
     <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
@@ -230,7 +229,6 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     if meta.get("spot"):
         d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
-    meta.setdefault("titleEn", TITLE_EN.get(uid, latin))
     if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
         meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")
     out = ROOT / uid
@@ -250,9 +248,9 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     assert not bad, f"[{uid}] 資料含簡體字：{sorted(set(bad))[:10]}"
     assert missing == 0, f"[{uid}] 有 {missing} 張圖片找不到"
     (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
-    link = '\n      <a href="#tables" data-p="tables"><span class="bi">Tables<small class="zh">對照表</small></span></a>' if d.get("tables") else ""
-    quiz_link = '<a href="#spot" data-p="spot"><span class="bi">Quiz<small class="zh">測驗</small></span></a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz"><span class="bi">Quiz<small class="zh">測驗</small></span></a>'
-    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], title_en=meta["titleEn"], tables_link=link, quiz_link=quiz_link), encoding="utf-8")
+    link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
+    quiz_link = '<a href="#spot" data-p="spot">測驗</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">測驗</a>'
+    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link), encoding="utf-8")
     total = study_total(d)
     print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
     return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "title": meta["title"]}
