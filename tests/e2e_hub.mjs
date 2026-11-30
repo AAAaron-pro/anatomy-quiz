@@ -46,7 +46,10 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     if (SHOTS) await p.captureScreenshot(path.join(shotDir, `hub-${label}-0.png`));
   });
   await check(`[${label}] 首頁可點元件都 ≥ 44px、沒有橫向捲動`, async () => {
-    const s = await ev(p, smallTargets); assert(!s.length, s.join('; '));
+    // 開場鏡頭由遠拉近時按鈕會先小一點；機器忙時拉近較慢，等它停下來再量（最多 6 秒）
+    let s = await ev(p, smallTargets);
+    for (let i = 0; i < 12 && s.length; i++) { await sleep(500); s = await ev(p, smallTargets); }
+    assert(!s.length, s.join('; '));
     const ox = await ev(p, () => document.documentElement.scrollWidth - innerWidth); assert(ox <= 0, '橫向溢出 ' + ox);
   });
   for (let i = 0; i < REG.length; i++) {
