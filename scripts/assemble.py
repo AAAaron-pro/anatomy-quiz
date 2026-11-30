@@ -152,6 +152,15 @@ def apply_mark_fixes(uid: str, d: dict) -> None:
                 apps.remove(app)
             elif has and app not in apps:
                 apps.append(app)
+    # 講義沒有的構造（改配後已沒有任何框）：整個單元拿掉，舊版紀錄的對照也一併移除；學習紀錄裡的舊鍵 runtime 會忽略
+    for k in json.loads(p.read_text(encoding="utf-8")).get("drop_units", {}).get(uid, []):
+        assert k in d["units"], f"[{uid}] drop_units：找不到單元 {k}"
+        assert not any(m["u"] == k for f in d["figs"].values() for v in f["views"] for m in v["marks"]), f"[{uid}] drop_units：{k} 還有框，先改配或刪框"
+        assert k not in json.dumps(d["quiz"], ensure_ascii=False), f"[{uid}] drop_units：{k} 還被題目引用"
+        del d["units"][k]
+        for ks in (d.get("legacy") or {}).get("cardUnits", {}).values():
+            if k in ks:
+                ks.remove(k)
 
 
 def study_total(d: dict) -> int:
@@ -169,6 +178,8 @@ def apply_en(uid: str, d: dict) -> None:
     def put(obj, field, pair, key, en_field="en"):
         if pair and obj.get(field) == pair[0]:
             obj[en_field] = pair[1]
+            if len(pair) > 2:  # 第三個值＝查證後改正的中文（例如禽類 p.9「鴻溝」→「後鼻孔裂」），連中文一起換
+                obj[field] = pair[2]
         else:
             stale.append(key)
     for sx in d["tree"]:
