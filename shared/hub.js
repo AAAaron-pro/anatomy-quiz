@@ -55,6 +55,7 @@
     els.push(o); return o;
   }
 
+  var SY = 1.22; // 使用者：字上下拉長一點
   var JFONT = '700 {px}px Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif';
   // 色系：薄荷 → 青綠 → 藍紫 → 粉，照整串 NTUVM 的位置取色，字母之間接得起來
   var PAL = [[0, [185, 246, 236]], [0.35, [92, 201, 189]], [0.65, [159, 176, 242]], [1, [245, 184, 203]]];
@@ -104,13 +105,13 @@
     var m = document.createElement('canvas').getContext('2d'); m.font = font;
     var tw = m.measureText(text).width, depth = px * 0.3, dx = depth * 0.22, dy = depth * 0.62;
     var bx = px * 0.12, by = px * 0.88, W = Math.ceil(tw + bx * 2 + dx), H = Math.ceil(by + dy + px * 0.36);
-    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    var c = cv.getContext('2d'); c.scale(dpr, dpr); c.font = font;
+    cv.width = W * dpr; cv.height = Math.ceil(H * SY * dpr); cv.style.width = W + 'px'; cv.style.height = (cv.height / dpr) + 'px'; // 字在畫的時候就上下拉長，邊緣不會糊
+    var c = cv.getContext('2d'); c.scale(dpr, dpr * SY); c.font = font;
     var mid = palAt(DEEP, (offsetX + tw / 2) / spanW);
     // 2. 厚度：在另一張圖上一層層實心往後疊（每層至少隔一個裝置像素，才不會出現條紋），
     //    做好側面明暗與底部透出的亮帶，再整張半透明貼回來
     var dc = document.createElement('canvas'); dc.width = cv.width; dc.height = cv.height;
-    var d = dc.getContext('2d'); d.scale(dpr, dpr); d.font = font; d.fillStyle = palGrad(d, DEEP, 1, offsetX, spanW);
+    var d = dc.getContext('2d'); d.scale(dpr, dpr * SY); d.font = font; d.fillStyle = palGrad(d, DEEP, 1, offsetX, spanW);
     var n = Math.max(8, Math.ceil(Math.hypot(dx, dy) * dpr));
     for (var i = n; i >= 1; i--) d.fillText(text, bx + dx * i / n, by + dy * i / n);
     var dm = document.createElement('canvas'); dm.width = dc.width; dm.height = dc.height; dm.getContext('2d').drawImage(dc, 0, 0); // 厚度的形狀（遮罩）
@@ -124,24 +125,24 @@
     d.fillStyle = exitL; d.fillRect(0, 0, W, H);
     // 側面的折射光紋與底部光穿出來的亮點（只留在厚度裡、以濾色疊上）
     var sc = document.createElement('canvas'); sc.width = dc.width; sc.height = dc.height;
-    var sx2 = sc.getContext('2d'); sx2.scale(dpr, dpr); sx2.lineCap = 'round';
+    var sx2 = sc.getContext('2d'); sx2.scale(dpr, dpr * SY); sx2.lineCap = 'round';
     caustics(sx2, W, H, bx + dx, by + dy, px, tw, offsetX, spanW, by - px * 0.72 + dy * 0.3, by + dy, Math.round(offsetX) + 29);
     var R = (function (seed) { return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; })(Math.round(offsetX) + 11);
     for (i = 0; i < 9; i++) { var ex = bx + dx + R() * tw, ey = by + dy * (0.7 + R() * 0.3), er = px * (0.03 + R() * 0.05), eg = sx2.createRadialGradient(ex, ey, 0, ex, ey, er * 2.2); eg.addColorStop(0, 'rgba(255,255,255,.95)'); eg.addColorStop(0.4, rgba(palAt(PAL, (offsetX + ex - bx) / spanW), 0.7)); eg.addColorStop(1, 'rgba(255,255,255,0)'); sx2.fillStyle = eg; sx2.fillRect(ex - er * 3, ey - er * 3, er * 6, er * 6); }
     sx2.setTransform(1, 0, 0, 1, 0, 0); sx2.globalCompositeOperation = 'destination-in'; sx2.drawImage(dm, 0, 0);
     d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'screen'; d.globalAlpha = 0.85; d.drawImage(sc, 0, 0); d.restore();
     d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.8; d.fillText(text, bx, by); d.globalAlpha = 1; // 正面後面挖空：中間透得到背景，厚度只在側面看到
-    c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr);
+    c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(dc, 0, 0); c.globalAlpha = 1; c.scale(dpr, dpr * SY);
     // 3. 正面
     var off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
-    var o = off.getContext('2d'); o.scale(dpr, dpr); o.font = font; o.lineJoin = 'round';
+    var o = off.getContext('2d'); o.scale(dpr, dpr * SY); o.font = font; o.lineJoin = 'round';
     o.globalAlpha = 0.34; o.fillStyle = palGrad(o, DEEP, 1, offsetX, spanW); o.fillText(text, bx, by); // 中間要透（該透的地方要透）
     o.globalAlpha = 1; o.globalCompositeOperation = 'source-atop';
     // 邊緣顏色深、中間透：像玻璃和果凍，光在邊緣多走一段路
     o.save(); o.lineWidth = px * 0.15; o.strokeStyle = palGrad(o, DEEP, 1, offsetX, spanW); o.shadowColor = rgba(mid, 1); o.shadowBlur = px * 0.12; o.strokeText(text, bx, by); o.lineWidth = px * 0.05; o.strokeStyle = rgba(mid.map(function (v) { return Math.round(v * 0.75); }), 0.9); o.shadowBlur = 0; o.strokeText(text, bx, by); o.restore(); // 邊緣不透明、分量重
     // 裡面流動的折射光紋：幾條大起伏、斜斜的亮帶（照整串字的座標畫，字母之間接得起來），用這個字母的色系、以濾色疊上去
     var rc = document.createElement('canvas'); rc.width = off.width; rc.height = off.height;
-    var r = rc.getContext('2d'); r.scale(dpr, dpr); r.lineCap = 'round';
+    var r = rc.getContext('2d'); r.scale(dpr, dpr * SY); r.lineCap = 'round';
     caustics(r, W, H, bx, by, px, tw, offsetX, spanW, by - px * 0.74, by + px * 0.02, Math.round(offsetX) + 5);
     r.globalCompositeOperation = 'destination-in'; r.shadowBlur = 0; r.fillStyle = '#000'; r.font = font; r.fillText(text, bx, by); // 只留字裡面的部分
     o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.9; o.drawImage(rc, 0, 0, W, H); o.restore();
@@ -175,7 +176,7 @@
     o.globalCompositeOperation = 'source-over'; o.lineWidth = Math.max(1.2, px * 0.008); o.strokeStyle = 'rgba(255,255,255,.7)'; o.strokeText(text, bx, by);
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
     [dc, dm, sc, off, rc].forEach(function (t) { t.width = t.height = 0; }); // 暫存畫布馬上釋放
-    return { w: W, h: H, bx: bx, cy: H / 2 - (by - px * 0.36) }; // cy：字形中心比 canvas 中心高多少
+    return { w: W, h: H * SY, bx: bx, cy: (H / 2 - (by - px * 0.36)) * SY }; // cy：字形中心比 canvas 中心高多少
   }
   // 第一頁背景的潑漆：用跟字（薄荷、藍紫、粉）互補的珊瑚紅、琥珀黃、橘，幾團亂潑的漆＋噴濺小點＋甩出去的長條。
   // 固定亂數種子，每次畫出來都一樣；只在換尺寸時重畫一次
@@ -233,7 +234,7 @@
     hero.forEach(function (h) {
       var pre = m.measureText(h.word.slice(0, h.k)).width / 100 * px, gx = (h.wi ? wN * px + gap : 0) + pre;
       var r = drawJelly(h.cv, h.t, px, gx, spanW), lift = r.cy / H;
-      if (narrow) { h.o.nx = (-wd[h.wi] * px / 2 + pre - r.bx + r.w / 2) / W; h.o.ny = -0.155 + lift + (h.wi ? px / H : 0); }
+      if (narrow) { h.o.nx = (-wd[h.wi] * px / 2 + pre - r.bx + r.w / 2) / W; h.o.ny = -0.19 + lift + (h.wi ? px * 1.15 / H : 0); /* 字拉長了，兩行間距跟著拉開 */ }
       else { h.o.fx = (-spanW / 2 + gx - r.bx + r.w / 2) / W; h.o.fy = -0.08 + lift; }
     });
     dirty = true;
