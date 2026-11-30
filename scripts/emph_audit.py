@@ -295,8 +295,11 @@ def main() -> None:
         lines = tot["covered_key"] + tot["covered_plain"] + tot["missing"]
         print(f"[{uid}] 彩色字 {lines} 行：已有醒目框 {tot['covered_key']}、有框但不是醒目 {tot['covered_plain']}、沒有框 {tot['missing']}（讀字後對上構造、要補框 {added}）；有框的彩色字確認是構造名、要設成醒目 {emph}；標成醒目但沒彩色字的框 {tot['false_key']}")
     (ROOT / "scripts" / "emph_audit.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    if "--write" in sys.argv:
-        (ROOT / "scripts" / "emph_fixes.json").write_text(json.dumps(fixes, ensure_ascii=False, indent=1), encoding="utf-8")
+    if "--write" in sys.argv:  # 只覆寫這次跑的單元；注意要在「還沒套用 emph_fixes」的資料上跑（先把該單元的項目清空、重組，再跑）
+        fp = ROOT / "scripts" / "emph_fixes.json"
+        old = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
+        old.update(fixes)
+        fp.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
