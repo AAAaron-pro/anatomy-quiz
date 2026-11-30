@@ -363,7 +363,7 @@
    },
    "m_general_accessory_glands": {
     "zh": "通論 4 · 輸精管、精阜與四大副性腺通論 (壺腹/儲精囊/前列腺/尿道球腺)",
-    "en": "General 4 · Ductus deferens, seminal colliculus and the four accessory sex glands (ampulla/vesicular gland/prostate/bulbourethral gland)",
+    "en": "General 4 · Ductus deferens, colliculus seminalis and the four accessory sex glands (ampulla/vesicular gland/prostate/bulbourethral gland)",
     "zhShort": "通論 4 · 輸精管與四大副性腺通論：壺腹/儲精囊/前列腺/球腺",
     "enShort": "General 4 · Ductus deferens and the four accessory sex glands"
    },
@@ -393,9 +393,9 @@
    },
    "m_stallion_glands": {
     "zh": "公馬 Stallion 全套生殖道總覽、16 項離體標本、背腹側副性腺與精索扭轉",
-    "en": "Stallion · Overview of the reproductive tract, excised tract with 16 labeled structures, accessory glands (dorsal/ventral) and spermatic cord torsion",
+    "en": "Stallion · Overview of the reproductive tract, excised tract with 16 labeled structures, accessory glands (dorsal/ventral) and testicular torsion",
     "zhShort": "Stallion 公馬全套生殖道、副性腺與精索扭轉",
-    "enShort": "Stallion · Reproductive tract, accessory glands and cord torsion"
+    "enShort": "Stallion · Reproductive tract, accessory glands and testicular torsion"
    },
    "m_stallion_penis": {
     "zh": "公馬 Stallion 血管海綿體陰莖縱橫切面、雙層包皮與龜頭窩尿道竇",
@@ -429,7 +429,7 @@
    },
    "m_dog_tract_and_pelvis": {
     "zh": "公犬 Dog 全套生殖道總覽、直腸觸診前列腺、17 項離體標本與膀胱精阜解剖",
-    "en": "Dog · Overview of the reproductive tract, rectal palpation of the prostate, excised tract with 17 labeled structures, bladder and seminal colliculus",
+    "en": "Dog · Overview of the reproductive tract, rectal palpation of the prostate, excised tract with 17 labeled structures, bladder and colliculus seminalis",
     "zhShort": "Dog 公犬全套生殖道、直腸觸診前列腺與精阜",
     "enShort": "Dog · Reproductive tract, rectal palpation of prostate and colliculus"
    },
@@ -441,7 +441,7 @@
    },
    "m_dog_pelvic_penile_vasculature_muscles": {
     "zh": "公犬 Dog 骨盆膈肌群、離體陰莖血管與龜頭球動靜脈吻合細部解剖板",
-    "en": "Dog · Pelvic diaphragm muscles, excised penile vessels and detailed plates of bulbus glandis arteriovenous anastomoses",
+    "en": "Dog · Pelvic diaphragm muscles, excised penile vessels and detailed plates of the vessels and anastomoses of the bulbus glandis",
     "zhShort": "Dog 公犬骨盆膈肌群與深層陰莖血管實習",
     "enShort": "Dog · Pelvic diaphragm and deep penile vessels (lab)"
    },
@@ -483,9 +483,9 @@
    },
    "f_vagina_vestibule": {
     "zh": "通論 6 · 前後陰道上皮分界、陰道前庭括約肌與尿道下憩室探針示蹤",
-    "en": "General 6 · Epithelial boundary between cranial and caudal vagina, vestibular sphincter and probing of the suburethral diverticulum",
+    "en": "General 6 · Epithelial boundary between anterior and posterior vagina, vulvovaginal sphincter and probing of the suburethral diverticulum",
     "zhShort": "通論 6 · 前後陰道上皮、前庭括約肌與尿道下憩室",
-    "enShort": "General 6 · Vaginal epithelium, vestibular sphincter and suburethral diverticulum"
+    "enShort": "General 6 · Vaginal epithelium, vulvovaginal sphincter and suburethral diverticulum"
    },
    "f_ligaments_comparative": {
     "zh": "通論 7 · 生殖道四大韌帶 (懸韌帶/固有韌帶/闊韌帶三部/圓韌帶) 與骨盆三大腹膜囊",
@@ -549,7 +549,7 @@
    },
    "f_bitch_bursa": {
     "zh": "母犬 Bitch 卵巢囊 (Ovarian Bursa)、陰道前庭括約肌與腹面完整血管神經韌帶圖譜",
-    "en": "Bitch · Ovarian bursa, vestibular sphincter and ventral atlas of vessels, nerves and ligaments",
+    "en": "Bitch · Ovarian bursa, vulvovaginal sphincter and ventral atlas of vessels, nerves and ligaments",
     "zhShort": "Bitch 母犬脂肪性卵巢囊、陰道突與血管神經韌帶",
     "enShort": "Bitch · Fatty ovarian bursa, vaginal process and vessels, nerves, ligaments"
    },
@@ -755,7 +755,7 @@
    ],
    "m_stallion_glands/torsion_p22": [
     "公馬精索扭轉 0° / 180° / 360° 對照圖 (p.22)",
-    "Stallion spermatic cord torsion 0° / 180° / 360° comparison (p.22)"
+    "Stallion testicular torsion 0° / 180° / 360° comparison (p.22)"
    ],
    "m_stallion_penis/glans_longitudinal_photo": [
     "公馬龜頭縱切標本 1–6：尿道突與尿道竇 (p.46)",
@@ -943,7 +943,7 @@
    ],
    "m_dog_tract_and_pelvis/bladder_prostate_ventral_opened": [
     "公犬膀胱三角與精阜腹面切開觀 (p.73)",
-    "Dog trigone of the bladder and seminal colliculus, opened ventrally (p.73)"
+    "Dog trigone of the bladder and colliculus seminalis, opened ventrally (p.73)"
    ],
    "m_dog_testes_cryptorchidism/dog_scrot_xsec_p56": [
     "公犬陰囊與雙側睪丸橫切面 (p.56)",
@@ -1055,7 +1055,7 @@
    ],
    "f_ovary_general/ovary_cl_spec_p12": [
     "濾泡、排卵冠黃體與縱切黃體標本比較 (p.12)",
-    "Follicle, crown of the corpus luteum at the ovulation site and sectioned corpus luteum, specimen comparison (p.12)"
+    "Follicle, corpus luteum protruding from the surface (CL crown) and sectioned corpus luteum, specimen comparison (p.12)"
    ],
    "f_oviduct/regions_and_histology": [
     "輸卵管四分區與壺腹/峽部組織切片比較 (p.17)",
@@ -1099,7 +1099,7 @@
    ],
    "f_vagina_vestibule/epithelium_zones": [
     "前陰道 (柱狀上皮) 與前庭 (複層扁平上皮) 分界圖 (p.31)",
-    "Boundary between the cranial vagina (columnar epithelium) and the vestibule (stratified squamous epithelium) (p.31)"
+    "Boundary between the anterior vagina (columnar epithelium) and the vestibule (stratified squamous epithelium) (p.31)"
    ],
    "f_vagina_vestibule/suburethral_schem_p38": [
     "尿道下憩室矢狀模式圖 (p.38)",
@@ -1171,11 +1171,11 @@
    ],
    "f_cow_tract/plate_832_p42": [
     "母牛生殖道教科書版畫 832/833：加特納管與大前庭腺 (p.42)",
-    "Cow genital tract, textbook plates 832/833: Gartner's duct and major vestibular gland (p.42)"
+    "Cow genital tract, textbook plates 832/833: Gartner's duct and greater vestibular gland (p.42)"
    ],
    "f_ewe_tract/ewe_lat": [
     "教科書解剖版畫 834–836：子宮帆與前庭註記 (p.45)",
-    "Textbook plates 834–836: velum uteri and vestibule notes (p.45)"
+    "Textbook plates 834–836: uterine velum and vestibule notes (p.45)"
    ],
    "f_ewe_tract/ewe_open": [
     "切開標本：凹面杯狀子宮阜與子宮頸環 (p.47)",
@@ -1469,7 +1469,7 @@
    },
    "a_stomach": {
     "zh": "胸腹腔與胃",
-    "en": "Coelomic cavity and stomach"
+    "en": "Pleuroperitoneal cavity and stomach"
    },
    "a_liver_pancreas": {
     "zh": "十二指腸、胰臟與肝臟",
@@ -1531,7 +1531,7 @@
    ],
    "a_head_beak/p05": [
     "公雞雛頭部外觀構造 (p.5)",
-    "Head of a cockerel, external structures (p.5)"
+    "Head of a male chick, external structures (p.5)"
    ],
    "a_head_beak/p06": [
     "鸚鵡蠟膜與喙部構造 (p.6)",
@@ -1547,7 +1547,7 @@
    ],
    "a_mouth/p09": [
     "鳥類口腔鴻溝與周邊構造 (p.9)",
-    "Avian oropharynx and surrounding structures (p.9)"
+    "The choana in the avian mouth and surrounding structures (p.9)"
    ],
    "a_mouth/p10": [
     "口腔：後鼻孔裂與舌 (p.10)",
@@ -1555,7 +1555,7 @@
    ],
    "a_mouth/p11": [
     "鴨喙與舌解剖 (p.11)",
-    "Duck bill and tongue anatomy (p.11)"
+    "Duck beak and tongue anatomy (p.11)"
    ],
    "a_feathers/p12": [
     "鳥類外皮系統：羽毛結構 (p.12)",
@@ -1643,11 +1643,11 @@
    ],
    "a_stomach/p33": [
     "雞胸腹腔解剖標示圖 (p.33)",
-    "Chicken coelomic cavity, labeled dissection (p.33)"
+    "Thorax and abdomen of the chicken, labeled dissection (p.33)"
    ],
    "a_stomach/p34": [
     "雞胸腹腔消化器官標示圖 (p.34)",
-    "Chicken coelomic cavity, labeled digestive organs (p.34)"
+    "Thorax and abdomen of the chicken, labeled digestive organs (p.34)"
    ],
    "a_stomach/p35": [
     "雞胃內部構造 (p.35)",
@@ -1997,7 +1997,7 @@
    },
    "f_eyem": {
     "zh": "眼外肌與附屬構造",
-    "en": "Extraocular muscles and adnexa"
+    "en": "Extraocular muscles and accessory structures of the eye"
    },
    "f_eyeball": {
     "zh": "眼球構造",
@@ -2083,7 +2083,7 @@
    ],
    "f_lamina/p16": [
     "終板血管器（OVLT） (C p.41)",
-    "Vascular organ of the lamina terminalis (OVLT) (C p.41)"
+    "Organum vasculosum of the lamina terminalis (OVLT) (C p.41)"
    ],
    "f_limbic/p17": [
     "嗅腦腹側觀 (C p.42)",
@@ -2151,7 +2151,7 @@
    ],
    "f_trans_mid/p33": [
     "Transection 5：頂蓋前區 (C p.67)",
-    "Transection 5: pretectal area (C p.67)"
+    "Transection 5: pretectal region (C p.67)"
    ],
    "f_trans_mid/p34": [
     "Transection 5–6：動眼神經核與紅核 (C p.68)",
@@ -2167,7 +2167,7 @@
    ],
    "f_cbm/p37": [
     "後腦：橋腦與小腦（馬） (C p.71)",
-    "Hindbrain: pons and cerebellum (horse) (C p.71)"
+    "Metencephalon: pons and cerebellum (horse) (C p.71)"
    ],
    "f_cbm/p38": [
     "小腦三葉與功能 (C p.74)",
@@ -2295,7 +2295,7 @@
    ],
    "f_receptors/p70": [
     "壓覺（伸張）受器 (S1 p.12)",
-    "Pressure (stretch) receptors (S1 p.12)"
+    "Baroreceptors (stretch receptors) (S1 p.12)"
    ],
    "f_receptors/p71": [
     "化學受器 (S1 p.13)",
@@ -2315,7 +2315,7 @@
    ],
    "f_tongue/p73": [
     "輪廓與葉狀乳頭 (S1 p.16)",
-    "Vallate and foliate papillae (S1 p.16)"
+    "Circumvallate and foliate papillae (S1 p.16)"
    ],
    "f_tongue/p74": [
     "圓錐與邊緣乳頭 (S1 p.17)",
@@ -2335,7 +2335,7 @@
    ],
    "f_orbit/p79": [
     "眼眶尾側三孔 (S1 p.25)",
-    "Three caudal foramina of the orbit (S1 p.25)"
+    "Three openings in the caudal part of the orbit (S1 p.25)"
    ],
    "f_orbit/p80": [
     "眶骨膜 (S1 p.26)",
@@ -2343,7 +2343,7 @@
    ],
    "f_eyem/p81": [
     "眼的附屬構造 (S1 p.27)",
-    "Adnexa of the eye (S1 p.27)"
+    "Accessory structures of the eye (S1 p.27)"
    ],
    "f_eyem/p82": [
     "眼球外在肌 (S1 p.31)",
@@ -2411,11 +2411,11 @@
    ],
    "f_inner/p98": [
     "橢圓囊斑 (S2 p.24)",
-    "Macula of the utricle (S2 p.24)"
+    "Utricular macula (S2 p.24)"
    ],
    "f_inner/p99": [
     "壺腹嵴 (S2 p.26)",
-    "Ampullary crest (S2 p.26)"
+    "Crista ampullaris (S2 p.26)"
    ]
   }
  }
