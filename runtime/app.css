@@ -160,6 +160,7 @@ details.br>summary:hover{background:var(--soft)}
 .tabs button{flex:1;min-height:44px;min-width:58px;border:0;background:none;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .pane{padding:14px 18px;overflow:auto;min-height:0}
+.ins-body{display:contents}
 .pane p{margin:0 0 10px}
 .chain{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .chain li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
@@ -363,7 +364,15 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   .mtabs a[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
   .mtabs .badge{position:absolute;top:4px;left:calc(50% + 6px)}
   .work-foot{bottom:var(--tabh)}
-  .inspector{bottom:var(--tabh);height:min(50dvh,calc(100dvh - var(--tabh) - 60px));transform:translateY(calc(100% + var(--tabh) + 12px))}
+  .inspector{bottom:var(--tabh);height:min(56dvh,calc(100dvh - var(--tabh) - 60px));transform:translateY(calc(100% + var(--tabh) + 12px))}
+  body.has-sel .page-atlas{padding-bottom:56dvh}
+  /* 標題區壓縮：出處在圖版標題已有，手機不重複 */
+  .ins-head{padding:8px 64px 6px 16px;gap:1px}.ins-head::before{margin-bottom:2px;grid-column:1/-1;justify-self:center;transform:translateX(24px)}
+  .ins-head h2{font-size:22px}.ins-head .zh{font-size:14px}.ins-head .src{display:none}
+  /* 標題與分頁列固定，下方說明＋關聯一起捲動，關聯排在最後（往下滑才看到）。不用 sticky：iOS Safari 在會位移的固定面板裡畫 sticky 會疊字 */
+  .ins-body{display:block;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+  .ins-body .pane{overflow:visible}
+  .ins-body .rels{padding-bottom:16px}
   .toast{bottom:calc(var(--tabh) + 12px)}
   .work,.page{grid-template-columns:minmax(0,1fr)}
   .work-head{padding:10px 12px;gap:8px}
