@@ -367,7 +367,8 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   /* 底部面板整塊捲動：分頁列黏在頂端，說明內容佔主要空間，關聯排在最後（往下滑才看到） */
   .inspector{display:block;overflow-y:auto;overscroll-behavior:contain}
   .inspector .pane{overflow:visible}
-  .inspector .tabs{position:sticky;top:0;z-index:2;background:var(--panel)}
+  .inspector .tabs{position:sticky;top:0;z-index:2;background:var(--panel);padding-right:58px}
+  .inspector #closeIns{display:grid;position:sticky;top:0;z-index:3;width:44px;margin:10px 10px -54px auto} /* 關閉鈕跟分頁列一起黏在頂端，分頁列右邊留位置給它 */
   .inspector .rels{padding-bottom:16px}
   .toast{bottom:calc(var(--tabh) + 12px)}
   .work,.page{grid-template-columns:minmax(0,1fr)}

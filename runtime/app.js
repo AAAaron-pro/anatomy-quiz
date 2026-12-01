@@ -508,7 +508,7 @@
     if (facet >= panes.length) facet = 0;
     var rl = rels(k), st = ins.scrollTop, same = ins.dataset.unit === k;
     ins.dataset.unit = k;
-    ins.innerHTML = '<div class="ins-head ' + tierCls(k) + '"><button class="icon-btn" id="closeIns" aria-label="關閉">✕</button>' +
+    ins.innerHTML = '<button class="icon-btn" id="closeIns" aria-label="關閉">✕</button><div class="ins-head ' + tierCls(k) + '">' +
       '<span class="tier"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) + '</span>' +
       '<h2>' + esc(enName(u)) + '</h2><span class="zh">' + esc(u.zh) + '</span><span class="src">' + esc((unitViews(k)[0] || {}).cite || '') + '</span></div>' +
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
