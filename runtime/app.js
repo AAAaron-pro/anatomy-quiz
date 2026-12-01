@@ -506,16 +506,14 @@
     }
     var u = U[k], panes = facetPanes(k);
     if (facet >= panes.length) facet = 0;
-    var rl = rels(k), st = ins.scrollTop, same = ins.dataset.unit === k;
-    ins.dataset.unit = k;
-    ins.innerHTML = '<button class="icon-btn" id="closeIns" aria-label="關閉">✕</button><div class="ins-head ' + tierCls(k) + '">' +
+    var rl = rels(k);
+    ins.innerHTML = '<div class="ins-head ' + tierCls(k) + '"><button class="icon-btn" id="closeIns" aria-label="關閉">✕</button>' +
       '<span class="tier"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) + '</span>' +
       '<h2>' + esc(enName(u)) + '</h2><span class="zh">' + esc(u.zh) + '</span><span class="src">' + esc((unitViews(k)[0] || {}).cite || '') + '</span></div>' +
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
-      '<div class="pane" role="tabpanel">' + panes[facet][1]() + '</div>' +
+      '<div class="ins-body"><div class="pane" role="tabpanel">' + panes[facet][1]() + '</div>' +
       '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(U[r.k].zh + '：' + r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</button>'; }).join('') +
-      (u.content ? '<a class="rel primary" href="#unit/' + k + '">單元頁</a>' : '') + '</div>';
-    ins.scrollTop = same ? Math.min(st, $('.ins-head', ins).offsetHeight) : 0; // 手機面板整塊捲動：換單元回頂端，換分頁停在分頁列
+      (u.content ? '<a class="rel primary" href="#unit/' + k + '">單元頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
   }
   function selectUnit(k) {
     R.unit = k;
