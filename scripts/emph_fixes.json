@@ -387,6 +387,670 @@
     15.65,
     5.74
    ]
+  },
+  {
+   "fig": "m_boar_divert",
+   "view": "lateral",
+   "op": "emph",
+   "u": "bulbourethral-gland",
+   "line": [
+    46.25,
+    4.52,
+    4.19,
+    3.58
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_boar_divert",
+   "view": "boar_silhouette_p47",
+   "op": "emph",
+   "u": "preputial-diverticulum",
+   "line": [
+    49.81,
+    81.72,
+    8.06,
+    3.61
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "artery",
+   "op": "emph",
+   "u": "ductus-deferens",
+   "line": [
+    67.94,
+    80.65,
+    14.37,
+    2.94
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "artery",
+   "op": "emph",
+   "u": "urethra",
+   "line": [
+    14.69,
+    77.63,
+    6.81,
+    3.59
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "artery",
+   "op": "emph",
+   "u": "prostate",
+   "line": [
+    33.75,
+    86.78,
+    8.19,
+    2.94
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "vessels",
+   "op": "emph",
+   "u": "body-of-penis",
+   "line": [
+    23.0,
+    79.15,
+    12.75,
+    2.84
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "vessels",
+   "op": "emph",
+   "u": "prepuce",
+   "line": [
+    76.0,
+    88.19,
+    7.81,
+    3.57
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "penis_planes_ae_p78",
+   "op": "emph",
+   "u": "corpus-spongiosum-penis",
+   "line": [
+    28.19,
+    34.01,
+    19.62,
+    4.7
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "penis_planes_ae_p78",
+   "op": "emph",
+   "u": "corpus-cavernosum-penis",
+   "line": [
+    33.19,
+    41.37,
+    19.56,
+    4.7
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "penis_planes_ae_p78",
+   "op": "emph",
+   "u": "bulbus-glandis",
+   "line": [
+    37.25,
+    49.11,
+    15.31,
+    4.57
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "penis_planes_ae_p78",
+   "op": "emph",
+   "u": "prepuce",
+   "line": [
+    61.81,
+    55.71,
+    9.0,
+    4.57
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_ospenis",
+   "view": "penis_planes_ae_p78",
+   "op": "emph",
+   "u": "os-penis",
+   "line": [
+    79.44,
+    73.6,
+    9.06,
+    4.57
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_tract_and_pelvis",
+   "view": "dog_pelv_sag_p70",
+   "op": "emph",
+   "u": "ductus-deferens",
+   "line": [
+    12.84,
+    0.8,
+    19.73,
+    3.42
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_tract_and_pelvis",
+   "view": "dog_pelv_sag_p70",
+   "op": "emph",
+   "u": "bulbospongiosus-muscle",
+   "line": [
+    78.37,
+    39.01,
+    19.92,
+    7.56
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_tract_and_pelvis",
+   "view": "dog_pelv_sag_p70",
+   "op": "emph",
+   "u": "urethra",
+   "line": [
+    81.21,
+    50.64,
+    8.92,
+    4.46
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_tract_and_pelvis",
+   "view": "dog_pelv_sag_p70",
+   "op": "emph",
+   "u": "orifice-of-ductus-deferens",
+   "line": [
+    33.08,
+    84.0,
+    30.49,
+    3.5
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_pelv_musc_p74",
+   "op": "emph",
+   "u": "urethra",
+   "line": [
+    59.5,
+    24.76,
+    8.31,
+    4.29
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_pelv_musc_p74",
+   "op": "emph",
+   "u": "prostate",
+   "line": [
+    69.94,
+    24.76,
+    9.19,
+    4.29
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_pelv_musc_p74",
+   "op": "emph",
+   "u": "ischial-tuberosity",
+   "line": [
+    84.62,
+    67.74,
+    14.44,
+    4.29
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_pelv_musc_p74",
+   "op": "emph",
+   "u": "urethra",
+   "line": [
+    81.19,
+    79.4,
+    8.31,
+    4.17
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_pelv_musc_p74",
+   "op": "emph",
+   "u": "bulb-of-penis",
+   "line": [
+    78.56,
+    85.95,
+    12.69,
+    4.29
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_iso_vasc_p75",
+   "op": "emph",
+   "u": "corpus-spongiosum-penis",
+   "line": [
+    1.06,
+    66.22,
+    19.62,
+    3.94
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_iso_vasc_p75",
+   "op": "emph",
+   "u": "corpus-cavernosum-penis",
+   "line": [
+    9.5,
+    72.31,
+    19.62,
+    3.94
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_iso_vasc_p75",
+   "op": "emph",
+   "u": "bulbus-glandis",
+   "line": [
+    54.25,
+    85.48,
+    15.44,
+    4.03
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_root_vasc_p77",
+   "op": "emph",
+   "u": "corpus-cavernosum-penis",
+   "line": [
+    68.0,
+    56.15,
+    20.94,
+    4.9
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_dog_pelvic_penile_vasculature_muscles",
+   "view": "dog_root_vasc_p77",
+   "op": "emph",
+   "u": "corpus-spongiosum-penis",
+   "line": [
+    9.44,
+    84.31,
+    20.62,
+    4.9
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_tom_spines",
+   "view": "tom_vent_draw_p62",
+   "op": "emph",
+   "u": "bulbourethral-gland",
+   "line": [
+    39.67,
+    65.89,
+    26.14,
+    3.02
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "m_tom_spines",
+   "view": "tom_glands_long_p62",
+   "op": "emph",
+   "u": "bulbourethral-gland",
+   "line": [
+    47.05,
+    2.89,
+    24.1,
+    8.52
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ovary_general",
+   "view": "folliculogenesis_cycle",
+   "op": "emph",
+   "u": "secondary-follicle",
+   "line": [
+    65.75,
+    2.13,
+    8.94,
+    6.78
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ovary_general",
+   "view": "folliculogenesis_cycle",
+   "op": "emph",
+   "u": "primary-follicles",
+   "line": [
+    29.88,
+    11.24,
+    6.75,
+    6.3
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ovary_general",
+   "view": "folliculogenesis_cycle",
+   "op": "emph",
+   "u": "degenerating-corpus-luteum-corpus-albicans",
+   "line": [
+    12.12,
+    12.79,
+    14.19,
+    8.24
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ovary_general",
+   "view": "folliculogenesis_cycle",
+   "op": "emph",
+   "u": "vesicular-graafian-follicle",
+   "line": [
+    80.25,
+    24.61,
+    16.44,
+    6.98
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ovary_general",
+   "view": "folliculogenesis_cycle",
+   "op": "emph",
+   "u": "primordial-follicles",
+   "line": [
+    1.44,
+    34.59,
+    9.69,
+    6.98
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ovary_general",
+   "view": "folliculogenesis_cycle",
+   "op": "emph",
+   "u": "corpus-luteum",
+   "line": [
+    17.5,
+    87.4,
+    13.81,
+    4.84
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_vagina_vestibule",
+   "view": "suburethral_schem_p38",
+   "op": "emph",
+   "u": "suburethral-diverticulum",
+   "line": [
+    78.0,
+    71.36,
+    14.25,
+    15.02
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ligaments_comparative",
+   "view": "sagittal_pouches_p36",
+   "op": "emph",
+   "u": "mesosalpinx",
+   "line": [
+    87.88,
+    26.98,
+    10.88,
+    6.05
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_ligaments_comparative",
+   "view": "sagittal_pouches_p36",
+   "op": "emph",
+   "u": "mesometrium",
+   "line": [
+    77.81,
+    50.47,
+    12.31,
+    5.93
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_bitch_bursa",
+   "view": "ventral",
+   "op": "emph",
+   "u": "ovarian-bursa",
+   "line": [
+    79.5,
+    3.12,
+    11.19,
+    2.95
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "omentum_reflected_uterus",
+   "op": "emph",
+   "u": "uterine-horn",
+   "line": [
+    38.31,
+    53.01,
+    10.12,
+    3.57
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "omentum_reflected_uterus",
+   "op": "emph",
+   "u": "uterine-horn",
+   "line": [
+    85.62,
+    58.5,
+    9.06,
+    3.57
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "omentum_reflected_uterus",
+   "op": "emph",
+   "u": "fat-in-broad-ligament",
+   "line": [
+    86.06,
+    65.04,
+    10.56,
+    3.57
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "omentum_reflected_uterus",
+   "op": "emph",
+   "u": "ureter",
+   "line": [
+    85.62,
+    71.75,
+    5.5,
+    3.57
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "omentum_reflected_uterus",
+   "op": "emph",
+   "u": "uterine-body",
+   "line": [
+    41.38,
+    74.8,
+    7.88,
+    3.57
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "deep_retroperitoneal_p77",
+   "op": "emph",
+   "u": "ovary",
+   "line": [
+    48.25,
+    45.3,
+    3.62,
+    3.52
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "deep_retroperitoneal_p77",
+   "op": "emph",
+   "u": "ovary",
+   "line": [
+    90.69,
+    52.77,
+    3.19,
+    3.52
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "deep_retroperitoneal_p77",
+   "op": "emph",
+   "u": "uterine-horn",
+   "line": [
+    47.5,
+    76.17,
+    3.94,
+    3.52
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "deep_retroperitoneal_p77",
+   "op": "emph",
+   "u": "ureter",
+   "line": [
+    47.5,
+    88.26,
+    3.94,
+    3.52
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "left_lateral_pelvic_p78",
+   "op": "emph",
+   "u": "ovary",
+   "line": [
+    24.44,
+    15.92,
+    2.75,
+    3.5
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "left_lateral_pelvic_p78",
+   "op": "emph",
+   "u": "uterine-horn",
+   "line": [
+    18.0,
+    33.83,
+    10.19,
+    3.5
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_bitch_lab_dissection",
+   "view": "left_lateral_pelvic_p78",
+   "op": "emph",
+   "u": "uterine-horn",
+   "line": [
+    19.31,
+    51.67,
+    7.88,
+    3.5
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "m_shared_thermo",
+   "view": "cremaster_origin_p32",
+   "op": "add",
+   "u": "inguinal-canal",
+   "box": [
+    57.71,
+    29.67,
+    15.91,
+    1.94
+   ],
+   "text": "I Inguinal canal (between rings)",
+   "why": "frame"
   }
  ],
  "avian": [
@@ -688,6 +1352,85 @@
     2.96
    ],
    "text": "T' Thyroid gland"
+  },
+  {
+   "fig": "a_cloaca",
+   "view": "p42",
+   "op": "emph",
+   "u": "ureteric-orifice",
+   "line": [
+    47.43,
+    37.69,
+    13.33,
+    3.98
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "a_cloaca",
+   "view": "p42",
+   "op": "emph",
+   "u": "oviduct-bursa",
+   "line": [
+    57.22,
+    86.85,
+    22.78,
+    3.8
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "a_male",
+   "view": "p53",
+   "op": "emph",
+   "u": "seminal-glomus",
+   "line": [
+    64.24,
+    78.61,
+    4.17,
+    3.89
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "a_male",
+   "view": "p53",
+   "op": "emph",
+   "u": "seminal-glomus",
+   "line": [
+    64.24,
+    78.61,
+    4.17,
+    3.89
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "a_immune",
+   "view": "p69",
+   "op": "emph",
+   "u": "thymus",
+   "line": [
+    56.6,
+    30.37,
+    5.62,
+    3.43
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "a_respiration",
+   "view": "p44",
+   "op": "add",
+   "u": "interclavicular-air-sac",
+   "box": [
+    81.74,
+    36.2,
+    10.93,
+    5.19
+   ],
+   "text": "Interclavicular air mc",
+   "why": "frame"
   }
  ],
  "neuro": [
@@ -807,6 +1550,241 @@
     32.92,
     2.96
    ]
+  },
+  {
+   "fig": "f_limbic",
+   "view": "p18",
+   "op": "emph",
+   "u": "fimbria",
+   "line": [
+    49.58,
+    57.31,
+    7.64,
+    3.15
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_limbic",
+   "view": "p18",
+   "op": "emph",
+   "u": "fornix",
+   "line": [
+    30.42,
+    60.0,
+    7.71,
+    3.24
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_cbm",
+   "view": "p38",
+   "op": "emph",
+   "u": "rostral-lobe",
+   "line": [
+    59.72,
+    11.57,
+    12.78,
+    3.43
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_cbm",
+   "view": "p38",
+   "op": "emph",
+   "u": "caudal-lobe",
+   "line": [
+    66.67,
+    22.04,
+    12.36,
+    3.52
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_cbm",
+   "view": "p38",
+   "op": "emph",
+   "u": "flocculus",
+   "line": [
+    63.75,
+    45.09,
+    7.15,
+    3.52
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_cbm",
+   "view": "p38",
+   "op": "emph",
+   "u": "nodulus",
+   "line": [
+    43.89,
+    55.28,
+    7.5,
+    2.69
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_spinal",
+   "view": "p53",
+   "op": "emph",
+   "u": "substantia-gelatinosa",
+   "line": [
+    80.69,
+    56.02,
+    18.06,
+    2.87
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_spinal",
+   "view": "p53",
+   "op": "emph",
+   "u": "dorsal-horn",
+   "line": [
+    28.54,
+    57.69,
+    11.18,
+    2.78
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_spinal",
+   "view": "p53",
+   "op": "emph",
+   "u": "intermediolateral-nucleus",
+   "line": [
+    28.54,
+    61.94,
+    10.83,
+    2.78
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_spinal",
+   "view": "p53",
+   "op": "emph",
+   "u": "intermediolateral-nucleus",
+   "line": [
+    81.6,
+    62.22,
+    14.79,
+    4.81
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_spinal",
+   "view": "p53",
+   "op": "emph",
+   "u": "ventral-horn",
+   "line": [
+    28.54,
+    67.87,
+    10.9,
+    2.87
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_spinal",
+   "view": "p54",
+   "op": "emph",
+   "u": "pyramid",
+   "line": [
+    82.43,
+    30.0,
+    8.12,
+    3.52
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_cn_skull",
+   "view": "p59",
+   "op": "emph",
+   "u": "optic-canal",
+   "line": [
+    71.11,
+    66.11,
+    10.62,
+    4.54
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_cn7",
+   "view": "p65",
+   "op": "emph",
+   "u": "great-auricular-nerve",
+   "line": [
+    46.32,
+    44.26,
+    11.46,
+    5.65
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_skin",
+   "view": "p69",
+   "op": "emph",
+   "u": "root-hair-plexus",
+   "line": [
+    30.97,
+    43.15,
+    22.08,
+    7.59
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_orbit",
+   "view": "p79",
+   "op": "emph",
+   "u": "rostral-alar-foramen",
+   "line": [
+    55.35,
+    54.72,
+    13.06,
+    2.59
+   ],
+   "why": "frame"
+  },
+  {
+   "fig": "f_eyeball",
+   "view": "p87",
+   "op": "emph",
+   "u": "dilator-pupillae",
+   "line": [
+    78.12,
+    26.02,
+    9.31,
+    3.8
+   ],
+   "why": "underline"
+  },
+  {
+   "fig": "f_skin",
+   "view": "p69",
+   "op": "add",
+   "u": "free-nerve-ending",
+   "box": [
+    88.45,
+    11.3,
+    5.65,
+    37.31
+   ],
+   "text": "Free nerve ending",
+   "why": "frame"
   }
  ]
 }

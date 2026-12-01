@@ -2934,6 +2934,16 @@
    "longitudinal-fold",
    "母羊子宮頸具環狀皺襞與交錯突起，無縱褶",
    "母羊子宮頸具排列不對齊的環狀皺襞，無縱褶"
+  ],
+  [
+   "vaginal-process-of-peritoneum",
+   "\"generic\":true",
+   "\"generic\":false"
+  ],
+  [
+   "vaginal-process-of-peritoneum",
+   "\"content\":null",
+   "\"content\":{\"intro\":[\"腹膜陰道突是腹壁腹膜經陰道環（vaginal ring）向外突入腹股溝管所形成的囊袋；講義 Female p.35 說子宮圓韌帶從輸卵管末端延伸到「the fundus of the vaginal process of the peritoneum」，也就是圓韌帶末端伸進這個囊袋的底部。\",\"講義 Female p.63、p.74 母犬腹側圖把它和陰道環一起標出（h. Vaginal ring、i. Vaginal process of peritoneum）；p.36 母犬骨盆矢狀切面以紅底線標示。公畜的同源構造在睪丸下降時形成包住睪丸與精索的鞘膜（Male p.15 Descent of the testes）。\"],\"inter\":[[\"子宮圓韌帶\",\"腹膜陰道突\",\"末端伸入\",\"經陰道環進入腹股溝管，止於陰道突底部（Female p.35）\"],[\"陰道環\",\"腹膜陰道突\",\"囊袋的腹腔開口\",\"陰道環是入口，陰道突是入口以外的囊袋（Female p.63、p.74）\"]],\"fnMain\":\"腹膜經陰道環突入腹股溝管形成的囊袋，容納母犬子宮圓韌帶的末端；也是腹股溝疝氣時腹腔內容物可以滑入的通道。\",\"fnPts\":[\"由腹壁腹膜經陰道環突入腹股溝管\",\"母犬：子宮圓韌帶末端伸到陰道突底部（Female p.35）\",\"公畜：同源構造在睪丸下降時形成鞘膜，包住睪丸與精索\"],\"sp\":[[\"u\",\"母牛：講義未說明\"],[\"u\",\"母羊：講義未說明\"],[\"u\",\"母豬：講義未說明\"],[\"u\",\"母馬：講義未說明\"],[\"y\",\"母犬：有，子宮圓韌帶伸入其中（Female p.35、p.36、p.63、p.74）\"],[\"u\",\"母貓：講義未說明\"]],\"exam\":[[\"past\",\"母犬腹側圖：h. Vaginal ring、i. Vaginal process of peritoneum（Female p.63、p.74）\"],[\"mix\",\"陰道環是開口，腹膜陰道突是開口以外的囊袋，兩者不要混淆\"],[\"mix\",\"子宮圓韌帶止於陰道突底部；卵巢固有韌帶則連卵巢與子宮角（Female p.35）\"],[\"clin\",\"母犬腹股溝疝氣：子宮或腸管可經陰道環滑入腹膜陰道突\"]],\"rel\":[[\"vaginal-ring\",\"空間\",\"陰道環是腹膜陰道突的腹腔開口\"],[\"round-ligament-of-uterus\",\"空間\",\"子宮圓韌帶末端伸入陰道突底部\"],[\"inguinal-canal\",\"空間\",\"腹膜陰道突穿過腹股溝管\"],[\"tunica-vaginalis\",\"功能\",\"公畜的同源構造形成鞘膜\"]]}"
   ]
  ],
  "avian": [

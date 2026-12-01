@@ -135,6 +135,16 @@ def apply_mark_fixes(uid: str, d: dict) -> None:
     for fx in json.loads(p.read_text(encoding="utf-8")).get(uid, []):
         v = next((v for v in d["figs"].get(fx["fig"], {}).get("views", []) if v["id"] == fx["view"]), None)
         assert v, f"[{uid}] 標記修正層找不到圖 {fx['fig']}/{fx['view']}"
+        if fx.get("add"):  # 管線漏掉的標籤（例如兩個字被 OCR 併成一框）：直接補一個框
+            assert fx["u"] in d["units"], f"[{uid}] 標記修正層：補框的單元 {fx['u']} 不存在"
+            if not any(m["u"] == fx["u"] and m["box"] == fx["box"] for m in v["marks"]):
+                v["marks"].append({"u": fx["u"], "box": fx["box"], "at": None, "emph": fx.get("emph"), "card": None})
+            app = {"fig": fx["fig"], "view": fx["view"]}
+            if app not in d["units"][fx["u"]].setdefault("apps", []):
+                d["units"][fx["u"]]["apps"].append(app)
+            if fx.get("emph") and d["units"][fx["u"]].get("tier") in ("base", "note"):
+                d["units"][fx["u"]]["tier"] = "key"
+            continue
         hit = [m for m in v["marks"] if m["u"] == fx["u"] and [round(x, 1) for x in m["box"]] == [round(x, 1) for x in fx["box"]]]
         if not hit:  # 來源資料已經拿掉（例如生殖系統 build_app 的 mark_fixes）就不用再處理，但要讓人看得到
             print(f"[{uid}] 標記修正層：{fx['fig']}/{fx['view']} {fx['u']} 已不在資料裡，略過")
@@ -172,11 +182,17 @@ def apply_emph_fixes(uid: str, d: dict) -> None:
     p = ROOT / "scripts" / "emph_fixes.json"
     fx_all = json.loads(p.read_text(encoding="utf-8")).get(uid, []) if p.exists() else []
     hit = lambda a, b: min(a[0] + a[2], b[0] + b[2]) > max(a[0], b[0]) and min(a[1] + a[3], b[1] + b[3]) > max(a[1], b[1])
-    n = {"emph": 0, "unemph": 0, "add": 0}
+    n = {"emph": 0, "unemph": 0, "add": 0, "shrink": 0}
     for fx in fx_all:
         v = next((v for v in d["figs"].get(fx["fig"], {}).get("views", []) if v["id"] == fx["view"]), None)
         if not v or fx["u"] not in d["units"]:
             print(f"[{uid}] 醒目修正：找不到 {fx['fig']}/{fx['view']} 或單元 {fx['u']}，略過")
+            continue
+        if fx["op"] == "shrink":  # 兩個標籤被併成一框：舊框縮回自己的字，另一個字由 add 補框
+            for m in v["marks"]:
+                if m["u"] == fx["u"] and hit(m["box"], fx["line"]):
+                    m["box"] = fx["box"]
+                    n["shrink"] += 1
             continue
         if fx["op"] == "add":
             same = [m for m in v["marks"] if m["u"] == fx["u"] and hit(m["box"], fx["box"])]
