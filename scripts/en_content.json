@@ -17903,6 +17903,26 @@
      "Neck surgery (e.g. thyroidectomy, tracheotomy) must identify this artery to avoid major hemorrhage"
     ]
    ]
+  },
+  "isthmus-of-stomach": {
+   "fnMain": [
+    "連接腺胃與肌胃的狹窄過渡區，把在腺胃混合了消化液的食物送進肌胃研磨。",
+    "Narrow transition between the proventriculus and the ventriculus (gizzard); passes food mixed with proventricular secretions into the gizzard for grinding."
+   ],
+   "exam": [
+    [
+     "講義 p.34：a. Proventriculus、c. Isthmus、b. Gizzard；p.35 同一處稱 Intermediate zone",
+     "Handout p.34: a. proventriculus, c. isthmus, b. gizzard; p.35 calls the same region the intermediate zone"
+    ],
+    [
+     "胃峽部在腺胃與肌胃之間；輸卵管峽部在膨大部與子宮之間，名字一樣但是不同構造",
+     "The gastric isthmus lies between proventriculus and gizzard; the oviduct isthmus lies between magnum and uterus — same name, different structures"
+    ],
+    [
+     "胃峽部接腺胃與肌胃；幽門部接肌胃與十二指腸",
+     "The gastric isthmus joins proventriculus and gizzard; the pyloric part joins gizzard and duodenum"
+    ]
+   ]
   }
  },
  "neuro": {
