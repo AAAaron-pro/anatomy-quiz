@@ -18,7 +18,7 @@ window.HUB_UNITS = [
   "ls": "VetRepro_v2",
   "db": "VetRepro_DB_v1",
   "lsV1": "VetRepro_Fallback_v1",
-  "total": 273,
+  "total": 274,
   "title": "獸醫生殖系統解剖圖譜"
  },
  {

@@ -112,12 +112,34 @@ def audit_view(img: Path, v: dict) -> dict:
             m = v["marks"][i]
             key = m.get("t") == "key" or (not m.get("t") and m.get("emph"))
             out["covered_key" if key else "covered_plain"].append({"i": i, "u": m["u"], "box": pct})
+    framed = [g for _k, g in frame_regions(rgb)]  # 紅框／紅底線圍住的醒目（黑字）不算誤標
     for i, m in enumerate(v["marks"]):
         key = m.get("t") == "key" or (not m.get("t") and m.get("emph"))
-        if key and i not in hit_marks:
+        near = lambda g, r: overlap([g[0], g[1] - (r[3] - r[1]) * 1.5, g[2], g[3] + 4], r) > 0
+        if key and i not in hit_marks and not any(near(g, rects[i]) for g in framed):
             r = [int(x) for x in rects[i]]
             if mask[max(0, r[1]):r[3], max(0, r[0]):r[2]].sum() < 0.03 * max(1, (r[2] - r[0]) * (r[3] - r[1])):
                 out["false_key"].append({"i": i, "u": m["u"]})
+    return out
+
+
+def frame_regions(rgb: np.ndarray) -> list:
+    """講義另一種醒目：黑字外面加紅框，或字下面畫紅底線（生殖 p36 Vaginal process）。回傳 [(kind, [x0,y0,x1,y1])]，frame＝框內、underline＝底線本身。"""
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    h, s, v = hsv[..., 0].astype(int), hsv[..., 1].astype(int), hsv[..., 2].astype(int)
+    red = (((h <= 8) | (h >= 170)) & (s >= 120) & (v >= 90)).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(red, 8)
+    H, W = red.shape
+    out = []
+    for i in range(1, n):
+        x, y, w, hh, a = st[i]
+        if w >= 30 and hh <= max(6, 0.012 * H) and a >= 0.6 * w:  # 細長實心＝底線
+            out.append(("underline", [x, y, x + w, y + hh]))
+        elif w >= 25 and hh >= 14 and a / (w * hh) < 0.25 and w < 0.9 * W:  # 只有邊框
+            sub = lab[y:y + hh, x:x + w] == i
+            e = max(2, min(w, hh) // 8)
+            if sub[:e].mean() + sub[-e:].mean() + sub[:, :e].mean() + sub[:, -e:].mean() > 1.2:
+                out.append(("frame", [x + e, y + e, x + w - e, y + hh - e]))
     return out
 
 
@@ -238,6 +260,25 @@ def match_units(text: str, words: list, aliases: list) -> list:
     return out
 
 
+def fuzzy_units(text: str, words: list, aliases: list) -> list:
+    """OCR 讀錯幾個字母時（Vaainal Drocess）：和單元名稱裡同樣字數的片段比相似度，≥ 0.8 才算。"""
+    from difflib import SequenceMatcher
+    ts = [w for w in re.findall(r"[a-z]+", text.lower()) if w not in ("the", "of", "and", "a")]
+    if len(ts) < 2:  # 單一個字太容易對錯（Vaainal 對到別的韌帶）
+        return []
+    q, best = " ".join(ts), (0.0, None)
+    for k, t, _zh in aliases:
+        if not t or len(t) < len(ts):
+            continue
+        for i in range(len(t) - len(ts) + 1):
+            r = SequenceMatcher(None, q, " ".join(t[i:i + len(ts)])).ratio()
+            if r > best[0]:
+                best = (r, k)
+    if best[0] < 0.8 or not words:
+        return []
+    return [(best[1], words[0][1], words[-1][2])]
+
+
 def name_overlap(text: str, name: str) -> bool:
     """讀到的彩色字和構造名稱至少有一個字相符（前 4 個字母相同，tunica≈tunic、lig.≈ligament）。"""
     a = [w for w in re.findall(r"[a-z]+", text.lower()) if len(w) >= 3]
@@ -277,12 +318,66 @@ def main() -> None:
                         for x in r[kind]:
                             b = x["box"]
                             todo.append((fid, v["id"], W, H, rgb, mask, [int(b[0] / 100 * W), int(b[1] / 100 * H), int((b[0] + b[2]) / 100 * W) + 1, int((b[1] + b[3]) / 100 * H) + 1], kind, x.get("u")))
+        # 紅框／紅底線：框到的既有標籤設成醒目；框裡沒有標籤，或標籤其實是兩個字被併成一框，就讀黑字補框
+        for fid, f in d["figs"].items():
+            for v in f["views"]:
+                img = ROOT / uid / v["img"]
+                if not img.exists() or not v["marks"]:
+                    continue
+                rgb = np.asarray(Image.open(img).convert("RGB"))
+                H, W = rgb.shape[:2]
+                regs = frame_regions(rgb)
+                if not regs:
+                    continue
+                gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(int)
+                rects = [[m["box"][0] / 100 * W, m["box"][1] / 100 * H, (m["box"][0] + m["box"][2]) / 100 * W, (m["box"][1] + m["box"][3]) / 100 * H] for m in v["marks"]]
+                lh = float(np.median([r[3] - r[1] for r in rects]))
+                for kind, g in regs:
+                    if kind == "underline":  # 底線上方一行字
+                        g = [g[0], int(g[1] - 1.3 * lh), g[2], g[1]]
+                    g = [max(0, g[0]), max(0, g[1]), min(W, g[2]), min(H, g[3])]
+                    ga = max(1, (g[2] - g[0]) * (g[3] - g[1]))
+                    if g[2] - g[0] < 8 or g[3] - g[1] < 8:
+                        continue
+                    dark = gray < (np.median(gray[g[1]:g[3], g[0]:g[2]]) - 60)  # 講義字是灰黑色，門檻跟著底色走
+                    if dark[g[1]:g[3], g[0]:g[2]].mean() < 0.02:
+                        continue
+                    tot["frames"] = tot.get("frames", 0) + 1
+                    ms = [i for i, r in enumerate(rects) if overlap(g, r) > 0.4 * min(ga, (r[2] - r[0]) * (r[3] - r[1]))]
+                    line = [round(g[0] / W * 100, 2), round(g[1] / H * 100, 2), round((g[2] - g[0]) / W * 100, 2), round((g[3] - g[1]) / H * 100, 2)]
+                    wide = [i for i in ms if (rects[i][2] - rects[i][0]) > 1.6 * (g[2] - g[0])]
+                    if ms and not wide:
+                        for i in ms:
+                            m = v["marks"][i]
+                            if not (m.get("t") == "key" or (not m.get("t") and m.get("emph"))):
+                                fixes[uid].append({"fig": fid, "view": v["id"], "op": "emph", "u": m["u"], "line": line, "why": kind})
+                                tot["frame_emph"] = tot.get("frame_emph", 0) + 1
+                            else:
+                                tot["frame_ok"] = tot.get("frame_ok", 0) + 1
+                        continue
+                    # 沒有標籤，或框到的標籤比醒目範圍寬很多（兩個標籤被併成一框）：讀黑字
+                    todo.append((fid, v["id"], W, H, rgb, dark, [int(x) for x in g], "frame", wide[0] if wide else None))
         read = []
         for i in range(0, len(todo), 150):  # 一批 150 張，PowerShell 不會跑太久
             read += ocr_lines([(t[4], t[5], t[6]) for t in todo[i:i + 150]])
         added = emph = 0
         for (fid, vid, W, H, _rgb, _m, l, kind, mu), (text, words) in zip(todo, read):
             line = [round(l[0] / W * 100, 2), round(l[1] / H * 100, 2), round((l[2] - l[0]) / W * 100, 2), round((l[3] - l[1]) / H * 100, 2)]
+            if kind == "frame":
+                hits = match_units(text, words, aliases) or fuzzy_units(text, words, aliases)
+                res[uid].setdefault(f"{fid}|{vid}", {}).setdefault("frames", []).append({"line": line, "text": text, "units": [h[0] for h in hits]})
+                v = next(x for x in d["figs"][fid]["views"] if x["id"] == vid)
+                for k, x0, x1 in hits:
+                    bx = [x0, l[1], x1, l[3]] if x0 is not None else l
+                    box = [round(bx[0] / W * 100, 2), round(bx[1] / H * 100, 2), round((bx[2] - bx[0]) / W * 100, 2), round((bx[3] - bx[1]) / H * 100, 2)]
+                    if mu is not None and v["marks"][mu]["u"] != k:  # 併成一框的另一個標籤：舊框縮到醒目範圍外那一側
+                        om = v["marks"][mu]["box"]
+                        left = box[0] - om[0] > (om[0] + om[2]) - (box[0] + box[2])
+                        nb = [om[0], om[1], round(box[0] - om[0] - 0.3, 2), om[3]] if left else [round(box[0] + box[2] + 0.3, 2), om[1], round(om[0] + om[2] - box[0] - box[2] - 0.3, 2), om[3]]
+                        fixes[uid].append({"fig": fid, "view": vid, "op": "shrink", "u": v["marks"][mu]["u"], "line": om, "box": nb, "text": text})
+                    fixes[uid].append({"fig": fid, "view": vid, "op": "add", "u": k, "box": box, "text": text, "why": "frame"})
+                    tot["frame_add"] = tot.get("frame_add", 0) + 1
+                continue
             if kind == "covered_plain":
                 if name_overlap(text, d["units"][mu]["en"] + " " + mu.replace("-", " ")):
                     fixes[uid].append({"fig": fid, "view": vid, "op": "emph", "u": mu, "line": line, "text": text})
@@ -297,12 +392,17 @@ def main() -> None:
                                    "box": [round(bx[0] / W * 100, 2), round(bx[1] / H * 100, 2), round((bx[2] - bx[0]) / W * 100, 2), round((bx[3] - bx[1]) / H * 100, 2)]})
                 added += 1
         lines = tot["covered_key"] + tot["covered_plain"] + tot["missing"]
+        print(f"[{uid}] 紅框／紅底線 {tot.get('frames', 0)} 處：已是醒目 {tot.get('frame_ok', 0)}、改成醒目 {tot.get('frame_emph', 0)}、讀字補框 {tot.get('frame_add', 0)}")
         print(f"[{uid}] 彩色字 {lines} 行：已有醒目框 {tot['covered_key']}、有框但不是醒目 {tot['covered_plain']}、沒有框 {tot['missing']}（讀字後對上構造、要補框 {added}）；有框的彩色字確認是構造名、要設成醒目 {emph}；標成醒目但沒彩色字的框 {tot['false_key']}")
     (ROOT / "scripts" / "emph_audit.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     if "--write" in sys.argv:  # 只覆寫這次跑的單元；注意要在「還沒套用 emph_fixes」的資料上跑（先把該單元的項目清空、重組，再跑）
         fp = ROOT / "scripts" / "emph_fixes.json"
         old = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else {}
-        old.update(fixes)
+        if "--append" in sys.argv:  # 在已套用過的資料上補跑（例如新加的紅框偵測）：只加新項目，不動舊的
+            for k, items in fixes.items():
+                old[k] = old.get(k, []) + [x for x in items if x not in old.get(k, [])]
+        else:
+            old.update(fixes)
         fp.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

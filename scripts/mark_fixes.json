@@ -1,5 +1,5 @@
 {
- "_說明": "組裝時拿掉的圖上標籤框（OCR 雜訊誤配成構造）。每項 {fig, view, u, box, why}。套用順序：① 來源資料 → ② 這個檔（組裝時，產出 <單元>/data.js 的原始標籤）→ ③ 管理員在校正模式存到雲端的 corrections（執行時，整張圖覆蓋）。③ 是以整張圖為單位存檔，所以某張圖一旦在雲端存過校正，就會完全取代 ① ② 的結果；之後在這裡新增的修正不會影響那張圖，要在校正模式裡同樣刪掉。2026-11-29 檢查時雲端還沒有任何校正。 頂層 drop_units＝{單元: [單元鍵]}：講義沒有的構造，改配後整個單元拿掉（使用者 2026-11-30 同意刪除 uterovesical-junction）。",
+ "_說明": "組裝時拿掉的圖上標籤框（OCR 雜訊誤配成構造）。每項 {fig, view, u, box, why}。套用順序：① 來源資料 → ② 這個檔（組裝時，產出 <單元>/data.js 的原始標籤）→ ③ 管理員在校正模式存到雲端的 corrections（執行時，整張圖覆蓋）。③ 是以整張圖為單位存檔，所以某張圖一旦在雲端存過校正，就會完全取代 ① ② 的結果；之後在這裡新增的修正不會影響那張圖，要在校正模式裡同樣刪掉。2026-11-29 檢查時雲端還沒有任何校正。 頂層 drop_units＝{單元: [單元鍵]}：講義沒有的構造，改配後整個單元拿掉（使用者 2026-11-30 同意刪除 uterovesical-junction）。 有 \"add\": true 的項目是補框（u、box、可帶 emph）。",
  "repro": [
   {
    "fig": "m_bull_tract",
@@ -567,6 +567,40 @@
     "emph": "color"
    },
    "why": "紅字在深綠底上，顏色偵測讀不到字；人工確認是醒目標示（2026-12-01 醒目稽核）"
+  },
+  {
+   "fig": "f_ligaments_comparative",
+   "view": "sagittal_pouches_p36",
+   "u": "pubovesical-pouch",
+   "box": [
+    25.8,
+    94.9,
+    29,
+    3.7
+   ],
+   "set": {
+    "box": [
+     25.8,
+     94.9,
+     16.4,
+     3.7
+    ]
+   },
+   "why": "OCR 把 Pubovesical pouch 和 Vaginal process 讀成同一框，AI 只配了前者（使用者 2026-12-01 回報 p36）；講義用紅底線標出 Vaginal process"
+  },
+  {
+   "fig": "f_ligaments_comparative",
+   "view": "sagittal_pouches_p36",
+   "u": "vaginal-process-of-peritoneum",
+   "box": [
+    42.69,
+    95.1,
+    12.13,
+    2.79
+   ],
+   "add": true,
+   "emph": "color",
+   "why": "OCR 把 Pubovesical pouch 和 Vaginal process 讀成同一框，AI 只配了前者（使用者 2026-12-01 回報 p36）；講義用紅底線標出 Vaginal process"
   }
  ],
  "drop_units": {
