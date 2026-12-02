@@ -189,9 +189,14 @@
     return NT.has(META.module, k) ? '<a class="' + cls + ' note-on" href="../notes/#' + encodeURIComponent(NT.idFor(META.module, k)) + '" title="打開這張筆記卡">✓ 筆記卡</a>'
       : '<button type="button" class="' + cls + '" data-note-add="' + k + '" title="加入筆記區">＋ 筆記卡</button>';
   }
+  function unitHref(k) { var u = U[k], a = (u.apps || [])[0]; return u.content ? 'unit/' + k : a ? 'atlas/' + a.fig + '/' + a.view + '/' + k : 'unit/' + k; }
+  // 臨時筆記區（shared/quicknotes.js）要知道「現在看的是哪個構造」：圖譜選取、單元頁、複習卡
+  var lastSel;
+  function selectedUnit() { return (R.page === 'atlas' || R.page === 'unit' || R.page === 'map') ? R.unit : R.page === 'review' ? RV.cur : null; }
+  function notifySel() { var k = selectedUnit() || null; if (k === lastSel) return; lastSel = k; try { dispatchEvent(new CustomEvent('vr-select', { detail: { unit: k } })); } catch (e) {} }
   function addNote(k) {
     var NT = window.HubNotes, u = U[k], a = (u.apps || [])[0]; if (!NT || !u) return;
-    NT.add({ mod: META.module, key: k, en: enName(u), zh: u.zh, href: u.content ? 'unit/' + k : a ? 'atlas/' + a.fig + '/' + a.view + '/' + k : 'unit/' + k });
+    NT.add({ mod: META.module, key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) });
     toast('已加入筆記區：' + enName(u) + ' ' + u.zh);
     render();
   }
@@ -537,7 +542,7 @@
     R.unit = k;
     setHashSilently('atlas/' + R.fig + '/' + R.view + (k ? '/' + k : ''));
     $$('#rail .row[data-unit]').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.unit === k)); });
-    drawPlate(); renderInspector();
+    drawPlate(); renderInspector(); notifySel();
   }
   // 鍵盤換頁：←→ 在同一個目錄（圖版）的視角之間走，走到底接上一個／下一個目錄；J／K 直接跳目錄
   function stepFig(dir) {
@@ -1278,6 +1283,7 @@
     ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, map: renderMap, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot, peek: renderPeek })[R.page]();
     if (R.page !== 'atlas') $('#work').scrollTop = 0;
     syncInert();
+    notifySel();
   }
 
   // ---------- events ----------
@@ -1463,7 +1469,7 @@
     if (!t) { sList.hidden = true; return; }
     var hits = SEARCH.filter(function (x) { return x.s.indexOf(t) >= 0; }).slice(0, 12);
     sIdx = 0;
-    sList.innerHTML = hits.length ? hits.map(function (h, i) { return '<li><button data-go="' + h.k + '" class="' + (i ? '' : 'on') + '">' + nmHtml(h.k) + '</button></li>'; }).join('') : '<li class="muted" style="padding:8px">找不到「' + esc(t) + '」</li>';
+    sList.innerHTML = hits.length ? hits.map(function (h, i) { return '<li><button data-go="' + h.k + '" class="' + (i ? '' : 'on') + '">' + nmHtml(h.k) + '<span class="s-tier ' + tierCls(h.k) + '"><span class="sw ' + tierCls(h.k) + '"></span>' + TIER[U[h.k].tier].label + '</span></button></li>'; }).join('') : '<li class="muted" style="padding:8px">找不到「' + esc(t) + '」</li>';
     sList.hidden = false;
   }
   sIn.addEventListener('input', searchRender);
@@ -1537,7 +1543,7 @@
   }
 
   // ---------- boot ----------
-  window.VR = { migrateV1: migrateV1, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS };
+  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { var u = U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, tierLabels: function () { var o = {}; Object.keys(TIER).forEach(function (t) { o[t] = TIER[t].label; }); return o; }, migrateV1: migrateV1, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS };
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
   (function () { // 手機底部分頁列（CSS 只在 ≤640px 顯示）
     var ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };

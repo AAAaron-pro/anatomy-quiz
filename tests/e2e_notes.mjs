@@ -76,6 +76,35 @@ try {
   assert.deepEqual(jsErrors(p), []);
   await p.close();
 
+  // ---- 臨時筆記區：✎ 按一下打開、跟著選取的構造、寫了才建卡（帶標示等級）、再按一下到完整筆記區且能回來 ----
+  const r = await br.newPage(); await r.setViewport(1366, 900);
+  await r.goto(srv.baseUrl + '/repro/#atlas'); await sleep(1500);
+  await r.evalJs(`document.querySelector('[data-rt="units"]').click()`); await sleep(200);
+  await r.evalJs(`document.querySelector('#rail .row[data-unit]').click()`); await sleep(300);
+  const k1 = await r.evalJs(`VR.selected()`);
+  await r.evalJs(`document.querySelector('.notes-link').click()`); await sleep(800);
+  assert.equal(await r.evalJs(`document.querySelector('.qn').hidden`), false, '按一下打開臨時筆記');
+  assert.equal(await r.evalJs(`HubNotes.list().length`), 0, '只打開不會建卡');
+  await r.evalJs(`(() => { const t = document.querySelector('.qn-text'); t.value = '邊看圖邊記'; t.dispatchEvent(new Event('input')); })()`); await sleep(1100);
+  const c1 = await r.evalJs(`HubNotes.get('repro~${k1}')`);
+  assert.ok(c1 && c1.hasText && c1.tier, '寫了之後建卡，並記下標示等級');
+  const two = await r.evalJs(`getComputedStyle(document.querySelector('.qn-grid')).gridTemplateColumns.split(' ').length`);
+  assert.equal(two, 2, '卡片兩個一排');
+  await r.evalJs(`document.querySelectorAll('#rail .row[data-unit]')[2].click()`); await sleep(500);
+  assert.equal(await r.evalJs(`document.querySelector('.qn-text').value`), '', '換構造後換成那個構造的卡');
+  assert.ok(await r.evalJs(`[...document.querySelectorAll('#qlist, .search')].length > 0`));
+  await r.evalJs(`(() => { const i = document.getElementById('q'); i.value = 'tunic'; i.dispatchEvent(new Event('input')); })()`); await sleep(200);
+  assert.ok(await r.evalJs(`document.querySelectorAll('#qlist .s-tier').length > 0`), '搜尋結果顯示標示等級');
+  await r.evalJs(`document.querySelector('.notes-link').click()`); await sleep(1500);
+  assert.match(await r.evalJs(`location.pathname`), /\/notes\/$/, '再按一下到完整筆記區');
+  assert.equal(await r.evalJs(`document.getElementById('backLink').hidden`), false, '完整筆記區有「回到單元」');
+  assert.match(await r.evalJs(`document.getElementById('backLink').getAttribute('href')`), /\/repro\/#atlas\//);
+  assert.ok(await r.evalJs(`document.querySelectorAll('.card .tag.tier').length > 0`), '卡片顯示標示等級');
+  assert.ok(await r.evalJs(`document.querySelectorAll('#tierf [data-tier]').length > 0`), '可以依標示等級篩選');
+  assert.deepEqual(jsErrors(r), []);
+  ok('臨時筆記區、標示等級、回到單元');
+  await r.close();
+
   // ---- iPad 直向與手機：44px、沒有橫向捲動 ----
   for (const [w, h, name] of [[834, 1194, 'iPad 直向'], [390, 844, '手機']]) {
     const q = await br.newPage(); await q.setViewport(w, h, { mobile: true, hasTouch: true });

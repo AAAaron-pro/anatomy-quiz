@@ -68,12 +68,13 @@
     },
     // meta：{ mod, key, en, zh, href }；構造卡沿用固定 id，自訂卡（沒有 key）給亂數 id
     add: function (meta) {
-      var id = meta.key ? idFor(meta.mod, meta.key) : 'c~' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      var id = meta.id || (meta.key ? idFor(meta.mod, meta.key) : 'c~' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
       var old = idx.items[id];
       if (live(old)) return id;
       var t = now(old && old.updatedAt);
       idx.items[id] = { mod: meta.mod || '', key: meta.key || '', en: String(meta.en || '').slice(0, 200), zh: String(meta.zh || '').slice(0, 200), href: String(meta.href || '').slice(0, 300),
         tags: cleanTags(meta.tags), createdAt: t, updatedAt: t, hasText: false, hasInk: false, dirty: true };
+      if (meta.tier) { idx.items[id].tier = meta.tier; idx.items[id].tierLabel = meta.tierLabel || ''; }
       write(); emit(id);
       return id;
     },
@@ -84,6 +85,11 @@
       if ('tags' in patch) m.tags = cleanTags(patch.tags);
       m.updatedAt = now(m.updatedAt); m.dirty = true;
       write(); emit(id);
+    },
+    // 標示等級（醒目／重要／一般）：從單元資料推得，只存本機、不上雲端（每台裝置自己補），也不算一次修改
+    setTier: function (id, tier, label) {
+      var m = idx.items[id]; if (!live(m) || (m.tier === tier && m.tierLabel === label)) return;
+      m.tier = tier; m.tierLabel = label || ''; write(); emit(id, true);
     },
     remove: function (id) {
       var m = idx.items[id]; if (!live(m)) return Promise.resolve();
@@ -116,9 +122,10 @@
       }
       var ink = null; try { ink = d.ink ? JSON.parse(d.ink) : null; } catch (e) { ink = null; }
       if (ink && !Array.isArray(ink.s)) ink = null;
-      var text = typeof d.text === 'string' ? d.text : '';
+      var text = typeof d.text === 'string' ? d.text : '', old = idx.items[id] || {};
       idx.items[id] = { mod: d.mod || '', key: d.key || '', en: d.en || '', zh: d.zh || '', href: d.href || '', tags: cleanTags(d.tags),
         createdAt: +d.createdAt || t, updatedAt: t, hasText: !!text.trim(), hasInk: !!(ink && ink.s.length) };
+      if (old.tier && old.key === (d.key || '')) { idx.items[id].tier = old.tier; idx.items[id].tierLabel = old.tierLabel; }
       write();
       return setBody(id, { text: text, ink: ink }).then(function () { emit(id, true); });
     },

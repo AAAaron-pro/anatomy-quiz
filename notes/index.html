@@ -7,11 +7,13 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="ink.css">
 <script>try { var th = JSON.parse(localStorage.getItem('hub_theme') || 'null'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); } catch (e) {}</script>
 </head>
 <body>
 <header class="top">
   <a class="hub-link" href="../" aria-label="回到首頁">NTU<b>VM</b></a>
+  <a class="btn back" id="backLink" href="../" hidden data-testid="notes-back">←<span>回到單元</span></a>
   <h1>筆記區</h1>
   <span class="count" id="count" data-testid="notes-count"></span>
   <span class="spacer"></span>
@@ -21,6 +23,7 @@
 <div class="filters">
   <input id="q" type="search" placeholder="搜尋卡片（英文、中文、標籤）" autocomplete="off" aria-label="搜尋卡片">
   <div class="chips" id="mods" role="group" aria-label="依單元篩選"></div>
+  <div class="chips" id="tierf" role="group" aria-label="依標示等級篩選"></div>
   <div class="chips" id="tagf" role="group" aria-label="依標籤篩選"></div>
 </div>
 <main class="grid" id="grid" data-testid="notes-grid"></main>
@@ -28,6 +31,7 @@
 <dialog id="pick" aria-label="新增卡片" data-testid="notes-picker">
   <div class="pk-head"><h2>新增卡片</h2><button type="button" class="icon-btn" data-close aria-label="關閉">✕</button></div>
   <div class="pk-mods chips" id="pkMods" role="group" aria-label="單元"></div>
+  <div class="pk-mods chips" id="pkTier" role="group" aria-label="標示等級"></div>
   <div class="pk-search"><input id="pkQ" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造"></div>
   <ul class="pk-list" id="pkList"></ul>
 </dialog>

@@ -19,7 +19,9 @@ let toastT = 0;
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2800); }
 
 // ---------- 篩選與卡片牆 ----------
-const F = { q: '', mod: '', tag: '' };
+const F = { q: '', mod: '', tag: '', tier: '' };
+const TIERS = [['key', '醒目標示'], ['note', '重要單字'], ['base', '一般標註']]; // 篩選用的通稱；卡片上顯示各單元自己的稱呼（骨骼是「講義重點／圖上標註」）
+const tierTag = m => m.tier && m.tier !== 'ref' ? '<span class="tag tier t-' + m.tier + '"><i></i>' + esc(m.tierLabel || (TIERS.find(t => t[0] === m.tier) || [])[1] || '') + '</span>' : '';
 try { Object.assign(F, JSON.parse(sessionStorage.getItem('hub_notes_filter') || '{}')); } catch (e) {}
 const saveF = () => { try { sessionStorage.setItem('hub_notes_filter', JSON.stringify(F)); } catch (e) {} };
 $('q').value = F.q || '';
@@ -27,9 +29,10 @@ $('q').value = F.q || '';
 function match(m) {
   if (F.mod && (m.mod || '') !== F.mod) return false;
   if (F.tag && (m.tags || []).indexOf(F.tag) < 0) return false;
+  if (F.tier && m.tier !== F.tier) return false;
   const q = (F.q || '').trim().toLowerCase();
   if (!q) return true;
-  return [m.en, m.zh, modName(m.mod)].concat(m.tags || []).some(x => String(x || '').toLowerCase().indexOf(q) >= 0);
+  return [m.en, m.zh, modName(m.mod), m.tierLabel].concat(m.tags || []).some(x => String(x || '').toLowerCase().indexOf(q) >= 0);
 }
 
 let fresh = null;
@@ -44,6 +47,9 @@ function render() {
     order.map(m => '<button type="button" class="chip" data-mod="' + m + '" style="--uc:' + uc(m) + '" aria-pressed="' + (F.mod === m) + '"><span class="sw"></span>' + modName(m) + '<i>' + mods[m] + '</i></button>').join('') : '';
   const tags = N.tags();
   if (F.tag && !tags.some(t => t[0] === F.tag)) F.tag = '';
+  const tiers = {}; all.forEach(m => { if (m.tier) tiers[m.tier] = (tiers[m.tier] || 0) + 1; });
+  if (F.tier && !tiers[F.tier]) F.tier = '';
+  $('tierf').innerHTML = Object.keys(tiers).some(t => t !== 'ref') ? '<span class="lbl">標示</span>' + TIERS.filter(t => tiers[t[0]]).map(t => '<button type="button" class="chip tier-chip t-' + t[0] + '" data-tier="' + t[0] + '" aria-pressed="' + (F.tier === t[0]) + '"><span class="sw"></span>' + t[1] + '<i>' + tiers[t[0]] + '</i></button>').join('') : '';
   $('tagf').innerHTML = tags.length ? '<span class="lbl">標籤</span>' + tags.slice(0, 16).map(t => '<button type="button" class="chip" data-tag="' + esc(t[0]) + '" aria-pressed="' + (F.tag === t[0]) + '">#' + esc(t[0]) + '<i>' + t[1] + '</i></button>').join('') : '';
   saveF();
 
@@ -60,7 +66,7 @@ function cardHtml(m) {
   return '<article class="card' + (m.hasText || m.hasInk ? ' has-note' : '') + '" data-id="' + esc(m.id) + '" style="--uc:' + uc(m.mod) + '" data-testid="note-card">' +
     '<button type="button" class="card-open" data-open="' + esc(m.id) + '" aria-label="打開筆記：' + esc((m.en || '') + ' ' + (m.zh || '')) + '">' +
       '<span class="en">' + esc(m.en || '（未命名）') + '</span><span class="zh">' + esc(m.zh || '') + '</span>' +
-      '<span class="tags">' + (m.mod ? '<span class="tag mod">' + esc(modName(m.mod)) + '</span>' : '') + (m.tags || []).map(t => '<span class="tag">#' + esc(t) + '</span>').join('') + '</span>' +
+      '<span class="tags">' + (m.mod ? '<span class="tag mod">' + esc(modName(m.mod)) + '</span>' : '') + tierTag(m) + (m.tags || []).map(t => '<span class="tag">#' + esc(t) + '</span>').join('') + '</span>' +
     '</button>' +
     (go && !locked ? '<a class="card-go" href="' + esc(go) + '" aria-label="前往 ' + esc(m.en || m.zh) + '" title="前往構造"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' : '') +
     '<span class="fold" aria-hidden="true"></span></article>';
@@ -73,10 +79,11 @@ document.addEventListener('click', e => {
   const t = e.target;
   let el;
   if ((el = t.closest('[data-mod]')) && el.closest('#mods')) { F.mod = el.dataset.mod; render(); return; }
+  if ((el = t.closest('[data-tier]')) && el.closest('#tierf')) { F.tier = F.tier === el.dataset.tier ? '' : el.dataset.tier; render(); return; }
   if ((el = t.closest('[data-tag]')) && el.closest('#tagf')) { F.tag = F.tag === el.dataset.tag ? '' : el.dataset.tag; render(); return; }
   if ((el = t.closest('[data-open]'))) { openEditor(el.dataset.open); return; }
   if (t.closest('[data-add]') || t.closest('#addBtn')) { openPicker(); return; }
-  if (t.closest('[data-reset]')) { F.q = ''; F.mod = ''; F.tag = ''; $('q').value = ''; render(); return; }
+  if (t.closest('[data-reset]')) { F.q = ''; F.mod = ''; F.tag = ''; F.tier = ''; $('q').value = ''; render(); return; }
 });
 $('q').addEventListener('input', e => { F.q = e.target.value; render(); });
 addEventListener('hubnotes-change', e => { if (!edId || (e.detail && e.detail.remote)) render(); if (e.detail && e.detail.remote && edId && e.detail.id === edId) reloadEditor(); });
@@ -107,22 +114,24 @@ function loadData(mod) {
     s.onload = () => {
       const d = window.VR_DATA; window.VR_DATA = prev; s.remove();
       if (!d || !d.units) { delete DATA[mod]; rej(new Error('資料格式不對')); return; }
-      const rank = { key: 0, note: 1, base: 2, ref: 3 };
+      const rank = { key: 0, note: 1, base: 2, ref: 3 }, tt = (d.meta && d.meta.tierText) || {};
+      const tl = { key: tt.key ? tt.key[0] : '醒目標示', note: '重要單字', base: tt.base ? tt.base[0] : '一般標註', ref: '背景構造' };
       res(Object.keys(d.units).map(k => d.units[k]).filter(u => !u.generic).map(u => {
         const a = (u.apps || [])[0];
-        return { k: u.key, en: enName(u.en), zh: u.zh || '', r: rank[u.tier] == null ? 4 : rank[u.tier], href: u.content ? 'unit/' + u.key : a ? 'atlas/' + a.fig + '/' + a.view + '/' + u.key : 'unit/' + u.key };
+        return { k: u.key, en: enName(u.en), zh: u.zh || '', tier: u.tier, tl: tl[u.tier] || '', r: rank[u.tier] == null ? 4 : rank[u.tier], href: u.content ? 'unit/' + u.key : a ? 'atlas/' + a.fig + '/' + a.view + '/' + u.key : 'unit/' + u.key };
       }).sort((a, b) => a.r - b.r || a.en.localeCompare(b.en)));
     };
     s.onerror = () => { s.remove(); delete DATA[mod]; rej(new Error('載入失敗')); };
     document.head.appendChild(s);
   }));
 }
-const PK = { mod: '' };
+const PK = { mod: '', tier: '' };
 function pickMods() { return UNITS.filter(u => !isLocked(u.id)); }
 function openPicker() {
   const ms = pickMods();
   if (!PK.mod || !ms.some(u => u.id === PK.mod)) PK.mod = (ms[0] || {}).id || '';
   $('pkMods').innerHTML = ms.map(u => '<button type="button" class="chip" data-pk="' + u.id + '" style="--uc:var(--u-' + u.id + ')" aria-pressed="' + (PK.mod === u.id) + '"><span class="sw"></span>' + esc(modName(u.id)) + '</button>').join('');
+  $('pkTier').innerHTML = '<span class="lbl">標示</span>' + [['', '全部']].concat(TIERS).map(t => '<button type="button" class="chip' + (t[0] ? ' tier-chip t-' + t[0] : '') + '" data-pkt="' + t[0] + '" aria-pressed="' + (PK.tier === t[0]) + '">' + (t[0] ? '<span class="sw"></span>' : '') + t[1] + '</button>').join('');
   $('pkQ').value = '';
   $('pick').showModal();
   renderPick();
@@ -136,24 +145,25 @@ async function renderPick() {
   let list;
   try { list = await loadData(mod); } catch (e) { if (PK.mod === mod) ul.innerHTML = free + '<li class="pk-note">' + esc(modName(mod)) + '的構造清單載入失敗（' + esc(e.message) + '），請確認網路後再試。</li>'; return; }
   if (PK.mod !== mod) return;
-  const hits = q ? list.filter(u => u.en.toLowerCase().indexOf(q) >= 0 || u.zh.toLowerCase().indexOf(q) >= 0) : list;
+  const hits = list.filter(u => (!PK.tier || u.tier === PK.tier) && (!q || u.en.toLowerCase().indexOf(q) >= 0 || u.zh.toLowerCase().indexOf(q) >= 0));
   const shown = hits.slice(0, 80);
   ul.innerHTML = free + shown.map(u => {
     const on = N.has(mod, u.k);
-    return '<li><button type="button" class="pk-row" data-pick="' + esc(u.k) + '" data-on="' + on + '"><span class="nm"><b>' + esc(u.en) + '</b><span>' + esc(u.zh) + '</span></span><span class="st">' + (on ? '✓ 已加入' : '＋ 加入') + '</span></button></li>';
+    return '<li><button type="button" class="pk-row" data-pick="' + esc(u.k) + '" data-on="' + on + '"><span class="nm"><b>' + esc(u.en) + '</b><span>' + esc(u.zh) + '</span></span>' + tierTag({ tier: u.tier, tierLabel: u.tl }) + '<span class="st">' + (on ? '✓ 已加入' : '＋ 加入') + '</span></button></li>';
   }).join('') + (hits.length > shown.length ? '<li class="pk-note">還有 ' + (hits.length - shown.length) + ' 個，輸入關鍵字縮小範圍。</li>' : !hits.length ? '<li class="pk-note">找不到「' + esc(q) + '」。</li>' : '');
 }
 $('pkQ').addEventListener('input', renderPick);
 $('pick').addEventListener('click', async e => {
   const t = e.target; let el;
   if (t === $('pick') || t.closest('[data-close]')) { $('pick').close(); return; }
+  if ((el = t.closest('[data-pkt]'))) { PK.tier = el.dataset.pkt; $('pkTier').querySelectorAll('[data-pkt]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); renderPick(); return; }
   if ((el = t.closest('[data-pk]'))) { PK.mod = el.dataset.pk; $('pkMods').querySelectorAll('[data-pk]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); renderPick(); return; }
   if (t.closest('[data-free]')) { const id = N.add({ mod: '', en: '', zh: '' }); $('pick').close(); fresh = id; render(); openEditor(id, true); return; }
   if ((el = t.closest('[data-pick]'))) {
     const mod = PK.mod, k = el.dataset.pick, list = await loadData(mod), u = list.find(x => x.k === k);
     if (!u) return;
     if (N.has(mod, k)) { $('pick').close(); openEditor(N.idFor(mod, k)); return; }
-    fresh = N.add({ mod, key: k, en: u.en, zh: u.zh, href: u.href });
+    fresh = N.add({ mod, key: k, en: u.en, zh: u.zh, tier: u.tier, tierLabel: u.tl, href: u.href });
     el.dataset.on = 'true'; el.querySelector('.st').textContent = '✓ 已加入';
     toast('已加入：' + u.en + ' ' + u.zh);
   }
@@ -248,7 +258,24 @@ $('edDel').addEventListener('click', async () => {
 });
 addEventListener('pagehide', () => { if (saveT) flush(); });
 
+// 舊卡片補上標示等級：載入那個單元的構造清單（只做一次、只存本機）
+const filled = {};
+function backfill() {
+  const need = {}; N.list().forEach(m => { if (m.key && !m.tier && MODS[m.mod] && !isLocked(m.mod)) need[m.mod] = 1; });
+  Object.keys(need).forEach(mod => {
+    if (filled[mod]) return; filled[mod] = 1;
+    loadData(mod).then(list => { const by = {}; list.forEach(u => { by[u.k] = u; }); N.list().forEach(m => { const u = m.mod === mod && by[m.key]; if (u) N.setTier(m.id, u.tier, u.tl); }); }).catch(() => {});
+  });
+}
+// 從單元頁過來的：頂列多一顆「回到那個單元」（回到剛才的頁面與位置）
+(function () {
+  let from = null; try { from = JSON.parse(sessionStorage.getItem('hub_notes_from') || 'null'); } catch (e) {}
+  if (!from || !from.href || new URL(from.href, location.href).origin !== location.origin) return;
+  const a = $('backLink'); a.href = from.href; a.querySelector('span').textContent = '回到' + (from.name || '單元'); a.hidden = false;
+})();
+
 // ---------- 開始 ----------
 render();
+backfill();
 const start = decodeURIComponent(location.hash.slice(1));
 if (start && N.get(start)) openEditor(start);

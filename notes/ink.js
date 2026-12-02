@@ -27,17 +27,17 @@ export function createInk(root, opt) {
   root.classList.add('ink');
   root.innerHTML =
     '<div class="ink-bar" role="toolbar" aria-label="手寫工具">' +
-      '<div class="seg" role="group" aria-label="工具">' +
-        [['pen', '筆'], ['hl', '螢光筆'], ['eraser', '橡皮擦']].map(t => '<button type="button" class="tb" data-tool="' + t[0] + '" aria-label="' + t[1] + '" title="' + t[1] + '">' + ic(ICON[t[0]]) + '</button>').join('') +
+      '<div class="ink-seg" role="group" aria-label="工具">' +
+        [['pen', '筆'], ['hl', '螢光筆'], ['eraser', '橡皮擦']].map(t => '<button type="button" class="ink-tb" data-tool="' + t[0] + '" aria-label="' + t[1] + '" title="' + t[1] + '">' + ic(ICON[t[0]]) + '</button>').join('') +
       '</div>' +
-      '<div class="seg" role="group" aria-label="顏色">' + COLORS.map(c => '<button type="button" class="tb sw" data-color="' + c[0] + '" aria-label="' + c[1] + '色" title="' + c[1] + '"><i style="background:' + c[0] + '"></i></button>').join('') + '</div>' +
-      '<div class="seg" role="group" aria-label="粗細">' + SIZES.map(s => '<button type="button" class="tb sz" data-size="' + s[0] + '" aria-label="' + s[1] + '" title="' + s[1] + '"><i style="width:' + (s[0] + 4) + 'px;height:' + (s[0] + 4) + 'px"></i></button>').join('') + '</div>' +
-      '<div class="seg" role="group" aria-label="編輯">' +
-        '<button type="button" class="tb" data-act="undo" aria-label="復原" title="復原">' + ic(ICON.undo) + '</button>' +
-        '<button type="button" class="tb" data-act="redo" aria-label="重做" title="重做">' + ic(ICON.redo) + '</button>' +
+      '<div class="ink-seg" role="group" aria-label="顏色">' + COLORS.map(c => '<button type="button" class="ink-tb ink-sw" data-color="' + c[0] + '" aria-label="' + c[1] + '色" title="' + c[1] + '"><i style="background:' + c[0] + '"></i></button>').join('') + '</div>' +
+      '<div class="ink-seg" role="group" aria-label="粗細">' + SIZES.map(s => '<button type="button" class="ink-tb sz" data-size="' + s[0] + '" aria-label="' + s[1] + '" title="' + s[1] + '"><i style="width:' + (s[0] + 4) + 'px;height:' + (s[0] + 4) + 'px"></i></button>').join('') + '</div>' +
+      '<div class="ink-seg" role="group" aria-label="編輯">' +
+        '<button type="button" class="ink-tb" data-act="undo" aria-label="復原" title="復原">' + ic(ICON.undo) + '</button>' +
+        '<button type="button" class="ink-tb" data-act="redo" aria-label="重做" title="重做">' + ic(ICON.redo) + '</button>' +
       '</div>' +
-      '<button type="button" class="tb wide" data-act="finger" aria-pressed="false" title="開：手指也能畫；關：手指用來捲動，只用觸控筆或滑鼠畫">' + ic(ICON.finger) + '<span>手指畫</span></button>' +
-      '<button type="button" class="tb wide danger" data-act="clear"><span>清除</span></button>' +
+      '<button type="button" class="ink-tb wide" data-act="finger" aria-pressed="false" title="開：手指也能畫；關：手指用來捲動，只用觸控筆或滑鼠畫">' + ic(ICON.finger) + '<span>手指畫</span></button>' +
+      '<button type="button" class="ink-tb wide danger" data-act="clear"><span>清除</span></button>' +
     '</div>' +
     '<div class="ink-paper"><canvas class="ink-main" aria-hidden="true"></canvas><canvas class="ink-live" role="img" aria-label="手寫區"></canvas></div>' +
     '<button type="button" class="ink-grow">' + ic(ICON.more) + '<span>加長紙張</span></button>';
