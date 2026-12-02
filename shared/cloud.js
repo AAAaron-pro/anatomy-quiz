@@ -110,3 +110,17 @@ export async function getImageKey() {
   try { const s = await f.fs.getDoc(f.fs.doc(f.D, 'secrets', 'images')); return s.exists() ? s.data().key || null : null; }
   catch (e) { if (e && e.code === 'permission-denied') return null; throw e; }
 }
+
+// ---- 筆記區：users/{uid}/notes/{卡片 id}，一張卡一份文件（手寫筆畫是 JSON 字串，firestore.rules 限 900 KB） ----
+export async function listNotes(expectUid) {
+  const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return null;
+  const snap = await f.fs.getDocs(f.fs.collection(f.D, 'users', user.uid, 'notes'));
+  const out = {};
+  snap.forEach(d => { out[d.id] = d.data(); });
+  return out;
+}
+export async function putNote(id, data, expectUid) {
+  const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return false;
+  await f.fs.setDoc(f.fs.doc(f.D, 'users', user.uid, 'notes', id), data);
+  return true;
+}

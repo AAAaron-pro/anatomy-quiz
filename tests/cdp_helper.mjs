@@ -549,7 +549,7 @@ export class PageSession {
   }
 }
 
-export async function launchChrome({ chromePath = DEFAULT_CHROME_PATH } = {}) {
+export async function launchChrome({ chromePath = process.env.CHROME_PATH || DEFAULT_CHROME_PATH } = {}) {
   if (!fs.existsSync(chromePath)) {
     throw new Error(`Chrome binary not found at: ${chromePath}`);
   }
@@ -561,6 +561,7 @@ export async function launchChrome({ chromePath = DEFAULT_CHROME_PATH } = {}) {
     '--disable-extensions',
     '--disable-background-networking',
     '--remote-debugging-port=0',
+    ...(process.platform === 'linux' ? ['--no-sandbox'] : []), // 雲端容器以 root 執行時 Chrome 需要
     `--user-data-dir=${userDataDir}`,
     'about:blank',
   ];

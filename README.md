@@ -26,6 +26,7 @@
 - 複習：FSRS 間隔複習，可以填考試日期，系統依日期排每天的新學量。
 - 同步：Google 登入後，進度存在 Firestore `users/{uid}/progress/{單元}`，多台裝置自動合併。
 - 管理員校正：管理員登入後，圖譜多一個「校正」模式，可以拖拉、修改、新增標籤框，存檔後所有人都會看到。
+- 筆記區（`notes/`）：自己挑構造做成捷徑小卡（英文名、中文名、標籤），點開可以打字或用 iPad／Apple Pencil 手寫、畫圖；單元頁按「＋ 筆記卡」也能加。卡片存在本機，登入後同步到 Firestore `users/{uid}/notes/{卡片 id}`（要先發布 `firestore.rules` 裡的 notes 規則）。
 
 ## 講義圖（加密）
 
@@ -50,6 +51,8 @@ repo 是公開的，所以生殖、禽類、神經的講義圖**不以明文放�
 python scripts/assemble.py            # 從各單元來源組裝 data.js、index.html、圖片；有金鑰時會順便更新加密檔
 python scripts/assemble.py --only repro
 node tests/merge.test.mjs             # 進度合併
+node tests/notes_store.test.mjs       # 筆記區的本機儲存與同步比對
+node tests/e2e_notes.mjs              # 筆記區瀏覽器測試（桌機＋iPad＋手機）
 node tests/quiz_extra.test.mjs        # 補充題庫合約（選擇題 4 選項、題幹不洩答等）
 node tests/imgcrypt.test.mjs          # 加密格式、repo 與 git 歷史沒有明文講義圖
 node tests/e2e_hub.mjs                # 首頁與各單元的瀏覽器測試（桌機＋iPad），需要本機 Chrome
@@ -72,6 +75,7 @@ bash tests/pages_prep.test.sh         # 部署前處理（上鎖）
 
 ```
 index.html, shared/hub.js, shared/forest.js   首頁
+notes/                  筆記區（notes.js 頁面、ink.js 手寫板）；shared/notes-store.js 本機儲存、shared/notes-sync.js 雲端同步
 shared/                 共用：雲端登入與同步（cloud.js、sync.js）、進度合併、考試排程、校正、上鎖、講義圖解密
 runtime/app.js          單元頁共用的圖譜 runtime
 bone/ repro/ avian/ neuro/   各單元（data.js、index.html 由 assemble.py 產生）

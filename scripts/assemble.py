@@ -64,6 +64,7 @@ TEMPLATE = """<!doctype html>
       <input id="q" type="search" placeholder="搜尋構造（英／中）" autocomplete="off" aria-label="搜尋構造">
       <ul id="qlist" hidden></ul>
     </div>
+    <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區">✎</a>
     <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
     <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
   </header>
@@ -83,6 +84,7 @@ TEMPLATE = """<!doctype html>
 <script src="../shared/merge.js"></script>
 <script src="../shared/plan.js"></script>
 <script src="../shared/release.js"></script>
+<script src="../shared/notes-store.js"></script>
 <script src="../runtime/app.js"></script>
 <script type="module" src="../shared/sync.js"></script>
 </body>

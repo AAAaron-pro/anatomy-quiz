@@ -183,6 +183,18 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // 學習內容英文為主、中文為輔（使用者 2026-11-30）：構造名稱、圖版標題、功能與考點英文在前；介面文字（選單、標題、按鈕）維持中文
   function zhTag(t) { return t ? '<small class="zh">' + esc(t) + '</small>' : ''; }
+  // 筆記區（shared/notes-store.js）：把這個構造做成一張捷徑卡；已加入就連到筆記區打開那張卡
+  function noteBtn(k, cls) {
+    var NT = window.HubNotes; if (!NT || !META.module) return '';
+    return NT.has(META.module, k) ? '<a class="' + cls + ' note-on" href="../notes/#' + encodeURIComponent(NT.idFor(META.module, k)) + '" title="打開這張筆記卡">✓ 筆記卡</a>'
+      : '<button type="button" class="' + cls + '" data-note-add="' + k + '" title="加入筆記區">＋ 筆記卡</button>';
+  }
+  function addNote(k) {
+    var NT = window.HubNotes, u = U[k], a = (u.apps || [])[0]; if (!NT || !u) return;
+    NT.add({ mod: META.module, key: k, en: enName(u), zh: u.zh, href: u.content ? 'unit/' + k : a ? 'atlas/' + a.fig + '/' + a.view + '/' + k : 'unit/' + k });
+    toast('已加入筆記區：' + enName(u) + ' ' + u.zh);
+    render();
+  }
   function nmHtml(k) { return esc(enName(U[k])) + '<i class="zh">' + esc(U[k].zh) + '</i>'; }
   function biHtml(en, zh) { return en ? esc(en) + zhTag(String(zh).replace(/\s*\/?\s+[A-Za-z][A-Za-z ]*$/, '')) : esc(zh); } // 目錄的中文常帶英文尾巴（「公牛 Bull」），英文已在前就拿掉
   function enZh(en, zh) { return en ? '<span class="en-line">' + esc(en) + '</span><span class="zh-line">' + esc(zh) + '</span>' : esc(zh); } // 功能與考點：英文在上、中文緊接在下（使用者中文理解較快，兩個都留）
@@ -519,7 +531,7 @@
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="ins-body"><div class="pane" role="tabpanel">' + panes[facet][1]() + '</div>' +
       '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(U[r.k].zh + '：' + r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</button>'; }).join('') +
-      (u.content ? '<a class="rel primary" href="#unit/' + k + '">單元頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
+      noteBtn(k, 'rel') + (u.content ? '<a class="rel primary" href="#unit/' + k + '">單元頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
   }
   function selectUnit(k) {
     R.unit = k;
@@ -589,7 +601,7 @@
         '<section><h2>跨物種比較</h2><div>' + spTable(c, sex) + '</div></section></div>';
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1>' + esc(enName(u)) + '</h1><span class="zh">' + esc(u.zh) + '</span></div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
-      '<a class="btn ghost" href="#map/' + k + '">關聯圖</a>' + (c ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div></div>' + body +
+      noteBtn(k, 'btn ghost') + '<a class="btn ghost" href="#map/' + k + '">關聯圖</a>' + (c ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div></div>' + body +
       '<div class="unit-foot"><span class="lbl">出現在</span><div class="strip">' + vs.map(function (v) { return '<a class="thumb" href="#atlas/' + v.fig + '/' + v.id + '/' + k + '"><img loading="lazy" alt="" ' + isrc(v) + '><span>' + esc(vEn(v)) + '</span>' + vZh(v) + '</a>'; }).join('') + '</div>' +
       (rl.length ? '<span class="lbl">關聯</span><div class="chiprow">' + rl.slice(0, 10).map(function (r) { return '<a class="rel" href="#unit/' + r.k + '" title="' + esc(U[r.k].zh + '：' + r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   }
@@ -1316,6 +1328,7 @@
     if ((el = t.closest('[data-self]'))) { selfGrade(el.dataset.self === '1'); return; }
     if ((el = t.closest('[data-qnav]'))) { qStep(+el.dataset.qnav); return; }
     if ((el = t.closest('[data-redo]'))) { setMode('drill'); Q.stale = false; Q.filter = 'all'; Q.list = quizPool(); Q.i = Math.max(0, Q.list.map(function (q) { return q.id; }).indexOf(el.dataset.redo)); delete Q.answered[el.dataset.redo]; go('quiz'); return; }
+    if ((el = t.closest('[data-note-add]'))) { addNote(el.dataset.noteAdd); return; }
     if (t.closest('[data-flip]')) { RV.flipped = true; markSeen(RV.cur); renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
     if ((el = t.closest('[data-z]'))) { zoomBtn(el.dataset.z); return; }
@@ -1383,6 +1396,7 @@
     }
   });
   window.addEventListener('hashchange', render);
+  addEventListener('hubnotes-change', function (e) { if (e.detail && e.detail.remote && R.page === 'unit' && Store.ready) render(); }); // 筆記區在別的分頁加減卡片
 
   // 放大檢視：圖固定在視窗範圍內，滾輪／雙指縮放、拖曳移動；Esc、✕、點背景或換頁都會關閉
   var ZM = { s: 1, x: 0, y: 0, pts: {}, pinch: null };
