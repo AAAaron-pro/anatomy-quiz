@@ -5439,7 +5439,13 @@
    "av_xp_uro_pap",
    "av_xp_kid_where",
    "av_xp_rect_att"
-  ]
+  ],
+  "explainFix": {
+   "av_2021_q19": {
+    "explain": "Answer A. Chickens and turkeys have no true (encapsulated) lymph nodes (handout p.67); only some waterfowl such as ducks and geese have a few. 'Gut' here means the gut-associated lymphoid tissue (GALT): lymphocytes and plasma cells in the intestinal wall, Peyer's patches, the cecal tonsils at the cecal openings and Meckel's diverticulum, plus the cloacal bursa (bursa of Fabricius) on the cloaca. The thymus (T cells) and spleen are also full of immune cells (immunocytes = lymphocytes, plasma cells, macrophages).",
+    "explainZh": "答案 A。雞與火雞沒有真正（有被膜）的淋巴結（講義 p.67），只有鴨、鵝等部分水禽有少數幾個。選項 Gut＝腸道，這裡指腸道相關淋巴組織（GALT）：腸壁內散在的淋巴球與漿細胞、Peyer's patches、盲腸開口處的盲腸扁桃（cecal tonsil）、Meckel's diverticulum，以及泄殖腔背側的泄殖腔囊（法氏囊，B 細胞成熟處），所以腸道有很多免疫細胞。胸腺（T 細胞）和脾臟也都有大量免疫細胞（immunocytes＝淋巴球、漿細胞、巨噬細胞等）。"
+   }
+  }
  },
  "_summary": {
   "title": "泰慶生殖家禽－考古整理",
