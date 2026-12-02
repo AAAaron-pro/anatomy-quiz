@@ -493,6 +493,34 @@ for (const u of READY.slice(0, 2)) {
   }
   await q.close();
 }
+// 總覽學習進度：預設顯示學習進度；點開構造就記為看過；目錄展開看三類進度，點一類跳到該目錄該類第一個構造；可切回複習進度
+{
+  const q = await page(1440, 900, false);
+  for (const u of READY) {
+    await check(`${u.name} 總覽學習進度：看過會記錄、三類可跳轉、可切換複習進度`, async () => {
+      await q.goto(srv.baseUrl + '/' + u.id + '/#home'); await sleep(800);
+      await ev(q, () => { indexedDB.deleteDatabase((VR_DATA.meta.store || {}).db || 'VetRepro_DB_v1'); localStorage.clear(); });
+      await q.goto(srv.baseUrl + '/' + u.id + '/#home'); await sleep(1000);
+      const s0 = await ev(q, () => ({ pressed: document.querySelector('[data-hmode][aria-pressed="true"]')?.dataset.hmode, n: document.querySelectorAll('details.lp').length, sum: document.querySelector('[data-testid="home-progress-sum"]').innerText }));
+      assert(s0.pressed === 'learn' && s0.n > 0, '預設不是學習進度或沒有目錄：' + JSON.stringify(s0));
+      assert(/已看過 0\//.test(s0.sum), '清空紀錄後看過數不是 0：' + s0.sum);
+      await ev(q, () => document.querySelector('details.lp > summary').click()); await sleep(200);
+      const cat = await ev(q, () => { const a = document.querySelector('details.lp[open] .lp-cat'); return a && { href: a.getAttribute('href'), segs: document.querySelectorAll('details.lp[open] .lpbar > span').length }; });
+      assert(cat && /^#atlas\/[^/]+\/[^/]+\/[^/]+$/.test(cat.href) && cat.segs >= 1, '展開後沒有分類或連結格式錯：' + JSON.stringify(cat));
+      await ev(q, () => document.querySelector('details.lp[open] .lp-cat').click()); await sleep(1200);
+      const k = cat.href.split('/')[3];
+      const at = await ev(q, () => location.hash); assert(at.startsWith('#atlas/') && at.endsWith('/' + k), '沒有跳到該構造：' + at);
+      const seen = await ev(q, (k) => !!(VR.Store.mem.units[k] && VR.Store.mem.units[k].seen), k); assert(seen, '圖譜點開後沒有記為看過');
+      await q.goto(srv.baseUrl + '/' + u.id + '/#home'); await sleep(600);
+      const s1 = await ev(q, () => ({ sum: document.querySelector('[data-testid="home-progress-sum"]').innerText, open: !!document.querySelector('details.lp[open]'), fill: [...document.querySelectorAll('details.lp .lpbar i')].some((i) => parseFloat(i.style.width) > 0) }));
+      assert(/已看過 1\//.test(s1.sum) && s1.fill, '看過數沒更新：' + JSON.stringify(s1));
+      await ev(q, () => document.querySelector('[data-hmode="review"]').click()); await sleep(200);
+      const s2 = await ev(q, () => ({ lp: document.querySelectorAll('details.lp').length, old: document.querySelectorAll('a.item .progress').length }));
+      assert(s2.lp === 0 && s2.old > 0, '切到複習進度後畫面不對：' + JSON.stringify(s2));
+    });
+  }
+  await q.close();
+}
 // 神經的對照表：遮一欄後出現可點的格子，點開會顯示原文
 if (READY.some((u) => u.id === 'neuro')) {
   const q = await page(1440, 900, false);

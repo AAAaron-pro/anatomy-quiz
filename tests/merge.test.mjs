@@ -121,4 +121,15 @@ t('兩台裝置各自做題後輪流合併，雲端同時保有兩邊的紀錄',
   push(phone); push(ipad);
   assert.deepEqual(Object.keys(cloud.units).sort(), ['a', 'b']);
 });
+t('學習進度（看過）任一台看過就保留，取最早時間', () => {
+  const a = { units: { u: { fsrs: f(now - DAY, now), wrong: 0 } } };
+  const b = { units: { u: { seen: now - 5 * DAY, wrong: 0 }, v: { seen: now, wrong: 0 } } };
+  const r = M.mergeState(a, b);
+  assert.equal(r.state.units.u.seen, now - 5 * DAY, '排程取 a，但 b 的看過紀錄不能丟');
+  assert.ok(r.state.units.u.fsrs);
+  assert.equal(r.state.units.v.seen, now);
+  const c = M.mergeState({ units: { u: { seen: now - DAY } } }, { units: { u: { seen: now - 3 * DAY } } });
+  assert.equal(c.state.units.u.seen, now - 3 * DAY);
+  assert.equal(M.mergeState(r.state, b).changed, false, '冪等');
+});
 console.log(`\n${n} passed`);
