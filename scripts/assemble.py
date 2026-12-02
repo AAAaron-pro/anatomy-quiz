@@ -21,6 +21,7 @@ from PIL import Image
 
 import box_rules
 import cache_bust
+import exam_style
 import quiz_units
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -433,7 +434,8 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     if meta.get("spot"):
         d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
     apply_en_quiz(uid, d)
-    quiz_units.apply(uid, d)  # 題目↔構造單元人工校正（原本依配圖取標記，配錯圖就連錯單元）
+    quiz_units.apply(uid, d)  # 題目↔構造單元人工校正（原本依配圖取標記，配錯圖就連錯單元）；考古重點對應會用到，要在 exam_style 之前
+    exam_style.apply(uid, d)  # 考古題風格：短題幹短選項、考古整理補題、補充投影片（scripts/exam_style.json）
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
     if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
         meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")
