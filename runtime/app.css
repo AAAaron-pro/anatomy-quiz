@@ -434,7 +434,33 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   .page-home .work-body>section:last-child{order:-1}
 }
 /* 測驗模式（刷單題／10、30 分鐘／整份考古題）：倒數、開始畫面、成績與錯題回顧 */
-.tmodes .chip[aria-pressed="true"]{font-weight:600}
+/* 刷題頁頂列：主＝測驗模式分段切換（深色滑塊），次＝範圍／題型下拉（淺底、不加框），右邊題號與進度 */
+.tseg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:3px;border-radius:12px;background:var(--soft)}
+.tseg button{min-height:36px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--muted);font-size:13.5px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.tseg button:hover{color:var(--ink)}
+.tseg button[aria-pressed="true"]{background:var(--ink);color:var(--panel);font-weight:600}
+.tseg .s{display:none}
+.wh-quiz .wh-opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.wh-quiz .wh-opts:empty{display:none}
+.wh-count{margin-left:auto;display:flex;align-items:center;gap:10px}
+.wh-count .progress{min-width:56px;width:160px}
+@media (max-width:1023px){.wh-count .progress{width:64px}.tseg button{padding:0 10px}.wh-quiz>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}} /* 平板一列放得下：頁名已在上方分頁標示 */
+.osel{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.osel select{appearance:none;-webkit-appearance:none;min-height:36px;max-width:260px;padding:0 30px 0 12px;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px;text-overflow:ellipsis;cursor:pointer;touch-action:manipulation}
+.osel select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.osel::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-75%) rotate(45deg);pointer-events:none}
+@media (pointer:coarse){.tseg button,.osel select{min-height:44px}}
+@media (max-width:640px){
+  .wh-quiz .tseg{display:grid;width:100%}
+  .tseg button{padding:0 4px;font-size:14px}
+  .tseg .l{display:none}.tseg .s{display:inline}
+  .wh-quiz .wh-opts{overflow:visible;flex-wrap:wrap;flex:1 1 auto;width:auto;margin:0;padding:0;gap:6px}
+  .wh-quiz .osel{flex:1 1 140px}
+  .wh-quiz .osel select{flex:1;width:100%;max-width:none}
+  .wh-quiz .osel>span{flex:none}
+  .wh-count .progress{width:auto;flex:1}
+  .wh-quiz .wh-count{flex:1 1 120px}
+}
 .tclock{font:600 15px var(--f-mono,monospace);min-width:3.2em;text-align:right}.tclock.low{color:var(--carmine)}
 .tstart{max-width:560px}.tstart p{margin:10px 0}
 .tsum{display:grid;gap:12px;max-width:900px;margin:0 auto;align-content:start}

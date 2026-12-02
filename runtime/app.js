@@ -675,12 +675,13 @@
   function openWrong() { return Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }); }
   var HAS_PAST = QUIZ.some(function (q) { return (q.badges || []).indexOf('past_exam') >= 0; }); // 沒有考古題就不顯示這個篩選
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function quizPool() {
+  function quizPool(f) { // f：篩選鍵（省略＝目前的 Q.filter；範圍選單用來算各選項題數）
+    f = f || Q.filter;
     return QUIZ.filter(function (q) {
       if (PHONE.matches && (q.type === 'sa' || q.type === 'essay')) return false; // 手機刷題只出點選／短填空，長文作答留給平板與電腦
-      if (GROUPS.some(function (g) { return g[0] === Q.filter; })) return q.sex === Q.filter;
-      if (Q.filter === 'past') return (q.badges || []).indexOf('past_exam') >= 0;
-      if (Q.filter === 'weak') return (q.units || []).some(function (k) { return Store.mem.units[k] && Store.mem.units[k].weak; }) || (Store.mem.qwrong[q.id] && Store.mem.qwrong[q.id].n > 0);
+      if (GROUPS.some(function (g) { return g[0] === f; })) return q.sex === f;
+      if (f === 'past') return (q.badges || []).indexOf('past_exam') >= 0;
+      if (f === 'weak') return (q.units || []).some(function (k) { return Store.mem.units[k] && Store.mem.units[k].weak; }) || (Store.mem.qwrong[q.id] && Store.mem.qwrong[q.id].n > 0);
       return true;
     });
   }
@@ -689,7 +690,8 @@
     if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
     var q = Q.list[Q.i], tp = testPanel('quiz');
-    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts">' + modeBar('quiz') + (T.mode === 'paper' || testRunning() ? '' : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>') + '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div>' : '') + '</div>';
+    var scopes = [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, HAS_PAST ? [['past', '考古題']] : [], [['weak', '只考弱點']]);
+    var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>測驗</h1>' + modeBar('quiz') + '<div class="wh-opts">' + (T.mode === 'paper' || testRunning() ? '' : optSel('qScope', '範圍', scopes.map(function (x) { return [x[0], x[1] + '（' + quizPool(x[0]).length + '）']; }), Q.filter)) + '</div>' + (tp == null ? '<div class="wh-count"><span class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div></div>' : '') + '</div>';
     if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
     if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; return; }
     var a = Q.answered[q.id];
@@ -810,7 +812,12 @@
   function finishTest() { clearInterval(T.tick); T.done = true; T.used = Math.min(Date.now(), T.end || Infinity) - T.start; if (R.page === T.page) render(); }
   function modeBar(page) {
     var ms = [['drill', '刷單題'], ['t10', '10 分鐘測驗'], ['t30', '30 分鐘測驗']].concat(page === 'quiz' && PAPER_IDS.length ? [['paper', '整份考古題']] : []);
-    return '<div class="filter tmodes" style="padding:0" role="group" aria-label="測驗模式">' + ms.map(function (x) { return '<button class="chip" data-tmode="' + x[0] + '" aria-pressed="' + (T.mode === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    var short = { drill: '刷題', t10: '10 分鐘', t30: '30 分鐘', paper: '考古卷' }; // 手機一排放四格，用短名
+    return '<div class="tseg" role="group" aria-label="測驗模式">' + ms.map(function (x) { return '<button data-tmode="' + x[0] + '" aria-pressed="' + (T.mode === x[0]) + '"><span class="l">' + x[1] + '</span><span class="s" aria-hidden="true">' + short[x[0]] + '</span></button>'; }).join('') + '</div>';
+  }
+  // 次要選項（出題範圍、題型…）：原生下拉，安靜的樣式；opts＝[[值, 文字]]
+  function optSel(id, label, opts, cur) {
+    return '<label class="osel"><span>' + label + '</span><select id="' + id + '">' + opts.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>';
   }
   function testClock() {
     if (!testRunning()) return '';
@@ -903,16 +910,15 @@
     if (!SP.list.length && !SP.built) { SP.built = true; spotBuild(); }
     var w = $('#work'); w.className = 'panel work';
     var it = SP.list[SP.i], a = SP.a;
-    var chip = function (attr, val, cur, label) { return '<button class="chip" ' + attr + '="' + val + '" aria-pressed="' + (cur === val) + '">' + label + '</button>'; };
     var views = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { views.push([fid + '|' + v.id, figEn(FIGS[fid]) + '｜' + vEn(v)]); }); });
     var drill = T.mode === 'drill', run = testRunning(), tp = testPanel('spot');
-    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗：圖上指認</h1><div class="wh-opts">' + modeBar('spot') + (run ? '' :
-      '<div class="filter" style="padding:0">' + chip('data-sp-type', 'fill', SP.type, '填空') + chip('data-sp-type', 'mc4', SP.type === 'mc' && SP.opt === 4 ? 'mc4' : '', '4 選 1') + chip('data-sp-type', 'mc6', SP.type === 'mc' && SP.opt === 6 ? 'mc6' : '', '6 選 1') + '</div>') +
-      (drill ? '<div class="filter" style="padding:0">' + chip('data-sp-scope', 'rand', SP.scope, '隨機出題') + chip('data-sp-scope', 'sheet', SP.scope, '整張圖') + '</div>' : '') +
+    var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>測驗：圖上指認</h1>' + modeBar('spot') + '<div class="wh-opts">' + (run ? '' :
+      optSel('spType', '題型', [['fill', '填空'], ['mc4', '4 選 1'], ['mc6', '6 選 1']], SP.type === 'fill' ? 'fill' : 'mc' + SP.opt)) +
+      (drill ? optSel('spScope', '出題', [['rand', '隨機出題'], ['sheet', '整張圖']], SP.scope) : '') +
       (run ? '' : drill && SP.scope === 'sheet'
-        ? '<select class="sp-sel" id="spView" aria-label="選圖">' + views.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === SP.view ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select><div class="filter" style="padding:0">' + [['topdown', '由上而下'], ['cw', '順時針'], ['ccw', '逆時針'], ['random', '隨機']].map(function (x) { return chip('data-sp-order', x[0], SP.order, x[1]); }).join('') + '</div>'
-        : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(GROUPS, [['weak', '只考弱點']]).map(function (x) { return chip('data-sp-grp', x[0], SP.grp, x[1]); }).join('') + '</div>') +
-      '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n && !run ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span>' + testClock() : '') + '</div>';
+        ? optSel('spView', '圖', views, SP.view) + optSel('spOrder', '順序', [['topdown', '由上而下'], ['cw', '順時針'], ['ccw', '逆時針'], ['random', '隨機']], SP.order)
+        : optSel('spGrp', '範圍', [['all', '全部']].concat(GROUPS, [['weak', '只考弱點']]), SP.grp)) +
+      '</div>' + (tp == null ? '<div class="wh-count"><span class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n && !run ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span>' + testClock() + '</div>' : '') + '</div>';
     if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
     if (!it) {
       w.innerHTML = head + '<div class="work-body"><div class="empty"><div>' + (SP.n ? '<strong>Round finished: ' + SP.ok + '/' + SP.n + ' correct</strong>' : '<strong>No labels to identify in this range</strong>') + '<p><button class="btn" data-sp-again="1">Another round</button>' + (SP.scope === 'sheet' ? ' <button class="btn ghost" data-sp-next="1">Next figure</button>' : '') + '</p></div></div></div><div class="work-foot"></div>';
@@ -1311,7 +1317,6 @@
     if ((el = t.closest('[data-tpaper]'))) { T.paper = el.dataset.tpaper; render(); return; }
     if (t.closest('[data-tfinish]')) { var left = R.page === 'spot' ? SP.list.length - SP.i : Q.list.filter(function (x) { return !Q.answered[x.id]; }).length; if (!left || confirm(left + ' not answered yet. Submit now?')) finishTest(); return; }
     if (t.closest('[data-tquit]')) { setMode(T.mode); render(); return; }
-    if ((el = t.closest('[data-qf]'))) { Q.filter = el.dataset.qf; Q.stale = true; Q.i = 0; Q.answered = {}; renderQuiz(); return; } // 換篩選＝重新測，不顯示舊作答
     if ((el = t.closest('[data-opt]'))) { answerQuiz('mc', +el.dataset.opt); return; }
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }
     if (t.closest('[data-match]')) { answerQuiz('match'); return; }
@@ -1322,10 +1327,6 @@
     if (t.closest('[data-flip]')) { RV.flipped = true; markSeen(RV.cur); renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
     if ((el = t.closest('[data-z]'))) { zoomBtn(el.dataset.z); return; }
-    if ((el = t.closest('[data-sp-type]'))) { var ty = el.dataset.spType; SP.type = ty === 'fill' ? 'fill' : 'mc'; SP.opt = ty === 'mc6' ? 6 : 4; SP.opts = null; SP.a = null; SP.tries = 0; renderSpot(); return; }
-    if ((el = t.closest('[data-sp-scope]'))) { SP.scope = el.dataset.spScope; spotBuild(); renderSpot(); return; }
-    if ((el = t.closest('[data-sp-order]'))) { SP.order = el.dataset.spOrder; spotBuild(); renderSpot(); return; }
-    if ((el = t.closest('[data-sp-grp]'))) { SP.grp = el.dataset.spGrp; spotBuild(); renderSpot(); return; }
     if ((el = t.closest('[data-sp-opt]'))) { spotAnswer(null, el.dataset.spOpt); return; }
     if (t.closest('[data-sp-send]')) { spotAnswer($('#spIn').value); return; }
     if (t.closest('[data-sp-hint]')) { SP.hint = true; renderSpot(); return; }
@@ -1340,6 +1341,11 @@
   document.addEventListener('change', function (e) {
     if (e.target.id === 'edUnit') { var hit = Object.keys(U).filter(function (k) { return unitLabel(k) === e.target.value || U[k].zh === e.target.value.trim() || U[k].en.toLowerCase() === e.target.value.trim().toLowerCase(); })[0]; if (hit && ED.marks[ED.sel]) { ED.marks[ED.sel].u = hit; edChange(); } else toast('找不到這個構造，請從清單選'); return; }
     if (e.target.id === 'spView') { SP.view = e.target.value; spotBuild(); renderSpot(); return; }
+    if (e.target.id === 'qScope') { Q.filter = e.target.value; Q.stale = true; Q.i = 0; Q.answered = {}; renderQuiz(); return; } // 換範圍＝重新測，不顯示舊作答
+    if (e.target.id === 'spType') { SP.type = e.target.value === 'fill' ? 'fill' : 'mc'; SP.opt = e.target.value === 'mc6' ? 6 : 4; SP.opts = null; SP.a = null; SP.tries = 0; renderSpot(); return; }
+    if (e.target.id === 'spScope') { SP.scope = e.target.value; spotBuild(); renderSpot(); return; }
+    if (e.target.id === 'spOrder') { SP.order = e.target.value; spotBuild(); renderSpot(); return; }
+    if (e.target.id === 'spGrp') { SP.grp = e.target.value; spotBuild(); renderSpot(); return; }
     if (e.target.id === 'npd') { Store.mem.prefs.newPerDay = +e.target.value; Store.save(); RV.cur = null; renderReview(); }
   });
   document.addEventListener('keydown', function (e) {
