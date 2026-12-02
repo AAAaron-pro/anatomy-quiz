@@ -2672,6 +2672,1066 @@
      "vestibulovaginal sphincter",
      "vestibulo-vaginal sphincter"
     ]
+   },
+   {
+    "id": "q_xp_cow_teats",
+    "type": "mc",
+    "q": "How many teats does the cow normally have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The cow has 4 functional teats (2 pairs), one for each udder quarter; small supernumerary teats are common but non-functional.",
+    "explainZh": "牛有 4 個功能性乳頭（2 對），每個乳區一個；多餘乳頭常見但無功能。",
+    "units": [
+     "mammary-gland",
+     "teat-canal"
+    ],
+    "opts": [
+     "2",
+     "4",
+     "6",
+     "8"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_xp_cow_pairs",
+    "type": "mc",
+    "q": "How many pairs of mammary glands does the cow have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Two pairs (four quarters) in the inguinal udder.",
+    "explainZh": "牛的乳房在腹股溝部，2 對（4 個乳區）。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "4",
+     "5"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_xp_cow_canal",
+    "type": "cloze",
+    "q": "Each teat of the cow drains through ______ teat canal(s).",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Each bovine teat has a single teat (streak) canal, closed by the teat sphincter.",
+    "explainZh": "牛每個乳頭只有 1 條乳頭管（streak canal），由乳頭括約肌關閉。",
+    "units": [
+     "teat-canal",
+     "mammary-gland"
+    ],
+    "clozeAns": "one",
+    "clozeAccept": [
+     "one",
+     "1",
+     "a single",
+     "single"
+    ]
+   },
+   {
+    "id": "q_xp_two_pairs",
+    "type": "mc",
+    "q": "Which species has TWO pairs of teats?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cow: 2 pairs. Mare, ewe and goat: 1 pair. Sow: about 7 pairs.",
+    "explainZh": "牛 2 對；馬、綿羊、山羊 1 對；豬約 7 對。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "Cow",
+     "Mare",
+     "Ewe",
+     "Sow"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_one_pair",
+    "type": "mc",
+    "q": "Which species has only ONE pair of teats?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Mare, ewe and goat each have a single pair of inguinal mammary glands.",
+    "explainZh": "馬、綿羊、山羊都只有 1 對腹股溝乳腺。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "Cow",
+     "Sow",
+     "Mare",
+     "Bitch"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_xp_ewe_canal",
+    "type": "mc",
+    "q": "How many teat canals open on each teat of the ewe?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Small ruminants have one teat canal per teat (like the cow); the mare has two.",
+    "explainZh": "小反芻獸每個乳頭 1 條乳頭管（同牛）；馬則有 2 條。",
+    "units": [
+     "teat-canal"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "5–6"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_goat_pairs",
+    "type": "mc",
+    "q": "How many pairs of mammary glands does the goat have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "One inguinal pair, each with one teat and one teat canal.",
+    "explainZh": "山羊 1 對腹股溝乳腺，每個乳頭 1 條乳頭管。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "4",
+     "7"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_ewe_pairs",
+    "type": "cloze",
+    "q": "The ewe has ______ pair(s) of mammary glands.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "One pair, in the inguinal region.",
+    "explainZh": "綿羊 1 對，位於腹股溝部。",
+    "units": [
+     "mammary-gland"
+    ],
+    "clozeAns": "one",
+    "clozeAccept": [
+     "one",
+     "1",
+     "a single",
+     "single"
+    ]
+   },
+   {
+    "id": "q_xp_mare_canal",
+    "type": "mc",
+    "q": "How many teat canals open on each teat of the mare?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Each equine teat usually has two teat canals (two gland complexes per half); occasionally three.",
+    "explainZh": "馬每個乳頭通常 2 條乳頭管（每半側 2 個腺葉系統），偶有 3 條。",
+    "units": [
+     "teat-canal"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "4",
+     "8–12"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_xp_bitch_pairs",
+    "type": "mc",
+    "q": "How many pairs of mammary glands does the bitch usually have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Usually 5 pairs (range 4–6). The 考古整理 lists 4–5; most texts give 5.",
+    "explainZh": "母犬通常 5 對（4–6 對）。整理寫 4–5，教科書多寫 5 對。",
+    "units": [
+     "mammary-gland",
+     "thoracic-mammary-gland"
+    ],
+    "opts": [
+     "2",
+     "3",
+     "5",
+     "7"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_xp_queen_pairs",
+    "type": "mc",
+    "q": "How many pairs of mammary glands does the queen usually have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Usually 4 pairs: 2 thoracic and 2 abdominal.",
+    "explainZh": "母貓通常 4 對：胸部 2 對、腹部 2 對。",
+    "units": [
+     "mammary-gland",
+     "thoracic-mammary-gland"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "4",
+     "7"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_xp_bitch_names",
+    "type": "mc",
+    "q": "The bitch's mammae from cranial to caudal are:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cranial and caudal thoracic, cranial and caudal abdominal, and inguinal.",
+    "explainZh": "前、後胸部，前、後腹部，以及腹股溝部，共 5 對。",
+    "units": [
+     "thoracic-mammary-gland",
+     "mammary-gland"
+    ],
+    "opts": [
+     "2 thoracic, 2 abdominal, 1 inguinal",
+     "1 thoracic, 2 abdominal, 2 inguinal",
+     "3 thoracic, 2 inguinal",
+     "2 abdominal, 3 inguinal"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_most_pairs",
+    "type": "mc",
+    "q": "Which has the MOST pairs of mammae?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sow about 7 pairs (5–8), bitch 5, queen 4, cow 2.",
+    "explainZh": "豬約 7 對（5–8），犬 5、貓 4、牛 2。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "Sow",
+     "Bitch",
+     "Queen",
+     "Cow"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_sow_pairs",
+    "type": "mc",
+    "q": "How many pairs of teats does the sow usually have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Usually 7 pairs (range 5–8), each teat with two teat canals. The 考古整理 says 10–12 pairs, which matches neither the texts nor the handout; use about 7 pairs.",
+    "explainZh": "豬通常 7 對（5–8 對），每個乳頭 2 條乳頭管。整理寫 10–12 對，與教科書不符，以約 7 對為準。",
+    "units": [
+     "mammary-gland",
+     "teat-canal"
+    ],
+    "opts": [
+     "2",
+     "4",
+     "7",
+     "12"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_xp_cow_right_ov",
+    "type": "mc",
+    "q": "In the cow, which ovary ovulates more often?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "In ruminants the right ovary is usually larger and ovulates more often (about 60% in cattle).",
+    "explainZh": "反芻獸右側卵巢通常較大、排卵較多（牛約六成）。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Right",
+     "Left",
+     "Both equally",
+     "They strictly alternate"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_right_ov_sp",
+    "type": "mc",
+    "q": "Whose right ovary is more active?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Right: cow, ewe, goat. Left: hen (only the left is functional), sow and mare (slightly).",
+    "explainZh": "右側較活躍：牛、綿羊、山羊；左側：雞（只有左側有功能）、豬與馬（略多）。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Ewe",
+     "Hen",
+     "Sow",
+     "Mare"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_right_ov_pair",
+    "type": "mc",
+    "q": "Which pair has a more active RIGHT ovary?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ruminants favour the right ovary; birds keep only the left; pig and horse lean slightly left.",
+    "explainZh": "反芻獸偏右；禽類只有左側；豬、馬略偏左。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Cow and ewe",
+     "Sow and mare",
+     "Hen and duck",
+     "Bitch and queen"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_rumi_ov",
+    "type": "cloze",
+    "q": "In ruminants, the ______ ovary is usually larger and more active.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Right ovary (cow, ewe, goat).",
+    "explainZh": "右側卵巢（牛、綿羊、山羊）。",
+    "units": [
+     "ovary"
+    ],
+    "clozeAns": "right",
+    "clozeAccept": [
+     "right"
+    ]
+   },
+   {
+    "id": "q_xp_hen_ov",
+    "type": "mc",
+    "q": "In the hen, which ovary is functional?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Only the left ovary and left oviduct develop in most birds; the right regresses during embryonic life.",
+    "explainZh": "多數禽類只有左側卵巢與輸卵管發育，右側在胚胎期退化。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Right only",
+     "Left only",
+     "Both",
+     "Neither"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_xp_sow_ov",
+    "type": "cloze",
+    "q": "In the sow, the ______ ovary is usually slightly more active.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The sow's left ovary releases slightly more ova than the right (about 55%).",
+    "explainZh": "母豬左側卵巢排卵略多（約 55%）。",
+    "units": [
+     "ovary"
+    ],
+    "clozeAns": "left",
+    "clozeAccept": [
+     "left"
+    ]
+   },
+   {
+    "id": "q_xp_car_where",
+    "type": "mc",
+    "q": "Where does the ruminant placenta attach to the uterus?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Fetal cotyledons attach only at the endometrial caruncles.",
+    "explainZh": "胎兒子葉只附著在子宮內膜的子宮阜。",
+    "units": [
+     "caruncle"
+    ],
+    "opts": [
+     "Caruncles",
+     "Cervical rings",
+     "Uterine velum",
+     "Mesometrium"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_placentome",
+    "type": "cloze",
+    "q": "Caruncle + fetal cotyledon = ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Each caruncle with its cotyledon forms a placentome (cotyledonary placenta).",
+    "explainZh": "子宮阜與胎兒子葉合成胎盤節（子葉型胎盤）。",
+    "units": [
+     "caruncle"
+    ],
+    "clozeAns": "placentome",
+    "clozeAccept": [
+     "placentome",
+     "placentomes"
+    ]
+   },
+   {
+    "id": "q_xp_car_sp",
+    "type": "mc",
+    "q": "Which animal has uterine caruncles?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Caruncles are found in ruminants only (cow about 70–120, ewe about 80–100).",
+    "explainZh": "只有反芻獸有子宮阜（牛約 70–120 個，綿羊約 80–100 個）。",
+    "units": [
+     "caruncle"
+    ],
+    "opts": [
+     "Cow",
+     "Sow",
+     "Mare",
+     "Bitch"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_car_gland",
+    "type": "mc",
+    "q": "Caruncles are ______ areas of the endometrium.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Caruncles are raised, non-glandular, highly vascular areas; glands lie in the intercaruncular endometrium.",
+    "explainZh": "子宮阜是隆起、無腺體、富血管的區域；腺體在子宮阜之間的內膜。",
+    "units": [
+     "caruncle"
+    ],
+    "opts": [
+     "Raised, aglandular",
+     "Folded, glandular",
+     "Muscular",
+     "Ciliated"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_ewe_car",
+    "type": "mc",
+    "q": "Caruncles of the ewe are:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ewe and goat caruncles are concave; cow caruncles are convex.",
+    "explainZh": "綿羊、山羊的子宮阜凹陷呈杯狀；牛的凸起。",
+    "units": [
+     "caruncle"
+    ],
+    "opts": [
+     "Concave (cup-shaped)",
+     "Convex",
+     "Absent",
+     "Only in the cervix"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_tom_sp_fn",
+    "type": "mc",
+    "q": "What do the penile spines of the tom help do?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The queen is an induced ovulator; vaginal stimulation by the spined penis triggers the LH surge.",
+    "explainZh": "母貓是誘發性排卵，帶刺陰莖刺激陰道引發 LH 高峰。",
+    "units": [
+     "penile-spines"
+    ],
+    "opts": [
+     "Induce ovulation in the queen",
+     "Store sperm",
+     "Secrete mucus",
+     "Cool the testes"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_tom_sp_t",
+    "type": "mc",
+    "q": "The tom's penile spines depend on:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "They are androgen-dependent and regress within weeks after castration.",
+    "explainZh": "陰莖刺依賴雄性素，去勢後數週內退化。",
+    "units": [
+     "penile-spines"
+    ],
+    "opts": [
+     "Testosterone",
+     "Prolactin",
+     "Oxytocin",
+     "Relaxin"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_vg_absent",
+    "type": "mc",
+    "q": "Which species LACKS vesicular glands?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Dogs and cats have no vesicular glands; the dog's only accessory gland is the prostate.",
+    "explainZh": "犬、貓沒有儲精囊；犬唯一的副性腺是前列腺。",
+    "units": [
+     "vesicular-gland",
+     "prostate"
+    ],
+    "opts": [
+     "Dog",
+     "Bull",
+     "Boar",
+     "Stallion"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_vg_colli",
+    "type": "cloze",
+    "q": "Vesicular gland ducts open at the ______ of the pelvic urethra.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "They open at the colliculus seminalis at the start of the pelvic urethra, near the bladder neck (with or beside the ductus deferens).",
+    "explainZh": "開口在骨盆部尿道起始、膀胱頸附近的精阜（與輸精管一起或並排）。",
+    "units": [
+     "vesicular-gland",
+     "colliculus-seminalis"
+    ],
+    "clozeAns": "colliculus seminalis",
+    "clozeAccept": [
+     "colliculus seminalis",
+     "seminal colliculus",
+     "colliculus"
+    ]
+   },
+   {
+    "id": "q_xp_apenis_src",
+    "type": "mc",
+    "q": "The artery of the penis is the terminal branch of the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The internal pudendal artery ends as the artery of the penis (in the stallion the obturator artery also contributes).",
+    "explainZh": "陰部內動脈末端延續為陰莖動脈（馬另有閉孔動脈參與）。",
+    "units": [
+     "artery-of-penis"
+    ],
+    "opts": [
+     "Internal pudendal a.",
+     "External iliac a.",
+     "Femoral a.",
+     "Testicular a."
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_apenis_br",
+    "type": "mc",
+    "q": "Which is NOT a branch of the artery of the penis?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Its three branches are the artery of the bulb, the deep artery and the dorsal artery of the penis. The testicular artery comes from the aorta.",
+    "explainZh": "陰莖動脈三分支：尿道球動脈、陰莖深動脈、陰莖背動脈；睪丸動脈來自主動脈。",
+    "units": [
+     "artery-of-penis",
+     "deep-artery-of-penis",
+     "dorsal-artery-of-penis"
+    ],
+    "opts": [
+     "Artery of the bulb",
+     "Deep a. of the penis",
+     "Dorsal a. of the penis",
+     "Testicular a."
+    ],
+    "ans": 3
+   },
+   {
+    "id": "q_xp_scr_perineal",
+    "type": "mc",
+    "q": "Whose scrotum lies in the perineum, just below the anus?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Boar and tom: perineal scrotum. Ruminants and stallion: inguinal. Dog: between the two.",
+    "explainZh": "公豬、公貓陰囊在會陰部；反芻獸與馬在腹股溝部；犬在兩者之間。",
+    "units": [
+     "scrotum",
+     "testis"
+    ],
+    "opts": [
+     "Boar",
+     "Bull",
+     "Stallion",
+     "Ram"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_scr_vertical",
+    "type": "mc",
+    "q": "Whose testes hang with the long axis vertical?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ruminants: vertical, pendulous scrotum, head of epididymis dorsal. Stallion: nearly horizontal. Boar: tilted, tail caudodorsal.",
+    "explainZh": "反芻獸垂直、陰囊下垂、副睪頭在上；馬接近水平；豬斜向、副睪尾朝後上。",
+    "units": [
+     "testis",
+     "scrotum"
+    ],
+    "opts": [
+     "Bull",
+     "Boar",
+     "Stallion",
+     "Dog"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_scr_horizontal",
+    "type": "mc",
+    "q": "Whose testis long axis is almost horizontal?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "In the stallion the testis lies horizontally with the head of the epididymis cranial.",
+    "explainZh": "馬的睪丸呈水平，副睪頭朝前。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Stallion",
+     "Bull",
+     "Ram",
+     "Buck goat"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_scr_tom",
+    "type": "mc",
+    "q": "Where is the scrotum of the tom?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Like the boar, the tom has a perineal scrotum close to the anus.",
+    "explainZh": "公貓和公豬一樣，陰囊在會陰部、緊貼肛門下方。",
+    "units": [
+     "scrotum"
+    ],
+    "opts": [
+     "Perineal, below the anus",
+     "Prepubic",
+     "Pendulous between the thighs",
+     "Inside the abdomen"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_scr_dog",
+    "type": "mc",
+    "q": "The scrotum of the dog lies:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "About midway between the inguinal region and the anus; the testis axis is oblique.",
+    "explainZh": "約在腹股溝部與肛門中間，睪丸長軸斜向。",
+    "units": [
+     "scrotum"
+    ],
+    "opts": [
+     "Between inguinal region and anus",
+     "Directly under the anus",
+     "Cranial to the umbilicus",
+     "In the pelvic cavity"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_bull_head",
+    "type": "cloze",
+    "q": "In the bull, the head of the epididymis is at the ______ pole of the testis.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Vertical testis: head of epididymis at the dorsal (proximal) pole, tail at the ventral (distal) pole.",
+    "explainZh": "垂直的睪丸：副睪頭在上（背側）端，副睪尾在下端。",
+    "units": [
+     "testis",
+     "epididymis"
+    ],
+    "clozeAns": "dorsal",
+    "clozeAccept": [
+     "dorsal",
+     "proximal",
+     "upper"
+    ]
+   },
+   {
+    "id": "q_xp_f_after_horn",
+    "type": "mc",
+    "q": "Female tract: uterine horn → ______ → cervix.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ovary → uterine tube → uterine horn → uterine body → cervix → vagina → vestibule.",
+    "explainZh": "卵巢 → 輸卵管 → 子宮角 → 子宮體 → 子宮頸 → 陰道 → 陰道前庭。",
+    "units": [
+     "uterine-horn",
+     "uterine-body",
+     "cervix-uteri"
+    ],
+    "opts": [
+     "Uterine body",
+     "Vagina",
+     "Uterine tube",
+     "Vestibule"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_f_cervix",
+    "type": "cloze",
+    "q": "Ovary → uterine tube → uterine horn → uterine body → ______ → vagina.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The cervix separates the uterine body from the vagina.",
+    "explainZh": "子宮頸分隔子宮體與陰道。",
+    "units": [
+     "cervix-uteri"
+    ],
+    "clozeAns": "cervix",
+    "clozeAccept": [
+     "cervix",
+     "cervix uteri"
+    ]
+   },
+   {
+    "id": "q_xp_m_after_epid",
+    "type": "mc",
+    "q": "Sperm leave the epididymis through the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Testis → epididymis → ductus deferens → (accessory glands open) → urethra in the penis. The 考古整理 order places the glands before the deferent duct; follow the literature.",
+    "explainZh": "睪丸 → 副睪 → 輸精管 →（副性腺開口）→ 陰莖內尿道。整理把腺體排在輸精管前，以文獻為準。",
+    "units": [
+     "epididymis",
+     "ductus-deferens"
+    ],
+    "opts": [
+     "Ductus deferens",
+     "Rete testis",
+     "Efferent ductules",
+     "Urethral process"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_boar_cork",
+    "type": "mc",
+    "q": "The boar's free end of the penis is shaped like a:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The spiral (corkscrew) tip locks into the sow's cervical interdigitating prominences; semen is deposited into the cervix.",
+    "explainZh": "螺旋狀的尖端卡進母豬子宮頸的交錯突起，精液射入子宮頸。",
+    "units": [
+     "glans-penis",
+     "interdigitating-prominence"
+    ],
+    "opts": [
+     "Corkscrew",
+     "Mushroom",
+     "Filiform process",
+     "Bell"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_duplex_sp",
+    "type": "mc",
+    "q": "Which animal has a duplex uterus?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Duplex: rabbit, rodents, opossum (two cervices). Bicornuate: domestic ungulates and carnivores. Simplex: primates.",
+    "explainZh": "雙子宮：兔、齧齒類、負鼠（兩個子宮頸）；雙角子宮：家畜與肉食動物；單子宮：靈長類。",
+    "units": [
+     "uterus"
+    ],
+    "opts": [
+     "Rabbit",
+     "Cow",
+     "Mare",
+     "Bitch"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_simplex_sp",
+    "type": "mc",
+    "q": "A simplex uterus (no horns) is found in:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Simplex uterus: a single body without horns, as in primates.",
+    "explainZh": "單子宮只有子宮體、沒有子宮角，見於靈長類。",
+    "units": [
+     "uterus"
+    ],
+    "opts": [
+     "Primates",
+     "Ruminants",
+     "Carnivores",
+     "Swine"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_xp_duplex_cx",
+    "type": "cloze",
+    "q": "A duplex uterus has ______ cervices.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Two separate uteri each open through its own cervix into one vagina.",
+    "explainZh": "兩個子宮各自經自己的子宮頸開口到同一個陰道。",
+    "units": [
+     "uterus",
+     "cervix-uteri"
+    ],
+    "clozeAns": "two",
+    "clozeAccept": [
+     "two",
+     "2"
+    ]
    }
   ],
   "exam": [
@@ -3166,6 +4226,990 @@
      "Uterus: calcium carbonate shell",
      "Vagina: delivers egg to cloaca"
     ]
+   },
+   {
+    "id": "av_xp_crop_fn",
+    "type": "mc",
+    "q": "What is the main function of the crop?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The crop stores and softens food before it passes to the proventriculus.",
+    "explainZh": "嗉囊暫存並軟化食物，再送到腺胃。",
+    "units": [
+     "crop"
+    ],
+    "opts": [
+     "Temporary food storage",
+     "Gastric digestion",
+     "Grinding food",
+     "Water absorption"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_crop_of",
+    "type": "mc",
+    "q": "The crop is an outpouching of the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "It is a diverticulum of the cervical esophagus at the thoracic inlet.",
+    "explainZh": "嗉囊是頸部食道在胸腔入口處的膨大憩室。",
+    "units": [
+     "crop",
+     "esophagus"
+    ],
+    "opts": [
+     "Esophagus",
+     "Proventriculus",
+     "Ventriculus",
+     "Trachea"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_crop_folds",
+    "type": "mc",
+    "q": "What allows the crop to expand?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Longitudinal mucosal folds of the esophagus and crop let them distend.",
+    "explainZh": "食道與嗉囊內有縱向皺褶，才能膨大。",
+    "units": [
+     "crop",
+     "esophagus"
+    ],
+    "opts": [
+     "Mucosal folds",
+     "Cartilage rings",
+     "Air sacs",
+     "Keratin plates"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_pigeon",
+    "type": "mc",
+    "q": "Which bird has a crop with two lateral sacs?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The pigeon crop has paired lateral diverticula that produce crop milk.",
+    "explainZh": "鴿子的嗉囊有左右兩個側囊，會分泌嗉囊乳。",
+    "units": [
+     "crop"
+    ],
+    "opts": [
+     "Pigeon",
+     "Chicken",
+     "Duck",
+     "Turkey"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_crop_milk",
+    "type": "cloze",
+    "q": "Pigeons feed their squabs with crop ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Crop milk is sloughed, lipid-rich epithelium of the crop, produced under prolactin.",
+    "explainZh": "嗉囊乳是嗉囊上皮脫落的富含脂質細胞，受泌乳素調控。",
+    "units": [
+     "crop"
+    ],
+    "clozeAns": "milk",
+    "clozeAccept": [
+     "milk"
+    ]
+   },
+   {
+    "id": "av_xp_heart_ch",
+    "type": "mc",
+    "q": "How many chambers does the avian heart have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Two atria and two ventricles, as in mammals.",
+    "explainZh": "2 心房 2 心室，和哺乳類一樣。",
+    "units": [
+     "heart",
+     "atrium",
+     "ventricle"
+    ],
+    "opts": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "av_xp_heart_valve",
+    "type": "mc",
+    "q": "The right AV valve of birds is a:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The right atrioventricular valve is a single muscular flap without chordae tendineae.",
+    "explainZh": "右房室瓣是一片肌肉瓣，沒有腱索。",
+    "units": [
+     "heart",
+     "ventricle"
+    ],
+    "opts": [
+     "Muscular flap",
+     "Fibrous tricuspid valve",
+     "Bicuspid valve",
+     "Missing valve"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_heart_size",
+    "type": "mc",
+    "q": "Compared with mammals of similar size, the bird heart is:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Birds have a relatively larger heart, higher stroke volume and cardiac output.",
+    "explainZh": "禽類心臟相對體重較大，心搏量與心輸出量較高。",
+    "units": [
+     "heart"
+    ],
+    "opts": [
+     "Larger per body weight",
+     "Smaller",
+     "About the same",
+     "Three-chambered"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_aorta",
+    "type": "mc",
+    "q": "Birds keep which aortic arch?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Birds retain the right aortic arch; mammals retain the left.",
+    "explainZh": "禽類保留右主動脈弓，哺乳類保留左側。",
+    "units": [
+     "heart"
+    ],
+    "opts": [
+     "Right",
+     "Left",
+     "Both",
+     "Neither"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_uro_where",
+    "type": "mc",
+    "q": "Where is the uropygial gland?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "A bilobed gland dorsal to the pygostyle, at the base of the tail.",
+    "explainZh": "雙葉腺體，位於尾綜骨背側、尾巴基部。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "opts": [
+     "Dorsal base of the tail",
+     "Ventral neck",
+     "Under the wing",
+     "Around the vent"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_uro_sec",
+    "type": "mc",
+    "q": "The uropygial gland secretes:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "A holocrine, lipid-rich sebum (preen oil). Birds have no sweat glands.",
+    "explainZh": "全泌型、富含脂質的皮脂（理羽油）；鳥沒有汗腺。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "opts": [
+     "Oily sebum",
+     "Sweat",
+     "Milk",
+     "Salt"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_uro_not",
+    "type": "mc",
+    "q": "Which is NOT a function of the uropygial gland?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Preen oil waterproofs and conditions feathers and inhibits bacteria and fungi; birds do not sweat.",
+    "explainZh": "理羽油讓羽毛防水、保養，並抑制細菌與真菌；鳥不會流汗。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "opts": [
+     "Cooling by sweat",
+     "Waterproofing feathers",
+     "Inhibiting microbes",
+     "Feather care"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_uro_absent",
+    "type": "mc",
+    "q": "Which bird may lack a uropygial gland?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Absent in ratites such as ostrich and emu, and in some pigeons and parrots.",
+    "explainZh": "鴕鳥、鴯鶓等平胸鳥及部分鴿、鸚鵡沒有尾脂腺。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "opts": [
+     "Ostrich",
+     "Duck",
+     "Chicken",
+     "Goose"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_uro_pap",
+    "type": "cloze",
+    "q": "Uropygial secretion exits through a ______ on the gland.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The gland opens on a feathered or tufted papilla; the bird squeezes it with the beak while preening.",
+    "explainZh": "腺體開口在一個乳頭狀突起上，鳥理羽時用喙擠出分泌物。",
+    "units": [
+     "uropygial-gland-papilla",
+     "uropygial-gland"
+    ],
+    "clozeAns": "papilla",
+    "clozeAccept": [
+     "papilla",
+     "uropygial papilla",
+     "nipple"
+    ]
+   },
+   {
+    "id": "av_xp_rect_name",
+    "type": "cloze",
+    "q": "Tail flight feathers are called ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Rectrices (singular rectrix); wing flight feathers are remiges.",
+    "explainZh": "尾羽稱 rectrices（單數 rectrix）；翅膀飛羽稱 remiges。",
+    "units": [
+     "rectrix"
+    ],
+    "clozeAns": "rectrices",
+    "clozeAccept": [
+     "rectrices",
+     "rectrix"
+    ]
+   },
+   {
+    "id": "av_xp_rect_att",
+    "type": "mc",
+    "q": "Rectrices attach to the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The rectrices fan out from the pygostyle, the fused caudal vertebrae.",
+    "explainZh": "尾羽由尾綜骨（癒合的尾椎）放射狀長出。",
+    "units": [
+     "rectrix"
+    ],
+    "opts": [
+     "Pygostyle",
+     "Synsacrum",
+     "Keel",
+     "Furcula"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_rect_fn",
+    "type": "mc",
+    "q": "Main role of the rectrices in flight:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The tail acts as rudder and brake; lift comes mainly from the wings.",
+    "explainZh": "尾羽當舵與煞車；升力主要來自翅膀。",
+    "units": [
+     "rectrix"
+    ],
+    "opts": [
+     "Steering and braking",
+     "All of the lift",
+     "Waterproofing",
+     "Heat production"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_rect_n",
+    "type": "cloze",
+    "q": "Most birds have ______ rectrices.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Most species, including the chicken, have 12 (6 pairs).",
+    "explainZh": "多數鳥（含雞）有 12 枚（6 對）。",
+    "units": [
+     "rectrix"
+    ],
+    "clozeAns": "12",
+    "clozeAccept": [
+     "12",
+     "twelve"
+    ]
+   },
+   {
+    "id": "av_xp_remex",
+    "type": "mc",
+    "q": "Wing flight feathers are called:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Remiges (primaries and secondaries) on the wing; rectrices on the tail.",
+    "explainZh": "翅膀飛羽是 remiges（初級、次級飛羽）；尾巴是 rectrices。",
+    "units": [
+     "primary-feather",
+     "rectrix"
+    ],
+    "opts": [
+     "Remiges",
+     "Rectrices",
+     "Coverts",
+     "Filoplumes"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_gas_site",
+    "type": "mc",
+    "q": "Where does gas exchange occur in birds?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Only the lungs exchange gas; air sacs are poorly vascularized bellows.",
+    "explainZh": "只有肺進行氣體交換；氣囊血管少，只當風箱。",
+    "units": [
+     "lung",
+     "air-sac"
+    ],
+    "opts": [
+     "Lungs only",
+     "Air sacs",
+     "Lungs and air sacs",
+     "Trachea"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_aircap",
+    "type": "cloze",
+    "q": "Gas exchange in the avian lung occurs in the air ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Air capillaries branch from the parabronchi; birds have no alveoli.",
+    "explainZh": "氣體交換在由副支氣管分出的空氣微管；鳥沒有肺泡。",
+    "units": [
+     "lung"
+    ],
+    "clozeAns": "capillaries",
+    "clozeAccept": [
+     "capillaries",
+     "capillary"
+    ]
+   },
+   {
+    "id": "av_xp_lung_vol",
+    "type": "mc",
+    "q": "During breathing, avian lung volume:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The lung is rigid and fixed to the ribs; volume changes happen in the air sacs.",
+    "explainZh": "肺固定在肋骨上、幾乎不變形；容積變化發生在氣囊。",
+    "units": [
+     "lung"
+    ],
+    "opts": [
+     "Barely changes",
+     "Doubles",
+     "Collapses",
+     "Only expands"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_airsac_fn",
+    "type": "mc",
+    "q": "The main role of air sacs is to:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Air sacs move air through the lungs; they do not exchange gas.",
+    "explainZh": "氣囊推動空氣通過肺，本身不交換氣體。",
+    "units": [
+     "air-sac"
+    ],
+    "opts": [
+     "Act as bellows",
+     "Exchange gas",
+     "Store food",
+     "Make surfactant"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_air_both",
+    "type": "mc",
+    "q": "Fresh air crosses the avian lung during:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Flow through the parabronchi is one-way and continuous in both phases.",
+    "explainZh": "空氣在副支氣管內單向流動，吸氣與呼氣時都有新鮮空氣通過肺。",
+    "units": [
+     "lung",
+     "air-sac"
+    ],
+    "opts": [
+     "Inspiration and expiration",
+     "Inspiration only",
+     "Expiration only",
+     "Neither"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_marek_n",
+    "type": "mc",
+    "q": "Marek's disease classically enlarges which nerve?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Lymphoid infiltration thickens peripheral nerves, typically the sciatic nerve and brachial plexus.",
+    "explainZh": "淋巴球浸潤使周邊神經肥大，典型是坐骨神經與臂神經叢。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "Sciatic",
+     "Vagus",
+     "Optic",
+     "Trigeminal"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_marek_find",
+    "type": "mc",
+    "q": "Where do you find the sciatic nerve at necropsy?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Reflect the thigh muscles; the nerve runs on the caudomedial thigh.",
+    "explainZh": "翻開大腿肌肉，坐骨神經在大腿後內側。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "Caudomedial thigh",
+     "Under the keel",
+     "Inside the crop",
+     "Base of the neck"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_marek_agent",
+    "type": "mc",
+    "q": "Marek's disease is caused by a:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Gallid alphaherpesvirus 2 (Marek's disease virus).",
+    "explainZh": "雞第二型α疱疹病毒（馬立克病病毒）。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "Herpesvirus",
+     "Bacterium",
+     "Protozoan",
+     "Fungus"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_marek_pose",
+    "type": "mc",
+    "q": "Classic posture in Marek's paralysis:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Unilateral sciatic involvement gives the 'split leg' posture.",
+    "explainZh": "單側坐骨神經受影響，呈一腳前一腳後的劈腿姿勢。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "One leg forward, one back",
+     "Head twisted back",
+     "Wings raised",
+     "Normal gait"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_marek_cl",
+    "type": "cloze",
+    "q": "In Marek's disease, the thick nerve of the thigh is the ______ nerve.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Compare left and right sciatic nerves: the affected one is thick, grey and loses striations.",
+    "explainZh": "比較左右坐骨神經：病側變粗、灰白、橫紋消失。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "clozeAns": "sciatic",
+    "clozeAccept": [
+     "sciatic",
+     "ischiatic"
+    ]
+   },
+   {
+    "id": "av_xp_kid_div",
+    "type": "mc",
+    "q": "Each avian kidney is divided into:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Each kidney has cranial, middle and caudal divisions.",
+    "explainZh": "每側腎臟分頭、中、尾三部。",
+    "units": [
+     "kidney",
+     "cranial-division-of-kidney",
+     "middle-division-of-kidney",
+     "caudal-division-of-kidney"
+    ],
+    "opts": [
+     "Cranial, middle, caudal",
+     "Cortex only",
+     "Two lobes",
+     "Seven lobules"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_kid_where",
+    "type": "mc",
+    "q": "Avian kidneys lie in the depressions of the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "They are embedded in the renal fossae of the synsacrum and pelvis.",
+    "explainZh": "腎臟嵌在綜薦骨與骨盆的腎窩內。",
+    "units": [
+     "kidney"
+    ],
+    "opts": [
+     "Synsacrum",
+     "Sternum",
+     "Keel",
+     "Furcula"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_bladder",
+    "type": "mc",
+    "q": "Birds have no:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ureters carry urine to the urodeum; there is no urinary bladder.",
+    "explainZh": "輸尿管把尿送到泄殖腔的尿道部；沒有膀胱。",
+    "units": [
+     "kidney"
+    ],
+    "opts": [
+     "Urinary bladder",
+     "Ureter",
+     "Kidney",
+     "Cloaca"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_blink",
+    "type": "mc",
+    "q": "Birds blink mainly with the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The nictitating membrane sweeps across the cornea in each blink.",
+    "explainZh": "每次眨眼由瞬膜（第三眼瞼）掃過角膜。",
+    "units": [
+     "nictitating-membrane"
+    ],
+    "opts": [
+     "Third eyelid",
+     "Upper eyelid",
+     "Lower eyelid",
+     "Iris"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_lowlid",
+    "type": "mc",
+    "q": "Which avian eyelid is thinner and more mobile?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The lower eyelid is thinner and more mobile than the upper.",
+    "explainZh": "下眼瞼比上眼瞼薄、較靈活。",
+    "units": [
+     "lower-eyelid",
+     "upper-eyelid"
+    ],
+    "opts": [
+     "Lower",
+     "Upper",
+     "Third",
+     "None"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_nict_dir",
+    "type": "mc",
+    "q": "The third eyelid sweeps across the eye from the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "It moves from the medial (nasal) corner obliquely across the cornea.",
+    "explainZh": "瞬膜由內側（鼻側）眼角斜向掃過角膜。",
+    "units": [
+     "nictitating-membrane"
+    ],
+    "opts": [
+     "Medial corner",
+     "Lower lid",
+     "Lateral corner",
+     "Upper lid"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_jug_side",
+    "type": "mc",
+    "q": "Which jugular vein is larger in birds?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The right jugular vein is larger, so it is preferred for blood sampling.",
+    "explainZh": "右頸靜脈較粗，所以採血優先選右側。",
+    "units": [
+     "jugular-vein"
+    ],
+    "opts": [
+     "Right",
+     "Left",
+     "Equal",
+     "Neither"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_brach",
+    "type": "mc",
+    "q": "The brachial (wing) vein is reached on the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "It crosses the ventral surface of the elbow (humeroulnar joint).",
+    "explainZh": "臂靜脈在肘關節腹側面通過。",
+    "units": [
+     "brachial-vein"
+    ],
+    "opts": [
+     "Ventral elbow",
+     "Back",
+     "Tail base",
+     "Foot pad"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_im",
+    "type": "mc",
+    "q": "Preferred IM injection site in birds:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The pectoral muscles are large and safe; avoid the keel and deep injections that could hit air sacs.",
+    "explainZh": "胸肌大而安全；避開龍骨與太深打到氣囊。",
+    "units": [
+     "pectoral-muscle"
+    ],
+    "opts": [
+     "Pectoral muscle",
+     "Crop",
+     "Air sac",
+     "Keel bone"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_sc",
+    "type": "mc",
+    "q": "A common SC injection site in birds:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "SC sites: dorsal base of the neck, breast skin and the groin (inguinal fold).",
+    "explainZh": "皮下注射：頸背基部、胸部皮下、腹股溝。",
+    "units": [
+     "groin"
+    ],
+    "opts": [
+     "Dorsal base of the neck",
+     "Pectoral muscle",
+     "Femur",
+     "Eye"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_xp_im_thigh",
+    "type": "cloze",
+    "q": "Besides the pectoral muscle, IM injection can go into the ______ muscles.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Thigh (leg) muscles are an alternative; drugs given in the leg may pass the renal portal system to the kidney first.",
+    "explainZh": "大腿肌也可以；但打在腿部的藥可能先經腎門脈系統到腎臟。",
+    "units": [
+     "thigh-muscle",
+     "pectoral-muscle"
+    ],
+    "clozeAns": "thigh",
+    "clozeAccept": [
+     "thigh",
+     "leg"
+    ]
+   },
+   {
+    "id": "av_xp_pneum",
+    "type": "mc",
+    "q": "Bones holding air sac diverticula are:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Pneumatic bones (e.g. humerus) lighten the skeleton for flight.",
+    "explainZh": "含氣骨（如肱骨）讓骨架變輕，利於飛行。",
+    "units": [
+     "pneumatic-bone"
+    ],
+    "opts": [
+     "Pneumatic",
+     "Medullary",
+     "Sesamoid",
+     "Cartilaginous"
+    ],
+    "ans": 0
    }
   ],
   "exam": [
@@ -3912,6 +5956,290 @@
   "q_ai_dog_tie_sa": [
    "slide1",
    "mc26"
+  ],
+  "q_xp_cow_teats": [
+   "mc15",
+   "x3"
+  ],
+  "q_xp_cow_pairs": [
+   "mc15",
+   "x3"
+  ],
+  "q_xp_cow_canal": [
+   "mc15",
+   "x3"
+  ],
+  "q_xp_two_pairs": [
+   "mc15",
+   "x3"
+  ],
+  "q_xp_one_pair": [
+   "mc31",
+   "x3"
+  ],
+  "q_xp_ewe_canal": [
+   "mc31",
+   "x3"
+  ],
+  "q_xp_goat_pairs": [
+   "mc31",
+   "x3"
+  ],
+  "q_xp_ewe_pairs": [
+   "mc31",
+   "x3"
+  ],
+  "q_xp_mare_canal": [
+   "x3"
+  ],
+  "q_xp_bitch_pairs": [
+   "mc28",
+   "x3"
+  ],
+  "q_xp_queen_pairs": [
+   "mc28",
+   "x3"
+  ],
+  "q_xp_bitch_names": [
+   "mc28",
+   "x3"
+  ],
+  "q_xp_most_pairs": [
+   "mc28",
+   "x3"
+  ],
+  "q_xp_sow_pairs": [
+   "x3"
+  ],
+  "q_xp_cow_right_ov": [
+   "mc33"
+  ],
+  "q_xp_right_ov_sp": [
+   "mc33",
+   "mc34"
+  ],
+  "q_xp_right_ov_pair": [
+   "mc33",
+   "mc34"
+  ],
+  "q_xp_rumi_ov": [
+   "mc33"
+  ],
+  "q_xp_hen_ov": [
+   "mc34"
+  ],
+  "q_xp_sow_ov": [
+   "mc34"
+  ],
+  "q_xp_car_where": [
+   "mc29"
+  ],
+  "q_xp_placentome": [
+   "mc29"
+  ],
+  "q_xp_car_sp": [
+   "mc29"
+  ],
+  "q_xp_car_gland": [
+   "mc29"
+  ],
+  "q_xp_ewe_car": [
+   "mc29"
+  ],
+  "q_xp_tom_sp_fn": [
+   "mc26"
+  ],
+  "q_xp_tom_sp_t": [
+   "mc26"
+  ],
+  "q_xp_vg_absent": [
+   "mc27",
+   "mc21"
+  ],
+  "q_xp_vg_colli": [
+   "mc27"
+  ],
+  "q_xp_apenis_src": [
+   "mc17"
+  ],
+  "q_xp_apenis_br": [
+   "mc17"
+  ],
+  "q_xp_scr_perineal": [
+   "m4"
+  ],
+  "q_xp_scr_vertical": [
+   "m4"
+  ],
+  "q_xp_scr_horizontal": [
+   "m4"
+  ],
+  "q_xp_scr_tom": [
+   "m4"
+  ],
+  "q_xp_scr_dog": [
+   "m4"
+  ],
+  "q_xp_bull_head": [
+   "m4"
+  ],
+  "q_xp_f_after_horn": [
+   "m2",
+   "x4"
+  ],
+  "q_xp_f_cervix": [
+   "m2"
+  ],
+  "q_xp_m_after_epid": [
+   "m2",
+   "mc23"
+  ],
+  "q_xp_boar_cork": [
+   "mc22"
+  ],
+  "q_xp_duplex_sp": [
+   "m1",
+   "x4"
+  ],
+  "q_xp_simplex_sp": [
+   "m1",
+   "x4"
+  ],
+  "q_xp_duplex_cx": [
+   "x4"
+  ],
+  "av_xp_crop_fn": [
+   "mc1"
+  ],
+  "av_xp_crop_of": [
+   "mc1",
+   "x1"
+  ],
+  "av_xp_crop_folds": [
+   "x1",
+   "mc1"
+  ],
+  "av_xp_pigeon": [
+   "x1"
+  ],
+  "av_xp_crop_milk": [
+   "x1",
+   "mc1"
+  ],
+  "av_xp_heart_ch": [
+   "mc2"
+  ],
+  "av_xp_heart_valve": [
+   "mc2"
+  ],
+  "av_xp_heart_size": [
+   "mc2",
+   "sa3"
+  ],
+  "av_xp_aorta": [
+   "mc2"
+  ],
+  "av_xp_uro_where": [
+   "mc5"
+  ],
+  "av_xp_uro_sec": [
+   "mc5"
+  ],
+  "av_xp_uro_not": [
+   "mc5"
+  ],
+  "av_xp_uro_absent": [
+   "mc5"
+  ],
+  "av_xp_uro_pap": [
+   "mc5"
+  ],
+  "av_xp_rect_name": [
+   "mc6"
+  ],
+  "av_xp_rect_att": [
+   "mc6"
+  ],
+  "av_xp_rect_fn": [
+   "mc6"
+  ],
+  "av_xp_rect_n": [
+   "mc6"
+  ],
+  "av_xp_remex": [
+   "mc6"
+  ],
+  "av_xp_gas_site": [
+   "mc7"
+  ],
+  "av_xp_aircap": [
+   "mc7"
+  ],
+  "av_xp_lung_vol": [
+   "mc7",
+   "mc10"
+  ],
+  "av_xp_airsac_fn": [
+   "mc7",
+   "mc10"
+  ],
+  "av_xp_air_both": [
+   "mc10",
+   "sa3"
+  ],
+  "av_xp_marek_n": [
+   "mc8"
+  ],
+  "av_xp_marek_find": [
+   "mc8"
+  ],
+  "av_xp_marek_agent": [
+   "mc8"
+  ],
+  "av_xp_marek_pose": [
+   "mc8"
+  ],
+  "av_xp_marek_cl": [
+   "mc8"
+  ],
+  "av_xp_kid_div": [
+   "mc9"
+  ],
+  "av_xp_kid_where": [
+   "mc9"
+  ],
+  "av_xp_bladder": [
+   "sa3",
+   "mc9"
+  ],
+  "av_xp_blink": [
+   "mc14",
+   "mc3"
+  ],
+  "av_xp_lowlid": [
+   "mc14"
+  ],
+  "av_xp_nict_dir": [
+   "mc14",
+   "mc3"
+  ],
+  "av_xp_jug_side": [
+   "mc4"
+  ],
+  "av_xp_brach": [
+   "mc4"
+  ],
+  "av_xp_im": [
+   "sa2"
+  ],
+  "av_xp_sc": [
+   "sa2"
+  ],
+  "av_xp_im_thigh": [
+   "sa2"
+  ],
+  "av_xp_pneum": [
+   "sa3"
   ]
  }
 }

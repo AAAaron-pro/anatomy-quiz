@@ -693,10 +693,13 @@
   var QID = {}; QUIZ.forEach(function (q) { QID[q.id] = 1; });
   function openWrong() { return Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }); }
   var HAS_PAST = QUIZ.some(function (q) { return (q.badges || []).indexOf('past_exam') >= 0; }); // 沒有考古題就不顯示這個篩選
+  var HAS_EXT = QUIZ.some(function (q) { return q.ext; });
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function quizPool() {
     return QUIZ.filter(function (q) {
       if (PHONE.matches && (q.type === 'sa' || q.type === 'essay')) return false; // 手機刷題只出點選／短填空，長文作答留給平板與電腦
+      if (Q.filter === 'ext') return !!q.ext;
+      if (q.ext && Q.filter !== 'weak') return false; // 延伸題（對不到考古重點）預設不出（使用者 2026-12-02：九成題目要對應考古）
       if (GROUPS.some(function (g) { return g[0] === Q.filter; })) return q.sex === Q.filter;
       if (Q.filter === 'past') return (q.badges || []).indexOf('past_exam') >= 0;
       if (Q.filter.indexOf('xs:') === 0) return (q.pts || []).indexOf(Q.filter.slice(3)) >= 0; // 只刷對到某一條考古重點的題目
@@ -709,7 +712,7 @@
     if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
     var q = Q.list[Q.i], tp = testPanel('quiz');
-    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts">' + modeBar('quiz') + (T.mode === 'paper' || testRunning() ? '' : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']], Q.filter.indexOf('xs:') === 0 ? [[Q.filter, '考古重點 ' + xsLabel(XS[Q.filter.slice(3)])]] : [])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>') + '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div>' : '') + '</div>';
+    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts">' + modeBar('quiz') + (T.mode === 'paper' || testRunning() ? '' : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']], HAS_EXT ? [['ext', '延伸題']] : [], Q.filter.indexOf('xs:') === 0 ? [[Q.filter, '考古重點 ' + xsLabel(XS[Q.filter.slice(3)])]] : [])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>') + '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div>' : '') + '</div>';
     if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
     if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; return; }
     var a = Q.answered[q.id];
@@ -765,7 +768,7 @@
     var pts = (q.pts || []).filter(function (id) { return XS[id]; });
     return '<div class="xsum"><div class="xsum-h"><b>考古重點整理</b><button class="btn ghost" data-xsum="">看整份整理</button></div>' +
       (pts.length ? pts.map(function (id) { var it = XS[id]; return '<button class="xs-item" data-xsum="' + id + '"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + '</button>'; }).join('')
-        : '<p class="muted" style="margin:0">考古整理沒有直接對應這題（延伸題，優先度較低）。</p>') + '</div>';
+        : '<p class="muted" style="margin:0">' + (q.ext ? '延伸題：考古整理沒有直接對應，優先度較低。' : '考古卷原題，整理沒有另外列出。') + '</p>') + '</div>';
   }
   function openXsum(id) {
     var d = $('#xsumDlg');

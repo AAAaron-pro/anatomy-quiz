@@ -8,6 +8,7 @@
   exam   [單元 key]：考古整理考過的構造，標「考古題出現過」（複習排序也會優先）。
 另有全域 _summary（考古重點整理拆成的條目，每條有 kw 關鍵字與相關 units）：每一題算出 q.pts＝對應條目 id（最多 2 條），
 測驗作答後顯示「考古重點」並可開整份整理；_ptsFix {題目 id: [條目 id]} 人工指定（[] 表示確定沒有對應）。
+對不到考古重點、也不是考古卷原題的題目標 q.ext＝延伸題：測驗預設不出，按「延伸題」才刷（使用者 2026-12-02：九成題目要對應考古）。
 
 組裝時 assemble.py 在題目英譯之後呼叫 apply()；也可以直接套到已組好的資料：
   python scripts/exam_style.py [--only repro,avian]
@@ -60,6 +61,11 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
         pts = fix[q["id"]] if q["id"] in fix else match_points(q, items, uid)
         assert all(p in known for p in pts), f"[{uid}] exam_style：{q['id']} 指向不存在的考古重點 {pts}"
         q["pts"] = pts
+        past = "past_exam" in (q.get("badges") or []) or bool(q.get("examRef"))
+        if pts or past:
+            q.pop("ext", None)
+        else:
+            q["ext"] = True  # 延伸題
         n += bool(pts)
     return n
 
@@ -133,7 +139,9 @@ def main() -> None:
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         assert not SIMPLIFIED.search(text), f"[{uid}] 有簡體字"
         p.write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
-        print(f"[{uid}] 短版 {st['short']}、新題 {st['add']}、單元更新 {st['units']}、新標考古 {st['exam']}、對到考古重點 {st['pts']}/{len(d['quiz'])} 題、沒套 {len(st['stale'])}")
+        core = [q for q in d["quiz"] if not q.get("ext")]
+        print(f"[{uid}] 短版 {st['short']}、新題 {st['add']}、單元更新 {st['units']}、新標考古 {st['exam']}、對到考古重點 {st['pts']}/{len(d['quiz'])} 題、沒套 {len(st['stale'])}；"
+              f"測驗預設 {len(core)} 題（考古重點 {sum(bool(q.get('pts')) for q in core)}、考古卷原題 {sum(not q.get('pts') for q in core)}），延伸題 {len(d['quiz']) - len(core)}")
 
 
 if __name__ == "__main__":
