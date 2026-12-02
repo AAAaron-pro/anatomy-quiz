@@ -831,8 +831,8 @@
     if (T.done && T.page === page) return testSummary(page);
     var n = TMIN[T.mode], intro;
     if (T.mode === 'paper') intro = '<div class="filter" style="padding:0;justify-content:center">' + PAPER_IDS.map(function (y) { return '<button class="chip" data-tpaper="' + y + '" aria-pressed="' + (T.paper === y) + '">' + y + ' · ' + PAPERS[y].length + ' questions</button>'; }).join('') + '</div><p>The whole paper in its original order (multiple choice → matching → short answer). Each answer is marked right away; your score comes at the end.</p>';
-    else if (page === 'spot') intro = '<p>' + Math.min(n * 2, spotCount()) + ' labels · ' + n + ' minutes. Answer type and range follow the chips above. Answers are marked when you submit; then you see your score and every label you missed.</p>';
-    else intro = '<p>' + Math.min(n * 1.5, quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; }).length) + ' questions · ' + n + ' minutes (multiple choice and fill-in, range follows the chips above). Answers are marked when you submit; then you see your score and every question you missed.</p>';
+    else if (page === 'spot') intro = '<p>' + Math.min(n * 2, spotCount()) + ' labels · ' + n + ' minutes. Answer type and range follow the menus above. Answers are marked when you submit; then you see your score and every label you missed.</p>';
+    else intro = '<p>' + Math.min(n * 1.5, quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; }).length) + ' questions · ' + n + ' minutes (multiple choice and fill-in, range follows the menu above). Answers are marked when you submit; then you see your score and every question you missed.</p>';
     return '<div class="empty"><div class="tstart"><strong>' + (n ? n + '-minute test' : 'Past paper ' + esc(T.paper)) + '</strong>' + intro + '<p><button class="btn" data-tstart="1">Start</button></p></div></div>';
   }
   function testSummary(page) {

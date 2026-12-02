@@ -20,6 +20,7 @@ from pathlib import Path
 from PIL import Image
 
 import box_rules
+import cache_bust
 import quiz_units
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -479,6 +480,7 @@ def main() -> None:
             reg.append(build_unit(uid, zh, latin, src, store))
     reg_p.write_text("window.HUB_UNITS = " + json.dumps(reg, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     print("已寫入", reg_p)
+    print(f"快取版本號：更新 {cache_bust.apply(ROOT)} 個頁面")  # index.html 引用加 ?v=內容雜湊，改版後 iPad 不會拿到舊的 app.js／data.js
     # 講義圖加密檔（公開 repo 只放這個）；沒有金鑰的電腦略過，不影響本機預覽
     if (ROOT.parent / "_private_backups" / "hub_image_key.txt").exists():
         import subprocess
