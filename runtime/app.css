@@ -457,3 +457,14 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .xsum-doc li.on{background:var(--soft);outline:2px solid var(--carmine)}
 .xsum-doc li.other{opacity:.6}
 .xsum-doc li .chip{margin-left:6px;min-height:32px}
+/* 構造中文預設遮住（2026-12-02）：顯示成「中文」小膠囊，點一下才露出；::before 把觸控範圍撐到 44px 以上（往下、左右撐，不蓋到上面的英文名） */
+.zhv{position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.zhv::before{content:'';position:absolute;inset:-6px -12px -16px -12px}
+.zhv:not(.on){display:inline-flex!important;align-items:center;width:max-content;font-size:0!important;line-height:0!important;color:transparent!important;vertical-align:middle;margin-top:3px}
+.zhv:not(.on)::after{content:'中文';font:500 11px/1 var(--f-body);font-style:normal;letter-spacing:.1em;color:var(--muted);padding:4px 9px;border:1px dashed var(--muted);border-radius:999px;opacity:.75;transition:opacity .15s}
+.zhv:not(.on):hover::after{opacity:1}
+i.zhv:not(.on){display:flex!important}
+[aria-current="true"] .zhv:not(.on)::after,[aria-current="page"] .zhv:not(.on)::after,.node.center .zhv:not(.on)::after{color:inherit;border-color:currentColor}
+.zhv.on{animation:zhIn .18s ease-out}
+@keyframes zhIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.zhv.on{animation:none}}
