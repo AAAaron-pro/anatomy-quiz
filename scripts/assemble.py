@@ -226,6 +226,29 @@ def apply_emph_fixes(uid: str, d: dict) -> None:
         print(f"[{uid}] 醒目修正：", n)
 
 
+def align_tiers(uid: str, d: dict) -> list:
+    """單元分級照講義框色（使用者 12-02 回報：藍綠框的單字卻標醒目）：任一頁有紅框（emph）或標成醒目＝醒目；
+    沒有任何紅框的「醒目」降為重要單字。背景構造不動；骨骼沒有紅框（分級是講義重點／圖上標註），整個略過。"""
+    marks = [m for f in d["figs"].values() for v in f["views"] for m in v["marks"]]
+    if not any(m.get("emph") or m.get("t") for m in marks):
+        return []
+    rank = {"key": 0, "note": 1, "base": 2}
+    best = {}
+    for m in marks:
+        o = d["units"].get(m["u"], {}).get("tier")
+        if o not in rank:
+            continue
+        t = m.get("t") or ("key" if m.get("emph") else ("note" if o in ("key", "note") else o))
+        if t in rank and (m["u"] not in best or rank[t] < rank[best[m["u"]]]):
+            best[m["u"]] = t
+    changed = [(k, d["units"][k]["tier"], t) for k, t in best.items() if d["units"][k]["tier"] != t]
+    for k, _, t in changed:
+        d["units"][k]["tier"] = t
+    if changed:
+        print(f"[{uid}] 分級照框色校正 {len(changed)} 個：", ", ".join(f"{k} {a}→{b}" for k, a, b in changed))
+    return changed
+
+
 def study_total(d: dict) -> int:
     return sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
 
@@ -400,6 +423,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     apply_tree_intro(uid, d)
     if uid in box_rules.TIDY_UNITS:  # 依管理員校正歸納的框規則（補邊、併重複框）；雲端校正過的圖執行時整張覆蓋，不受影響
         print(f"[{uid}] 標籤框規則：", box_rules.tidy(d, src))
+    align_tiers(uid, d)
     extra = sorted((ROOT / "scripts" / "quiz_extra" / uid).glob("r*.json")) if (ROOT / "scripts" / "quiz_extra" / uid).exists() else []
     extra = [f for f in extra if f.with_name(f.stem + ".review.md").exists()]  # 只收已經過獨立審查的輪次
     for f in extra:  # 人工補題（每輪一個檔，q_ai_cl_* 附加在原題庫後面；格式檢查在 tests/quiz_extra.test.mjs）

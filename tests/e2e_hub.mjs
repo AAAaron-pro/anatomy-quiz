@@ -514,6 +514,8 @@ for (const u of READY.slice(0, 2)) {
       await q.goto(srv.baseUrl + '/' + u.id + '/#home'); await sleep(600);
       const s1 = await ev(q, () => ({ sum: document.querySelector('[data-testid="home-progress-sum"]').innerText, open: !!document.querySelector('details.lp[open]'), fill: [...document.querySelectorAll('details.lp .lpbar i')].some((i) => parseFloat(i.style.width) > 0) }));
       assert(/已看過 1\//.test(s1.sum) && s1.fill, '看過數沒更新：' + JSON.stringify(s1));
+      const mix = await ev(q, () => { const D = VR_DATA, bad = []; for (const f in D.figs) for (const v of D.figs[f].views) for (const m of v.marks) { const u = D.units[m.u]; if (!u) continue; const exp = D.meta.tierText && u.tier === 'key' ? 'note' : u.tier; if (HubFix.markTier(m) !== exp) bad.push(m.u + '@' + v.id); } return bad; });
+      assert(!mix.length, '同一個單字的框分級不一致（應以單字為準）：' + mix.slice(0, 5).join(', '));
       await ev(q, () => document.querySelector('[data-hmode="review"]').click()); await sleep(200);
       const s2 = await ev(q, () => ({ lp: document.querySelectorAll('details.lp').length, old: document.querySelectorAll('a.item .progress').length }));
       assert(s2.lp === 0 && s2.old > 0, '切到複習進度後畫面不對：' + JSON.stringify(s2));

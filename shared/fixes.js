@@ -13,13 +13,26 @@
   function setPending(p) { try { localStorage.setItem(LSP, JSON.stringify(p)); } catch (e) {} }
   function valid(m) { return m && D.units[m.u] && Array.isArray(m.box) && m.box.length === 4 && m.box.every(isFinite) && (!m.at || (m.at.length === 2 && m.at.every(isFinite))); }
 
-  // 分級：管理員可在校正模式把框設成醒目／重要／一般（m.t）；沒設就照 AI：講義有色字（emph）＝醒目、單元是醒目或重要＝重要
-  function markTier(m, ai) { var t = ORIGT[m.u]; return (!ai && m.t) || (m.emph ? 'key' : (t === 'key' || t === 'note' ? 'note' : t)); }
-  // 單元的分級（單元頁標籤、篩選、複習排序用）：有任何框被手動改過，就取它所有框裡最高的一級；沒改過維持 AI 原判
+  // 分級以「單字」為準（使用者 12-02）：同一個單字在每一頁的框都同一級。AI 原判＝資料裡的單元分級（組裝時已照講義紅框校正）；
+  // 管理員在任一頁把框改成醒目／重要／一般（m.t，m.tAt＝改的時間），整個單字跟著改，多頁改過時以最後一次為準。
+  // 骨骼沒有紅框（分級是講義重點／圖上標註），框一律畫成重要單字樣式，維持舊規則。
+  var BONE = !!D.meta.tierText, WIN = {};
+  function aiTier(k) { var t = ORIGT[k]; return BONE && t === 'key' ? 'note' : t; }
+  function markTier(m, ai) {
+    if (ai) return aiTier(m.u);
+    var u = D.units[m.u]; if (!u) return 'base';
+    if (m.t && (m.t === u.tier || (+m.tAt || 0) > (WIN[m.u] || 0))) return m.t; // 校正中剛改、還沒存的框先照新選的顯示
+    return BONE && !WIN.hasOwnProperty(m.u) ? aiTier(m.u) : u.tier;
+  }
+  // 單元的分級（標籤、框色、篩選、學習進度、複習排序共用）：有手動改過就取最後一次改的；同時間（舊資料沒有時間）取較高一級
   function retier() {
-    var best = {}, touched = {};
-    Object.keys(VIEWS).forEach(function (key) { VIEWS[key].marks.forEach(function (m) { var t = markTier(m); if (m.t) touched[m.u] = 1; if (!best[m.u] || RANK[t] < RANK[best[m.u]]) best[m.u] = t; }); });
-    Object.keys(D.units).forEach(function (k) { D.units[k].tier = touched[k] ? best[k] : ORIGT[k]; });
+    var man = {}; WIN = {};
+    Object.keys(VIEWS).forEach(function (key) { VIEWS[key].marks.forEach(function (m) {
+      if (!m.t || !D.units[m.u]) return;
+      var c = man[m.u], at = +m.tAt || 0;
+      if (!c || at > c.at || (at === c.at && RANK[m.t] < RANK[c.t])) man[m.u] = { t: m.t, at: at };
+    }); });
+    Object.keys(D.units).forEach(function (k) { D.units[k].tier = man[k] ? man[k].t : ORIGT[k]; if (man[k]) WIN[k] = man[k].at; });
   }
 
   // 套用一張圖的校正（null＝還原原始資料）；新出現在這張圖的單元也補進 apps，單元頁和複習才找得到這張圖
