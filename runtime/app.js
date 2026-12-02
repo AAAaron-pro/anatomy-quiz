@@ -695,6 +695,7 @@
       if (PHONE.matches && (q.type === 'sa' || q.type === 'essay')) return false; // 手機刷題只出點選／短填空，長文作答留給平板與電腦
       if (GROUPS.some(function (g) { return g[0] === Q.filter; })) return q.sex === Q.filter;
       if (Q.filter === 'past') return (q.badges || []).indexOf('past_exam') >= 0;
+      if (Q.filter.indexOf('xs:') === 0) return (q.pts || []).indexOf(Q.filter.slice(3)) >= 0; // 只刷對到某一條考古重點的題目
       if (Q.filter === 'weak') return (q.units || []).some(function (k) { return Store.mem.units[k] && Store.mem.units[k].weak; }) || (Store.mem.qwrong[q.id] && Store.mem.qwrong[q.id].n > 0);
       return true;
     });
@@ -704,12 +705,12 @@
     if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
     var q = Q.list[Q.i], tp = testPanel('quiz');
-    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts">' + modeBar('quiz') + (T.mode === 'paper' || testRunning() ? '' : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>') + '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div>' : '') + '</div>';
+    var head = '<div class="work-head">' + drillSeg() + '<h1>測驗</h1><div class="wh-opts">' + modeBar('quiz') + (T.mode === 'paper' || testRunning() ? '' : '<div class="filter" style="padding:0">' + [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, (HAS_PAST ? [['past', '考古題']] : []).concat([['weak', '只考弱點']], Q.filter.indexOf('xs:') === 0 ? [[Q.filter, '考古重點 ' + xsLabel(XS[Q.filter.slice(3)])]] : [])).map(function (x) { return '<button class="chip" data-qf="' + x[0] + '" aria-pressed="' + (Q.filter === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>') + '</div>' + (tp == null ? '<span style="margin-left:auto" class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div>' : '') + '</div>';
     if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
     if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; return; }
     var a = Q.answered[q.id];
     var img = q.fig && q.view && VIEW[q.fig + '|' + q.view] && q.showImage !== false;
-    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + '<span>' + { mc: 'Multiple choice', cloze: 'Fill in', sa: 'Short answer', matching: 'Matching', essay: 'Essay' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">More than one answer</span>' : '') + '</div>';
+    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + ((q.pts || []).length ? '<span class="tag past">考古重點</span>' : '') + '<span>' + { mc: 'Multiple choice', cloze: 'Fill in', sa: 'Short answer', matching: 'Matching', essay: 'Essay' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">More than one answer</span>' : '') + '</div>';
     var body = '<div class="qgrid' + (img ? '' : ' noimg') + '"><div style="display:grid;gap:14px">' + meta + '<p class="qstem">' + esc(q.q) + '</p>' + quizInput(q, a) + (a ? quizFeedback(q, a) : '') + '</div>' +
       (img ? qimgHtml(VIEW[q.fig + '|' + q.view], q.target && VIEW[q.fig + '|' + q.view].marks.filter(function (m) { return m.u === q.target; })[0], 'qov', '題目圖片') : '') + '</div>';
     w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">Previous <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? 'Next' : 'Skip') + ' <kbd>Enter</kbd></button></div>';
@@ -750,7 +751,28 @@
       if (q.rubric) out += '<div class="explain"><p><b>Rubric</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
     }
     out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).length ? '<div class="chiprow">' + q.units.map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhTag(U[k].zh) + '</a>'; }).join('') + '</div>' : '') + '</div>';
-    return out;
+    return out + xsBox(q);
+  }
+  // ---------- 考古重點整理（使用者 2026-12-02：每一題都要能指向考古重點整理；資料由 scripts/exam_style.py 寫入 META.examSummary 與 q.pts） ----------
+  var XS = {}; ((META.examSummary || {}).items || []).forEach(function (it) { XS[it.id] = it; });
+  function xsLabel(it) { return it ? it.sec + (it.sec === '補充投影片' ? '' : ' ' + it.n) : ''; }
+  function xsBox(q) {
+    if (!META.examSummary) return '';
+    var pts = (q.pts || []).filter(function (id) { return XS[id]; });
+    return '<div class="xsum"><div class="xsum-h"><b>考古重點整理</b><button class="btn ghost" data-xsum="">看整份整理</button></div>' +
+      (pts.length ? pts.map(function (id) { var it = XS[id]; return '<button class="xs-item" data-xsum="' + id + '"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + '</button>'; }).join('')
+        : '<p class="muted" style="margin:0">考古整理沒有直接對應這題（延伸題，優先度較低）。</p>') + '</div>';
+  }
+  function openXsum(id) {
+    var d = $('#xsumDlg');
+    if (!d) { d = document.createElement('dialog'); d.id = 'xsumDlg'; d.className = 'xsum-dlg'; document.body.appendChild(d); }
+    var cnt = {}; QUIZ.forEach(function (q) { (q.pts || []).forEach(function (p) { cnt[p] = (cnt[p] || 0) + 1; }); });
+    var mods = { repro: '生殖', avian: '禽類' }, own = META.module, groups = [];
+    (META.examSummary.items || []).slice().sort(function (x, y) { return (x.mod !== own) - (y.mod !== own); }).forEach(function (it) { var g = (it.sec === '補充投影片' ? '補充投影片（不在整理內）' : (mods[it.mod] || it.mod) + '・' + it.sec); if (!groups.length || groups[groups.length - 1][0] !== g) groups.push([g, []]); groups[groups.length - 1][1].push(it); });
+    d.innerHTML = '<form method="dialog"><button class="icon-btn dlg-close" aria-label="關閉">✕</button></form><div class="xsum-doc"><h2>' + esc(META.examSummary.title) + '</h2><p class="muted" style="margin:0 0 8px">點「刷這條」只出對到這一條的題目；數字是這個單元對到的題數。</p>' +
+      groups.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><ol>' + g[1].map(function (it) { return '<li id="xs-' + it.id + '" class="' + (it.id === id ? 'on' : '') + (it.mod !== own && !cnt[it.id] ? ' other' : '') + '"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + (cnt[it.id] ? ' <button class="chip" data-xsdrill="' + it.id + '">刷這條（' + cnt[it.id] + ' 題）</button>' : '') + '</li>'; }).join('') + '</ol>'; }).join('') + '</div>';
+    if (d.showModal && !d.open) d.showModal();
+    var on = id && d.querySelector('#xs-' + id); if (on) on.scrollIntoView({ block: 'center' });
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9一-鿿]+/g, ' ').trim(); }
   function recordQuiz(q, ok) {
@@ -1327,6 +1349,8 @@
     if ((el = t.closest('[data-tpaper]'))) { T.paper = el.dataset.tpaper; render(); return; }
     if (t.closest('[data-tfinish]')) { var left = R.page === 'spot' ? SP.list.length - SP.i : Q.list.filter(function (x) { return !Q.answered[x.id]; }).length; if (!left || confirm(left + ' not answered yet. Submit now?')) finishTest(); return; }
     if (t.closest('[data-tquit]')) { setMode(T.mode); render(); return; }
+    if ((el = t.closest('[data-xsum]'))) { openXsum(el.dataset.xsum); return; }
+    if ((el = t.closest('[data-xsdrill]'))) { $('#xsumDlg').close(); if (testRunning()) return; setMode('drill'); Q.filter = 'xs:' + el.dataset.xsdrill; Q.stale = true; Q.i = 0; Q.answered = {}; go('quiz'); return; }
     if ((el = t.closest('[data-qf]'))) { Q.filter = el.dataset.qf; Q.stale = true; Q.i = 0; Q.answered = {}; renderQuiz(); return; } // 換篩選＝重新測，不顯示舊作答
     if ((el = t.closest('[data-opt]'))) { answerQuiz('mc', +el.dataset.opt); return; }
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }

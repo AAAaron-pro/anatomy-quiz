@@ -444,3 +444,16 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .tmiss>summary{min-height:44px;padding:10px 0;cursor:pointer;touch-action:manipulation;line-height:1.45}
 .tmiss-b{display:grid;gap:12px;padding:0 0 14px}
 .tmiss .qimg img{max-height:60dvh}
+
+/* 考古重點整理：作答後的對應條目、整份整理對話框 */
+.xsum{display:grid;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.xsum-h{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.xs-item{display:block;width:100%;min-height:44px;text-align:left;background:var(--soft);border:0;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:inherit;cursor:pointer;touch-action:manipulation}
+.xsum-dlg{width:min(94vw,760px)}
+.xsum-doc{padding:20px 22px;max-height:82dvh;overflow:auto}
+.xsum-doc h2{margin:0 0 4px;font-size:20px} .xsum-doc h3{margin:16px 0 6px;font-size:15px}
+.xsum-doc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.xsum-doc li{padding:8px 10px;border-radius:8px;line-height:1.5}
+.xsum-doc li.on{background:var(--soft);outline:2px solid var(--carmine)}
+.xsum-doc li.other{opacity:.6}
+.xsum-doc li .chip{margin-left:6px;min-height:32px}

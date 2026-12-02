@@ -3196,5 +3196,722 @@
    "atrium",
    "ventricle"
   ]
+ },
+ "_summary": {
+  "title": "泰慶生殖家禽－考古整理",
+  "items": [
+   {
+    "id": "mc1",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 1,
+    "t": "Crop 的功能：暫存食物",
+    "kw": "\\bcrop\\b",
+    "units": [
+     "crop"
+    ]
+   },
+   {
+    "id": "mc2",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 2,
+    "t": "鳥類幾心房幾心室：2、2",
+    "kw": "\\batri(a|um)\\b|\\bventricles?\\b|\\bheart\\b",
+    "units": [
+     "heart",
+     "atrium",
+     "ventricle"
+    ]
+   },
+   {
+    "id": "mc3",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 3,
+    "t": "禽類眼睛敘述何者錯誤：視力非常好、許多禽類能辨色、上眼瞼只在睡覺時闔上、眨眼主要靠第三眼瞼",
+    "kw": "\\beye|eyelid|nictitat|third eyelid",
+    "units": [
+     "eyeball",
+     "eyelid",
+     "upper-eyelid",
+     "lower-eyelid",
+     "nictitating-membrane",
+     "sclera"
+    ]
+   },
+   {
+    "id": "mc4",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 4,
+    "t": "適合禽類採血的血管：Brachial vein、External jugular vein、Medial metatarsal (caudal tibial) vein、Occipital venous sinus 與剪趾甲",
+    "kw": "blood (withdrawal|sampl)|brachial vein|jugular|metatarsal vein|occipital venous",
+    "units": [
+     "brachial-vein",
+     "jugular-vein",
+     "medial-metatarsal-vein",
+     "occipital-venous-sinus"
+    ]
+   },
+   {
+    "id": "mc5",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 5,
+    "t": "Uropygial gland：位於尾背面、分泌 sebum、抑制微生物、讓羽毛防水；大型鳥可能沒有",
+    "kw": "uropygial",
+    "units": [
+     "uropygial-gland",
+     "uropygial-gland-papilla"
+    ]
+   },
+   {
+    "id": "mc6",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 6,
+    "t": "禽類和飛翔有關的尾羽：12 根",
+    "kw": "tail feather|rectri",
+    "units": [
+     "rectrix"
+    ]
+   },
+   {
+    "id": "mc7",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 7,
+    "t": "禽類氣體交換的位置：Lungs only",
+    "kw": "air exchange|gas exchange|\\blung",
+    "units": [
+     "lung",
+     "air-sac"
+    ]
+   },
+   {
+    "id": "mc8",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 8,
+    "t": "雞 Marek's disease：大腿後內側的 Sciatic nerve 肥大",
+    "kw": "marek|sciatic nerve",
+    "units": [
+     "sciatic-nerve"
+    ]
+   },
+   {
+    "id": "mc9",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 9,
+    "t": "雞有幾對腎臟：3（每側頭、中、尾三葉）",
+    "kw": "kidney|renal division",
+    "units": [
+     "kidney",
+     "cranial-division-of-kidney",
+     "middle-division-of-kidney",
+     "caudal-division-of-kidney"
+    ]
+   },
+   {
+    "id": "mc10",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 10,
+    "t": "禽類呼吸機制：靠胸骨與肋骨移動改變體腔內壓力（沒有橫膈）",
+    "kw": "ventilat|diaphragm|air sac|inspiration|expiration|breath",
+    "units": [
+     "sternum",
+     "diaphragm",
+     "air-sac",
+     "rib-cage"
+    ]
+   },
+   {
+    "id": "mc11",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 11,
+    "t": "Cloaca 前後排序：Coprodeum → Urodeum → Proctodeum",
+    "kw": "cloaca|coprodeum|urodeum|proctodeum|\\bvent\\b",
+    "units": [
+     "cloaca",
+     "coprodeum",
+     "urodeum",
+     "proctodeum",
+     "vent",
+     "cloacal-bursa"
+    ]
+   },
+   {
+    "id": "mc12",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 12,
+    "t": "禽類雄性生殖系統：沒有副性腺，（多數）沒有交配器官",
+    "kw": "rooster|accessory sex gland|copulatory|phallus",
+    "units": [
+     "secondary-sex-gland",
+     "copulatory-apparatus",
+     "testis",
+     "ductus-deferens",
+     "epididymis",
+     "seminal-glomus"
+    ]
+   },
+   {
+    "id": "mc13",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 13,
+    "t": "揮翅肌肉：Deep pectoral 上拍、Superficial pectoral 下拍，都連到 Sternum 與 Humerus",
+    "kw": "stroke|pectoral|supracoracoideus|flight muscle",
+    "units": [
+     "pectoral-muscle",
+     "supracoracoideus-muscle",
+     "pectoralis-thoracicus-muscle",
+     "humerus"
+    ]
+   },
+   {
+    "id": "mc14",
+    "mod": "avian",
+    "sec": "選擇",
+    "n": 14,
+    "t": "禽類眼睛：上眼瞼只在睡覺時闔上、下眼瞼較薄較能動、眨眼靠第三眼瞼",
+    "kw": "eyelid|nictitat|blink",
+    "units": [
+     "eyelid",
+     "upper-eyelid",
+     "lower-eyelid",
+     "nictitating-membrane"
+    ]
+   },
+   {
+    "id": "mc15",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 15,
+    "t": "牛有幾對乳頭：2",
+    "kw": "\\bcow\\b.*(mammar|teat|udder)|(mammar|teat|udder).*\\bcow\\b",
+    "units": [
+     "mammary-gland",
+     "teat-canal"
+    ]
+   },
+   {
+    "id": "mc16",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 16,
+    "t": "誰有 Os penis：狗",
+    "kw": "os penis|bone inside the penis",
+    "units": [
+     "os-penis",
+     "body-of-os-penis",
+     "base-of-os-penis",
+     "apex-of-os-penis",
+     "fibrocartilaginous-end-of-os-penis",
+     "urethral-groove"
+    ]
+   },
+   {
+    "id": "mc17",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 17,
+    "t": "流入陰莖的動脈：artery of penis、ventral perineal artery、urethral artery",
+    "kw": "artery of (the )?penis|deliver the blood into penis|perineal arter|urethral arter|artery of bulb|deep artery of penis|dorsal artery of penis|internal pudendal arter",
+    "units": [
+     "artery-of-penis",
+     "ventral-perineal-artery",
+     "urethral-artery",
+     "internal-pudendal-artery",
+     "artery-of-bulb",
+     "deep-artery-of-penis",
+     "dorsal-artery-of-penis"
+    ]
+   },
+   {
+    "id": "mc18",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 18,
+    "t": "哪個對睪丸降溫沒幫助：Tunica dartos、Cremaster muscle、Pampiniform plexus、Vas deferens（答 Vas deferens）",
+    "kw": "temperature|cool|heat|pampiniform|dartos|cremaster|countercurrent",
+    "units": [
+     "tunica-dartos",
+     "cremaster-muscle",
+     "pampiniform-plexus",
+     "countercurrent-heat-exchanger",
+     "scrotal-skin",
+     "skin-and-dartos"
+    ]
+   },
+   {
+    "id": "mc19",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 19,
+    "t": "牛羊哪邊睪丸較發達（整理未寫答案）",
+    "kw": "(bull|ram).*(left|right) testis",
+    "units": []
+   },
+   {
+    "id": "mc20",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 20,
+    "t": "狗的睪丸哪邊較高：左（整理的答案；文獻說法不一，沒出題）",
+    "kw": "dog.*testis.*(higher|position)",
+    "units": []
+   },
+   {
+    "id": "mc21",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 21,
+    "t": "狗唯一的副性腺：Prostate",
+    "kw": "prostat|accessory (sex )?(gland|organ)",
+    "units": [
+     "prostate",
+     "body-of-prostate",
+     "disseminate-prostate",
+     "prostatic-duct-orifice"
+    ]
+   },
+   {
+    "id": "mc22",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 22,
+    "t": "公豬的陰莖可以到母豬的子宮頸",
+    "kw": "boar.*(penis|cervi|glans|mating)|corkscrew|interdigitating|sow.*cervi",
+    "units": [
+     "interdigitating-prominence",
+     "interdigitating-pad",
+     "preputial-diverticulum"
+    ]
+   },
+   {
+    "id": "mc23",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 23,
+    "t": "精子排出路徑：Seminiferous tubule → Rete testis → Epididymis → Vas deferens → Urethra",
+    "kw": "seminiferous|rete testis|efferent|straight tubule|ductus deferens|vas deferens|route of sperm|sperm transport",
+    "units": [
+     "seminiferous-tubule",
+     "rete-testis",
+     "efferent-ductules",
+     "ductus-deferens",
+     "epididymis",
+     "head-of-epididymis",
+     "tail-of-epididymis"
+    ]
+   },
+   {
+    "id": "mc24",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 24,
+    "t": "睪丸不下降入陰囊的動物：大象、蹄兔、大食蟻獸（季節性：兔、食蟲動物、蝙蝠）",
+    "kw": "abdomen (throughout|for life)|testicond|elephant|descen|gubernacul",
+    "units": [
+     "gubernaculum",
+     "inguinal-canal",
+     "vaginal-ring",
+     "inguinal-ring"
+    ]
+   },
+   {
+    "id": "mc25",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 25,
+    "t": "Epididymis 的功能：精子成熟、濃縮、運送、貯存（考古整理另列 secretion of semen）",
+    "kw": "epididym",
+    "units": [
+     "epididymis",
+     "head-of-epididymis",
+     "body-of-epididymis",
+     "tail-of-epididymis"
+    ]
+   },
+   {
+    "id": "mc26",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 26,
+    "t": "公貓陰莖的特性：有刺狀突起",
+    "kw": "\\btom\\b|spine",
+    "units": [
+     "penile-spines"
+    ]
+   },
+   {
+    "id": "mc27",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 27,
+    "t": "Vesicular gland：開口在膀胱接尿道處（骨盆部尿道起始、精阜）",
+    "kw": "vesicular|seminal vesicle|colliculus",
+    "units": [
+     "vesicular-gland",
+     "duct-of-vesicular-gland",
+     "neck-of-vesicular-gland",
+     "wall-of-vesicular-gland",
+     "colliculus-seminalis"
+    ]
+   },
+   {
+    "id": "mc28",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 28,
+    "t": "狗的乳腺對數與每個乳頭的乳管數（整理寫 4–5、5–6）",
+    "kw": "(bitch|queen|dog).*(mammar|teat)|(mammar|teat).*(bitch|queen)",
+    "units": [
+     "mammary-gland",
+     "teat-canal",
+     "thoracic-mammary-gland"
+    ]
+   },
+   {
+    "id": "mc29",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 29,
+    "t": "反芻獸子宮將來形成胎盤的地方：Caruncles",
+    "kw": "caruncle|cotyledon|placent",
+    "units": [
+     "caruncle",
+     "intercaruncular-endometrium",
+     "placental-scar"
+    ]
+   },
+   {
+    "id": "mc30",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 30,
+    "t": "卵巢組織何者不具內分泌功能：Theca interna、Granulosa、Corpus luteum、Oocyte（答 Oocyte）",
+    "kw": "theca|granulosa|corpus luteum|estradiol|progesterone|endocrine|oocyte|follic",
+    "units": [
+     "theca-folliculi",
+     "granulosa-cells",
+     "corpus-luteum",
+     "oocyte",
+     "follicle",
+     "vesicular-graafian-follicle",
+     "primary-follicles",
+     "primordial-follicles",
+     "secondary-follicle",
+     "antrum",
+     "zona-pellucida"
+    ]
+   },
+   {
+    "id": "mc31",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 31,
+    "t": "羊有 1 對乳房、每個乳頭 1 條乳管",
+    "kw": "(ewe|goat).*(mammar|teat)",
+    "units": [
+     "mammary-gland",
+     "teat-canal"
+    ]
+   },
+   {
+    "id": "mc32",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 32,
+    "t": "黃體退化的 PGF2α 由子宮製造",
+    "kw": "pgf|luteoly|corpus albicans|regress",
+    "units": [
+     "corpus-luteum",
+     "degenerating-corpus-luteum-corpus-albicans",
+     "developing-corpus-luteum"
+    ]
+   },
+   {
+    "id": "mc33",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 33,
+    "t": "右邊卵巢較發達：牛、羊",
+    "kw": "(right|left) ovary|ovary.*active",
+    "units": [
+     "ovary"
+    ]
+   },
+   {
+    "id": "mc34",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 34,
+    "t": "左邊卵巢較發達：豬、馬、禽",
+    "kw": "(right|left) ovary|ovary.*active",
+    "units": [
+     "ovary"
+    ]
+   },
+   {
+    "id": "mc35",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 35,
+    "t": "Oviduct 的功能：運送配子、受精場所、支持早期胚胎、把胚胎送到子宮",
+    "kw": "uterine tube|oviduct|fertiliz|ampulla of (the )?uterine|ampullary|isthm|infundibul|fimbri|utero-tubal",
+    "units": [
+     "uterine-tube",
+     "ampulla-of-uterine-tube",
+     "isthmus-of-uterine-tube",
+     "infundibulum-of-uterine-tube",
+     "fimbriae-of-uterine-tube",
+     "utero-tubal-junction",
+     "ampullary-isthmic-junction",
+     "ostium-of-uterine-tube"
+    ]
+   },
+   {
+    "id": "mc36",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 36,
+    "t": "母畜的 Pheromone 由哪個臟器的腺體分泌（整理寫 Ovary；講義沒有依據，沒出題）",
+    "kw": "pheromone",
+    "units": []
+   },
+   {
+    "id": "mc37",
+    "mod": "repro",
+    "sec": "選擇",
+    "n": 37,
+    "t": "Oviduct 由卵巢到子宮：Fimbria → Ostium → Infundibulum → Ampulla → Isthmus",
+    "kw": "uterine tube|oviduct|ampulla of (the )?uterine|isthm|infundibul|fimbri",
+    "units": [
+     "uterine-tube",
+     "fimbriae-of-uterine-tube",
+     "infundibulum-of-uterine-tube",
+     "ampulla-of-uterine-tube",
+     "isthmus-of-uterine-tube",
+     "abdominal-ostium-and-fimbriae"
+    ]
+   },
+   {
+    "id": "m1",
+    "mod": "repro",
+    "sec": "配合",
+    "n": 1,
+    "t": "三種子宮與動物配對：Duplex（鼠、兔、負鼠）、Simplex（靈長類）、Bicornuate（羊、牛、豬、馬、犬、貓）",
+    "kw": "duplex|simplex|bicornuate|uterine type|uterine horn|uterine body|uterus",
+    "units": [
+     "uterus",
+     "uterine-horn",
+     "uterine-body",
+     "uterine-bifurcation"
+    ]
+   },
+   {
+    "id": "m2",
+    "mod": "repro",
+    "sec": "配合",
+    "n": 2,
+    "t": "生殖道排序（內到外）：母 Ovary → Oviduct → Uterine horn → Uterine body → Cervix → Vagina；公 Testis → Epididymis → (Deferent duct) → 副性腺 → Penis",
+    "kw": "(order|sequence|route)\\b.*\\b(tract|sperm|ovary|uterine tube|female|male|bull)",
+    "units": []
+   },
+   {
+    "id": "m4",
+    "mod": "repro",
+    "sec": "配合",
+    "n": 4,
+    "t": "睪丸位置配對（各物種陰囊與睪丸的位置）",
+    "kw": "scrotal position|long axis|orientation|testis lie|testis.*(lie|hang)",
+    "units": [
+     "testis",
+     "scrotum"
+    ]
+   },
+   {
+    "id": "sa1",
+    "mod": "avian",
+    "sec": "簡答",
+    "n": 1,
+    "t": "輸卵管 5 個區域與分泌物：Infundibulum（yolk）、Magnum（albumin）、Isthmus（shell membrane）、Uterus（CaCO3 蛋殼）、Vagina（送到泄殖腔）",
+    "kw": "oviduct|magnum|albumen|shell|infundibulum|isthmus|sperm storage|egg",
+    "units": [
+     "infundibulum",
+     "magnum",
+     "isthmus",
+     "uterus",
+     "vagina",
+     "oviduct",
+     "utero-vaginal-junction",
+     "sperm-storage-tubule",
+     "ovary",
+     "follicle",
+     "stigma"
+    ]
+   },
+   {
+    "id": "sa2",
+    "mod": "avian",
+    "sec": "簡答",
+    "n": 2,
+    "t": "皮下注射：頸背基部、胸部、腹股溝；肌肉注射：胸肌、大腿肌",
+    "kw": "inject|\\bim\\b|\\bsc\\b",
+    "units": [
+     "groin",
+     "pectoral-muscle",
+     "thigh-muscle"
+    ]
+   },
+   {
+    "id": "sa3",
+    "mod": "avian",
+    "sec": "簡答",
+    "n": 3,
+    "t": "禽類與哺乳類不同處：羽毛、輕骨架、高效消化系統、沒有膀胱、生殖器官季節性縮小、空氣兩次通過肺、心重/體重比高",
+    "kw": "mammal|feather|pneumatic|bladder",
+    "units": [
+     "feather-sheath",
+     "contour-feather",
+     "pneumatic-bone",
+     "flight-feather"
+    ]
+   },
+   {
+    "id": "sa4",
+    "mod": "repro",
+    "sec": "簡答",
+    "n": 4,
+    "t": "Cryptorchidism：睪丸未降入陰囊（留在腹股溝或腹腔）；青春期前用 testosterone 或手術；不治療則高溫使精子無法分化而不孕、隱睪易腫瘤化",
+    "kw": "cryptorchid|descen|undescended|inguinal hernia|gubernacul",
+    "units": [
+     "testis",
+     "gubernaculum",
+     "inguinal-canal",
+     "vaginal-ring"
+    ]
+   },
+   {
+    "id": "x1",
+    "mod": "avian",
+    "sec": "補充",
+    "n": 1,
+    "t": "食道和嗉囊內部有皺褶，嗉囊才能膨大；鴿子有兩個嗉囊",
+    "kw": "\\bcrop\\b|pigeon",
+    "units": [
+     "crop",
+     "esophagus"
+    ]
+   },
+   {
+    "id": "x2",
+    "mod": "repro",
+    "sec": "補充",
+    "n": 2,
+    "t": "公畜副性腺：兩個 seminal vesicles（vesicular gland）、兩個 bulbourethral glands（Cowper's gland）、一個 prostate",
+    "kw": "vesicular|seminal vesicle|bulbourethral|cowper|prostat|ampulla of (the )?ductus|accessory",
+    "units": [
+     "vesicular-gland",
+     "bulbourethral-gland",
+     "prostate",
+     "ampulla-of-ductus-deferens"
+    ]
+   },
+   {
+    "id": "x3",
+    "mod": "repro",
+    "sec": "補充",
+    "n": 3,
+    "t": "乳頭與乳腺：羊馬 1 對、牛 2 對、豬 10–12 對、狗貓兔鼠 4 對左右",
+    "kw": "mammar|teat|udder",
+    "units": [
+     "mammary-gland",
+     "teat-canal",
+     "thoracic-mammary-gland"
+    ]
+   },
+   {
+    "id": "x4",
+    "mod": "repro",
+    "sec": "補充",
+    "n": 4,
+    "t": "子宮表：Duplex 兩個子宮頸、Simplex 沒有子宮角、Bicornuate 兩角一頸一體",
+    "kw": "duplex|simplex|bicornuate|cervi|uterine horn|uterine body",
+    "units": [
+     "cervix-uteri",
+     "uterine-horn",
+     "uterine-body"
+    ]
+   },
+   {
+    "id": "slide1",
+    "mod": "repro",
+    "sec": "補充投影片",
+    "n": 1,
+    "t": "Vulvo-Vaginal Sphincter（別名 vestibulovaginal sphincter、vestibular constrictor muscle、vestibulovaginal ring／seal）：分隔前（頭側）陰道與後（尾側）陰道前庭；功能：防污染、防尿液逆流、分娩時放鬆、配合公犬 bulbus glandis 完成交配",
+    "kw": "vulvo-vaginal|vestibulovaginal",
+    "units": [
+     "vulvovaginal-sphincter"
+    ]
+   }
+  ]
+ },
+ "_ptsFix": {
+  "q20": [
+   "sa1"
+  ],
+  "q_sa6": [
+   "sa1"
+  ],
+  "q_gen_6": [],
+  "q_ai_bull_sigmoid_mc": [],
+  "q_ai_bull_sigmoid_cloze": [],
+  "q_ai_boar_divert_mc": [],
+  "q_ai_stallion_glands_cloze": [],
+  "q_ai_cow_whole_tract_cloze": [
+   "mc35",
+   "mc37"
+  ],
+  "q_lab_canine": [
+   "mc28",
+   "x3"
+  ],
+  "q_px_f_order": [
+   "m2",
+   "x4"
+  ],
+  "q_px_m_order": [
+   "m2",
+   "x2"
+  ],
+  "q_ai_cl_165": [],
+  "q_ai_cl_178": [],
+  "q_ai_cl_162": [],
+  "q_ai_cl_087": [],
+  "q_ai_cl_100": [],
+  "q_ai_cl_157": [
+   "slide1"
+  ],
+  "q_ai_cl_159": [
+   "slide1"
+  ],
+  "q_ai_gen_vagina_epithelium_mc": [
+   "slide1"
+  ],
+  "q_ai_dog_tie_mc": [
+   "slide1"
+  ],
+  "q_ai_dog_tie_sa": [
+   "slide1",
+   "mc26"
+  ]
  }
 }

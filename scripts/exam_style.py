@@ -6,6 +6,8 @@
   add    新題（考古整理方向、補充投影片）；id 已存在就整題取代，所以可以重複套用。
   units  {單元 key: {"set": {頂層欄位}, "content": {要整個換掉的 content 欄位}, "examAdd": [[tag, 中文, 英文]]}}
   exam   [單元 key]：考古整理考過的構造，標「考古題出現過」（複習排序也會優先）。
+另有全域 _summary（考古重點整理拆成的條目，每條有 kw 關鍵字與相關 units）：每一題算出 q.pts＝對應條目 id（最多 2 條），
+測驗作答後顯示「考古重點」並可開整份整理；_ptsFix {題目 id: [條目 id]} 人工指定（[] 表示確定沒有對應）。
 
 組裝時 assemble.py 在題目英譯之後呼叫 apply()；也可以直接套到已組好的資料：
   python scripts/exam_style.py [--only repro,avian]
@@ -29,14 +31,44 @@ def sig(q: dict) -> str:
     return hashlib.sha1(json.dumps(src, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()[:12]
 
 
-def load(uid: str) -> dict:
-    return (json.loads(SRC.read_text(encoding="utf-8")).get(uid) or {}) if SRC.exists() else {}
+def match_points(q: dict, items: list, mod: str) -> list:
+    """題目對應到哪幾條考古重點：題幹命中關鍵字 +2、選項命中 +1、單元重疊每個 +1（最多 2）；總分 ≥ 2 才算，取前 2 條。"""
+    stem, opts = q["q"].lower(), " ".join(q.get("opts") or []).lower()
+    units = set(q.get("units") or [])
+    if q["id"].startswith("av_fn_"):  # 禽類「功能配構造」：題幹是功能長句，只看考的那個構造
+        return [it["id"] for it in items if it["mod"] == mod and q["units"][0] in it["units"]][:2]
+    scored = []
+    for i, it in enumerate(items):
+        if it["mod"] != mod:
+            continue
+        kw = re.compile(it["kw"], re.I)
+        sc = (2 if kw.search(stem) else 0) + (1 if kw.search(opts) else 0) + min(2, len(units & set(it["units"])))
+        if sc >= 2:
+            scored.append((-sc, i, it["id"]))
+    return [x[2] for x in sorted(scored)[:2]]
+
+
+def apply_points(uid: str, d: dict, full: dict) -> int:
+    sm = full.get("_summary")
+    if not sm:
+        return 0
+    items, fix = sm["items"], full.get("_ptsFix") or {}
+    known = {it["id"] for it in items}
+    d.setdefault("meta", {})["examSummary"] = {"title": sm["title"], "items": [{k: it[k] for k in ("id", "mod", "sec", "n", "t")} for it in items]}
+    n = 0
+    for q in d["quiz"]:
+        pts = fix[q["id"]] if q["id"] in fix else match_points(q, items, uid)
+        assert all(p in known for p in pts), f"[{uid}] exam_style：{q['id']} 指向不存在的考古重點 {pts}"
+        q["pts"] = pts
+        n += bool(pts)
+    return n
 
 
 def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
-    """回傳統計 {short, stale, add, units, exam}；資料不合規就 AssertionError。"""
-    m = load(uid) if conf is None else conf
-    st = {"short": 0, "stale": [], "add": 0, "units": 0, "exam": 0}
+    """回傳統計 {short, stale, add, units, exam, pts}；資料不合規就 AssertionError。"""
+    full = (json.loads(SRC.read_text(encoding="utf-8")) if SRC.exists() else {}) if conf is None else conf
+    m = full.get(uid) or {}
+    st = {"short": 0, "stale": [], "add": 0, "units": 0, "exam": 0, "pts": 0}
     if not m:
         return st
     U = d["units"]
@@ -83,6 +115,7 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         else:
             d["quiz"].append(nq)
         st["add"] += 1
+    st["pts"] = apply_points(uid, d, full)
     if st["stale"]:
         print(f"[{uid}] 題目短版有 {len(st['stale'])} 題原題已改，沒套（請更新 scripts/exam_style.json）：", st["stale"][:8])
     return st
@@ -100,7 +133,7 @@ def main() -> None:
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         assert not SIMPLIFIED.search(text), f"[{uid}] 有簡體字"
         p.write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
-        print(f"[{uid}] 短版 {st['short']}、新題 {st['add']}、單元更新 {st['units']}、新標考古 {st['exam']}、沒套 {len(st['stale'])}")
+        print(f"[{uid}] 短版 {st['short']}、新題 {st['add']}、單元更新 {st['units']}、新標考古 {st['exam']}、對到考古重點 {st['pts']}/{len(d['quiz'])} 題、沒套 {len(st['stale'])}")
 
 
 if __name__ == "__main__":
