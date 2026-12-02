@@ -105,7 +105,7 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         e = (m.get("fnfix") or {}).get(q["id"])
         if not e or (q["opts"] == e["opts"] and q["q"] == e.get("q", q["q"])):
             continue
-        if sig(q) != e["from"]:
+        if q["opts"] != e["opts"] and sig(q) != e["from"]:  # 選項已換過（只差題幹）就直接改題幹
             st["stale"].append(q["id"])
             continue
         assert len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] exam_style：{q['id']} fnfix 選項不對"

@@ -3939,6 +3939,2293 @@
      "prostate",
      "prostate gland"
     ]
+   },
+   {
+    "id": "q_x3_cow_quarters",
+    "type": "mc",
+    "q": "How many quarters does the cow's udder have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Four quarters, each with its own teat and teat canal; the quarters do not communicate.",
+    "explainZh": "牛乳房 4 個乳區，各有自己的乳頭與乳頭管，彼此不相通。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "2",
+     "4",
+     "6",
+     "8"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_x3_cow_teats_cl",
+    "type": "cloze",
+    "q": "The cow has ______ functional teats.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Four teats (2 pairs).",
+    "explainZh": "牛有 4 個功能性乳頭（2 對）。",
+    "units": [
+     "mammary-gland"
+    ],
+    "clozeAns": "four",
+    "clozeAccept": [
+     "four",
+     "4"
+    ]
+   },
+   {
+    "id": "q_x3_cow_vs_mare",
+    "type": "mc",
+    "q": "Pairs of mammary glands, cow vs mare?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cow 2 pairs; mare 1 pair.",
+    "explainZh": "牛 2 對，馬 1 對。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "2 vs 1",
+     "1 vs 2",
+     "2 vs 2",
+     "4 vs 1"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_os_groove",
+    "type": "mc",
+    "q": "In the dog, the urethra lies on which side of the os penis?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The urethra runs in the ventral urethral groove of the os penis, which is why stones lodge at its caudal end.",
+    "explainZh": "尿道走在陰莖骨腹側的尿道溝，所以結石常卡在陰莖骨後端。",
+    "units": [
+     "os-penis"
+    ],
+    "opts": [
+     "Ventral",
+     "Dorsal",
+     "Lateral",
+     "Inside the bone"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_os_entry",
+    "type": "mc",
+    "q": "What lets the dog's penis enter before full erection?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The rigid os penis allows intromission before the bulbus glandis swells.",
+    "explainZh": "堅硬的陰莖骨讓公犬在龜頭球膨大前就能插入。",
+    "units": [
+     "os-penis"
+    ],
+    "opts": [
+     "Os penis",
+     "Sigmoid flexure",
+     "Urethral process",
+     "Retractor penis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_os_none",
+    "type": "mc",
+    "q": "Which animal has NO os penis?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Carnivores such as dog, bear and raccoon have an os penis; ruminants, horse and pig do not.",
+    "explainZh": "犬、熊、浣熊等食肉目有陰莖骨；牛羊、馬、豬沒有。",
+    "units": [
+     "os-penis"
+    ],
+    "opts": [
+     "Bull",
+     "Dog",
+     "Bear",
+     "Raccoon"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_apen_src",
+    "type": "mc",
+    "q": "The artery of the penis comes from the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "It is the terminal branch of the internal pudendal artery (2021 Q8 distractors: internal iliac, internal pudendal, cranial gluteal).",
+    "explainZh": "陰莖動脈是陰部內動脈的終末分支（2021 Q8 的干擾項就是這幾條）。",
+    "units": [
+     "artery-of-penis",
+     "internal-pudendal-artery"
+    ],
+    "opts": [
+     "Internal pudendal a.",
+     "Internal iliac a. directly",
+     "External pudendal a.",
+     "Cranial gluteal a."
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_apen_three",
+    "type": "cloze",
+    "q": "Artery of the penis → artery of the bulb, deep artery and ______ artery of the penis.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Three branches: artery of the bulb, deep artery and dorsal artery of the penis.",
+    "explainZh": "三分支：尿道球動脈、陰莖深動脈、陰莖背動脈。",
+    "units": [
+     "artery-of-penis",
+     "dorsal-artery-of-penis"
+    ],
+    "clozeAns": "dorsal",
+    "clozeAccept": [
+     "dorsal"
+    ]
+   },
+   {
+    "id": "q_x3_vperineal",
+    "type": "mc",
+    "q": "Which branch of the internal pudendal supplies the perineal skin and scrotum?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The ventral perineal artery supplies the perineum and the caudal scrotum.",
+    "explainZh": "會陰腹側動脈供應會陰部與陰囊後部。",
+    "units": [
+     "ventral-perineal-artery"
+    ],
+    "opts": [
+     "Ventral perineal a.",
+     "Artery of the penis",
+     "Testicular a.",
+     "Caudal gluteal a."
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_urethral_a",
+    "type": "cloze",
+    "q": "The ______ artery, from the internal pudendal, supplies the pelvic urethra.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The urethral artery supplies the pelvic urethra and its spongy tissue.",
+    "explainZh": "尿道動脈供應骨盆部尿道。",
+    "units": [
+     "urethral-artery"
+    ],
+    "clozeAns": "urethral",
+    "clozeAccept": [
+     "urethral"
+    ]
+   },
+   {
+    "id": "q_x3_dartos",
+    "type": "mc",
+    "q": "In the cold, which layer wrinkles the scrotum to hold the testes close?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The smooth-muscle dartos contracts in cold and relaxes in heat.",
+    "explainZh": "平滑肌的肉膜遇冷收縮、遇熱放鬆。",
+    "units": [
+     "tunica-dartos"
+    ],
+    "opts": [
+     "Tunica dartos",
+     "Tunica albuginea",
+     "Vaginal tunic",
+     "Spermatic fascia"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_crem_fn",
+    "type": "mc",
+    "q": "The cremaster helps testis temperature by:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Contraction draws the testis toward the inguinal ring (warmer).",
+    "explainZh": "收縮把睪丸拉向腹股溝環（較溫暖）。",
+    "units": [
+     "cremaster-muscle"
+    ],
+    "opts": [
+     "Pulling the testis toward the body",
+     "Secreting sweat",
+     "Cooling arterial blood",
+     "Making testosterone"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_pampin",
+    "type": "cloze",
+    "q": "The venous network that cools testicular arterial blood is the ______ plexus.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Countercurrent heat exchange between the plexus and the coiled testicular artery.",
+    "explainZh": "蔓狀靜脈叢與迂曲的睪丸動脈進行逆流熱交換。",
+    "units": [
+     "pampiniform-plexus"
+    ],
+    "clozeAns": "pampiniform",
+    "clozeAccept": [
+     "pampiniform"
+    ]
+   },
+   {
+    "id": "q_x3_temp_not",
+    "type": "mc",
+    "q": "Which does NOT help cool the testis?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The ductus deferens only transports sperm.",
+    "explainZh": "輸精管只運送精子，與降溫無關。",
+    "units": [
+     "ductus-deferens",
+     "pampiniform-plexus"
+    ],
+    "opts": [
+     "Ductus deferens",
+     "Scrotal sweat glands",
+     "Pampiniform plexus",
+     "Thin, hairless scrotal skin"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_dog_bu",
+    "type": "mc",
+    "q": "Does the dog have bulbourethral glands?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The dog has only the prostate.",
+    "explainZh": "犬只有前列腺。",
+    "units": [
+     "bulbourethral-gland",
+     "prostate"
+    ],
+    "opts": [
+     "No",
+     "Yes, large",
+     "Yes, small and paired",
+     "Only when young"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_dog_bph",
+    "type": "mc",
+    "q": "Old intact dogs often have which accessory gland problem?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Benign prostatic hyperplasia is common in older intact dogs; the prostate is their only accessory gland.",
+    "explainZh": "老年未去勢公犬常見前列腺增生；前列腺是牠唯一的副性腺。",
+    "units": [
+     "prostate"
+    ],
+    "opts": [
+     "Prostatic hyperplasia",
+     "Vesicular gland stones",
+     "Bulbourethral cysts",
+     "Ampullary tumors"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_only_prost",
+    "type": "mc",
+    "q": "Which male has ONLY a prostate as accessory gland?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Dog: prostate only. Tom: prostate + bulbourethral. Boar and bull: all three.",
+    "explainZh": "犬只有前列腺；公貓有前列腺＋尿道球腺；公豬、公牛三種都有。",
+    "units": [
+     "prostate"
+    ],
+    "opts": [
+     "Dog",
+     "Tom",
+     "Boar",
+     "Bull"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tom_glands",
+    "type": "mc",
+    "q": "The tom's accessory glands are:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The tom lacks vesicular glands (2021 Q3) and ampullae.",
+    "explainZh": "公貓沒有儲精囊（2021 Q3）也沒有壺腹。",
+    "units": [
+     "prostate",
+     "bulbourethral-gland"
+    ],
+    "opts": [
+     "Prostate + bulbourethral",
+     "Prostate only",
+     "All three",
+     "Vesicular only"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_vg_alias",
+    "type": "mc",
+    "q": "The seminal vesicle is also called the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Seminal vesicle = vesicular gland; Cowper's gland = bulbourethral gland.",
+    "explainZh": "Seminal vesicle＝vesicular gland；Cowper's gland＝bulbourethral gland。",
+    "units": [
+     "vesicular-gland"
+    ],
+    "opts": [
+     "Vesicular gland",
+     "Bulbourethral gland",
+     "Cowper's gland",
+     "Ampulla"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_vg_boar",
+    "type": "mc",
+    "q": "Which male has the largest vesicular glands?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The boar's vesicular glands are very large; dog and tom have none.",
+    "explainZh": "公豬的儲精囊非常大；犬、貓沒有。",
+    "units": [
+     "vesicular-gland"
+    ],
+    "opts": [
+     "Boar",
+     "Dog",
+     "Tom",
+     "Stallion"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_route_cl",
+    "type": "cloze",
+    "q": "Epididymis → ______ → urethra.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The ductus deferens carries sperm from the tail of the epididymis to the pelvic urethra.",
+    "explainZh": "輸精管把精子由副睪尾送到骨盆部尿道。",
+    "units": [
+     "ductus-deferens"
+    ],
+    "clozeAns": "ductus deferens",
+    "clozeAccept": [
+     "ductus deferens",
+     "vas deferens",
+     "deferent duct"
+    ]
+   },
+   {
+    "id": "q_x3_route_first",
+    "type": "mc",
+    "q": "Where are sperm produced?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Spermatogenesis takes place in the seminiferous tubules.",
+    "explainZh": "精子在曲細精管生成。",
+    "units": [
+     "seminiferous-tubule"
+    ],
+    "opts": [
+     "Seminiferous tubules",
+     "Rete testis",
+     "Epididymis",
+     "Ductus deferens"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_route_rete",
+    "type": "mc",
+    "q": "After the rete testis, sperm enter the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Rete testis → efferent ductules → head of the epididymis.",
+    "explainZh": "睪丸網 → 輸出小管 → 副睪頭。",
+    "units": [
+     "rete-testis",
+     "efferent-ductules"
+    ],
+    "opts": [
+     "Efferent ductules",
+     "Ductus deferens",
+     "Urethra",
+     "Seminiferous tubules"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_route_ok",
+    "type": "mc",
+    "q": "Which route is correct?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Seminiferous tubule → rete testis → epididymis → ductus deferens → urethra.",
+    "explainZh": "曲細精管 → 睪丸網 → 副睪 → 輸精管 → 尿道。",
+    "units": [
+     "epididymis"
+    ],
+    "opts": [
+     "Rete testis → epididymis → ductus deferens",
+     "Epididymis → rete testis → ductus deferens",
+     "Ductus deferens → epididymis → urethra",
+     "Rete testis → ductus deferens → epididymis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tc_hyrax",
+    "type": "mc",
+    "q": "Which animal is testicond?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Testicond: elephant, hyrax, anteater.",
+    "explainZh": "睪丸終生在腹腔：大象、蹄兔、大食蟻獸。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Hyrax",
+     "Ram",
+     "Stallion",
+     "Dog"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tc_anteater",
+    "type": "mc",
+    "q": "Whose testes stay in the abdomen for life?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Anteaters are testicond.",
+    "explainZh": "大食蟻獸屬於睪丸不下降的動物。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Giant anteater",
+     "Boar",
+     "Bull",
+     "Tom"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tc_bat",
+    "type": "mc",
+    "q": "Whose testes descend only in the breeding season?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Seasonal descent: rabbit, many rodents, insectivores, bats.",
+    "explainZh": "季節性下降：兔、許多齧齒類、食蟲動物、蝙蝠。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Bat",
+     "Elephant",
+     "Dog",
+     "Bull"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tc_not",
+    "type": "mc",
+    "q": "Which is NOT testicond?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The rabbit's testes descend seasonally; the others never descend.",
+    "explainZh": "兔的睪丸是季節性下降，其他三種終生不下降。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Rabbit",
+     "Elephant",
+     "Hyrax",
+     "Anteater"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_epid_fn",
+    "type": "cloze",
+    "q": "The epididymis matures, concentrates, transports and ______ sperm.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Four functions: maturation, concentration, transport, storage.",
+    "explainZh": "四大功能：成熟、濃縮、運送、貯存。",
+    "units": [
+     "epididymis"
+    ],
+    "clozeAns": "stores",
+    "clozeAccept": [
+     "stores",
+     "store",
+     "storage"
+    ]
+   },
+   {
+    "id": "q_x3_epid_time",
+    "type": "mc",
+    "q": "Sperm transit through the epididymis takes about:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "About 10 days in most domestic species.",
+    "explainZh": "多數家畜約 10 天。",
+    "units": [
+     "epididymis"
+    ],
+    "opts": [
+     "1–2 weeks",
+     "1 hour",
+     "1 day",
+     "3 months"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_epid_head",
+    "type": "mc",
+    "q": "Which part mainly concentrates sperm by fluid absorption?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Most fluid is absorbed in the efferent ductules and head; the tail stores sperm.",
+    "explainZh": "液體主要在輸出小管與副睪頭吸收；副睪尾負責貯存。",
+    "units": [
+     "head-of-epididymis"
+    ],
+    "opts": [
+     "Head of epididymis",
+     "Tail of epididymis",
+     "Ductus deferens",
+     "Rete testis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tom_cast",
+    "type": "mc",
+    "q": "After castration, the tom's penile spines:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "They are androgen-dependent.",
+    "explainZh": "陰莖刺依賴雄性素，去勢後退化。",
+    "units": [
+     "penile-spines"
+    ],
+    "opts": [
+     "Regress",
+     "Grow larger",
+     "Stay the same",
+     "Calcify"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tom_sp_cl",
+    "type": "cloze",
+    "q": "The tom's glans is covered with keratinized ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Backward-pointing keratinized spines (2021 SA2).",
+    "explainZh": "朝後的角化小刺（2021 SA2）。",
+    "units": [
+     "penile-spines"
+    ],
+    "clozeAns": "spines",
+    "clozeAccept": [
+     "spines",
+     "penile spines",
+     "papillae"
+    ]
+   },
+   {
+    "id": "q_x3_queen_ovul",
+    "type": "mc",
+    "q": "The queen ovulates:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Induced ovulation; the spined penis provides the vaginal stimulus.",
+    "explainZh": "誘發性排卵；帶刺陰莖提供陰道刺激。",
+    "units": [
+     "penile-spines"
+    ],
+    "opts": [
+     "After coitus (induced)",
+     "Every 21 days spontaneously",
+     "Only in autumn",
+     "Only with hCG"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tom_sp_dir",
+    "type": "mc",
+    "q": "The tom's penile spines point:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "They are directed backward, toward the base of the penis.",
+    "explainZh": "刺朝後，指向陰莖基部。",
+    "units": [
+     "penile-spines"
+    ],
+    "opts": [
+     "Toward the penis base",
+     "Toward the tip",
+     "Into the urethra",
+     "Sideways only"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_vg_pelvic",
+    "type": "cloze",
+    "q": "Vesicular gland ducts open into the ______ urethra.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "At the colliculus seminalis at the start of the pelvic urethra.",
+    "explainZh": "開口在骨盆部尿道起始的精阜。",
+    "units": [
+     "vesicular-gland"
+    ],
+    "clozeAns": "pelvic",
+    "clozeAccept": [
+     "pelvic"
+    ]
+   },
+   {
+    "id": "q_x3_vg_ejac",
+    "type": "mc",
+    "q": "In the bull, the vesicular duct joins the ductus deferens to form the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The common ejaculatory duct opens on the colliculus seminalis.",
+    "explainZh": "共同的射精管開口在精阜上。",
+    "units": [
+     "vesicular-gland",
+     "ductus-deferens"
+    ],
+    "opts": [
+     "Ejaculatory duct",
+     "Urethral process",
+     "Colliculus",
+     "Rete testis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_bitch_abd",
+    "type": "mc",
+    "q": "How many abdominal mammary pairs does the bitch have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cranial and caudal abdominal; plus 2 thoracic and 1 inguinal.",
+    "explainZh": "前、後腹部 2 對；另有胸部 2 對、腹股溝 1 對。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_x3_bitch_caud",
+    "type": "mc",
+    "q": "The most caudal mammary pair of the bitch is:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The inguinal pair is the largest and most caudal.",
+    "explainZh": "腹股溝那對最後、通常也最大。",
+    "units": [
+     "mammary-gland"
+    ],
+    "opts": [
+     "Inguinal",
+     "Cranial thoracic",
+     "Caudal thoracic",
+     "Cranial abdominal"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_car_coty",
+    "type": "mc",
+    "q": "The fetal part that attaches to a caruncle is the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cotyledon (fetal) + caruncle (maternal) = placentome. Zonary: carnivores. Endometrial cups: mare.",
+    "explainZh": "子葉（胎兒）＋子宮阜（母體）＝胎盤節。環帶狀是食肉目，子宮內膜杯是馬。",
+    "units": [
+     "caruncle"
+    ],
+    "opts": [
+     "Cotyledon",
+     "Zonary band",
+     "Endometrial cup",
+     "Amnion"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_car_type",
+    "type": "mc",
+    "q": "Ruminant placenta type:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cotyledonary (ruminants), diffuse (pig, horse), zonary (carnivores), discoid (primates, rodents).",
+    "explainZh": "子葉型（反芻獸）、瀰漫型（豬、馬）、環帶型（食肉目）、盤狀（靈長類、齧齒類）。",
+    "units": [
+     "caruncle"
+    ],
+    "opts": [
+     "Cotyledonary",
+     "Zonary",
+     "Diffuse",
+     "Discoid"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_car_n",
+    "type": "cloze",
+    "q": "The cow's endometrium has about 70–120 ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Caruncles in rows along the horns and body.",
+    "explainZh": "子宮阜成列分布在子宮角與子宮體。",
+    "units": [
+     "caruncle"
+    ],
+    "clozeAns": "caruncles",
+    "clozeAccept": [
+     "caruncles",
+     "caruncle"
+    ]
+   },
+   {
+    "id": "q_x3_theca",
+    "type": "mc",
+    "q": "Theca interna cells produce:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Theca interna makes androgens; granulosa converts them to estradiol (two-cell model).",
+    "explainZh": "內膜細胞製造雄性素，顆粒細胞再轉成雌二醇（雙細胞模型）。",
+    "units": [
+     "theca-folliculi"
+    ],
+    "opts": [
+     "Androgens",
+     "Oocytes",
+     "PGF2α",
+     "Milk"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_gran",
+    "type": "mc",
+    "q": "Granulosa cells convert androgens to:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "By aromatase.",
+    "explainZh": "藉芳香化酶轉成雌二醇。",
+    "units": [
+     "granulosa-cells"
+    ],
+    "opts": [
+     "Estradiol",
+     "Cortisol",
+     "Testosterone",
+     "PGF2α"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_cl_p4",
+    "type": "cloze",
+    "q": "The corpus luteum mainly secretes ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Progesterone maintains pregnancy.",
+    "explainZh": "黃體主要分泌黃體素，維持妊娠。",
+    "units": [
+     "corpus-luteum"
+    ],
+    "clozeAns": "progesterone",
+    "clozeAccept": [
+     "progesterone",
+     "p4"
+    ]
+   },
+   {
+    "id": "q_x3_noendo",
+    "type": "mc",
+    "q": "Which ovarian part is NOT endocrine?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The zona pellucida is a glycoprotein coat around the oocyte.",
+    "explainZh": "透明帶只是卵母細胞外的醣蛋白層。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Zona pellucida",
+     "Theca interna",
+     "Granulosa cells",
+     "Corpus luteum"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_ewe_teats",
+    "type": "cloze",
+    "q": "The ewe has ______ teats.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "One pair.",
+    "explainZh": "1 對，共 2 個乳頭。",
+    "units": [
+     "mammary-gland"
+    ],
+    "clozeAns": "two",
+    "clozeAccept": [
+     "two",
+     "2"
+    ]
+   },
+   {
+    "id": "q_x3_goat_canal",
+    "type": "mc",
+    "q": "Each goat teat has how many teat canals?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "One, like the cow and ewe.",
+    "explainZh": "1 條，和牛、綿羊一樣。",
+    "units": [
+     "teat-canal"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_smallrum",
+    "type": "mc",
+    "q": "Small ruminants: pairs of glands / canals per teat?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "One pair, one teat canal each.",
+    "explainZh": "1 對乳腺，每個乳頭 1 條乳頭管。",
+    "units": [
+     "mammary-gland",
+     "teat-canal"
+    ],
+    "opts": [
+     "1 / 1",
+     "2 / 1",
+     "1 / 2",
+     "2 / 2"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_pgf_route",
+    "type": "mc",
+    "q": "How does uterine PGF2α reach the cow's ovary?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "PGF2α passes from the uterine vein to the closely applied ovarian artery.",
+    "explainZh": "PGF2α 由子宮靜脈轉移到緊貼的卵巢動脈（逆流交換）。",
+    "units": [
+     "corpus-luteum"
+    ],
+    "opts": [
+     "Utero-ovarian countercurrent",
+     "Lymph only",
+     "Through the oviduct lumen",
+     "Via the cervix"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_pgf_inj",
+    "type": "mc",
+    "q": "Injecting PGF2α into a cow with a mature CL causes:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Used clinically for estrus synchronization.",
+    "explainZh": "臨床用來同期發情。",
+    "units": [
+     "corpus-luteum"
+    ],
+    "opts": [
+     "Luteolysis",
+     "Blocked ovulation",
+     "Pregnancy",
+     "Mastitis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_pgf_src",
+    "type": "mc",
+    "q": "Luteolysis in the cow is triggered by PGF2α from the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The endometrium is the main source.",
+    "explainZh": "主要來源是子宮內膜。",
+    "units": [
+     "corpus-luteum"
+    ],
+    "opts": [
+     "Endometrium",
+     "Pituitary",
+     "Hypothalamus",
+     "Adrenal gland"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_cl_alb",
+    "type": "cloze",
+    "q": "Without pregnancy, the regressed CL becomes the corpus ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "A white connective-tissue scar.",
+    "explainZh": "變成白色結締組織疤痕（白體）。",
+    "units": [
+     "degenerating-corpus-luteum-corpus-albicans"
+    ],
+    "clozeAns": "albicans",
+    "clozeAccept": [
+     "albicans"
+    ]
+   },
+   {
+    "id": "q_x3_ov_goat",
+    "type": "mc",
+    "q": "In the goat, which ovary is usually more active?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ruminants favour the right ovary.",
+    "explainZh": "反芻獸偏右側。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Right",
+     "Left",
+     "Equal",
+     "Neither"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_ov_cow_cl",
+    "type": "cloze",
+    "q": "About 60% of the cow's ovulations come from the ______ ovary.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Right ovary.",
+    "explainZh": "右側卵巢。",
+    "units": [
+     "ovary"
+    ],
+    "clozeAns": "right",
+    "clozeAccept": [
+     "right"
+    ]
+   },
+   {
+    "id": "q_x3_ov_left",
+    "type": "mc",
+    "q": "Which pair has a more active LEFT ovary?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Hen: only left functional; sow: slightly left.",
+    "explainZh": "雞只有左側有功能；豬略偏左。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Sow and hen",
+     "Cow and ewe",
+     "Ewe and goat",
+     "Cow and goat"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_ov_hen_cl",
+    "type": "cloze",
+    "q": "Only the ______ ovary of the hen is functional.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The right ovary regresses in the embryo.",
+    "explainZh": "右側卵巢在胚胎期退化。",
+    "units": [
+     "ovary"
+    ],
+    "clozeAns": "left",
+    "clozeAccept": [
+     "left"
+    ]
+   },
+   {
+    "id": "q_x3_tube_fert",
+    "type": "cloze",
+    "q": "Fertilization occurs in the ______ of the uterine tube.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "At or near the ampullary-isthmic junction.",
+    "explainZh": "在壺腹部（壺腹峽部交界附近）。",
+    "units": [
+     "ampulla-of-uterine-tube"
+    ],
+    "clozeAns": "ampulla",
+    "clozeAccept": [
+     "ampulla",
+     "ampullary-isthmic junction",
+     "ampullary isthmic junction"
+    ]
+   },
+   {
+    "id": "q_x3_tube_embryo",
+    "type": "mc",
+    "q": "Embryos usually reach the uterus about:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Most species 3–5 days (mare about 6; bitch longer).",
+    "explainZh": "多數物種 3–5 天（馬約 6 天、犬較久）。",
+    "units": [
+     "uterine-tube"
+    ],
+    "opts": [
+     "3–5 days after ovulation",
+     "6 hours after ovulation",
+     "15 days after ovulation",
+     "30 days after ovulation"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tube_catch",
+    "type": "mc",
+    "q": "Which part catches the ovulated oocyte first?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Fimbriae → ostium → infundibulum → ampulla → isthmus.",
+    "explainZh": "繖部 → 開口 → 漏斗部 → 壺腹部 → 峽部。",
+    "units": [
+     "fimbriae-of-uterine-tube"
+    ],
+    "opts": [
+     "Fimbriae",
+     "Isthmus",
+     "Ampulla",
+     "Utero-tubal junction"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tube_ord",
+    "type": "mc",
+    "q": "From the ovary: infundibulum → ? → ?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Infundibulum → ampulla → isthmus → uterus.",
+    "explainZh": "漏斗部 → 壺腹部 → 峽部 → 子宮。",
+    "units": [
+     "uterine-tube"
+    ],
+    "opts": [
+     "Ampulla → isthmus",
+     "Isthmus → ampulla",
+     "Ampulla → fimbriae",
+     "Isthmus → infundibulum"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_tube_ost",
+    "type": "cloze",
+    "q": "The fimbriae surround the abdominal ______ of the uterine tube.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The abdominal ostium opens into the peritoneal (bursal) cavity.",
+    "explainZh": "腹腔開口通往腹膜腔（卵巢囊腔）。",
+    "units": [
+     "abdominal-ostium-and-fimbriae"
+    ],
+    "clozeAns": "ostium",
+    "clozeAccept": [
+     "ostium"
+    ]
+   },
+   {
+    "id": "q_x3_tube_long",
+    "type": "mc",
+    "q": "Longest, widest part of the uterine tube:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The ampulla; the isthmus is narrow and muscular.",
+    "explainZh": "壺腹部；峽部窄而肌肉多。",
+    "units": [
+     "ampulla-of-uterine-tube"
+    ],
+    "opts": [
+     "Ampulla",
+     "Isthmus",
+     "Infundibulum",
+     "Fimbriae"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_bicorn",
+    "type": "mc",
+    "q": "Cow, mare, sow, bitch and queen have a ______ uterus.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Bicornuate: two horns, one body, one cervix.",
+    "explainZh": "雙角子宮：兩角、一體、一頸。",
+    "units": [
+     "uterus"
+    ],
+    "opts": [
+     "Bicornuate",
+     "Duplex",
+     "Simplex",
+     "Didelphys"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_duplex_rat",
+    "type": "mc",
+    "q": "Which animal has a duplex uterus?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Duplex: rabbit, rat, mouse (two cervices).",
+    "explainZh": "雙子宮：兔、大鼠、小鼠（兩個子宮頸）。",
+    "units": [
+     "uterus"
+    ],
+    "opts": [
+     "Rat",
+     "Queen",
+     "Ewe",
+     "Sow"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_simplex_cl",
+    "type": "cloze",
+    "q": "Primates have a ______ uterus.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "No uterine horns.",
+    "explainZh": "沒有子宮角。",
+    "units": [
+     "uterus"
+    ],
+    "clozeAns": "simplex",
+    "clozeAccept": [
+     "simplex"
+    ]
+   },
+   {
+    "id": "q_x3_mare_body",
+    "type": "mc",
+    "q": "Which has a bicornuate uterus with a LARGE body?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Mare: large body, short horns. Sow and bitch: long horns, short body. Rabbit: duplex.",
+    "explainZh": "馬子宮體大、角短；豬犬角長、體短；兔是雙子宮。",
+    "units": [
+     "uterine-body",
+     "uterine-horn"
+    ],
+    "opts": [
+     "Mare",
+     "Sow",
+     "Bitch",
+     "Rabbit"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_f_first",
+    "type": "mc",
+    "q": "Female tract: ovary → ______ first.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ovary → uterine tube → horn → body → cervix → vagina.",
+    "explainZh": "卵巢 → 輸卵管 → 子宮角 → 子宮體 → 子宮頸 → 陰道。",
+    "units": [
+     "uterine-tube"
+    ],
+    "opts": [
+     "Uterine tube",
+     "Uterine horn",
+     "Cervix",
+     "Vagina"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_f_last",
+    "type": "mc",
+    "q": "Female tract: cervix → ______ → vestibule.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cervix → vagina → vestibule → vulva.",
+    "explainZh": "子宮頸 → 陰道 → 陰道前庭 → 陰門。",
+    "units": [
+     "vagina",
+     "vestibule"
+    ],
+    "opts": [
+     "Vagina",
+     "Uterine body",
+     "Vulva",
+     "Uterine tube"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_stal_head",
+    "type": "mc",
+    "q": "In the stallion, the head of the epididymis faces:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Horizontal testis: head cranial, tail caudal.",
+    "explainZh": "水平的睪丸：副睪頭朝前、尾朝後。",
+    "units": [
+     "epididymis",
+     "testis"
+    ],
+    "opts": [
+     "Cranially",
+     "Dorsally",
+     "Caudally",
+     "Ventrally"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_crypt_def",
+    "type": "mc",
+    "q": "Cryptorchidism is:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Failure of one or both testes to descend.",
+    "explainZh": "單側或雙側睪丸沒有降入陰囊。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Testis not in the scrotum",
+     "Absence of both testes",
+     "Testis twisted in the scrotum",
+     "Scrotal hernia"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_crypt_tx",
+    "type": "mc",
+    "q": "Usual fix for a cryptorchid dog:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Surgical removal of both testes; hormone therapy (hCG/GnRH or testosterone per the 考古整理) is only tried before puberty, and the trait is heritable.",
+    "explainZh": "兩側睪丸都手術摘除；荷爾蒙治療（整理寫 testosterone）只在青春期前嘗試，而且這個性狀會遺傳。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Surgery (castration)",
+     "Wait until age 5",
+     "Lifelong diet change",
+     "Remove only the scrotal testis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_x3_crypt_where",
+    "type": "cloze",
+    "q": "A retained testis may stay in the abdomen or the ______ canal.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Abdominal or inguinal cryptorchidism.",
+    "explainZh": "腹腔型或腹股溝型隱睪。",
+    "units": [
+     "inguinal-canal",
+     "testis"
+    ],
+    "clozeAns": "inguinal",
+    "clozeAccept": [
+     "inguinal"
+    ]
+   },
+   {
+    "id": "q_e1_proc",
+    "type": "mc",
+    "q": "Which male has a long filiform urethral process?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The ram's urethral process projects 3–4 cm beyond the glans (2021 Q1).",
+    "explainZh": "公羊尿道突突出龜頭外 3–4 cm（2021 Q1）。",
+    "units": [
+     "urethral-process"
+    ],
+    "opts": [
+     "Ram",
+     "Bull",
+     "Boar",
+     "Dog"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e1_type",
+    "type": "mc",
+    "q": "The ram's penis is:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ruminants and boar: fibroelastic with a sigmoid flexure. Stallion: musculocavernous.",
+    "explainZh": "反芻獸與公豬：纖維彈性型、有 S 狀彎曲；公馬：肌海綿體型。",
+    "units": [
+     "penis"
+    ],
+    "opts": [
+     "Fibroelastic",
+     "Musculocavernous",
+     "Supported by an os penis",
+     "Spiral without flexure"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e1_noflex",
+    "type": "mc",
+    "q": "Which male has NO sigmoid flexure?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Bull, ram, buck and boar have one; stallion and dog do not.",
+    "explainZh": "牛、羊、豬有 S 狀彎曲；馬、犬沒有。",
+    "units": [
+     "sigmoid-flexure-of-penis"
+    ],
+    "opts": [
+     "Stallion",
+     "Bull",
+     "Ram",
+     "Boar"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e1_proc_cl",
+    "type": "cloze",
+    "q": "The ram's urethra extends beyond the glans as the urethral ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Filiform urethral process.",
+    "explainZh": "絲狀尿道突。",
+    "units": [
+     "urethral-process"
+    ],
+    "clozeAns": "process",
+    "clozeAccept": [
+     "process",
+     "processus"
+    ]
+   },
+   {
+    "id": "q_e2_orig",
+    "type": "cloze",
+    "q": "The cremaster is derived from the internal abdominal ______ muscle.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "From the caudal fibers of the internal abdominal oblique (2021 Q4).",
+    "explainZh": "來自腹內斜肌的尾側肌纖維（2021 Q4）。",
+    "units": [
+     "cremaster-muscle"
+    ],
+    "clozeAns": "oblique",
+    "clozeAccept": [
+     "oblique"
+    ]
+   },
+   {
+    "id": "q_e2_type",
+    "type": "mc",
+    "q": "The cremaster is what kind of muscle?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Striated, so it gives quick but not sustained retraction; the dartos is smooth muscle.",
+    "explainZh": "橫紋肌，收縮快但無法持久；肉膜是平滑肌。",
+    "units": [
+     "cremaster-muscle"
+    ],
+    "opts": [
+     "Skeletal (striated)",
+     "Smooth",
+     "Cardiac",
+     "Myoepithelial"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e2_vs",
+    "type": "mc",
+    "q": "Which is smooth muscle?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Dartos: smooth. Cremaster: skeletal.",
+    "explainZh": "肉膜是平滑肌；提睪肌是骨骼肌。",
+    "units": [
+     "tunica-dartos",
+     "cremaster-muscle"
+    ],
+    "opts": [
+     "Tunica dartos",
+     "Cremaster",
+     "Both",
+     "Neither"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e2_fn",
+    "type": "mc",
+    "q": "The cremaster muscle:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "It lies on the parietal vaginal tunic.",
+    "explainZh": "它附在壁層鞘膜上，把睪丸往上拉。",
+    "units": [
+     "cremaster-muscle"
+    ],
+    "opts": [
+     "Pulls the testis toward the inguinal ring",
+     "Wrinkles the scrotal skin",
+     "Ejects semen",
+     "Retracts the penis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e3_cl",
+    "type": "cloze",
+    "q": "The ______ penis muscle pulls the penis back into the prepuce.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "2021 Q6.",
+    "explainZh": "2021 Q6。",
+    "units": [
+     "retractor-penis-muscle"
+    ],
+    "clozeAns": "retractor",
+    "clozeAccept": [
+     "retractor"
+    ]
+   },
+   {
+    "id": "q_e3_sig",
+    "type": "mc",
+    "q": "In the bull, relaxing which muscle lets the sigmoid flexure straighten?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Relaxation of the retractor penis plus engorgement straightens the flexure for protrusion.",
+    "explainZh": "牽縮肌放鬆加上充血，S 狀彎曲伸直、陰莖伸出。",
+    "units": [
+     "retractor-penis-muscle",
+     "sigmoid-flexure-of-penis"
+    ],
+    "opts": [
+     "Retractor penis",
+     "Ischiocavernosus",
+     "Bulbospongiosus",
+     "Cremaster"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e3_type",
+    "type": "mc",
+    "q": "The retractor penis muscle is:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Paired smooth-muscle bands from the caudal vertebrae.",
+    "explainZh": "由尾椎起始的成對平滑肌帶。",
+    "units": [
+     "retractor-penis-muscle"
+    ],
+    "opts": [
+     "Smooth muscle",
+     "Skeletal muscle",
+     "Cardiac muscle",
+     "A tendon only"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e3_ischio",
+    "type": "mc",
+    "q": "Which muscle compresses the crura to build erection pressure?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ischiocavernosus compresses the crura; retractor penis withdraws the penis.",
+    "explainZh": "坐骨海綿體肌壓迫陰莖腳；牽縮肌把陰莖拉回。",
+    "units": [
+     "ischiocavernosus-muscle"
+    ],
+    "opts": [
+     "Ischiocavernosus",
+     "Retractor penis",
+     "Cremaster",
+     "Urethralis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e4_rings",
+    "type": "mc",
+    "q": "The cow's cervix has about how many annular rings?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "4–5 prominent annular rings (2021 Q10 figure).",
+    "explainZh": "4–5 個明顯的環狀皺襞（2021 Q10 的圖）。",
+    "units": [
+     "cervical-ring"
+    ],
+    "opts": [
+     "4–5",
+     "1",
+     "10–12",
+     "None"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e4_sow",
+    "type": "mc",
+    "q": "Whose cervix has interdigitating prominences?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sow: interlocking pads; cow: annular rings; mare: longitudinal folds.",
+    "explainZh": "豬：交錯突起；牛：環狀皺襞；馬：縱皺襞。",
+    "units": [
+     "interdigitating-prominence"
+    ],
+    "opts": [
+     "Sow",
+     "Cow",
+     "Mare",
+     "Ewe"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e4_ewe",
+    "type": "mc",
+    "q": "Whose cervix has offset rings that make AI difficult?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The ewe's misaligned cervical rings block catheter passage.",
+    "explainZh": "綿羊子宮頸環錯位，導管難通過。",
+    "units": [
+     "cervix-uteri"
+    ],
+    "opts": [
+     "Ewe",
+     "Mare",
+     "Bitch",
+     "Queen"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e4_ai",
+    "type": "mc",
+    "q": "In cow AI, the cervix is guided by:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Rectovaginal technique: the hand in the rectum threads the cervix over the pipette.",
+    "explainZh": "直腸把握法：手在直腸內把子宮頸套上輸精管。",
+    "units": [
+     "cervix-uteri"
+    ],
+    "opts": [
+     "Rectal palpation",
+     "Vaginal speculum only",
+     "Laparoscopy",
+     "Nothing; it is open"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e5_where",
+    "type": "mc",
+    "q": "Where does the stallion deposit semen?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Intrauterine ejaculation; the mare's cervix is no barrier (2021 Q13).",
+    "explainZh": "直接射入子宮；母馬子宮頸不構成屏障（2021 Q13）。",
+    "units": [
+     "cervix-uteri",
+     "uterus"
+    ],
+    "opts": [
+     "Uterus",
+     "Vagina",
+     "Cervix",
+     "Vestibule"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e5_folds",
+    "type": "mc",
+    "q": "The mare's cervix has:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Soft longitudinal folds that relax in estrus.",
+    "explainZh": "柔軟的縱皺襞，發情時鬆弛。",
+    "units": [
+     "cervix-uteri"
+    ],
+    "opts": [
+     "Longitudinal folds, no rings",
+     "4–5 annular rings",
+     "Interlocking pads",
+     "Offset rings"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e5_cl",
+    "type": "cloze",
+    "q": "The stallion ejaculates directly into the ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Intrauterine deposition.",
+    "explainZh": "子宮內射精。",
+    "units": [
+     "uterus"
+    ],
+    "clozeAns": "uterus",
+    "clozeAccept": [
+     "uterus"
+    ]
+   },
+   {
+    "id": "q_e5_vag",
+    "type": "mc",
+    "q": "In which species is semen deposited in the vagina?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cow and ewe: vaginal. Mare, sow, llama: intrauterine or intracervical.",
+    "explainZh": "牛、羊：陰道；馬、豬、駱馬：子宮或子宮頸內。",
+    "units": [
+     "cervix-uteri"
+    ],
+    "opts": [
+     "Cow",
+     "Mare",
+     "Sow",
+     "Llama"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e6_sp",
+    "type": "mc",
+    "q": "Which species has an ovulation fossa?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Only the mare (2021 SA3).",
+    "explainZh": "只有母馬（2021 SA3）。",
+    "units": [
+     "ovulation-fossa"
+    ],
+    "opts": [
+     "Mare",
+     "Cow",
+     "Sow",
+     "Bitch"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e6_cl",
+    "type": "cloze",
+    "q": "The mare ovulates only at the ovulation ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The depression on the free border of the ovary.",
+    "explainZh": "卵巢游離緣的凹陷。",
+    "units": [
+     "ovulation-fossa"
+    ],
+    "clozeAns": "fossa",
+    "clozeAccept": [
+     "fossa"
+    ]
+   },
+   {
+    "id": "q_e6_why",
+    "type": "mc",
+    "q": "Why does the mare ovulate only at the fossa?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The equine ovary is 'inverted': follicles lie inside and can only rupture at the fossa.",
+    "explainZh": "馬的卵巢皮質在內、髓質在外，濾泡只能從排卵窩破出。",
+    "units": [
+     "ovulation-fossa"
+    ],
+    "opts": [
+     "Cortex inside, medulla outside",
+     "No tunica albuginea",
+     "Tiny follicles",
+     "No blood supply"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_e6_where",
+    "type": "mc",
+    "q": "The ovulation fossa lies on the mare ovary's:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "On the free (ventral, concave) border.",
+    "explainZh": "在游離緣（腹側、凹陷處）。",
+    "units": [
+     "ovulation-fossa"
+    ],
+    "opts": [
+     "Free border",
+     "Attached border",
+     "Whole surface",
+     "Uterine tube"
+    ],
+    "ans": 0
    }
   ],
   "exam": [
@@ -5400,6 +7687,1162 @@
      "Turkey"
     ],
     "ans": 0
+   },
+   {
+    "id": "av_x3_pigeon_two",
+    "type": "mc",
+    "q": "How many crop sacs does the pigeon have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Two lateral sacs.",
+    "explainZh": "兩個側囊。",
+    "units": [
+     "crop"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "0"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_x3_crop_folds",
+    "type": "cloze",
+    "q": "Longitudinal ______ inside the esophagus and crop allow distension.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Mucosal folds unfold when filled.",
+    "explainZh": "黏膜皺褶在裝滿時撐開。",
+    "units": [
+     "crop",
+     "esophagus"
+    ],
+    "clozeAns": "folds",
+    "clozeAccept": [
+     "folds",
+     "mucosal folds"
+    ]
+   },
+   {
+    "id": "av_x3_crop_both",
+    "type": "mc",
+    "q": "Which has internal folds that let it expand?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Per the 考古整理: folds in both esophagus and crop.",
+    "explainZh": "整理：食道和嗉囊內都有皺褶。",
+    "units": [
+     "crop",
+     "esophagus"
+    ],
+    "opts": [
+     "Esophagus and crop",
+     "Proventriculus only",
+     "Ventriculus",
+     "Duodenum"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_crop_store",
+    "type": "cloze",
+    "q": "The main function of the crop is food ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "2021 Q17.",
+    "explainZh": "2021 Q17。",
+    "units": [
+     "crop"
+    ],
+    "clozeAns": "storage",
+    "clozeAccept": [
+     "storage",
+     "store",
+     "storing"
+    ]
+   },
+   {
+    "id": "av_x3_crop_not",
+    "type": "mc",
+    "q": "Which is NOT a crop function?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Grinding is done by the ventriculus (gizzard).",
+    "explainZh": "磨碎是肌胃的工作。",
+    "units": [
+     "crop"
+    ],
+    "opts": [
+     "Grinding food",
+     "Storing food",
+     "Softening food",
+     "Releasing food gradually"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_crop_where",
+    "type": "mc",
+    "q": "Where is the crop?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "At the thoracic inlet, right of the neck base.",
+    "explainZh": "在頸基部、胸腔入口處。",
+    "units": [
+     "crop"
+    ],
+    "opts": [
+     "Base of the neck",
+     "Inside the abdomen",
+     "Behind the gizzard",
+     "In the cloaca"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_heart_v2",
+    "type": "mc",
+    "q": "How many ventricles does a chicken have?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "2021 Q21: 2 atria, 2 ventricles.",
+    "explainZh": "2021 Q21：2 心房 2 心室。",
+    "units": [
+     "ventricle"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_x3_heart_like",
+    "type": "mc",
+    "q": "Avian heart chambers compared with mammals:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Four chambers in both.",
+    "explainZh": "兩者都是 4 個腔室。",
+    "units": [
+     "heart"
+    ],
+    "opts": [
+     "Same (4)",
+     "Fewer (3)",
+     "More (5)",
+     "Fewer (2)"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_heart_mix",
+    "type": "mc",
+    "q": "Does the avian heart mix arterial and venous blood?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Complete septation like mammals.",
+    "explainZh": "心室完全分隔，和哺乳類一樣。",
+    "units": [
+     "heart"
+    ],
+    "opts": [
+     "No, fully separated",
+     "Yes, one ventricle",
+     "Only in flight",
+     "Only in chicks"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_heart_cl",
+    "type": "cloze",
+    "q": "Chicken heart: ______ atria and 2 ventricles.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Two atria.",
+    "explainZh": "2 個心房。",
+    "units": [
+     "atrium"
+    ],
+    "clozeAns": "two",
+    "clozeAccept": [
+     "two",
+     "2"
+    ]
+   },
+   {
+    "id": "av_x3_eye_color",
+    "type": "mc",
+    "q": "Many birds can see:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Four cone types including UV-sensitive cones.",
+    "explainZh": "四種視錐，包含紫外光視錐。",
+    "units": [
+     "eyeball"
+    ],
+    "opts": [
+     "Color, often incl. UV",
+     "Only shades of grey",
+     "Only red",
+     "No color at all"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_eye_acuity",
+    "type": "mc",
+    "q": "Avian visual acuity is generally:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "High cone density; raptors exceed humans.",
+    "explainZh": "視錐密度高，猛禽比人好。",
+    "units": [
+     "eyeball"
+    ],
+    "opts": [
+     "Very good",
+     "Poor",
+     "Absent",
+     "Only for darkness"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_eye_wrong",
+    "type": "mc",
+    "q": "Which is WRONG about avian eyes?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The lower eyelid is thinner and more mobile.",
+    "explainZh": "下眼瞼較薄、較能動。",
+    "units": [
+     "lower-eyelid",
+     "nictitating-membrane"
+    ],
+    "opts": [
+     "Lower lid is thicker, less mobile",
+     "Third eyelid sweeps in blinking",
+     "Many birds see color",
+     "Upper lid closes mainly in sleep"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_eye_nict",
+    "type": "cloze",
+    "q": "Birds blink with the third eyelid, the ______ membrane.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Nictitating membrane.",
+    "explainZh": "瞬膜。",
+    "units": [
+     "nictitating-membrane"
+    ],
+    "clozeAns": "nictitating",
+    "clozeAccept": [
+     "nictitating"
+    ]
+   },
+   {
+    "id": "av_x3_blood_not",
+    "type": "mc",
+    "q": "Which is NOT a blood sampling site in birds?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The hepatic portal vein is deep in the abdomen.",
+    "explainZh": "肝門靜脈在腹腔深處，不能採血。",
+    "units": [
+     "jugular-vein",
+     "brachial-vein"
+    ],
+    "opts": [
+     "Hepatic portal vein",
+     "Right jugular vein",
+     "Brachial vein",
+     "Medial metatarsal vein"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_blood_nail",
+    "type": "mc",
+    "q": "A small blood sample can be taken by clipping the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Toenail clip gives a small, lower-quality sample.",
+    "explainZh": "剪趾甲可取少量血（品質較差）。",
+    "units": [
+     "medial-metatarsal-vein"
+    ],
+    "opts": [
+     "Toenail",
+     "Comb",
+     "Beak",
+     "Feather"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_blood_occ",
+    "type": "cloze",
+    "q": "In chicks, blood can be taken from the ______ venous sinus.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Occipital venous sinus (listed in the 考古整理).",
+    "explainZh": "枕靜脈竇（整理有列）。",
+    "units": [
+     "occipital-venous-sinus"
+    ],
+    "clozeAns": "occipital",
+    "clozeAccept": [
+     "occipital"
+    ]
+   },
+   {
+    "id": "av_x3_uro_true",
+    "type": "mc",
+    "q": "Which is TRUE about the uropygial gland?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Dorsal tail base; absent in some large birds (2021 Q22).",
+    "explainZh": "在尾背側基部；部分大型鳥沒有（2021 Q22）。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "opts": [
+     "On the dorsal tail base",
+     "Under the tail",
+     "Secretes sweat",
+     "Present in all birds"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_uro_alias",
+    "type": "cloze",
+    "q": "The uropygial gland is also called the ______ gland.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Preen (oil) gland.",
+    "explainZh": "理羽腺（油脂腺）。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "clozeAns": "preen",
+    "clozeAccept": [
+     "preen",
+     "oil"
+    ]
+   },
+   {
+    "id": "av_x3_rect_pairs",
+    "type": "mc",
+    "q": "Most birds have how many PAIRS of rectrices?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "12 rectrices = 6 pairs.",
+    "explainZh": "12 根＝6 對。",
+    "units": [
+     "rectrix"
+    ],
+    "opts": [
+     "4",
+     "6",
+     "8",
+     "12"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_x3_rect_def",
+    "type": "mc",
+    "q": "Rectrices are:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Rectrices on the tail; remiges on the wing.",
+    "explainZh": "尾羽是 rectrices，翅膀飛羽是 remiges。",
+    "units": [
+     "rectrix"
+    ],
+    "opts": [
+     "Tail flight feathers",
+     "Wing flight feathers",
+     "Down feathers",
+     "Ear coverts"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_gas_sac",
+    "type": "mc",
+    "q": "Do air sacs exchange gas?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "2021 Q18: lung only.",
+    "explainZh": "2021 Q18：只有肺。",
+    "units": [
+     "air-sac"
+    ],
+    "opts": [
+     "No, poorly vascularized",
+     "Yes, most of it",
+     "Only abdominal sacs",
+     "Only in flight"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_parab",
+    "type": "cloze",
+    "q": "Gas exchange occurs around the ______ of the avian lung.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Air capillaries radiate from the parabronchi.",
+    "explainZh": "空氣微管由副支氣管放射分出。",
+    "units": [
+     "lung"
+    ],
+    "clozeAns": "parabronchi",
+    "clozeAccept": [
+     "parabronchi",
+     "parabronchus",
+     "air capillaries"
+    ]
+   },
+   {
+    "id": "av_x3_marek_cmp",
+    "type": "mc",
+    "q": "To spot Marek's disease at necropsy, you:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Unilateral enlargement is easiest to see by comparison.",
+    "explainZh": "單側肥大最容易靠左右比較看出。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "Compare both sciatic nerves",
+     "Weigh the liver",
+     "Open the crop",
+     "Check comb color"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_marek_plex",
+    "type": "mc",
+    "q": "Besides the sciatic nerve, Marek's often enlarges the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Brachial plexus and vagus are also commonly affected.",
+    "explainZh": "臂神經叢與迷走神經也常受影響。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "Brachial plexus",
+     "Olfactory nerve",
+     "Optic chiasm",
+     "Facial nerve"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_marek_look",
+    "type": "mc",
+    "q": "An affected sciatic nerve looks:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Up to 2–3 times thicker, grey-yellow, loss of cross-striations.",
+    "explainZh": "變粗 2–3 倍、灰黃、橫紋消失。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "Thick, grey, no striations",
+     "Thin and white",
+     "Bright red",
+     "Normal"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_kid_total",
+    "type": "mc",
+    "q": "Total kidney divisions in a chicken:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "3 per side × 2 = 6 (2021 Q23).",
+    "explainZh": "每側 3 部 × 2＝6（2021 Q23）。",
+    "units": [
+     "kidney"
+    ],
+    "opts": [
+     "2",
+     "3",
+     "6",
+     "8"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "av_x3_kid_per",
+    "type": "mc",
+    "q": "Each avian kidney has how many divisions?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cranial, middle, caudal.",
+    "explainZh": "頭、中、尾三部。",
+    "units": [
+     "kidney"
+    ],
+    "opts": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_x3_kid_names",
+    "type": "cloze",
+    "q": "Avian kidney divisions: cranial, middle and ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Caudal division.",
+    "explainZh": "尾部。",
+    "units": [
+     "kidney"
+    ],
+    "clozeAns": "caudal",
+    "clozeAccept": [
+     "caudal"
+    ]
+   },
+   {
+    "id": "av_x3_clo_mid",
+    "type": "mc",
+    "q": "Middle chamber of the cloaca:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Coprodeum → urodeum → proctodeum.",
+    "explainZh": "糞道 → 泄殖道 → 肛道。",
+    "units": [
+     "urodeum"
+    ],
+    "opts": [
+     "Urodeum",
+     "Coprodeum",
+     "Proctodeum",
+     "Vent"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_clo_first",
+    "type": "cloze",
+    "q": "Cloaca order: ______ → urodeum → proctodeum.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Coprodeum first.",
+    "explainZh": "糞道在最前。",
+    "units": [
+     "coprodeum"
+    ],
+    "clozeAns": "coprodeum",
+    "clozeAccept": [
+     "coprodeum"
+    ]
+   },
+   {
+    "id": "av_x3_male_testis",
+    "type": "mc",
+    "q": "Where are the rooster's testes?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Intra-abdominal, at the cranial pole of the kidneys.",
+    "explainZh": "在體腔內、腎臟前端。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "In the body cavity near the kidneys",
+     "In a scrotum",
+     "In the inguinal canal",
+     "Under the tail"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_male_phal",
+    "type": "mc",
+    "q": "The rooster's phallus is:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cloacal kiss; ducks and geese have an intromittent phallus.",
+    "explainZh": "泄殖腔對泄殖腔交配；鴨、鵝才有插入型陰莖。",
+    "units": [
+     "copulatory-apparatus"
+    ],
+    "opts": [
+     "Small, non-intromittent",
+     "Large, intromittent",
+     "Supported by a bone",
+     "Absent in all birds"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_male_true",
+    "type": "mc",
+    "q": "Which is TRUE of the rooster?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "No accessory sex glands at all.",
+    "explainZh": "完全沒有副性腺。",
+    "units": [
+     "secondary-sex-gland"
+    ],
+    "opts": [
+     "No vesicular glands",
+     "Has a prostate",
+     "Has bulbourethral glands",
+     "Has an os penis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_up_cl",
+    "type": "cloze",
+    "q": "The upstroke is powered by the ______ (deep pectoral) muscle.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Its tendon passes through the triosseal canal to the dorsal humerus.",
+    "explainZh": "肌腱穿過三骨孔接到肱骨背側。",
+    "units": [
+     "supracoracoideus-muscle"
+    ],
+    "clozeAns": "supracoracoideus",
+    "clozeAccept": [
+     "supracoracoideus"
+    ]
+   },
+   {
+    "id": "av_x3_down",
+    "type": "mc",
+    "q": "Which muscle powers the downstroke?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "2021 Q24.",
+    "explainZh": "2021 Q24。",
+    "units": [
+     "pectoralis-thoracicus-muscle"
+    ],
+    "opts": [
+     "Superficial pectoral",
+     "Deep pectoral",
+     "Deltoid",
+     "Biceps brachii"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_attach",
+    "type": "mc",
+    "q": "Both pectoral muscles run from the sternum to the:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sternum (keel) → humerus.",
+    "explainZh": "胸骨（龍骨）→ 肱骨。",
+    "units": [
+     "pectoral-muscle",
+     "humerus"
+    ],
+    "opts": [
+     "Humerus",
+     "Femur",
+     "Scapula",
+     "Ulna"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_sc_groin",
+    "type": "mc",
+    "q": "Which is a SC injection site in birds?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "SC: dorsal neck base, breast skin, groin.",
+    "explainZh": "皮下：頸背基部、胸部皮下、腹股溝。",
+    "units": [
+     "groin"
+    ],
+    "opts": [
+     "Inguinal fold",
+     "Pectoral muscle",
+     "Thigh muscle",
+     "Keel"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_im_leg",
+    "type": "mc",
+    "q": "Why avoid leg IM injection of kidney-toxic drugs in birds?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Leg venous blood may pass through the kidney first.",
+    "explainZh": "腿部靜脈血可能先經腎門脈流進腎臟。",
+    "units": [
+     "thigh-muscle"
+    ],
+    "opts": [
+     "Renal portal system",
+     "No muscle in the leg",
+     "Air sacs in the leg",
+     "Bone too close"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_diff_blad",
+    "type": "mc",
+    "q": "Which is a bird–mammal difference?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "2021 SA4 points: feathers, light skeleton, no bladder, regressing gonads, air passes lungs twice, high heart/body ratio.",
+    "explainZh": "2021 SA4 要點：羽毛、輕骨架、無膀胱、生殖器季節性縮小、空氣兩次通過肺、心重比高。",
+    "units": [
+     "kidney"
+    ],
+    "opts": [
+     "Birds lack a bladder",
+     "Birds have teeth",
+     "Birds have a diaphragm",
+     "Birds have many lymph nodes"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_x3_diff_gonad",
+    "type": "mc",
+    "q": "Outside the breeding season, bird gonads:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Seasonal regression saves weight.",
+    "explainZh": "季節性萎縮以減輕體重。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Shrink",
+     "Enlarge",
+     "Stay the same",
+     "Disappear for good"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_e7_where",
+    "type": "mc",
+    "q": "Where are a hen's sperm storage tubules?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "In the mucosa of the utero-vaginal junction (2021 SA6).",
+    "explainZh": "在子宮陰道接合處的黏膜（2021 SA6）。",
+    "units": [
+     "sperm-storage-tubule",
+     "utero-vaginal-junction"
+    ],
+    "opts": [
+     "Utero-vaginal junction",
+     "Magnum",
+     "Ovary",
+     "Crop"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_e7_time",
+    "type": "mc",
+    "q": "A hen can store fertile sperm for about:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Fertile eggs for about 2–3 weeks after one mating (longer in turkeys).",
+    "explainZh": "一次交配後約 2–3 週持續產受精蛋（火雞更久）。",
+    "units": [
+     "sperm-storage-tubule"
+    ],
+    "opts": [
+     "2–3 weeks",
+     "1 hour",
+     "1 year",
+     "1 day"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_e7_cl",
+    "type": "cloze",
+    "q": "SST stands for sperm ______ tubule.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sperm storage tubule.",
+    "explainZh": "貯精小管。",
+    "units": [
+     "sperm-storage-tubule"
+    ],
+    "clozeAns": "storage",
+    "clozeAccept": [
+     "storage"
+    ]
+   },
+   {
+    "id": "av_e7_fn",
+    "type": "mc",
+    "q": "Sperm storage tubules let a hen:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sperm are released gradually before each ovulation.",
+    "explainZh": "每次排卵前慢慢釋出精子。",
+    "units": [
+     "sperm-storage-tubule"
+    ],
+    "opts": [
+     "Lay fertile eggs for weeks",
+     "Make albumen",
+     "Calcify the shell",
+     "Ovulate twice a day"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_e8_ln",
+    "type": "mc",
+    "q": "Do chickens have lymph nodes?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "No true lymph nodes (2021 Q19).",
+    "explainZh": "沒有真正的淋巴結（2021 Q19）。",
+    "units": [
+     "lymph-node"
+    ],
+    "opts": [
+     "No",
+     "Yes, many",
+     "Only mesenteric",
+     "Only in the neck"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_e8_galt",
+    "type": "mc",
+    "q": "Which is gut-associated lymphoid tissue in birds?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cecal tonsils at the cecal openings; also Peyer's patches and Meckel's diverticulum.",
+    "explainZh": "盲腸開口的盲腸扁桃，還有 Peyer's patches、Meckel's diverticulum。",
+    "units": [
+     "cecal-tonsil"
+    ],
+    "opts": [
+     "Cecal tonsil",
+     "Thyroid gland",
+     "Pecten oculi",
+     "Crop"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_e8_bursa",
+    "type": "mc",
+    "q": "B cells mature in the bird's:",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Bursa of Fabricius; T cells mature in the thymus.",
+    "explainZh": "法氏囊；T 細胞在胸腺成熟。",
+    "units": [
+     "cloacal-bursa"
+    ],
+    "opts": [
+     "Cloacal bursa",
+     "Thymus",
+     "Spleen",
+     "Liver"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_e8_duck",
+    "type": "mc",
+    "q": "Which bird has a few true lymph nodes?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Some waterfowl (ducks, geese) have 1–2 pairs.",
+    "explainZh": "部分水禽（鴨、鵝）有 1–2 對。",
+    "units": [
+     "lymph-node"
+    ],
+    "opts": [
+     "Duck",
+     "Chicken",
+     "Turkey",
+     "Pigeon"
+    ],
+    "ans": 0
    }
   ],
   "exam": [
@@ -5458,7 +8901,8 @@
      "Uropygial gland",
      "Feather",
      "Comb"
-    ]
+    ],
+    "q": "Which skin appendage gives flight, insulation and waterproofing?"
    },
    "av_fn_lung": {
     "from": "80ffb028a601",
@@ -5467,7 +8911,8 @@
      "Air sac",
      "Syrinx",
      "Trachea"
-    ]
+    ],
+    "q": "Main site of gas exchange in birds?"
    },
    "av_fn_heart": {
     "from": "8643c66cdec0",
@@ -5476,7 +8921,8 @@
      "Aorta",
      "Lung",
      "Spleen"
-    ]
+    ],
+    "q": "Which organ maintains the double circulation?"
    },
    "av_fn_cranium": {
     "from": "03548c1ca12e",
@@ -5485,7 +8931,8 @@
      "Nape",
      "Throat",
      "Ear lobe"
-    ]
+    ],
+    "q": "Which body region covers the skull roof?"
    },
    "av_fn_breast": {
     "from": "df92a23f06fc",
@@ -5494,7 +8941,8 @@
      "Belly",
      "Back",
      "Side"
-    ]
+    ],
+    "q": "Which region covers the sternum and flight muscles?"
    },
    "av_fn_face": {
     "from": "c7a29e894c76",
@@ -5503,7 +8951,8 @@
      "Cranium",
      "Ear lobe",
      "Wattle"
-    ]
+    ],
+    "q": "Which region is the bare skin around beak and orbit?"
    },
    "av_fn_belly": {
     "from": "56d38f5bee96",
@@ -5512,7 +8961,8 @@
      "Belly",
      "Side",
      "Crissum"
-    ]
+    ],
+    "q": "Which region covers the abdominal viscera ventrally?"
    },
    "av_fn_neck": {
     "from": "38522a96cecf",
@@ -5521,7 +8971,8 @@
      "Breast",
      "Back",
      "Crop"
-    ]
+    ],
+    "q": "Which region carries the esophagus, trachea and thymus?"
    },
    "av_fn_crissum": {
     "from": "1d2e29d05c01",
@@ -5530,7 +8981,8 @@
      "Crissum",
      "Tail",
      "Belly"
-    ]
+    ],
+    "q": "Which feathered region surrounds and protects the vent?"
    },
    "av_fn_back": {
     "from": "5231c9b41a16",
@@ -5539,7 +8991,8 @@
      "Breast",
      "Side",
      "Back"
-    ]
+    ],
+    "q": "Which dorsal region covers the vertebral column?"
    },
    "av_fn_rump": {
     "from": "625dc5d1c648",
@@ -5548,7 +9001,8 @@
      "Side",
      "Belly",
      "Rump"
-    ]
+    ],
+    "q": "Which region lies between back and tail?"
    },
    "av_fn_arm": {
     "from": "e32b7eb0eedc",
@@ -5557,7 +9011,8 @@
      "Arm",
      "Hand",
      "Leg and foot"
-    ]
+    ],
+    "q": "Which wing segment contains the humerus?"
    },
    "av_fn_tail": {
     "from": "40f8b01c87c0",
@@ -5566,7 +9021,8 @@
      "Rump",
      "Crissum",
      "Back"
-    ]
+    ],
+    "q": "Which part carries the rectrices and uropygial gland?"
    },
    "av_fn_forearm": {
     "from": "a2ad36f148e6",
@@ -5575,7 +9031,8 @@
      "Arm",
      "Hand",
      "Leg and foot"
-    ]
+    ],
+    "q": "Which wing segment supports the secondaries?"
    },
    "av_fn_side": {
     "from": "92c12c80b9a4",
@@ -5584,7 +9041,8 @@
      "Back",
      "Side",
      "Breast"
-    ]
+    ],
+    "q": "Which region covers the lateral abdominal wall?"
    },
    "av_fn_hand": {
     "from": "50ead2b715d5",
@@ -5593,7 +9051,8 @@
      "Hand",
      "Arm",
      "Tail"
-    ]
+    ],
+    "q": "Which wing segment supports the primaries?"
    },
    "av_fn_head": {
     "from": "5dc222ee3a28",
@@ -5602,7 +9061,8 @@
      "Head",
      "Neck",
      "Cranium"
-    ]
+    ],
+    "q": "Which body part bears the eyes, ears, beak and comb?"
    },
    "av_fn_comb-points": {
     "from": "c5a518e61e7b",
@@ -5651,7 +9111,8 @@
      "Tongue",
      "Cere",
      "Beak"
-    ]
+    ],
+    "q": "Bony core with a horny sheath, used for feeding and preening?"
    },
    "av_fn_cere": {
     "from": "f44715bd67ff",
@@ -5660,7 +9121,8 @@
      "Cere",
      "Rhinotheca",
      "Wattle"
-    ]
+    ],
+    "q": "Fleshy patch around the nostrils; sex marker in budgerigars?"
    },
    "av_fn_nostril": {
     "from": "a23c19a7a20d",
@@ -5669,7 +9131,8 @@
      "Glottis",
      "Cere",
      "Nostril"
-    ]
+    ],
+    "q": "Main air inlet of the respiratory tract?"
    },
    "av_fn_ear-lobe": {
     "from": "c71e0d4eb129",
@@ -5678,7 +9141,8 @@
      "Ear lobe",
      "Comb body",
      "Face"
-    ]
+    ],
+    "q": "Bare, vascular skin fold on the side of the head?"
    },
    "av_fn_wattle": {
     "from": "65c260981c19",
@@ -5697,7 +9161,8 @@
      "Rhamphotheca",
      "Gnathotheca",
      "Cere"
-    ]
+    ],
+    "q": "Whole horny sheath covering both beak bones?"
    },
    "av_fn_rhinotheca": {
     "from": "c95d791c3691",
@@ -5706,7 +9171,8 @@
      "Rhinotheca",
      "Cere",
      "Culmen"
-    ]
+    ],
+    "q": "Horny sheath of the upper beak?"
    },
    "av_fn_upper-beak": {
     "from": "45b4a4d28875",
@@ -5715,7 +9181,8 @@
      "Tongue",
      "Upper beak",
      "Cere"
-    ]
+    ],
+    "q": "Upper jaw tool for grasping food?"
    },
    "av_fn_gnathotheca": {
     "from": "90c24dd020f2",
@@ -5724,7 +9191,8 @@
      "Gonys",
      "Tomium",
      "Gnathotheca"
-    ]
+    ],
+    "q": "Horny sheath of the lower beak?"
    },
    "av_fn_tomium": {
     "from": "ff6583802145",
@@ -5733,7 +9201,8 @@
      "Culmen",
      "Gonys",
      "Lamella"
-    ]
+    ],
+    "q": "Cutting edge of the beak?"
    },
    "av_fn_tongue": {
     "from": "912075e4f46f",
@@ -5742,7 +9211,8 @@
      "Palate",
      "Crop",
      "Tongue"
-    ]
+    ],
+    "q": "Which oral organ moves food and senses taste?"
    },
    "av_fn_lower-beak": {
     "from": "b8510ed71f4b",
@@ -5751,7 +9221,8 @@
      "Cere",
      "Lower beak",
      "Culmen"
-    ]
+    ],
+    "q": "Lower jaw tool that works with the upper beak?"
    },
    "av_fn_gonys": {
     "from": "48ba32b554d6",
@@ -5760,7 +9231,8 @@
      "Gonys",
      "Interramal region",
      "Rhinotheca"
-    ]
+    ],
+    "q": "Ventral midline ridge of the lower beak?"
    },
    "av_fn_barb": {
     "from": "a70ee4d40dcb",
@@ -5770,7 +9242,7 @@
      "Afterfeather",
      "Barb (ramus)"
     ],
-    "q": "Which structure has this main function: “Basic unit of the vane; its barbules interlock to form a continuous surface, providing flight lift, insulation and waterproofing.”?"
+    "q": "Branches off the feather shaft that form the vane?"
    },
    "av_fn_interramal-region": {
     "from": "1c744a8922ff",
@@ -5779,7 +9251,8 @@
      "Cere",
      "Tomium",
      "Interramal region"
-    ]
+    ],
+    "q": "Ventral area between the two halves of the lower jaw?"
    },
    "av_fn_culmen": {
     "from": "f444457fabde",
@@ -5788,7 +9261,8 @@
      "Tomium",
      "Culmen",
      "Cere"
-    ]
+    ],
+    "q": "Dorsal midline ridge of the upper beak?"
    },
    "av_fn_lamellar-structure": {
     "from": "2c72272dee31",
@@ -5797,7 +9271,8 @@
      "Lingual papilla",
      "Lamella",
      "Pharyngeal papilla"
-    ]
+    ],
+    "q": "Comb-like plates in the beak used for filter feeding?"
    },
    "av_fn_choana": {
     "from": "9002f433580c",
@@ -5806,7 +9281,8 @@
      "Choana",
      "Glottis",
      "Palate"
-    ]
+    ],
+    "q": "Slit in the roof of the mouth joining nasal cavity and oropharynx?"
    },
    "av_fn_palate": {
     "from": "260187787aaa",
@@ -5815,7 +9291,8 @@
      "Base of oral cavity",
      "Tongue",
      "Glottis"
-    ]
+    ],
+    "q": "Roof of the oral cavity?"
    },
    "av_fn_taste-bud": {
     "from": "456ab3cb3716",
@@ -5824,7 +9301,8 @@
      "Filoplume",
      "Harderian gland",
      "Taste bud"
-    ]
+    ],
+    "q": "Chemical sense receptor in the oral cavity?"
    },
    "av_fn_esophagus": {
     "from": "e6f1f9da00bf",
@@ -5833,7 +9311,8 @@
      "Duodenum",
      "Esophagus",
      "Gastric isthmus"
-    ]
+    ],
+    "q": "Tube moving food from pharynx toward the stomach?"
    },
    "av_fn_pharyngeal-papilla": {
     "from": "3b288a70545a",
@@ -5842,7 +9321,8 @@
      "Pharyngeal papilla",
      "Taste bud",
      "Glottis"
-    ]
+    ],
+    "q": "Backward-pointing papillae at the oropharynx that aid swallowing?"
    },
    "av_fn_anterior-mandibular-region": {
     "from": "3068509f5406",
@@ -5851,7 +9331,8 @@
      "Anterior mandibular region",
      "Root of tongue",
      "Palate"
-    ]
+    ],
+    "q": "Oral floor rostral to the tongue?"
    },
    "av_fn_base-of-oral-cavity": {
     "from": "8773f7d3156d",
@@ -5860,7 +9341,8 @@
      "Choana",
      "Root of tongue",
      "Base of oral cavity"
-    ]
+    ],
+    "q": "Floor of the oral cavity?"
    },
    "av_fn_glottis": {
     "from": "99cf699743ff",
@@ -5869,7 +9351,8 @@
      "Glottis",
      "Syrinx",
      "Esophagus"
-    ]
+    ],
+    "q": "Opening of the larynx into the oropharynx?"
    },
    "av_fn_root-of-tongue": {
     "from": "f8fedebca1d8",
@@ -5878,7 +9361,8 @@
      "Lingual papilla",
      "Pharyngeal papilla",
      "Glottis"
-    ]
+    ],
+    "q": "Muscular base of the tongue that pushes food to the pharynx?"
    },
    "av_fn_lingual-papilla": {
     "from": "a408f31df93c",
@@ -5887,7 +9371,8 @@
      "Pharyngeal papilla",
      "Taste bud",
      "Lamella"
-    ]
+    ],
+    "q": "Backward-pointing spikes on the tongue that grip food?"
    },
    "av_fn_filoplume": {
     "from": "732d45259aa2",
@@ -5896,7 +9381,8 @@
      "Semiplume feather",
      "Filoplume",
      "Down feather"
-    ]
+    ],
+    "q": "Hair-like feather that senses movement of other feathers?"
    },
    "av_fn_contour-feather": {
     "from": "313f8b3eed2d",
@@ -5905,7 +9391,8 @@
      "Semiplume feather",
      "Filoplume",
      "Contour feather"
-    ]
+    ],
+    "q": "Main feather covering the body surface?"
    },
    "av_fn_umbilicus": {
     "from": "45a43ccf7eeb",
@@ -5914,7 +9401,8 @@
      "Calamus",
      "Rachis",
      "Afterfeather"
-    ]
+    ],
+    "q": "Opening in the feather base for vessels during growth?"
    },
    "av_fn_vane": {
     "from": "167455fde9d0",
@@ -5923,7 +9411,8 @@
      "Calamus",
      "Vane",
      "Afterfeather"
-    ]
+    ],
+    "q": "Flat surface of a feather formed by barbs?"
    },
    "av_fn_rachis": {
     "from": "1eb6276f5389",
@@ -5932,7 +9421,8 @@
      "Barb (ramus)",
      "Afterfeather",
      "Rachis"
-    ]
+    ],
+    "q": "Solid central shaft carrying the barbs?"
    },
    "av_fn_calamus": {
     "from": "f48701feb222",
@@ -5941,7 +9431,8 @@
      "Calamus",
      "Vane",
      "Barb (ramus)"
-    ]
+    ],
+    "q": "Hollow quill anchoring the feather in the follicle?"
    },
    "av_fn_proximal-barbule": {
     "from": "3d5c271ca65c",
@@ -5950,7 +9441,8 @@
      "Rachis",
      "Proximal barbule",
      "Afterfeather"
-    ]
+    ],
+    "q": "Barbule that receives the hooklets?"
    },
    "av_fn_distal-barbule": {
     "from": "d88e426ef1b8",
@@ -5959,7 +9451,8 @@
      "Barb (ramus)",
      "Distal barbule",
      "Rachis"
-    ]
+    ],
+    "q": "Barbule bearing hooklets?"
    },
    "av_fn_down-feather": {
     "from": "09b93d0a83f4",
@@ -5968,7 +9461,8 @@
      "Down feather",
      "Filoplume",
      "Bristle feather"
-    ]
+    ],
+    "q": "Fluffy feather for insulation, without a firm vane?"
    },
    "av_fn_flight-feather": {
     "from": "931e263e4b5f",
@@ -5977,7 +9471,8 @@
      "Semiplume feather",
      "Filoplume",
      "Flight feather"
-    ]
+    ],
+    "q": "Feathers forming the wing and tail flight surfaces?"
    },
    "av_fn_afterfeather": {
     "from": "6ac3ae89a1b7",
@@ -5986,7 +9481,8 @@
      "Afterfeather",
      "Bristle feather",
      "Vane"
-    ]
+    ],
+    "q": "Small secondary feather from the base of a contour feather?"
    },
    "av_fn_bristle-feather": {
     "from": "e869b09313cb",
@@ -5995,7 +9491,8 @@
      "Filoplume",
      "Down feather",
      "Semiplume feather"
-    ]
+    ],
+    "q": "Stiff feather guarding eyes and nostrils?"
    },
    "av_fn_auricular-feather": {
     "from": "0c088797067b",
@@ -6004,7 +9501,8 @@
      "Down feather",
      "Powder down feather",
      "Auricular feather"
-    ]
+    ],
+    "q": "Feathers covering the ear opening?"
    },
    "av_fn_semiplume-feather": {
     "from": "7cbc7b0dd7f2",
@@ -6013,7 +9511,8 @@
      "Filoplume",
      "Bristle feather",
      "Semiplume feather"
-    ]
+    ],
+    "q": "Insulating feather with a rachis but a loose vane?"
    },
    "av_fn_uropygial-gland": {
     "from": "33edbb9398f2",
@@ -6022,7 +9521,8 @@
      "Powder down feather",
      "Dorsal proctodeal gland",
      "Harderian gland"
-    ]
+    ],
+    "q": "Gland making preen oil?"
    },
    "av_fn_powder-down-feather": {
     "from": "6399a49f285f",
@@ -6031,7 +9531,8 @@
      "Down feather",
      "Powder down feather",
      "Filoplume"
-    ]
+    ],
+    "q": "Feather that crumbles into a waterproofing dust?"
    },
    "av_fn_rectrix": {
     "from": "fa2b0593095a",
@@ -6040,7 +9541,8 @@
      "Secondary feather",
      "Rectrix",
      "Tertiary feather"
-    ]
+    ],
+    "q": "Tail feather acting as rudder and brake?"
    },
    "av_fn_primary-feather": {
     "from": "1e973d2aecaa",
@@ -6049,7 +9551,8 @@
      "Primary feather",
      "Tertiary feather",
      "Rectrix"
-    ]
+    ],
+    "q": "Wing feathers on the hand giving the main thrust?"
    },
    "av_fn_secondary-feather": {
     "from": "d885e7760a2f",
@@ -6058,7 +9561,8 @@
      "Tertiary feather",
      "Rectrix",
      "Secondary feather"
-    ]
+    ],
+    "q": "Wing feathers on the forearm giving lift?"
    },
    "av_fn_tertiary-feather": {
     "from": "11913cc03d82",
@@ -6067,7 +9571,8 @@
      "Secondary feather",
      "Rectrix",
      "Tertiary feather"
-    ]
+    ],
+    "q": "Wing feathers filling the gap next to the body?"
    },
    "av_fn_wing": {
     "from": "f6cb2deb8095",
@@ -6076,7 +9581,8 @@
      "Forearm",
      "Tail",
      "Wing"
-    ]
+    ],
+    "q": "Main flight organ?"
    },
    "av_fn_first-digit": {
     "from": "e44f78f94a6f",
@@ -6085,7 +9591,8 @@
      "Third digit",
      "Fourth digit",
      "First digit"
-    ]
+    ],
+    "q": "Backward-pointing toe for perching?"
    },
    "av_fn_second-digit": {
     "from": "1c60a5f3c71c",
@@ -6104,7 +9611,8 @@
      "Second digit",
      "Third digit",
      "Fourth digit"
-    ]
+    ],
+    "q": "Longest, weight-bearing middle toe?"
    },
    "av_fn_fourth-digit": {
     "from": "97ecf9e9c8e1",
@@ -6123,7 +9631,8 @@
      "Claw",
      "Scale",
      "First digit"
-    ]
+    ],
+    "q": "Horny weapon on the rooster's shank?"
    },
    "av_fn_scale": {
     "from": "e29ad3ddaacf",
@@ -6132,7 +9641,8 @@
      "Spur",
      "Interdigital web",
      "Scale"
-    ]
+    ],
+    "q": "Horny plates covering the shank and toes?"
    },
    "av_fn_claw": {
     "from": "e0169ad88c62",
@@ -6141,7 +9651,8 @@
      "Scale",
      "Interdigital web",
      "Claw"
-    ]
+    ],
+    "q": "Horny tip of each toe?"
    },
    "av_fn_leg-and-foot": {
     "from": "69471be50af1",
@@ -6150,7 +9661,8 @@
      "Wing",
      "Tail",
      "Interdigital web"
-    ]
+    ],
+    "q": "Limb for walking, perching and scratching?"
    },
    "av_fn_interdigital-web": {
     "from": "ac6c2e762961",
@@ -6159,7 +9671,8 @@
      "Scale",
      "Interdigital web",
      "Claw"
-    ]
+    ],
+    "q": "Skin between the front toes used for paddling?"
    },
    "av_fn_small-flange-of-tissue": {
     "from": "3b8f2c10fe73",
@@ -6168,7 +9681,8 @@
      "Spur",
      "Scale",
      "Small flange of tissue"
-    ]
+    ],
+    "q": "Skin lobe on the hind toe of diving ducks?"
    },
    "av_fn_feather-sheath": {
     "from": "89afd093bf11",
@@ -6177,7 +9691,8 @@
      "Rachis",
      "Dermal papilla",
      "Feather sheath"
-    ]
+    ],
+    "q": "Keratin tube enclosing a growing feather?"
    },
    "av_fn_axial-artery": {
     "from": "bb701d49a63e",
@@ -6186,7 +9701,8 @@
      "Dermal papilla",
      "Axial artery",
      "Calamus"
-    ]
+    ],
+    "q": "Vessel running in the pulp of a growing (blood) feather?"
    },
    "av_fn_epidermis": {
     "from": "0bedaa826bf7",
@@ -6195,7 +9711,8 @@
      "Epidermis",
      "Dermal papilla",
      "Subcutis"
-    ]
+    ],
+    "q": "Outer skin layer that forms feathers, beak and claws?"
    },
    "av_fn_feather-pulp": {
     "from": "1246a1b6eb8e",
@@ -6204,7 +9721,8 @@
      "Calamus",
      "Afterfeather",
      "Feather pulp"
-    ]
+    ],
+    "q": "Vascular core of a growing feather?"
    },
    "av_fn_stratum-corneum": {
     "from": "59820029ae48",
@@ -6213,7 +9731,8 @@
      "Dermis",
      "Dermal papilla",
      "Uropygial gland"
-    ]
+    ],
+    "q": "Outermost keratinized layer of the skin?"
    },
    "av_fn_dermis": {
     "from": "011b839493de",
@@ -6223,7 +9742,7 @@
      "Dermis",
      "Feather pulp"
     ],
-    "q": "Which structure has this main function: “Main structural layer of the skin; supports the epidermis and houses feather germinal units (follicle, axial artery, pulp) and dermal papillae.”?"
+    "q": "Skin layer holding follicles, vessels and dermal papillae?"
    },
    "av_fn_dermal-papilla": {
     "from": "5079c6af764b",
@@ -6232,7 +9751,8 @@
      "Stratum corneum",
      "Calamus",
      "Dermal papilla"
-    ]
+    ],
+    "q": "Dermal projection at the base of the feather follicle?"
    },
    "av_fn_epidermal-cell": {
     "from": "90d5f4601a43",
@@ -6241,7 +9761,8 @@
      "Dermal papilla",
      "Feather pulp",
      "Dermis"
-    ]
+    ],
+    "q": "Cell that keratinizes to form the skin barrier?"
    },
    "av_fn_skin": {
     "from": "0fafb41adea5",
@@ -6250,7 +9771,8 @@
      "Scale",
      "Feather",
      "Uropygial gland"
-    ]
+    ],
+    "q": "Organ that forms the body's outer barrier and grows feathers?"
    },
    "av_fn_groin": {
     "from": "b74e24d58f96",
@@ -6259,7 +9781,8 @@
      "Thigh muscle",
      "Brachial vein",
      "Groin"
-    ]
+    ],
+    "q": "Loose skin site used for subcutaneous injection?"
    },
    "av_fn_uropygial-gland-papilla": {
     "from": "75316adf24af",
@@ -6268,7 +9791,8 @@
      "Crissum",
      "Uropygial gland papilla",
      "Dorsal proctodeal gland"
-    ]
+    ],
+    "q": "Nipple-like opening of the preen gland?"
    },
    "av_fn_supracoracoideus-muscle": {
     "from": "6bfe9fa5024e",
@@ -6277,7 +9801,8 @@
      "Deltoid",
      "Supracoracoideus",
      "Biceps brachii"
-    ]
+    ],
+    "q": "Muscle raising the wing via the triosseal canal?"
    },
    "av_fn_pectoralis-thoracicus-muscle": {
     "from": "8bf1454ae799",
@@ -6286,7 +9811,8 @@
      "Supracoracoideus",
      "Deltoid",
      "Biceps brachii"
-    ]
+    ],
+    "q": "Muscle powering the downstroke?"
    },
    "av_fn_sternum": {
     "from": "ef755de159c6",
@@ -6295,7 +9821,8 @@
      "Clavicle",
      "Coracoid",
      "Scapula"
-    ]
+    ],
+    "q": "Keeled bone anchoring the flight muscles?"
    },
    "av_fn_humerus": {
     "from": "3ee8e56d01bf",
@@ -6304,7 +9831,8 @@
      "Ulna",
      "Radius",
      "Coracoid"
-    ]
+    ],
+    "q": "Pneumatized long bone of the wing's arm?"
    },
    "av_fn_clavicle": {
     "from": "c556194940d8",
@@ -6313,7 +9841,8 @@
      "Clavicle",
      "Scapula",
      "Sternum"
-    ]
+    ],
+    "q": "Bone fused into the furcula (wishbone)?"
    },
    "av_fn_pectoral-muscle": {
     "from": "365c7c1c9fd5",
@@ -6322,7 +9851,8 @@
      "Thigh muscle",
      "Latissimus dorsi",
      "Deltoid"
-    ]
+    ],
+    "q": "Muscle mass powering both wing strokes?"
    },
    "av_fn_thigh-muscle": {
     "from": "71a004faa232",
@@ -6331,7 +9861,8 @@
      "Supracoracoideus",
      "Deltoid",
      "Thigh muscle"
-    ]
+    ],
+    "q": "Main propulsive muscles of the hindlimb?"
    },
    "av_fn_crop": {
     "from": "64cc83b3be29",
@@ -6340,7 +9871,8 @@
      "Ventriculus",
      "Crop",
      "Caecum"
-    ]
+    ],
+    "q": "Esophageal pouch storing food?"
    },
    "av_fn_proventriculus": {
     "from": "0253f0bb1279",
@@ -6349,7 +9881,8 @@
      "Crop",
      "Duodenum",
      "Gastric isthmus"
-    ]
+    ],
+    "q": "Glandular stomach secreting HCl and pepsinogen?"
    },
    "av_fn_ventriculus": {
     "from": "90eb48bfb8fc",
@@ -6358,7 +9891,8 @@
      "Crop",
      "Ventriculus",
      "Koilin"
-    ]
+    ],
+    "q": "Muscular stomach that grinds food with grit?"
    },
    "av_fn_descending-duodenum": {
     "from": "41a18520c24b",
@@ -6367,7 +9901,8 @@
      "Jejunum",
      "Pyloric part of stomach",
      "Descending duodenum"
-    ]
+    ],
+    "q": "First limb of the duodenal loop after the gizzard?"
    },
    "av_fn_ascending-duodenum": {
     "from": "961c46874f45",
@@ -6376,7 +9911,8 @@
      "Ileum",
      "Caecum",
      "Ascending duodenum"
-    ]
+    ],
+    "q": "Returning limb of the duodenal loop?"
    },
    "av_fn_pancreas": {
     "from": "8adf7dfea8ab",
@@ -6385,7 +9921,8 @@
      "Gallbladder",
      "Spleen",
      "Pancreas"
-    ]
+    ],
+    "q": "Gland in the duodenal loop making enzymes and insulin?"
    },
    "av_fn_bile-duct": {
     "from": "58605d4424ef",
@@ -6394,7 +9931,8 @@
      "Hepatic portal vein",
      "Ureter",
      "Bile duct"
-    ]
+    ],
+    "q": "Duct carrying bile to the duodenum?"
    },
    "av_fn_small-intestine": {
     "from": "245cb14d5126",
@@ -6403,7 +9941,8 @@
      "Large intestine",
      "Caecum",
      "Proventriculus"
-    ]
+    ],
+    "q": "Main site of digestion and absorption?"
    },
    "av_fn_meckel-s-diverticulum": {
     "from": "d142620713f1",
@@ -6412,7 +9951,8 @@
      "Cloacal bursa",
      "Thymus",
      "Gallbladder"
-    ]
+    ],
+    "q": "Yolk-stalk remnant on the small intestine with lymphoid tissue?"
    },
    "av_fn_caecum": {
     "from": "e01490dcd583",
@@ -6421,7 +9961,8 @@
      "Colon",
      "Ileum",
      "Rectum"
-    ]
+    ],
+    "q": "Paired blind pouch for fiber fermentation?"
    },
    "av_fn_colon": {
     "from": "4a14eeaf126e",
@@ -6430,7 +9971,8 @@
      "Colon",
      "Ileum",
      "Jejunum"
-    ]
+    ],
+    "q": "Short gut segment from caeca to coprodeum?"
    },
    "av_fn_coprodeum": {
     "from": "1a650b2beaf2",
@@ -6439,7 +9981,8 @@
      "Caecum",
      "Vent",
      "Coprodeum"
-    ]
+    ],
+    "q": "Cranial chamber of the cloaca storing feces?"
    },
    "av_fn_urodeum": {
     "from": "5d778924affe",
@@ -6448,7 +9991,8 @@
      "Urodeum",
      "Vent",
      "Rectum"
-    ]
+    ],
+    "q": "Cloacal chamber receiving ureters and oviduct?"
    },
    "av_fn_cloaca": {
     "from": "294c7b246d80",
@@ -6457,7 +10001,8 @@
      "Proctodeum",
      "Rectum",
      "Urodeum"
-    ]
+    ],
+    "q": "Common chamber of the gut, urinary and genital tracts?"
    },
    "av_fn_proctodeum": {
     "from": "1a6102fb6372",
@@ -6466,7 +10011,8 @@
      "Coprodeum",
      "Urodeum",
      "Rectum"
-    ]
+    ],
+    "q": "Last chamber of the cloaca, opening at the vent?"
    },
    "av_fn_cloacal-bursa": {
     "from": "fe6a613721cb",
@@ -6475,7 +10021,8 @@
      "Cloacal bursa",
      "Spleen",
      "Cecal tonsil"
-    ]
+    ],
+    "q": "Organ where B cells mature?"
    },
    "av_fn_vent": {
     "from": "a9a4d6a6b44e",
@@ -6484,7 +10031,8 @@
      "Cloaca",
      "Vent",
      "Urodeum"
-    ]
+    ],
+    "q": "Single external opening for feces, urine and eggs?"
    },
    "av_fn_ear": {
     "from": "856cbc203db7",
@@ -6493,7 +10041,8 @@
      "Syrinx",
      "Ear",
      "Auricular feather"
-    ]
+    ],
+    "q": "Organ of hearing and balance?"
    },
    "av_fn_trachea": {
     "from": "3111c34e0914",
@@ -6503,7 +10052,7 @@
      "Trachea",
      "Glottis"
     ],
-    "q": "Which structure has this main function: “Conducts air to and from the lungs and air sacs; sound is produced at the syrinx at its bifurcation.”?"
+    "q": "Tube conducting air between larynx and syrinx?"
    },
    "av_fn_rib": {
     "from": "20d46e225046",
@@ -6512,7 +10061,8 @@
      "Sternum",
      "Thoracic vertebra",
      "Clavicle"
-    ]
+    ],
+    "q": "Bone of the lateral thoracic wall?"
    },
    "av_fn_liver": {
     "from": "1b3aa205ed58",
@@ -6521,7 +10071,8 @@
      "Gallbladder",
      "Liver",
      "Spleen"
-    ]
+    ],
+    "q": "Large organ that makes bile and detoxifies?"
    },
    "av_fn_testis": {
     "from": "0927f5c5aa7a",
@@ -6530,7 +10081,8 @@
      "Testis",
      "Ductus deferens",
      "Seminal glomus"
-    ]
+    ],
+    "q": "Male gonad producing sperm and testosterone?"
    },
    "av_fn_kidney": {
     "from": "c9022ce7b3d9",
@@ -6539,7 +10091,8 @@
      "Adrenal gland",
      "Ureter",
      "Testis"
-    ]
+    ],
+    "q": "Organ that excretes uric acid?"
    },
    "av_fn_duodenum": {
     "from": "fc48d7be108b",
@@ -6548,7 +10101,8 @@
      "Jejunum",
      "Ileum",
      "Proventriculus"
-    ]
+    ],
+    "q": "Intestinal loop that receives bile and pancreatic juice?"
    },
    "av_fn_ureter": {
     "from": "0a5b0f30fb94",
@@ -6557,7 +10111,8 @@
      "Renal vein",
      "Ureter",
      "Oviduct"
-    ]
+    ],
+    "q": "Tube carrying urine to the cloaca?"
    },
    "av_fn_ductus-deferens": {
     "from": "bf236732ad7e",
@@ -6566,7 +10121,8 @@
      "Ureter",
      "Testis",
      "Ductus deferens"
-    ]
+    ],
+    "q": "Convoluted duct carrying sperm to the cloaca?"
    },
    "av_fn_jugular-vein": {
     "from": "7f9a6ed37f97",
@@ -6575,7 +10131,8 @@
      "Brachial vein",
      "Occipital venous sinus",
      "Jugular vein"
-    ]
+    ],
+    "q": "Vein draining the head and neck, larger on the right?"
    },
    "av_fn_duodenal-loop": {
     "from": "07a243e93753",
@@ -6584,7 +10141,8 @@
      "Duodenal loop",
      "Ileum",
      "Caecum"
-    ]
+    ],
+    "q": "U-shaped loop holding the pancreas?"
    },
    "av_fn_subclavian-artery": {
     "from": "35d34ecbe220",
@@ -6593,7 +10151,8 @@
      "Coeliac artery",
      "Vertebral artery",
      "Subclavian artery"
-    ]
+    ],
+    "q": "Main artery to the wing and pectoral region?"
    },
    "av_fn_pectoral-artery": {
     "from": "41ce6dd087c1",
@@ -6602,7 +10161,8 @@
      "Pectoral artery",
      "Pectoral vein",
      "Coeliac artery"
-    ]
+    ],
+    "q": "Artery supplying the flight muscles?"
    },
    "av_fn_supraduodenal-loop": {
     "from": "84e7e1a647e9",
@@ -6611,7 +10171,8 @@
      "Duodenal loop",
      "Meckel's diverticulum",
      "Caecum"
-    ]
+    ],
+    "q": "Terminal ileal loop lying above the duodenum?"
    },
    "av_fn_thymus": {
     "from": "74f240f65a2e",
@@ -6620,7 +10181,8 @@
      "Spleen",
      "Thyroid gland",
      "Thymus"
-    ]
+    ],
+    "q": "Organ where T cells mature?"
    },
    "av_fn_double-layered-fat-laden-fold-of-peritoneum": {
     "from": "f66205860e44",
@@ -6629,7 +10191,8 @@
      "Double-layered fat-laden fold of peritoneum",
      "Pleuroperitoneal cavity",
      "Air sac"
-    ]
+    ],
+    "q": "Fat-filled peritoneal fold storing abdominal fat?"
    },
    "av_fn_lobe-of-liver": {
     "from": "bbf5ae860725",
@@ -6638,7 +10201,8 @@
      "Spleen",
      "Lobes of liver",
      "Gallbladder"
-    ]
+    ],
+    "q": "Lobed organ making plasma proteins and bile?"
    },
    "av_fn_isthmus": {
     "from": "37c25483adfc",
@@ -6647,7 +10211,8 @@
      "Isthmus",
      "Uterus",
      "Infundibulum"
-    ]
+    ],
+    "q": "Oviduct part adding the shell membranes?"
    },
    "av_fn_pyloric-part-of-stomach": {
     "from": "d7953a0b845b",
@@ -6656,7 +10221,8 @@
      "Proventriculus",
      "Pyloric part of stomach",
      "Crop"
-    ]
+    ],
+    "q": "Short passage from gizzard to duodenum?"
    },
    "av_fn_stomach": {
     "from": "2a5473dfed3e",
@@ -6665,7 +10231,8 @@
      "Small intestine",
      "Caecum",
      "Stomach"
-    ]
+    ],
+    "q": "Two-part organ: glandular plus muscular?"
    },
    "av_fn_koilin": {
     "from": "5950abaf32fa",
@@ -6674,7 +10241,8 @@
      "Koilin",
      "Crop",
      "Thin muscle of ventriculus"
-    ]
+    ],
+    "q": "Hard cuticle lining the gizzard?"
    },
    "av_fn_body-of-ventriculus": {
     "from": "c02433d2cffd",
@@ -6683,7 +10251,8 @@
      "Crop",
      "Pyloric part of stomach",
      "Body of ventriculus"
-    ]
+    ],
+    "q": "Thick-walled main part of the gizzard?"
    },
    "av_fn_thick-muscle-of-ventriculus": {
     "from": "0380759ac9c7",
@@ -6692,7 +10261,8 @@
      "Koilin",
      "Proventriculus",
      "Thick muscle of ventriculus"
-    ]
+    ],
+    "q": "Main grinding muscle of the gizzard?"
    },
    "av_fn_cranial-blind-sac-of-ventriculus": {
     "from": "70ce1a9d53a3",
@@ -6701,7 +10271,8 @@
      "Proventriculus",
      "Cranial blind sac of ventriculus",
      "Crop"
-    ]
+    ],
+    "q": "Cranial pouch of the gizzard?"
    },
    "av_fn_caudal-blind-sac-of-ventriculus": {
     "from": "f5b61b307b64",
@@ -6710,7 +10281,8 @@
      "Pyloric part of stomach",
      "Crop",
      "Caudal blind sac of ventriculus"
-    ]
+    ],
+    "q": "Caudal pouch of the gizzard?"
    },
    "av_fn_thin-muscle-of-ventriculus": {
     "from": "92ace76816e5",
@@ -6719,7 +10291,8 @@
      "Thin muscle of ventriculus",
      "Koilin",
      "Pyloric part of stomach"
-    ]
+    ],
+    "q": "Gizzard muscle moving food between the blind sacs?"
    },
    "av_fn_pyloric-entrance": {
     "from": "051a5465779c",
@@ -6728,7 +10301,8 @@
      "Pyloric entrance",
      "Proventriculus",
      "Ileocecal junction"
-    ]
+    ],
+    "q": "Exit of the gizzard into the duodenum?"
    },
    "av_fn_caudal-vena-cava": {
     "from": "5eea9c53de50",
@@ -6737,7 +10311,8 @@
      "Hepatic portal vein",
      "Aorta",
      "Caudal vena cava"
-    ]
+    ],
+    "q": "Large vein returning blood from the caudal body?"
    },
    "av_fn_gallbladder": {
     "from": "d2b3c1e8fda1",
@@ -6746,7 +10321,8 @@
      "Bile duct",
      "Pancreas",
      "Spleen"
-    ]
+    ],
+    "q": "Sac storing bile?"
    },
    "av_fn_lateral-part-of-left-lobe-of-liver": {
     "from": "127fe12a710c",
@@ -6755,7 +10331,8 @@
      "Spleen",
      "Gallbladder",
      "Lateral part of left lobe of liver"
-    ]
+    ],
+    "q": "Lateral division of the left hepatic lobe?"
    },
    "av_fn_medial-part-of-left-lobe-of-liver": {
     "from": "45be40d43813",
@@ -6764,7 +10341,8 @@
      "Medial part of left lobe of liver",
      "Spleen",
      "Gallbladder"
-    ]
+    ],
+    "q": "Medial division of the left hepatic lobe?"
    },
    "av_fn_pancreatic-duct": {
     "from": "d360bf7bf488",
@@ -6773,7 +10351,8 @@
      "Pancreatic duct",
      "Ureter",
      "Thoracic duct"
-    ]
+    ],
+    "q": "Duct carrying pancreatic juice to the duodenum?"
    },
    "av_fn_jejunum": {
     "from": "3b0868be32c0",
@@ -6782,7 +10361,8 @@
      "Ileum",
      "Duodenum",
      "Caecum"
-    ]
+    ],
+    "q": "Main absorptive part of the small intestine?"
    },
    "av_fn_ileum": {
     "from": "e88968fcf6d9",
@@ -6791,7 +10371,8 @@
      "Duodenum",
      "Caecum",
      "Ileum"
-    ]
+    ],
+    "q": "Last part of the small intestine?"
    },
    "av_fn_large-intestine": {
     "from": "b1ca1cff4607",
@@ -6800,7 +10381,8 @@
      "Small intestine",
      "Crop",
      "Proventriculus"
-    ]
+    ],
+    "q": "Gut segment made of the caeca and colorectum?"
    },
    "av_fn_neck-of-caecum": {
     "from": "07be1f72769f",
@@ -6809,7 +10391,8 @@
      "Neck of caecum",
      "Apex of caecum",
      "Meckel's diverticulum"
-    ]
+    ],
+    "q": "Narrow start of the caecum near the ileum?"
    },
    "av_fn_body-of-caecum": {
     "from": "a560fea6a777",
@@ -6818,7 +10401,8 @@
      "Neck of caecum",
      "Apex of caecum",
      "Colon"
-    ]
+    ],
+    "q": "Main fermenting part of the caecum?"
    },
    "av_fn_apex-of-caecum": {
     "from": "0bb1d21f1902",
@@ -6827,7 +10411,8 @@
      "Body of caecum",
      "Meckel's diverticulum",
      "Apex of caecum"
-    ]
+    ],
+    "q": "Blind tip of the caecum?"
    },
    "av_fn_rectum": {
     "from": "8810bbb631f3",
@@ -6836,7 +10421,8 @@
      "Rectum",
      "Coprodeum",
      "Jejunum"
-    ]
+    ],
+    "q": "End of the large intestine before the cloaca?"
    },
    "av_fn_lymphoid-tissue": {
     "from": "d3d38993542f",
@@ -6845,7 +10431,8 @@
      "Cloacal bursa",
      "Thymus",
      "Spleen"
-    ]
+    ],
+    "q": "Gut immune tissue inducing IgA?"
    },
    "av_fn_dorsal-proctodeal-gland": {
     "from": "87773da847b1",
@@ -6854,7 +10441,8 @@
      "Cloacal bursa",
      "Dorsal proctodeal gland",
      "Harderian gland"
-    ]
+    ],
+    "q": "Mucous gland in the proctodeum?"
    },
    "av_fn_ureteric-orifice": {
     "from": "9de243cd1255",
@@ -6863,7 +10451,8 @@
      "Ureteric orifice",
      "Vaginal opening",
      "Vent"
-    ]
+    ],
+    "q": "Opening of the ureter into the urodeum?"
    },
    "av_fn_circular-muscle": {
     "from": "519daa7ac989",
@@ -6872,7 +10461,8 @@
      "Thin muscle of ventriculus",
      "Coprourodeal fold",
      "Circular muscle"
-    ]
+    ],
+    "q": "Cloacal muscle layer that narrows the lumen?"
    },
    "av_fn_longitudinal-muscle": {
     "from": "97c91bf6242f",
@@ -6881,7 +10471,8 @@
      "Thick muscle of ventriculus",
      "Uroproctodeal fold",
      "Thin muscle of ventriculus"
-    ]
+    ],
+    "q": "Cloacal muscle layer that shortens the cloaca?"
    },
    "av_fn_coprourodeal-fold": {
     "from": "bdb8bb2364b6",
@@ -6890,7 +10481,8 @@
      "Coprourodeal fold",
      "Pyloric entrance",
      "Vent"
-    ]
+    ],
+    "q": "Fold between the first two cloacal chambers?"
    },
    "av_fn_furrowed-dorsal-part": {
     "from": "33e3104bae12",
@@ -6899,7 +10491,8 @@
      "Furrowed dorsal part",
      "Coprourodeal fold",
      "Urodeum"
-    ]
+    ],
+    "q": "Folded dorsal proctodeum where the bursa opens?"
    },
    "av_fn_uroproctodeal-fold": {
     "from": "0ce0a226c8f0",
@@ -6908,7 +10501,8 @@
      "Vent",
      "Uroproctodeal fold",
      "Furrowed dorsal part"
-    ]
+    ],
+    "q": "Fold between urodeum and proctodeum?"
    },
    "av_fn_oviduct-bursa": {
     "from": "b019cfbb5317",
@@ -6917,7 +10511,8 @@
      "Coprourodeal fold",
      "Oviduct bursa",
      "Cloacal bursa"
-    ]
+    ],
+    "q": "Opening of the left oviduct into the urodeum?"
    },
    "av_fn_air-sac": {
     "from": "027bfc8621a6",
@@ -6926,7 +10521,8 @@
      "Air sac",
      "Pneumatic bone",
      "Trachea"
-    ]
+    ],
+    "q": "Bellows that move air through the lungs?"
    },
    "av_fn_syrinx": {
     "from": "8e1b8cec54ba",
@@ -6935,7 +10531,8 @@
      "Syrinx",
      "Trachea",
      "Glottis"
-    ]
+    ],
+    "q": "Vocal organ at the tracheal bifurcation?"
    },
    "av_fn_cervical-air-sac": {
     "from": "27c7a5bfd3b1",
@@ -6954,7 +10551,8 @@
      "Pneumatic bone",
      "Medullary bone",
      "Lung"
-    ]
+    ],
+    "q": "Bone hollowed by respiratory diverticula?"
    },
    "av_fn_cranial-thoracic-air-sac": {
     "from": "7fc1083c4cd8",
@@ -6963,7 +10561,8 @@
      "Cranial thoracic air sac",
      "Abdominal air sac",
      "Lung"
-    ]
+    ],
+    "q": "Paired anterior sac lateral to the heart?"
    },
    "av_fn_caudal-thoracic-air-sac": {
     "from": "0322029da6bd",
@@ -6972,7 +10571,8 @@
      "Cervical air sac",
      "Caudal thoracic air sac",
      "Interclavicular air sac"
-    ]
+    ],
+    "q": "Paired posterior sac in the caudal thorax?"
    },
    "av_fn_abdominal-air-sac": {
     "from": "49ed6447f63b",
@@ -6981,7 +10581,8 @@
      "Abdominal air sac",
      "Cervical air sac",
      "Interclavicular air sac"
-    ]
+    ],
+    "q": "Largest posterior sac among the intestines?"
    },
    "av_fn_anterior-air-sac": {
     "from": "ee2918cdf354",
@@ -6990,7 +10591,8 @@
      "Lung",
      "Anterior air sac",
      "Pneumatic bone"
-    ]
+    ],
+    "q": "Air sac group holding already-used air on inspiration?"
    },
    "av_fn_posterior-air-sac": {
     "from": "6aafe559d03a",
@@ -6999,7 +10601,8 @@
      "Lung",
      "Pneumatic bone",
      "Posterior air sac"
-    ]
+    ],
+    "q": "Air sac group storing fresh inspired air?"
    },
    "av_fn_interclavicular-air-sac": {
     "from": "b9a44f956b9f",
@@ -7018,7 +10621,8 @@
      "Vertebral diverticulum",
      "Acetabular diverticulum",
      "Intrathoracic diverticulum"
-    ]
+    ],
+    "q": "Abdominal air sac extension around the hip joint?"
    },
    "av_fn_perirenal-diverticulum": {
     "from": "c3098094bf53",
@@ -7027,7 +10631,8 @@
      "Perirenal diverticulum",
      "Vertebral diverticulum",
      "Intrathoracic diverticulum"
-    ]
+    ],
+    "q": "Abdominal air sac extension around the kidney?"
    },
    "av_fn_vertebral-diverticulum": {
     "from": "e959da929d15",
@@ -7036,7 +10641,8 @@
      "Vertebral diverticulum",
      "Perirenal diverticulum",
      "Intrathoracic diverticulum"
-    ]
+    ],
+    "q": "Cervical air sac extension into the vertebrae?"
    },
    "av_fn_intrathoracic-diverticulum": {
     "from": "fdef0d5bfae4",
@@ -7055,7 +10661,8 @@
      "Thoracic vertebra",
      "Cervical vertebra",
      "Sternum"
-    ]
+    ],
+    "q": "Bones of the thoracic spine bearing ribs?"
    },
    "av_fn_rib-cage": {
     "from": "04fedef9572b",
@@ -7064,7 +10671,8 @@
      "Pelvis",
      "Synsacrum",
      "Pectoral girdle"
-    ]
+    ],
+    "q": "Bony thoracic framework pumping air with the sternum?"
    },
    "av_fn_diaphragm": {
     "from": "29ee1e7dba97",
@@ -7073,7 +10681,8 @@
      "Oblique septum",
      "Diaphragm",
      "Pleura"
-    ]
+    ],
+    "q": "Muscular partition birds do NOT have?"
    },
    "av_fn_pelvic-part-of-ureter": {
     "from": "3a9d9722b08d",
@@ -7082,7 +10691,8 @@
      "Oviduct",
      "Caudal renal vein",
      "Pelvic part of ureter"
-    ]
+    ],
+    "q": "Caudal stretch of the ureter to the urodeum?"
    },
    "av_fn_pleuroperitoneal-cavity": {
     "from": "cca107454e1b",
@@ -7091,7 +10701,8 @@
      "Pleural cavity",
      "Pleuroperitoneal cavity",
      "Pericardial cavity"
-    ]
+    ],
+    "q": "Combined body cavity of birds?"
    },
    "av_fn_adrenal-gland": {
     "from": "c25cf8fa8b00",
@@ -7100,7 +10711,8 @@
      "Parathyroid gland",
      "Kidney",
      "Adrenal gland"
-    ]
+    ],
+    "q": "Endocrine gland making corticosterone and adrenaline?"
    },
    "av_fn_epididymis": {
     "from": "494e7ca65b78",
@@ -7109,7 +10721,8 @@
      "Ureter",
      "Copulatory apparatus",
      "Epididymis"
-    ]
+    ],
+    "q": "Short duct between testis and ductus deferens?"
    },
    "av_fn_copulatory-apparatus": {
     "from": "508872e22fd7",
@@ -7118,7 +10731,8 @@
      "Vent",
      "Copulatory apparatus",
      "Epididymis"
-    ]
+    ],
+    "q": "Male organ transferring semen to the female cloaca?"
    },
    "av_fn_seminal-glomus": {
     "from": "1fcf171f8fa4",
@@ -7127,7 +10741,8 @@
      "Epididymis",
      "Testis",
      "Copulatory apparatus"
-    ]
+    ],
+    "q": "Coiled end of the ductus deferens storing sperm?"
    },
    "av_fn_secondary-sex-gland": {
     "from": "3113673cbcde",
@@ -7137,7 +10752,7 @@
      "Copulatory apparatus",
      "Secondary sex gland"
     ],
-    "q": "Which structure has this main function: “Birds lack these glands; semen comes mainly from the testis and ductus deferens epithelium, with no additional glandular secretion.”?"
+    "q": "Glands that birds do NOT have?"
    },
    "av_fn_spleen": {
     "from": "c8adadebfd25",
@@ -7146,7 +10761,8 @@
      "Thymus",
      "Cloacal bursa",
      "Lymph node"
-    ]
+    ],
+    "q": "Main secondary lymphoid organ of birds?"
    },
    "av_fn_cranial-division-of-kidney": {
     "from": "c148d358e212",
@@ -7185,7 +10801,8 @@
      "Oviduct",
      "Infundibulum",
      "Ovary"
-    ]
+    ],
+    "q": "Female gonad, usually only on the left?"
    },
    "av_fn_mature-ovum": {
     "from": "c6d0e529d3ab",
@@ -7194,7 +10811,8 @@
      "Mature ovum",
      "Post-ovulatory follicle",
      "Stigma"
-    ]
+    ],
+    "q": "Ovulated yolk with the germinal disc?"
    },
    "av_fn_ostium": {
     "from": "6ec6bba89a51",
@@ -7203,7 +10821,8 @@
      "Ostium",
      "Magnum",
      "Isthmus"
-    ]
+    ],
+    "q": "Funnel opening of the oviduct catching the yolk?"
    },
    "av_fn_infundibulum": {
     "from": "743e5e741bb3",
@@ -7212,7 +10831,8 @@
      "Isthmus",
      "Uterus",
      "Vagina"
-    ]
+    ],
+    "q": "Oviduct part where fertilization occurs?"
    },
    "av_fn_magnum": {
     "from": "90e679f698ab",
@@ -7221,7 +10841,8 @@
      "Uterus",
      "Vagina",
      "Magnum"
-    ]
+    ],
+    "q": "Oviduct part adding albumen?"
    },
    "av_fn_uterus": {
     "from": "9454e69abc10",
@@ -7230,7 +10851,8 @@
      "Magnum",
      "Vagina",
      "Uterus"
-    ]
+    ],
+    "q": "Oviduct part forming the eggshell?"
    },
    "av_fn_vagina": {
     "from": "9ee0080e5601",
@@ -7239,7 +10861,8 @@
      "Isthmus",
      "Magnum",
      "Urodeum"
-    ]
+    ],
+    "q": "Oviduct part passing the egg to the cloaca?"
    },
    "av_fn_oviduct": {
     "from": "42fc5881d660",
@@ -7248,7 +10871,8 @@
      "Ureter",
      "Ductus deferens",
      "Oviduct"
-    ]
+    ],
+    "q": "Tube that forms the egg?"
    },
    "av_fn_stigma": {
     "from": "25e0ab354e1c",
@@ -7257,7 +10881,8 @@
      "Follicle stalk",
      "Ostium",
      "Post-ovulatory follicle"
-    ]
+    ],
+    "q": "Pale band where the follicle ruptures?"
    },
    "av_fn_follicle": {
     "from": "cc539f8f030a",
@@ -7266,7 +10891,8 @@
      "Stigma",
      "Follicle",
      "Infundibulum"
-    ]
+    ],
+    "q": "Stalked sac holding a yolk on the ovary?"
    },
    "av_fn_post-ovulatory-follicle": {
     "from": "a11d4786b310",
@@ -7275,7 +10901,8 @@
      "Stigma",
      "Corpus luteum",
      "Mature ovum"
-    ]
+    ],
+    "q": "Empty follicle sac left after ovulation?"
    },
    "av_fn_sperm-storage-tubule": {
     "from": "a05ed25f1bca",
@@ -7284,7 +10911,8 @@
      "Seminal glomus",
      "Magnum",
      "Epididymis"
-    ]
+    ],
+    "q": "Tiny gland storing sperm for weeks?"
    },
    "av_fn_utero-vaginal-junction": {
     "from": "7ed1d7d7c686",
@@ -7293,7 +10921,8 @@
      "UVJ",
      "Magnum",
      "Infundibulum"
-    ]
+    ],
+    "q": "Oviduct region containing most sperm storage tubules?"
    },
    "av_fn_atrium": {
     "from": "ce042b6bd9c7",
@@ -7302,7 +10931,8 @@
      "Pulmonary vein",
      "Left atrium",
      "Right ventricle"
-    ]
+    ],
+    "q": "Chamber receiving blood from the pulmonary veins?"
    },
    "av_fn_ascending-aorta": {
     "from": "534e53a42dca",
@@ -7311,7 +10941,8 @@
      "Ascending aorta",
      "Descending aorta",
      "Brachiocephalic trunk"
-    ]
+    ],
+    "q": "Vessel leaving the left ventricle?"
    },
    "av_fn_aorta": {
     "from": "7326c8ee5fbd",
@@ -7320,7 +10951,8 @@
      "Aorta",
      "Anterior vena cava",
      "Brachiocephalic trunk"
-    ]
+    ],
+    "q": "Main systemic artery (right arch in birds)?"
    },
    "av_fn_ventricle": {
     "from": "a2c79f130094",
@@ -7329,7 +10961,8 @@
      "Right ventricle",
      "Left atrium",
      "Aorta"
-    ]
+    ],
+    "q": "Heart chamber with the thickest wall, pumping systemic blood?"
    },
    "av_fn_common-carotid-artery": {
     "from": "8a283e8e82e8",
@@ -7338,7 +10971,8 @@
      "Vertebral artery",
      "Subclavian artery",
      "Jugular vein"
-    ]
+    ],
+    "q": "Artery to the head and neck?"
    },
    "av_fn_brachial-artery": {
     "from": "a9e364ba20d1",
@@ -7347,7 +10981,8 @@
      "Brachial artery",
      "Brachial vein",
      "Common carotid artery"
-    ]
+    ],
+    "q": "Main artery of the wing?"
    },
    "av_fn_systemic-arch": {
     "from": "e66acb0cfa9d",
@@ -7356,7 +10991,8 @@
      "Pulmonary trunk",
      "Brachiocephalic trunk",
      "Anterior vena cava"
-    ]
+    ],
+    "q": "Right aortic arch of birds?"
    },
    "av_fn_descending-aorta": {
     "from": "c6fae9c22d32",
@@ -7365,7 +11001,8 @@
      "Caudal vena cava",
      "Pulmonary artery",
      "Descending aorta"
-    ]
+    ],
+    "q": "Main trunk of the aorta running caudally?"
    },
    "av_fn_coeliac-artery": {
     "from": "1075656579ca",
@@ -7374,7 +11011,8 @@
      "Caudal mesenteric artery",
      "Renal artery",
      "Coeliac artery"
-    ]
+    ],
+    "q": "First aortic branch to stomach, liver and spleen?"
    },
    "av_fn_cranial-mesenteric-artery": {
     "from": "6edff85a4e6d",
@@ -7383,7 +11021,8 @@
      "Caudal mesenteric artery",
      "Cranial mesenteric artery",
      "Hepatic portal vein"
-    ]
+    ],
+    "q": "Artery supplying most of the small intestine?"
    },
    "av_fn_cranial-renal-artery": {
     "from": "df712d61b29a",
@@ -7392,7 +11031,8 @@
      "Cranial renal artery",
      "Caudal renal artery",
      "Renal portal vein"
-    ]
+    ],
+    "q": "Artery to the cranial kidney division, from the aorta?"
    },
    "av_fn_middle-renal-artery": {
     "from": "d398ce7b97a9",
@@ -7401,7 +11041,8 @@
      "Caudal renal artery",
      "Middle renal artery",
      "Renal vein"
-    ]
+    ],
+    "q": "Artery to the middle kidney division?"
    },
    "av_fn_pulmonary-artery": {
     "from": "7e05e87021e4",
@@ -7410,7 +11051,8 @@
      "Aorta",
      "Pulmonary artery",
      "Anterior vena cava"
-    ]
+    ],
+    "q": "Vessel carrying blood from the right ventricle to the lungs?"
    },
    "av_fn_caudal-renal-artery": {
     "from": "bdd441b9d210",
@@ -7419,7 +11061,8 @@
      "Caudal renal artery",
      "Middle renal artery",
      "Caudal renal vein"
-    ]
+    ],
+    "q": "Artery to the caudal kidney division?"
    },
    "av_fn_femoral-artery": {
     "from": "6c85b0c76506",
@@ -7428,7 +11071,8 @@
      "Femoral artery",
      "Femoral vein",
      "Caudal artery"
-    ]
+    ],
+    "q": "Artery to the craniomedial thigh?"
    },
    "av_fn_iliac-artery": {
     "from": "4e57f30bf2ae",
@@ -7437,7 +11081,8 @@
      "Internal iliac vein",
      "Caudal mesenteric artery",
      "Renal artery"
-    ]
+    ],
+    "q": "Artery whose femoral branch supplies the thigh?"
    },
    "av_fn_caudal-mesenteric-artery": {
     "from": "66fcf1446e2b",
@@ -7446,7 +11091,8 @@
      "Caudal mesenteric artery",
      "Coeliac artery",
      "Caudal artery"
-    ]
+    ],
+    "q": "Artery to the rectum and cloaca?"
    },
    "av_fn_caudal-artery": {
     "from": "5f782221cd16",
@@ -7455,7 +11101,8 @@
      "Caudal artery",
      "Ischiadic artery",
      "Coccygeomesenteric vein"
-    ]
+    ],
+    "q": "Artery supplying the tail?"
    },
    "av_fn_carotid-artery": {
     "from": "b0de87dc21a3",
@@ -7464,7 +11111,8 @@
      "Vertebral artery",
      "Carotid artery",
      "Subclavian artery"
-    ]
+    ],
+    "q": "Artery carrying blood to the brain and eyes?"
    },
    "av_fn_renal-artery": {
     "from": "8e2f5596044e",
@@ -7473,7 +11121,8 @@
      "Renal portal vein",
      "Renal artery",
      "Ureter"
-    ]
+    ],
+    "q": "Artery supplying the kidney?"
    },
    "av_fn_jugular-anastomosis": {
     "from": "08f330ef9d5d",
@@ -7482,7 +11131,8 @@
      "Jugular vein",
      "Occipital venous sinus",
      "Anterior vena cava"
-    ]
+    ],
+    "q": "Cross link keeping jugular flow when the head turns?"
    },
    "av_fn_brachial-vein": {
     "from": "2061a8ddfab2",
@@ -7491,7 +11141,8 @@
      "Brachial artery",
      "Pectoral vein",
      "Jugular vein"
-    ]
+    ],
+    "q": "Vein of the wing used for blood sampling?"
    },
    "av_fn_pectoral-vein": {
     "from": "bc1475b84061",
@@ -7500,7 +11151,8 @@
      "Pectoral artery",
      "Pectoral vein",
      "Jugular vein"
-    ]
+    ],
+    "q": "Vein draining the flight muscles?"
    },
    "av_fn_hepatic-vein": {
     "from": "226dad05d401",
@@ -7509,7 +11161,8 @@
      "Renal vein",
      "Hepatic vein",
      "Coccygeomesenteric vein"
-    ]
+    ],
+    "q": "Vein from liver to caudal vena cava?"
    },
    "av_fn_hepatic-portal-vein": {
     "from": "be328ce895f1",
@@ -7518,7 +11171,8 @@
      "Hepatic portal vein",
      "Renal portal vein",
      "Caudal vena cava"
-    ]
+    ],
+    "q": "Vein carrying gut blood to the liver?"
    },
    "av_fn_anterior-vena-cava": {
     "from": "ca50de4d275e",
@@ -7527,7 +11181,8 @@
      "Caudal vena cava",
      "Jugular vein",
      "Pulmonary vein"
-    ]
+    ],
+    "q": "Paired vein draining head, neck and wings?"
    },
    "av_fn_coccygeomesenteric-vein": {
     "from": "2911bd071935",
@@ -7536,7 +11191,8 @@
      "Internal iliac vein",
      "Renal portal vein",
      "Coccygeomesenteric vein"
-    ]
+    ],
+    "q": "Vein linking the renal portal and hepatic portal systems?"
    },
    "av_fn_external-iliac-vein": {
     "from": "1377e4fdaff0",
@@ -7545,7 +11201,8 @@
      "Caudal renal vein",
      "External iliac vein",
      "Renal portal vein"
-    ]
+    ],
+    "q": "Vein draining the leg into the common iliac vein?"
    },
    "av_fn_sciatic-vein": {
     "from": "3cb72fb98001",
@@ -7554,7 +11211,8 @@
      "Medial metatarsal vein",
      "Internal iliac vein",
      "Sciatic vein"
-    ]
+    ],
+    "q": "Vein draining hip and thigh into the renal portal system?"
    },
    "av_fn_caudal-renal-vein": {
     "from": "c38d00140263",
@@ -7563,7 +11221,8 @@
      "Caudal renal vein",
      "Caudal renal artery",
      "Internal iliac vein"
-    ]
+    ],
+    "q": "Vein draining the caudal kidney to the caudal vena cava?"
    },
    "av_fn_internal-iliac-vein": {
     "from": "84806415f149",
@@ -7572,7 +11231,8 @@
      "Caudal renal vein",
      "Internal iliac vein",
      "Femoral vein"
-    ]
+    ],
+    "q": "Vein draining pelvis and cloaca?"
    },
    "av_fn_renal-vein": {
     "from": "67c5076be9f1",
@@ -7581,7 +11241,8 @@
      "Renal artery",
      "Ureter",
      "Renal vein"
-    ]
+    ],
+    "q": "Vein draining the kidney to the caudal vena cava?"
    },
    "av_fn_caudal-renal-portal-vein": {
     "from": "717b1b686f4f",
@@ -7590,7 +11251,8 @@
      "Caudal renal vein",
      "Caudal renal portal vein",
      "Caudal renal artery"
-    ]
+    ],
+    "q": "Portal vein carrying leg and tail blood to the caudal kidney?"
    },
    "av_fn_cranial-renal-portal-vein": {
     "from": "10739511493c",
@@ -7599,7 +11261,8 @@
      "Cranial renal portal vein",
      "Cranial renal artery",
      "Hepatic portal vein"
-    ]
+    ],
+    "q": "Portal vein carrying leg blood to the cranial kidney?"
    },
    "av_fn_femoral-vein": {
     "from": "f232bdc95ba0",
@@ -7608,7 +11271,8 @@
      "Femoral vein",
      "Sciatic vein",
      "Medial metatarsal vein"
-    ]
+    ],
+    "q": "Deep vein of the thigh?"
    },
    "av_fn_renal-portal-vein": {
     "from": "685fed76e90d",
@@ -7617,7 +11281,8 @@
      "Hepatic portal vein",
      "Renal vein",
      "Renal artery"
-    ]
+    ],
+    "q": "Bird-specific system routing leg blood through the kidney?"
    },
    "av_fn_medial-metatarsal-vein": {
     "from": "12a6a60dced2",
@@ -7626,7 +11291,8 @@
      "Brachial vein",
      "Sciatic vein",
      "Medial metatarsal vein"
-    ]
+    ],
+    "q": "Vein on the medial shank used for blood sampling?"
    },
    "av_fn_occipital-venous-sinus": {
     "from": "22df050c3958",
@@ -7635,7 +11301,8 @@
      "Jugular anastomosis",
      "Anterior vena cava",
      "Occipital venous sinus"
-    ]
+    ],
+    "q": "Venous sinus at the back of the skull?"
    },
    "av_fn_disseminated-lymphoid-tissue": {
     "from": "95ffd5bdf88a",
@@ -7644,7 +11311,8 @@
      "Bone marrow",
      "Lymph node",
      "Thyroid gland"
-    ]
+    ],
+    "q": "Scattered lymphoid tissue replacing lymph nodes in birds?"
    },
    "av_fn_peripheral-lymphoid-tissue": {
     "from": "dd8557310b5d",
@@ -7653,7 +11321,8 @@
      "Peripheral lymphoid tissue",
      "Cloacal bursa",
      "Bone marrow"
-    ]
+    ],
+    "q": "Where mature lymphocytes meet antigen?"
    },
    "av_fn_lymph-node": {
     "from": "9b91ac6b09c7",
@@ -7662,7 +11331,8 @@
      "Spleen",
      "Thymus",
      "Cloacal bursa"
-    ]
+    ],
+    "q": "Encapsulated organ filtering lymph, missing in chickens?"
    },
    "av_fn_harderian-gland": {
     "from": "e86b5b50d500",
@@ -7671,7 +11341,8 @@
      "Lacrimal gland",
      "Uropygial gland",
      "Nasal salt gland"
-    ]
+    ],
+    "q": "Gland behind the third eyelid with local immunity?"
    },
    "av_fn_cecal-tonsil": {
     "from": "34276acec35d",
@@ -7680,7 +11351,8 @@
      "Spleen",
      "Thymus",
      "Cecal tonsil"
-    ]
+    ],
+    "q": "Lymphoid tissue at the caecal openings?"
    },
    "av_fn_bone-marrow": {
     "from": "60c49408de30",
@@ -7689,7 +11361,8 @@
      "Thymus",
      "Liver",
      "Bone marrow"
-    ]
+    ],
+    "q": "Main blood-forming tissue of adult birds?"
    },
    "av_fn_pinna": {
     "from": "4a8a80fd5813",
@@ -7698,7 +11371,8 @@
      "Tympanic membrane",
      "Columella",
      "Cochlear duct"
-    ]
+    ],
+    "q": "External ear flap birds do NOT have?"
    },
    "av_fn_eyeball": {
     "from": "066a01fd517b",
@@ -7707,7 +11381,8 @@
      "Choroid",
      "Pecten oculi",
      "Cornea"
-    ]
+    ],
+    "q": "Light-sensitive layer turning light into nerve signals?"
    },
    "av_fn_sclera": {
     "from": "84ecdcc621f9",
@@ -7716,7 +11391,8 @@
      "Cornea",
      "Choroid",
      "Retina"
-    ]
+    ],
+    "q": "Tough outer coat of the eye with bony plates?"
    },
    "av_fn_sciatic-nerve": {
     "from": "1e0cda198386",
@@ -7725,7 +11401,8 @@
      "Obturator nerve",
      "Brachial plexus",
      "Sciatic nerve"
-    ]
+    ],
+    "q": "Main mixed nerve of the leg?"
    },
    "av_fn_eyelid": {
     "from": "02c69cd391c6",
@@ -7744,7 +11421,8 @@
      "Harderian gland",
      "Conjunctiva",
      "Scleral ossicle"
-    ]
+    ],
+    "q": "Eyelid that closes mainly during sleep?"
    },
    "av_fn_lower-eyelid": {
     "from": "01fdbf59ec21",
@@ -7753,7 +11431,8 @@
      "Upper eyelid",
      "Conjunctiva",
      "Harderian gland"
-    ]
+    ],
+    "q": "Thinner, more mobile eyelid of birds?"
    },
    "av_fn_nictitating-membrane": {
     "from": "86a8ffac73c0",
@@ -7762,7 +11441,8 @@
      "Upper eyelid",
      "Conjunctiva",
      "Nictitating membrane"
-    ]
+    ],
+    "q": "Third eyelid used for blinking?"
    },
    "av_fn_thyroid-gland": {
     "from": "d271cf3934fb",
@@ -7771,7 +11451,8 @@
      "Parathyroid gland",
      "Ultimobranchial body",
      "Adrenal gland"
-    ]
+    ],
+    "q": "Gland controlling metabolism and molting?"
    },
    "av_fn_parathyroid-gland": {
     "from": "3e24207d0636",
@@ -7780,7 +11461,8 @@
      "Adrenal gland",
      "Carotid body",
      "Parathyroid gland"
-    ]
+    ],
+    "q": "Gland making PTH to raise blood calcium?"
    },
    "av_fn_carotid-body": {
     "from": "dd28c0c8065d",
@@ -7789,7 +11471,8 @@
      "Parathyroid gland",
      "Thyroid gland",
      "Carotid body"
-    ]
+    ],
+    "q": "Chemoreceptor sensing blood O2 and CO2?"
    },
    "av_fn_carotid-body-artery": {
     "from": "855a74a63f0e",
@@ -7798,7 +11481,8 @@
      "Common carotid artery",
      "Vertebral artery",
      "Carotid body artery"
-    ]
+    ],
+    "q": "Small artery supplying the carotid body?"
    },
    "av_fn_ultimobranchial-body": {
     "from": "84a5cfb60216",
@@ -7807,7 +11491,8 @@
      "Parathyroid gland",
      "Thyroid gland",
      "Carotid body"
-    ]
+    ],
+    "q": "Gland making calcitonin?"
    },
    "av_fn_ascending-esophageal-artery": {
     "from": "351200437591",
@@ -7816,7 +11501,8 @@
      "Ascending esophageal artery",
      "Vertebral artery",
      "Jugular vein"
-    ]
+    ],
+    "q": "Artery running up along the cervical esophagus?"
    },
    "av_fn_inferior-thyroid-artery": {
     "from": "751617b23cd7",
@@ -7825,7 +11511,8 @@
      "Vertebral artery",
      "Jugular vein",
      "Inferior thyroid artery"
-    ]
+    ],
+    "q": "Artery to the thyroid gland?"
    },
    "av_fn_esophagotracheobranchial-artery": {
     "from": "05610390a3a5",
@@ -7834,7 +11521,8 @@
      "Common carotid artery",
      "Vertebral artery",
      "Subclavian artery"
-    ]
+    ],
+    "q": "Artery to esophagus, trachea and bronchi?"
    }
   }
  },
@@ -8453,6 +12141,62 @@
     "units": [
      "vulvovaginal-sphincter"
     ]
+   },
+   {
+    "id": "e1",
+    "mod": "repro",
+    "sec": "考古卷 2021",
+    "n": "Q1",
+    "t": "2021 Q1：看圖認陰莖＝公羊（細長的尿道突 filiform urethral process、S 狀彎曲、纖維彈性型陰莖）"
+   },
+   {
+    "id": "e2",
+    "mod": "repro",
+    "sec": "考古卷 2021",
+    "n": "Q4",
+    "t": "2021 Q4：Cremaster muscle 由 internal abdominal oblique 的尾側肌纖維形成（橫紋肌；dartos 是平滑肌）"
+   },
+   {
+    "id": "e3",
+    "mod": "repro",
+    "sec": "考古卷 2021",
+    "n": "Q6",
+    "t": "2021 Q6：把鬆弛陰莖拉回包皮的是 retractor penis muscle（平滑肌；放鬆時 S 狀彎曲伸直）"
+   },
+   {
+    "id": "e4",
+    "mod": "repro",
+    "sec": "考古卷 2021",
+    "n": "Q10",
+    "t": "2021 Q10：看圖認子宮頸＝牛（4–5 個環狀皺襞 annular rings）；豬是交錯突起、馬是縱皺襞"
+   },
+   {
+    "id": "e5",
+    "mod": "repro",
+    "sec": "考古卷 2021",
+    "n": "Q13",
+    "t": "2021 Q13：子宮頸不構成精子屏障的是母馬（縱皺襞，公馬直接射精入子宮）"
+   },
+   {
+    "id": "e6",
+    "mod": "repro",
+    "sec": "考古卷 2021",
+    "n": "SA3",
+    "t": "2021 SA3：Ovulation fossa＝母馬卵巢游離緣的凹陷，皮質在內、髓質在外，只能由此排卵"
+   },
+   {
+    "id": "e7",
+    "mod": "avian",
+    "sec": "考古卷 2021",
+    "n": "SA6",
+    "t": "2021 SA6：Sperm storage tubule（SST）＝母雞子宮陰道接合處的貯精小管，可貯精約 2–3 週，一次交配後持續產受精蛋"
+   },
+   {
+    "id": "e8",
+    "mod": "avian",
+    "sec": "考古卷 2021",
+    "n": "Q19",
+    "t": "2021 Q19：雞沒有淋巴結；腸道（GALT：盲腸扁桃、Peyer's patches）、泄殖腔囊、胸腺、脾臟都有免疫細胞"
    }
   ]
  },
@@ -8460,7 +12204,9 @@
   "q20": [
    "mc11"
   ],
-  "q_sa6": [],
+  "q_sa6": [
+   "e7"
+  ],
   "q_gen_6": [],
   "q_ai_bull_sigmoid_mc": [],
   "q_ai_bull_sigmoid_cloze": [],
@@ -9151,6 +12897,485 @@
   ],
   "q_xp_dog_prost": [
    "mc21"
+  ],
+  "q1": [
+   "e1"
+  ],
+  "q4": [
+   "e2"
+  ],
+  "q6": [
+   "e3"
+  ],
+  "q10": [
+   "e4"
+  ],
+  "q13": [
+   "e5"
+  ],
+  "q_sa3": [
+   "e6"
+  ],
+  "av_2021_sa6": [
+   "e7"
+  ],
+  "av_2021_q19": [
+   "e8"
+  ],
+  "q_x3_cow_quarters": [
+   "mc15",
+   "x3"
+  ],
+  "q_x3_cow_teats_cl": [
+   "mc15",
+   "x3"
+  ],
+  "q_x3_cow_vs_mare": [
+   "mc15",
+   "x3"
+  ],
+  "q_x3_os_groove": [
+   "mc16"
+  ],
+  "q_x3_os_entry": [
+   "mc16"
+  ],
+  "q_x3_os_none": [
+   "mc16"
+  ],
+  "q_x3_apen_src": [
+   "mc17"
+  ],
+  "q_x3_apen_three": [
+   "mc17"
+  ],
+  "q_x3_vperineal": [
+   "mc17"
+  ],
+  "q_x3_urethral_a": [
+   "mc17"
+  ],
+  "q_x3_dartos": [
+   "mc18"
+  ],
+  "q_x3_crem_fn": [
+   "mc18"
+  ],
+  "q_x3_pampin": [
+   "mc18"
+  ],
+  "q_x3_temp_not": [
+   "mc18"
+  ],
+  "q_x3_dog_bu": [
+   "mc21"
+  ],
+  "q_x3_dog_bph": [
+   "mc21"
+  ],
+  "q_x3_only_prost": [
+   "mc21"
+  ],
+  "q_x3_tom_glands": [
+   "x2"
+  ],
+  "q_x3_vg_alias": [
+   "x2",
+   "mc27"
+  ],
+  "q_x3_vg_boar": [
+   "x2"
+  ],
+  "q_x3_route_cl": [
+   "mc23",
+   "m2"
+  ],
+  "q_x3_route_first": [
+   "mc23"
+  ],
+  "q_x3_route_rete": [
+   "mc23"
+  ],
+  "q_x3_route_ok": [
+   "mc23"
+  ],
+  "q_x3_tc_hyrax": [
+   "mc24"
+  ],
+  "q_x3_tc_anteater": [
+   "mc24"
+  ],
+  "q_x3_tc_bat": [
+   "mc24"
+  ],
+  "q_x3_tc_not": [
+   "mc24"
+  ],
+  "q_x3_epid_fn": [
+   "mc25"
+  ],
+  "q_x3_epid_time": [
+   "mc25"
+  ],
+  "q_x3_epid_head": [
+   "mc25"
+  ],
+  "q_x3_tom_cast": [
+   "mc26"
+  ],
+  "q_x3_tom_sp_cl": [
+   "mc26"
+  ],
+  "q_x3_queen_ovul": [
+   "mc26"
+  ],
+  "q_x3_tom_sp_dir": [
+   "mc26"
+  ],
+  "q_x3_vg_pelvic": [
+   "mc27"
+  ],
+  "q_x3_vg_ejac": [
+   "mc27"
+  ],
+  "q_x3_bitch_abd": [
+   "mc28",
+   "x3"
+  ],
+  "q_x3_bitch_caud": [
+   "mc28",
+   "x3"
+  ],
+  "q_x3_car_coty": [
+   "mc29"
+  ],
+  "q_x3_car_type": [
+   "mc29"
+  ],
+  "q_x3_car_n": [
+   "mc29"
+  ],
+  "q_x3_theca": [
+   "mc30"
+  ],
+  "q_x3_gran": [
+   "mc30"
+  ],
+  "q_x3_cl_p4": [
+   "mc30"
+  ],
+  "q_x3_noendo": [
+   "mc30"
+  ],
+  "q_x3_ewe_teats": [
+   "mc31",
+   "x3"
+  ],
+  "q_x3_goat_canal": [
+   "mc31",
+   "x3"
+  ],
+  "q_x3_smallrum": [
+   "mc31",
+   "x3"
+  ],
+  "q_x3_pgf_route": [
+   "mc32"
+  ],
+  "q_x3_pgf_inj": [
+   "mc32"
+  ],
+  "q_x3_pgf_src": [
+   "mc32"
+  ],
+  "q_x3_cl_alb": [
+   "mc32"
+  ],
+  "q_x3_ov_goat": [
+   "mc33"
+  ],
+  "q_x3_ov_cow_cl": [
+   "mc33"
+  ],
+  "q_x3_ov_left": [
+   "mc34"
+  ],
+  "q_x3_ov_hen_cl": [
+   "mc34"
+  ],
+  "q_x3_tube_fert": [
+   "mc35"
+  ],
+  "q_x3_tube_embryo": [
+   "mc35"
+  ],
+  "q_x3_tube_catch": [
+   "mc37"
+  ],
+  "q_x3_tube_ord": [
+   "mc37"
+  ],
+  "q_x3_tube_ost": [
+   "mc37"
+  ],
+  "q_x3_tube_long": [
+   "mc37"
+  ],
+  "q_x3_bicorn": [
+   "m1",
+   "x4"
+  ],
+  "q_x3_duplex_rat": [
+   "m1",
+   "x4"
+  ],
+  "q_x3_simplex_cl": [
+   "m1",
+   "x4"
+  ],
+  "q_x3_mare_body": [
+   "m1",
+   "x4"
+  ],
+  "q_x3_f_first": [
+   "m2"
+  ],
+  "q_x3_f_last": [
+   "m2"
+  ],
+  "q_x3_stal_head": [
+   "m4"
+  ],
+  "q_x3_crypt_def": [
+   "sa4"
+  ],
+  "q_x3_crypt_tx": [
+   "sa4"
+  ],
+  "q_x3_crypt_where": [
+   "sa4"
+  ],
+  "q_e1_proc": [
+   "e1"
+  ],
+  "q_e1_type": [
+   "e1"
+  ],
+  "q_e1_noflex": [
+   "e1",
+   "e3"
+  ],
+  "q_e1_proc_cl": [
+   "e1"
+  ],
+  "q_e2_orig": [
+   "e2"
+  ],
+  "q_e2_type": [
+   "e2"
+  ],
+  "q_e2_vs": [
+   "e2",
+   "mc18"
+  ],
+  "q_e2_fn": [
+   "e2"
+  ],
+  "q_e3_cl": [
+   "e3"
+  ],
+  "q_e3_sig": [
+   "e3"
+  ],
+  "q_e3_type": [
+   "e3"
+  ],
+  "q_e3_ischio": [
+   "e3"
+  ],
+  "q_e4_rings": [
+   "e4"
+  ],
+  "q_e4_sow": [
+   "e4"
+  ],
+  "q_e4_ewe": [
+   "e4"
+  ],
+  "q_e4_ai": [
+   "e4"
+  ],
+  "q_e5_where": [
+   "e5"
+  ],
+  "q_e5_folds": [
+   "e5"
+  ],
+  "q_e5_cl": [
+   "e5"
+  ],
+  "q_e5_vag": [
+   "e5"
+  ],
+  "q_e6_sp": [
+   "e6"
+  ],
+  "q_e6_cl": [
+   "e6"
+  ],
+  "q_e6_why": [
+   "e6"
+  ],
+  "q_e6_where": [
+   "e6"
+  ],
+  "av_x3_pigeon_two": [
+   "x1"
+  ],
+  "av_x3_crop_folds": [
+   "x1"
+  ],
+  "av_x3_crop_both": [
+   "x1"
+  ],
+  "av_x3_crop_store": [
+   "mc1"
+  ],
+  "av_x3_crop_not": [
+   "mc1"
+  ],
+  "av_x3_crop_where": [
+   "mc1"
+  ],
+  "av_x3_heart_v2": [
+   "mc2"
+  ],
+  "av_x3_heart_like": [
+   "mc2"
+  ],
+  "av_x3_heart_mix": [
+   "mc2"
+  ],
+  "av_x3_heart_cl": [
+   "mc2"
+  ],
+  "av_x3_eye_color": [
+   "mc3"
+  ],
+  "av_x3_eye_acuity": [
+   "mc3"
+  ],
+  "av_x3_eye_wrong": [
+   "mc3",
+   "mc14"
+  ],
+  "av_x3_eye_nict": [
+   "mc14"
+  ],
+  "av_x3_blood_not": [
+   "mc4"
+  ],
+  "av_x3_blood_nail": [
+   "mc4"
+  ],
+  "av_x3_blood_occ": [
+   "mc4"
+  ],
+  "av_x3_uro_true": [
+   "mc5"
+  ],
+  "av_x3_uro_alias": [
+   "mc5"
+  ],
+  "av_x3_rect_pairs": [
+   "mc6"
+  ],
+  "av_x3_rect_def": [
+   "mc6"
+  ],
+  "av_x3_gas_sac": [
+   "mc7"
+  ],
+  "av_x3_parab": [
+   "mc7"
+  ],
+  "av_x3_marek_cmp": [
+   "mc8"
+  ],
+  "av_x3_marek_plex": [
+   "mc8"
+  ],
+  "av_x3_marek_look": [
+   "mc8"
+  ],
+  "av_x3_kid_total": [
+   "mc9"
+  ],
+  "av_x3_kid_per": [
+   "mc9"
+  ],
+  "av_x3_kid_names": [
+   "mc9"
+  ],
+  "av_x3_clo_mid": [
+   "mc11"
+  ],
+  "av_x3_clo_first": [
+   "mc11"
+  ],
+  "av_x3_male_testis": [
+   "mc12"
+  ],
+  "av_x3_male_phal": [
+   "mc12"
+  ],
+  "av_x3_male_true": [
+   "mc12"
+  ],
+  "av_x3_up_cl": [
+   "mc13"
+  ],
+  "av_x3_down": [
+   "mc13"
+  ],
+  "av_x3_attach": [
+   "mc13"
+  ],
+  "av_x3_sc_groin": [
+   "sa2"
+  ],
+  "av_x3_im_leg": [
+   "sa2"
+  ],
+  "av_x3_diff_blad": [
+   "sa3"
+  ],
+  "av_x3_diff_gonad": [
+   "sa3"
+  ],
+  "av_e7_where": [
+   "e7"
+  ],
+  "av_e7_time": [
+   "e7"
+  ],
+  "av_e7_cl": [
+   "e7"
+  ],
+  "av_e7_fn": [
+   "e7"
+  ],
+  "av_e8_ln": [
+   "e8"
+  ],
+  "av_e8_galt": [
+   "e8"
+  ],
+  "av_e8_bursa": [
+   "e8"
+  ],
+  "av_e8_duck": [
+   "e8"
   ]
  }
 }
