@@ -1,0 +1,3200 @@
+{
+ "_說明": "考古題風格層（2026-12-02）：AI 題改成考古題式短題幹短選項、依「泰慶生殖家禽-考古整理」補題並標考古構造、補充投影片 Vulvo-Vaginal Sphincter。由 scripts/exam_style.py 套用，格式檢查在 tests/exam_style_test.py。",
+ "repro": {
+  "short": {
+   "q_cloze_bursa": {
+    "from": "4e16bee1e237",
+    "q": "The fat-filled pouch that almost encloses the bitch's ovary is the ______."
+   },
+   "q_lab_acc": {
+    "from": "9ffca3d1f562",
+    "q": "Which male has huge bulbourethral glands but no ampulla?",
+    "opts": [
+     "Bull",
+     "Stallion",
+     "Boar",
+     "Ram"
+    ]
+   },
+   "q_lab_canine": {
+    "from": "ff1647347cd9",
+    "q": "How many teat canals are in each teat of the bitch and queen?",
+    "opts": [
+     "1",
+     "2–3",
+     "5–6",
+     "8–10"
+    ]
+   },
+   "q_gen_1": {
+    "from": "4b9391441d5b",
+    "q": "In closed castration, which layer must be included in the ligature to prevent intestinal prolapse?",
+    "opts": [
+     "Tunica dartos",
+     "Parietal vaginal tunic",
+     "Tunica albuginea",
+     "Internal abdominal oblique"
+    ]
+   },
+   "q_gen_2": {
+    "from": "ce27304ad474",
+    "q": "Which cells produce testosterone when stimulated by LH?",
+    "opts": [
+     "Sertoli cells",
+     "Spermatogonia",
+     "Leydig cells",
+     "Myoid cells"
+    ]
+   },
+   "q_gen_3": {
+    "from": "a74245699d4b",
+    "q": "In whose testis is the mediastinum testis indistinct?",
+    "opts": [
+     "Bull",
+     "Boar",
+     "Stallion",
+     "Ram"
+    ]
+   },
+   "q_gen_4": {
+    "from": "2364d4d3a107",
+    "q": "How does the boar's testis lie?",
+    "opts": [
+     "Tail of epididymis dorsal",
+     "No epididymal head or tail",
+     "Long axis vertical",
+     "Stays in the abdomen"
+    ]
+   },
+   "q_gen_5": {
+    "from": "2149155f3c60",
+    "q": "Where does fertilization take place?",
+    "opts": [
+     "Fimbriae",
+     "Utero-tubal junction",
+     "Ampullary-isthmic junction",
+     "Cervical canal"
+    ]
+   },
+   "q_gen_6": {
+    "from": "88824f9de0f6",
+    "q": "In OHE of the bitch, which ligament is broken to free the ovary?",
+    "opts": [
+     "Round ligament of uterus",
+     "Intercornual ligament",
+     "Suspensory ligament of ovary",
+     "Proper ligament of ovary"
+    ]
+   },
+   "q_gen_7": {
+    "from": "7561b67694eb",
+    "q": "What is the landmark for catheterizing the bitch?",
+    "opts": [
+     "Fornix vaginae",
+     "Urethral tubercle",
+     "Bartholin's gland",
+     "Gartner's duct"
+    ]
+   },
+   "q_gen_8": {
+    "from": "f235852ed88d",
+    "q": "The dark bands on the endometrium of a queen that has given birth are ______.",
+    "opts": [
+     "Caruncles",
+     "Placental scars",
+     "Cervical prominences",
+     "Endometrial rugae"
+    ]
+   },
+   "q_ai_ram_prostate_mc": {
+    "from": "fb1a739f4709",
+    "q": "The ram's prostate has ______.",
+    "opts": [
+     "A well-developed body",
+     "Only a disseminate part",
+     "Two lobes and an isthmus",
+     "A globular body around the urethra"
+    ]
+   },
+   "q_ai_ram_prostate_sa": {
+    "from": "da434ca55390",
+    "q": "Compare the prostate of the ram and the bull. What makes up for the ram's missing prostate body?"
+   },
+   "q_ai_bull_sigmoid_mc": {
+    "from": "90b9d0f9d89a",
+    "q": "How is the bull's penis protruded at mating?",
+    "opts": [
+     "Corpus cavernosum swells greatly",
+     "Ischiocavernosus contracts, retractor penis relaxes",
+     "Bulbospongiosus jet force",
+     "Cremaster pulls the penile root"
+    ]
+   },
+   "q_ai_bull_sigmoid_cloze": {
+    "from": "8f5d994abbc8",
+    "q": "In a cross-section of the bull's penis, the thick tunica albuginea surrounds the ______."
+   },
+   "q_ai_bull_glands_mc": {
+    "from": "0f22d01f6007",
+    "q": "On rectal palpation of the bull, the seminal vesicles are ______.",
+    "opts": [
+     "Caudal to the ampullae and smooth",
+     "Lateral to the ampullae and lobulated",
+     "A single thin-walled midline sac",
+     "Fused with the ampullae"
+    ]
+   },
+   "q_ai_bull_glands_sa": {
+    "from": "3e4f97135a78",
+    "q": "Compare the vesicular gland of the bull and the stallion. How does it affect the semen?"
+   },
+   "q_ai_stallion_glands_mc": {
+    "from": "b11ac3ca68d6",
+    "q": "Which is true of the stallion's accessory sex glands?",
+    "opts": [
+     "Bilobed prostate; uterus masculinus present",
+     "Tubular vesicular glands; prostate has a neck",
+     "Huge bulbourethral glands; no ampulla",
+     "Ampulla fused with vesicular gland"
+    ]
+   },
+   "q_ai_stallion_glands_cloze": {
+    "from": "2b7da03a1a96",
+    "q": "The flared tip of the stallion's erect penis is called the ______."
+   },
+   "q_ai_boar_glands_mc": {
+    "from": "3fe9df195461",
+    "q": "What is the main function of the boar's bulbourethral gel?",
+    "opts": [
+     "Fructose for sperm",
+     "Seals the cervix against backflow",
+     "Neutralizes residual urine",
+     "Stimulates uterine contraction"
+    ]
+   },
+   "q_ai_boar_glands_sa": {
+    "from": "48931112a73a",
+    "q": "Compare the boar's accessory glands with those of the bull, ram and stallion. How does the corkscrew glans help mating?"
+   },
+   "q_ai_boar_divert_mc": {
+    "from": "80eeedcb70dc",
+    "q": "Which is NOT true of the boar's preputial diverticulum?",
+    "opts": [
+     "Its fluid lubricates and releases pheromones",
+     "It collects urine, semen and epithelium",
+     "The stallion has the same structure",
+     "It is emptied before semen collection"
+    ]
+   },
+   "q_ai_boar_divert_cloze": {
+    "from": "582c763da32d",
+    "q": "The bilobed blind sac in the dorsal wall of the boar's prepuce is the ______."
+   },
+   "q_ai_dog_tie_mc": {
+    "from": "6c9cc5250f00",
+    "q": "What maintains the dog's copulatory tie?",
+    "opts": [
+     "More arterial flow to the bulbus glandis",
+     "Blocked venous return from the bulbus glandis",
+     "The bitch's constrictor vestibuli locks the os penis tip",
+     "Hydraulic pressure of prostatic fluid"
+    ]
+   },
+   "q_ai_dog_tie_sa": {
+    "from": "ecb47787e8f8",
+    "q": "Describe the two phases of the dog's copulatory tie. How does the tom differ?"
+   },
+   "q_ai_gen_testis_ducts_mc": {
+    "from": "7b3561c43c84",
+    "q": "Which is true of the bull's testicular ducts?",
+    "opts": [
+     "Tubules lead straight to the epididymal body",
+     "Rete testis lies in the mediastinum testis",
+     "Head propels sperm; tail concentrates them",
+     "Sperm mature in the ductus deferens"
+    ]
+   },
+   "q_ai_gen_testis_ducts_cloze": {
+    "from": "7cfba34c7e83",
+    "q": "Straight tubules → ______ → efferent ductules → head of epididymis."
+   },
+   "q_ai_ewe_vestibule_mc": {
+    "from": "a8870c4e20d6",
+    "q": "Which is true of the ewe's reproductive tract?",
+    "opts": [
+     "Distinct vestibular gland",
+     "Cervix has only 2–3 rings",
+     "Cup-shaped caruncles",
+     "Both ovaries equally active"
+    ]
+   },
+   "q_ai_ewe_vestibule_sa": {
+    "from": "fdf0b587b12a",
+    "q": "Why is transcervical AI hard in the ewe but routine in the cow? What is the alternative?"
+   },
+   "q_ai_sow_cervix_mc": {
+    "from": "872132b07ddc",
+    "q": "What is the main function of the sow's interdigitating cervical prominences?",
+    "opts": [
+     "Let only motile sperm pass",
+     "Lock the boar's glans for intracervical ejaculation",
+     "Store semen in a fornix",
+     "Stop backflow into the vestibule"
+    ]
+   },
+   "q_ai_sow_cervix_cloze": {
+    "from": "e31e5755dce1",
+    "q": "The interlocking cushions inside the sow's cervix are called ______."
+   },
+   "q_ai_gen_f_tubular_4layers_mc": {
+    "from": "4d9679f1dfe2",
+    "q": "Which is NOT true of the cow's uterine wall?",
+    "opts": [
+     "Submucosa + lamina propria = endometrium",
+     "Inner circular, outer longitudinal muscle",
+     "Serosa = perimetrium",
+     "Under P4 the epithelium is most active in estrus"
+    ]
+   },
+   "q_ai_gen_f_tubular_4layers_sa": {
+    "from": "32b70ac2251f",
+    "q": "How do E2 and P4 change the four layers of the cow's tubular tract in estrus vs. diestrus?"
+   },
+   "q_ai_gen_ovary_follicles_cl_mc": {
+    "from": "448a2b318891",
+    "q": "Order of ovarian layers from outside inward (non-mare)?",
+    "opts": [
+     "Germinal epithelium → Tunica albuginea → Cortex → Medulla",
+     "Tunica albuginea → Germinal epithelium → Medulla → Cortex",
+     "Cortex → Medulla → Tunica albuginea → Germinal epithelium",
+     "Germinal epithelium → Cortex → Tunica albuginea → Medulla"
+    ]
+   },
+   "q_ai_gen_ovary_follicles_cl_cloze": {
+    "from": "6a11700f0661",
+    "q": "The fluid-filled cavity of a Graafian follicle is the ______."
+   },
+   "q_ai_gen_vagina_epithelium_mc": {
+    "from": "ffb79d3eb532",
+    "q": "Where is the epithelial boundary between the cranial and caudal vagina of the cow?",
+    "opts": [
+     "External os of cervix",
+     "Vestibulovaginal sphincter / urethral orifice",
+     "Opening of Gartner's duct",
+     "Opening of the greater vestibular gland"
+    ]
+   },
+   "q_ai_gen_vagina_epithelium_sa": {
+    "from": "21eb0e75d898",
+    "q": "How do the cow and the bitch differ in the vaginal epithelial response to estrogen? Why does it matter clinically?"
+   },
+   "q_ai_cow_whole_tract_cloze": {
+    "from": "4b8764ddd979",
+    "q": "The tube at the tip of each uterine horn that catches the ovulated oocyte is the ______."
+   },
+   "q_ai_mare_whole_tract_mc": {
+    "from": "da965f351616",
+    "q": "Which is true of the mare's cervix?",
+    "opts": [
+     "It projects into the vagina, forming the fornix",
+     "Its base lies on the apex of the bladder",
+     "The stallion's penis stops at the vaginal entrance",
+     "Cervical folds are limited to the external os"
+    ]
+   },
+   "q_ai_mare_whole_tract_sa": {
+    "from": "ab88944ecfcb",
+    "q": "Compare the cervix of the mare and the cow. How does it change the AI technique?"
+   },
+   "q_ai_gen_spermatic_cord_3d_mc": {
+    "from": "b8cdd3dc6b06",
+    "q": "Which is NOT true of the spermatic cord?",
+    "opts": [
+     "Pampiniform plexus cools arterial blood",
+     "Ductus deferens lies caudomedially",
+     "Covered by the parietal vaginal tunic",
+     "Cremaster secretes testosterone"
+    ]
+   },
+   "q_ai_gen_male_muscles_4_mc": {
+    "from": "46f011eba208",
+    "q": "What does the ischiocavernosus muscle do in erection?",
+    "opts": [
+     "Propels semen along the pelvic urethra",
+     "Empties the urethra rhythmically",
+     "Blocks venous return from the crus",
+     "Retracts the flaccid penis"
+    ]
+   },
+   "q_ai_gen_male_muscles_4_cloze": {
+    "from": "a869a022870b",
+    "q": "The smooth muscle that pulls the flaccid penis back into the prepuce is the ______."
+   },
+   "q_ai_dog_pelvic_trigone_mc": {
+    "from": "0b077bfad634",
+    "q": "What opens on each side of the colliculus seminalis?",
+    "opts": [
+     "Ureteral orifices",
+     "Ductus deferens orifices",
+     "Prostatic duct orifices",
+     "Bulbourethral duct orifices"
+    ]
+   },
+   "q_ai_sow_whole_tract_mc": {
+    "from": "949b834d36be",
+    "q": "Why are the sow's uterine horns long and coiled?",
+    "opts": [
+     "To limit ovulation",
+     "Room for 10–16 embryos",
+     "Shorter sperm transport",
+     "Better cervical closure"
+    ]
+   },
+   "q_ai_sow_whole_tract_cloze": {
+    "from": "9d71c8120419",
+    "q": "The sow's ovary looks like a bunch of grapes. This is called ______."
+   },
+   "q_ai_bitch_myometrium_lab_mc": {
+    "from": "dc6965816337",
+    "q": "How are the myometrial layers arranged?",
+    "opts": [
+     "Inner longitudinal, outer circular",
+     "Inner circular, outer longitudinal",
+     "Circular only",
+     "Longitudinal only"
+    ]
+   },
+   "q_ai_cow_palpation_ai_sa": {
+    "from": "471ab9515fc8",
+    "q": "Explain how the cervix is handled in bovine transrectal AI. How does AI differ in the mare, sow and ewe?"
+   },
+   "q_ai_stallion_penis_mc": {
+    "from": "3ebdbbc9dfa1",
+    "q": "Which compares the urethral region of the stallion and ram correctly?",
+    "opts": [
+     "Ram also has a glans fossa and sinus",
+     "Ram has no glans fossa; free urethral process",
+     "Both have a vascular penis",
+     "Stallion's sinus is at the process tip"
+    ]
+   },
+   "q_ai_ram_tract_sigmoid_mc": {
+    "from": "e1a971d95529",
+    "q": "What keeps the ram's penis in the prepuce?",
+    "opts": [
+     "Pre-scrotal flexure + levator penis",
+     "Post-scrotal flexure + retractor penis",
+     "Sigmoid flexure + bulbospongiosus",
+     "Post-scrotal flexure + ischiocavernosus"
+    ]
+   },
+   "q_ai_boar_sigmoid_penis_mc": {
+    "from": "b66a8ef4da95",
+    "q": "Which is true of the boar's penis?",
+    "opts": [
+     "Corpus cavernosum swells to straighten it",
+     "Retractor relaxes; spiral glans screws into cervix",
+     "Sigmoid flexure is post-scrotal",
+     "No sigmoid flexure; vascular penis"
+    ]
+   },
+   "q_ai_boar_sigmoid_penis_cloze": {
+    "from": "fde853d02a52",
+    "q": "The boar's penis ends in the spiral ______."
+   },
+   "q_ai_tom_pelvic_urethra_mc": {
+    "from": "0fbdd7e962bb",
+    "q": "The tom's long, narrow urethra makes it prone to ______.",
+    "opts": [
+     "Blocked ductus deferens",
+     "Urethral obstruction (FLUTD)",
+     "Prostatic hyperplasia",
+     "Bulbourethral edema"
+    ]
+   },
+   "q_ai_tom_pelvic_urethra_cloze": {
+    "from": "40b7d6b581df",
+    "q": "Which muscle swings the tom's penis forward for mating? ______"
+   },
+   "q_ai_cl_001": {
+    "from": "6957b892e0d9",
+    "q": "Where are the best sperm collected after a bull is slaughtered?",
+    "opts": [
+     "Rete testis",
+     "Head of epididymis",
+     "Tail of epididymis",
+     "Efferent ductules"
+    ]
+   },
+   "q_ai_cl_002": {
+    "from": "d38dc4dac019",
+    "q": "The stem germ cell on the basement membrane of the seminiferous tubule is the ______. (1 word, 14 letters)"
+   },
+   "q_ai_cl_003": {
+    "from": "a5576d009eca",
+    "q": "Which germ cell is 2n, 4C and the largest?",
+    "opts": [
+     "Type B spermatogonium",
+     "Primary spermatocyte",
+     "Secondary spermatocyte",
+     "Spermatid"
+    ]
+   },
+   "q_ai_cl_004": {
+    "from": "553b47039003",
+    "q": "Why are secondary spermatocytes rarely seen in sections?",
+    "opts": [
+     "Outside the basement membrane",
+     "Eaten by Sertoli cells",
+     "Only in breeding season",
+     "They last a very short time"
+    ]
+   },
+   "q_ai_cl_005": {
+    "from": "fc166174b344",
+    "q": "Which cell propels sperm toward the rete testis?",
+    "opts": [
+     "Peritubular myoid cell",
+     "Sertoli cell",
+     "Leydig cell",
+     "Spermatogonium"
+    ]
+   },
+   "q_ai_cl_006": {
+    "from": "3dd1a9236eb3",
+    "q": "List the layers of a seminiferous tubule from outside inward, and the ducts from the tubule to the head of epididymis."
+   },
+   "q_ai_cl_007": {
+    "from": "92e43e868ee1",
+    "q": "The plates from the tunica albuginea that divide the testis into lobules are the ______. (2 words)"
+   },
+   "q_ai_cl_008": {
+    "from": "a997ca126937",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Seminiferous tubule",
+     "Septa testis",
+     "Rete testis",
+     "Efferent ductules"
+    ]
+   },
+   "q_ai_cl_009": {
+    "from": "d7611279f9e0",
+    "q": "Which duct reabsorbs most testicular fluid?",
+    "opts": [
+     "Straight tubule",
+     "Duct of epididymis",
+     "Ductus deferens",
+     "Efferent ductules"
+    ]
+   },
+   "q_ai_cl_010": {
+    "from": "a40493735ba0",
+    "q": "The tunica vaginalis comes from ______.",
+    "opts": [
+     "Internal abdominal oblique",
+     "Peritoneum + transversalis fascia",
+     "Scrotal skin and dartos",
+     "External oblique aponeurosis"
+    ]
+   },
+   "q_ai_cl_011": {
+    "from": "cf00f62a2f91",
+    "q": "Which is true of the tunica dartos?",
+    "opts": [
+     "Striated, from the internal oblique",
+     "Smooth muscle fused to the skin",
+     "Lies deep to the parietal tunic",
+     "From the external oblique aponeurosis"
+    ]
+   },
+   "q_ai_cl_012": {
+    "from": "a781c63c9070",
+    "q": "Which scrotal skin feature helps cool the testis?",
+    "opts": [
+     "Thick, hairy skin",
+     "No sweat glands",
+     "Little hair, many sweat glands",
+     "Thick fat pad"
+    ]
+   },
+   "q_ai_cl_013": {
+    "from": "58e850df146e",
+    "q": "The fascia just deep to the skin and dartos is the ______. (3 words)"
+   },
+   "q_ai_cl_014": {
+    "from": "75081a57bec7",
+    "q": "List the scrotal layers from skin to tunica albuginea. How does the dartos regulate temperature?"
+   },
+   "q_ai_cl_015": {
+    "from": "b3d945f4a488",
+    "q": "Which is true of the ligament of the tail of epididymis?",
+    "opts": [
+     "Muscular band, testis to epididymal tail",
+     "Extension of the cremaster",
+     "Joins epididymal head to parietal tunic",
+     "Tail to parietal tunic; gubernaculum remnant"
+    ]
+   },
+   "q_ai_cl_016": {
+    "from": "9320ec4d4e5d",
+    "q": "Route of the spermatic cord from abdomen to scrotum?",
+    "opts": [
+     "Deep ring → inguinal canal → superficial ring",
+     "Superficial ring → inguinal canal → deep ring",
+     "Deep ring → superficial ring → inguinal canal",
+     "Inguinal canal → deep ring → superficial ring"
+    ]
+   },
+   "q_ai_cl_017": {
+    "from": "8b3d21e9c5cd",
+    "q": "Whose aponeurosis forms the superficial inguinal ring? ______ (4 words)"
+   },
+   "q_ai_cl_018": {
+    "from": "867af231c285",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Superficial vaginal ring",
+     "Deep vaginal ring",
+     "Parietal peritoneum",
+     "Internal abdominal oblique muscle"
+    ]
+   },
+   "q_ai_cl_019": {
+    "from": "74d8615580fb",
+    "q": "The inguinal canal lies between ______.",
+    "opts": [
+     "Transversus and internal oblique",
+     "Rectus and transversus",
+     "Internal oblique and external oblique aponeurosis",
+     "Peritoneum and transversalis fascia"
+    ]
+   },
+   "q_ai_cl_020": {
+    "from": "afa69b5e56f1",
+    "q": "The testicular artery arises from the ______.",
+    "opts": [
+     "Abdominal aorta",
+     "Internal iliac artery",
+     "External pudendal artery",
+     "External iliac artery"
+    ]
+   },
+   "q_ai_cl_021": {
+    "from": "3735ce32d128",
+    "q": "Which is true of the vaginal ring in domestic animals?",
+    "opts": [
+     "Closes after birth",
+     "Slit in the external oblique aponeurosis",
+     "Stays open for life",
+     "Space between the two obliques"
+    ]
+   },
+   "q_ai_cl_022": {
+    "from": "88aae8f7cd0a",
+    "q": "What mainly drives testicular descent?",
+    "opts": [
+     "Gubernaculum growth and abdominal pressure",
+     "Cremaster pulls the testis down",
+     "Testicular artery shortens",
+     "Vaginal ring closes and squeezes it out"
+    ]
+   },
+   "q_ai_cl_023": {
+    "from": "ac027badf5fd",
+    "q": "In the bitch, which ligament runs through the inguinal canal?",
+    "opts": [
+     "Suspensory ligament of ovary",
+     "Proper ligament of ovary",
+     "Mesometrium",
+     "Round ligament of uterus"
+    ]
+   },
+   "q_ai_cl_024": {
+    "from": "b36f0e9c819e",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Cremaster muscle",
+     "Spermatic fascia",
+     "Parietal vaginal tunic",
+     "Visceral vaginal tunic"
+    ]
+   },
+   "q_ai_cl_025": {
+    "from": "718964319b28",
+    "q": "The pampiniform plexus cools arterial blood by ______. (3 words)"
+   },
+   "q_ai_cl_026": {
+    "from": "69c30bc70e7a",
+    "q": "If the ligature slips in equine castration, the testicular artery ______.",
+    "opts": [
+     "Retracts into the scrotal septum",
+     "Stays in the incision",
+     "Retracts beside the prostate",
+     "Retracts into the abdomen; severe bleeding"
+    ]
+   },
+   "q_ai_cl_027": {
+    "from": "c9f6c91517cc",
+    "q": "Where does the spermatic cord run, what does it contain, and what are its two main functions?"
+   },
+   "q_ai_cl_028": {
+    "from": "27110217803f",
+    "q": "Which is true of the pampiniform plexus?",
+    "opts": [
+     "Venous network around the testicular artery",
+     "Arterial network to the testis",
+     "Lymphatic network",
+     "Vessels of the ductus deferens"
+    ]
+   },
+   "q_ai_cl_029": {
+    "from": "932c20108c72",
+    "q": "The gubernaculum remnant anchoring the testis to the scrotum is the ______. (2 words)"
+   },
+   "q_ai_cl_030": {
+    "from": "5d3ec90f8ed2",
+    "q": "Which is true of the vesicular gland?",
+    "opts": [
+     "Opens at the end of the penile urethra",
+     "Long neck in the dog and tom",
+     "Paired; opens into the pelvic urethra",
+     "Fused at the neck = uterus masculinus"
+    ]
+   },
+   "q_ai_cl_031": {
+    "from": "a21d145c9c84",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Pelvic urethra",
+     "Penile urethra",
+     "Bulbospongiosus muscle",
+     "Bulbourethral gland"
+    ]
+   },
+   "q_ai_cl_032": {
+    "from": "ed0f3c7ed89e",
+    "q": "Which is true of the pelvic urethra?",
+    "opts": [
+     "Enclosed by the corpus spongiosum",
+     "Runs from ischial arch to glans",
+     "Main site of calculi in rams and steers",
+     "Accessory gland ducts open into it"
+    ]
+   },
+   "q_ai_cl_033": {
+    "from": "d3791bd8bc0a",
+    "q": "Which is true of the prostate body?",
+    "opts": [
+     "Bull: two lobes, no disseminate part",
+     "Boar: largest body",
+     "Dog: large and globular",
+     "Stallion: disseminate part only"
+    ]
+   },
+   "q_ai_cl_034": {
+    "from": "93ec33e04b58",
+    "q": "The enlarged start of the corpus spongiosum at the ischial arch is the ______. (3 words)"
+   },
+   "q_ai_cl_035": {
+    "from": "0284ae73cc89",
+    "q": "What happens to the preputial lining when the bull protrudes his penis?",
+    "opts": [
+     "It everts to cover the penis",
+     "It stays in place",
+     "It clamps the penile root",
+     "It stores semen"
+    ]
+   },
+   "q_ai_cl_036": {
+    "from": "2e4b6d69481a",
+    "q": "The body of the penis is ______.",
+    "opts": [
+     "Attached to the ischial arch",
+     "The free distal end",
+     "The skin sheath",
+     "The main shaft; sigmoid flexure in the bull"
+    ]
+   },
+   "q_ai_cl_037": {
+    "from": "54143f9eb9ea",
+    "q": "Each of the two roots of the corpus cavernosum on the ischial arch is a ______. (2 words)"
+   },
+   "q_ai_cl_038": {
+    "from": "b4420c5a0a1a",
+    "q": "Name the two penis types, give species, and compare how each lengthens in erection."
+   },
+   "q_ai_cl_039": {
+    "from": "59dabb1ed3c3",
+    "q": "Which is true of the urethral groove?",
+    "opts": [
+     "Dorsal; holds dorsal vessels",
+     "Bull: ventral corpus cavernosum; dog: ventral os penis",
+     "Bull: on os penis; dog: soft tissue",
+     "Holds the retractor penis"
+    ]
+   },
+   "q_ai_cl_040": {
+    "from": "8af6842a1561",
+    "q": "Where do urinary stones most often lodge in the male dog?",
+    "opts": [
+     "Base of the os penis",
+     "Fibrocartilage tip",
+     "Prostatic urethra",
+     "Bulbus glandis"
+    ]
+   },
+   "q_ai_cl_041": {
+    "from": "cc8563725ea0",
+    "q": "The stallion's glans is an expansion of the ______.",
+    "opts": [
+     "Corpus cavernosum penis",
+     "Crus penis",
+     "Corpus spongiosum penis",
+     "Tunica albuginea"
+    ]
+   },
+   "q_ai_cl_042": {
+    "from": "ca32376a80fa",
+    "q": "Which is true of the penile dorsal groove?",
+    "opts": [
+     "Dorsal midline groove of the tunica albuginea",
+     "Holds the urethra",
+     "Holds the retractor penis",
+     "Notch between the crura"
+    ]
+   },
+   "q_ai_cl_043": {
+    "from": "755240e85d5f",
+    "q": "Which two ligaments are gubernaculum remnants?",
+    "opts": [
+     "Suspensory and proper ligament of ovary",
+     "Proper ligament of ovary and round ligament",
+     "Mesovarium and mesometrium",
+     "Round and suspensory ligament"
+    ]
+   },
+   "q_ai_cl_044": {
+    "from": "d272b05f75b5",
+    "q": "In the stallion, where are the head and tail of the epididymis normally, and after 180° and 360° torsion? What is the limit of palpation?"
+   },
+   "q_ai_cl_045": {
+    "from": "27eb5ae605c3",
+    "q": "The deep pit at the tip of the stallion's glans is the ______. (2 words)"
+   },
+   "q_ai_cl_046": {
+    "from": "53402c9e3f9c",
+    "q": "The inner layer of the stallion's prepuce is ______.",
+    "opts": [
+     "Hairless lining of the outer fold",
+     "Covering of the glans",
+     "Skin ring at the orifice",
+     "A second complete fold"
+    ]
+   },
+   "q_ai_cl_047": {
+    "from": "5f8c8fa0d312",
+    "q": "In protrusion, the stallion's glans passes through ______.",
+    "opts": [
+     "Orifice (outer), then ring (inner)",
+     "Ring (inner), then orifice (outer)",
+     "Ring (outer), then orifice (inner)",
+     "Orifice (inner), then ring (outer)"
+    ]
+   },
+   "q_ai_cl_048": {
+    "from": "691573471ac7",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Inner layer of prepuce",
+     "Body of penis",
+     "Preputial ring",
+     "Glans penis"
+    ]
+   },
+   "q_ai_cl_049": {
+    "from": "a809444e9fbf",
+    "q": "Why does the stallion have a double prepuce?",
+    "opts": [
+     "To cover the greatly enlarged erect penis",
+     "Room for the sigmoid flexure",
+     "Forms a pheromone pouch",
+     "Clamps the glans for a tie"
+    ]
+   },
+   "q_ai_cl_050": {
+    "from": "8335339eecff",
+    "q": "The Müllerian duct remnant between the stallion's ampullae is the ______. (2 words)"
+   },
+   "q_ai_cl_051": {
+    "from": "3af82fdb5961",
+    "q": "Order of openings from bladder to urethra (stallion)?",
+    "opts": [
+     "Ductus deferens → ureter → bulbourethral",
+     "Ureter → bulbourethral → ductus deferens",
+     "Ureter → ductus deferens → bulbourethral",
+     "Bulbourethral → ductus deferens → ureter"
+    ]
+   },
+   "q_ai_cl_052": {
+    "from": "efd52ebafd9c",
+    "q": "Prostatic ducts open ______.",
+    "opts": [
+     "With the ampulla on the colliculus",
+     "As many pores beside the colliculus",
+     "Into the trigone",
+     "At the ischial arch"
+    ]
+   },
+   "q_ai_cl_053": {
+    "from": "31cd710463cc",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Urethral process",
+     "Inner layer of prepuce",
+     "Lumen of urethra",
+     "Urethral sinus"
+    ]
+   },
+   "q_ai_cl_054": {
+    "from": "6288a344af37",
+    "q": "Trabeculae of the corpus cavernosum are ______.",
+    "opts": [
+     "Connective tissue around blood sinuses",
+     "Striated muscle bundles",
+     "Erectile tissue around the urethra",
+     "Cartilage that ossifies"
+    ]
+   },
+   "q_ai_cl_055": {
+    "from": "85f333ae5b8f",
+    "q": "The fibrous plate between the stallion's corpora cavernosa is the ______. (2 words)"
+   },
+   "q_ai_cl_056": {
+    "from": "cb965ca06840",
+    "q": "Where does \"penile fracture\" usually occur in the bull?",
+    "opts": [
+     "Crus at the ischial arch",
+     "Ventral proximal bend",
+     "Dorsal distal bend of the sigmoid flexure",
+     "Tip near urethral process"
+    ]
+   },
+   "q_ai_cl_057": {
+    "from": "06b2272e030b",
+    "q": "The penile suspensory ligament runs from ______.",
+    "opts": [
+     "Ischial arch to dorsal penis",
+     "Abdominal wall to prepuce",
+     "Penis tip to inner prepuce",
+     "Anal ligament to glans"
+    ]
+   },
+   "q_ai_cl_058": {
+    "from": "b2927fd9d508",
+    "q": "The slender cord along the free part of the penis (bull, ram, boar) is the ______. (2 words)"
+   },
+   "q_ai_cl_059": {
+    "from": "66d153d96713",
+    "q": "In the stallion, the vesicular gland duct ______.",
+    "opts": [
+     "Joins the ureter",
+     "Joins the ampulla → ejaculatory duct",
+     "Joins the prostatic ducts",
+     "Opens at the ischial arch"
+    ]
+   },
+   "q_ai_cl_060": {
+    "from": "7f0382ea8e58",
+    "q": "Describe the boar's preputial diverticulum: shape, contents, role in mating and clinical problems."
+   },
+   "q_ai_cl_061": {
+    "from": "883d26cbec09",
+    "q": "In the dog, the bulbus glandis anastomoses with the ______.",
+    "opts": [
+     "Corpus cavernosum penis",
+     "Bulb of penis",
+     "Corpus spongiosum penis",
+     "Pars longa glandis"
+    ]
+   },
+   "q_ai_cl_062": {
+    "from": "73fe9ccc0571",
+    "q": "Under the dog's ischial arch, the midline and two side muscles are ______.",
+    "opts": [
+     "Bulbospongiosus; ischiocavernosus",
+     "Ischiocavernosus; bulbospongiosus",
+     "Retractor penis; ischiourethralis",
+     "Bulbospongiosus; ischiourethralis"
+    ]
+   },
+   "q_ai_cl_063": {
+    "from": "c951a0ff9a23",
+    "q": "At the dog's glans tip, the os penis is ______ the urethral orifice.",
+    "opts": [
+     "Ventral to",
+     "Around",
+     "Beside",
+     "Dorsal to"
+    ]
+   },
+   "q_ai_cl_064": {
+    "from": "33bca74961e9",
+    "q": "Where is the dog's os penis?",
+    "opts": [
+     "Whole length of the penis",
+     "Mostly within the glans",
+     "Root only",
+     "Body only"
+    ]
+   },
+   "q_ai_cl_065": {
+    "from": "7b54e912fc11",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Body of os penis",
+     "Base of os penis",
+     "Apex of os penis",
+     "Urethral groove"
+    ]
+   },
+   "q_ai_cl_066": {
+    "from": "9109c43c27c6",
+    "q": "The tip of the dog's os penis is made of ______. (1 word)"
+   },
+   "q_ai_cl_067": {
+    "from": "0ed1e50be8cb",
+    "q": "The base of the os penis is connected to the ______.",
+    "opts": [
+     "Corpus cavernosum",
+     "Corpus spongiosum",
+     "Retractor penis",
+     "Ischial arch"
+    ]
+   },
+   "q_ai_cl_068": {
+    "from": "a0a82a7f5e59",
+    "q": "The midline line on the surface of the scrotum is the ______. (2 words)"
+   },
+   "q_ai_cl_069": {
+    "from": "024f89e1ef5b",
+    "q": "Where is the dog's root of penis, what forms it, and where does it end?"
+   },
+   "q_ai_cl_070": {
+    "from": "b863bb66e8d3",
+    "q": "Where does the dog's penis bend in the tie?",
+    "opts": [
+     "Os penis",
+     "Within the glans",
+     "Root",
+     "Proximal body of penis"
+    ]
+   },
+   "q_ai_cl_071": {
+    "from": "67a002bebb0e",
+    "q": "The lining of the dog's prepuce continues as ______.",
+    "opts": [
+     "A blind end",
+     "The covering of the glans",
+     "The urethral mucosa",
+     "A sheath to the ischial arch"
+    ]
+   },
+   "q_ai_cl_072": {
+    "from": "687662011851",
+    "q": "How do you expose the dog's glans?",
+    "opts": [
+     "Push prepuce back; orifice at glans tip",
+     "Pull prepuce forward; orifice at glans tip",
+     "Push back; orifice = preputial orifice",
+     "Pull forward; orifice inside prepuce"
+    ]
+   },
+   "q_ai_cl_073": {
+    "from": "e99efda92785",
+    "q": "What is the role of the dog's os penis?",
+    "opts": [
+     "It swells to form the tie",
+     "Retractor pulls it to protrude the glans",
+     "Rigid entry before bulbus glandis swells",
+     "It presses semen out"
+    ]
+   },
+   "q_ai_cl_074": {
+    "from": "30e5395d85c4",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Superficial veins of glans",
+     "Deep branch of dorsal artery",
+     "Preputial branch",
+     "Deep veins of glans"
+    ]
+   },
+   "q_ai_cl_075": {
+    "from": "03ae52f2a822",
+    "q": "The distal part of the dog's glans is the ______. (3 Latin words)"
+   },
+   "q_ai_cl_076": {
+    "from": "25d741e92a77",
+    "q": "Veins leaving the dorsal glans near the bulbus glandis are the ______. (4 words)"
+   },
+   "q_ai_cl_077": {
+    "from": "998f4b9f89e1",
+    "q": "Describe the two vessel sets to the dog's prepuce: where each comes from and where it goes."
+   },
+   "q_ai_cl_078": {
+    "from": "6a22beb98d59",
+    "q": "In the glans, the deep branch of the dorsal artery runs along the ______.",
+    "opts": [
+     "Bulbus glandis surface",
+     "Corpus spongiosum",
+     "Preputial layers",
+     "Corpus cavernosum"
+    ]
+   },
+   "q_ai_cl_079": {
+    "from": "9c3ec0405bcf",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Dorsal artery and vein of penis",
+     "Deep branch of dorsal artery",
+     "Circumflex branch of dorsal artery",
+     "Superficial branch of dorsal artery"
+    ]
+   },
+   "q_ai_cl_080": {
+    "from": "82af418404c8",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "External pudendal artery and vein",
+     "Superficial inguinal lymph node",
+     "Paranal sinus",
+     "Preputial branch of dorsal artery"
+    ]
+   },
+   "q_ai_cl_081": {
+    "from": "6291a41db6c0",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Deep vein and artery of penis",
+     "Vein and artery of bulbus penis",
+     "Dorsal artery and vein of penis",
+     "Circumflex branch of dorsal artery"
+    ]
+   },
+   "q_ai_cl_082": {
+    "from": "362547f2a2ca",
+    "q": "Besides the spermatic cord, which vessels pass the dog's inguinal canal?",
+    "opts": [
+     "Internal pudendal",
+     "Femoral",
+     "External pudendal",
+     "Caudal epigastric"
+    ]
+   },
+   "q_ai_cl_083": {
+    "from": "36ece69dec2f",
+    "q": "The vein leaving the crus penis at the ischial arch is the ______. (4 words)"
+   },
+   "q_ai_cl_084": {
+    "from": "ec42014667c4",
+    "q": "The artery to the skin between anus and scrotum is the ______. (3 words)"
+   },
+   "q_ai_cl_085": {
+    "from": "46bdc2171c51",
+    "q": "Where do \"Urethral\" and \"Urethral branch\" point (dog, Male p.71)?",
+    "opts": [
+     "Bladder neck; distal penis",
+     "Same vessel by the prostate",
+     "Prostate; near ischial arch",
+     "Near ischial arch; prostate"
+    ]
+   },
+   "q_ai_cl_086": {
+    "from": "8e7ff1523363",
+    "q": "Where is the dog's internal pudendal vein?",
+    "opts": [
+     "In the spermatic cord",
+     "Lateral pelvic wall toward ischial arch",
+     "Femoral triangle",
+     "Under the lumbar vertebrae"
+    ]
+   },
+   "q_ai_cl_087": {
+    "from": "edae0cab88a3",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Caudal vesical",
+     "Middle rectal",
+     "Artery of ductus deferens",
+     "Prostatic"
+    ]
+   },
+   "q_ai_cl_088": {
+    "from": "ac572eae44de",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Cranial vesical",
+     "Caudal vesical",
+     "Ureteral branch",
+     "Umbilical"
+    ]
+   },
+   "q_ai_cl_089": {
+    "from": "095336384c86",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Artery of bulb",
+     "Artery of penis",
+     "Urethral artery",
+     "Dorsal artery of penis"
+    ]
+   },
+   "q_ai_cl_090": {
+    "from": "d8e6116b5b0c",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Prostatic",
+     "Umbilical",
+     "Cranial vesical",
+     "Caudal vesical"
+    ]
+   },
+   "q_ai_cl_091": {
+    "from": "5662848374e4",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Artery of bulb",
+     "Dorsal artery and vein of penis",
+     "Deep artery of penis",
+     "Artery of penis"
+    ]
+   },
+   "q_ai_cl_092": {
+    "from": "9d39f08c16c7",
+    "q": "[Figure] How are the two \"Prostatic\" labels related?",
+    "opts": [
+     "Artery and its vein",
+     "Left and right arteries",
+     "Different origins",
+     "Same artery: trunk and branch"
+    ]
+   },
+   "q_ai_cl_093": {
+    "from": "96aa6beb5b9a",
+    "q": "On the penile cut surface, the artery of the bulb lies in the ______.",
+    "opts": [
+     "Ventral erectile tissue around the urethra",
+     "Center of a dorsal erectile mass",
+     "Outside the tunica albuginea, dorsally",
+     "Septum between dorsal masses"
+    ]
+   },
+   "q_ai_cl_094": {
+    "from": "4c36f8a543f3",
+    "q": "What divides the pubovesical pouch into halves?",
+    "opts": [
+     "Lateral ligament of bladder",
+     "Median ligament of bladder",
+     "Intercornual ligament",
+     "Round ligament of uterus"
+    ]
+   },
+   "q_ai_cl_095": {
+    "from": "584416932178",
+    "q": "Where is the rectogenital pouch in the male dog and the bitch? Which extra pouch does the bitch have, and what separates them?"
+   },
+   "q_ai_cl_096": {
+    "from": "ec6f6a1b16f1",
+    "q": "How far caudally does the bitch's rectogenital pouch reach?",
+    "opts": [
+     "To the vulva",
+     "Uterine bifurcation only",
+     "Cranial vagina",
+     "Into the vaginal process"
+    ]
+   },
+   "q_ai_cl_097": {
+    "from": "e7bd84e1bfc9",
+    "q": "Which is true of the male dog's pubovesical pouch?",
+    "opts": [
+     "Peritoneal, ventral to bladder; shallow",
+     "Extraperitoneal fat space",
+     "Between bladder and rectum",
+     "Closed, isolated sac"
+    ]
+   },
+   "q_ai_cl_098": {
+    "from": "38f15e68c814",
+    "q": "Pararectal fossa vs. ischiorectal fossa?",
+    "opts": [
+     "Both peritoneal",
+     "Pararectal peritoneal; ischiorectal fat, perineal hernia",
+     "The reverse",
+     "Same space"
+    ]
+   },
+   "q_ai_cl_099": {
+    "from": "f9daa06b26a0",
+    "q": "The peritoneal fold joining the two ductus deferentes on the bladder is the ______. (2 words)"
+   },
+   "q_ai_cl_100": {
+    "from": "3dd5f1335f7d",
+    "q": "The fold that suspends the ductus deferens is the ______. (2 Latin words)"
+   },
+   "q_ai_cl_101": {
+    "from": "6a1d1a8f6d16",
+    "q": "Where is the proximal mesorchium?",
+    "opts": [
+     "Between testis and epididymis",
+     "In the abdomen to the vaginal ring",
+     "On the dorsal bladder",
+     "Tail of epididymis to tunic"
+    ]
+   },
+   "q_ai_cl_102": {
+    "from": "74831f4672de",
+    "q": "Inside the internal spermatic fascia, you pass ______.",
+    "opts": [
+     "No other layer",
+     "Visceral tunic only",
+     "Parietal tunic → cavity → visceral tunic",
+     "Cremaster → external fascia → parietal tunic"
+    ]
+   },
+   "q_ai_cl_103": {
+    "from": "15a680150af5",
+    "q": "The slit between the dog's epididymis and testis is the ______. (2 words)"
+   },
+   "q_ai_cl_104": {
+    "from": "1dfdb2d92e77",
+    "q": "In the scrotum, the ductus deferens lies on which side of the testis?",
+    "opts": [
+     "Medial",
+     "Lateral",
+     "Ventral",
+     "Inside the testis"
+    ]
+   },
+   "q_ai_cl_105": {
+    "from": "6b45118d40cb",
+    "q": "[Figure] The vessel in the dark box connects ______.",
+    "opts": [
+     "Dorsal and deep artery of penis",
+     "Left and right deep arteries",
+     "Artery of bulb and ventral perineal",
+     "Deep artery of penis and artery of bulb"
+    ]
+   },
+   "q_ai_cl_111": {
+    "from": "516aa3272b7f",
+    "q": "What happens to the dog's fornix of prepuce in erection?",
+    "opts": [
+     "Holds the bulbus glandis",
+     "Stays as a groove",
+     "Disappears",
+     "Becomes the orifice margin"
+    ]
+   },
+   "q_ai_cl_112": {
+    "from": "599a650bf93b",
+    "q": "The small paired muscle between the internal obturator and the ischiocavernosus is the ______. (1 word)"
+   },
+   "q_ai_cl_113": {
+    "from": "3a0077313f06",
+    "q": "Where does the circumflex branch of the dorsal artery run?",
+    "opts": [
+     "Around the urethral orifice",
+     "From body of penis, dorsal to ventral",
+     "Over the bulbus glandis",
+     "Around the crus"
+    ]
+   },
+   "q_ai_cl_114": {
+    "from": "47fe4810295d",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Internal pudendal artery and vein",
+     "Deep vein of penis + vein of bulb trunk",
+     "Dorsal artery and vein of penis",
+     "Ventral perineal artery and vein"
+    ]
+   },
+   "q_ai_cl_115": {
+    "from": "a798c9c54942",
+    "q": "The deep artery and vein of the penis enter the ______.",
+    "opts": [
+     "Crus penis",
+     "Bulb of penis",
+     "Bulbus glandis",
+     "Corpus spongiosum of the body"
+    ]
+   },
+   "q_ai_cl_121": {
+    "from": "7961ea644de4",
+    "q": "Which is true of the external anal sphincter?",
+    "opts": [
+     "Smooth, involuntary",
+     "Striated, voluntary; inner smooth sphincter",
+     "Smooth, to caudal vertebrae",
+     "Part of the pelvic diaphragm"
+    ]
+   },
+   "q_ai_cl_122": {
+    "from": "55fa511db5fd",
+    "q": "The muscle medial to the coccygeus in the pelvic diaphragm is the ______. (2 words)"
+   },
+   "q_ai_cl_123": {
+    "from": "03c8fa8ae31f",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Levator ani",
+     "Rectococcygeus",
+     "Internal obturator",
+     "Coccygeus"
+    ]
+   },
+   "q_ai_cl_124": {
+    "from": "c5c01ca913e4",
+    "q": "Which is true of the rectococcygeus?",
+    "opts": [
+     "Rectal smooth muscle to tail vertebrae",
+     "Runs to the glans",
+     "Pelvic diaphragm muscle",
+     "Anal circular muscle"
+    ]
+   },
+   "q_ai_cl_125": {
+    "from": "c8f8d973492c",
+    "q": "Urine path in the tom?",
+    "opts": [
+     "Bladder → prostate → preprostatic urethra → bulbourethral",
+     "Bladder → bulbourethral → preprostatic → prostate",
+     "Bladder → preprostatic urethra → prostate → bulbourethral",
+     "Bladder → preprostatic → bulbourethral → prostate"
+    ]
+   },
+   "q_ai_cl_126": {
+    "from": "6c683f001847",
+    "q": "The bitch's vulva consists of ______.",
+    "opts": [
+     "Vaginal folds at the urethral orifice",
+     "Vestibular bulbs",
+     "Two labia and the cleft",
+     "The vestibule"
+    ]
+   },
+   "q_ai_cl_127": {
+    "from": "b250838802cd",
+    "q": "The segment of the uterine tube nearest the ovary is the ______. (1 word)"
+   },
+   "q_ai_cl_128": {
+    "from": "ba4b320624ae",
+    "q": "Order of follicle development?",
+    "opts": [
+     "Primary → Primordial → Secondary → Graafian",
+     "Primordial → Secondary → Primary → Graafian",
+     "Primordial → Primary → Graafian → Secondary",
+     "Primordial → Primary → Secondary → Graafian"
+    ]
+   },
+   "q_ai_cl_129": {
+    "from": "68b75e803493",
+    "q": "What enters the ovary at the hilus?",
+    "opts": [
+     "Ovulation site of the mare",
+     "Vessels and nerves via the mesovarium",
+     "Germinal epithelium",
+     "Fimbriae"
+    ]
+   },
+   "q_ai_cl_130": {
+    "from": "2b93f103fe01",
+    "q": "Where does the corpus luteum come from, what does it secrete, and what does it become without pregnancy?"
+   },
+   "q_ai_cl_201": {
+    "from": "ea5c06ae9813",
+    "q": "Follicle vs. corpus luteum?",
+    "opts": [
+     "Follicle: fluid, estrogen; CL: solid, P4",
+     "Follicle: solid, P4; CL: fluid, estrogen",
+     "Both fluid-filled",
+     "Corpus hemorrhagicum vs. corpus albicans"
+    ]
+   },
+   "q_ai_cl_131": {
+    "from": "c7c003ef498d",
+    "q": "The ring of cells around the ovulated oocyte is the ______. (2 words)"
+   },
+   "q_ai_cl_132": {
+    "from": "18c042c1e6e5",
+    "q": "At ovulation the oocyte is at ______; the exception is ______.",
+    "opts": [
+     "Haploid ovum; sow",
+     "Prophase I; cow",
+     "MII; bitch",
+     "MII; queen"
+    ]
+   },
+   "q_ai_cl_133": {
+    "from": "c7b09b7ab591",
+    "q": "How is estradiol made in the follicle?",
+    "opts": [
+     "Granulosa androgen → theca aromatase",
+     "Theca interna androgen → granulosa aromatase",
+     "Theca externa alone",
+     "Theca interna alone"
+    ]
+   },
+   "q_ai_cl_134": {
+    "from": "be076340aaeb",
+    "q": "The ovarian ligament attaches the ovary to the ______.",
+    "opts": [
+     "Pelvic wall",
+     "Diaphragm",
+     "Vaginal process",
+     "Tip of the uterine horn"
+    ]
+   },
+   "q_ai_cl_135": {
+    "from": "0652bad9e32d",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Zona pellucida",
+     "Oocyte",
+     "Theca folliculi",
+     "Granulosa cells"
+    ]
+   },
+   "q_ai_cl_136": {
+    "from": "c31a17a4daf9",
+    "q": "Which junction keeps the oocyte in meiotic arrest?",
+    "opts": [
+     "Tight junction",
+     "Desmosome",
+     "Gap junction",
+     "Zonula adherens"
+    ]
+   },
+   "q_ai_cl_137": {
+    "from": "be21c9b3b280",
+    "q": "The antrum is ______.",
+    "opts": [
+     "Fused fluid spaces between granulosa cells",
+     "A vacuole in the oocyte",
+     "Gap under the zona pellucida",
+     "A clot after ovulation"
+    ]
+   },
+   "q_ai_cl_138": {
+    "from": "44e761d42194",
+    "q": "The smallest follicles in the outer cortex are ______ follicles. (1 word)"
+   },
+   "q_ai_cl_139": {
+    "from": "346aa0691463",
+    "q": "Why is \"germinal epithelium\" a misleading name? What is it continuous with, and how does the mare differ?"
+   },
+   "q_ai_cl_140": {
+    "from": "9ea99f1fad55",
+    "q": "Layers of the follicle wall, outside to inside?",
+    "opts": [
+     "Theca interna → externa → basal lamina → granulosa",
+     "Granulosa → basal lamina → interna → externa",
+     "Theca externa → basal lamina → interna → granulosa",
+     "Theca externa → interna → basal lamina → granulosa"
+    ]
+   },
+   "q_ai_cl_202": {
+    "from": "6e39123d7bed",
+    "q": "Size of the preovulatory follicle?",
+    "opts": [
+     "Sow > cow > mare",
+     "Mare > cow > sow",
+     "Cow > mare > sow",
+     "All about the same"
+    ]
+   },
+   "q_ai_cl_141": {
+    "from": "1c3b4ad9aa9c",
+    "q": "What causes luteolysis in the cow and ewe?",
+    "opts": [
+     "GnRH",
+     "LH",
+     "FSH",
+     "PGF2α from the uterus"
+    ]
+   },
+   "q_ai_cl_142": {
+    "from": "6f0d73e49ab4",
+    "q": "Primordial → primary follicle: the key change is ______.",
+    "opts": [
+     "An antrum appears",
+     "Moves to the medulla",
+     "Follicular cells become cuboidal",
+     "New follicle from surface epithelium"
+    ]
+   },
+   "q_ai_cl_143": {
+    "from": "3b37d22a83fe",
+    "q": "Vessels enter the ovary through the ______. (1 word)"
+   },
+   "q_ai_cl_144": {
+    "from": "f08c4e00676a",
+    "q": "Secondary vs. primary follicle?",
+    "opts": [
+     "Ready to ovulate",
+     "Multilayered granulosa; theca forms",
+     "First polar body extruded",
+     "Begins to luteinize"
+    ]
+   },
+   "q_ai_cl_145": {
+    "from": "c7b143195b9b",
+    "q": "Blood supply of the follicle before ovulation?",
+    "opts": [
+     "Theca only; granulosa avascular",
+     "Granulosa only",
+     "Neither",
+     "Both"
+    ]
+   },
+   "q_ai_cl_146": {
+    "from": "0b7c83146886",
+    "q": "The cell mass holding the oocyte is the ______ and oocyte. (2 words)"
+   },
+   "q_ai_cl_147": {
+    "from": "6fa3a45d2e98",
+    "q": "The ostium of the uterine tube opens into the ______.",
+    "opts": [
+     "Uterine horn",
+     "Peritoneal cavity",
+     "Follicular antrum",
+     "Pelvic connective tissue"
+    ]
+   },
+   "q_ai_cl_148": {
+    "from": "a60b001573ec",
+    "q": "Compare the ampulla and isthmus: folds, lumen and muscle. How do you tell them apart on a slide?"
+   },
+   "q_ai_cl_149": {
+    "from": "a8f3e8b1721a",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Isthmus",
+     "Ampulla",
+     "Ampullary-isthmic junction",
+     "Utero-tubal junction"
+    ]
+   },
+   "q_ai_cl_150": {
+    "from": "165b333d086e",
+    "q": "Where are sperm stored in the uterine tube before ovulation?",
+    "opts": [
+     "Isthmus",
+     "Ampulla",
+     "Infundibulum",
+     "Fimbriae"
+    ]
+   },
+   "q_ai_cl_203": {
+    "from": "244a6bcb187b",
+    "q": "Position of the bitch's ovaries?",
+    "opts": [
+     "Pelvic inlet",
+     "Near the inguinal canal",
+     "Near kidneys; left more cranial",
+     "Near kidneys; right more cranial"
+    ]
+   },
+   "q_ai_cl_151": {
+    "from": "f3468224d297",
+    "q": "Which is true of the sow's cervix?",
+    "opts": [
+     "Interlocking pads; has a fornix",
+     "Closed chambers; semen stays in vagina",
+     "Interlocking pads; no fornix",
+     "Pads only in estrus"
+    ]
+   },
+   "q_ai_cl_152": {
+    "from": "8dcd3229e0a4",
+    "q": "Which is true of the mare's cervix?",
+    "opts": [
+     "Annular folds; uterine ejaculation",
+     "Longitudinal folds; uterine ejaculation",
+     "Longitudinal folds; vaginal deposition",
+     "Folds at vaginal end only"
+    ]
+   },
+   "q_ai_cl_153": {
+    "from": "a106fa0909fb",
+    "q": "The caudal opening of the cervical canal is the ______. (3 words)"
+   },
+   "q_ai_cl_154": {
+    "from": "6a4ebccca0d1",
+    "q": "Which is true of the cow's cervical rings?",
+    "opts": [
+     "4–5; no barrier",
+     "1–2; mostly smooth muscle",
+     "4–5; only in pregnancy",
+     "4–5; barrier; connective tissue wall"
+    ]
+   },
+   "q_ai_cl_155": {
+    "from": "9ab1d151cc23",
+    "q": "In cow AI, where is semen deposited?",
+    "opts": [
+     "Uterine body, just past the cervix",
+     "Vaginal fornix",
+     "Mid-cervix",
+     "Uterine tube"
+    ]
+   },
+   "q_ai_cl_156": {
+    "from": "095105e9bd29",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Urethra",
+     "Cervical canal",
+     "Suburethral diverticulum",
+     "Fornix"
+    ]
+   },
+   "q_ai_cl_157": {
+    "from": "1e86cee3194d",
+    "q": "Where is the sphincter marked on Female p.31?",
+    "opts": [
+     "At the vulvar cleft",
+     "Vagina–vestibule junction; urethra just caudal",
+     "Cervix–fornix junction",
+     "Mid-vestibule"
+    ]
+   },
+   "q_ai_cl_158": {
+    "from": "ad382370a030",
+    "q": "Function of the cranial vagina?",
+    "opts": [
+     "Guide only",
+     "Birth canal only",
+     "Copulation; sperm storage",
+     "Copulation, birth canal, semen deposition"
+    ]
+   },
+   "q_ai_cl_159": {
+    "from": "a628023b0394",
+    "q": "Give the boundaries, epithelium and openings of the vestibule, with one species difference."
+   },
+   "q_ai_cl_160": {
+    "from": "6ee0a8414896",
+    "q": "The lower \"Constrictor\" muscle above the clitoris is the Constrictor ______ muscle. (1 word)"
+   },
+   "q_ai_cl_204": {
+    "from": "04a3532ae5eb",
+    "q": "Which is true of the suburethral diverticulum?",
+    "opts": [
+     "Ruminants, pigs; not horses; blocks catheter",
+     "Horses, ruminants; not pigs",
+     "All species; causes dystocia",
+     "Pigs, horses; not ruminants"
+    ]
+   },
+   "q_ai_cl_161": {
+    "from": "96fef381425b",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Vestibular bulb",
+     "Constrictor vestibuli muscle",
+     "Clitoral fossa",
+     "Orifices of minor vestibular gland"
+    ]
+   },
+   "q_ai_cl_162": {
+    "from": "2dcd7827124e",
+    "q": "The pouch between the uterus and bladder is the ______ pouch. (1 word)"
+   },
+   "q_ai_cl_163": {
+    "from": "e5ba847b8d27",
+    "q": "The bitch's mesometrium attaches to ______.",
+    "opts": [
+     "Ovary to sublumbar region",
+     "Uterine horn, body, cervix and cranial vagina",
+     "Uterine horns only",
+     "The whole vagina and vestibule"
+    ]
+   },
+   "q_ai_cl_164": {
+    "from": "da9f73847626",
+    "q": "With the mesovarium, which fold encloses the bitch's ovarian bursa? ______ (1 word)"
+   },
+   "q_ai_cl_165": {
+    "from": "4d8a74fe7402",
+    "q": "Cranial-to-caudal order around the bitch's ovary?",
+    "opts": [
+     "Ovarian lig. → ovary → suspensory → horn → round",
+     "Suspensory → ovary → round → horn → ovarian lig.",
+     "Round → ovary → ovarian lig. → horn → suspensory",
+     "Suspensory → ovary → ovarian lig. → horn → round"
+    ]
+   },
+   "q_ai_cl_166": {
+    "from": "9c2f88c7b5ba",
+    "q": "How is the vaginal fornix formed?",
+    "opts": [
+     "Cervix projects into the vagina",
+     "Fold from sphincter contraction",
+     "Recess behind the last cervical ring",
+     "Peritoneal pouch"
+    ]
+   },
+   "q_ai_cl_167": {
+    "from": "58fd12555a5d",
+    "q": "The winding dashed line in the cow's cervix shows ______.",
+    "opts": [
+     "Interdigitating pads",
+     "Straight lumen, stretched",
+     "Path between offset rings",
+     "Blood vessels"
+    ]
+   },
+   "q_ai_cl_168": {
+    "from": "bda224577eda",
+    "q": "Which species have Gartner's ducts (handout)?",
+    "opts": [
+     "Mare and bitch",
+     "Ewe and mare",
+     "Cow and sow",
+     "Bitch and queen"
+    ]
+   },
+   "q_ai_cl_169": {
+    "from": "b5ffc7acbcdb",
+    "q": "What do the Wolffian and Müllerian ducts become in each sex? Why do remnants appear in the opposite sex?"
+   },
+   "q_ai_cl_170": {
+    "from": "71ef36a30f6a",
+    "q": "Where is IUB on the cow's opened tract?",
+    "opts": [
+     "Caudal cervix, by the fornix",
+     "Mid-cervix",
+     "Tip of the uterine horn",
+     "Cranial end of cervix, midline"
+    ]
+   },
+   "q_ai_cl_205": {
+    "from": "ec3d3e8647cf",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Gartner's ducts",
+     "Suburethral diverticulum",
+     "Orifice of greater vestibular gland",
+     "Urethral opening"
+    ]
+   },
+   "q_ai_cl_171": {
+    "from": "e574d67bdcb6",
+    "q": "In the ewe, the IUB is ______ the EUB.",
+    "opts": [
+     "At the same level as",
+     "Cranial to",
+     "Caudal to",
+     "In the cervix, away from"
+    ]
+   },
+   "q_ai_cl_172": {
+    "from": "68fa364983bc",
+    "q": "The male homologue of the utero-ovarian ligament is the ______.",
+    "opts": [
+     "Ligament of tail of epididymis",
+     "Proper ligament of testis",
+     "Mesorchium",
+     "Scrotal ligament"
+    ]
+   },
+   "q_ai_cl_173": {
+    "from": "434897f51dc6",
+    "q": "The vestibular (Bartholin) gland is homologous to the male ______.",
+    "opts": [
+     "Prostate gland",
+     "Vesicular gland",
+     "Ampullary gland",
+     "Bulbourethral gland"
+    ]
+   },
+   "q_ai_cl_174": {
+    "from": "b87c3d71a71d",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Caruncle",
+     "Uterine velum",
+     "Vagina",
+     "Vestibule"
+    ]
+   },
+   "q_ai_cl_175": {
+    "from": "9941ee3763d1",
+    "q": "Which is true of the mare's ovarian tunica albuginea?",
+    "opts": [
+     "Covers most of the surface; ovulation only at the fossa",
+     "Absent",
+     "Only at the fossa",
+     "Between central cortex and outer medulla"
+    ]
+   },
+   "q_ai_cl_176": {
+    "from": "e45ecff040fd",
+    "q": "Where is the mare's ovulation fossa?",
+    "opts": [
+     "Dorsal border, at the hilus",
+     "Cranial end",
+     "Ventral free border",
+     "Caudal end"
+    ]
+   },
+   "q_ai_cl_177": {
+    "from": "c6af0e7a8fd8",
+    "q": "Why is the ewe's endometrium labelled C/IcE but the mare's and sow's EF?",
+    "opts": [
+     "C is muscle; EF are cervical rings",
+     "EF are flat caruncles",
+     "C appears only in pregnancy",
+     "Ruminants have caruncles; mare and sow only folds"
+    ]
+   },
+   "q_ai_cl_178": {
+    "from": "2f21a95ecbb5",
+    "q": "The depression on the mare's ovary where follicles rupture is the ______. (2 words)"
+   },
+   "q_ai_cl_179": {
+    "from": "62fc623908c7",
+    "q": "The mare's mucosal fold between cranial vagina and vestibule is the ______. (2 words)"
+   },
+   "q_ai_cl_180": {
+    "from": "a6b63d98297c",
+    "q": "Uterus proportions of mare vs. bitch?",
+    "opts": [
+     "Mare: large body, short horns; bitch: small body, long horns",
+     "The reverse",
+     "Both: coiled horns, tiny body",
+     "Bitch: two cervices"
+    ]
+   },
+   "q_ai_cl_206": {
+    "from": "08930eec18ec",
+    "q": "Compare the vestibular glands of the cow and bitch: size, number, ducts and where they open."
+   },
+   "q_ai_cl_181": {
+    "from": "a08684c5ae95",
+    "q": "Where do the bitch's hypogastric nerves run?",
+    "opts": [
+     "Toward the diaphragm",
+     "Through the inguinal canal",
+     "From the caudal mesenteric ganglion into the pelvis",
+     "Along the suspensory ligament"
+    ]
+   },
+   "q_ai_cl_182": {
+    "from": "2309f6ed904e",
+    "q": "Where does the bitch's genitofemoral nerve leave the abdomen?",
+    "opts": [
+     "Superficial inguinal ring",
+     "Obturator foramen",
+     "To the perineum",
+     "Near the last rib"
+    ]
+   },
+   "q_ai_cl_183": {
+    "from": "96e640345459",
+    "q": "The midline between the bitch's labia is the ______. (2 words)"
+   },
+   "q_ai_cl_184": {
+    "from": "a2741f628e7b",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Uterine branch",
+     "Uterine a. and v.",
+     "Ureter",
+     "Round lig."
+    ]
+   },
+   "q_ai_cl_185": {
+    "from": "f38cbbe87a0a",
+    "q": "Where do the bitch's ovarian vessels run?",
+    "opts": [
+     "Beside the vagina and cervix",
+     "Along the uterine horn",
+     "Through the inguinal canal",
+     "From the midline, caudal to the kidney, to the ovary"
+    ]
+   },
+   "q_ai_cl_186": {
+    "from": "a19e86394d07",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "Ascending uterine tube",
+     "Ovarian ligament",
+     "Opening of the ovarian bursa",
+     "Uterine horn"
+    ]
+   },
+   "q_ai_cl_187": {
+    "from": "2adeb0cfcca4",
+    "q": "What forms the wall of the bitch's ovarian bursa, where is its opening, and what is inside?"
+   },
+   "q_ai_cl_188": {
+    "from": "6df5ee855f17",
+    "q": "The winding tube on the lateral surface of the bitch's ovary is the ______. (3 words)"
+   },
+   "q_ai_cl_189": {
+    "from": "956bf53bd333",
+    "q": "Cranial-to-caudal order in the bitch's tract?",
+    "opts": [
+     "Uterine ostium → urethral orifice → vaginal ostium → clitoral fossa",
+     "Uterine ostium → vaginal ostium → urethral orifice → clitoral fossa",
+     "Vaginal ostium → uterine ostium → urethral orifice → clitoral fossa",
+     "Uterine ostium → vaginal ostium → clitoral fossa → urethral orifice"
+    ]
+   },
+   "q_ai_cl_190": {
+    "from": "acb31df61b83",
+    "q": "Where is the uterine ostium of the uterine tube?",
+    "opts": [
+     "Tube joins uterine horn",
+     "Cervix into vagina",
+     "Cervix into uterine body",
+     "Ovarian end with fimbriae"
+    ]
+   },
+   "q_ai_cl_207": {
+    "from": "441d2e6ab448",
+    "q": "In the bitch, fimbriae at the bursal opening ______.",
+    "opts": [
+     "Secrete estrogen",
+     "Catch oocytes from the other ovary",
+     "Drain follicular fluid",
+     "Seal the opening"
+    ]
+   },
+   "q_ai_cl_208": {
+    "from": "45583a0a3595",
+    "q": "Course of the bitch's uterine tube?",
+    "opts": [
+     "Straight caudally, medial to ovary",
+     "Cranially around the ovary, then caudally on its lateral side",
+     "Caudally, then around the caudal pole",
+     "Straight in the mesometrium"
+    ]
+   },
+   "q_ai_cl_191": {
+    "from": "15b21449ced6",
+    "q": "Which is true of the utero-tubal junction?",
+    "opts": [
+     "It is the ampullary-isthmic junction",
+     "Regulates passage of sperm, ova, embryos",
+     "Tube widens here",
+     "Lies in the ovarian bursa"
+    ]
+   },
+   "q_ai_cl_192": {
+    "from": "a9196ecba200",
+    "q": "How does the oocyte enter the infundibulum?",
+    "opts": [
+     "Fimbriae grasp it",
+     "Sphincter suction",
+     "It swims",
+     "Ciliary beating of fimbriae"
+    ]
+   },
+   "q_ai_cl_193": {
+    "from": "c36b86394138",
+    "q": "What is the vestibular bulb?",
+    "opts": [
+     "Erectile tissue medial to constrictor vestibuli",
+     "Fat pad",
+     "Row of small glands",
+     "Sphincter at vaginal ostium"
+    ]
+   },
+   "q_ai_cl_194": {
+    "from": "c840a951fea2",
+    "q": "Which is true of the clitoral fossa?",
+    "opts": [
+     "Opening of the suburethral diverticulum",
+     "Roof opening of vestibular glands",
+     "Recess around the cervix",
+     "Caudal floor of vestibule; urethra opens cranial to it"
+    ]
+   },
+   "q_ai_cl_195": {
+    "from": "cecdfb794e29",
+    "q": "The upper end of the vulvar opening is the dorsal ______. (1 word)"
+   },
+   "q_ai_cl_196": {
+    "from": "1f73d115e683",
+    "q": "Where is the bitch's vaginal orifice?",
+    "opts": [
+     "Just inside the vulva",
+     "In the pelvis, dorsal to the vulva",
+     "At the cervix",
+     "Ventral to the pelvic symphysis"
+    ]
+   },
+   "q_ai_cl_197": {
+    "from": "b11da8eb7ee8",
+    "q": "The bitch's ovarian artery is homologous to the male's ______.",
+    "opts": [
+     "Artery of ductus deferens",
+     "Artery of penis",
+     "Testicular artery",
+     "External pudendal artery"
+    ]
+   },
+   "q_ai_cl_198": {
+    "from": "0a58b00c2cee",
+    "q": "[Figure] What is in the dark box?",
+    "opts": [
+     "V. cava caudalis",
+     "Ureter",
+     "Aorta abdominalis",
+     "V. ovarica"
+    ]
+   },
+   "q_ai_cl_199": {
+    "from": "0fdfb41f6d86",
+    "q": "The cow has 4–5 ______ rings in the cervix. (1 word)"
+   },
+   "q_ai_cl_200": {
+    "from": "a82a403d232f",
+    "q": "The ovarian cortex (non-mare) mainly contains ______.",
+    "opts": [
+     "Follicles, CL and corpus albicans",
+     "Large vessels and nerves",
+     "Only CL",
+     "Surface epithelium"
+    ]
+   },
+   "q_ai_cl_209": {
+    "from": "11d73960fa5b",
+    "q": "Layer b (tunica albuginea of the ovary) is ______.",
+    "opts": [
+     "Surface cuboidal epithelium",
+     "Smooth muscle between cortex and medulla",
+     "Dense connective tissue under the surface epithelium",
+     "Cells around each follicle"
+    ]
+   },
+   "q_ai_cl_210": {
+    "from": "9328690d2b61",
+    "q": "Where is the clitoris, what forms it, what is its male homologue, and how does it differ in mare and bitch?"
+   },
+   "q1": {
+    "from": "64ac9a4a6b1f",
+    "q": "[2021 Q1] Whose penis is Figure 1?"
+   },
+   "q2": {
+    "from": "fad9bee0b00b",
+    "q": "[2021 Q2] Which animal has one piece of bone inside the penis?"
+   },
+   "q7": {
+    "from": "0cd06c72e673",
+    "q": "[2021 Q7] Whose testes remain within the abdomen throughout life?"
+   },
+   "q10": {
+    "from": "c81162fbab75",
+    "q": "[2021 Q10] Whose cervix is Figure 2?"
+   },
+   "q16": {
+    "from": "44e7cb309716",
+    "q": "[2021 Q16] How many pairs of mammary does cow have?"
+   },
+   "q20": {
+    "from": "cfe8181ccb12",
+    "q": "[2021 Q20] Where is the open of avian vagina?"
+   },
+   "q_sa3": {
+    "from": "0627fa957e06",
+    "q": "[2021 SA3] Please describe what ovulation fossa is."
+   },
+   "q_sa6": {
+    "from": "daab7e76ab65",
+    "q": "[2021 SA6] Please explain what the sperm storage tubule is (animal/location/function)."
+   }
+  },
+  "add": [
+   {
+    "id": "q_px_dog_gland",
+    "type": "mc",
+    "q": "Which is the only accessory sex gland of the dog?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The dog has only the prostate as its accessory sex gland; it has no vesicular glands and no bulbourethral glands (the tom has a prostate and bulbourethral glands).",
+    "explainZh": "公犬唯一的副性腺是前列腺，沒有儲精囊也沒有尿道球腺（公貓有前列腺和尿道球腺）。",
+    "units": [
+     "prostate",
+     "vesicular-gland",
+     "bulbourethral-gland"
+    ],
+    "opts": [
+     "Vesicular gland",
+     "Prostate",
+     "Bulbourethral gland",
+     "Coagulating gland"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_px_boar_cervix",
+    "type": "mc",
+    "q": "At mating, the boar's penis enters the sow's ______.",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The boar's corkscrew glans screws into the interdigitating prominences of the sow's cervix, and semen is ejaculated into the cervix and uterus.",
+    "explainZh": "公豬螺旋狀龜頭鎖進母豬子宮頸的交錯指狀軟墊，精液直接射入子宮頸與子宮。",
+    "units": [
+     "cervix-uteri",
+     "interdigitating-prominence"
+    ],
+    "opts": [
+     "Vestibule",
+     "Vagina",
+     "Cervix",
+     "Uterine horn"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_px_sperm_route",
+    "type": "mc",
+    "q": "Route of sperm, inside to outside?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sperm leave the seminiferous tubules, pass the straight tubules and rete testis, then the efferent ductules into the epididymis (head → body → tail), then the ductus deferens and finally the urethra.",
+    "explainZh": "精子由曲細精管出來，經直細精管、睪丸網、輸出小管進入副睪（頭→體→尾），再經輸精管到尿道。",
+    "units": [
+     "seminiferous-tubule",
+     "rete-testis",
+     "epididymis",
+     "ductus-deferens"
+    ],
+    "opts": [
+     "Seminiferous tubule → Rete testis → Epididymis → Ductus deferens → Urethra",
+     "Rete testis → Seminiferous tubule → Epididymis → Ductus deferens → Urethra",
+     "Seminiferous tubule → Epididymis → Rete testis → Ductus deferens → Urethra",
+     "Seminiferous tubule → Rete testis → Ductus deferens → Epididymis → Urethra"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_px_testicond",
+    "type": "mc",
+    "q": "Whose testes do NOT stay in the abdomen for life?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Elephants, hyraxes and the giant anteater are testicond (testes stay in the abdomen for life). Rabbits, insectivores and bats move the testes into the scrotum seasonally.",
+    "explainZh": "大象、蹄兔、大食蟻獸的睪丸終生留在腹腔；兔子、食蟲動物、蝙蝠是季節性下降。",
+    "units": [
+     "testis"
+    ],
+    "opts": [
+     "Elephant",
+     "Hyrax",
+     "Giant anteater",
+     "Rabbit"
+    ],
+    "ans": 3
+   },
+   {
+    "id": "q_px_epid_fn",
+    "type": "mc",
+    "q": "Which is NOT a function of the epididymis?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The epididymis transports, concentrates, matures and stores sperm (mainly in the tail). Spermatogenesis happens in the seminiferous tubules of the testis.",
+    "explainZh": "副睪負責運送、濃縮、成熟、貯存精子（主要在副睪尾）；精子生成在睪丸的曲細精管。",
+    "units": [
+     "epididymis",
+     "tail-of-epididymis"
+    ],
+    "opts": [
+     "Sperm maturation",
+     "Sperm concentration",
+     "Sperm storage",
+     "Spermatogenesis"
+    ],
+    "ans": 3
+   },
+   {
+    "id": "q_px_tom_spines",
+    "type": "mc",
+    "q": "Whose penis has spines?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The tom's glans bears keratinized penile spines that stimulate the queen (an induced ovulator); they are androgen-dependent and regress after castration.",
+    "explainZh": "公貓龜頭有角質化陰莖棘，刺激母貓誘發排卵；靠雄性素維持，去勢後退化。",
+    "units": [
+     "penile-spines"
+    ],
+    "opts": [
+     "Dog",
+     "Tom",
+     "Boar",
+     "Bull"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_px_vg_open",
+    "type": "mc",
+    "q": "Where does the vesicular gland duct open?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The vesicular gland duct opens into the start of the pelvic urethra just caudal to the bladder neck, on the colliculus seminalis beside the ductus deferens (Male p.29). Some recalled versions say “where the bladder joins the urethra” – that is the same spot.",
+    "explainZh": "儲精囊導管開口在膀胱頸後方、骨盆部尿道起始處的精阜（與輸精管並排，Male p.29）。考古整理寫「膀胱接尿道處」指的就是這裡。",
+    "units": [
+     "vesicular-gland",
+     "duct-of-vesicular-gland",
+     "colliculus-seminalis"
+    ],
+    "opts": [
+     "Into the bladder",
+     "Into the ureter",
+     "Into the pelvic urethra",
+     "Into the penile urethra"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_px_bitch_mammae",
+    "type": "mc",
+    "q": "How many pairs of mammary glands does the bitch have?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The bitch has 4–5 pairs of mammary glands (thoracic to inguinal), and each teat has about 5–6 teat canals (Senger).",
+    "explainZh": "母犬有 4–5 對乳腺（胸部到腹股溝），每個乳頭約 5–6 條乳頭管（Senger）。",
+    "units": [
+     "mammary-gland",
+     "teat-canal"
+    ],
+    "opts": [
+     "1",
+     "2",
+     "4–5",
+     "6–8"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_px_ewe_mammae",
+    "type": "mc",
+    "q": "The ewe has ______ pair(s) of mammary glands and ______ teat canal(s) per teat.",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ewe and goat: 1 pair of mammary glands, 1 teat canal per teat. Cow: 2 pairs, 1 canal per teat. Mare: 1 pair, 2–3 canals.",
+    "explainZh": "母羊、母山羊：1 對乳腺、每乳頭 1 條乳頭管；母牛 2 對、每乳頭 1 條；母馬 1 對、每乳頭 2–3 條。",
+    "units": [
+     "mammary-gland",
+     "teat-canal"
+    ],
+    "opts": [
+     "1; 1",
+     "2; 1",
+     "1; 2",
+     "2; 2"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_px_ovary_endo",
+    "type": "mc",
+    "q": "Which has NO endocrine function?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Theca interna makes androgens, granulosa cells convert them to estradiol, and the corpus luteum secretes progesterone. The oocyte is the germ cell and has no endocrine role.",
+    "explainZh": "內鞘膜細胞產生雄性素、顆粒細胞轉成雌二醇、黃體分泌黃體素；卵母細胞是生殖細胞，不具內分泌功能。",
+    "units": [
+     "oocyte",
+     "theca-folliculi",
+     "granulosa-cells",
+     "corpus-luteum"
+    ],
+    "opts": [
+     "Theca interna",
+     "Granulosa cells",
+     "Corpus luteum",
+     "Oocyte"
+    ],
+    "ans": 3
+   },
+   {
+    "id": "q_px_pgf",
+    "type": "mc",
+    "q": "PGF2α that causes luteolysis comes from the ______.",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "In ruminants the uterus (endometrium) releases PGF2α, which reaches the ovary and lyses the corpus luteum if there is no pregnancy.",
+    "explainZh": "反芻獸未懷孕時由子宮（子宮內膜）分泌 PGF2α，送到卵巢使黃體退化。",
+    "units": [
+     "corpus-luteum",
+     "endometrium"
+    ],
+    "opts": [
+     "Ovary",
+     "Uterus",
+     "Anterior pituitary",
+     "Hypothalamus"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_px_left_ovary",
+    "type": "mc",
+    "q": "Whose left ovary is more active?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Right ovary more active: cow and ewe. Left ovary more active: sow and mare. In birds only the left ovary develops.",
+    "explainZh": "右側卵巢較活躍：牛、羊；左側較活躍：豬、馬；禽類只有左側卵巢發育。",
+    "units": [
+     "ovary"
+    ],
+    "opts": [
+     "Cow",
+     "Ewe",
+     "Mare",
+     "Queen"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_px_tube_fn",
+    "type": "mc",
+    "q": "Which is NOT a function of the uterine tube?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The uterine tube transports gametes, is the site of fertilization (ampullary-isthmic junction), supports the early embryo and carries it to the uterus. Implantation happens in the uterus.",
+    "explainZh": "輸卵管負責運送配子、受精（壺腹峽部交界）、支持早期胚胎並送到子宮；著床在子宮。",
+    "units": [
+     "uterine-tube",
+     "ampullary-isthmic-junction"
+    ],
+    "opts": [
+     "Gamete transport",
+     "Site of fertilization",
+     "Early embryo support",
+     "Implantation"
+    ],
+    "ans": 3
+   },
+   {
+    "id": "q_px_tube_order",
+    "type": "mc",
+    "q": "Order of the uterine tube from the ovary?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "From the ovary: fimbriae around the abdominal ostium → infundibulum → ampulla → isthmus → utero-tubal junction.",
+    "explainZh": "由卵巢端：繖（圍著腹腔口）→漏斗部→壺腹部→峽部→子宮輸卵管交界。",
+    "units": [
+     "uterine-tube",
+     "fimbriae-of-uterine-tube",
+     "infundibulum-of-uterine-tube",
+     "ampulla-of-uterine-tube",
+     "isthmus-of-uterine-tube"
+    ],
+    "opts": [
+     "Fimbriae → Infundibulum → Ampulla → Isthmus",
+     "Infundibulum → Fimbriae → Isthmus → Ampulla",
+     "Ampulla → Infundibulum → Isthmus → Fimbriae",
+     "Fimbriae → Ampulla → Infundibulum → Isthmus"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_px_f_order",
+    "type": "mc",
+    "q": "Order of the female tract from the ovary?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Ovary → oviduct (uterine tube) → uterine horn → uterine body → cervix → vagina (→ vestibule → vulva).",
+    "explainZh": "卵巢→輸卵管→子宮角→子宮體→子宮頸→陰道（→陰道前庭→陰門）。",
+    "units": [
+     "uterine-tube",
+     "uterine-horn",
+     "uterine-body",
+     "cervix-uteri",
+     "vagina"
+    ],
+    "opts": [
+     "Ovary → Oviduct → Uterine horn → Uterine body → Cervix → Vagina",
+     "Ovary → Uterine horn → Oviduct → Uterine body → Cervix → Vagina",
+     "Ovary → Oviduct → Uterine body → Uterine horn → Cervix → Vagina",
+     "Ovary → Oviduct → Uterine horn → Cervix → Uterine body → Vagina"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_px_m_order",
+    "type": "mc",
+    "q": "Order along the bull's tract?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sperm go testis → epididymis → ductus deferens; the glands then add secretions along the pelvic urethra from cranial to caudal: vesicular gland → prostate → bulbourethral gland, then the penis. (One recalled version puts the ductus deferens after the glands – that order is wrong.)",
+    "explainZh": "睪丸→副睪→輸精管；之後沿骨盆部尿道由前到後加入儲精囊→前列腺→尿道球腺的分泌，再到陰莖。考古整理把輸精管排在腺體之後，那個順序是錯的。",
+    "units": [
+     "ductus-deferens",
+     "vesicular-gland",
+     "prostate",
+     "bulbourethral-gland"
+    ],
+    "opts": [
+     "Testis → Epididymis → Ductus deferens → Vesicular gland → Prostate → Bulbourethral gland → Penis",
+     "Testis → Epididymis → Vesicular gland → Prostate → Bulbourethral gland → Ductus deferens → Penis",
+     "Testis → Ductus deferens → Epididymis → Prostate → Vesicular gland → Bulbourethral gland → Penis",
+     "Testis → Epididymis → Ductus deferens → Bulbourethral gland → Prostate → Vesicular gland → Penis"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_px_duplex",
+    "type": "mc",
+    "q": "Which animal has a duplex uterus?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Duplex (2 cervices): rabbit, mouse, opossum. Simplex: primates. Bicornuate: ewe, cow, sow, mare, dog, cat.",
+    "explainZh": "雙子宮（兩個子宮頸）：兔、鼠、負鼠；單子宮：靈長類；雙角子宮：羊、牛、豬、馬、犬、貓。",
+    "units": [
+     "uterus",
+     "cervix-uteri"
+    ],
+    "opts": [
+     "Cow",
+     "Mare",
+     "Rabbit",
+     "Bitch"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_vvs_divide",
+    "type": "mc",
+    "q": "The vulvo-vaginal sphincter divides the tract into ______.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "It lies at the vagina–vestibule junction and divides the female tubular tract into the anterior (cranial) vagina and the posterior (caudal) vestibule; the urethra opens just caudal to it.",
+    "explainZh": "它位於陰道與前庭交界，把母畜管狀生殖道分成前（頭側）陰道與後（尾側）陰道前庭；尿道外口緊接在它的尾側。",
+    "units": [
+     "vulvovaginal-sphincter",
+     "vestibule",
+     "anterior-vagina"
+    ],
+    "opts": [
+     "Cervix and vagina",
+     "Cranial vagina and caudal vestibule",
+     "Vestibule and vulva",
+     "Uterus and cervix"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_vvs_fn",
+    "type": "mc",
+    "q": "Which is NOT a function of the vulvo-vaginal sphincter?",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Functions: barrier against contamination, prevention of urine backflow, and a reproductive role (relaxes during parturition; works with the male dog's bulbus glandis to finish copulation). Lubricating mucus comes from the vestibular glands, not the sphincter.",
+    "explainZh": "功能：防污染屏障、防止尿液逆流、生殖角色（分娩時放鬆；配合公犬龜頭球完成交配）。潤滑黏液是前庭腺分泌的，不是括約肌。",
+    "units": [
+     "vulvovaginal-sphincter"
+    ],
+    "opts": [
+     "Barrier against contamination",
+     "Prevents urine backflow",
+     "Secretes lubricating mucus",
+     "Relaxes during parturition"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_vvs_tie",
+    "type": "mc",
+    "q": "In the bitch, the vulvo-vaginal sphincter works with the male's ______ to finish copulation.",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "During the tie the bulbus glandis swells inside the vestibule and the bitch's sphincter closes behind it, keeping the two dogs locked until copulation is finished.",
+    "explainZh": "交配鎖結時公犬龜頭球在前庭內膨大，母犬括約肌在它後方收縮，把兩者鎖住直到交配完成。",
+    "units": [
+     "vulvovaginal-sphincter",
+     "bulbus-glandis"
+    ],
+    "opts": [
+     "Os penis",
+     "Bulbus glandis",
+     "Pars longa glandis",
+     "Prepuce"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_vvs_alias",
+    "type": "cloze",
+    "q": "The vulvo-vaginal sphincter is also called the ______ sphincter. (1 word)",
+    "badges": [
+     "important"
+    ],
+    "examRef": null,
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Other names: vestibulovaginal sphincter, vestibular constrictor muscle, vestibulovaginal ring/seal.",
+    "explainZh": "別名：vestibulovaginal sphincter、vestibular constrictor muscle、vestibulovaginal ring／seal。",
+    "units": [
+     "vulvovaginal-sphincter",
+     "constrictor-vestibuli-muscle"
+    ],
+    "clozeAns": "vestibulovaginal",
+    "clozeAccept": [
+     "vestibulovaginal",
+     "vestibulo-vaginal",
+     "vestibulovaginal sphincter",
+     "vestibulo-vaginal sphincter"
+    ]
+   }
+  ],
+  "exam": [
+   "prostate",
+   "cervix-uteri",
+   "seminiferous-tubule",
+   "rete-testis",
+   "epididymis",
+   "ductus-deferens",
+   "testis",
+   "penile-spines",
+   "vesicular-gland",
+   "mammary-gland",
+   "teat-canal",
+   "oocyte",
+   "corpus-luteum",
+   "ovary",
+   "uterine-tube",
+   "fimbriae-of-uterine-tube",
+   "infundibulum-of-uterine-tube",
+   "ampulla-of-uterine-tube",
+   "isthmus-of-uterine-tube",
+   "uterus",
+   "uterine-horn",
+   "uterine-body",
+   "interdigitating-prominence",
+   "caruncle"
+  ],
+  "units": {
+   "vulvovaginal-sphincter": {
+    "set": {
+     "en": "vulvo-vaginal sphincter (vestibulovaginal sphincter)"
+    },
+    "content": {
+     "intro": [
+      "位於陰道與陰道前庭交界的環狀括約肌，把母畜管狀生殖道分成前（頭側）陰道與後（尾側）陰道前庭；尿道外口緊接在它的尾側（講義 Female p.31 綠線與綠色箭頭、補充投影片 Vulvo-Vaginal Sphincter）。",
+      "別名：vestibulovaginal sphincter、vestibular constrictor muscle（前庭收縮肌）、vestibulovaginal ring／seal。"
+     ],
+     "inter": [
+      [
+       "外界細菌與糞便",
+       "陰道前庭括約肌",
+       "收縮關閉",
+       "擋住污染物進入前陰道與子宮（防污染屏障）"
+      ],
+      [
+       "尿液（尿道外口在括約肌尾側）",
+       "陰道前庭括約肌",
+       "關閉",
+       "防止尿液逆流進陰道"
+      ],
+      [
+       "分娩時胎兒下降",
+       "陰道前庭括約肌",
+       "放鬆",
+       "讓胎兒通過產道"
+      ],
+      [
+       "公犬龜頭球（bulbus glandis）",
+       "陰道前庭括約肌",
+       "在龜頭球後方收縮",
+       "兩者配合形成交配鎖結，完成交配"
+      ]
+     ],
+     "fnMain": "分隔前陰道與陰道前庭的環狀括約肌：平時關閉，是防污染、防尿液逆流的屏障；分娩時放鬆，交配時配合公犬龜頭球完成交配。",
+     "fnMainEn": "Ring sphincter dividing the cranial vagina from the caudal vestibule: a barrier against contamination and urine backflow; relaxes during parturition and works with the male dog's bulbus glandis to finish copulation.",
+     "fnPts": [
+      "位置：陰道與陰道前庭交界；尿道外口緊接在尾側",
+      "功能一：防污染屏障（barrier against contamination）",
+      "功能二：防止尿液逆流（prevention of urine backflow）",
+      "功能三：生殖角色，分娩時放鬆；配合公犬 bulbus glandis 完成交配"
+     ],
+     "sp": [
+      [
+       "y",
+       "母牛：有，講義未詳述"
+      ],
+      [
+       "y",
+       "母羊：有，講義未詳述"
+      ],
+      [
+       "y",
+       "母豬：有，講義未詳述"
+      ],
+      [
+       "y",
+       "母馬：有，講義未詳述"
+      ],
+      [
+       "y",
+       "母犬：有，交配時在公犬龜頭球後方收縮，參與交配鎖結（補充投影片）"
+      ],
+      [
+       "y",
+       "母貓：有，講義未詳述"
+      ]
+     ],
+     "exam": [
+      [
+       "past",
+       "Vulvo-vaginal sphincter 別名 vestibulovaginal sphincter、vestibular constrictor muscle、vestibulovaginal ring／seal（補充投影片標題紅字）"
+      ],
+      [
+       "past",
+       "把母畜管狀生殖道分成前（頭側）陰道與後（尾側）陰道前庭；尿道外口緊接在尾側（Female p.31）"
+      ],
+      [
+       "past",
+       "三大功能：防污染屏障、防止尿液逆流、生殖角色（分娩時放鬆；配合公犬 bulbus glandis 完成交配）"
+      ],
+      [
+       "mix",
+       "前庭是泌尿與生殖共用（尿道外口在括約肌尾側）；前陰道只走生殖，不要把尿道開口記在括約肌前方"
+      ]
+     ],
+     "examEn": [
+      "Vulvo-vaginal sphincter, also called vestibulovaginal sphincter, vestibular constrictor muscle or vestibulovaginal ring/seal (red title on the supplementary slide)",
+      "Divides the female tubular tract into the anterior (cranial) vagina and the posterior (caudal) vestibule; the urethra opens just caudal to it (Female p.31)",
+      "Three functions: barrier against contamination, prevention of urine backflow, reproductive role (relaxes during parturition; cooperates with the bulbus glandis of the male dog to finish copulation)",
+      "The vestibule is shared by the urinary and genital tracts (urethral opening caudal to the sphincter); the cranial vagina is genital only"
+     ],
+     "rel": [
+      [
+       "vestibule",
+       "空間",
+       "括約肌是陰道前庭的頭側邊界"
+      ],
+      [
+       "anterior-vagina",
+       "空間",
+       "括約肌頭側是前陰道"
+      ],
+      [
+       "bulbus-glandis",
+       "功能",
+       "交配時括約肌在公犬龜頭球後方收縮，形成交配鎖結"
+      ],
+      [
+       "constrictor-vestibuli-muscle",
+       "功能",
+       "補充投影片把 vestibular constrictor muscle 列為別名"
+      ],
+      [
+       "female-urethra",
+       "空間",
+       "尿道外口緊接在括約肌尾側"
+      ]
+     ]
+    }
+   },
+   "bulbus-glandis": {
+    "examAdd": [
+     [
+      "past",
+      "交配鎖結要兩邊配合：公犬龜頭球膨大＋母犬 vulvo-vaginal sphincter 在其後方收縮（補充投影片）",
+      "The tie needs both sides: the swollen bulbus glandis and the bitch's vulvo-vaginal sphincter closing behind it (supplementary slide)"
+     ]
+    ]
+   },
+   "vestibule": {
+    "examAdd": [
+     [
+      "past",
+      "陰道前庭的頭側界是 vulvo-vaginal sphincter（vestibulovaginal sphincter），尿道外口就在它尾側",
+      "The cranial limit of the vestibule is the vulvo-vaginal (vestibulovaginal) sphincter; the urethral opening lies just caudal to it"
+     ]
+    ]
+   }
+  }
+ },
+ "avian": {
+  "short": {
+   "av_2021_q23": {
+    "from": "42454e739b8e",
+    "q": "[2021 Q23] How many kidneys does avian have?"
+   }
+  },
+  "add": [
+   {
+    "id": "av_px_rectrix",
+    "type": "mc",
+    "q": "How many tail feathers related to flight do most birds have?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Most birds have 12 rectrices (tail feathers), which act as rudder and brake in flight (handout p.16).",
+    "explainZh": "多數鳥類有 12 枚尾羽，飛行時當舵與煞車（講義 p.16）。",
+    "units": [
+     "rectrix"
+    ],
+    "opts": [
+     "8",
+     "10",
+     "12",
+     "16"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "av_px_marek",
+    "type": "mc",
+    "q": "Marek's disease in chickens enlarges the ______.",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The sciatic nerve on the caudomedial thigh becomes thickened in Marek's disease.",
+    "explainZh": "雞馬立克氏病時，大腿後內側的坐骨神經會腫大。",
+    "units": [
+     "sciatic-nerve"
+    ],
+    "opts": [
+     "Sciatic nerve",
+     "Optic nerve",
+     "Facial nerve",
+     "Trigeminal nerve"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_px_breath",
+    "type": "mc",
+    "q": "How do birds ventilate?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Birds have no diaphragm; moving the sternum and ribs changes body-cavity pressure, which moves air through the air sacs and rigid lungs.",
+    "explainZh": "鳥類沒有橫膈，靠胸骨與肋骨擺動改變體腔壓力，讓空氣流經氣囊與不膨脹的肺。",
+    "units": [
+     "sternum",
+     "diaphragm"
+    ],
+    "opts": [
+     "Diaphragm contraction",
+     "Sternum and rib movement",
+     "Lung expansion",
+     "Tracheal muscles"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_px_cloaca",
+    "type": "mc",
+    "q": "Order of the cloaca, cranial to caudal?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Coprodeum (receives the rectum) → urodeum (ureters, ductus deferens or oviduct open here) → proctodeum (opens at the vent).",
+    "explainZh": "糞道（接直腸）→尿殖道（輸尿管、輸精管或輸卵管開口）→肛道（通泄殖孔）。",
+    "units": [
+     "cloaca",
+     "coprodeum",
+     "urodeum",
+     "proctodeum"
+    ],
+    "opts": [
+     "Coprodeum → Urodeum → Proctodeum",
+     "Urodeum → Coprodeum → Proctodeum",
+     "Proctodeum → Urodeum → Coprodeum",
+     "Coprodeum → Proctodeum → Urodeum"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_px_male",
+    "type": "mc",
+    "q": "The rooster has ______.",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Birds have no grossly visible accessory sex glands, and most (chicken, pigeon, parrot) have no intromittent penis – only a phallus fold in the proctodeum. Some ducks and the ostrich have a penis.",
+    "explainZh": "鳥類沒有肉眼可見的副性腺；多數（雞、鴿、鸚鵡）也沒有插入型陰莖，只有肛道的交配皺襞；部分鴨類與鴕鳥才有陰莖。",
+    "units": [
+     "secondary-sex-gland",
+     "copulatory-apparatus"
+    ],
+    "opts": [
+     "A prostate",
+     "Vesicular glands",
+     "No accessory sex glands",
+     "Bulbourethral glands"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "av_px_upstroke",
+    "type": "mc",
+    "q": "Which muscle raises the wing (upstroke)?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Deep pectoral (supracoracoideus) – its tendon passes the triosseal canal to lift the wing. Superficial pectoral pulls the wing down. Both attach to the sternum and humerus.",
+    "explainZh": "深胸肌（喙上肌）肌腱穿過三骨孔，負責上拍；淺胸肌負責下拍。兩者都連到胸骨與肱骨。",
+    "units": [
+     "pectoral-muscle",
+     "supracoracoideus-muscle"
+    ],
+    "opts": [
+     "Superficial pectoral",
+     "Deep pectoral",
+     "Biceps brachii",
+     "Triceps brachii"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_px_blood",
+    "type": "mc",
+    "q": "Which vein is used for blood sampling in birds?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sites: brachial (wing) vein, right external jugular vein, medial metatarsal (caudal tibial) vein, occipital venous sinus, and the nail.",
+    "explainZh": "採血部位：翼下肱靜脈、右頸外靜脈、蹠內側靜脈（脛後靜脈）、枕靜脈竇、剪趾甲。",
+    "units": [
+     "brachial-vein",
+     "medial-metatarsal-vein"
+    ],
+    "opts": [
+     "Brachial vein",
+     "Caudal vena cava",
+     "Hepatic portal vein",
+     "Pulmonary vein"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_px_im",
+    "type": "mc",
+    "q": "Best IM injection site in a small pet bird?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "IM: pectoral muscle (first choice in small birds) or thigh muscles (large birds). SC: dorsal base of the neck, breast, groin.",
+    "explainZh": "肌肉注射：胸肌（小型鳥首選）或大腿肌（大型鳥）；皮下注射：頸背基部、胸部、腹股溝。",
+    "units": [
+     "pectoral-muscle",
+     "thigh-muscle"
+    ],
+    "opts": [
+     "Pectoral muscle",
+     "Thigh muscle",
+     "Neck muscle",
+     "Wing muscle"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_px_sc",
+    "type": "mc",
+    "q": "Which is NOT a SC injection site in birds?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "SC sites: dorsal base of the neck, breast region, groin. The pectoral muscle is an IM site.",
+    "explainZh": "皮下注射：頸背基部、胸部、腹股溝；胸肌是肌肉注射部位。",
+    "units": [
+     "groin",
+     "pectoral-muscle"
+    ],
+    "opts": [
+     "Dorsal base of neck",
+     "Breast region",
+     "Groin",
+     "Pectoral muscle"
+    ],
+    "ans": 3
+   },
+   {
+    "id": "av_px_pigeon",
+    "type": "mc",
+    "q": "Which bird has a two-lobed crop?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The pigeon has a large two-lobed crop that makes crop milk. The crop wall is folded so it can expand.",
+    "explainZh": "鴿子有發達的雙葉嗉囊並分泌嗉囊乳；嗉囊壁有皺褶才能膨大。",
+    "units": [
+     "crop"
+    ],
+    "opts": [
+     "Chicken",
+     "Duck",
+     "Pigeon",
+     "Hawk"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "av_px_albumen",
+    "type": "mc",
+    "q": "Which oviduct region adds the albumen?",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Infundibulum: picks up the yolk, fertilization. Magnum: albumen. Isthmus: shell membranes. Uterus: calcium carbonate shell. Vagina: delivers the egg to the cloaca.",
+    "explainZh": "漏斗部：接卵黃、受精；膨大部：蛋白；峽部：殼膜；子宮部：碳酸鈣蛋殼；陰道部：把蛋送到泄殖腔。",
+    "units": [
+     "magnum",
+     "infundibulum",
+     "isthmus",
+     "uterus"
+    ],
+    "opts": [
+     "Infundibulum",
+     "Magnum",
+     "Isthmus",
+     "Uterus"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_px_oviduct_sa",
+    "type": "sa",
+    "q": "Name the 5 regions of the hen's oviduct and what each adds.",
+    "badges": [
+     "past_exam",
+     "important"
+    ],
+    "examRef": "Recalled past exam",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Infundibulum (yolk, fertilization) → magnum (albumen) → isthmus (shell membrane) → uterus (shell, CaCO3) → vagina (delivers the egg to the cloaca).",
+    "explainZh": "漏斗部（卵黃、受精）→膨大部（蛋白）→峽部（殼膜）→子宮部（碳酸鈣蛋殼）→陰道部（把蛋送到泄殖腔）。",
+    "units": [
+     "infundibulum",
+     "magnum",
+     "isthmus",
+     "uterus",
+     "vagina"
+    ],
+    "keyConcepts": [
+     "Infundibulum: yolk pick-up / fertilization",
+     "Magnum: albumen",
+     "Isthmus: shell membranes",
+     "Uterus: calcium carbonate shell",
+     "Vagina: delivers egg to cloaca"
+    ]
+   }
+  ],
+  "exam": [
+   "rectrix",
+   "sciatic-nerve",
+   "sternum",
+   "cloaca",
+   "coprodeum",
+   "urodeum",
+   "proctodeum",
+   "secondary-sex-gland",
+   "copulatory-apparatus",
+   "pectoral-muscle",
+   "supracoracoideus-muscle",
+   "brachial-vein",
+   "medial-metatarsal-vein",
+   "thigh-muscle",
+   "groin",
+   "crop",
+   "infundibulum",
+   "magnum",
+   "isthmus",
+   "uterus",
+   "vagina",
+   "uropygial-gland",
+   "kidney",
+   "lung",
+   "atrium",
+   "ventricle"
+  ]
+ }
+}
