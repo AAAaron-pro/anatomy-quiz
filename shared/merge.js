@@ -17,6 +17,9 @@
     var ws = wa === wb ? ((+a.wrong || 0) >= (+b.wrong || 0) ? a : b) : (wa > wb ? a : b);
     WEAK_KEYS.forEach(function (k) { if (ws[k] === undefined) delete out[k]; else out[k] = ws[k]; });
     out.wrong = Math.max(+a.wrong || 0, +b.wrong || 0);
+    // 學習進度（看過）：任一台看過就算，保留最早的時間
+    var sa = +a.seen || 0, sb = +b.seen || 0;
+    if (sa || sb) out.seen = sa && sb ? Math.min(sa, sb) : (sa || sb);
     return out;
   }
 

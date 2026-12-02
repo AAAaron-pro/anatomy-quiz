@@ -139,6 +139,13 @@
   var SESSION = Date.now();
   function markWrong(k, why) { var s = Store.u(k); s.wTs = Date.now(); s.wrong = (s.wrong || 0) + 1; s.streak = 0; s.weak = true; s.src = why || s.src; }
   function markRight(k) { var s = Store.u(k); if (!s.weak || s.lastOkSession === SESSION) return; s.wTs = Date.now(); s.lastOkSession = SESSION; s.streak = (s.streak || 0) + 1; if (s.streak >= 2) s.weak = false; }
+  // 學習進度：在圖譜或單元頁點開過、或在複習翻過面，就算看過（記第一次的時間；已有複習排程的也算）
+  function markSeen(k) {
+    if (!k || !U[k] || !U[k].content || U[k].generic || U[k].tier === 'ref') return;
+    var s = Store.u(k); if (s.seen) return;
+    s.seen = Date.now(); Store.save();
+  }
+  function isSeen(k) { var s = Store.mem.units[k]; return !!(s && (s.seen || s.fsrs)); }
   function weakUnits() { return Object.keys(Store.mem.units).filter(function (k) { return U[k] && Store.mem.units[k].weak; }); }
 
   // ---------- FSRS v4 (same curve as v1 so migrated states keep meaning) ----------
@@ -503,6 +510,7 @@
       return;
     }
     var u = U[k], panes = facetPanes(k);
+    markSeen(k);
     if (facet >= panes.length) facet = 0;
     var rl = rels(k);
     ins.innerHTML = '<div class="ins-head ' + tierCls(k) + '"><button class="icon-btn" id="closeIns" aria-label="關閉">✕</button>' +
@@ -565,6 +573,7 @@
     $('#main').className = 'page cols2';
     $('#stage').hidden = true; $('#ins').hidden = true; $('#rail').hidden = false; $('#work').hidden = false;
     var k = R.unit, u = U[k], c = u.content, sex = u.sex || 'M';
+    markSeen(k);
     var w = $('#work');
     w.className = 'panel unit-main';
     var vs = unitViews(k), rl = rels(k);
@@ -1173,14 +1182,46 @@
       [['all', '全部'], ['exam', '考古'], ['key', '醒目'], ['weak', '弱點']].map(function (x) { return '<button class="chip" data-pkf="' + x[0] + '" aria-pressed="' + (PK.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="work-body" id="pkList">' + peekList() + '</div>';
   }
+  document.addEventListener('toggle', function (e) { var d = e.target; if (d.matches && d.matches('details.lp')) HOME.open[d.dataset.br] = d.open; }, true); // 總覽：記住哪些目錄展開，重畫後維持
   document.addEventListener('input', function (e) { if (e.target.id === 'pkIn') { PK.q = e.target.value; $('#pkList').innerHTML = peekList(); } });
 
   // ---------- home ----------
+  // 目錄（分組）裡可學的構造，依圖版出現順序；每個構造記第一次出現的圖，供「跳到該分類第一個」
+  function branchUnits(br) {
+    var out = [], seen = {};
+    br.figs.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { v.marks.forEach(function (m) { var u = U[m.u]; if (u.content && !u.generic && u.tier !== 'ref' && !seen[m.u]) { seen[m.u] = 1; out.push({ k: m.u, fig: fid, view: v.id }); } }); }); });
+    return out;
+  }
   function branchStats(br) {
-    var ks = {};
-    br.figs.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { v.marks.forEach(function (m) { if (U[m.u].content && !U[m.u].generic && U[m.u].tier !== 'ref') ks[m.u] = 1; }); }); });
-    var all = Object.keys(ks), done = all.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length;
+    var all = branchUnits(br), done = all.filter(function (x) { return (Store.mem.units[x.k] || {}).fsrs; }).length;
     return { all: all.length, done: done };
+  }
+  // 學習進度：醒目標示／重要單字／一般標註三類，各自的總數、看過數與第一個構造
+  var TIER3 = ['key', 'note', 'base'];
+  function branchLearn(br) {
+    var cat = {}, all = 0, done = 0;
+    TIER3.forEach(function (t) { cat[t] = { all: 0, done: 0, first: null }; });
+    branchUnits(br).forEach(function (x) {
+      var c = cat[U[x.k].tier]; if (!c) return;
+      c.all++; all++; if (!c.first) c.first = x;
+      if (isSeen(x.k)) { c.done++; done++; }
+    });
+    return { cat: cat, all: all, done: done };
+  }
+  var HOME = { mode: 'learn', open: {} }; // 每次打開單元頁預設看學習進度；切換只記在這個分頁
+  function learnBar(st) {
+    return '<span class="lpbar" role="img" aria-label="' + TIER3.filter(function (t) { return st.cat[t].all; }).map(function (t) { return TIER[t].label + ' ' + st.cat[t].done + '/' + st.cat[t].all; }).join('，') + '">' + TIER3.filter(function (t) { return st.cat[t].all; }).map(function (t) {
+      var c = st.cat[t];
+      return '<span class="t-' + t + '" style="flex:' + c.all + ' 1 0"><i style="width:' + (c.done / c.all * 100) + '%"></i></span>';
+    }).join('') + '</span>';
+  }
+  function branchLearnHtml(br, id) {
+    var st = branchLearn(br);
+    return '<details class="item lp" data-br="' + id + '"' + (HOME.open[id] ? ' open' : '') + '><summary><h3 style="font:600 15px var(--f-body)">' + esc(br.label) + '</h3><span class="mono muted" style="font-size:12px">' + st.done + '/' + st.all + '</span>' + learnBar(st) + '</summary>' +
+      '<div class="lp-cats">' + TIER3.filter(function (t) { return st.cat[t].all; }).map(function (t) {
+        var c = st.cat[t], f = c.first;
+        return '<a class="lp-cat t-' + t + '" href="#atlas/' + f.fig + '/' + f.view + '/' + f.k + '" title="跳到這一類的第一個構造"><span class="sw t-' + t + '"></span><span class="nm">' + TIER[t].label + '</span><span class="mono muted">' + c.done + '/' + c.all + '</span><span class="progress"><i style="width:' + (c.done / c.all * 100) + '%"></i></span></a>';
+      }).join('') + '<a class="lp-go" href="#atlas/' + br.figs[0] + '">到圖譜看這個目錄 →</a></div></details>';
   }
   function renderHome() {
     $('#main').className = 'page page-home'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
@@ -1188,12 +1229,16 @@
     var cnt = reviewQueue(true), ws = weakUnits(), last = Store.mem.prefs.lastAtlas;
     var studied = STUDY_UNITS.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length;
     var cols = D.tree.map(function (sx) {
-      return '<section style="min-width:0"><h2 style="font:600 18px var(--f-display);margin:0 0 8px">' + esc(sx.label) + '</h2><div class="list">' + sx.branches.map(function (br) {
+      return '<section style="min-width:0"><h2 style="font:600 18px var(--f-display);margin:0 0 8px">' + esc(sx.label) + '</h2><div class="list">' + sx.branches.map(function (br, bi) {
+        if (HOME.mode === 'learn') return branchLearnHtml(br, D.tree.indexOf(sx) + '-' + bi);
         var st = branchStats(br);
         return '<a class="item" style="text-decoration:none;color:inherit;padding:8px 12px" href="#atlas/' + br.figs[0] + '"><div><h3 style="font:600 15px var(--f-body)">' + esc(br.label) + '</h3></div><span class="mono muted" style="font-size:12px">' + st.done + '/' + st.all + '</span><div class="progress" style="grid-column:1/-1;max-width:none"><i style="width:' + (st.all ? st.done / st.all * 100 : 0) + '%"></i></div></a>';
       }).join('') + '</div></section>';
     }).join('');
-    w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個單元 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotCount() + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span></div>' +
+    var seenN = STUDY_UNITS.filter(isSeen).length;
+    w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個單元 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotCount() + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span>' +
+      '<div class="hseg" role="group" aria-label="進度類型">' + [['learn', '學習進度'], ['review', '複習進度']].map(function (x) { return '<button type="button" data-hmode="' + x[0] + '" aria-pressed="' + (HOME.mode === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<span class="muted" style="font-size:13px" data-testid="home-progress-sum">' + (HOME.mode === 'learn' ? '已看過 ' + seenN + '/' + STUDY_UNITS.length + '　' + TIER3.filter(function (t) { return STUDY_UNITS.some(function (k) { return U[k].tier === t; }); }).map(function (t) { return '<span class="sw t-' + t + '"></span> ' + TIER[t].label; }).join('　') : '已排入複習 ' + STUDY_UNITS.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + STUDY_UNITS.length) + '</span></div>' +
       '<div class="work-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.8fr);align-items:start">' + cols +
       '<div class="explain" style="display:grid;gap:8px;grid-column:1/3;grid-row:2"><b style="font:600 16px var(--f-display)">考古題出現過的構造</b><div class="chiprow">' + Object.keys(U).filter(function (k) { return U[k].exam && U[k].content && !U[k].generic; }).sort(function (a, b) { return enName(U[a]).localeCompare(enName(U[b]), 'en'); }).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '</div></div>' +
       '<section style="display:grid;gap:12px;grid-row:1/3;grid-column:3"><div class="explain" style="display:grid;gap:10px"><b style="font:600 16px var(--f-display)">今天</b><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期複習</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>新單元</span></div><div class="stat"><b>' + studied + '</b><span>已學單元</span></div></div><a class="btn" href="#review">開始複習</a>' + (last ? '<a class="btn ghost" href="#atlas/' + esc(last) + '">回到上次看的圖</a>' : '<a class="btn ghost" href="#atlas/' + (META.startFig || 'm_general_accessory_glands') + '">' + esc(META.startLabel || '從副性腺開始看圖') + '</a>') + '</div>' +
@@ -1255,6 +1300,7 @@
     if ((el = t.closest('.node[data-unit]'))) { go('map/' + el.dataset.unit); return; }
     if ((el = t.closest('[data-usex]'))) { unitFilter.sex = el.dataset.usex; renderRail(RAIL_IDX, unitIndexHtml()); return; }
     if ((el = t.closest('[data-utier]'))) { unitFilter.tier = el.dataset.utier; renderRail(RAIL_IDX, unitIndexHtml()); return; }
+    if ((el = t.closest('[data-hmode]'))) { HOME.mode = el.dataset.hmode; renderHome(); return; }
     if ((el = t.closest('[data-drill]'))) { pendingDrill = el.dataset.drill; go('review'); return; }
     if ((el = t.closest('[data-pkf]'))) { PK.f = el.dataset.pkf; $$('[data-pkf]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); }); $('#pkList').innerHTML = peekList(); return; }
     if ((el = t.closest('[data-tmode]'))) { if (testRunning() && !confirm('Quit the running test?')) return; setMode(el.dataset.tmode); render(); return; }
@@ -1270,7 +1316,7 @@
     if ((el = t.closest('[data-self]'))) { selfGrade(el.dataset.self === '1'); return; }
     if ((el = t.closest('[data-qnav]'))) { qStep(+el.dataset.qnav); return; }
     if ((el = t.closest('[data-redo]'))) { setMode('drill'); Q.stale = false; Q.filter = 'all'; Q.list = quizPool(); Q.i = Math.max(0, Q.list.map(function (q) { return q.id; }).indexOf(el.dataset.redo)); delete Q.answered[el.dataset.redo]; go('quiz'); return; }
-    if (t.closest('[data-flip]')) { RV.flipped = true; renderReview(); return; }
+    if (t.closest('[data-flip]')) { RV.flipped = true; markSeen(RV.cur); renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
     if ((el = t.closest('[data-z]'))) { zoomBtn(el.dataset.z); return; }
     if ((el = t.closest('[data-sp-type]'))) { var ty = el.dataset.spType; SP.type = ty === 'fill' ? 'fill' : 'mc'; SP.opt = ty === 'mc6' ? 6 : 4; SP.opts = null; SP.a = null; SP.tries = 0; renderSpot(); return; }
@@ -1332,7 +1378,7 @@
       if (sit && !SP.a && SP.type === 'mc' && SP.opts && /^[1-6]$/.test(key) && SP.opts[+key - 1]) spotAnswer(null, SP.opts[+key - 1]);
       else if (key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) spotNext();
     } else if (R.page === 'review') {
-      if (key === ' ' && !RV.flipped && RV.cur) { e.preventDefault(); RV.flipped = true; renderReview(); }
+      if (key === ' ' && !RV.flipped && RV.cur) { e.preventDefault(); RV.flipped = true; markSeen(RV.cur); renderReview(); }
       else if (/^[1-4]$/.test(key) && RV.flipped) rate(+key);
     }
   });
