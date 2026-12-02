@@ -490,11 +490,9 @@
     if (vs.length < 2) return '';
     return '<p class="muted" style="font-size:13px;margin-top:12px">出現在 ' + vs.length + ' 張圖：' + vs.slice(0, 6).map(function (v) { return '<a href="#atlas/' + v.fig + '/' + v.id + '/' + k + '">' + esc(vEn(v).replace(/\s*\((C |L |S\d )?p\.\d+.*$/, '').slice(0, 36)) + '</a>'; }).join('、') + (vs.length > 6 ? '…' : '') + '</p>';
   }
-  function verifyBadge(u) {
-    if (!u.content) return '';
-    if (!u.verify) return '<span class="vbadge warn" title="內容尚未經獨立查核">未查核</span>';
-    if (META.verifyNote) return '<span class="vbadge" title="' + esc(META.verifyNote + (u.verify.n ? '；講義與教科書不一致處 ' + (+u.verify.n || 0) + ' 處已註明' : '')) + '">已對照講義</span>';
-    return '<span class="vbadge" title="由生成模型以外的查核者依' + esc(META.verifyBy || ' Dyce、Senger ') + '與講義逐句查核' + (u.verify.n ? '，已修正 ' + (+u.verify.n || 0) + ' 處' : '，未發現錯誤') + '">已查核</span>';
+  function verifyBadge(u) { // 預設都視為已查核，只標「未查核」（使用者 12-02 要求拿掉「已查核／已對照講義」）
+    if (!u.content || u.verify) return '';
+    return '<span class="vbadge warn" title="內容尚未經獨立查核">未查核</span>';
   }
   function renderInspector() {
     if (mode === 'edit') { edPanel(); return; }
