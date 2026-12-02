@@ -16,6 +16,18 @@ service cloud.firestore {
           && (!('state' in request.resource.data) || (request.resource.data.state is string && request.resource.data.state.size() < 900000))
           && (!('examDate' in request.resource.data) || request.resource.data.examDate.matches('^(\\d{4}-\\d{2}-\\d{2})?$'));
       }
+
+      // 筆記區：一張卡一份文件（2026-12-02 新增）。text 是打字內容，ink 是手寫筆畫的 JSON 字串；刪除留墓碑 deleted:true
+      match /notes/{nid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && nid.size() <= 160
+          && request.resource.data.keys().hasOnly(['mod', 'key', 'en', 'zh', 'href', 'tags', 'text', 'ink', 'createdAt', 'updatedAt', 'deleted', 'hasText', 'hasInk'])
+          && request.resource.data.updatedAt is number
+          && (!('text' in request.resource.data) || (request.resource.data.text is string && request.resource.data.text.size() < 100000))
+          && (!('ink' in request.resource.data) || (request.resource.data.ink is string && request.resource.data.ink.size() < 900000))
+          && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 20));
+      }
     }
 
     // 管理員名單：只能在 Firebase 控制台手動新增 admins/{uid} 文件；本人可讀，用來顯示「校正」模式

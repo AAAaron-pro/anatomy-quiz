@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>獸醫生殖系統解剖圖譜</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
-<link rel="stylesheet" href="../runtime/app.css?v=79f6bf91">
-<link rel="stylesheet" href="../shared/theme.css?v=cfec892c">
+<link rel="stylesheet" href="../runtime/app.css?v=7bad5ea5">
+<link rel="stylesheet" href="../shared/theme.css?v=7809c7ee">
 </head>
 <body>
 <div class="app">
@@ -28,6 +28,7 @@
       <input id="q" type="search" placeholder="搜尋構造（英／中）" autocomplete="off" aria-label="搜尋構造">
       <ul id="qlist" hidden></ul>
     </div>
+    <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區">✎</a>
     <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
     <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
   </header>
@@ -47,7 +48,8 @@
 <script src="../shared/merge.js?v=15d3ec15"></script>
 <script src="../shared/plan.js?v=fb51e04e"></script>
 <script src="../shared/release.js?v=8d550c2f"></script>
-<script src="../runtime/app.js?v=097f5cd0"></script>
-<script type="module" src="../shared/sync.js?v=5d68ac2f"></script>
+<script src="../shared/notes-store.js?v=ecffbcaa"></script>
+<script src="../runtime/app.js?v=99bd007c"></script>
+<script type="module" src="../shared/sync.js?v=d5d82ece"></script>
 </body>
 </html>

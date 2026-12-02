@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>筆記區 · NTUVM 獸醫解剖學習台</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="notes.css?v=72f22f0e">
+<link rel="stylesheet" href="ink.css?v=6dd1284f">
+<script>try { var th = JSON.parse(localStorage.getItem('hub_theme') || 'null'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); } catch (e) {}</script>
+</head>
+<body>
+<header class="top">
+  <a class="hub-link" href="../" aria-label="回到首頁">NTU<b>VM</b></a>
+  <a class="btn back" id="backLink" href="../" hidden data-testid="notes-back">←<span>回到單元</span></a>
+  <h1>筆記區</h1>
+  <span class="count" id="count" data-testid="notes-count"></span>
+  <span class="spacer"></span>
+  <button type="button" class="pill" id="sync" data-s="local" data-testid="notes-sync"><span class="dot"></span><span id="syncTxt">只存在這台裝置</span></button>
+  <button type="button" class="btn primary" id="addBtn" data-testid="notes-add" aria-label="新增卡片">＋<span>新增卡片</span></button>
+</header>
+<div class="filters">
+  <input id="q" type="search" placeholder="搜尋卡片（英文、中文、標籤）" autocomplete="off" aria-label="搜尋卡片">
+  <div class="chips" id="mods" role="group" aria-label="依單元篩選"></div>
+  <div class="chips" id="tierf" role="group" aria-label="依標示等級篩選"></div>
+  <div class="chips" id="tagf" role="group" aria-label="依標籤篩選"></div>
+</div>
+<main class="grid" id="grid" data-testid="notes-grid"></main>
+
+<dialog id="pick" aria-label="新增卡片" data-testid="notes-picker">
+  <div class="pk-head"><h2>新增卡片</h2><button type="button" class="icon-btn" data-close aria-label="關閉">✕</button></div>
+  <div class="pk-mods chips" id="pkMods" role="group" aria-label="單元"></div>
+  <div class="pk-mods chips" id="pkTier" role="group" aria-label="標示等級"></div>
+  <div class="pk-search"><input id="pkQ" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造"></div>
+  <ul class="pk-list" id="pkList"></ul>
+</dialog>
+
+<dialog id="ed" aria-label="筆記卡" data-testid="notes-editor">
+  <div class="ed-head">
+    <div class="ed-names">
+      <input class="en" id="edEn" placeholder="English name" aria-label="英文名" autocomplete="off" spellcheck="false">
+      <input class="zh" id="edZh" placeholder="中文名" aria-label="中文名" autocomplete="off">
+    </div>
+    <div class="ed-acts">
+      <a class="btn" id="edGo" data-testid="notes-go">前往構造 ↗</a>
+      <button type="button" class="btn danger" id="edDel">刪除</button>
+      <button type="button" class="icon-btn" id="edClose" aria-label="關閉">✕</button>
+    </div>
+  </div>
+  <div class="ed-tags" id="edTags"></div>
+  <div class="ed-body" id="edBody">
+    <section class="ed-sec"><h3>打字 <span class="saved" id="edSaved"></span></h3><textarea id="edText" placeholder="在這裡打字。iPad 也可以直接用 Apple Pencil 在框裡寫，會自動轉成文字。" data-testid="notes-text"></textarea></section>
+    <section class="ed-sec"><h3>手寫／畫畫 <small class="muted" id="inkHint"></small></h3><div id="ink" data-testid="notes-ink"></div></section>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>筆記區需要啟用 JavaScript。</noscript>
+<script src="../shared/units.js?v=89ab6b6f"></script>
+<script src="../shared/release.js?v=8d550c2f"></script>
+<script src="../shared/notes-store.js?v=ecffbcaa"></script>
+<script type="module" src="notes.js?v=066cf877"></script>
+</body>
+</html>

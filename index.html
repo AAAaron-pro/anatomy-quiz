@@ -290,6 +290,8 @@ a{color:inherit}
 #brand{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ground) 72%,transparent);top:calc(10px + env(safe-area-inset-top,0px));left:max(20px,env(safe-area-inset-left,0px));font:700 16px var(--f-display);letter-spacing:.05em;transition:opacity .5s}
 #tools{top:calc(10px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:center}
 .ib{min-width:44px;min-height:44px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--ground) 90%,transparent);padding:0 14px;display:inline-flex;align-items:center;gap:8px}
+a.ib{text-decoration:none;font-size:14px}
+@media (max-width:640px){#notesLink span+span{display:none}}
 .ib img{width:26px;height:26px;border-radius:50%}
 .ib .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .ib .dot.on{background:var(--ok)}
@@ -323,6 +325,7 @@ a{color:inherit}
 <div id="stage"><canvas id="splash" aria-hidden="true"></canvas><div id="glow"></div></div>
 <div class="hud" id="brand">獸醫解剖學習台</div>
 <div class="hud" id="tools">
+  <a class="ib" id="notesLink" href="notes/" data-testid="hub-notes-link"><span aria-hidden="true">✎</span><span>筆記</span></a>
   <button type="button" class="ib" id="login"><span class="dot" id="loginDot"></span><span id="loginTxt">以 Google 登入</span></button>
   <button type="button" class="ib" id="theme" aria-label="切換深淺色">◐</button>
 </div>
@@ -331,7 +334,7 @@ a{color:inherit}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="curtain"></div>
 <noscript>這個學習台需要啟用 JavaScript。</noscript>
-<script src="shared/units.js?v=60195d28"></script>
+<script src="shared/units.js?v=89ab6b6f"></script>
 <script src="shared/release.js?v=8d550c2f"></script>
 <script src="shared/merge.js?v=15d3ec15"></script>
 <script src="shared/forest.js?v=ffbbc3b5"></script>

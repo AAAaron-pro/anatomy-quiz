@@ -607,5 +607,35 @@
   "repro": [
    "uterovesical-junction"
   ]
- }
+ },
+ "avian": [
+  {
+   "fig": "a_stomach",
+   "view": "p34",
+   "u": "isthmus",
+   "box": [
+    58.9,
+    38.52,
+    10.61,
+    3.07
+   ],
+   "set": {
+    "u": "isthmus-of-stomach"
+   },
+   "why": "講義 p.34 的 c. Isthmus 是腺胃與肌胃之間的胃峽部，被配成輸卵管峽部（使用者 2026-12-01 回報）"
+  },
+  {
+   "fig": "a_stomach",
+   "view": "p35",
+   "u": "isthmus-of-stomach",
+   "box": [
+    60.3,
+    30.9,
+    29.3,
+    4.4
+   ],
+   "add": true,
+   "why": "講義 p.35 b. Intermediate zone＝胃峽部，原本沒有框"
+  }
+ ]
 }

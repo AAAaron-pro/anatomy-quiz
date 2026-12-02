@@ -29,7 +29,7 @@ window.HUB_UNITS = [
   "ls": "VetAvian_v2",
   "db": "VetAvian_DB_v1",
   "lsV1": "VetAvian_none",
-  "total": 265,
+  "total": 266,
   "title": "獸醫禽類解剖圖譜"
  },
  {
