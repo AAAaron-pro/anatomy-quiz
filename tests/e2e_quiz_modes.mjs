@@ -15,6 +15,7 @@ const ev = (p, fn, ...a) => p.evalFn(fn, ...a);
 const click = (p, sel) => ev(p, (s) => { const el = document.querySelector(s); if (!el) throw new Error('找不到 ' + s); el.click(); }, sel);
 // 桌機版剛載入時渲染程序偶爾會卡住十幾秒（改動前的版本也一樣），先等到頁面能回應再開始
 async function ready(p) { for (let i = 0; i < 20; i++) { try { await p.evalJs('1', { timeoutMs: 4000 }); return; } catch (e) { await sleep(500); } } throw new Error('頁面一直沒有回應'); }
+const pick = (p, sel, v) => ev(p, (s, val) => { const el = document.querySelector(s); if (!el) throw new Error('找不到 ' + s); el.value = val; el.dispatchEvent(new Event('change', { bubbles: true })); }, sel, v);
 const errs = (p) => { const t = p.getTelemetry(); return [...t.consoleErrors.map((e) => e.text), ...t.exceptions.map((e) => e.text || JSON.stringify(e)), ...t.localHttpErrors.map((e) => e.status + ' ' + e.url)].filter((x) => !/firebase|gstatic|googleapis|fonts/i.test(x)); };
 const state = (p) => ev(p, () => ({
   modes: [...document.querySelectorAll('[data-tmode]')].map((b) => b.dataset.tmode + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')),
@@ -89,11 +90,22 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
     assert(!(await state(p)).start, '回不到刷單題');
   });
 
+  await check(`[${label}] 生殖：範圍是下拉選單（附題數），換範圍會重出題；題目連到正確的構造單元`, async () => {
+    const o = await ev(p, () => [...document.querySelectorAll('#qScope option')].map((x) => x.value + '=' + x.textContent));
+    assert(o.length >= 4 && o[0].startsWith('all=') && /（\d+）$/.test(o[0]), '範圍選單：' + o);
+    await pick(p, '#qScope', 'past'); await sleep(200);
+    const s = await ev(p, () => ({ v: document.querySelector('#qScope').value, n: document.querySelector('.work-head .mono.muted').textContent, past: [...document.querySelectorAll('#qScope option')].find((x) => x.value === 'past').textContent }));
+    assert(s.v === 'past' && s.past.endsWith('（' + s.n.split('/')[1].trim() + '）'), '換範圍後：' + JSON.stringify(s));
+    await pick(p, '#qScope', 'all'); await sleep(200);
+    const u = await ev(p, () => VR_DATA.quiz.find((q) => q.id === 'q11').units.join());
+    assert(u === 'ovary', '2021 Q11 的單元：' + u);
+  });
+
   await check(`[${label}] 骨骼：指認也有 10 分鐘測驗（沒有考古卷），作答不顯示對錯，交卷有成績與圖`, async () => {
     await p.goto(srv.baseUrl + '/bone/#spot', { timeoutMs: 60000 }); await sleep(1500); await ready(p);
     await ev(p, () => { window.confirm = () => true; });
     let s = await state(p); assert(s.modes.join() === 'drill*,t10,t30', '骨骼模式列：' + s.modes);
-    await click(p, '[data-sp-type="mc4"]'); await click(p, '[data-tmode="t10"]'); await click(p, '[data-tstart]'); await sleep(300);
+    await pick(p, '#spType', 'mc4'); await click(p, '[data-tmode="t10"]'); await click(p, '[data-tstart]'); await sleep(300);
     s = await state(p); assert(/^1 \/ 20/.test(s.count.trim()) && s.clock, '開始後：' + JSON.stringify(s));
     await click(p, '[data-sp-opt]'); await sleep(200);
     s = await state(p); assert(/^2 \/ 20/.test(s.count.trim()) && !s.verdict, '作答後：' + JSON.stringify(s));
