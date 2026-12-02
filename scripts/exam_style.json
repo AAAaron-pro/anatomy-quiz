@@ -5444,6 +5444,2397 @@
    "av_2021_q19": {
     "explain": "Answer A. Chickens and turkeys have no true (encapsulated) lymph nodes (handout p.67); only some waterfowl such as ducks and geese have a few. 'Gut' here means the gut-associated lymphoid tissue (GALT): lymphocytes and plasma cells in the intestinal wall, Peyer's patches, the cecal tonsils at the cecal openings and Meckel's diverticulum, plus the cloacal bursa (bursa of Fabricius) on the cloaca. The thymus (T cells) and spleen are also full of immune cells (immunocytes = lymphocytes, plasma cells, macrophages).",
     "explainZh": "答案 A。雞與火雞沒有真正（有被膜）的淋巴結（講義 p.67），只有鴨、鵝等部分水禽有少數幾個。選項 Gut＝腸道，這裡指腸道相關淋巴組織（GALT）：腸壁內散在的淋巴球與漿細胞、Peyer's patches、盲腸開口處的盲腸扁桃（cecal tonsil）、Meckel's diverticulum，以及泄殖腔背側的泄殖腔囊（法氏囊，B 細胞成熟處），所以腸道有很多免疫細胞。胸腺（T 細胞）和脾臟也都有大量免疫細胞（immunocytes＝淋巴球、漿細胞、巨噬細胞等）。"
+   },
+   "av_fn_eyeball": {
+    "explain": "Retina: the light-sensitive inner layer of the eyeball; its photoreceptors turn light into nerve signals. Birds have a very high cone density (excellent acuity and color vision); the retina is avascular and nourished by the pecten oculi. Choroid = vascular middle layer; cornea = transparent front window that refracts light. Exam point: the avian sclera contains 11–15 bony plates (scleral ossicles), absent in mammals.",
+    "explainZh": "視網膜：眼球最內層的感光層，感光細胞把光轉成神經訊號；鳥類視錐細胞密度很高（視力與辨色好），視網膜本身無血管，由櫛膜（pecten oculi）供應養分。脈絡膜是中間的血管層；角膜是前方透明、負責折光的窗。考點：鳥類鞏膜內有 11–15 塊骨板（scleral ossicles），哺乳類沒有。"
+   }
+  },
+  "fnfix": {
+   "av_fn_feather": {
+    "from": "98d5a4353328",
+    "opts": [
+     "Scale",
+     "Uropygial gland",
+     "Feather",
+     "Comb"
+    ]
+   },
+   "av_fn_lung": {
+    "from": "80ffb028a601",
+    "opts": [
+     "Lung",
+     "Air sac",
+     "Syrinx",
+     "Trachea"
+    ]
+   },
+   "av_fn_heart": {
+    "from": "8643c66cdec0",
+    "opts": [
+     "Heart",
+     "Aorta",
+     "Lung",
+     "Spleen"
+    ]
+   },
+   "av_fn_cranium": {
+    "from": "03548c1ca12e",
+    "opts": [
+     "Cranium",
+     "Nape",
+     "Throat",
+     "Ear lobe"
+    ]
+   },
+   "av_fn_breast": {
+    "from": "df92a23f06fc",
+    "opts": [
+     "Breast",
+     "Belly",
+     "Back",
+     "Side"
+    ]
+   },
+   "av_fn_face": {
+    "from": "c7a29e894c76",
+    "opts": [
+     "Face",
+     "Cranium",
+     "Ear lobe",
+     "Wattle"
+    ]
+   },
+   "av_fn_belly": {
+    "from": "56d38f5bee96",
+    "opts": [
+     "Breast",
+     "Belly",
+     "Side",
+     "Crissum"
+    ]
+   },
+   "av_fn_neck": {
+    "from": "38522a96cecf",
+    "opts": [
+     "Neck",
+     "Breast",
+     "Back",
+     "Crop"
+    ]
+   },
+   "av_fn_crissum": {
+    "from": "1d2e29d05c01",
+    "opts": [
+     "Rump",
+     "Crissum",
+     "Tail",
+     "Belly"
+    ]
+   },
+   "av_fn_back": {
+    "from": "5231c9b41a16",
+    "opts": [
+     "Rump",
+     "Breast",
+     "Side",
+     "Back"
+    ]
+   },
+   "av_fn_rump": {
+    "from": "625dc5d1c648",
+    "opts": [
+     "Crissum",
+     "Side",
+     "Belly",
+     "Rump"
+    ]
+   },
+   "av_fn_arm": {
+    "from": "e32b7eb0eedc",
+    "opts": [
+     "Forearm",
+     "Arm",
+     "Hand",
+     "Leg and foot"
+    ]
+   },
+   "av_fn_tail": {
+    "from": "40f8b01c87c0",
+    "opts": [
+     "Tail",
+     "Rump",
+     "Crissum",
+     "Back"
+    ]
+   },
+   "av_fn_forearm": {
+    "from": "a2ad36f148e6",
+    "opts": [
+     "Forearm",
+     "Arm",
+     "Hand",
+     "Leg and foot"
+    ]
+   },
+   "av_fn_side": {
+    "from": "92c12c80b9a4",
+    "opts": [
+     "Belly",
+     "Back",
+     "Side",
+     "Breast"
+    ]
+   },
+   "av_fn_hand": {
+    "from": "50ead2b715d5",
+    "opts": [
+     "Forearm",
+     "Hand",
+     "Arm",
+     "Tail"
+    ]
+   },
+   "av_fn_head": {
+    "from": "5dc222ee3a28",
+    "opts": [
+     "Face",
+     "Head",
+     "Neck",
+     "Cranium"
+    ]
+   },
+   "av_fn_comb-points": {
+    "from": "c5a518e61e7b",
+    "opts": [
+     "Comb blade",
+     "Comb base",
+     "Wattle",
+     "Comb points"
+    ],
+    "q": "Which structure is this: “Pointed, finger-like tips along the dorsal edge of the comb.”?"
+   },
+   "av_fn_comb-blade": {
+    "from": "7585adeec1b0",
+    "opts": [
+     "Comb blade",
+     "Comb points",
+     "Comb base",
+     "Ear lobe"
+    ],
+    "q": "Which structure is this: “Flattened caudal part of the comb, behind the last point.”?"
+   },
+   "av_fn_comb-body": {
+    "from": "46041a19cfd4",
+    "opts": [
+     "Comb points",
+     "Comb blade",
+     "Comb body",
+     "Wattle"
+    ],
+    "q": "Which structure is this: “Main fleshy mass of the comb, between its base and its points.”?"
+   },
+   "av_fn_comb-base": {
+    "from": "3f798224eb3d",
+    "opts": [
+     "Comb body",
+     "Comb base",
+     "Comb blade",
+     "Wattle"
+    ],
+    "q": "Which structure is this: “Part that attaches the comb to the skin of the crown.”?"
+   },
+   "av_fn_beak": {
+    "from": "0ff2bb1a4c82",
+    "opts": [
+     "Rhamphotheca",
+     "Tongue",
+     "Cere",
+     "Beak"
+    ]
+   },
+   "av_fn_cere": {
+    "from": "f44715bd67ff",
+    "opts": [
+     "Culmen",
+     "Cere",
+     "Rhinotheca",
+     "Wattle"
+    ]
+   },
+   "av_fn_nostril": {
+    "from": "a23c19a7a20d",
+    "opts": [
+     "Choana",
+     "Glottis",
+     "Cere",
+     "Nostril"
+    ]
+   },
+   "av_fn_ear-lobe": {
+    "from": "c71e0d4eb129",
+    "opts": [
+     "Wattle",
+     "Ear lobe",
+     "Comb body",
+     "Face"
+    ]
+   },
+   "av_fn_wattle": {
+    "from": "65c260981c19",
+    "opts": [
+     "Ear lobe",
+     "Comb body",
+     "Snood",
+     "Wattle"
+    ],
+    "q": "Which structure is this: “Paired fleshy skin flaps hanging below the lower beak; sexual signal and heat loss.”?"
+   },
+   "av_fn_rhamphotheca": {
+    "from": "ea7cbb6d18dc",
+    "opts": [
+     "Rhinotheca",
+     "Rhamphotheca",
+     "Gnathotheca",
+     "Cere"
+    ]
+   },
+   "av_fn_rhinotheca": {
+    "from": "c95d791c3691",
+    "opts": [
+     "Gnathotheca",
+     "Rhinotheca",
+     "Cere",
+     "Culmen"
+    ]
+   },
+   "av_fn_upper-beak": {
+    "from": "45b4a4d28875",
+    "opts": [
+     "Lower beak",
+     "Tongue",
+     "Upper beak",
+     "Cere"
+    ]
+   },
+   "av_fn_gnathotheca": {
+    "from": "90c24dd020f2",
+    "opts": [
+     "Rhinotheca",
+     "Gonys",
+     "Tomium",
+     "Gnathotheca"
+    ]
+   },
+   "av_fn_tomium": {
+    "from": "ff6583802145",
+    "opts": [
+     "Tomium",
+     "Culmen",
+     "Gonys",
+     "Lamella"
+    ]
+   },
+   "av_fn_tongue": {
+    "from": "912075e4f46f",
+    "opts": [
+     "Glottis",
+     "Palate",
+     "Crop",
+     "Tongue"
+    ]
+   },
+   "av_fn_lower-beak": {
+    "from": "b8510ed71f4b",
+    "opts": [
+     "Tongue",
+     "Cere",
+     "Lower beak",
+     "Culmen"
+    ]
+   },
+   "av_fn_gonys": {
+    "from": "48ba32b554d6",
+    "opts": [
+     "Tomium",
+     "Gonys",
+     "Interramal region",
+     "Rhinotheca"
+    ]
+   },
+   "av_fn_barb": {
+    "from": "a70ee4d40dcb",
+    "opts": [
+     "Rachis",
+     "Calamus",
+     "Afterfeather",
+     "Barb (ramus)"
+    ],
+    "q": "Which structure has this main function: “Basic unit of the vane; its barbules interlock to form a continuous surface, providing flight lift, insulation and waterproofing.”?"
+   },
+   "av_fn_interramal-region": {
+    "from": "1c744a8922ff",
+    "opts": [
+     "Culmen",
+     "Cere",
+     "Tomium",
+     "Interramal region"
+    ]
+   },
+   "av_fn_culmen": {
+    "from": "f444457fabde",
+    "opts": [
+     "Gonys",
+     "Tomium",
+     "Culmen",
+     "Cere"
+    ]
+   },
+   "av_fn_lamellar-structure": {
+    "from": "2c72272dee31",
+    "opts": [
+     "Tomium",
+     "Lingual papilla",
+     "Lamella",
+     "Pharyngeal papilla"
+    ]
+   },
+   "av_fn_choana": {
+    "from": "9002f433580c",
+    "opts": [
+     "Nostril",
+     "Choana",
+     "Glottis",
+     "Palate"
+    ]
+   },
+   "av_fn_palate": {
+    "from": "260187787aaa",
+    "opts": [
+     "Palate",
+     "Base of oral cavity",
+     "Tongue",
+     "Glottis"
+    ]
+   },
+   "av_fn_taste-bud": {
+    "from": "456ab3cb3716",
+    "opts": [
+     "Herbst corpuscle",
+     "Filoplume",
+     "Harderian gland",
+     "Taste bud"
+    ]
+   },
+   "av_fn_esophagus": {
+    "from": "e6f1f9da00bf",
+    "opts": [
+     "Trachea",
+     "Duodenum",
+     "Esophagus",
+     "Gastric isthmus"
+    ]
+   },
+   "av_fn_pharyngeal-papilla": {
+    "from": "3b288a70545a",
+    "opts": [
+     "Lingual papilla",
+     "Pharyngeal papilla",
+     "Taste bud",
+     "Glottis"
+    ]
+   },
+   "av_fn_anterior-mandibular-region": {
+    "from": "3068509f5406",
+    "opts": [
+     "Base of oral cavity",
+     "Anterior mandibular region",
+     "Root of tongue",
+     "Palate"
+    ]
+   },
+   "av_fn_base-of-oral-cavity": {
+    "from": "8773f7d3156d",
+    "opts": [
+     "Palate",
+     "Choana",
+     "Root of tongue",
+     "Base of oral cavity"
+    ]
+   },
+   "av_fn_glottis": {
+    "from": "99cf699743ff",
+    "opts": [
+     "Choana",
+     "Glottis",
+     "Syrinx",
+     "Esophagus"
+    ]
+   },
+   "av_fn_root-of-tongue": {
+    "from": "f8fedebca1d8",
+    "opts": [
+     "Root of tongue",
+     "Lingual papilla",
+     "Pharyngeal papilla",
+     "Glottis"
+    ]
+   },
+   "av_fn_lingual-papilla": {
+    "from": "a408f31df93c",
+    "opts": [
+     "Lingual papilla",
+     "Pharyngeal papilla",
+     "Taste bud",
+     "Lamella"
+    ]
+   },
+   "av_fn_filoplume": {
+    "from": "732d45259aa2",
+    "opts": [
+     "Bristle feather",
+     "Semiplume feather",
+     "Filoplume",
+     "Down feather"
+    ]
+   },
+   "av_fn_contour-feather": {
+    "from": "313f8b3eed2d",
+    "opts": [
+     "Down feather",
+     "Semiplume feather",
+     "Filoplume",
+     "Contour feather"
+    ]
+   },
+   "av_fn_umbilicus": {
+    "from": "45a43ccf7eeb",
+    "opts": [
+     "Umbilicus",
+     "Calamus",
+     "Rachis",
+     "Afterfeather"
+    ]
+   },
+   "av_fn_vane": {
+    "from": "167455fde9d0",
+    "opts": [
+     "Rachis",
+     "Calamus",
+     "Vane",
+     "Afterfeather"
+    ]
+   },
+   "av_fn_rachis": {
+    "from": "1eb6276f5389",
+    "opts": [
+     "Calamus",
+     "Barb (ramus)",
+     "Afterfeather",
+     "Rachis"
+    ]
+   },
+   "av_fn_calamus": {
+    "from": "f48701feb222",
+    "opts": [
+     "Rachis",
+     "Calamus",
+     "Vane",
+     "Barb (ramus)"
+    ]
+   },
+   "av_fn_proximal-barbule": {
+    "from": "3d5c271ca65c",
+    "opts": [
+     "Distal barbule",
+     "Rachis",
+     "Proximal barbule",
+     "Afterfeather"
+    ]
+   },
+   "av_fn_distal-barbule": {
+    "from": "d88e426ef1b8",
+    "opts": [
+     "Proximal barbule",
+     "Barb (ramus)",
+     "Distal barbule",
+     "Rachis"
+    ]
+   },
+   "av_fn_down-feather": {
+    "from": "09b93d0a83f4",
+    "opts": [
+     "Contour feather",
+     "Down feather",
+     "Filoplume",
+     "Bristle feather"
+    ]
+   },
+   "av_fn_flight-feather": {
+    "from": "931e263e4b5f",
+    "opts": [
+     "Contour feather",
+     "Semiplume feather",
+     "Filoplume",
+     "Flight feather"
+    ]
+   },
+   "av_fn_afterfeather": {
+    "from": "6ac3ae89a1b7",
+    "opts": [
+     "Filoplume",
+     "Afterfeather",
+     "Bristle feather",
+     "Vane"
+    ]
+   },
+   "av_fn_bristle-feather": {
+    "from": "e869b09313cb",
+    "opts": [
+     "Bristle feather",
+     "Filoplume",
+     "Down feather",
+     "Semiplume feather"
+    ]
+   },
+   "av_fn_auricular-feather": {
+    "from": "0c088797067b",
+    "opts": [
+     "Filoplume",
+     "Down feather",
+     "Powder down feather",
+     "Auricular feather"
+    ]
+   },
+   "av_fn_semiplume-feather": {
+    "from": "7cbc7b0dd7f2",
+    "opts": [
+     "Contour feather",
+     "Filoplume",
+     "Bristle feather",
+     "Semiplume feather"
+    ]
+   },
+   "av_fn_uropygial-gland": {
+    "from": "33edbb9398f2",
+    "opts": [
+     "Uropygial gland",
+     "Powder down feather",
+     "Dorsal proctodeal gland",
+     "Harderian gland"
+    ]
+   },
+   "av_fn_powder-down-feather": {
+    "from": "6399a49f285f",
+    "opts": [
+     "Uropygial gland",
+     "Down feather",
+     "Powder down feather",
+     "Filoplume"
+    ]
+   },
+   "av_fn_rectrix": {
+    "from": "fa2b0593095a",
+    "opts": [
+     "Primary feather",
+     "Secondary feather",
+     "Rectrix",
+     "Tertiary feather"
+    ]
+   },
+   "av_fn_primary-feather": {
+    "from": "1e973d2aecaa",
+    "opts": [
+     "Secondary feather",
+     "Primary feather",
+     "Tertiary feather",
+     "Rectrix"
+    ]
+   },
+   "av_fn_secondary-feather": {
+    "from": "d885e7760a2f",
+    "opts": [
+     "Primary feather",
+     "Tertiary feather",
+     "Rectrix",
+     "Secondary feather"
+    ]
+   },
+   "av_fn_tertiary-feather": {
+    "from": "11913cc03d82",
+    "opts": [
+     "Primary feather",
+     "Secondary feather",
+     "Rectrix",
+     "Tertiary feather"
+    ]
+   },
+   "av_fn_wing": {
+    "from": "f6cb2deb8095",
+    "opts": [
+     "Hand",
+     "Forearm",
+     "Tail",
+     "Wing"
+    ]
+   },
+   "av_fn_first-digit": {
+    "from": "e44f78f94a6f",
+    "opts": [
+     "Second digit",
+     "Third digit",
+     "Fourth digit",
+     "First digit"
+    ]
+   },
+   "av_fn_second-digit": {
+    "from": "1c60a5f3c71c",
+    "opts": [
+     "Second digit",
+     "First digit",
+     "Third digit",
+     "Fourth digit"
+    ],
+    "q": "Which structure is this: “Medial forward-pointing toe, with 3 phalanges.”?"
+   },
+   "av_fn_third-digit": {
+    "from": "66521ec8b43a",
+    "opts": [
+     "First digit",
+     "Second digit",
+     "Third digit",
+     "Fourth digit"
+    ]
+   },
+   "av_fn_fourth-digit": {
+    "from": "97ecf9e9c8e1",
+    "opts": [
+     "First digit",
+     "Second digit",
+     "Fourth digit",
+     "Third digit"
+    ],
+    "q": "Which structure is this: “Lateral forward-pointing toe, with 5 phalanges.”?"
+   },
+   "av_fn_spur": {
+    "from": "d939dfe75a16",
+    "opts": [
+     "Spur",
+     "Claw",
+     "Scale",
+     "First digit"
+    ]
+   },
+   "av_fn_scale": {
+    "from": "e29ad3ddaacf",
+    "opts": [
+     "Claw",
+     "Spur",
+     "Interdigital web",
+     "Scale"
+    ]
+   },
+   "av_fn_claw": {
+    "from": "e0169ad88c62",
+    "opts": [
+     "Spur",
+     "Scale",
+     "Interdigital web",
+     "Claw"
+    ]
+   },
+   "av_fn_leg-and-foot": {
+    "from": "69471be50af1",
+    "opts": [
+     "Leg and foot",
+     "Wing",
+     "Tail",
+     "Interdigital web"
+    ]
+   },
+   "av_fn_interdigital-web": {
+    "from": "ac6c2e762961",
+    "opts": [
+     "Small flange of tissue",
+     "Scale",
+     "Interdigital web",
+     "Claw"
+    ]
+   },
+   "av_fn_small-flange-of-tissue": {
+    "from": "3b8f2c10fe73",
+    "opts": [
+     "Interdigital web",
+     "Spur",
+     "Scale",
+     "Small flange of tissue"
+    ]
+   },
+   "av_fn_feather-sheath": {
+    "from": "89afd093bf11",
+    "opts": [
+     "Calamus",
+     "Rachis",
+     "Dermal papilla",
+     "Feather sheath"
+    ]
+   },
+   "av_fn_axial-artery": {
+    "from": "bb701d49a63e",
+    "opts": [
+     "Brachial artery",
+     "Dermal papilla",
+     "Axial artery",
+     "Calamus"
+    ]
+   },
+   "av_fn_epidermis": {
+    "from": "0bedaa826bf7",
+    "opts": [
+     "Dermis",
+     "Epidermis",
+     "Dermal papilla",
+     "Subcutis"
+    ]
+   },
+   "av_fn_feather-pulp": {
+    "from": "1246a1b6eb8e",
+    "opts": [
+     "Feather sheath",
+     "Calamus",
+     "Afterfeather",
+     "Feather pulp"
+    ]
+   },
+   "av_fn_stratum-corneum": {
+    "from": "59820029ae48",
+    "opts": [
+     "Stratum corneum",
+     "Dermis",
+     "Dermal papilla",
+     "Uropygial gland"
+    ]
+   },
+   "av_fn_dermis": {
+    "from": "011b839493de",
+    "opts": [
+     "Stratum corneum",
+     "Subcutis",
+     "Dermis",
+     "Feather pulp"
+    ],
+    "q": "Which structure has this main function: “Main structural layer of the skin; supports the epidermis and houses feather germinal units (follicle, axial artery, pulp) and dermal papillae.”?"
+   },
+   "av_fn_dermal-papilla": {
+    "from": "5079c6af764b",
+    "opts": [
+     "Feather pulp",
+     "Stratum corneum",
+     "Calamus",
+     "Dermal papilla"
+    ]
+   },
+   "av_fn_epidermal-cell": {
+    "from": "90d5f4601a43",
+    "opts": [
+     "Epidermal cell",
+     "Dermal papilla",
+     "Feather pulp",
+     "Dermis"
+    ]
+   },
+   "av_fn_skin": {
+    "from": "0fafb41adea5",
+    "opts": [
+     "Skin",
+     "Scale",
+     "Feather",
+     "Uropygial gland"
+    ]
+   },
+   "av_fn_groin": {
+    "from": "b74e24d58f96",
+    "opts": [
+     "Pectoral muscle",
+     "Thigh muscle",
+     "Brachial vein",
+     "Groin"
+    ]
+   },
+   "av_fn_uropygial-gland-papilla": {
+    "from": "75316adf24af",
+    "opts": [
+     "Vent",
+     "Crissum",
+     "Uropygial gland papilla",
+     "Dorsal proctodeal gland"
+    ]
+   },
+   "av_fn_supracoracoideus-muscle": {
+    "from": "6bfe9fa5024e",
+    "opts": [
+     "Pectoralis",
+     "Deltoid",
+     "Supracoracoideus",
+     "Biceps brachii"
+    ]
+   },
+   "av_fn_pectoralis-thoracicus-muscle": {
+    "from": "8bf1454ae799",
+    "opts": [
+     "Pectoralis",
+     "Supracoracoideus",
+     "Deltoid",
+     "Biceps brachii"
+    ]
+   },
+   "av_fn_sternum": {
+    "from": "ef755de159c6",
+    "opts": [
+     "Sternum",
+     "Clavicle",
+     "Coracoid",
+     "Scapula"
+    ]
+   },
+   "av_fn_humerus": {
+    "from": "3ee8e56d01bf",
+    "opts": [
+     "Humerus",
+     "Ulna",
+     "Radius",
+     "Coracoid"
+    ]
+   },
+   "av_fn_clavicle": {
+    "from": "c556194940d8",
+    "opts": [
+     "Coracoid",
+     "Clavicle",
+     "Scapula",
+     "Sternum"
+    ]
+   },
+   "av_fn_pectoral-muscle": {
+    "from": "365c7c1c9fd5",
+    "opts": [
+     "Pectoral muscle",
+     "Thigh muscle",
+     "Latissimus dorsi",
+     "Deltoid"
+    ]
+   },
+   "av_fn_thigh-muscle": {
+    "from": "71a004faa232",
+    "opts": [
+     "Pectoral muscle",
+     "Supracoracoideus",
+     "Deltoid",
+     "Thigh muscle"
+    ]
+   },
+   "av_fn_crop": {
+    "from": "64cc83b3be29",
+    "opts": [
+     "Proventriculus",
+     "Ventriculus",
+     "Crop",
+     "Caecum"
+    ]
+   },
+   "av_fn_proventriculus": {
+    "from": "0253f0bb1279",
+    "opts": [
+     "Proventriculus",
+     "Crop",
+     "Duodenum",
+     "Gastric isthmus"
+    ]
+   },
+   "av_fn_ventriculus": {
+    "from": "90eb48bfb8fc",
+    "opts": [
+     "Proventriculus",
+     "Crop",
+     "Ventriculus",
+     "Koilin"
+    ]
+   },
+   "av_fn_descending-duodenum": {
+    "from": "41a18520c24b",
+    "opts": [
+     "Ascending duodenum",
+     "Jejunum",
+     "Pyloric part of stomach",
+     "Descending duodenum"
+    ]
+   },
+   "av_fn_ascending-duodenum": {
+    "from": "961c46874f45",
+    "opts": [
+     "Jejunum",
+     "Ileum",
+     "Caecum",
+     "Ascending duodenum"
+    ]
+   },
+   "av_fn_pancreas": {
+    "from": "8adf7dfea8ab",
+    "opts": [
+     "Liver",
+     "Gallbladder",
+     "Spleen",
+     "Pancreas"
+    ]
+   },
+   "av_fn_bile-duct": {
+    "from": "58605d4424ef",
+    "opts": [
+     "Pancreatic duct",
+     "Hepatic portal vein",
+     "Ureter",
+     "Bile duct"
+    ]
+   },
+   "av_fn_small-intestine": {
+    "from": "245cb14d5126",
+    "opts": [
+     "Small intestine",
+     "Large intestine",
+     "Caecum",
+     "Proventriculus"
+    ]
+   },
+   "av_fn_meckel-s-diverticulum": {
+    "from": "d142620713f1",
+    "opts": [
+     "Meckel's diverticulum",
+     "Cloacal bursa",
+     "Thymus",
+     "Gallbladder"
+    ]
+   },
+   "av_fn_caecum": {
+    "from": "e01490dcd583",
+    "opts": [
+     "Caecum",
+     "Colon",
+     "Ileum",
+     "Rectum"
+    ]
+   },
+   "av_fn_colon": {
+    "from": "4a14eeaf126e",
+    "opts": [
+     "Caecum",
+     "Colon",
+     "Ileum",
+     "Jejunum"
+    ]
+   },
+   "av_fn_coprodeum": {
+    "from": "1a650b2beaf2",
+    "opts": [
+     "Rectum",
+     "Caecum",
+     "Vent",
+     "Coprodeum"
+    ]
+   },
+   "av_fn_urodeum": {
+    "from": "5d778924affe",
+    "opts": [
+     "Coprodeum",
+     "Urodeum",
+     "Vent",
+     "Rectum"
+    ]
+   },
+   "av_fn_cloaca": {
+    "from": "294c7b246d80",
+    "opts": [
+     "Cloaca",
+     "Proctodeum",
+     "Rectum",
+     "Urodeum"
+    ]
+   },
+   "av_fn_proctodeum": {
+    "from": "1a6102fb6372",
+    "opts": [
+     "Proctodeum",
+     "Coprodeum",
+     "Urodeum",
+     "Rectum"
+    ]
+   },
+   "av_fn_cloacal-bursa": {
+    "from": "fe6a613721cb",
+    "opts": [
+     "Thymus",
+     "Cloacal bursa",
+     "Spleen",
+     "Cecal tonsil"
+    ]
+   },
+   "av_fn_vent": {
+    "from": "a9a4d6a6b44e",
+    "opts": [
+     "Proctodeum",
+     "Cloaca",
+     "Vent",
+     "Urodeum"
+    ]
+   },
+   "av_fn_ear": {
+    "from": "856cbc203db7",
+    "opts": [
+     "Eyeball",
+     "Syrinx",
+     "Ear",
+     "Auricular feather"
+    ]
+   },
+   "av_fn_trachea": {
+    "from": "3111c34e0914",
+    "opts": [
+     "Esophagus",
+     "Choana",
+     "Trachea",
+     "Glottis"
+    ],
+    "q": "Which structure has this main function: “Conducts air to and from the lungs and air sacs; sound is produced at the syrinx at its bifurcation.”?"
+   },
+   "av_fn_rib": {
+    "from": "20d46e225046",
+    "opts": [
+     "Rib",
+     "Sternum",
+     "Thoracic vertebra",
+     "Clavicle"
+    ]
+   },
+   "av_fn_liver": {
+    "from": "1b3aa205ed58",
+    "opts": [
+     "Pancreas",
+     "Gallbladder",
+     "Liver",
+     "Spleen"
+    ]
+   },
+   "av_fn_testis": {
+    "from": "0927f5c5aa7a",
+    "opts": [
+     "Epididymis",
+     "Testis",
+     "Ductus deferens",
+     "Seminal glomus"
+    ]
+   },
+   "av_fn_kidney": {
+    "from": "c9022ce7b3d9",
+    "opts": [
+     "Kidney",
+     "Adrenal gland",
+     "Ureter",
+     "Testis"
+    ]
+   },
+   "av_fn_duodenum": {
+    "from": "fc48d7be108b",
+    "opts": [
+     "Duodenum",
+     "Jejunum",
+     "Ileum",
+     "Proventriculus"
+    ]
+   },
+   "av_fn_ureter": {
+    "from": "0a5b0f30fb94",
+    "opts": [
+     "Ductus deferens",
+     "Renal vein",
+     "Ureter",
+     "Oviduct"
+    ]
+   },
+   "av_fn_ductus-deferens": {
+    "from": "bf236732ad7e",
+    "opts": [
+     "Epididymis",
+     "Ureter",
+     "Testis",
+     "Ductus deferens"
+    ]
+   },
+   "av_fn_jugular-vein": {
+    "from": "7f9a6ed37f97",
+    "opts": [
+     "Carotid artery",
+     "Brachial vein",
+     "Occipital venous sinus",
+     "Jugular vein"
+    ]
+   },
+   "av_fn_duodenal-loop": {
+    "from": "07a243e93753",
+    "opts": [
+     "Jejunum",
+     "Duodenal loop",
+     "Ileum",
+     "Caecum"
+    ]
+   },
+   "av_fn_subclavian-artery": {
+    "from": "35d34ecbe220",
+    "opts": [
+     "Common carotid artery",
+     "Coeliac artery",
+     "Vertebral artery",
+     "Subclavian artery"
+    ]
+   },
+   "av_fn_pectoral-artery": {
+    "from": "41ce6dd087c1",
+    "opts": [
+     "Brachial artery",
+     "Pectoral artery",
+     "Pectoral vein",
+     "Coeliac artery"
+    ]
+   },
+   "av_fn_supraduodenal-loop": {
+    "from": "84e7e1a647e9",
+    "opts": [
+     "Supraduodenal loop",
+     "Duodenal loop",
+     "Meckel's diverticulum",
+     "Caecum"
+    ]
+   },
+   "av_fn_thymus": {
+    "from": "74f240f65a2e",
+    "opts": [
+     "Cloacal bursa",
+     "Spleen",
+     "Thyroid gland",
+     "Thymus"
+    ]
+   },
+   "av_fn_double-layered-fat-laden-fold-of-peritoneum": {
+    "from": "f66205860e44",
+    "opts": [
+     "Mesentery",
+     "Double-layered fat-laden fold of peritoneum",
+     "Pleuroperitoneal cavity",
+     "Air sac"
+    ]
+   },
+   "av_fn_lobe-of-liver": {
+    "from": "bbf5ae860725",
+    "opts": [
+     "Pancreas",
+     "Spleen",
+     "Lobes of liver",
+     "Gallbladder"
+    ]
+   },
+   "av_fn_isthmus": {
+    "from": "37c25483adfc",
+    "opts": [
+     "Magnum",
+     "Isthmus",
+     "Uterus",
+     "Infundibulum"
+    ]
+   },
+   "av_fn_pyloric-part-of-stomach": {
+    "from": "d7953a0b845b",
+    "opts": [
+     "Gastric isthmus",
+     "Proventriculus",
+     "Pyloric part of stomach",
+     "Crop"
+    ]
+   },
+   "av_fn_stomach": {
+    "from": "2a5473dfed3e",
+    "opts": [
+     "Crop",
+     "Small intestine",
+     "Caecum",
+     "Stomach"
+    ]
+   },
+   "av_fn_koilin": {
+    "from": "5950abaf32fa",
+    "opts": [
+     "Thick muscle of ventriculus",
+     "Koilin",
+     "Crop",
+     "Thin muscle of ventriculus"
+    ]
+   },
+   "av_fn_body-of-ventriculus": {
+    "from": "c02433d2cffd",
+    "opts": [
+     "Proventriculus",
+     "Crop",
+     "Pyloric part of stomach",
+     "Body of ventriculus"
+    ]
+   },
+   "av_fn_thick-muscle-of-ventriculus": {
+    "from": "0380759ac9c7",
+    "opts": [
+     "Thin muscle of ventriculus",
+     "Koilin",
+     "Proventriculus",
+     "Thick muscle of ventriculus"
+    ]
+   },
+   "av_fn_cranial-blind-sac-of-ventriculus": {
+    "from": "70ce1a9d53a3",
+    "opts": [
+     "Caudal blind sac of ventriculus",
+     "Proventriculus",
+     "Cranial blind sac of ventriculus",
+     "Crop"
+    ]
+   },
+   "av_fn_caudal-blind-sac-of-ventriculus": {
+    "from": "f5b61b307b64",
+    "opts": [
+     "Cranial blind sac of ventriculus",
+     "Pyloric part of stomach",
+     "Crop",
+     "Caudal blind sac of ventriculus"
+    ]
+   },
+   "av_fn_thin-muscle-of-ventriculus": {
+    "from": "92ace76816e5",
+    "opts": [
+     "Thick muscle of ventriculus",
+     "Thin muscle of ventriculus",
+     "Koilin",
+     "Pyloric part of stomach"
+    ]
+   },
+   "av_fn_pyloric-entrance": {
+    "from": "051a5465779c",
+    "opts": [
+     "Gastric isthmus",
+     "Pyloric entrance",
+     "Proventriculus",
+     "Ileocecal junction"
+    ]
+   },
+   "av_fn_caudal-vena-cava": {
+    "from": "5eea9c53de50",
+    "opts": [
+     "Anterior vena cava",
+     "Hepatic portal vein",
+     "Aorta",
+     "Caudal vena cava"
+    ]
+   },
+   "av_fn_gallbladder": {
+    "from": "d2b3c1e8fda1",
+    "opts": [
+     "Gallbladder",
+     "Bile duct",
+     "Pancreas",
+     "Spleen"
+    ]
+   },
+   "av_fn_lateral-part-of-left-lobe-of-liver": {
+    "from": "127fe12a710c",
+    "opts": [
+     "Pancreas",
+     "Spleen",
+     "Gallbladder",
+     "Lateral part of left lobe of liver"
+    ]
+   },
+   "av_fn_medial-part-of-left-lobe-of-liver": {
+    "from": "45be40d43813",
+    "opts": [
+     "Pancreas",
+     "Medial part of left lobe of liver",
+     "Spleen",
+     "Gallbladder"
+    ]
+   },
+   "av_fn_pancreatic-duct": {
+    "from": "d360bf7bf488",
+    "opts": [
+     "Bile duct",
+     "Pancreatic duct",
+     "Ureter",
+     "Thoracic duct"
+    ]
+   },
+   "av_fn_jejunum": {
+    "from": "3b0868be32c0",
+    "opts": [
+     "Jejunum",
+     "Ileum",
+     "Duodenum",
+     "Caecum"
+    ]
+   },
+   "av_fn_ileum": {
+    "from": "e88968fcf6d9",
+    "opts": [
+     "Jejunum",
+     "Duodenum",
+     "Caecum",
+     "Ileum"
+    ]
+   },
+   "av_fn_large-intestine": {
+    "from": "b1ca1cff4607",
+    "opts": [
+     "Large intestine",
+     "Small intestine",
+     "Crop",
+     "Proventriculus"
+    ]
+   },
+   "av_fn_neck-of-caecum": {
+    "from": "07be1f72769f",
+    "opts": [
+     "Body of caecum",
+     "Neck of caecum",
+     "Apex of caecum",
+     "Meckel's diverticulum"
+    ]
+   },
+   "av_fn_body-of-caecum": {
+    "from": "a560fea6a777",
+    "opts": [
+     "Body of caecum",
+     "Neck of caecum",
+     "Apex of caecum",
+     "Colon"
+    ]
+   },
+   "av_fn_apex-of-caecum": {
+    "from": "0bb1d21f1902",
+    "opts": [
+     "Neck of caecum",
+     "Body of caecum",
+     "Meckel's diverticulum",
+     "Apex of caecum"
+    ]
+   },
+   "av_fn_rectum": {
+    "from": "8810bbb631f3",
+    "opts": [
+     "Caecum",
+     "Rectum",
+     "Coprodeum",
+     "Jejunum"
+    ]
+   },
+   "av_fn_lymphoid-tissue": {
+    "from": "d3d38993542f",
+    "opts": [
+     "Lymphoid tissue",
+     "Cloacal bursa",
+     "Thymus",
+     "Spleen"
+    ]
+   },
+   "av_fn_dorsal-proctodeal-gland": {
+    "from": "87773da847b1",
+    "opts": [
+     "Uropygial gland",
+     "Cloacal bursa",
+     "Dorsal proctodeal gland",
+     "Harderian gland"
+    ]
+   },
+   "av_fn_ureteric-orifice": {
+    "from": "9de243cd1255",
+    "opts": [
+     "Papilla of ductus deferens",
+     "Ureteric orifice",
+     "Vaginal opening",
+     "Vent"
+    ]
+   },
+   "av_fn_circular-muscle": {
+    "from": "519daa7ac989",
+    "opts": [
+     "Longitudinal muscle",
+     "Thin muscle of ventriculus",
+     "Coprourodeal fold",
+     "Circular muscle"
+    ]
+   },
+   "av_fn_longitudinal-muscle": {
+    "from": "97c91bf6242f",
+    "opts": [
+     "Longitudinal muscle",
+     "Thick muscle of ventriculus",
+     "Uroproctodeal fold",
+     "Thin muscle of ventriculus"
+    ]
+   },
+   "av_fn_coprourodeal-fold": {
+    "from": "bdb8bb2364b6",
+    "opts": [
+     "Uroproctodeal fold",
+     "Coprourodeal fold",
+     "Pyloric entrance",
+     "Vent"
+    ]
+   },
+   "av_fn_furrowed-dorsal-part": {
+    "from": "33e3104bae12",
+    "opts": [
+     "Uroproctodeal fold",
+     "Furrowed dorsal part",
+     "Coprourodeal fold",
+     "Urodeum"
+    ]
+   },
+   "av_fn_uroproctodeal-fold": {
+    "from": "0ce0a226c8f0",
+    "opts": [
+     "Coprourodeal fold",
+     "Vent",
+     "Uroproctodeal fold",
+     "Furrowed dorsal part"
+    ]
+   },
+   "av_fn_oviduct-bursa": {
+    "from": "b019cfbb5317",
+    "opts": [
+     "Ureteric orifice",
+     "Coprourodeal fold",
+     "Oviduct bursa",
+     "Cloacal bursa"
+    ]
+   },
+   "av_fn_air-sac": {
+    "from": "027bfc8621a6",
+    "opts": [
+     "Lung",
+     "Air sac",
+     "Pneumatic bone",
+     "Trachea"
+    ]
+   },
+   "av_fn_syrinx": {
+    "from": "8e1b8cec54ba",
+    "opts": [
+     "Larynx",
+     "Syrinx",
+     "Trachea",
+     "Glottis"
+    ]
+   },
+   "av_fn_cervical-air-sac": {
+    "from": "27c7a5bfd3b1",
+    "opts": [
+     "Interclavicular air sac",
+     "Cranial thoracic air sac",
+     "Cervical air sac",
+     "Abdominal air sac"
+    ],
+    "q": "Which structure is this: “Most cranial air sac; its diverticula pneumatize the cervical and thoracic vertebrae.”?"
+   },
+   "av_fn_pneumatic-bone": {
+    "from": "581abe693f34",
+    "opts": [
+     "Air sac",
+     "Pneumatic bone",
+     "Medullary bone",
+     "Lung"
+    ]
+   },
+   "av_fn_cranial-thoracic-air-sac": {
+    "from": "7fc1083c4cd8",
+    "opts": [
+     "Caudal thoracic air sac",
+     "Cranial thoracic air sac",
+     "Abdominal air sac",
+     "Lung"
+    ]
+   },
+   "av_fn_caudal-thoracic-air-sac": {
+    "from": "0322029da6bd",
+    "opts": [
+     "Cranial thoracic air sac",
+     "Cervical air sac",
+     "Caudal thoracic air sac",
+     "Interclavicular air sac"
+    ]
+   },
+   "av_fn_abdominal-air-sac": {
+    "from": "49ed6447f63b",
+    "opts": [
+     "Cranial thoracic air sac",
+     "Abdominal air sac",
+     "Cervical air sac",
+     "Interclavicular air sac"
+    ]
+   },
+   "av_fn_anterior-air-sac": {
+    "from": "ee2918cdf354",
+    "opts": [
+     "Posterior air sac",
+     "Lung",
+     "Anterior air sac",
+     "Pneumatic bone"
+    ]
+   },
+   "av_fn_posterior-air-sac": {
+    "from": "6aafe559d03a",
+    "opts": [
+     "Anterior air sac",
+     "Lung",
+     "Pneumatic bone",
+     "Posterior air sac"
+    ]
+   },
+   "av_fn_interclavicular-air-sac": {
+    "from": "b9a44f956b9f",
+    "opts": [
+     "Cervical air sac",
+     "Interclavicular air sac",
+     "Cranial thoracic air sac",
+     "Abdominal air sac"
+    ],
+    "q": "Which structure is this: “Unpaired air sac at the thoracic inlet; its diverticulum pneumatizes the humerus.”?"
+   },
+   "av_fn_acetabular-diverticulum": {
+    "from": "f4a7347396bf",
+    "opts": [
+     "Perirenal diverticulum",
+     "Vertebral diverticulum",
+     "Acetabular diverticulum",
+     "Intrathoracic diverticulum"
+    ]
+   },
+   "av_fn_perirenal-diverticulum": {
+    "from": "c3098094bf53",
+    "opts": [
+     "Acetabular diverticulum",
+     "Perirenal diverticulum",
+     "Vertebral diverticulum",
+     "Intrathoracic diverticulum"
+    ]
+   },
+   "av_fn_vertebral-diverticulum": {
+    "from": "e959da929d15",
+    "opts": [
+     "Acetabular diverticulum",
+     "Vertebral diverticulum",
+     "Perirenal diverticulum",
+     "Intrathoracic diverticulum"
+    ]
+   },
+   "av_fn_intrathoracic-diverticulum": {
+    "from": "fdef0d5bfae4",
+    "opts": [
+     "Intrathoracic diverticulum",
+     "Acetabular diverticulum",
+     "Perirenal diverticulum",
+     "Vertebral diverticulum"
+    ],
+    "q": "Which structure is this: “Diverticulum of the interclavicular air sac lying inside the thorax, around the heart and sternum.”?"
+   },
+   "av_fn_thoracic-vertebra": {
+    "from": "eb8cd675805f",
+    "opts": [
+     "Synsacrum",
+     "Thoracic vertebra",
+     "Cervical vertebra",
+     "Sternum"
+    ]
+   },
+   "av_fn_rib-cage": {
+    "from": "04fedef9572b",
+    "opts": [
+     "Rib cage",
+     "Pelvis",
+     "Synsacrum",
+     "Pectoral girdle"
+    ]
+   },
+   "av_fn_diaphragm": {
+    "from": "29ee1e7dba97",
+    "opts": [
+     "Horizontal septum",
+     "Oblique septum",
+     "Diaphragm",
+     "Pleura"
+    ]
+   },
+   "av_fn_pelvic-part-of-ureter": {
+    "from": "3a9d9722b08d",
+    "opts": [
+     "Ductus deferens",
+     "Oviduct",
+     "Caudal renal vein",
+     "Pelvic part of ureter"
+    ]
+   },
+   "av_fn_pleuroperitoneal-cavity": {
+    "from": "cca107454e1b",
+    "opts": [
+     "Peritoneal cavity",
+     "Pleural cavity",
+     "Pleuroperitoneal cavity",
+     "Pericardial cavity"
+    ]
+   },
+   "av_fn_adrenal-gland": {
+    "from": "c25cf8fa8b00",
+    "opts": [
+     "Thyroid gland",
+     "Parathyroid gland",
+     "Kidney",
+     "Adrenal gland"
+    ]
+   },
+   "av_fn_epididymis": {
+    "from": "494e7ca65b78",
+    "opts": [
+     "Seminal glomus",
+     "Ureter",
+     "Copulatory apparatus",
+     "Epididymis"
+    ]
+   },
+   "av_fn_copulatory-apparatus": {
+    "from": "508872e22fd7",
+    "opts": [
+     "Seminal glomus",
+     "Vent",
+     "Copulatory apparatus",
+     "Epididymis"
+    ]
+   },
+   "av_fn_seminal-glomus": {
+    "from": "1fcf171f8fa4",
+    "opts": [
+     "Seminal glomus",
+     "Epididymis",
+     "Testis",
+     "Copulatory apparatus"
+    ]
+   },
+   "av_fn_secondary-sex-gland": {
+    "from": "3113673cbcde",
+    "opts": [
+     "Seminal glomus",
+     "Epididymis",
+     "Copulatory apparatus",
+     "Secondary sex gland"
+    ],
+    "q": "Which structure has this main function: “Birds lack these glands; semen comes mainly from the testis and ductus deferens epithelium, with no additional glandular secretion.”?"
+   },
+   "av_fn_spleen": {
+    "from": "c8adadebfd25",
+    "opts": [
+     "Spleen",
+     "Thymus",
+     "Cloacal bursa",
+     "Lymph node"
+    ]
+   },
+   "av_fn_cranial-division-of-kidney": {
+    "from": "c148d358e212",
+    "opts": [
+     "Middle division of kidney",
+     "Cranial division of kidney",
+     "Caudal division of kidney",
+     "Adrenal gland"
+    ],
+    "q": "Which structure is this: “Kidney division cranial to the external iliac vessels, just caudal to the lungs.”?"
+   },
+   "av_fn_middle-division-of-kidney": {
+    "from": "9cc0129acbde",
+    "opts": [
+     "Cranial division of kidney",
+     "Caudal division of kidney",
+     "Middle division of kidney",
+     "Adrenal gland"
+    ],
+    "q": "Which structure is this: “Kidney division between the external iliac vessels and the ischiadic artery.”?"
+   },
+   "av_fn_caudal-division-of-kidney": {
+    "from": "2817fe53acc9",
+    "opts": [
+     "Caudal division of kidney",
+     "Cranial division of kidney",
+     "Middle division of kidney",
+     "Adrenal gland"
+    ],
+    "q": "Which structure is this: “Kidney division caudal to the ischiadic artery.”?"
+   },
+   "av_fn_ovary": {
+    "from": "8aebfee2e617",
+    "opts": [
+     "Follicle",
+     "Oviduct",
+     "Infundibulum",
+     "Ovary"
+    ]
+   },
+   "av_fn_mature-ovum": {
+    "from": "c6d0e529d3ab",
+    "opts": [
+     "Follicle",
+     "Mature ovum",
+     "Post-ovulatory follicle",
+     "Stigma"
+    ]
+   },
+   "av_fn_ostium": {
+    "from": "6ec6bba89a51",
+    "opts": [
+     "Stigma",
+     "Ostium",
+     "Magnum",
+     "Isthmus"
+    ]
+   },
+   "av_fn_infundibulum": {
+    "from": "743e5e741bb3",
+    "opts": [
+     "Infundibulum",
+     "Isthmus",
+     "Uterus",
+     "Vagina"
+    ]
+   },
+   "av_fn_magnum": {
+    "from": "90e679f698ab",
+    "opts": [
+     "Infundibulum",
+     "Uterus",
+     "Vagina",
+     "Magnum"
+    ]
+   },
+   "av_fn_uterus": {
+    "from": "9454e69abc10",
+    "opts": [
+     "Isthmus",
+     "Magnum",
+     "Vagina",
+     "Uterus"
+    ]
+   },
+   "av_fn_vagina": {
+    "from": "9ee0080e5601",
+    "opts": [
+     "Vagina",
+     "Isthmus",
+     "Magnum",
+     "Urodeum"
+    ]
+   },
+   "av_fn_oviduct": {
+    "from": "42fc5881d660",
+    "opts": [
+     "Ovary",
+     "Ureter",
+     "Ductus deferens",
+     "Oviduct"
+    ]
+   },
+   "av_fn_stigma": {
+    "from": "25e0ab354e1c",
+    "opts": [
+     "Stigma",
+     "Follicle stalk",
+     "Ostium",
+     "Post-ovulatory follicle"
+    ]
+   },
+   "av_fn_follicle": {
+    "from": "cc539f8f030a",
+    "opts": [
+     "Post-ovulatory follicle",
+     "Stigma",
+     "Follicle",
+     "Infundibulum"
+    ]
+   },
+   "av_fn_post-ovulatory-follicle": {
+    "from": "a11d4786b310",
+    "opts": [
+     "Post-ovulatory follicle",
+     "Stigma",
+     "Corpus luteum",
+     "Mature ovum"
+    ]
+   },
+   "av_fn_sperm-storage-tubule": {
+    "from": "a05ed25f1bca",
+    "opts": [
+     "SST",
+     "Seminal glomus",
+     "Magnum",
+     "Epididymis"
+    ]
+   },
+   "av_fn_utero-vaginal-junction": {
+    "from": "7ed1d7d7c686",
+    "opts": [
+     "Isthmus",
+     "UVJ",
+     "Magnum",
+     "Infundibulum"
+    ]
+   },
+   "av_fn_atrium": {
+    "from": "ce042b6bd9c7",
+    "opts": [
+     "Right atrium",
+     "Pulmonary vein",
+     "Left atrium",
+     "Right ventricle"
+    ]
+   },
+   "av_fn_ascending-aorta": {
+    "from": "534e53a42dca",
+    "opts": [
+     "Pulmonary trunk",
+     "Ascending aorta",
+     "Descending aorta",
+     "Brachiocephalic trunk"
+    ]
+   },
+   "av_fn_aorta": {
+    "from": "7326c8ee5fbd",
+    "opts": [
+     "Pulmonary artery",
+     "Aorta",
+     "Anterior vena cava",
+     "Brachiocephalic trunk"
+    ]
+   },
+   "av_fn_ventricle": {
+    "from": "a2c79f130094",
+    "opts": [
+     "Left ventricle",
+     "Right ventricle",
+     "Left atrium",
+     "Aorta"
+    ]
+   },
+   "av_fn_common-carotid-artery": {
+    "from": "8a283e8e82e8",
+    "opts": [
+     "Common carotid artery",
+     "Vertebral artery",
+     "Subclavian artery",
+     "Jugular vein"
+    ]
+   },
+   "av_fn_brachial-artery": {
+    "from": "a9e364ba20d1",
+    "opts": [
+     "Pectoral artery",
+     "Brachial artery",
+     "Brachial vein",
+     "Common carotid artery"
+    ]
+   },
+   "av_fn_systemic-arch": {
+    "from": "e66acb0cfa9d",
+    "opts": [
+     "Systemic arch",
+     "Pulmonary trunk",
+     "Brachiocephalic trunk",
+     "Anterior vena cava"
+    ]
+   },
+   "av_fn_descending-aorta": {
+    "from": "c6fae9c22d32",
+    "opts": [
+     "Ascending aorta",
+     "Caudal vena cava",
+     "Pulmonary artery",
+     "Descending aorta"
+    ]
+   },
+   "av_fn_coeliac-artery": {
+    "from": "1075656579ca",
+    "opts": [
+     "Cranial mesenteric artery",
+     "Caudal mesenteric artery",
+     "Renal artery",
+     "Coeliac artery"
+    ]
+   },
+   "av_fn_cranial-mesenteric-artery": {
+    "from": "6edff85a4e6d",
+    "opts": [
+     "Coeliac artery",
+     "Caudal mesenteric artery",
+     "Cranial mesenteric artery",
+     "Hepatic portal vein"
+    ]
+   },
+   "av_fn_cranial-renal-artery": {
+    "from": "df712d61b29a",
+    "opts": [
+     "Middle renal artery",
+     "Cranial renal artery",
+     "Caudal renal artery",
+     "Renal portal vein"
+    ]
+   },
+   "av_fn_middle-renal-artery": {
+    "from": "d398ce7b97a9",
+    "opts": [
+     "Cranial renal artery",
+     "Caudal renal artery",
+     "Middle renal artery",
+     "Renal vein"
+    ]
+   },
+   "av_fn_pulmonary-artery": {
+    "from": "7e05e87021e4",
+    "opts": [
+     "Pulmonary vein",
+     "Aorta",
+     "Pulmonary artery",
+     "Anterior vena cava"
+    ]
+   },
+   "av_fn_caudal-renal-artery": {
+    "from": "bdd441b9d210",
+    "opts": [
+     "Cranial renal artery",
+     "Caudal renal artery",
+     "Middle renal artery",
+     "Caudal renal vein"
+    ]
+   },
+   "av_fn_femoral-artery": {
+    "from": "6c85b0c76506",
+    "opts": [
+     "Ischiadic artery",
+     "Femoral artery",
+     "Femoral vein",
+     "Caudal artery"
+    ]
+   },
+   "av_fn_iliac-artery": {
+    "from": "4e57f30bf2ae",
+    "opts": [
+     "Iliac artery",
+     "Internal iliac vein",
+     "Caudal mesenteric artery",
+     "Renal artery"
+    ]
+   },
+   "av_fn_caudal-mesenteric-artery": {
+    "from": "66fcf1446e2b",
+    "opts": [
+     "Cranial mesenteric artery",
+     "Caudal mesenteric artery",
+     "Coeliac artery",
+     "Caudal artery"
+    ]
+   },
+   "av_fn_caudal-artery": {
+    "from": "5f782221cd16",
+    "opts": [
+     "Caudal mesenteric artery",
+     "Caudal artery",
+     "Ischiadic artery",
+     "Coccygeomesenteric vein"
+    ]
+   },
+   "av_fn_carotid-artery": {
+    "from": "b0de87dc21a3",
+    "opts": [
+     "Jugular vein",
+     "Vertebral artery",
+     "Carotid artery",
+     "Subclavian artery"
+    ]
+   },
+   "av_fn_renal-artery": {
+    "from": "8e2f5596044e",
+    "opts": [
+     "Renal vein",
+     "Renal portal vein",
+     "Renal artery",
+     "Ureter"
+    ]
+   },
+   "av_fn_jugular-anastomosis": {
+    "from": "08f330ef9d5d",
+    "opts": [
+     "Jugular anastomosis",
+     "Jugular vein",
+     "Occipital venous sinus",
+     "Anterior vena cava"
+    ]
+   },
+   "av_fn_brachial-vein": {
+    "from": "2061a8ddfab2",
+    "opts": [
+     "Brachial vein",
+     "Brachial artery",
+     "Pectoral vein",
+     "Jugular vein"
+    ]
+   },
+   "av_fn_pectoral-vein": {
+    "from": "bc1475b84061",
+    "opts": [
+     "Brachial vein",
+     "Pectoral artery",
+     "Pectoral vein",
+     "Jugular vein"
+    ]
+   },
+   "av_fn_hepatic-vein": {
+    "from": "226dad05d401",
+    "opts": [
+     "Hepatic portal vein",
+     "Renal vein",
+     "Hepatic vein",
+     "Coccygeomesenteric vein"
+    ]
+   },
+   "av_fn_hepatic-portal-vein": {
+    "from": "be328ce895f1",
+    "opts": [
+     "Hepatic vein",
+     "Hepatic portal vein",
+     "Renal portal vein",
+     "Caudal vena cava"
+    ]
+   },
+   "av_fn_anterior-vena-cava": {
+    "from": "ca50de4d275e",
+    "opts": [
+     "Anterior vena cava",
+     "Caudal vena cava",
+     "Jugular vein",
+     "Pulmonary vein"
+    ]
+   },
+   "av_fn_coccygeomesenteric-vein": {
+    "from": "2911bd071935",
+    "opts": [
+     "Caudal mesenteric artery",
+     "Internal iliac vein",
+     "Renal portal vein",
+     "Coccygeomesenteric vein"
+    ]
+   },
+   "av_fn_external-iliac-vein": {
+    "from": "1377e4fdaff0",
+    "opts": [
+     "Internal iliac vein",
+     "Caudal renal vein",
+     "External iliac vein",
+     "Renal portal vein"
+    ]
+   },
+   "av_fn_sciatic-vein": {
+    "from": "3cb72fb98001",
+    "opts": [
+     "Ischiadic artery",
+     "Medial metatarsal vein",
+     "Internal iliac vein",
+     "Sciatic vein"
+    ]
+   },
+   "av_fn_caudal-renal-vein": {
+    "from": "c38d00140263",
+    "opts": [
+     "Renal portal vein",
+     "Caudal renal vein",
+     "Caudal renal artery",
+     "Internal iliac vein"
+    ]
+   },
+   "av_fn_internal-iliac-vein": {
+    "from": "84806415f149",
+    "opts": [
+     "External iliac vein",
+     "Caudal renal vein",
+     "Internal iliac vein",
+     "Femoral vein"
+    ]
+   },
+   "av_fn_renal-vein": {
+    "from": "67c5076be9f1",
+    "opts": [
+     "Renal portal vein",
+     "Renal artery",
+     "Ureter",
+     "Renal vein"
+    ]
+   },
+   "av_fn_caudal-renal-portal-vein": {
+    "from": "717b1b686f4f",
+    "opts": [
+     "Cranial renal portal vein",
+     "Caudal renal vein",
+     "Caudal renal portal vein",
+     "Caudal renal artery"
+    ]
+   },
+   "av_fn_cranial-renal-portal-vein": {
+    "from": "10739511493c",
+    "opts": [
+     "Caudal renal portal vein",
+     "Cranial renal portal vein",
+     "Cranial renal artery",
+     "Hepatic portal vein"
+    ]
+   },
+   "av_fn_femoral-vein": {
+    "from": "f232bdc95ba0",
+    "opts": [
+     "Femoral artery",
+     "Femoral vein",
+     "Sciatic vein",
+     "Medial metatarsal vein"
+    ]
+   },
+   "av_fn_renal-portal-vein": {
+    "from": "685fed76e90d",
+    "opts": [
+     "Renal portal vein",
+     "Hepatic portal vein",
+     "Renal vein",
+     "Renal artery"
+    ]
+   },
+   "av_fn_medial-metatarsal-vein": {
+    "from": "12a6a60dced2",
+    "opts": [
+     "Femoral vein",
+     "Brachial vein",
+     "Sciatic vein",
+     "Medial metatarsal vein"
+    ]
+   },
+   "av_fn_occipital-venous-sinus": {
+    "from": "22df050c3958",
+    "opts": [
+     "Vertebral vein",
+     "Jugular anastomosis",
+     "Anterior vena cava",
+     "Occipital venous sinus"
+    ]
+   },
+   "av_fn_disseminated-lymphoid-tissue": {
+    "from": "95ffd5bdf88a",
+    "opts": [
+     "Disseminated lymphoid tissue",
+     "Bone marrow",
+     "Lymph node",
+     "Thyroid gland"
+    ]
+   },
+   "av_fn_peripheral-lymphoid-tissue": {
+    "from": "dd8557310b5d",
+    "opts": [
+     "Thymus",
+     "Peripheral lymphoid tissue",
+     "Cloacal bursa",
+     "Bone marrow"
+    ]
+   },
+   "av_fn_lymph-node": {
+    "from": "9b91ac6b09c7",
+    "opts": [
+     "Lymph node",
+     "Spleen",
+     "Thymus",
+     "Cloacal bursa"
+    ]
+   },
+   "av_fn_harderian-gland": {
+    "from": "e86b5b50d500",
+    "opts": [
+     "Harderian gland",
+     "Lacrimal gland",
+     "Uropygial gland",
+     "Nasal salt gland"
+    ]
+   },
+   "av_fn_cecal-tonsil": {
+    "from": "34276acec35d",
+    "opts": [
+     "Cloacal bursa",
+     "Spleen",
+     "Thymus",
+     "Cecal tonsil"
+    ]
+   },
+   "av_fn_bone-marrow": {
+    "from": "60c49408de30",
+    "opts": [
+     "Spleen",
+     "Thymus",
+     "Liver",
+     "Bone marrow"
+    ]
+   },
+   "av_fn_pinna": {
+    "from": "4a8a80fd5813",
+    "opts": [
+     "Pinna",
+     "Tympanic membrane",
+     "Columella",
+     "Cochlear duct"
+    ]
+   },
+   "av_fn_eyeball": {
+    "from": "066a01fd517b",
+    "opts": [
+     "Retina",
+     "Choroid",
+     "Pecten oculi",
+     "Cornea"
+    ]
+   },
+   "av_fn_sclera": {
+    "from": "84ecdcc621f9",
+    "opts": [
+     "Sclera",
+     "Cornea",
+     "Choroid",
+     "Retina"
+    ]
+   },
+   "av_fn_sciatic-nerve": {
+    "from": "1e0cda198386",
+    "opts": [
+     "Femoral nerve",
+     "Obturator nerve",
+     "Brachial plexus",
+     "Sciatic nerve"
+    ]
+   },
+   "av_fn_eyelid": {
+    "from": "02c69cd391c6",
+    "opts": [
+     "Conjunctiva",
+     "Eyelid",
+     "Harderian gland",
+     "Sclera"
+    ],
+    "q": "Which structure is this: “The upper, lower and third ones together protect the eyeball, spread tears and keep the cornea transparent.”?"
+   },
+   "av_fn_upper-eyelid": {
+    "from": "4d26318343a5",
+    "opts": [
+     "Upper eyelid",
+     "Harderian gland",
+     "Conjunctiva",
+     "Scleral ossicle"
+    ]
+   },
+   "av_fn_lower-eyelid": {
+    "from": "01fdbf59ec21",
+    "opts": [
+     "Lower eyelid",
+     "Upper eyelid",
+     "Conjunctiva",
+     "Harderian gland"
+    ]
+   },
+   "av_fn_nictitating-membrane": {
+    "from": "86a8ffac73c0",
+    "opts": [
+     "Lower eyelid",
+     "Upper eyelid",
+     "Conjunctiva",
+     "Nictitating membrane"
+    ]
+   },
+   "av_fn_thyroid-gland": {
+    "from": "d271cf3934fb",
+    "opts": [
+     "Thyroid gland",
+     "Parathyroid gland",
+     "Ultimobranchial body",
+     "Adrenal gland"
+    ]
+   },
+   "av_fn_parathyroid-gland": {
+    "from": "3e24207d0636",
+    "opts": [
+     "Thyroid gland",
+     "Adrenal gland",
+     "Carotid body",
+     "Parathyroid gland"
+    ]
+   },
+   "av_fn_carotid-body": {
+    "from": "dd28c0c8065d",
+    "opts": [
+     "Ultimobranchial body",
+     "Parathyroid gland",
+     "Thyroid gland",
+     "Carotid body"
+    ]
+   },
+   "av_fn_carotid-body-artery": {
+    "from": "855a74a63f0e",
+    "opts": [
+     "Ascending esophageal artery",
+     "Common carotid artery",
+     "Vertebral artery",
+     "Carotid body artery"
+    ]
+   },
+   "av_fn_ultimobranchial-body": {
+    "from": "84a5cfb60216",
+    "opts": [
+     "Ultimobranchial body",
+     "Parathyroid gland",
+     "Thyroid gland",
+     "Carotid body"
+    ]
+   },
+   "av_fn_ascending-esophageal-artery": {
+    "from": "351200437591",
+    "opts": [
+     "Common carotid artery",
+     "Ascending esophageal artery",
+     "Vertebral artery",
+     "Jugular vein"
+    ]
+   },
+   "av_fn_inferior-thyroid-artery": {
+    "from": "751617b23cd7",
+    "opts": [
+     "Common carotid artery",
+     "Vertebral artery",
+     "Jugular vein",
+     "Inferior thyroid artery"
+    ]
+   },
+   "av_fn_esophagotracheobranchial-artery": {
+    "from": "05610390a3a5",
+    "opts": [
+     "Esophagotracheobranchial artery",
+     "Common carotid artery",
+     "Vertebral artery",
+     "Subclavian artery"
+    ]
    }
   }
  },
