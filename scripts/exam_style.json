@@ -7078,6 +7078,19 @@
       ]
      ]
     }
+   },
+   "intercaruncular-endometrium": {
+    "set": {
+     "en": "intercaruncular endometrium (intercaruncular area)",
+     "zh": "子宮阜間內膜（子宮阜間區）"
+    },
+    "content": {
+     "intro": [
+      "位於子宮黏膜層表面，分佈於子宮阜之間的平坦區域，構成子宮內膜的非阜部份。",
+      "組織學上屬黏膜層（Mucosa）的一部分，由單層柱狀上皮（含纖毛與分泌細胞）及其下的固有層組成，與子宮阜同屬子宮內膜，但無明顯隆起。",
+      "講義 p.44 的「intercaruncular area」與 p.47 的「intercaruncular endometrium」是同一區，所以合成一個單元。"
+     ]
+    }
    }
   },
   "drop": [
