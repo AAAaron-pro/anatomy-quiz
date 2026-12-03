@@ -57,6 +57,13 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
             q.pop("ext", None)
         else:
             q["ext"] = True  # 延伸題
+        # 出題權重（使用者 12-03：考古卷與考古重點是考試最重要的，要多出）：考古卷原題 3、對到考古重點 2、其他 1
+        orig = bool(re.match(r"\d{4} ", q.get("examRef") or ""))
+        w = 3 if orig else 2 if pts else 1
+        if w > 1:
+            q["w"] = w
+        else:
+            q.pop("w", None)
         n += bool(pts)
     return n
 
@@ -134,6 +141,15 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         if not U[k].get("exam"):
             U[k]["exam"] = True
             st["exam"] += 1
+    if m.get("keyNeedsExam"):  # 使用者 12-03：考古都沒出現過的醒目標示降成重要單字
+        d.setdefault("meta", {})["keyNeedsExam"] = True  # 前端分級說明跟著改
+        for k, u in U.items():
+            if u.get("tier") == "key" and not u.get("exam"):
+                u["tier"], u["tierKey"] = "note", True  # tierKey：講義原本是醒目，之後補標考古會升回來
+                st["demote"] = st.get("demote", 0) + 1
+            elif u.get("tierKey") and u.get("exam"):
+                u["tier"] = "key"
+                u.pop("tierKey")
     short = m.get("short") or {}
     for q in d["quiz"]:
         e = short.get(q["id"])

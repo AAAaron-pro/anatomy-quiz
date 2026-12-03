@@ -2165,28 +2165,28 @@
    {
     "id": "q_px_boar_cervix",
     "type": "mc",
-    "q": "At mating, the boar's penis enters the sow's ______.",
+    "q": "Where does the boar deposit semen in the sow?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q4",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "The boar's corkscrew glans screws into the interdigitating prominences of the sow's cervix, and semen is ejaculated into the cervix and uterus.",
-    "explainZh": "公豬螺旋狀龜頭鎖進母豬子宮頸的交錯指狀軟墊，精液直接射入子宮頸與子宮。",
+    "explain": "The boar's corkscrew glans screws into the interdigitating prominences of the sow's cervix, and semen is ejaculated into the cervix and uterus. (104-year exam, 2015 Q4)",
+    "explainZh": "公豬螺旋狀龜頭鎖進母豬子宮頸的交錯指狀軟墊，精液直接射入子宮頸與子宮。（104 學年考卷 Q4）",
     "units": [
      "cervix-uteri",
      "interdigitating-pad"
     ],
     "opts": [
-     "Vestibule",
-     "Vagina",
+     "Uterine body",
      "Cervix",
-     "Uterine horn"
+     "Caudal vagina",
+     "Cranial vagina"
     ],
-    "ans": 2
+    "ans": 1
    },
    {
     "id": "q_px_sperm_route",
@@ -2196,12 +2196,12 @@
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q5",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Sperm leave the seminiferous tubules, pass the straight tubules and rete testis, then the efferent ductules into the epididymis (head → body → tail), then the ductus deferens and finally the urethra.",
-    "explainZh": "精子由曲細精管出來，經直細精管、睪丸網、輸出小管進入副睪（頭→體→尾），再經輸精管到尿道。",
+    "explain": "Sperm leave the seminiferous tubules, pass the straight tubules and rete testis, then the efferent ductules into the epididymis (head → body → tail), then the ductus deferens and finally the urethra. (104-year exam, 2015 Q5)",
+    "explainZh": "精子由曲細精管出來，經直細精管、睪丸網、輸出小管進入副睪（頭→體→尾），再經輸精管到尿道。（104 學年考卷 Q5）",
     "units": [
      "seminiferous-tubule",
      "rete-testis",
@@ -2249,23 +2249,23 @@
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q9",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "The epididymis transports, concentrates, matures and stores sperm (mainly in the tail). Spermatogenesis happens in the seminiferous tubules of the testis.",
-    "explainZh": "副睪負責運送、濃縮、成熟、貯存精子（主要在副睪尾）；精子生成在睪丸的曲細精管。",
+    "explain": "The epididymis transports, concentrates, matures and stores sperm (mainly in the tail). Spermatogenesis happens in the seminiferous tubules of the testis. (104-year exam, 2015 Q9)",
+    "explainZh": "副睪負責運送、濃縮、成熟、貯存精子（主要在副睪尾）；精子生成在睪丸的曲細精管。（104 學年考卷 Q9）",
     "units": [
      "epididymis",
      "tail-of-epididymis"
     ],
     "opts": [
+     "Sperm production",
      "Sperm maturation",
-     "Sperm concentration",
      "Sperm storage",
-     "Spermatogenesis"
+     "Sperm concentration"
     ],
-    "ans": 3
+    "ans": 0
    },
    {
     "id": "q_px_tom_spines",
@@ -2348,43 +2348,43 @@
    {
     "id": "q_px_ewe_mammae",
     "type": "mc",
-    "q": "The ewe has ______ pair(s) of mammary glands and ______ teat canal(s) per teat.",
+    "q": "Ewe: pairs of mammae / teat canals per teat?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q14",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Ewe and goat: 1 pair of mammary glands, 1 teat canal per teat. Cow: 2 pairs, 1 canal per teat. Mare: 1 pair, 2–3 canals.",
-    "explainZh": "母羊、母山羊：1 對乳腺、每乳頭 1 條乳頭管；母牛 2 對、每乳頭 1 條；母馬 1 對、每乳頭 2–3 條。",
+    "explain": "Ewe and goat: 1 pair of mammary glands, 1 teat canal per teat. Cow: 2 pairs, 1 canal per teat. Mare: 1 pair, 2–3 canals. (104-year exam, 2015 Q14)",
+    "explainZh": "母羊、母山羊：1 對乳腺、每乳頭 1 條乳頭管；母牛 2 對、每乳頭 1 條；母馬 1 對、每乳頭 2–3 條。（104 學年考卷 Q14）",
     "units": [
      "mammary-gland",
      "teat-canal"
     ],
     "opts": [
-     "1; 1",
-     "2; 1",
-     "1; 2",
-     "2; 2"
+     "1 pair / 1",
+     "2 pairs / 1",
+     "1 pair / 2",
+     "2 pairs / 5–6"
     ],
     "ans": 0
    },
    {
     "id": "q_px_ovary_endo",
     "type": "mc",
-    "q": "Which has NO endocrine function?",
+    "q": "Which ovarian tissue has NO endocrine function?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q7",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Theca interna makes androgens, granulosa cells convert them to estradiol, and the corpus luteum secretes progesterone. The oocyte is the germ cell and has no endocrine role.",
-    "explainZh": "內鞘膜細胞產生雄性素、顆粒細胞轉成雌二醇、黃體分泌黃體素；卵母細胞是生殖細胞，不具內分泌功能。",
+    "explain": "Theca interna makes androgens, granulosa cells convert them to estradiol, and the corpus luteum secretes progesterone. The oocyte is the germ cell and has no endocrine role. (104-year exam, 2015 Q7)",
+    "explainZh": "內鞘膜細胞產生雄性素、顆粒細胞轉成雌二醇、黃體分泌黃體素；卵母細胞是生殖細胞，不具內分泌功能。（104 學年考卷 Q7）",
     "units": [
      "oocyte",
      "theca-folliculi",
@@ -2402,28 +2402,28 @@
    {
     "id": "q_px_pgf",
     "type": "mc",
-    "q": "PGF2α that causes luteolysis comes from the ______.",
+    "q": "The PGF2α that regresses the corpus luteum is made by the:",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q15",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "In ruminants the uterus (endometrium) releases PGF2α, which reaches the ovary and lyses the corpus luteum if there is no pregnancy.",
-    "explainZh": "反芻獸未懷孕時由子宮（子宮內膜）分泌 PGF2α，送到卵巢使黃體退化。",
+    "explain": "In ruminants the uterus (endometrium) releases PGF2α, which reaches the ovary and lyses the corpus luteum if there is no pregnancy. (104-year exam, 2015 Q15)",
+    "explainZh": "反芻獸未懷孕時由子宮（子宮內膜）分泌 PGF2α，送到卵巢使黃體退化。（104 學年考卷 Q15）",
     "units": [
      "corpus-luteum",
      "endometrium"
     ],
     "opts": [
+     "Cervix",
+     "Follicles",
      "Ovary",
-     "Uterus",
-     "Anterior pituitary",
-     "Hypothalamus"
+     "Uterus"
     ],
-    "ans": 1
+    "ans": 3
    },
    {
     "id": "q_px_left_ovary",
@@ -2479,17 +2479,17 @@
    {
     "id": "q_px_tube_order",
     "type": "mc",
-    "q": "Order of the uterine tube from the ovary?",
+    "q": "Oviduct order from the ovary to the uterus?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q20",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "From the ovary: fimbriae around the abdominal ostium → infundibulum → ampulla → isthmus → utero-tubal junction.",
-    "explainZh": "由卵巢端：繖（圍著腹腔口）→漏斗部→壺腹部→峽部→子宮輸卵管交界。",
+    "explain": "From the ovary: fimbriae around the abdominal ostium → infundibulum → ampulla → isthmus → utero-tubal junction. (104-year exam, 2015 Q20)",
+    "explainZh": "由卵巢端：繖（圍著腹腔口）→漏斗部→壺腹部→峽部→子宮輸卵管交界。（104 學年考卷 Q20）",
     "units": [
      "uterine-tube",
      "fimbriae-of-uterine-tube",
@@ -2498,10 +2498,10 @@
      "isthmus-of-uterine-tube"
     ],
     "opts": [
-     "Fimbriae → Infundibulum → Ampulla → Isthmus",
-     "Infundibulum → Fimbriae → Isthmus → Ampulla",
-     "Ampulla → Infundibulum → Isthmus → Fimbriae",
-     "Fimbriae → Ampulla → Infundibulum → Isthmus"
+     "Fimbria → Ostium → Infundibulum → Ampulla → Isthmus",
+     "Ostium → Fimbria → Infundibulum → Isthmus → Ampulla",
+     "Fimbria → Infundibulum → Isthmus → Ampulla → Ostium",
+     "Infundibulum → Ostium → Fimbria → Ampulla → Isthmus"
     ],
     "ans": 0
    },
@@ -6311,6 +6311,361 @@
      "ovum",
      "egg"
     ]
+   },
+   {
+    "id": "q_p15_01",
+    "type": "mc",
+    "q": "Which artery does NOT supply blood to the penis?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q1",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The penis is supplied from the internal iliac → internal pudendal → artery of the penis. The cranial gluteal artery supplies the gluteal muscles, not the penis.",
+    "explainZh": "陰莖血液：internal iliac → internal pudendal → artery of the penis。Cranial gluteal artery 供應臀肌，不到陰莖。",
+    "units": [
+     "artery-of-penis",
+     "internal-pudendal-artery",
+     "cranial-gluteal-artery",
+     "internal-iliac-artery"
+    ],
+    "opts": [
+     "Internal pudendal",
+     "Cranial gluteal",
+     "Artery of penis",
+     "Internal iliac"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_p15_02",
+    "type": "mc",
+    "q": "Which animal has an os penis?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q2",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Only the dog (among these) has an os penis. Ram, stallion and boar have none.",
+    "explainZh": "選項中只有狗有陰莖骨；公羊、公馬、公豬都沒有。",
+    "units": [
+     "os-penis"
+    ],
+    "opts": [
+     "Ram",
+     "Dog",
+     "Stallion",
+     "Boar"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_p15_03",
+    "type": "mc",
+    "q": "Which does NOT regulate testis temperature?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q3",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Dartos and cremaster move the testis toward or away from the body; the pampiniform plexus cools arterial blood. The vas deferens only carries sperm.",
+    "explainZh": "肉膜與提睪肌把睪丸拉近或放遠、蔓狀叢讓動脈血降溫；輸精管只運送精子，不調溫。",
+    "units": [
+     "ductus-deferens",
+     "tunica-dartos",
+     "pampiniform-plexus",
+     "cremaster-muscle"
+    ],
+    "opts": [
+     "Vas deferens",
+     "Tunica dartos",
+     "Pampiniform plexus",
+     "Cremaster muscle"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_p15_06",
+    "type": "mc",
+    "q": "Whose testes never descend into a scrotum?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q6",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The elephant is testicond: its testes stay in the abdomen for life. Rodents, bats and insectivores descend their testes seasonally.",
+    "explainZh": "大象睪丸終生留在腹腔；囓齒類、蝙蝠、食蟲動物是繁殖季才下降。",
+    "units": [
+     "testis",
+     "scrotum"
+    ],
+    "opts": [
+     "Rodent",
+     "Bat",
+     "Elephant",
+     "Insectivore"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_p15_08",
+    "type": "mc",
+    "q": "Which accessory sex organ does the dog have?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q8",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The dog has a prostate but no vesicular glands and no bulbourethral (Cowper's) glands. The dog's ampulla is rudimentary, so the prostate is its only accessory gland.",
+    "explainZh": "狗有前列腺，沒有儲精囊和尿道球腺（Cowper's gland）；壺腹不發達，所以只算前列腺。",
+    "units": [
+     "prostate",
+     "vesicular-gland",
+     "bulbourethral-gland"
+    ],
+    "opts": [
+     "Cowper's gland",
+     "Seminal vesicle",
+     "Prostate gland",
+     "Bulbourethral gland"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_p15_11",
+    "type": "mc",
+    "q": "Which feature of the tom's penis stimulates ovulation in the queen?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q11",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Keratinized penile spines on the tom's glans stimulate the queen's vagina and trigger induced ovulation.",
+    "explainZh": "公貓龜頭上的角質化陰莖刺刺激母貓陰道，誘發排卵。",
+    "units": [
+     "penile-spines"
+    ],
+    "opts": [
+     "Connective tissue",
+     "A bone",
+     "Spines",
+     "Spiral shape"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "q_p15_12",
+    "type": "mc",
+    "q": "Which is TRUE of the vesicular gland?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q12",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Vesicular gland ducts open into the start of the pelvic urethra (colliculus seminalis), just caudal to the bladder neck. Sperm are stored in the epididymal tail; the glands lie cranial to the prostate; dogs and cats have none.",
+    "explainZh": "儲精囊導管開口在膀胱頸之後的骨盆部尿道起點（精阜）。精子貯存在副睪尾；儲精囊在前列腺頭側；狗、貓沒有儲精囊。",
+    "units": [
+     "vesicular-gland",
+     "colliculus-seminalis"
+    ],
+    "opts": [
+     "Main site of sperm storage",
+     "Opens into the urethra near the bladder neck",
+     "Lies caudal to the prostate",
+     "Paired in all domestic males"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "q_p15_17",
+    "type": "mc",
+    "q": "Which animal does NOT have a bicornuate uterus?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q17",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The rabbit has a duplex uterus (two uteri, two cervices). Dog, cow and horse have bicornuate uteri.",
+    "explainZh": "兔是雙子宮（duplex，兩個子宮、兩個子宮頸）；狗、牛、馬是雙角子宮。",
+    "units": [
+     "uterus",
+     "cervix-uteri"
+    ],
+    "opts": [
+     "Dog",
+     "Cow",
+     "Horse",
+     "Rabbit"
+    ],
+    "ans": 3
+   },
+   {
+    "id": "q_n5_temp",
+    "type": "mc",
+    "q": "Testes are kept about how far below body temperature?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Scrotal testes are kept about 4–7 °C below core body temperature.",
+    "explainZh": "陰囊內睪丸溫度比體溫低約 4–7 °C。",
+    "units": [
+     "pampiniform-plexus",
+     "tunica-dartos"
+    ],
+    "opts": [
+     "4–7 °C",
+     "0.5 °C",
+     "10–12 °C",
+     "15–20 °C"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_n5_hot",
+    "type": "mc",
+    "q": "In hot weather, the testes are:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Heat relaxes the cremaster and dartos so the testes hang lower; cold pulls them up.",
+    "explainZh": "熱時提睪肌與肉膜放鬆、睪丸下垂；冷時往上提。",
+    "units": [
+     "cremaster-muscle",
+     "tunica-dartos"
+    ],
+    "opts": [
+     "Lowered away from the body",
+     "Pulled up to the body",
+     "Unchanged",
+     "Moved into the abdomen"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_n5_cold",
+    "type": "mc",
+    "q": "In the cold, which pair raises the testes toward the body?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The cremaster (striated) and tunica dartos (smooth) contract to raise the testes in the cold.",
+    "explainZh": "冷時提睪肌（橫紋肌）與肉膜（平滑肌）收縮，把睪丸提向身體。",
+    "units": [
+     "cremaster-muscle",
+     "tunica-dartos"
+    ],
+    "opts": [
+     "Cremaster and tunica dartos",
+     "Retractor penis and dartos",
+     "Pampiniform plexus and cremaster",
+     "Bulbospongiosus and cremaster"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_n7_fornix",
+    "type": "mc",
+    "q": "Which species has NO vaginal fornix?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The sow's cervix merges with the vagina without a fornix; its interdigitating pads lock the boar's glans.",
+    "explainZh": "母豬子宮頸與陰道相連、沒有陰道穹窿；交錯突起卡住公豬龜頭。",
+    "units": [
+     "fornix-of-vagina",
+     "interdigitating-pad"
+    ],
+    "opts": [
+     "Sow",
+     "Cow",
+     "Mare",
+     "Ewe"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_n7_cow",
+    "type": "mc",
+    "q": "The cow's cervical folds are:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cow: 4–5 transverse annular rings. Mare: longitudinal folds. Sow: interdigitating pads.",
+    "explainZh": "牛：4–5 個橫向環狀皺襞；馬：縱向皺襞；豬：交錯突起。",
+    "units": [
+     "annular-rings",
+     "cervix-uteri"
+    ],
+    "opts": [
+     "4–5 transverse annular rings",
+     "Longitudinal folds",
+     "Interdigitating pads",
+     "Absent"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_n8_sow",
+    "type": "mc",
+    "q": "How many teat canals open on each teat of the sow?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Sow: 2–3 teat canals per teat. Cow and small ruminants: 1. Bitch and queen: 5–6.",
+    "explainZh": "母豬每個乳頭 2–3 條乳管；牛、羊 1 條；狗、貓 5–6 條。",
+    "units": [
+     "teat-canal"
+    ],
+    "opts": [
+     "2–3",
+     "1",
+     "5–6",
+     "8–10"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "q_n8_cow",
+    "type": "mc",
+    "q": "Teat canals per teat: cow vs bitch?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Cow: 1 teat canal per teat. Bitch: 5–6.",
+    "explainZh": "牛每個乳頭 1 條乳管；母狗 5–6 條。",
+    "units": [
+     "teat-canal"
+    ],
+    "opts": [
+     "1 vs 5–6",
+     "2 vs 2–3",
+     "1 vs 1",
+     "5–6 vs 1"
+    ],
+    "ans": 0
    }
   ],
   "exam": [
@@ -6337,7 +6692,23 @@
    "uterine-horn",
    "uterine-body",
    "interdigitating-pad",
-   "caruncle"
+   "caruncle",
+   "ostium-of-uterine-tube",
+   "annular-rings",
+   "artery-of-bulb",
+   "colliculus-seminalis",
+   "deep-artery-of-penis",
+   "dorsal-artery-of-penis",
+   "duct-of-vesicular-gland",
+   "granulosa-cells",
+   "inguinal-canal",
+   "internal-pudendal-artery",
+   "tail-of-epididymis",
+   "theca-folliculi",
+   "urethral-artery",
+   "urethral-process",
+   "ventral-perineal-artery",
+   "vulvovaginal-sphincter"
   ],
   "units": {
    "vulvovaginal-sphincter": {
@@ -6774,7 +7145,8 @@
    },
    "dorsal-artery-of-penis": {
     "set": {
-     "en": "dorsal artery of penis"
+     "en": "dorsal artery of penis",
+     "tier": "note"
     }
    },
    "dorsal-artery-and-vein-of-penis": {
@@ -6849,6 +7221,127 @@
        "公貓：沒有壺腹腺"
       ]
      ]
+    }
+   },
+   "ampulla-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "artery-of-bulb": {
+    "set": {
+     "tier": "note",
+     "en": "artery of bulb (artery of the bulb of the penis, artery of bulbus penis)"
+    }
+   },
+   "artery-of-penis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "colliculus-seminalis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "deep-artery-of-penis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "duct-of-vesicular-gland": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "fimbriae-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "granulosa-cells": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "infundibulum-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "internal-pudendal-artery": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "isthmus-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "mammary-gland": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "ostium-of-uterine-tube": {
+    "set": {
+     "tier": "note",
+     "en": "ostium of uterine tube (abdominal ostium)",
+     "zh": "輸卵管口（輸卵管腹腔口）"
+    },
+    "content": {
+     "intro": [
+      "輸卵管口（腹腔口）位於輸卵管漏斗部中央，是輸卵管通往腹膜腔的開口，周緣由指狀的繖（fimbriae）環繞。",
+      "講義 p.62 的「Abdominal ostium and fimbriae」標的也是這個開口（繖另有單元），所以合成一個單元。",
+      "屬輸卵管最卵巢端的漏斗部構造，黏膜上皮具纖毛與分泌細胞，管壁較薄。"
+     ],
+     "sp": [
+      [
+       "y",
+       "母牛：有，開口在漏斗部中央，周緣的繖發達"
+      ],
+      [
+       "y",
+       "母羊：有，構造同母牛"
+      ],
+      [
+       "y",
+       "母豬：有，開口在漏斗部中央；卵巢囊寬大"
+      ],
+      [
+       "y",
+       "母馬：有，漏斗部大、開口周緣的繖寬闊"
+      ],
+      [
+       "s",
+       "母犬：有，但位在卵巢囊內，只有部分繖從卵巢囊口伸到腹膜腔"
+      ],
+      [
+       "s",
+       "母貓：有，但位在卵巢囊內，構造同母犬"
+      ]
+     ]
+    }
+   },
+   "teat-canal": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "theca-folliculi": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "urethral-artery": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "ventral-perineal-artery": {
+    "set": {
+     "tier": "note"
     }
    },
    "gartner-s-duct": {
@@ -7037,46 +7530,6 @@
      ]
     }
    },
-   "ostium-of-uterine-tube": {
-    "set": {
-     "tier": "note",
-     "en": "ostium of uterine tube (abdominal ostium)",
-     "zh": "輸卵管口（輸卵管腹腔口）"
-    },
-    "content": {
-     "intro": [
-      "輸卵管口（腹腔口）位於輸卵管漏斗部中央，是輸卵管通往腹膜腔的開口，周緣由指狀的繖（fimbriae）環繞。",
-      "講義 p.62 的「Abdominal ostium and fimbriae」標的也是這個開口（繖另有單元），所以合成一個單元。",
-      "屬輸卵管最卵巢端的漏斗部構造，黏膜上皮具纖毛與分泌細胞，管壁較薄。"
-     ],
-     "sp": [
-      [
-       "y",
-       "母牛：有，開口在漏斗部中央，周緣的繖發達"
-      ],
-      [
-       "y",
-       "母羊：有，構造同母牛"
-      ],
-      [
-       "y",
-       "母豬：有，開口在漏斗部中央；卵巢囊寬大"
-      ],
-      [
-       "y",
-       "母馬：有，漏斗部大、開口周緣的繖寬闊"
-      ],
-      [
-       "s",
-       "母犬：有，但位在卵巢囊內，只有部分繖從卵巢囊口伸到腹膜腔"
-      ],
-      [
-       "s",
-       "母貓：有，但位在卵巢囊內，構造同母犬"
-      ]
-     ]
-    }
-   },
    "ductus-deferens": {
     "content": {
      "sp": [
@@ -7120,47 +7573,6 @@
      ]
     }
    },
-   "artery-of-bulb": {
-    "set": {
-     "tier": "note",
-     "en": "artery of bulb (artery of the bulb of the penis, artery of bulbus penis)"
-    }
-   },
-   "corpus-spongiosum-penis": {
-    "content": {
-     "sp": [
-      [
-       "y",
-       "腹側單一條索，遠端擴大為龜頭，含尿道突"
-      ],
-      [
-       "y",
-       "腹側單一條索，遠端擴大為龜頭"
-      ],
-      [
-       "y",
-       "腹側單一條索，遠端形成龜頭"
-      ],
-      [
-       "y",
-       "腹側單一條索，遠端擴大為龜頭窩與龜頭"
-      ],
-      [
-       "y",
-       "腹側單一條索，遠端擴大為龜頭球與龜頭長部，內含陰莖骨"
-      ],
-      [
-       "y",
-       "公貓：腹側單一條索，遠端擴大為龜頭，龜頭表面有陰莖棘"
-      ]
-     ]
-    }
-   },
-   "fibrocartilaginous-end-of-os-penis": {
-    "set": {
-     "en": "fibrocartilaginous end of os penis (fibrocartilage)"
-    }
-   },
    "penile-urethral-groove": {
     "content": {
      "sp": [
@@ -7194,6 +7606,41 @@
    "urethral-groove-of-os-penis": {
     "set": {
      "en": "urethral groove of os penis (urethral groove)"
+    }
+   },
+   "fibrocartilaginous-end-of-os-penis": {
+    "set": {
+     "en": "fibrocartilaginous end of os penis (fibrocartilage)"
+    }
+   },
+   "corpus-spongiosum-penis": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭，含尿道突"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端形成龜頭"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭窩與龜頭"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭球與龜頭長部，內含陰莖骨"
+      ],
+      [
+       "y",
+       "公貓：腹側單一條索，遠端擴大為龜頭，龜頭表面有陰莖棘"
+      ]
+     ]
     }
    },
    "crus-of-penis": {
@@ -7286,7 +7733,8 @@
     "explain": "Correct answer: D. The leader line of Urethral on the left side of p.71 points down and to the right to a small artery on the caudal part of the pelvic urethra, cranial to the bulb of penis (where the Artery of bulb label points); p.72 labels it together with its accompanying vein as Urethral artery and vein, likewise positioned near the ischial arch. The leader line of Urethral branch at the bottom of the figure points upward to a vessel beside the caudal side of the prostate. (A) Neither is cranial to the bladder or in the distal part of the body of the penis. (B) The two leader lines point to vessels at different positions. (C) It swaps the positions of the two. Source: Male p.71, p.72.",
     "explainZh": "正解 D。p.71 左側 Urethral 的引線往右下指到陰莖球（Artery of bulb 標籤所指處）頭側、骨盆部尿道後段的一條小動脈，p.72 把它和伴行靜脈標為 Urethral artery and vein，位置同在坐骨弓附近。圖下方 Urethral branch 的引線往上指到前列腺（Prostate）尾側旁的血管。(A) 兩者都不在膀胱頭側或陰莖體遠段。(B) 兩條引線指的是不同位置的血管。(C) 把兩者位置對調了。出處：Male p.71、p.72。"
    }
-  }
+  },
+  "keyNeedsExam": true
  },
  "avian": {
   "short": {
@@ -7299,78 +7747,78 @@
    {
     "id": "av_px_rectrix",
     "type": "mc",
-    "q": "How many tail feathers related to flight do most birds have?",
+    "q": "How many flight-related tail feathers do most birds have?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q29",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Most birds have 12 rectrices (tail feathers), which act as rudder and brake in flight (handout p.16).",
-    "explainZh": "多數鳥類有 12 枚尾羽，飛行時當舵與煞車（講義 p.16）。",
+    "explain": "Most birds have 12 rectrices (tail feathers), which act as rudder and brake in flight (handout p.16). (104-year exam, 2015 Q29)",
+    "explainZh": "多數鳥類有 12 枚尾羽，飛行時當舵與煞車（講義 p.16）。（104 學年考卷 Q29）",
     "units": [
      "rectrix"
     ],
     "opts": [
+     "6",
      "8",
      "10",
-     "12",
-     "16"
+     "12"
     ],
-    "ans": 2
+    "ans": 3
    },
    {
     "id": "av_px_marek",
     "type": "mc",
-    "q": "Marek's disease in chickens enlarges the ______.",
+    "q": "Which is a sign of Marek's disease in chickens?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q28",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "The sciatic nerve on the caudomedial thigh becomes thickened in Marek's disease.",
-    "explainZh": "雞馬立克氏病時，大腿後內側的坐骨神經會腫大。",
+    "explain": "The sciatic nerve on the caudomedial thigh becomes thickened in Marek's disease. (104-year exam, 2015 Q28)",
+    "explainZh": "雞馬立克氏病時，大腿後內側的坐骨神經會腫大。（104 學年考卷 Q28）",
     "units": [
      "sciatic-nerve"
     ],
     "opts": [
-     "Sciatic nerve",
-     "Optic nerve",
-     "Facial nerve",
-     "Trigeminal nerve"
+     "Swollen brachial vein",
+     "Swollen third eyelid",
+     "Ruptured air sacs",
+     "Enlarged sciatic nerve"
     ],
-    "ans": 0
+    "ans": 3
    },
    {
     "id": "av_px_breath",
     "type": "mc",
-    "q": "How do birds ventilate?",
+    "q": "How do birds breathe?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q33",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Birds have no diaphragm; moving the sternum and ribs changes body-cavity pressure, which moves air through the air sacs and rigid lungs.",
-    "explainZh": "鳥類沒有橫膈，靠胸骨與肋骨擺動改變體腔壓力，讓空氣流經氣囊與不膨脹的肺。",
+    "explain": "Birds have no diaphragm; moving the sternum and ribs changes body-cavity pressure, which moves air through the air sacs and rigid lungs. (104-year exam, 2015 Q33)",
+    "explainZh": "鳥類沒有橫膈，靠胸骨與肋骨擺動改變體腔壓力，讓空氣流經氣囊與不膨脹的肺。（104 學年考卷 Q33）",
     "units": [
      "sternum",
      "diaphragm"
     ],
     "opts": [
-     "Diaphragm contraction",
-     "Sternum and rib movement",
-     "Lung expansion",
-     "Tracheal muscles"
+     "Sternum and ribs move to change body-cavity pressure",
+     "Only the ribs move",
+     "Ribs and diaphragm change pressure",
+     "Wing beats move the ribs"
     ],
-    "ans": 1
+    "ans": 0
    },
    {
     "id": "av_px_cloaca",
@@ -7380,12 +7828,12 @@
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q31",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Coprodeum (receives the rectum) → urodeum (ureters, ductus deferens or oviduct open here) → proctodeum (opens at the vent).",
-    "explainZh": "糞道（接直腸）→尿殖道（輸尿管、輸精管或輸卵管開口）→肛道（通泄殖孔）。",
+    "explain": "Coprodeum (receives the rectum) → urodeum (ureters, ductus deferens or oviduct open here) → proctodeum (opens at the vent). (104-year exam, 2015 Q31)",
+    "explainZh": "糞道（接直腸）→尿殖道（輸尿管、輸精管或輸卵管開口）→肛道（通泄殖孔）。（104 學年考卷 Q31）",
     "units": [
      "cloaca",
      "coprodeum",
@@ -7507,28 +7955,28 @@
    {
     "id": "av_px_sc",
     "type": "mc",
-    "q": "Which is NOT a SC injection site in birds?",
+    "q": "Which is NOT a common SC injection site in birds?",
     "badges": [
      "past_exam",
      "important"
     ],
-    "examRef": "Recalled past exam",
+    "examRef": "2015 Q34",
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "SC sites: dorsal base of the neck, breast region, groin. The pectoral muscle is an IM site.",
-    "explainZh": "皮下注射：頸背基部、胸部、腹股溝；胸肌是肌肉注射部位。",
+    "explain": "SC sites: dorsal base of the neck, breast region, groin. The pectoral muscle is an IM site. (104-year exam, 2015 Q34)",
+    "explainZh": "皮下注射：頸背基部、胸部、腹股溝；胸肌是肌肉注射部位。（104 學年考卷 Q34）",
     "units": [
      "groin",
      "pectoral-muscle"
     ],
     "opts": [
-     "Dorsal base of neck",
-     "Breast region",
-     "Groin",
-     "Pectoral muscle"
+     "Dorsal base of the neck",
+     "Wing",
+     "Breast",
+     "Groin"
     ],
-    "ans": 3
+    "ans": 1
    },
    {
     "id": "av_px_pigeon",
@@ -9726,6 +10174,370 @@
      "Pigeon"
     ],
     "ans": 0
+   },
+   {
+    "id": "av_p15_22",
+    "type": "mc",
+    "q": "Which is WRONG about avian eyes?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q22",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The third eyelid (nictitating membrane) lies at the medial angle of the eye and sweeps across it in blinking; it is not inside the lower lid. Bird vision is very good, many birds see color, and the upper lid closes mainly in sleep.",
+    "explainZh": "第三眼瞼（瞬膜）位在眼內角，眨眼時橫掃過眼球，不是在下眼瞼內側。鳥類視力很好、多數能辨色、上眼瞼主要在睡覺時闔上。",
+    "units": [
+     "nictitating-membrane",
+     "upper-eyelid",
+     "lower-eyelid"
+    ],
+    "opts": [
+     "Vision is very good",
+     "Many birds see color",
+     "The upper lid closes only in sleep",
+     "The third eyelid lies inside the lower lid"
+    ],
+    "ans": 3
+   },
+   {
+    "id": "av_p15_24",
+    "type": "mc",
+    "q": "Which is WRONG about the uropygial gland?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q24",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The uropygial gland secretes oily sebum (preen oil), not mucin. It lies dorsally at the tail base; the oil inhibits microbes and waterproofs the feathers.",
+    "explainZh": "尾脂腺分泌油性皮脂（理羽油），不是黏液素（mucin）。它在尾部背面，油脂可抑菌並讓羽毛防水。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "opts": [
+     "Lies on the dorsal tail base",
+     "Mainly secretes mucin",
+     "Its secretion inhibits microbes",
+     "Its secretion waterproofs feathers"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_p15_25",
+    "type": "mc",
+    "q": "Which is WRONG about the avian flight muscles?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q25",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Both pectoral muscles run from the sternum (keel) to the humerus: the superficial pectoral powers the downstroke and the deep pectoral (supracoracoideus) the upstroke. Neither reaches the femur. (Adapted from 2015 Q25, which tested where the two muscles attach.)",
+    "explainZh": "兩條胸肌都從胸骨（龍骨）連到肱骨：淺胸肌負責下拍、深胸肌（supracoracoideus）負責上拍，都不連到股骨。（改寫自 104 學年 Q25，原題考兩條肌肉連到哪裡。）",
+    "units": [
+     "pectoralis-thoracicus-muscle",
+     "supracoracoideus-muscle",
+     "sternum",
+     "humerus"
+    ],
+    "opts": [
+     "Superficial pectoral pulls the wing down",
+     "Deep pectoral raises the wing",
+     "Both insert on the femur",
+     "Both arise from the sternum"
+    ],
+    "ans": 2
+   },
+   {
+    "id": "av_p15_26",
+    "type": "mc",
+    "q": "Which is TRUE of the male bird's reproductive tract?",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 Q26",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Male birds have no accessory sex glands. The ductus deferens opens into the urodeum; most birds (e.g. chicken) lack an intromittent penis; both testes stay functional (it is the hen's right ovary that regresses).",
+    "explainZh": "公鳥沒有副性腺。輸精管開口在尿殖道（urodeum）；多數鳥（如雞）沒有可插入的陰莖；兩側睪丸都有功能（退化的是母雞的右卵巢）。",
+    "units": [
+     "secondary-sex-gland",
+     "ductus-deferens",
+     "testis"
+    ],
+    "opts": [
+     "The ductus deferens opens into the coprodeum",
+     "No accessory sex glands",
+     "All birds have an intromittent penis",
+     "The right testis regresses in adults"
+    ],
+    "ans": 1
+   },
+   {
+    "id": "av_p15_sa1",
+    "type": "sa",
+    "q": "Describe how the hen's egg is formed: the oviduct regions it passes and what each adds.",
+    "badges": [
+     "past_exam"
+    ],
+    "examRef": "2015 SA1",
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Infundibulum (~15 min): catches the yolk, site of fertilization. Magnum (~3 h): albumen. Isthmus (~1¼ h): shell membranes. Uterus/shell gland (~20¾ h): calcium carbonate shell on a protein–polysaccharide matrix. Vagina (short): passes the egg to the cloaca.",
+    "explainZh": "漏斗部（約 15 分鐘）：接住卵黃、受精處。膨大部（約 3 小時）：蛋白。峽部（約 1¼ 小時）：殼膜。子宮／殼腺（約 20¾ 小時）：碳酸鈣蛋殼（沉積在蛋白質－多醣基質上）。陰道（很短）：把蛋送到泄殖腔。",
+    "units": [
+     "oviduct",
+     "infundibulum",
+     "magnum",
+     "isthmus",
+     "uterus",
+     "vagina"
+    ],
+    "keyConcepts": [
+     "Infundibulum: yolk pick-up / fertilization",
+     "Magnum: albumen",
+     "Isthmus: shell membranes",
+     "Uterus: calcium carbonate shell",
+     "Vagina: delivers egg to cloaca",
+     "Times: ~15 min, ~3 h, ~1¼ h, ~20¾ h"
+    ]
+   },
+   {
+    "id": "av_n1_hema",
+    "type": "mc",
+    "q": "Which avian vein is thin and often forms a hematoma after venipuncture?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The brachial (wing) vein is very thin-walled; a hematoma often forms after venipuncture.",
+    "explainZh": "翼靜脈（brachial vein）管壁很薄，穿刺後常形成血腫。",
+    "units": [
+     "brachial-vein"
+    ],
+    "opts": [
+     "Brachial vein",
+     "External jugular vein",
+     "Medial metatarsal vein",
+     "Occipital venous sinus"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n1_large",
+    "type": "mc",
+    "q": "Which vein is commonly used for blood sampling in medium-to-large birds?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The medial metatarsal (caudal tibial) vein is commonly used in medium-to-large birds.",
+    "explainZh": "中大型鳥常用內側蹠靜脈（caudal tibial vein）採血。",
+    "units": [
+     "medial-metatarsal-vein"
+    ],
+    "opts": [
+     "Medial metatarsal vein",
+     "Brachial vein",
+     "Occipital venous sinus",
+     "Toenail clip"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n1_small",
+    "type": "mc",
+    "q": "Jugular venipuncture is used mainly in:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The external jugular vein is commonly used in small birds (the right one is larger).",
+    "explainZh": "頸外靜脈常用於小型鳥（右側較大）。",
+    "units": [
+     "jugular-vein"
+    ],
+    "opts": [
+     "Small birds",
+     "Large ratites only",
+     "Embryos only",
+     "No birds"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n2_lobes",
+    "type": "mc",
+    "q": "The uropygial gland is:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The uropygial (preen) gland is bilobed and sits dorsally at the tail base, opening on a papilla.",
+    "explainZh": "尾脂腺（preen gland）分兩葉，在尾部背面，開口在乳頭狀突起上。",
+    "units": [
+     "uropygial-gland"
+    ],
+    "opts": [
+     "Bilobed",
+     "A single small lobe",
+     "Paired, under the tail",
+     "Multilobed in the neck"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n3_after_crop",
+    "type": "mc",
+    "q": "Avian gut order after the crop:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Esophagus → crop → proventriculus (glandular stomach) → ventriculus (gizzard) → duodenum.",
+    "explainZh": "食道 → 嗉囊 → 腺胃（proventriculus）→ 砂囊（ventriculus）→ 十二指腸。",
+    "units": [
+     "proventriculus",
+     "ventriculus",
+     "crop"
+    ],
+    "opts": [
+     "Proventriculus → Ventriculus",
+     "Ventriculus → Proventriculus",
+     "Duodenum → Proventriculus",
+     "Ventriculus → Duodenum → Proventriculus"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n3_grind",
+    "type": "mc",
+    "q": "Which part grinds food mainly by friction?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The ventriculus (gizzard) grinds food mechanically; the proventriculus secretes gastric juice.",
+    "explainZh": "砂囊（ventriculus）靠摩擦磨碎食物；腺胃（proventriculus）分泌胃液。",
+    "units": [
+     "ventriculus",
+     "proventriculus"
+    ],
+    "opts": [
+     "Ventriculus",
+     "Proventriculus",
+     "Crop",
+     "Ceca"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n3_meckel",
+    "type": "mc",
+    "q": "Meckel's diverticulum is a remnant of the:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Meckel's diverticulum on the small intestine is the remnant of the yolk stalk (yolk sac).",
+    "explainZh": "小腸上的 Meckel's diverticulum 是卵黃囊（卵黃柄）的遺跡。",
+    "units": [
+     "meckel-s-diverticulum"
+    ],
+    "opts": [
+     "Yolk sac",
+     "Allantois",
+     "Cloacal bursa",
+     "Crop"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n4_shell",
+    "type": "mc",
+    "q": "The egg stays longest (about 20 h) in the:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "About 20¾ h in the uterus (shell gland) to form the shell; magnum ~3 h, isthmus ~1¼ h, infundibulum ~15 min.",
+    "explainZh": "子宮（殼腺）約 20¾ 小時做蛋殼；膨大部約 3 小時、峽部約 1¼ 小時、漏斗部約 15 分鐘。",
+    "units": [
+     "uterus"
+    ],
+    "opts": [
+     "Uterus (shell gland)",
+     "Magnum",
+     "Isthmus",
+     "Infundibulum"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n4_magnum",
+    "type": "mc",
+    "q": "Which region takes about 3 h and adds the albumen?",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The magnum adds albumen over about 3 h.",
+    "explainZh": "膨大部約 3 小時，分泌蛋白。",
+    "units": [
+     "magnum"
+    ],
+    "opts": [
+     "Magnum",
+     "Isthmus",
+     "Uterus",
+     "Infundibulum"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n4_short",
+    "type": "mc",
+    "q": "The egg spends only about 15 minutes in the:",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "The infundibulum (~15 min) catches the yolk; fertilization occurs here.",
+    "explainZh": "漏斗部只約 15 分鐘，接住卵黃、受精在此。",
+    "units": [
+     "infundibulum"
+    ],
+    "opts": [
+     "Infundibulum",
+     "Magnum",
+     "Isthmus",
+     "Uterus"
+    ],
+    "ans": 0
+   },
+   {
+    "id": "av_n4_isth",
+    "type": "cloze",
+    "q": "Shell membranes are added in the ______ (about 1¼ h).",
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "explain": "Isthmus: shell membranes, about 1¼ h.",
+    "explainZh": "峽部：殼膜，約 1¼ 小時。",
+    "units": [
+     "isthmus"
+    ],
+    "clozeAns": "isthmus",
+    "clozeAccept": [
+     "isthmus"
+    ]
    }
   ],
   "exam": [
@@ -9754,7 +10566,23 @@
    "kidney",
    "lung",
    "atrium",
-   "ventricle"
+   "ventricle",
+   "caudal-division-of-kidney",
+   "cranial-division-of-kidney",
+   "ductus-deferens",
+   "esophagus",
+   "flight-feather",
+   "humerus",
+   "middle-division-of-kidney",
+   "occipital-venous-sinus",
+   "oviduct",
+   "proventriculus",
+   "rib-cage",
+   "stigma",
+   "testis",
+   "uropygial-gland-papilla",
+   "utero-vaginal-junction",
+   "vent"
   ],
   "drop": [
    "av_xp_aorta",
@@ -12411,12 +13239,95 @@
   "units": {
    "atrium": {
     "set": {
-     "en": "atrium"
+     "en": "atrium",
+     "tier": "note",
+     "zh": "心房"
     }
    },
    "ventricle": {
     "set": {
-     "en": "ventricle"
+     "en": "ventricle",
+     "zh": "心室"
+    }
+   },
+   "caudal-division-of-kidney": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "coprodeum": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "cranial-division-of-kidney": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "lower-eyelid": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "middle-division-of-kidney": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "pneumatic-bone": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "proctodeum": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "stigma": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "upper-eyelid": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "vent": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "wattle": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "雄雞發達、雌雞較小，紅色充血明顯"
+      ],
+      [
+       "n",
+       "鴨鵝無肉垂，喙覆軟皮、前端有嘴甲"
+      ],
+      [
+       "n",
+       "鴿科無肉垂，喙基具蠟膜"
+      ],
+      [
+       "n",
+       "鸚鵡無肉垂，臉部裸皮區稱 bare facial skin"
+      ],
+      [
+       "n",
+       "猛禽無肉垂，喙基具蠟膜"
+      ],
+      [
+       "s",
+       "牛等哺乳類頸下的垂皮（dewlap）位置相似但不同源"
+      ]
+     ]
     }
    },
    "cecal-tonsil": {
@@ -12479,36 +13390,6 @@
      ]
     }
    },
-   "wattle": {
-    "content": {
-     "sp": [
-      [
-       "y",
-       "雄雞發達、雌雞較小，紅色充血明顯"
-      ],
-      [
-       "n",
-       "鴨鵝無肉垂，喙覆軟皮、前端有嘴甲"
-      ],
-      [
-       "n",
-       "鴿科無肉垂，喙基具蠟膜"
-      ],
-      [
-       "n",
-       "鸚鵡無肉垂，臉部裸皮區稱 bare facial skin"
-      ],
-      [
-       "n",
-       "猛禽無肉垂，喙基具蠟膜"
-      ],
-      [
-       "s",
-       "牛等哺乳類頸下的垂皮（dewlap）位置相似但不同源"
-      ]
-     ]
-    }
-   },
    "common-carotid-artery": {
     "set": {
      "en": "common carotid artery (carotid artery)",
@@ -12522,7 +13403,8 @@
      ]
     }
    }
-  }
+  },
+  "keyNeedsExam": true
  },
  "_summary": {
   "title": "泰慶生殖家禽－考古整理",
@@ -13194,6 +14076,98 @@
     "sec": "考古卷 2021",
     "n": "Q19",
     "t": "2021 Q19：雞沒有淋巴結；腸道（GALT：盲腸扁桃、Peyer's patches）、泄殖腔囊、胸腺、脾臟都有免疫細胞"
+   },
+   {
+    "id": "n1",
+    "mod": "avian",
+    "sec": "考古筆記",
+    "n": 1,
+    "t": "禽類靜脈穿刺：Brachial（翼）vein 很薄、穿刺後常形成血腫；頸外靜脈常用於小型鳥；Medial metatarsal（caudal tibial）vein 用於中大型鳥；枕靜脈竇與剪趾甲可用於研究",
+    "units": [
+     "brachial-vein",
+     "jugular-vein",
+     "medial-metatarsal-vein"
+    ]
+   },
+   {
+    "id": "n2",
+    "mod": "avian",
+    "sec": "考古筆記",
+    "n": 2,
+    "t": "Uropygial gland：兩葉（bilobed）、又叫 preen gland、在尾背面、呈乳頭狀突起",
+    "units": [
+     "uropygial-gland"
+    ]
+   },
+   {
+    "id": "n3",
+    "mod": "avian",
+    "sec": "考古筆記",
+    "n": 3,
+    "t": "禽類消化道：Esophagus → Crop → Proventriculus（腺胃）→ Ventriculus（砂囊，靠摩擦磨碎）→ Duodenum → 小腸（Meckel's diverticulum＝卵黃囊遺跡）→ Ceca → Colon/rectum → Cloaca",
+    "units": [
+     "proventriculus",
+     "ventriculus",
+     "crop"
+    ]
+   },
+   {
+    "id": "n4",
+    "mod": "avian",
+    "sec": "考古筆記",
+    "n": 4,
+    "t": "蛋形成時間：漏斗部 1/4 h、膨大部 3 h（蛋白）、峽部 1¼ h（殼膜）、子宮 20¾ h（碳酸鈣蛋殼）、陰道很短",
+    "units": [
+     "infundibulum",
+     "magnum",
+     "isthmus",
+     "uterus"
+    ]
+   },
+   {
+    "id": "n5",
+    "mod": "repro",
+    "sec": "考古筆記",
+    "n": 5,
+    "t": "睪丸溫度維持在比體溫低 4–7 °C：熱→睪丸往下、冷→往上提（cremaster、dartos、pampiniform plexus）",
+    "units": [
+     "cremaster-muscle",
+     "tunica-dartos",
+     "pampiniform-plexus"
+    ]
+   },
+   {
+    "id": "n6",
+    "mod": "repro",
+    "sec": "考古筆記",
+    "n": 6,
+    "t": "陰莖的動脈：internal pudendal → artery of penis → artery of bulb、deep artery、dorsal artery of penis",
+    "units": [
+     "artery-of-penis",
+     "dorsal-artery-of-penis"
+    ]
+   },
+   {
+    "id": "n7",
+    "mod": "repro",
+    "sec": "考古筆記",
+    "n": 7,
+    "t": "子宮頸：牛 4–5 個橫向 annular rings；馬縱向皺襞；豬 interdigitating pads（S 形）、沒有 vaginal fornix",
+    "units": [
+     "annular-rings",
+     "interdigitating-pad",
+     "fornix-of-vagina"
+    ]
+   },
+   {
+    "id": "n8",
+    "mod": "repro",
+    "sec": "考古筆記",
+    "n": 8,
+    "t": "每個乳頭的乳管數：牛、羊 1 條；豬 2–3 條；狗、貓 5–6 條",
+    "units": [
+     "teat-canal"
+    ]
    }
   ]
  },
@@ -13316,7 +14290,9 @@
   "q_xp_vg_colli": [
    "mc27"
   ],
-  "q_xp_apenis_br": [],
+  "q_xp_apenis_br": [
+   "n6"
+  ],
   "q_xp_scr_perineal": [
    "m4"
   ],
@@ -13509,7 +14485,9 @@
   "q_ai_boar_sigmoid_penis_cloze": [
    "mc22"
   ],
-  "q_ai_cl_151": [],
+  "q_ai_cl_151": [
+   "n7"
+  ],
   "q_px_boar_cervix": [
    "mc22"
   ],
@@ -13791,7 +14769,8 @@
    "mc9"
   ],
   "av_xp_mtv": [
-   "mc4"
+   "mc4",
+   "n1"
   ],
   "av_xp_male_gl": [
    "mc12"
@@ -13850,9 +14829,12 @@
    "mc16"
   ],
   "q_x3_apen_src": [
-   "mc17"
+   "mc17",
+   "n6"
   ],
-  "q_x3_apen_three": [],
+  "q_x3_apen_three": [
+   "n6"
+  ],
   "q_x3_vperineal": [
    "mc17"
   ],
@@ -14041,7 +15023,8 @@
    "e4"
   ],
   "q_e4_sow": [
-   "e4"
+   "e4",
+   "n7"
   ],
   "q_e4_ewe": [],
   "q_e4_ai": [],
@@ -14049,7 +15032,8 @@
    "e5"
   ],
   "q_e5_folds": [
-   "e5"
+   "e5",
+   "n7"
   ],
   "q_e5_cl": [
    "e5"
@@ -14112,15 +15096,19 @@
    "mc4"
   ],
   "av_x3_blood_nail": [
-   "mc4"
+   "mc4",
+   "n1"
   ],
   "av_x3_blood_occ": [
-   "mc4"
+   "mc4",
+   "n1"
   ],
   "av_x3_uro_true": [
    "mc5"
   ],
-  "av_x3_uro_alias": [],
+  "av_x3_uro_alias": [
+   "n2"
+  ],
   "av_x3_rect_pairs": [
    "mc6"
   ],
@@ -14205,6 +15193,108 @@
   ],
   "q_x3_oo_cl": [
    "mc30"
+  ],
+  "q_p15_01": [
+   "mc17"
+  ],
+  "q_p15_02": [
+   "mc16"
+  ],
+  "q_p15_03": [
+   "mc18"
+  ],
+  "q_p15_06": [
+   "mc24"
+  ],
+  "q_p15_08": [
+   "mc21",
+   "x2"
+  ],
+  "q_p15_11": [
+   "mc26"
+  ],
+  "q_p15_12": [
+   "mc27"
+  ],
+  "q_p15_17": [
+   "m1",
+   "x4"
+  ],
+  "q_n5_temp": [
+   "n5"
+  ],
+  "q_n5_hot": [
+   "n5"
+  ],
+  "q_n5_cold": [
+   "n5",
+   "mc18"
+  ],
+  "q_n7_fornix": [
+   "n7"
+  ],
+  "q_n7_cow": [
+   "n7",
+   "e4"
+  ],
+  "q_n8_sow": [
+   "n8"
+  ],
+  "q_n8_cow": [
+   "n8",
+   "mc28"
+  ],
+  "av_p15_22": [
+   "mc3",
+   "mc14"
+  ],
+  "av_p15_24": [
+   "mc5"
+  ],
+  "av_p15_25": [
+   "mc13"
+  ],
+  "av_p15_26": [
+   "mc12"
+  ],
+  "av_p15_sa1": [
+   "sa1",
+   "n4"
+  ],
+  "av_n1_hema": [
+   "n1"
+  ],
+  "av_n1_large": [
+   "n1"
+  ],
+  "av_n1_small": [
+   "n1"
+  ],
+  "av_n2_lobes": [
+   "n2"
+  ],
+  "av_n3_after_crop": [
+   "n3"
+  ],
+  "av_n3_grind": [
+   "n3"
+  ],
+  "av_n3_meckel": [
+   "n3"
+  ],
+  "av_n4_shell": [
+   "n4"
+  ],
+  "av_n4_magnum": [
+   "n4",
+   "sa1"
+  ],
+  "av_n4_short": [
+   "n4"
+  ],
+  "av_n4_isth": [
+   "n4",
+   "sa1"
   ]
  },
  "neuro": {
