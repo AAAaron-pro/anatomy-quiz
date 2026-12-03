@@ -6487,7 +6487,35 @@
       "交配鎖結要兩邊配合：公犬龜頭球膨大＋母犬 vulvo-vaginal sphincter 在其後方收縮（補充投影片）",
       "The tie needs both sides: the swollen bulbus glandis and the bitch's vulvo-vaginal sphincter closing behind it (supplementary slide)"
      ]
-    ]
+    ],
+    "content": {
+     "sp": [
+      [
+       "n",
+       "無龜頭球，纖維彈性型陰莖"
+      ],
+      [
+       "n",
+       "無明顯龜頭球膨大結構"
+      ],
+      [
+       "n",
+       "無龜頭球，陰莖末端為螺旋狀龜頭"
+      ],
+      [
+       "n",
+       "無龜頭球，龜頭扁平無膨大部"
+      ],
+      [
+       "y",
+       "有發育極明顯的龜頭球，交配鎖結關鍵"
+      ],
+      [
+       "n",
+       "公貓：沒有龜頭球（交配不會鎖結）；龜頭小，表面有陰莖棘"
+      ]
+     ]
+    }
    },
    "vestibule": {
     "examAdd": [
@@ -6823,6 +6851,130 @@
      ]
     }
    },
+<<<<<<< HEAD
+=======
+   "ampulla-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "artery-of-bulb": {
+    "set": {
+     "tier": "note",
+     "en": "artery of bulb (artery of the bulb of the penis, artery of bulbus penis)"
+    }
+   },
+   "artery-of-penis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "colliculus-seminalis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "deep-artery-of-penis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "duct-of-vesicular-gland": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "fimbriae-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "granulosa-cells": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "infundibulum-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "internal-pudendal-artery": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "isthmus-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "mammary-gland": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "ostium-of-uterine-tube": {
+    "set": {
+     "tier": "note",
+     "en": "ostium of uterine tube (abdominal ostium)",
+     "zh": "輸卵管口（輸卵管腹腔口）"
+    },
+    "content": {
+     "intro": [
+      "輸卵管口（腹腔口）位於輸卵管漏斗部中央，是輸卵管通往腹膜腔的開口，周緣由指狀的繖（fimbriae）環繞。",
+      "講義 p.62 的「Abdominal ostium and fimbriae」標的也是這個開口（繖另有單元），所以合成一個單元。",
+      "屬輸卵管最卵巢端的漏斗部構造，黏膜上皮具纖毛與分泌細胞，管壁較薄。"
+     ],
+     "sp": [
+      [
+       "y",
+       "母牛：有，開口在漏斗部中央，周緣的繖發達"
+      ],
+      [
+       "y",
+       "母羊：有，構造同母牛"
+      ],
+      [
+       "y",
+       "母豬：有，開口在漏斗部中央；卵巢囊寬大"
+      ],
+      [
+       "y",
+       "母馬：有，漏斗部大、開口周緣的繖寬闊"
+      ],
+      [
+       "s",
+       "母犬：有，但位在卵巢囊內，只有部分繖從卵巢囊口伸到腹膜腔"
+      ],
+      [
+       "s",
+       "母貓：有，但位在卵巢囊內，構造同母犬"
+      ]
+     ]
+    }
+   },
+   "teat-canal": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "theca-folliculi": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "urethral-artery": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "ventral-perineal-artery": {
+    "set": {
+     "tier": "note"
+    }
+   },
+>>>>>>> 3742061 (跨單元一致性：公貓沒有龜頭球、陰莖骨沒有犬那樣的尿道溝；同構造別名再併 3 組（尿道溝、纖維軟骨、陰莖球動脈）)
    "gartner-s-duct": {
     "set": {
      "en": "gartner's duct (mesonephric duct remnant, Wolffian duct remnant)",
@@ -7089,6 +7241,76 @@
       "位於子宮黏膜層表面，分佈於子宮阜之間的平坦區域，構成子宮內膜的非阜部份。",
       "組織學上屬黏膜層（Mucosa）的一部分，由單層柱狀上皮（含纖毛與分泌細胞）及其下的固有層組成，與子宮阜同屬子宮內膜，但無明顯隆起。",
       "講義 p.44 的「intercaruncular area」與 p.47 的「intercaruncular endometrium」是同一區，所以合成一個單元。"
+     ]
+    }
+   },
+   "penile-urethral-groove": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "公牛腹側正中線明顯縱溝，通達尿道突"
+      ],
+      [
+       "y",
+       "公羊同具明顯尿道溝與尿道突"
+      ],
+      [
+       "y",
+       "公豬具尿道溝但無尿道突，末端開口於龜頭"
+      ],
+      [
+       "y",
+       "公馬陰莖海綿體腹面同樣凹成縱溝，溝內是尿道海綿體，外面再由球海綿體肌與陰莖縮肌覆蓋"
+      ],
+      [
+       "y",
+       "公犬陰莖體段由陰莖海綿體腹面容納尿道海綿體；龜頭段改由陰莖骨腹面的尿道溝容納尿道"
+      ],
+      [
+       "s",
+       "公貓：有，但陰莖短小、溝較淺；陰莖骨很小，沒有犬那樣的骨性尿道溝"
+      ]
+     ]
+    }
+   },
+   "urethral-groove-of-os-penis": {
+    "set": {
+     "en": "urethral groove of os penis (urethral groove)"
+    }
+   },
+   "fibrocartilaginous-end-of-os-penis": {
+    "set": {
+     "en": "fibrocartilaginous end of os penis (fibrocartilage)"
+    }
+   },
+   "corpus-spongiosum-penis": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭，含尿道突"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端形成龜頭"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭窩與龜頭"
+      ],
+      [
+       "y",
+       "腹側單一條索，遠端擴大為龜頭球與龜頭長部，內含陰莖骨"
+      ],
+      [
+       "y",
+       "公貓：腹側單一條索，遠端擴大為龜頭（龜頭內有很小的陰莖骨）"
+      ]
      ]
     }
    }
@@ -12252,6 +12474,96 @@
     "set": {
      "en": "ventricle"
     }
+   },
+   "wattle": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "雄雞發達、雌雞較小，紅色充血明顯"
+      ],
+      [
+       "n",
+       "鴨鵝無肉垂，喙覆軟皮、前端有嘴甲"
+      ],
+      [
+       "n",
+       "鴿科無肉垂，喙基具蠟膜"
+      ],
+      [
+       "n",
+       "鸚鵡無肉垂，臉部裸皮區稱 bare facial skin"
+      ],
+      [
+       "n",
+       "猛禽無肉垂，喙基具蠟膜"
+      ],
+      [
+       "s",
+       "牛等哺乳類頸下的垂皮（dewlap）位置相似但不同源"
+      ]
+     ]
+    }
+   },
+   "cecal-tonsil": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "雙側明顯，腸相關淋巴組織發達"
+      ],
+      [
+       "s",
+       "雙側存在，形態較雞稍小"
+      ],
+      [
+       "s",
+       "盲腸退化，扁桃體不明顯或缺如"
+      ],
+      [
+       "n",
+       "鸚鵡沒有盲腸，也就沒有盲腸扁桃體"
+      ],
+      [
+       "s",
+       "盲腸發育不全，淋巴組織散在分布"
+      ],
+      [
+       "n",
+       "哺乳類無盲腸扁桃體，對應為闌尾淋巴組織或派耶氏斑"
+      ]
+     ]
+    }
+   },
+   "small-intestine": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "腸袢盤曲多層，梅克爾憩室明顯"
+      ],
+      [
+       "y",
+       "腸較長、盤曲鬆散"
+      ],
+      [
+       "s",
+       "腸較短、盤曲緊湊"
+      ],
+      [
+       "s",
+       "腸較短"
+      ],
+      [
+       "y",
+       "腸長度中等"
+      ],
+      [
+       "s",
+       "哺乳類具明確空腸、迴腸之分；卵黃管殘跡（梅克爾憩室）只偶爾殘留"
+      ]
+     ]
+    }
    }
   }
  },
@@ -12455,7 +12767,7 @@
      "base-of-os-penis",
      "apex-of-os-penis",
      "fibrocartilaginous-end-of-os-penis",
-     "urethral-groove"
+     "urethral-groove-of-os-penis"
     ]
    },
    {

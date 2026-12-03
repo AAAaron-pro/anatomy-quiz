@@ -174,7 +174,7 @@
   "view": "penis",
   "showImage": false,
   "explain": "答案：(B)。Male p.38 公牛陰莖橫切面：背側是外包厚白膜的陰莖海綿體，它的腹面向內凹成一條縱溝（Penile urethral groove），溝內躺著包住尿道的尿道海綿體，溝壁是白膜與海綿組織，屬軟組織。Male p.78 公犬陰莖骨的兩個橫切面都呈倒 U 字形，開口朝腹側的凹槽就是尿道溝（Urethral groove），溝壁是骨頭；p.78 犬陰莖 D、E 切面也可以看到包著尿道海綿體的尿道嵌在陰莖骨下方。其他選項：(A) 陰莖背側正中的凹溝在 p.38 另外標為 Penile Dorsal groove，和腹側的尿道溝是兩回事；(C) 公牛沒有陰莖骨，家畜中只有公犬具有大型陰莖骨（2021 考古 Q2；Male p.57），所以位置正好說反了；(D) 陰莖縮肌是沿陰莖腹面外側走的成對肌束（p.78 A–C 切面最下方的 Retractor penis），不在溝內，而且兩條溝都是在陰莖海綿體或陰莖骨上，不是在尿道海綿體表面。出處：Male p.38、p.57、p.78；Dyce, Sack & Wensing；Miller's Anatomy of the Dog 圖 4-51。",
-  "units": ["penile-urethral-groove", "urethral-groove", "corpus-spongiosum-penis"],
+  "units": ["penile-urethral-groove", "urethral-groove-of-os-penis", "corpus-spongiosum-penis"],
   "opts": [
    "兩者都位在陰莖背側正中，溝內走的是陰莖背側的血管與神經，與尿道沒有直接關係",
    "公牛的是陰莖海綿體（厚白膜）腹面的軟組織凹溝，公犬的是陰莖骨腹面的骨性凹槽；溝內都是外包尿道海綿體的尿道",
@@ -194,7 +194,7 @@
   "view": "os_miller_p78",
   "showImage": false,
   "explain": "答案：(A)。Male p.78（Miller 圖 4-51）陰莖骨的橫切面呈倒 U 字形，開口朝腹側的凹槽就是尿道溝（Urethral groove），包著尿道海綿體的尿道嵌在溝裡。尿道一進入這段骨性凹槽，溝壁是骨頭，管腔無法像其他段一樣撐開，所以結石最常卡在陰莖骨基部（後端）正後方，造成急性尿道阻塞（Male p.57、p.78；美國獸醫外科學院 ACVS 尿道結石說明：結石常卡在陰莖骨後方的尿道）；坐骨弓處也有阻塞的病例報告，但最常見的仍是陰莖骨後端。其他選項：(B) 纖維軟骨是陰莖骨最遠端的延續（p.78 Fibrocartilage），不會擺動夾住結石；(C) 公犬前列腺雖然整圈包住骨盆部尿道起始段，但它的臨床問題是老年增生，主要壓迫直腸造成排便困難（Male p.73），不是結石最常卡住的部位；(D) 龜頭球只在勃起、交配鎖結時才大量充血膨大（Male p.58），平時不會壓扁尿道。出處：Male p.57、p.58、p.73、p.78；Dyce, Sack & Wensing；Miller's Anatomy of the Dog；ACVS（American College of Veterinary Surgeons）Urethral Stones。",
-  "units": ["urethral-groove", "base-of-os-penis", "os-penis"],
+  "units": ["urethral-groove-of-os-penis", "base-of-os-penis", "os-penis"],
   "opts": [
    "陰莖骨基部（後端）：尿道從這裡開始被陰莖骨的溝壁圍住，管腔無法隨尿流撐開",
    "陰莖骨尖端的纖維軟骨段：纖維軟骨會隨尿流擺動，把結石夾住",

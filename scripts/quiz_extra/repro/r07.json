@@ -132,13 +132,12 @@
   "showImage": false,
   "explain": "答案 fibrocartilage（纖維軟骨）。講義 Male p.78 Fig. 4-51 把陰莖骨最遠端這一小段直接標為 Fibrocartilage，同頁縱切圖則標為 Fibrocartilaginous end of os penis（陰莖骨纖維軟骨端）。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194 也寫陰莖骨在龜頭尖端以一段長而尖的纖維軟骨結束。它是陰莖骨往遠端延續的軟骨性部分，不是骨質；只寫 cartilage（9 個字母）不夠精確。出處：Male p.78；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.194。",
   "units": [
-   "fibrocartilage",
    "fibrocartilaginous-end-of-os-penis",
    "os-penis"
   ],
-  "clozeAns": "fibrocartilage",
+  "clozeAns": "fibrocartilaginous-end-of-os-penis",
   "clozeAccept": [
-   "fibrocartilage",
+   "fibrocartilaginous-end-of-os-penis",
    "Fibrocartilage",
    "fibro-cartilage",
    "fibrous cartilage",
