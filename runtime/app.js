@@ -86,6 +86,7 @@
     m.qwrong = obj(o.qwrong);
     m.sessions = Array.isArray(o.sessions) ? o.sessions.filter(function (x) { return x && typeof x === 'object' && x.id && Array.isArray(x.it); }) : [];
     m.sessSince = +o.sessSince || 0;
+    m.qz = +o.qz || 0; // 清除刷題紀錄的時間（shared/merge.js clearQuiz）
     var pr = obj(o.prefs);
     m.prefs = { newPerDay: [10, 20, 30, 50].indexOf(+pr.newPerDay) >= 0 ? +pr.newPerDay : 20, introduced: obj(pr.introduced), theme: pr.theme, lastAtlas: typeof pr.lastAtlas === 'string' ? pr.lastAtlas : null };
     m.migrated = o.migrated && typeof o.migrated === 'object' ? o.migrated : null;
@@ -1890,7 +1891,7 @@
 
   // ---------- settings: theme, backup ----------
   function applyTheme(t) { if (t !== 'light' && t !== 'dark') { try { t = JSON.parse(localStorage.getItem('hub_theme') || 'null'); } catch (e) { t = null; } } if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
-  var pendingImport = null;
+  var pendingImport = null, clearAsk = 0;
   var LOCAL = location.protocol === 'file:' || /\/app\//.test(location.pathname) || !!META.module; // 線上版（claude.ai）擋下載，只留複製／貼上；整合站可下載
   function openSettings() {
     var d = $('#settings');
@@ -1901,6 +1902,7 @@
       '<div class="rowline">' + (LOCAL ? '<button class="btn ghost" id="exportBtn">匯出學習紀錄</button>' : '') + '<button class="btn ghost" id="copyBtn">複製紀錄文字</button><button class="btn ghost" id="importBtn">匯入備份檔</button><button class="btn ghost" id="pasteBtn">貼上紀錄文字</button><input type="file" id="importIn" accept="application/json" hidden></div><div id="importConfirm" class="rowline" hidden></div>' +
       '<p class="muted" style="margin:0;font-size:13px">' + (mig ? '已從舊版轉入：' + (+mig.cards || 0) + ' 張卡片排程、' + (+mig.concepts || 0) + ' 個概念 → ' + (+mig.units || 0) + ' 個單元。' : '沒有偵測到舊版紀錄；若在其他瀏覽器用過舊版，請在舊版匯出後在此匯入。') + '</p>' +
       '<p class="muted" style="margin:0;font-size:12.5px">換裝置時：在舊裝置按「複製紀錄文字」，到新裝置按「貼上紀錄文字」（下載被擋的環境也能用）。</p>' +
+      (window.HubMerge ? '<div class="rowline"><button class="btn ghost" id="clearQuizBtn">清除刷題紀錄</button><span class="muted" style="font-size:12.5px">題庫改版後用：清掉這個單元的錯題、每次測驗紀錄與弱點；複習排程、看過、筆記不動，登入的其他裝置也會跟著清掉</span></div>' : '') +
       (LOCAL && !META.store ? '<p style="margin:0;font-size:13px"><a href="../repro_study_app.html">開啟舊版（單檔版）</a></p>' : '') + '</div>';
     d.showModal();
   }
@@ -1908,6 +1910,11 @@
     var b = e.target.closest('[data-theme-set]');
     if (b) { Store.mem.prefs.theme = b.dataset.themeSet; try { localStorage.setItem('hub_theme', JSON.stringify(b.dataset.themeSet === 'system' ? null : b.dataset.themeSet)); } catch (e2) {} applyTheme(Store.mem.prefs.theme); Store.save(); openSettings(); }
     if (e.target.closest('#importBtn')) { $('#importIn').click(); return; }
+    if (e.target.closest('#clearQuizBtn')) {
+      if (Date.now() - clearAsk > 6000) { clearAsk = Date.now(); toast('再按一次「清除刷題紀錄」確認，清掉後無法復原'); return; }
+      clearAsk = 0; window.HubMerge.clearQuiz(Store.mem, Date.now()); Q.stale = true; Store.save();
+      toast('已清除這個單元的刷題與錯題紀錄'); $('#settings').close(); render(); return;
+    }
     if (e.target.closest('#importOk')) { Store.mem = pendingImport; pendingImport = null; Store.save(); toast('已匯入學習紀錄'); $('#settings').close(); render(); return; }
     if (e.target.closest('#importCancel')) { pendingImport = null; $('#importConfirm').hidden = true; return; }
     if (e.target.closest('#copyBtn')) {

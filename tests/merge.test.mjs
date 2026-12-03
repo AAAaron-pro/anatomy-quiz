@@ -146,4 +146,35 @@ t('每次測驗的紀錄：依 id 聯集，同一次取較新的，只留最近 
   const c = M.mergeState({ units: {}, sessions: [] }, { units: {}, sessions: many }).state.sessions;
   assert.equal(c.length, M.SESS_MAX); assert.equal(c[0].id, 'm5', '超過上限丟最舊的');
 });
+t('清除刷題紀錄（qz）：清除前的錯題、測驗、作答、弱點丟掉，排程與看過保留；舊裝置合併後也不會傳回去', () => {
+  const qz = now - DAY;
+  const old = { units: { u: { fsrs: f(now - 3 * DAY, now), seen: now - 9 * DAY, wrong: 4, streak: 1, weak: true, src: '測驗', wTs: now - 2 * DAY },
+                         v: { wrong: 1, weak: true, wTs: now - 1000 } },
+    qwrong: { q1: { n: 2, ts: now - 2 * DAY }, q2: { n: 1, ts: now - 1000 } },
+    sessions: [{ id: 's1', t0: now - 3 * DAY, t1: now - 2 * DAY, it: [] }, { id: 's2', t0: now - 2000, t1: now - 1000, it: [] }],
+    attempts: [{ qid: 'q1', ts: now - 2 * DAY }, { qid: 'q2', ts: now - 1000 }], prefs: { newPerDay: 20 } };
+  const s = JSON.parse(JSON.stringify(old));
+  assert.equal(M.clearQuiz(s, qz), true);
+  assert.equal(s.qz, qz);
+  assert.deepEqual(Object.keys(s.qwrong), ['q2']);
+  assert.deepEqual(s.sessions.map((x) => x.id), ['s2']);
+  assert.deepEqual(s.attempts.map((x) => x.qid), ['q2']);
+  assert.ok(s.units.u.fsrs && s.units.u.seen, '排程、看過不動');
+  assert.equal(s.units.u.weak, false); assert.equal(s.units.u.wrong, 0); assert.equal('src' in s.units.u, false);
+  assert.equal(s.units.v.weak, true, '清除後才答錯的保留');
+  assert.equal(M.clearQuiz(s, qz), false, '冪等');
+  // 雲端已清除（qz），舊 iPad 帶著舊紀錄來合併：舊紀錄被丟掉、合併結果沒有清除前的資料
+  const cloud = { units: { u: { fsrs: f(now - 3 * DAY, now), seen: now - 9 * DAY, wrong: 0, streak: 0, weak: false } }, qwrong: {}, sessions: [], qz };
+  const r = M.mergeState(old, cloud);
+  assert.equal(r.changed, true);
+  assert.equal(r.state.qz, qz);
+  assert.deepEqual(Object.keys(r.state.qwrong), ['q2']);
+  assert.equal(r.state.units.u.wrong, 0); assert.equal(r.state.units.u.weak, false);
+  assert.deepEqual(r.state.sessions.map((x) => x.id), ['s2']);
+  // 反過來：本機清除過、雲端還是舊的 → 雲端的舊紀錄不會併回來
+  const r2 = M.mergeState(s, old);
+  assert.deepEqual(Object.keys(r2.state.qwrong), ['q2']);
+  assert.equal(r2.state.units.u.wrong, 0);
+  assert.equal(M.mergeState(r2.state, old).changed, false, '冪等');
+});
 console.log(`\n${n} passed`);
