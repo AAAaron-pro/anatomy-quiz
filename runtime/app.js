@@ -668,7 +668,7 @@
 
   // ---------- 跨物種大表（使用者 2026-12-03：取代關聯圖。有物種差異的構造列在左邊一長排，格子只寫「和別的物種不一樣的地方」，方便記憶） ----------
   // 符號沿用各單元 content.sp（● 典型完整存在；◐ 有但部分／較小／不恆定／形態位置不同；○ 沒有；– 資料不足），內容不另寫，改單元資料這裡就跟著變
-  var SPX = { g: 'all', t: 'all', ex: false, who: -1, mode: 'full', q: '', exs: !PHONE.matches, shown: {}, rows: null, focus: null }; // exs：顯示考古句（手機欄寬窄，預設收起）
+  var SPX = { g: 'all', t: 'all', ex: false, mode: 'full', q: '', exs: !PHONE.matches, shown: {}, rows: null, focus: null }; // exs：顯示考古句（手機欄寬窄，預設收起）
   SPX.sort = 'lvl'; try { if (localStorage.getItem('vr_spx_sort') === 'ord') SPX.sort = 'ord'; } catch (e) {}
   try { var spm = localStorage.getItem('vr_spx_mode'); if (['full', 'glyph', 'quiz'].indexOf(spm) >= 0) SPX.mode = spm; } catch (e) {}
   var SP_EN = { '牛': 'cattle', '羊': 'sheep', '豬': 'pig', '馬': 'horse', '犬': 'dog', '貓': 'cat', '雞': 'chicken', '鴨鵝': 'duck · goose', '鴿': 'pigeon', '鸚鵡': 'parrot', '猛禽': 'raptor', '哺乳類': 'mammal', '人': 'human' };
@@ -764,14 +764,13 @@
     if (SPX.g !== 'all' && r.u.sex !== SPX.g) return false;
     if (SPX.t !== 'all' && r.u.tier !== SPX.t) return false;
     if (SPX.ex && !r.exam) return false;
-    if (SPX.who >= 0 && !r.odd[SPX.who]) return false;
     if (SPX.mode === 'glyph' && !r.gDiff) return false; // 只看符號：符號全一樣（只有文字不同）的列不列
     if (SPX.q) { var q = SPX.q.toLowerCase(); if ((r.u.en + ' ' + (r.u.zh || '')).toLowerCase().indexOf(q) < 0) return false; }
     return true;
   }
   function spxGl(g) { return '<span class="gl d-' + g + '" role="img" aria-label="' + GLYPH[g] + '" title="' + GLYPH[g] + '"></span>'; } // 用 CSS 畫圓點，各平台字型的 ◐ 大小不一
   function spxCell(r, i) {
-    var g = r.gl[i], id = r.k + ':' + i, cls = 'c-' + g + (r.odd[i] === 2 ? ' odd' : r.odd[i] === 1 ? ' oddt' : '') + (r.ref[i] ? ' refc' : '') + (SPX.who === i ? ' whoc' : '');
+    var g = r.gl[i], id = r.k + ':' + i, cls = 'c-' + g + (r.odd[i] === 2 ? ' odd' : r.odd[i] === 1 ? ' oddt' : '') + (r.ref[i] ? ' refc' : '');
     var star = r.star[i] ? '<i class="spx-star" title="考古重點有點名這個物種">★</i>' : '';
     if (SPX.mode === 'quiz' && !SPX.shown[id]) return '<td class="' + cls + ' hid"><button class="spx-q" data-spxc="' + esc(id) + '" aria-label="翻開 ' + esc(r.names[i]) + '">？</button></td>';
     var body = SPX.mode === 'glyph' || !r.res[i] ? '' : '<span class="tx">' + spxEm(r.res[i]) + '</span>';
@@ -797,7 +796,7 @@
     });
     if (!rows.length) html = '<tr><td colspan="' + (nc + 1) + '" class="muted" style="padding:24px">沒有符合條件的構造。</td></tr>';
     var head = '<thead><tr><th scope="col" class="spx-corner">構造 <small>' + rows.length + '</small></th>' + cols.map(function (c, i) {
-      return '<th scope="col"' + (/^(哺乳類|人)$/.test(c) ? ' class="refc"' : '') + '>' + (c === '人' ? '<span class="spx-col" title="人只當參考，不算差異">' + esc(c) + '<small>human・參考</small></span>' : '<button class="spx-col" data-spxwho="' + i + '" aria-pressed="' + (SPX.who === i) + '" title="只看「' + esc(c) + '」和別人不一樣的構造">' + esc(c) + '<small>' + esc(SP_EN[c] || '') + '</small></button>') + '</th>';
+      return '<th scope="col"' + (/^(哺乳類|人)$/.test(c) ? ' class="refc"' : '') + '><span class="spx-col">' + esc(c) + '<small>' + (c === '人' ? 'human・參考' : esc(SP_EN[c] || '')) + '</small></span></th>';
     }).join('') + '</tr></thead>';
     return '<table class="spx' + (SPX.mode === 'glyph' ? ' compact' : '') + '">' + head + '<tbody>' + html + '</tbody></table>';
   }
@@ -807,18 +806,18 @@
     var rows = spxRows(), cols = rows[0] ? rows[0].shorts : [];
     if (R.unit && SPX.focus !== R.unit) { // 從單元頁點進來：先把會擋住這一列的篩選清掉
       SPX.focus = R.unit;
-      var fr = spxRow(R.unit); if (fr && !spxFilter(fr)) { SPX.g = 'all'; SPX.t = 'all'; SPX.ex = false; SPX.who = -1; SPX.q = ''; }
+      var fr = spxRow(R.unit); if (fr && !spxFilter(fr)) { SPX.g = 'all'; SPX.t = 'all'; SPX.ex = false; SPX.q = ''; }
     }
     var chips = function (attr, list, cur) { return list.map(function (x) { return '<button class="chip" data-' + attr + '="' + x[0] + '" aria-pressed="' + (String(cur) === String(x[0])) + '">' + x[1] + '</button>'; }).join(''); };
     var grp = GROUPS.length <= 3 ? '<div class="filter">' + chips('spxg', [['all', '全部']].concat(GROUPS), SPX.g) + '</div>'
       : '<select class="sp-sel" id="spxG" aria-label="系統">' + [['all', '全部系統']].concat(GROUPS).map(function (g) { return '<option value="' + g[0] + '"' + (SPX.g === g[0] ? ' selected' : '') + '>' + esc(g[1]) + '</option>'; }).join('') + '</select>';
-    w.innerHTML = '<div class="work-head spx-head"><h1>跨物種比較</h1><input class="field spx-q-in" id="spxQ" type="search" placeholder="找構造（英／中）" autocomplete="off" aria-label="找構造" value="' + esc(SPX.q) + '">' +
+    w.innerHTML = '<div class="work-head spx-head">' + // 篩選在左、標題與搜尋在右，壓成一列，表格空間留大（使用者 2026-12-03）
       '<div class="wh-opts">' + grp +
       '<div class="filter">' + chips('spxt', [['all', '全部等級'], ['key', TIER.key.label], ['note', TIER.note.label], ['base', TIER.base.label]], SPX.t) + '</div>' +
       '<div class="filter"><button class="chip" data-spxex="1" aria-pressed="' + SPX.ex + '">只看考古</button><button class="chip" data-spxexs="1" aria-pressed="' + SPX.exs + '">顯示考古句</button></div>' +
       '<div class="filter" role="group" aria-label="排序">' + chips('spxs', [['lvl', '差異大的先'], ['ord', '講義順序']], SPX.sort) + '</div>' +
       '<div class="filter spx-mode" role="group" aria-label="顯示方式">' + chips('spxm', [['full', '完整'], ['glyph', '只看符號'], ['quiz', '遮住自測']], SPX.mode) + (SPX.mode === 'quiz' ? '<button class="chip" data-spxall="1">全部翻開</button>' : '') + '</div>' +
-      '</div><div class="spx-who"><span class="muted">誰最特別？</span>' + cols.map(function (c, i) { return c === '人' ? '' : '<button class="chip" data-spxwho="' + i + '" aria-pressed="' + (SPX.who === i) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
+      '</div><div class="spx-title"><h1>跨物種比較</h1><input class="field spx-q-in" id="spxQ" type="search" placeholder="找構造（英／中）" autocomplete="off" aria-label="找構造" value="' + esc(SPX.q) + '"></div></div>' +
       '<div class="spx-wrap" id="spxWrap">' + spxTable() + '</div>' +
       '<div class="spx-legend"><span>' + spxGl('y') + '典型、完整存在</span><span>' + spxGl('s') + '有，但部分／較小／不恆定／形態位置不同</span><span>' + spxGl('n') + '沒有</span><span>' + spxGl('u') + '資料不足</span><span><i class="sw-odd"></i>和多數物種不同</span><span><i class="spx-star">★</i>考古重點點名</span><span class="muted">格子只寫和別的物種不同的地方，共通的寫在構造名下方</span></div>';
     if (SPX.focus && !SPX.nojump) requestAnimationFrame(function () {
@@ -830,7 +829,7 @@
   }
   function spxRedraw() { var wr = $('#spxWrap'); if (!wr) return renderSpx(); var st = wr.scrollTop, sl = wr.scrollLeft; renderSpx(); wr = $('#spxWrap'); if (wr) { wr.scrollTop = st; wr.scrollLeft = sl; } }
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('[data-spxs],[data-spxg],[data-spxt],[data-spxex],[data-spxexs],[data-spxm],[data-spxwho],[data-spxc],[data-spxall]'); if (!el || R.page !== 'sp') return;
+    var el = e.target.closest && e.target.closest('[data-spxs],[data-spxg],[data-spxt],[data-spxex],[data-spxexs],[data-spxm],[data-spxc],[data-spxall]'); if (!el || R.page !== 'sp') return;
     var d = el.dataset, keep = false;
     if (d.spxc) { SPX.shown[d.spxc] = 1; var td = el.parentNode, p = d.spxc.split(':'), r = spxRow(p[0]); if (r && td) td.outerHTML = spxCell(r, +p[1]); return; }
     if (d.spxs) { SPX.sort = d.spxs; try { localStorage.setItem('vr_spx_sort', SPX.sort); } catch (er) {} }
@@ -840,7 +839,6 @@
     else if (d.spxexs) { SPX.exs = !SPX.exs; keep = true; }
     else if (d.spxm) { SPX.mode = d.spxm; SPX.shown = {}; keep = true; try { localStorage.setItem('vr_spx_mode', SPX.mode); } catch (er) {} }
     else if (d.spxall) { spxRows().forEach(function (r) { r.gl.forEach(function (_, i) { SPX.shown[r.k + ':' + i] = 1; }); }); keep = true; }
-    else if (d.spxwho != null) SPX.who = SPX.who === +d.spxwho ? -1 : +d.spxwho;
     SPX.nojump = true;
     if (keep) spxRedraw(); else { renderSpx(); var wr = $('#spxWrap'); if (wr) wr.scrollTop = 0; }
     SPX.nojump = false;

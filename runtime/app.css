@@ -205,19 +205,19 @@ table.sp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
 .chiprow{display:flex;gap:6px;flex-wrap:wrap}
 
 /* 跨物種大表（取代關聯圖）：左欄構造、上排物種，兩邊都固定；格子只寫和別的物種不同的地方 */
-.spx-head .wh-opts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%}
-.spx-head .filter{padding:0}
-.spx-head .spx-q-in{width:240px;min-height:44px;padding:0 12px}
-.spx-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%;font-size:12.5px}
-.spx-who .muted{margin-right:4px}
+.work-head.spx-head{flex-wrap:nowrap;align-items:center;padding:8px 14px;gap:10px}
+.spx-head .wh-opts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;flex:1 1 auto;min-width:0}
+.spx-head .filter{padding:0;gap:3px}
+.spx-head .chip{min-height:34px;padding:0 9px}
+.spx-title{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.spx-title h1{white-space:nowrap;font-size:17px}
+.spx-head .spx-q-in{width:200px;min-height:40px;padding:0 12px}
+@media (pointer:coarse){.spx-head .chip,.spx-head .spx-q-in{min-height:44px}}
 .spx-wrap{overflow:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 table.spx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:13.5px;line-height:1.45}
 .spx thead th{position:sticky;top:0;z-index:3;background:var(--panel);border-bottom:2px solid var(--ink);padding:0;text-align:center;vertical-align:bottom}
-.spx-col{width:100%;min-height:52px;border:0;background:none;padding:6px 4px;display:grid;place-items:center;gap:1px;font:600 17px/1.1 var(--f-display);border-radius:10px 10px 0 0}
+.spx-col{width:100%;min-height:44px;border:0;background:none;padding:6px 4px;display:grid;place-items:center;gap:1px;font:600 17px/1.1 var(--f-display);border-radius:10px 10px 0 0}
 .spx-col small{font:400 10.5px var(--f-body);color:var(--muted);letter-spacing:.04em}
-.spx-col:hover{background:var(--soft)}
-.spx-col[aria-pressed="true"]{background:var(--teal);color:#fff}
-.spx-col[aria-pressed="true"] small{color:inherit;opacity:.8}
 .spx thead th.spx-corner{left:0;z-index:4;text-align:left;padding:0 14px 10px;font:600 13px var(--f-body);color:var(--muted)}
 .spx-corner small{font:12px var(--f-mono);margin-left:4px}
 .spx tbody th[scope="row"]{position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;vertical-align:top;width:232px;min-width:232px;max-width:232px;padding:6px 12px 10px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-weight:400}
@@ -240,8 +240,6 @@ table.spx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;f
 .spx td.oddt{outline:1.5px dashed color-mix(in srgb,var(--ink) 45%,transparent);outline-offset:-4px}
 .spx td.refc,.spx th.refc{border-left:2px dashed var(--line)}
 .spx td.refc{opacity:.8}
-.spx td.whoc{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--teal) 7%,transparent)}
-.spx td.whoc.odd{box-shadow:inset 0 0 0 2px var(--teal),inset 0 0 0 999px color-mix(in srgb,var(--teal) 10%,transparent)}
 .gl{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px;flex:none;box-sizing:border-box}
 /* ● 綠（骨骼單元色是赭色，要和 ◐ 分得開，固定用綠）、◐ 赭色半圓、○ 紅色空心、– 灰線 */
 .gl.d-y{background:var(--ok)}
@@ -281,15 +279,15 @@ table.spx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;f
 @media (max-width:1023px){
   .spx-wrap{max-height:calc(100dvh - 84px)}
   .spx-page{overflow:visible}
+  .spx-title h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} /* 平板、手機頁名已在分頁列，省一塊給表格 */
+  .spx-head .spx-q-in{width:170px}
 }
 @media (max-width:640px){
-  .spx-head{gap:8px}
-  .spx-head .spx-q-in{width:auto;flex:1 1 140px}
+  .work-head.spx-head{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .spx-title{order:-1;width:100%;margin:0}
+  .spx-head .spx-q-in{width:auto;flex:1 1 140px;min-height:44px}
   .spx-head .wh-opts{flex-wrap:nowrap}
-  .spx-who{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;width:calc(100% + 24px)}
-  .spx-who::-webkit-scrollbar{display:none}
-  .spx-who .chip{flex:none;min-height:44px}
-  .spx-who .muted{flex:none}
+  .spx-head .chip{min-height:44px}
   .spx-wrap{max-height:calc(100dvh - var(--tabh) - 64px)}
   table.spx{min-width:0;font-size:12.5px}
   .spx tbody th[scope="row"]{width:118px;min-width:118px;max-width:118px;padding:6px 8px 8px 11px}
