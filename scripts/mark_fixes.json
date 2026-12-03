@@ -601,11 +601,53 @@
    "add": true,
    "emph": "color",
    "why": "OCR 把 Pubovesical pouch 和 Vaginal process 讀成同一框，AI 只配了前者（使用者 2026-12-01 回報 p36）；講義用紅底線標出 Vaginal process"
+  },
+  {
+   "fig": "m_tom_spines",
+   "view": "tom_silhouette_p59",
+   "u": "testis",
+   "box": [
+    86.62,
+    68.36,
+    5.52,
+    2.66
+   ],
+   "set": {
+    "box": [
+     84.63,
+     70.55,
+     5.88,
+     1.48
+    ]
+   },
+   "why": "框偏在「Testis」字的右上方空白處，改框到字上（12-03 對照講義 p.59 原圖）"
+  },
+  {
+   "fig": "m_tom_spines",
+   "view": "tom_silhouette_p59",
+   "u": "testis-penis",
+   "box": [
+    84.34,
+    70.28,
+    6.55,
+    4.6
+   ],
+   "set": {
+    "u": "penis",
+    "box": [
+     84.9,
+     73.07,
+     5.24,
+     1.48
+    ]
+   },
+   "why": "OCR 把上下兩個標籤「Testis」「Penis」併成一個「testis penis」，還誤配成陰莖棘；改成只框「Penis」、對到陰莖（12-03 使用者問「這是啥」）"
   }
  ],
  "drop_units": {
   "repro": [
-   "uterovesical-junction"
+   "uterovesical-junction",
+   "testis-penis"
   ]
  },
  "avian": [
