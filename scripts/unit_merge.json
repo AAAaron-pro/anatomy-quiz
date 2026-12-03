@@ -8,7 +8,10 @@
    "abdominal-ostium-and-fimbriae": "ostium-of-uterine-tube",
    "arteries-of-penis": "artery-of-penis",
    "leg": "hindlimb",
-   "intercaruncular-area": "intercaruncular-endometrium"
+   "intercaruncular-area": "intercaruncular-endometrium",
+   "urethral-groove": "urethral-groove-of-os-penis",
+   "fibrocartilage": "fibrocartilaginous-end-of-os-penis",
+   "artery-of-the-bulbus-glandis": "artery-of-bulb"
   },
   "spSee": {
    "orifice-of-greater-vestibular-gland": {
@@ -37,15 +40,15 @@
    },
    "urethral-groove-of-os-penis": {
     "to": "os-penis",
-    "note": "只有犬、貓有陰莖骨。犬的陰莖骨基部與骨體腹面有深尿道溝，從三面圍住尿道與尿道海綿體；貓的陰莖骨極小。"
+    "note": "只有犬、貓有陰莖骨。犬的陰莖骨基部與骨體腹面有深尿道溝，從三面圍住尿道與尿道海綿體；貓的陰莖骨只有數公釐，教科書沒有描述像犬那樣的骨性尿道溝。"
    },
    "fibrocartilaginous-end-of-os-penis": {
     "to": "os-penis",
-    "note": "只有犬、貓有陰莖骨。犬的陰莖骨尖端接一段纖維軟骨，延伸到龜頭長部尖端；貓的陰莖骨很小，纖維軟骨端不明顯。"
+    "note": "只有犬、貓有陰莖骨。犬的陰莖骨尖端接一段纖維軟骨，延伸到龜頭長部尖端；貓的陰莖骨很小，沒有明顯的纖維軟骨端。"
    },
    "pars-longa-glandis": {
     "to": "bulbus-glandis",
-    "note": "犬的龜頭分近端的龜頭球與遠端較長的龜頭長部，陰莖骨在其中；貓的陰莖骨很小，龜頭長部不明顯；其他物種的龜頭不分這兩部。"
+    "note": "龜頭分成近端的龜頭球與遠端較長的龜頭長部（陰莖骨在其中）是犬的特徵；貓沒有龜頭球，龜頭小、表面有陰莖棘，不分這兩部；其他物種也不分。"
    },
    "intercaruncular-endometrium": {
     "to": "caruncle",
