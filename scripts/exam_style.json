@@ -2677,8 +2677,7 @@
     "explain": "Other names: vestibulovaginal sphincter, vestibular constrictor muscle, vestibulovaginal ring/seal.",
     "explainZh": "別名：vestibulovaginal sphincter、vestibular constrictor muscle、vestibulovaginal ring／seal。",
     "units": [
-     "vulvovaginal-sphincter",
-     "constrictor-vestibuli-muscle"
+     "vulvovaginal-sphincter"
     ],
     "clozeAns": "vestibulovaginal",
     "clozeAccept": [
@@ -5408,7 +5407,7 @@
     "explain": "The abdominal ostium opens into the peritoneal (bursal) cavity.",
     "explainZh": "腹腔開口通往腹膜腔（卵巢囊腔）。",
     "units": [
-     "abdominal-ostium-and-fimbriae"
+     "ostium-of-uterine-tube"
     ],
     "clozeAns": "ostium",
     "clozeAccept": [
@@ -6343,12 +6342,14 @@
   "units": {
    "vulvovaginal-sphincter": {
     "set": {
-     "en": "vulvo-vaginal sphincter (vestibulovaginal sphincter)"
+     "en": "vulvo-vaginal sphincter (vestibulovaginal sphincter, constrictor vestibuli muscle, vestibular constrictor muscle)",
+     "zh": "陰道前庭括約肌（前庭收縮肌）"
     },
     "content": {
      "intro": [
       "位於陰道與陰道前庭交界的環狀括約肌，把母畜管狀生殖道分成前（頭側）陰道與後（尾側）陰道前庭；尿道外口緊接在它的尾側（講義 Female p.31 綠線與綠色箭頭、補充投影片 Vulvo-Vaginal Sphincter）。",
-      "別名：vestibulovaginal sphincter、vestibular constrictor muscle（前庭收縮肌）、vestibulovaginal ring／seal。"
+      "結構：前庭壁內的環狀橫紋肌（骨骼肌，受陰部神經支配），在外陰收縮肌頭側並與它相連續。講義圖 p.36、p.62 標的「Constrictor vestibuli m.」（前庭收縮肌）就是這條肌肉，所以兩個名稱合成一個單元。",
+      "別名：vestibulovaginal sphincter、constrictor vestibuli muscle／vestibular constrictor muscle（前庭收縮肌，補充投影片列為別名）、vestibulovaginal ring／seal。"
      ],
      "inter": [
       [
@@ -6380,34 +6381,35 @@
      "fnMainEn": "Ring sphincter dividing the cranial vagina from the caudal vestibule: a barrier against contamination and urine backflow; relaxes during parturition and works with the male dog's bulbus glandis to finish copulation.",
      "fnPts": [
       "位置：陰道與陰道前庭交界；尿道外口緊接在尾側",
+      "結構：環狀橫紋肌，尾側與外陰收縮肌相連續；母犬特別發達",
       "功能一：防污染屏障（barrier against contamination）",
       "功能二：防止尿液逆流（prevention of urine backflow）",
       "功能三：生殖角色，分娩時放鬆；配合公犬 bulbus glandis 完成交配"
      ],
      "sp": [
       [
-       "y",
-       "母牛：有，講義未詳述"
+       "s",
+       "母牛：有，但肌束較薄，不形成明顯獨立的括約肌帶"
+      ],
+      [
+       "s",
+       "母羊：有，但肌束較薄，不形成明顯獨立的括約肌帶"
+      ],
+      [
+       "s",
+       "母豬：有，但肌束較薄，不形成明顯獨立的括約肌帶"
+      ],
+      [
+       "s",
+       "母馬：有，但肌束較薄；陰道前庭交界另有橫褶（處女膜遺跡）參與封閉"
       ],
       [
        "y",
-       "母羊：有，講義未詳述"
+       "母犬：有，特別發達；交配時在公犬龜頭球後方收縮，形成交配鎖結（補充投影片）"
       ],
       [
-       "y",
-       "母豬：有，講義未詳述"
-      ],
-      [
-       "y",
-       "母馬：有，講義未詳述"
-      ],
-      [
-       "y",
-       "母犬：有，交配時在公犬龜頭球後方收縮，參與交配鎖結（補充投影片）"
-      ],
-      [
-       "y",
-       "母貓：有，講義未詳述"
+       "s",
+       "母貓：有，但肌束較薄、不明顯"
       ]
      ],
      "exam": [
@@ -6425,6 +6427,10 @@
       ],
       [
        "mix",
+       "前庭收縮肌＝陰道前庭括約肌（環繞前庭頭端、陰道前庭交界）；外陰收縮肌在陰唇內、更尾側，兩者別搞混"
+      ],
+      [
+       "mix",
        "前庭是泌尿與生殖共用（尿道外口在括約肌尾側）；前陰道只走生殖，不要把尿道開口記在括約肌前方"
       ]
      ],
@@ -6432,6 +6438,7 @@
       "Vulvo-vaginal sphincter, also called vestibulovaginal sphincter, vestibular constrictor muscle or vestibulovaginal ring/seal (red title on the supplementary slide)",
       "Divides the female tubular tract into the anterior (cranial) vagina and the posterior (caudal) vestibule; the urethra opens just caudal to it (Female p.31)",
       "Three functions: barrier against contamination, prevention of urine backflow, reproductive role (relaxes during parturition; cooperates with the bulbus glandis of the male dog to finish copulation)",
+      "Constrictor vestibuli = vulvo-vaginal sphincter (encircles the cranial vestibule at the vaginovestibular junction); the constrictor vulvae lies more caudally within the labia — do not mix them up",
       "The vestibule is shared by the urinary and genital tracts (urethral opening caudal to the sphincter); the cranial vagina is genital only"
      ],
      "rel": [
@@ -6451,14 +6458,24 @@
        "交配時括約肌在公犬龜頭球後方收縮，形成交配鎖結"
       ],
       [
-       "constrictor-vestibuli-muscle",
-       "功能",
-       "補充投影片把 vestibular constrictor muscle 列為別名"
-      ],
-      [
        "female-urethra",
        "空間",
        "尿道外口緊接在括約肌尾側"
+      ],
+      [
+       "constrictor-vulvae-muscle",
+       "空間",
+       "外陰收縮肌在尾側、位於陰唇內，與本肌相連續"
+      ],
+      [
+       "vestibular-bulb",
+       "空間",
+       "前庭球在本肌內側、較靠近管腔（講義 p.62 標號 24、25）"
+      ],
+      [
+       "vaginal-ostium",
+       "空間",
+       "本肌環繞陰道口所在的陰道前庭交界"
       ]
      ]
     }
@@ -6645,32 +6662,6 @@
      "fnPts": [
       "開口位置固定於尿道外口兩側，為臨床導管插管或腺體炎引流的定位標誌。",
       "母牛、母貓（有時母羊）具單一大型開口；母馬、母豬、母犬則以多發小前庭腺開口為主，本構造不明顯或缺如。"
-     ],
-     "sp": [
-      [
-       "y",
-       "母牛具單一明顯大前庭腺開口"
-      ],
-      [
-       "s",
-       "母羊大前庭腺不恆定（p.33），有時才有單一導管開口；p.45 圖上沒有"
-      ],
-      [
-       "n",
-       "母豬以小前庭腺為主，無大前庭腺開口"
-      ],
-      [
-       "n",
-       "母馬以小前庭腺為主，無大前庭腺開口"
-      ],
-      [
-       "n",
-       "母犬無大前庭腺，僅具小前庭腺"
-      ],
-      [
-       "y",
-       "母貓具單一明顯大前庭腺開口"
-      ]
      ]
     }
    },
@@ -6828,6 +6819,262 @@
       [
        "n",
        "公貓：沒有壺腹腺"
+      ]
+     ]
+    }
+   },
+   "gartner-s-duct": {
+    "set": {
+     "en": "gartner's duct (mesonephric duct remnant, Wolffian duct remnant)",
+     "zh": "加特納管（中腎管殘留）",
+     "tier": "note"
+    },
+    "content": {
+     "intro": [
+      "位於陰道底壁黏膜下、左右成對的盲端管狀構造，是中腎管（Wolffian duct）尾段在母畜沒有完全退化留下的殘留，往尾側開口在前庭的尿道外口兩旁（講義 p.42、p.56：Gartner's ducts – blind sacs: remnants of the Wolffian duct, found in sow and cow）。",
+      "別名：mesonephric duct remnant、Wolffian duct remnant（中腎管殘留）。講義圖上的「Gartner's ducts」和「remnants of the Wolffian duct」是同一個構造，所以合成一個單元。",
+      "組織學為單層立方或柱狀上皮圍成的管腔，可囊性擴張。"
+     ],
+     "inter": [
+      [
+       "中腎管退化不全",
+       "加特納管上皮",
+       "保留成盲端管",
+       "成為陰道底壁成對的盲管殘留"
+      ],
+      [
+       "性激素（雌激素）影響",
+       "加特納管上皮",
+       "增生、分泌或囊性擴張",
+       "形成加特納管囊腫，可壓迫尿道外口或陰道"
+      ]
+     ],
+     "fnMain": "無生理功能，是胚胎期中腎管尾段在母畜退化不全留下的殘留構造。",
+     "fnMainEn": "No physiological function; remnant of the caudal mesonephric (Wolffian) duct that failed to regress completely in the female embryo.",
+     "fnPts": [
+      "胚胎學：中腎管在公畜發育成副睪管、輸精管；母畜應退化，退化不全就留下加特納管（副中腎管則發育成輸卵管、子宮、子宮頸與前段陰道）",
+      "講義只在母牛（p.42）與母豬（p.56）標示 Gartner's ducts",
+      "容易囊性擴張成加特納管囊腫，可壓迫尿道外口或陰道"
+     ],
+     "exam": [
+      [
+       "past",
+       "講義紅字：Gartner's ducts＝blind sacs，是 Wolffian duct（中腎管）的殘留，見於母豬與母牛（p.42、p.56）"
+      ],
+      [
+       "mix",
+       "來源是中腎管（Wolffian），不是副中腎管（Müllerian）；公畜的對應殘留是副中腎管留下的雄性子宮（uterus masculinus）"
+      ],
+      [
+       "mix",
+       "開口在尿道外口兩旁；別和大前庭腺導管開口、尿道下憩室混淆"
+      ],
+      [
+       "clin",
+       "加特納管囊腫可壓迫尿道造成排尿困難，或阻礙產道"
+      ]
+     ],
+     "examEn": [
+      "Handout (red): Gartner's ducts = blind sacs, remnants of the Wolffian (mesonephric) duct, found in the sow and cow (p.42, p.56)",
+      "Derived from the mesonephric (Wolffian) duct, not the paramesonephric (Müllerian) duct; the male counterpart is the paramesonephric remnant, the uterus masculinus",
+      "Opens beside the external urethral orifice; do not confuse with the duct opening of the greater vestibular gland or the suburethral diverticulum",
+      "A Gartner's duct cyst can compress the urethra (dysuria) or obstruct the birth canal"
+     ],
+     "rel": [
+      [
+       "vestibule",
+       "空間",
+       "加特納管位於陰道底壁黏膜下，往尾側開口在前庭"
+      ],
+      [
+       "external-urethral-ostium",
+       "空間",
+       "開口在尿道外口兩旁"
+      ],
+      [
+       "suburethral-diverticulum",
+       "空間",
+       "兩者都在尿道外口附近的前庭底壁，容易混淆"
+      ],
+      [
+       "orifice-of-greater-vestibular-gland",
+       "空間",
+       "大前庭腺導管開口也在尿道外口附近的前庭壁"
+      ],
+      [
+       "uterus-masculinus",
+       "功能",
+       "公畜的對應構造是副中腎管殘留（雄性子宮），方向相反的胚胎殘留"
+      ]
+     ],
+     "sp": [
+      [
+       "y",
+       "母牛：有，陰道底壁成對盲管，開口在尿道外口兩旁（講義 p.42）"
+      ],
+      [
+       "s",
+       "母羊：殘留少見、不明顯；講義沒有標示"
+      ],
+      [
+       "y",
+       "母豬：有，講義 p.56 明確標示 Gartner's ducts"
+      ],
+      [
+       "s",
+       "母馬：偶見微小殘留囊，不恆定；講義沒有標示"
+      ],
+      [
+       "s",
+       "母犬：偶見微小殘留，不恆定；講義沒有標示"
+      ],
+      [
+       "s",
+       "母貓：文獻少有記載，偶見微小殘留；講義沒有標示"
+      ]
+     ]
+    }
+   },
+   "vaginal-ostium": {
+    "set": {
+     "en": "vaginal ostium (vaginal orifice)"
+    },
+    "content": {
+     "intro": [
+      "陰道口位於陰道前庭交界處，為陰道腔向前庭開口的界標，頭側隔著整段陰道與子宮頸外口相對，尾側緊接前庭底壁的外尿道口（尿道結節）。",
+      "講義 p.62 的「Vaginal ostium」與 p.78 的「vaginal orifice at vaginovestibular junction」是同一個開口，所以合成一個單元。",
+      "屬黏膜皺襞構造，周圍有陰道前庭括約肌（前庭收縮肌）環繞；不同物種外觀差異大。"
+     ],
+     "fnPts": [
+      "發情期在雌激素作用下明顯鬆弛、充血，為臨床判斷發情期的外觀指標之一",
+      "分娩時可極度擴張，產後逐漸恢復原狀但常留有疤痕",
+      "母犬、母貓陰道口背側緣常可見明顯皺襞（hymen remnants），可作為內視鏡定位參考",
+      "腹側緊鄰尿道外口，導尿時導管容易誤入陰道"
+     ],
+     "exam": [
+      [
+       "past",
+       "陰道口與外尿道口、小前庭腺口的相對位置關係（背→腹：陰道口 → 外尿道口 → 小前庭腺口）"
+      ],
+      [
+       "mix",
+       "勿將陰道口與子宮頸外口混淆：前者開口於前庭，後者位於陰道頭端、突入陰道"
+      ],
+      [
+       "clin",
+       "母犬人工授精或內視鏡檢查時，以陰道口背側皺襞與尿道結節為雙地標定位"
+      ],
+      [
+       "clin",
+       "難產處理時評估陰道口擴張度，決定是否需會陰切開或剖腹產"
+      ],
+      [
+       "mix",
+       "勿混淆陰道口（陰道開口於前庭）與外陰口（前庭開口於體表）"
+      ]
+     ],
+     "examEn": [
+      "Relative positions of vaginal ostium, external urethral orifice and minor vestibular gland orifices (dorsal → ventral: vaginal ostium → external urethral orifice → minor vestibular gland orifices)",
+      "Do not confuse vaginal ostium with external uterine ostium: former opens into vestibule, latter at cranial end of vagina, projecting into vagina",
+      "Bitch AI or endoscopy: use the dorsal fold of the vaginal ostium and the urethral tubercle as dual landmarks",
+      "Dystocia: assess dilation of vaginal ostium to decide on episiotomy or cesarean section",
+      "Do not confuse the vaginal orifice (vagina opening into the vestibule) with the vulvar orifice (vestibule opening to the body surface)"
+     ],
+     "rel": [
+      [
+       "vestibule",
+       "空間",
+       "陰道口開口於前庭頂端，前庭為陰道口外側的共同腔室"
+      ],
+      [
+       "external-urethral-ostium",
+       "空間",
+       "外尿道口位於陰道口稍尾側的前庭底壁，開在尿道結節上"
+      ],
+      [
+       "orifice-of-minor-vestibular-gland",
+       "空間",
+       "小前庭腺開口於外尿道口腹側，三者在前庭底部呈背腹排列"
+      ],
+      [
+       "vulvovaginal-sphincter",
+       "功能",
+       "陰道前庭括約肌（前庭收縮肌）環繞陰道前庭交界，收縮時關閉陰道口"
+      ],
+      [
+       "cervix-uteri",
+       "流向",
+       "經陰道口進入陰道、子宮頸、子宮體、子宮角，構成完整產道"
+      ]
+     ]
+    }
+   },
+   "ostium-of-uterine-tube": {
+    "set": {
+     "tier": "note",
+     "en": "ostium of uterine tube (abdominal ostium)",
+     "zh": "輸卵管口（輸卵管腹腔口）"
+    },
+    "content": {
+     "intro": [
+      "輸卵管口（腹腔口）位於輸卵管漏斗部中央，是輸卵管通往腹膜腔的開口，周緣由指狀的繖（fimbriae）環繞。",
+      "講義 p.62 的「Abdominal ostium and fimbriae」標的也是這個開口（繖另有單元），所以合成一個單元。",
+      "屬輸卵管最卵巢端的漏斗部構造，黏膜上皮具纖毛與分泌細胞，管壁較薄。"
+     ],
+     "sp": [
+      [
+       "y",
+       "母牛：有，開口在漏斗部中央，周緣的繖發達"
+      ],
+      [
+       "y",
+       "母羊：有，構造同母牛"
+      ],
+      [
+       "y",
+       "母豬：有，開口在漏斗部中央；卵巢囊寬大"
+      ],
+      [
+       "y",
+       "母馬：有，漏斗部大、開口周緣的繖寬闊"
+      ],
+      [
+       "s",
+       "母犬：有，但位在卵巢囊內，只有部分繖從卵巢囊口伸到腹膜腔"
+      ],
+      [
+       "s",
+       "母貓：有，但位在卵巢囊內，構造同母犬"
+      ]
+     ]
+    }
+   },
+   "ductus-deferens": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "公牛：有，完整；末端擴大成明顯壺腹"
+      ],
+      [
+       "y",
+       "公羊：有，完整；末端壺腹明顯"
+      ],
+      [
+       "y",
+       "公豬：有，完整；壺腹的物種差異見輸精管壺腹"
+      ],
+      [
+       "y",
+       "公馬：有，完整；末端壺腹最發達"
+      ],
+      [
+       "y",
+       "公犬：有，完整；末端壺腹明顯，位於前列腺背側"
+      ],
+      [
+       "y",
+       "公貓：有，完整；壺腹的物種差異見輸精管壺腹"
       ]
      ]
     }
@@ -12460,7 +12707,7 @@
      "infundibulum-of-uterine-tube",
      "ampulla-of-uterine-tube",
      "isthmus-of-uterine-tube",
-     "abdominal-ostium-and-fimbriae"
+     "ostium-of-uterine-tube"
     ]
    },
    {

@@ -9,7 +9,7 @@
     "fig": "f_bitch_tract",
     "view": "bitch_plate_p62",
     "showImage": true,
-    "target": "constrictor-vestibuli-muscle",
+    "target": "vulvovaginal-sphincter",
     "opts": [
       "前庭球（Vestibular bulb）",
       "前庭收縮肌（Constrictor vestibuli muscle）",
@@ -19,7 +19,7 @@
     "ans": 1,
     "explain": "正解 B。講義 p.62 右上角由上而下依序是 24 Constrictor vestibuli m.、25 Vestibular bulb、26 Clitoridal fossa。深色框是 24 Constrictor vestibuli m.（前庭收縮肌）：引線指到前庭切開後側壁斷面上那條紅色的橫紋肌束，它在前庭頭段的壁內圍住前庭。講義 p.36 母犬骨盆腔矢狀切面也標出這條肌肉，位置比 Constrictor vulvae muscle（陰唇內、靠陰門的那條）更靠頭側。A 錯：25 Vestibular bulb 的引線指到緊鄰紅色肌束內側的藍色構造；Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.195：前庭球是前庭底壁與腹外側壁黏膜深層的兩團勃起組織，和公犬的陰莖球同源，是勃起組織不是肌肉。C 錯：26 Clitoridal fossa 的引線指到最右側、前庭底壁靠陰門處的凹窩，裡面是陰蒂頭（Guide p.196）。D 錯：Orifices of Minor vestibular gland 是紅字標籤，在圖右半部、前庭左上方，紅色箭頭指到前庭黏膜上兩塊紅色虛線圈出的區域。出處：Female p.36、p.62；Guide 8th ed. p.195–196、Fig. 4-24、4-54。",
     "units": [
-      "constrictor-vestibuli-muscle",
+      "vulvovaginal-sphincter",
       "vestibular-bulb"
     ]
   },
@@ -187,8 +187,7 @@
     "ans": 2,
     "explain": "正解 C。講義 p.42（Reproductive System of Cow）與 p.56（Reproductive System of Sow）都寫「Gartners ducts – blind sacs: remnants of the Wolffian duct found in sow and cow」，也就是中腎管（Wolffian duct）尾段退化不全留下的盲囊，位在陰道底壁、開口靠近尿道外口。A、B、D 錯：講義其他物種（母馬、母羊、母犬、母貓）的頁面都沒有標出 Gartner's ducts，講義只寫 sow and cow。實驗課看母牛、母豬標本時，要把這兩條盲囊和同一區域的另外兩種構造分開：尿道下憩室（Suburethral diverticulum，p.38：反芻類與豬有、馬沒有，是尿道外口腹側的單一盲袋）與大前庭腺開口（p.33、p.42：母牛的大前庭腺經單一導管開口在前庭側壁）。出處：Female p.33、p.38、p.42、p.56。",
     "units": [
-      "gartner-s-duct",
-      "mesonephric-duct-remnant"
+      "gartner-s-duct"
     ]
   },
   {
@@ -208,7 +207,6 @@
     ],
     "explain": "⚡ 精簡版：胚胎兩性都有兩對管道。中腎管→公畜的副睪管、輸精管、精囊腺，母畜退化；中腎旁管→母畜的輸卵管、子宮、子宮頸、陰道頭段，公畜退化。哪一條在該性別該退化卻沒退乾淨，就留下殘跡：母畜留中腎管殘跡（Gartner's ducts），公畜留中腎旁管殘跡（壺腹之間的中線小盲管）。\n\n完整解析：(1) 性分化前，胚胎同時有中腎管（Wolffian duct）與中腎旁管（Müllerian duct）。公畜睪丸的間質細胞分泌睪固酮，使中腎管保留並發育成副睪管、輸精管與精囊腺；睪丸的支持細胞分泌抗繆勒氏管激素，使中腎旁管退化。母畜沒有這兩種激素，中腎管退化；中腎旁管發育成輸卵管、子宮、子宮頸與陰道頭段（陰道尾段與前庭來自尿生殖竇）。(2) 所以殘跡永遠是「該性別本來應該退化」的那條：母畜的中腎管尾段若沒退乾淨，就在陰道底壁黏膜下留下左右成對的盲管，講義 p.42、p.56 標為 Gartner's ducts（blind sacs），寫明見於母牛與母豬；公畜的中腎旁管尾段若沒退乾淨，就在兩側輸精管壺腹之間留下一條中線小盲管（Male p.41 的 Müllerian duct remains）。這兩種殘跡都沒有生理功能，臨床上偶爾會擴張成囊腫。出處：Female p.42、p.56；Male p.41；胚胎學依 Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》泌尿生殖器發生一節。",
     "units": [
-      "mesonephric-duct-remnant",
       "gartner-s-duct",
       "uterus-masculinus"
     ]

@@ -25,6 +25,8 @@ import re
 import sys
 from pathlib import Path
 
+import unit_merge
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "scripts" / "exam_style.json"
 SIMPLIFIED = re.compile(r"[体阴输肾产发经类图错题练习医兽动鸟猪猫马鸡与这们说时后会对过还没进开关见问记边复颅]")
@@ -187,6 +189,7 @@ def main() -> None:
         s = p.read_text(encoding="utf-8")
         d = json.loads(s[s.index("{"): s.rindex("}") + 1])
         st = apply(uid, d)
+        unit_merge.apply(uid, d)  # 直接套到組好的檔時，把設定裡還寫舊 key 的地方轉到合併後的單元
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         assert not SIMPLIFIED.search(text), f"[{uid}] 有簡體字"
         p.write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")

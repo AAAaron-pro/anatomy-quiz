@@ -193,7 +193,7 @@
     "view": "sagittal_pouches_p36",
     "showImage": false,
     "explain": "答案：vulvae（Constrictor vulvae muscle，外陰收縮肌）。p.36 左側標籤由上往下是 Pararectal fossa、Rectum、Sphincter ani muscle、Rectogenital pouch、Constrictor vestibuli muscle、Constrictor vulvae muscle、Clitoris；下面這條的引線指向陰門處、陰唇裡的肌束，上面那條則圍著前庭。兩者都是會陰部的橫紋肌；Evans 解剖指引 Fig. 4-54（Muscles of the female perineum）也並列這兩條，並寫陰蒂縮肌（retractor clitoridis）往腹側走時會併入外陰收縮肌（Guide p.196）。易混淆：不要和上方那條前庭收縮肌，或更上方的 Sphincter ani（肛門括約肌）弄混。出處：Female p.36；Guide to the Dissection of the Dog 8th ed. p.195–196（Fig. 4-54）。",
-    "units": ["constrictor-vulvae-muscle", "constrictor-vestibuli-muscle"],
+    "units": ["constrictor-vulvae-muscle", "vulvovaginal-sphincter"],
     "clozeAns": "vulvae",
     "clozeAccept": [
       "vulvae",
