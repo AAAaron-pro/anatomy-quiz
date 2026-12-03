@@ -2,7 +2,7 @@
    紀錄格式＝runtime Store.mem：{v:2, units:{key:{fsrs?, wrong, streak, weak, ...}}, qwrong:{}, prefs:{}, savedAt} */
 (function (g) {
   'use strict';
-  var DAY = 864e5;
+  var DAY = 864e5, SESS_MAX = 60;
 
   function lastOf(s) { return s && s.fsrs ? +s.fsrs.lastReview || 0 : 0; }
 
@@ -38,6 +38,18 @@
       var r = remote.qwrong[q], l = out.qwrong[q];
       if (!l || (+r.ts || 0) > (+l.ts || 0)) { out.qwrong[q] = r; changed = true; }
     });
+    // 每次測驗的紀錄（錯題本「依測驗」）：依 id 聯集，同一次取最後作答時間（t1）較新的那份；只留最近 SESS_MAX 次
+    if (Array.isArray(remote.sessions) && remote.sessions.length) {
+      var by = {};
+      (out.sessions || []).forEach(function (s) { if (s && s.id) by[s.id] = s; });
+      remote.sessions.forEach(function (s) {
+        if (!s || !s.id || !Array.isArray(s.it)) return;
+        var l = by[s.id];
+        if (!l || (+s.t1 || 0) > (+l.t1 || 0)) { by[s.id] = s; changed = true; }
+      });
+      var all = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return (+a.t0 || 0) - (+b.t0 || 0); });
+      out.sessions = all.slice(Math.max(0, all.length - SESS_MAX));
+    }
     if (remote.prefs) {
       var p = Object.assign({}, out.prefs || {});
       if ((+remote.savedAt || 0) > (+local.savedAt || 0)) Object.assign(p, remote.prefs);
@@ -88,6 +100,6 @@
       sweepPerDay: sweepPerDay, minutes: minutes, sweepMin: Math.round(sweepPerDay * 10 / 60), feasible: minutes <= 180 };
   }
 
-  var api = { mergeUnit: mergeUnit, mergeState: mergeState, recall: recall, summarize: summarize, plan: plan };
+  var api = { SESS_MAX: SESS_MAX, mergeUnit: mergeUnit, mergeState: mergeState, recall: recall, summarize: summarize, plan: plan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else g.HubMerge = api;
 })(this);

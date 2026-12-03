@@ -497,3 +497,38 @@ i.zhv:not(.on){display:flex!important}
 .zhv.on{animation:zhIn .18s ease-out}
 @keyframes zhIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.zhv.on{animation:none}}
+/* 錯題本（2026-12-03）：依測驗／答錯的題目／弱點單元三個分頁＋公母、標示等級篩選 */
+.mk-body{max-width:960px;width:100%;margin:0 auto}
+.mk-seg button{min-height:40px}
+.mk-seg .mono{font-size:12px;opacity:.75;margin-left:2px}
+.mk-filters{display:grid;gap:6px}
+.mk-filters .filter{padding:0;gap:6px}
+.mk-filters .chip .mono{font-size:11.5px;opacity:.7}
+.mk-day{font:600 13px var(--f-body);color:var(--muted);margin:6px 0 -4px;letter-spacing:.04em}
+.sess{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sess>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none;touch-action:manipulation}
+.sess>summary::-webkit-details-marker{display:none}
+.sess>summary::before{content:'';grid-row:1/3;grid-column:3;width:8px;height:8px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+.sess[open]>summary::before{transform:rotate(45deg)}
+.sess[open]>summary{border-bottom:1px solid var(--line)}
+.ss-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.ss-t b{font:600 15.5px var(--f-display)}
+.ss-sc{font-size:12.5px;color:var(--muted);padding:1px 8px;border-radius:999px;background:var(--soft)}
+.ss-m{grid-column:1;font-size:12.5px;color:var(--muted)}
+.ss-w{grid-row:1/3;grid-column:2;font:600 14px var(--f-body);color:var(--carmine);white-space:nowrap}
+.ss-w.zero{color:var(--ok)}
+.ss-b{display:grid;gap:8px;padding:12px 14px 14px}
+.ss-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mz>summary{display:block}
+.mk-tags{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:8px;vertical-align:1px}
+.mk-tier{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.mk-st{font-size:11.5px;white-space:nowrap;padding:0 6px;border-radius:4px}
+.mk-st.no{color:var(--carmine);background:color-mix(in srgb,var(--carmine) 10%,transparent)}
+.mk-st.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+@media (pointer:coarse){.mk-seg button{min-height:44px}.sess>summary{min-height:60px}}
+@media (max-width:640px){
+  .wh-mk>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .wh-mk .mk-seg{display:grid;width:100%}
+  .mk-seg button{padding:0 4px;font-size:13.5px}
+  .ss-w{font-size:13px}
+}

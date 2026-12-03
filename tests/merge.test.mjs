@@ -132,4 +132,18 @@ t('學習進度（看過）任一台看過就保留，取最早時間', () => {
   assert.equal(c.state.units.u.seen, now - 3 * DAY);
   assert.equal(M.mergeState(r.state, b).changed, false, '冪等');
 });
+t('每次測驗的紀錄：依 id 聯集，同一次取較新的，只留最近 SESS_MAX 次', () => {
+  const s = (id, t0, t1, it = []) => ({ id, k: 'quiz', m: 'drill', t0, t1, n: it.length, ok: 0, it });
+  const a = { units: {}, sessions: [s('x', 1, 5, [{ q: 'q1' }]), s('y', 2, 2)] };
+  const b = { units: {}, sessions: [s('x', 1, 9, [{ q: 'q1' }, { q: 'q2' }]), s('z', 3, 3), { id: 'bad' }] };
+  const r = M.mergeState(a, b);
+  assert.equal(r.changed, true);
+  assert.deepEqual(r.state.sessions.map((x) => x.id), ['x', 'y', 'z'], '依開始時間排序、壞資料略過');
+  assert.equal(r.state.sessions[0].it.length, 2, '同一次取 t1 較新的那份');
+  assert.equal(M.mergeState(r.state, b).changed, false, '冪等');
+  assert.equal(M.mergeState(r.state, { units: {}, sessions: [s('x', 1, 4)] }).state.sessions[0].it.length, 2, '較舊的不會蓋掉');
+  const many = Array.from({ length: M.SESS_MAX + 5 }, (_, i) => s('m' + i, 100 + i, 100 + i));
+  const c = M.mergeState({ units: {}, sessions: [] }, { units: {}, sessions: many }).state.sessions;
+  assert.equal(c.length, M.SESS_MAX); assert.equal(c[0].id, 'm5', '超過上限丟最舊的');
+});
 console.log(`\n${n} passed`);
