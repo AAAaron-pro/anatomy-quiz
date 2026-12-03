@@ -55,6 +55,13 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
             q.pop("ext", None)
         else:
             q["ext"] = True  # 延伸題
+        # 出題權重（使用者 12-03：考古卷與考古重點是考試最重要的，要多出）：考古卷原題 3、對到考古重點 2、其他 1
+        orig = bool(re.match(r"\d{4} ", q.get("examRef") or ""))
+        w = 3 if orig else 2 if pts else 1
+        if w > 1:
+            q["w"] = w
+        else:
+            q.pop("w", None)
         n += bool(pts)
     return n
 

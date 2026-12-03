@@ -853,6 +853,8 @@
   function openWrong() { return Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }); }
   var HAS_PAST = QUIZ.some(function (q) { return (q.badges || []).indexOf('past_exam') >= 0; }); // 沒有考古題就不顯示這個篩選
   var HAS_EXT = QUIZ.some(function (q) { return q.ext; });
+  // 加權洗牌（q.w：考古卷原題 3、考古重點 2）：權重越高越常排在前面，一輪內每題仍只出一次
+  function wshuffle(a) { return a.map(function (q) { return [q, -Math.log(1 - Math.random()) / (q.w || 1)]; }).sort(function (x, y) { return x[1] - y[1]; }).map(function (x) { return x[0]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function quizPool(f) { // f：篩選鍵（省略＝目前的 Q.filter；範圍選單用來算各選項題數）
     f = f || Q.filter;
@@ -869,7 +871,7 @@
   }
   function renderQuiz() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
-    if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
+    if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = wshuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
     var q = Q.list[Q.i], tp = testPanel('quiz'); QQ = null;
     var scopes = [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, HAS_PAST ? [['past', '考古題']] : [], [['weak', '只考弱點']], HAS_EXT ? [['ext', '延伸題']] : [], Q.filter.indexOf('xs:') === 0 ? [[Q.filter, '考古重點 ' + xsLabel(XS[Q.filter.slice(3)])]] : []);
@@ -1031,7 +1033,7 @@
     }
     if (d > 0 && Q.i >= n - 1 && n) {
       if (testRunning()) { finishTest(); return; } // 考古卷最後一題再按下一題＝看成績
-      if (T.mode === 'drill') { if (Q.only) { Q.only = null; toast('這次的錯題做完了，接著照範圍隨機刷題'); } Q.list = shuffle(quizPool()); Q.answered = {}; Q.i = 0; renderQuiz(); return; } // 刷單題：刷完一輪自動洗牌接著刷
+      if (T.mode === 'drill') { if (Q.only) { Q.only = null; toast('這次的錯題做完了，接著照範圍隨機刷題'); } Q.list = wshuffle(quizPool()); Q.answered = {}; Q.i = 0; renderQuiz(); return; } // 刷單題：刷完一輪自動洗牌接著刷
     }
     Q.i = Math.max(0, Math.min(n - 1, Q.i + d)); renderQuiz();
   }
@@ -1058,7 +1060,7 @@
     var n = TMIN[T.mode];
     if (page === 'spot') { SP.scope = 'rand'; spotBuild(); SP.built = true; SP.list = SP.list.slice(0, n * 2); } // 指認約 30 秒一題
     else Q.list = T.mode === 'paper' ? PAPERS[T.paper].slice().sort(function (a, b) { return paperKey(a) - paperKey(b); })
-      : shuffle(quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; })).slice(0, n * 1.5); // 約 40 秒一題；簡答申論要自評，不放進計時測驗
+      : wshuffle(quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; })).slice(0, n * 1.5); // 約 40 秒一題；簡答申論要自評，不放進計時測驗
     Q.i = 0; Q.answered = {}; T.log = []; T.on = true; T.done = false; T.page = page; T.start = Date.now(); T.end = n ? T.start + n * 60000 : 0;
     T.sid = sessNew({ k: page === 'spot' ? 'spot' : 'quiz', m: T.mode, sc: T.mode === 'paper' ? T.paper : (page === 'spot' ? spotScopeLabel() : quizScopeLabel()), tot: page === 'spot' ? SP.list.length : Q.list.length }).id;
     clearInterval(T.tick); if (n) T.tick = setInterval(tickTest, 1000);
