@@ -139,6 +139,12 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         if not U[k].get("exam"):
             U[k]["exam"] = True
             st["exam"] += 1
+    if m.get("keyNeedsExam"):  # 使用者 12-03：考古都沒出現過的醒目標示降成重要單字
+        d.setdefault("meta", {})["keyNeedsExam"] = True  # 前端分級說明跟著改
+        for k, u in U.items():
+            if u.get("tier") == "key" and not u.get("exam"):
+                u["tier"] = "note"
+                st["demote"] = st.get("demote", 0) + 1
     short = m.get("short") or {}
     for q in d["quiz"]:
         e = short.get(q["id"])

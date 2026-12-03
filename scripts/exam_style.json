@@ -7324,7 +7324,8 @@
     "explain": "Correct answer: D. The leader line of Urethral on the left side of p.71 points down and to the right to a small artery on the caudal part of the pelvic urethra, cranial to the bulb of penis (where the Artery of bulb label points); p.72 labels it together with its accompanying vein as Urethral artery and vein, likewise positioned near the ischial arch. The leader line of Urethral branch at the bottom of the figure points upward to a vessel beside the caudal side of the prostate. (A) Neither is cranial to the bladder or in the distal part of the body of the penis. (B) The two leader lines point to vessels at different positions. (C) It swaps the positions of the two. Source: Male p.71, p.72.",
     "explainZh": "正解 D。p.71 左側 Urethral 的引線往右下指到陰莖球（Artery of bulb 標籤所指處）頭側、骨盆部尿道後段的一條小動脈，p.72 把它和伴行靜脈標為 Urethral artery and vein，位置同在坐骨弓附近。圖下方 Urethral branch 的引線往上指到前列腺（Prostate）尾側旁的血管。(A) 兩者都不在膀胱頭側或陰莖體遠段。(B) 兩條引線指的是不同位置的血管。(C) 把兩者位置對調了。出處：Male p.71、p.72。"
    }
-  }
+  },
+  "keyNeedsExam": true
  },
  "avian": {
   "short": {
@@ -12890,7 +12891,8 @@
      "tier": "note"
     }
    }
-  }
+  },
+  "keyNeedsExam": true
  },
  "_summary": {
   "title": "泰慶生殖家禽－考古整理",

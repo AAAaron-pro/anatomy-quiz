@@ -16,8 +16,8 @@
   var U = D.units, FIGS = D.figs, QUIZ = D.quiz, IMG_BASE = META.imgBase || '../'; // 整合站每個單元的圖片放在自己資料夾裡（imgBase './'）
   var TIER = {
     // 分級文字可由 META.tierText 覆寫（骨骼的講義重點不是紅綠字）
-    key: { label: (META.tierText || {}).key ? META.tierText.key[0] : '醒目標示', hint: (META.tierText || {}).key ? META.tierText.key[1] : '講義以紅字或綠字特別標出' },
-    note: { label: '重要單字', hint: '講義其他頁標出，或有專頁說明' },
+    key: { label: (META.tierText || {}).key ? META.tierText.key[0] : '醒目標示', hint: (META.tierText || {}).key ? META.tierText.key[1] : META.keyNeedsExam ? '講義紅字或綠字，而且考古出現過' : '講義以紅字或綠字特別標出' },
+    note: { label: '重要單字', hint: META.keyNeedsExam ? '講義其他頁標出、有專頁說明，或紅綠字但考古沒出現過' : '講義其他頁標出，或有專頁說明' },
     base: { label: (META.tierText || {}).base ? META.tierText.base[0] : '一般標註', hint: (META.tierText || {}).base ? META.tierText.base[1] : '圖上一般字體標籤' },
     ref: { label: '背景構造', hint: META.refHint || '非生殖構造，供定位' }
   };
