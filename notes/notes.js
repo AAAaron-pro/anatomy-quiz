@@ -19,17 +19,25 @@ let toastT = 0;
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2800); }
 
 // ---------- 篩選與卡片牆 ----------
-const F = { q: '', mod: '', tag: '', tier: '' };
+const F = { q: '', mod: '', tag: '', tiers: ['key', 'note', 'base'] }; // tiers：標示等級多選，三個都選＝不篩（使用者 2026-12-03）
 const TIERS = [['key', '醒目標示'], ['note', '重要單字'], ['base', '一般標註']]; // 篩選用的通稱；卡片上顯示各單元自己的稱呼（骨骼是「講義重點／圖上標註」）
 const tierTag = m => m.tier && m.tier !== 'ref' ? '<span class="tag tier t-' + m.tier + '"><i></i>' + esc(m.tierLabel || (TIERS.find(t => t[0] === m.tier) || [])[1] || '') + '</span>' : '';
-try { Object.assign(F, JSON.parse(sessionStorage.getItem('hub_notes_filter') || '{}')); } catch (e) {}
+try { Object.assign(F, JSON.parse(sessionStorage.getItem('hub_notes_filter') || '{}')); delete F.tier; if (!Array.isArray(F.tiers) || !F.tiers.length) F.tiers = ['key', 'note', 'base']; } catch (e) {}
+const tierAll = a => TIERS.every(t => a.indexOf(t[0]) >= 0);
+const tierPass = (a, t) => tierAll(a) || a.indexOf(t) >= 0;
+function tierToggle(a, t) { // 最後一個不能取消，避免整片空白
+  const i = a.indexOf(t);
+  if (i >= 0 && a.length === 1) { toast('至少要留一個標示等級'); return false; }
+  if (i >= 0) a.splice(i, 1); else a.push(t);
+  return true;
+}
 const saveF = () => { try { sessionStorage.setItem('hub_notes_filter', JSON.stringify(F)); } catch (e) {} };
 $('q').value = F.q || '';
 
 function match(m) {
   if (F.mod && (m.mod || '') !== F.mod) return false;
   if (F.tag && (m.tags || []).indexOf(F.tag) < 0) return false;
-  if (F.tier && m.tier !== F.tier) return false;
+  if (!tierPass(F.tiers, m.tier)) return false;
   const q = (F.q || '').trim().toLowerCase();
   if (!q) return true;
   return [m.en, m.zh, modName(m.mod), m.tierLabel].concat(m.tags || []).some(x => String(x || '').toLowerCase().indexOf(q) >= 0);
@@ -48,8 +56,7 @@ function render() {
   const tags = N.tags();
   if (F.tag && !tags.some(t => t[0] === F.tag)) F.tag = '';
   const tiers = {}; all.forEach(m => { if (m.tier) tiers[m.tier] = (tiers[m.tier] || 0) + 1; });
-  if (F.tier && !tiers[F.tier]) F.tier = '';
-  $('tierf').innerHTML = Object.keys(tiers).some(t => t !== 'ref') ? '<span class="lbl">標示</span>' + TIERS.filter(t => tiers[t[0]]).map(t => '<button type="button" class="chip tier-chip t-' + t[0] + '" data-tier="' + t[0] + '" aria-pressed="' + (F.tier === t[0]) + '"><span class="sw"></span>' + t[1] + '<i>' + tiers[t[0]] + '</i></button>').join('') : '';
+  $('tierf').innerHTML = Object.keys(tiers).some(t => t !== 'ref') ? '<span class="lbl">標示</span>' + TIERS.filter(t => tiers[t[0]]).map(t => '<button type="button" class="chip tier-chip t-' + t[0] + '" data-tier="' + t[0] + '" aria-pressed="' + (F.tiers.indexOf(t[0]) >= 0) + '"><span class="sw"></span>' + t[1] + '<i>' + tiers[t[0]] + '</i></button>').join('') : '';
   $('tagf').innerHTML = tags.length ? '<span class="lbl">標籤</span>' + tags.slice(0, 16).map(t => '<button type="button" class="chip" data-tag="' + esc(t[0]) + '" aria-pressed="' + (F.tag === t[0]) + '">#' + esc(t[0]) + '<i>' + t[1] + '</i></button>').join('') : '';
   saveF();
 
@@ -79,11 +86,11 @@ document.addEventListener('click', e => {
   const t = e.target;
   let el;
   if ((el = t.closest('[data-mod]')) && el.closest('#mods')) { F.mod = el.dataset.mod; render(); return; }
-  if ((el = t.closest('[data-tier]')) && el.closest('#tierf')) { F.tier = F.tier === el.dataset.tier ? '' : el.dataset.tier; render(); return; }
+  if ((el = t.closest('[data-tier]')) && el.closest('#tierf')) { if (tierToggle(F.tiers, el.dataset.tier)) render(); return; }
   if ((el = t.closest('[data-tag]')) && el.closest('#tagf')) { F.tag = F.tag === el.dataset.tag ? '' : el.dataset.tag; render(); return; }
   if ((el = t.closest('[data-open]'))) { openEditor(el.dataset.open); return; }
   if (t.closest('[data-add]') || t.closest('#addBtn')) { openPicker(); return; }
-  if (t.closest('[data-reset]')) { F.q = ''; F.mod = ''; F.tag = ''; F.tier = ''; $('q').value = ''; render(); return; }
+  if (t.closest('[data-reset]')) { F.q = ''; F.mod = ''; F.tag = ''; F.tiers = ['key', 'note', 'base']; $('q').value = ''; render(); return; }
 });
 $('q').addEventListener('input', e => { F.q = e.target.value; render(); });
 addEventListener('hubnotes-change', e => { if (!edId || (e.detail && e.detail.remote)) render(); if (e.detail && e.detail.remote && edId && e.detail.id === edId) reloadEditor(); });
@@ -125,13 +132,14 @@ function loadData(mod) {
     document.head.appendChild(s);
   }));
 }
-const PK = { mod: '', tier: '' };
+const PK = { mod: '', tiers: ['key', 'note', 'base'] };
 function pickMods() { return UNITS.filter(u => !isLocked(u.id)); }
 function openPicker() {
   const ms = pickMods();
   if (!PK.mod || !ms.some(u => u.id === PK.mod)) PK.mod = (ms[0] || {}).id || '';
   $('pkMods').innerHTML = ms.map(u => '<button type="button" class="chip" data-pk="' + u.id + '" style="--uc:var(--u-' + u.id + ')" aria-pressed="' + (PK.mod === u.id) + '"><span class="sw"></span>' + esc(modName(u.id)) + '</button>').join('');
-  $('pkTier').innerHTML = '<span class="lbl">標示</span>' + [['', '全部']].concat(TIERS).map(t => '<button type="button" class="chip' + (t[0] ? ' tier-chip t-' + t[0] : '') + '" data-pkt="' + t[0] + '" aria-pressed="' + (PK.tier === t[0]) + '">' + (t[0] ? '<span class="sw"></span>' : '') + t[1] + '</button>').join('');
+  const pkTiers = () => { $('pkTier').innerHTML = '<span class="lbl">標示</span>' + TIERS.map(t => '<button type="button" class="chip tier-chip t-' + t[0] + '" data-pkt="' + t[0] + '" aria-pressed="' + (PK.tiers.indexOf(t[0]) >= 0) + '"><span class="sw"></span>' + t[1] + '</button>').join(''); };
+  pkTiers();
   $('pkQ').value = '';
   $('pick').showModal();
   renderPick();
@@ -145,7 +153,7 @@ async function renderPick() {
   let list;
   try { list = await loadData(mod); } catch (e) { if (PK.mod === mod) ul.innerHTML = free + '<li class="pk-note">' + esc(modName(mod)) + '的構造清單載入失敗（' + esc(e.message) + '），請確認網路後再試。</li>'; return; }
   if (PK.mod !== mod) return;
-  const hits = list.filter(u => (!PK.tier || u.tier === PK.tier) && (!q || u.en.toLowerCase().indexOf(q) >= 0 || u.zh.toLowerCase().indexOf(q) >= 0));
+  const hits = list.filter(u => tierPass(PK.tiers, u.tier) && (!q || u.en.toLowerCase().indexOf(q) >= 0 || u.zh.toLowerCase().indexOf(q) >= 0));
   const shown = hits.slice(0, 80);
   ul.innerHTML = free + shown.map(u => {
     const on = N.has(mod, u.k);
@@ -156,7 +164,7 @@ $('pkQ').addEventListener('input', renderPick);
 $('pick').addEventListener('click', async e => {
   const t = e.target; let el;
   if (t === $('pick') || t.closest('[data-close]')) { $('pick').close(); return; }
-  if ((el = t.closest('[data-pkt]'))) { PK.tier = el.dataset.pkt; $('pkTier').querySelectorAll('[data-pkt]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); renderPick(); return; }
+  if ((el = t.closest('[data-pkt]'))) { if (tierToggle(PK.tiers, el.dataset.pkt)) { $('pkTier').querySelectorAll('[data-pkt]').forEach(b => b.setAttribute('aria-pressed', String(PK.tiers.indexOf(b.dataset.pkt) >= 0))); renderPick(); } return; }
   if ((el = t.closest('[data-pk]'))) { PK.mod = el.dataset.pk; $('pkMods').querySelectorAll('[data-pk]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); renderPick(); return; }
   if (t.closest('[data-free]')) { const id = N.add({ mod: '', en: '', zh: '' }); $('pick').close(); fresh = id; render(); openEditor(id, true); return; }
   if ((el = t.closest('[data-pick]'))) {

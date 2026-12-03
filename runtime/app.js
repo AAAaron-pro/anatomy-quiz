@@ -676,9 +676,20 @@
       (rl.length ? '<span class="lbl">關聯</span><div class="chiprow">' + rl.slice(0, 10).map(function (r) { return '<a class="rel" href="#unit/' + r.k + '" title="' + esc(r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   }
 
+  // ---------- 標示等級多選（使用者 2026-12-03：拿掉「全部等級」，三個預設都選，可多選；最後一個不能取消） ----------
+  var TIERS3 = ['key', 'note', 'base'];
+  function tierSet() { return { key: 1, note: 1, base: 1 }; }
+  function tierAllOn(set) { return TIERS3.every(function (t) { return set[t]; }); }
+  function tierPass(set, t) { return tierAllOn(set) || !!set[t]; } // 三個都選＝不篩（背景構造、沒有單元的題目也照常列出）
+  function tierToggle(set, t) {
+    if (set[t] && TIERS3.filter(function (x) { return set[x]; }).length === 1) { toast('至少要留一個標示等級'); return false; }
+    set[t] = set[t] ? 0 : 1; return true;
+  }
+  function tierChips(attr, set, cnt) { return TIERS3.map(function (t) { return '<button class="chip" data-' + attr + '="' + t + '" aria-pressed="' + !!set[t] + '"><span class="sw t-' + t + '"></span>' + esc(TIER[t].label) + (cnt ? '<span class="mono">' + cnt(t) + '</span>' : '') + '</button>'; }).join(''); }
+
   // ---------- 跨物種大表（使用者 2026-12-03：取代關聯圖。有物種差異的構造列在左邊一長排，格子只寫「和別的物種不一樣的地方」，方便記憶） ----------
   // 符號沿用各單元 content.sp（● 典型完整存在；◐ 有但部分／較小／不恆定／形態位置不同；○ 沒有；– 資料不足），內容不另寫，改單元資料這裡就跟著變
-  var SPX = { g: 'all', t: 'all', ex: false, mode: 'full', q: '', exs: !PHONE.matches, shown: {}, rows: null, focus: null }; // exs：顯示考古句（手機欄寬窄，預設收起）
+  var SPX = { g: 'all', t: tierSet(), ex: false, mode: 'full', q: '', exs: !PHONE.matches, shown: {}, rows: null, focus: null }; // exs：顯示考古句（手機欄寬窄，預設收起）
   SPX.sort = 'lvl'; try { if (localStorage.getItem('vr_spx_sort') === 'ord') SPX.sort = 'ord'; } catch (e) {}
   try { var spm = localStorage.getItem('vr_spx_mode'); if (['full', 'glyph', 'quiz'].indexOf(spm) >= 0) SPX.mode = spm; } catch (e) {}
   var SP_EN = { '牛': 'cattle', '羊': 'sheep', '豬': 'pig', '馬': 'horse', '犬': 'dog', '貓': 'cat', '雞': 'chicken', '鴨鵝': 'duck · goose', '鴿': 'pigeon', '鸚鵡': 'parrot', '猛禽': 'raptor', '哺乳類': 'mammal', '人': 'human' };
@@ -772,7 +783,7 @@
   function spxRow(k) { return spxRows().filter(function (r) { return r.k === k; })[0] || null; }
   function spxFilter(r) {
     if (SPX.g !== 'all' && r.u.sex !== SPX.g) return false;
-    if (SPX.t !== 'all' && r.u.tier !== SPX.t) return false;
+    if (!tierPass(SPX.t, r.u.tier)) return false;
     if (SPX.ex && !r.exam) return false;
     if (SPX.mode === 'glyph' && !r.gDiff) return false; // 只看符號：符號全一樣（只有文字不同）的列不列
     if (SPX.q) { var q = SPX.q.toLowerCase(); if ((r.u.en + ' ' + (r.u.zh || '')).toLowerCase().indexOf(q) < 0) return false; }
@@ -816,14 +827,14 @@
     var rows = spxRows(), cols = rows[0] ? rows[0].shorts : [];
     if (R.unit && SPX.focus !== R.unit) { // 從單元頁點進來：先把會擋住這一列的篩選清掉
       SPX.focus = R.unit;
-      var fr = spxRow(R.unit); if (fr && !spxFilter(fr)) { SPX.g = 'all'; SPX.t = 'all'; SPX.ex = false; SPX.q = ''; }
+      var fr = spxRow(R.unit); if (fr && !spxFilter(fr)) { SPX.g = 'all'; SPX.t = tierSet(); SPX.ex = false; SPX.q = ''; }
     }
     var chips = function (attr, list, cur) { return list.map(function (x) { return '<button class="chip" data-' + attr + '="' + x[0] + '" aria-pressed="' + (String(cur) === String(x[0])) + '">' + x[1] + '</button>'; }).join(''); };
     var grp = GROUPS.length <= 3 ? '<div class="filter">' + chips('spxg', [['all', '全部']].concat(GROUPS), SPX.g) + '</div>'
       : '<select class="sp-sel" id="spxG" aria-label="系統">' + [['all', '全部系統']].concat(GROUPS).map(function (g) { return '<option value="' + g[0] + '"' + (SPX.g === g[0] ? ' selected' : '') + '>' + esc(g[1]) + '</option>'; }).join('') + '</select>';
     w.innerHTML = '<div class="work-head spx-head">' + // 篩選在左、標題與搜尋在右，壓成一列，表格空間留大（使用者 2026-12-03）
       '<div class="wh-opts">' + grp +
-      '<div class="filter">' + chips('spxt', [['all', '全部等級'], ['key', TIER.key.label], ['note', TIER.note.label], ['base', TIER.base.label]], SPX.t) + '</div>' +
+      '<div class="filter" role="group" aria-label="標示等級（可多選）">' + tierChips('spxt', SPX.t) + '</div>' +
       '<div class="filter"><button class="chip" data-spxex="1" aria-pressed="' + SPX.ex + '">只看考古</button><button class="chip" data-spxexs="1" aria-pressed="' + SPX.exs + '">顯示考古句</button></div>' +
       '<div class="filter" role="group" aria-label="排序">' + chips('spxs', [['lvl', '差異大的先'], ['ord', '講義順序']], SPX.sort) + '</div>' +
       '<div class="filter spx-mode" role="group" aria-label="顯示方式">' + chips('spxm', [['full', '完整'], ['glyph', '只看符號'], ['quiz', '遮住自測']], SPX.mode) + (SPX.mode === 'quiz' ? '<button class="chip" data-spxall="1">全部翻開</button>' : '') + '</div>' +
@@ -844,7 +855,7 @@
     if (d.spxc) { SPX.shown[d.spxc] = 1; var td = el.parentNode, p = d.spxc.split(':'), r = spxRow(p[0]); if (r && td) td.outerHTML = spxCell(r, +p[1]); return; }
     if (d.spxs) { SPX.sort = d.spxs; try { localStorage.setItem('vr_spx_sort', SPX.sort); } catch (er) {} }
     else if (d.spxg) SPX.g = d.spxg;
-    else if (d.spxt) SPX.t = d.spxt;
+    else if (d.spxt) { if (!tierToggle(SPX.t, d.spxt)) return; }
     else if (d.spxex) SPX.ex = !SPX.ex;
     else if (d.spxexs) { SPX.exs = !SPX.exs; keep = true; }
     else if (d.spxm) { SPX.mode = d.spxm; SPX.shown = {}; keep = true; try { localStorage.setItem('vr_spx_mode', SPX.mode); } catch (er) {} }
@@ -1422,7 +1433,7 @@
   });
 
   // ---------- 錯題本：依測驗／答錯的題目／弱點單元三個分頁（使用者 2026-12-03），都能用公母、標示等級篩選 ----------
-  var MK = { view: 'sess', sex: 'all', tier: 'all', open: {}, firstOpen: true };
+  var MK = { view: 'sess', sex: 'all', tier: tierSet(), open: {}, firstOpen: true };
   try { var mkv = localStorage.getItem('vr_mk_view'); if (['sess', 'qs', 'units'].indexOf(mkv) >= 0) MK.view = mkv; } catch (e) {}
   var MODE_ZH = { drill: '刷單題', t10: '10 分鐘測驗', t30: '30 分鐘測驗', paper: '考古卷', old: '較早的練習' };
   function qUnit(q) { return q && (q.units || []).filter(function (k) { return U[k]; })[0]; }
@@ -1436,13 +1447,13 @@
     sex = sex || MK.sex; tier = tier || MK.tier;
     var u = U[m.k];
     if (sex !== 'all' && (m.sex || (u && u.sex)) !== sex) return false;
-    if (tier !== 'all' && !(u && u.tier === tier)) return false;
+    if (!tierPass(tier, u && u.tier)) return false;
     return true;
   }
   function mkChips(items) {
     var ms = items.map(mkMeta), cnt = function (sx, tr) { return ms.filter(function (m) { return mkOk(m, sx, tr); }).length; };
     var sexRow = META.quizGroups === false ? '' : '<div class="filter" role="group" aria-label="公母">' + [['all', '公母都看']].concat(GROUPS).map(function (g) { return '<button class="chip" data-mksex="' + esc(g[0]) + '" aria-pressed="' + (MK.sex === g[0]) + '">' + esc(g[1]) + '<span class="mono">' + cnt(g[0], MK.tier) + '</span></button>'; }).join('') + '</div>';
-    var tierRow = '<div class="filter" role="group" aria-label="標示等級">' + [['all', '所有標示']].concat(TIER3.map(function (t) { return [t, TIER[t].label]; })).map(function (g) { return '<button class="chip" data-mktier="' + g[0] + '" aria-pressed="' + (MK.tier === g[0]) + '">' + (g[0] === 'all' ? '' : '<span class="sw t-' + g[0] + '"></span>') + esc(g[1]) + '<span class="mono">' + cnt(MK.sex, g[0]) + '</span></button>'; }).join('') + '</div>';
+    var tierRow = '<div class="filter" role="group" aria-label="標示等級（可多選）">' + tierChips('mktier', MK.tier, function (t) { var o = {}; o[t] = 1; return cnt(MK.sex, o); }) + '</div>';
     return '<div class="mk-filters">' + sexRow + tierRow + '</div>';
   }
   function tierTag(k) { var u = U[k]; return u && TIER[u.tier] ? '<span class="mk-tier"><span class="sw t-' + u.tier + '"></span>' + esc(TIER[u.tier].label) + '</span>' : ''; }
@@ -1507,7 +1518,7 @@
   function sessHtml(s) {
     var its = s.it.map(function (x, i) { return [x, i]; }).filter(function (p) { return p[0].s || QBY[p[0].q]; });
     var shown = its.filter(function (p) { return mkOk(mkMeta(p[0])); });
-    var wrong = s.it.filter(function (x) { return !x.sk; }).length, sk = s.it.length - wrong, filt = MK.sex !== 'all' || MK.tier !== 'all';
+    var wrong = s.it.filter(function (x) { return !x.sk; }).length, sk = s.it.length - wrong, filt = MK.sex !== 'all' || !tierAllOn(MK.tier);
     var meta = hm(s.t0) + (s.t1 - s.t0 > 60000 ? '–' + hm(s.t1) : '') + ' · 答對 ' + s.ok + '/' + s.n + '（' + Math.round(s.ok / s.n * 100) + '%）' + (s.tot ? ' · 共 ' + s.tot + ' 題' : '') + (sk ? ' · 未作答 ' + sk : '') + (s.quit ? ' · 中途離開' : '');
     var open = MK.open[s.id] != null ? MK.open[s.id] : false;
     return '<details class="sess" data-sess="' + esc(s.id) + '"' + (open ? ' open' : '') + '><summary><span class="ss-t"><b>' + esc(sessTitle(s)) + '</b>' + (s.m === 'paper' ? '' : '<span class="ss-sc">' + esc(s.sc || '') + '</span>') + '</span><span class="ss-m">' + meta + '</span><span class="ss-w' + (shown.length ? '' : ' zero') + '">' + (filt ? '符合 ' + shown.length : (wrong ? '錯 ' + wrong : '全對')) + '</span></summary>' +
@@ -1517,7 +1528,7 @@
   function mkSessView() {
     var ss = allSessions(), items = [];
     ss.forEach(function (s) { s.it.forEach(function (x) { if (x.s || QBY[x.q]) items.push(x); }); });
-    var filt = MK.sex !== 'all' || MK.tier !== 'all';
+    var filt = MK.sex !== 'all' || !tierAllOn(MK.tier);
     var list = filt ? ss.filter(function (s) { return s.it.some(function (x) { return (x.s || QBY[x.q]) && mkOk(mkMeta(x)); }); }) : ss;
     if (MK.firstOpen) { MK.firstOpen = false; var f0 = ss.filter(function (s) { return s.it.length; })[0]; if (f0 && MK.open[f0.id] == null) MK.open[f0.id] = true; } // 進來時展開最近一次有錯題的
     var out = '', day = '';
@@ -1748,7 +1759,7 @@
     if ((el = t.closest('[data-sredo]'))) { sessRedo(el.dataset.sredo); return; }
     if ((el = t.closest('[data-mkview]'))) { MK.view = el.dataset.mkview; try { localStorage.setItem('vr_mk_view', MK.view); } catch (e) {} renderMistakes(); $('#work').scrollTop = 0; return; }
     if ((el = t.closest('[data-mksex]'))) { MK.sex = el.dataset.mksex; renderMistakes(); return; }
-    if ((el = t.closest('[data-mktier]'))) { MK.tier = el.dataset.mktier; renderMistakes(); return; }
+    if ((el = t.closest('[data-mktier]'))) { if (tierToggle(MK.tier, el.dataset.mktier)) renderMistakes(); return; }
     if ((el = t.closest('[data-note-add]'))) { addNote(el.dataset.noteAdd); return; }
     if (t.closest('[data-flip]')) { RV.flipped = true; markSeen(RV.cur); renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
