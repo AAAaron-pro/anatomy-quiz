@@ -738,24 +738,25 @@
       var tDiff = res.some(function (r, i) { return r !== res[0]; });
       if (!gDiff && !tDiff) return; // 每個物種都一樣：不上大表
       var odd = gl.map(function (g, i) {
+        if (shorts[i] === '人') return 0; // 骨骼的人欄只當參考，不標差異框（使用者 2026-12-03：無視人的部分）
         if (majG.length === 1 && g !== majG[0]) return 2; // 符號和多數不同：最該記的差異
         if (maxR * 2 > nCore && res[i] && res[i] !== majR && (ref[i] || rfreq[res[i]] === 1)) return 1; // 多數物種寫法一樣、只有它不同（符號相同）
         return 0;
       });
       var items = exItems[k] || [], star = shorts.map(function (s) { return items.some(function (it) { return SP_TOK[s] && SP_TOK[s].test(it.t); }); });
-      rows.push({ k: k, u: u, gi: has(gi, u.sex) ? gi[u.sex] : GROUPS.length, ord: has(first, k) ? first[k] : 1e6, names: names, shorts: shorts, ref: ref, gl: gl, res: res, common: common.join('，'), odd: odd, items: items, star: star, exam: !!(u.exam || items.length), gDiff: gDiff, lvl: spxLvl(gl, ref), nOdd: odd.filter(Boolean).length });
+      rows.push({ k: k, u: u, gi: has(gi, u.sex) ? gi[u.sex] : GROUPS.length, ord: has(first, k) ? first[k] : 1e6, names: names, shorts: shorts, ref: ref, gl: gl, res: res, common: common.join('，'), odd: odd, items: items, star: star, exam: !!(u.exam || items.length), gDiff: gDiff, lvl: spxLvl(gl.filter(function (g, i) { return shorts[i] !== '人'; }), ref.filter(function (x, i) { return shorts[i] !== '人'; })), nOdd: odd.filter(Boolean).length });
     });
     rows.sort(function (a, b) { return a.gi - b.gi || a.ord - b.ord; });
     return (SPX.rows = rows);
   }
   // 差異程度（使用者 2026-12-03：紅色差異優先、黃色部分差異其次、綠色沒太大差異放最下面）。對照欄（哺乳類／人）另成一級，不然禽類幾乎每列都因哺乳類 ○ 排到最上面
   var SPX_LVL = ['有物種沒有（○）', '有物種只有部分或較小（◐）', '只和對照欄不同', '符號都一樣，只有描述不同'];
-  function spxLvl(gl, ref) {
+  function spxLvl(gl, ref) { // ref：會另成一級的對照欄（禽類的哺乳類）；骨骼的「人」傳進來前就拿掉，完全不影響等級
     var core = gl.filter(function (g, i) { return !ref[i]; });
     if (core.indexOf('n') >= 0 && core.some(function (g) { return g !== 'n'; })) return 0;
     if (core.indexOf('s') >= 0 && core.some(function (g) { return g !== 's'; })) return 1;
     if (core.some(function (g) { return g !== core[0]; })) return 1; // 例：● 與 – 混在一起
-    return gl.some(function (g, i) { return ref[i] && g !== core[0]; }) ? 2 : 3;
+    return gl.some(function (g, i) { return ref[i] && g !== core[0]; }) ? 2 : 3; // 只算禽類的哺乳類欄；骨骼的「人」不看（使用者 2026-12-03）
   }
   function spxSorted(rows) { return SPX.sort === 'lvl' ? rows.slice().sort(function (a, b) { return a.gi - b.gi || a.lvl - b.lvl || a.ord - b.ord; }) : rows; }
   function spxRow(k) { return spxRows().filter(function (r) { return r.k === k; })[0] || null; }
@@ -796,7 +797,7 @@
     });
     if (!rows.length) html = '<tr><td colspan="' + (nc + 1) + '" class="muted" style="padding:24px">沒有符合條件的構造。</td></tr>';
     var head = '<thead><tr><th scope="col" class="spx-corner">構造 <small>' + rows.length + '</small></th>' + cols.map(function (c, i) {
-      return '<th scope="col"' + (/^(哺乳類|人)$/.test(c) ? ' class="refc"' : '') + '><button class="spx-col" data-spxwho="' + i + '" aria-pressed="' + (SPX.who === i) + '" title="只看「' + esc(c) + '」和別人不一樣的構造">' + esc(c) + '<small>' + esc(SP_EN[c] || '') + '</small></button></th>';
+      return '<th scope="col"' + (/^(哺乳類|人)$/.test(c) ? ' class="refc"' : '') + '>' + (c === '人' ? '<span class="spx-col" title="人只當參考，不算差異">' + esc(c) + '<small>human・參考</small></span>' : '<button class="spx-col" data-spxwho="' + i + '" aria-pressed="' + (SPX.who === i) + '" title="只看「' + esc(c) + '」和別人不一樣的構造">' + esc(c) + '<small>' + esc(SP_EN[c] || '') + '</small></button>') + '</th>';
     }).join('') + '</tr></thead>';
     return '<table class="spx' + (SPX.mode === 'glyph' ? ' compact' : '') + '">' + head + '<tbody>' + html + '</tbody></table>';
   }
@@ -817,7 +818,7 @@
       '<div class="filter"><button class="chip" data-spxex="1" aria-pressed="' + SPX.ex + '">只看考古</button><button class="chip" data-spxexs="1" aria-pressed="' + SPX.exs + '">顯示考古句</button></div>' +
       '<div class="filter" role="group" aria-label="排序">' + chips('spxs', [['lvl', '差異大的先'], ['ord', '講義順序']], SPX.sort) + '</div>' +
       '<div class="filter spx-mode" role="group" aria-label="顯示方式">' + chips('spxm', [['full', '完整'], ['glyph', '只看符號'], ['quiz', '遮住自測']], SPX.mode) + (SPX.mode === 'quiz' ? '<button class="chip" data-spxall="1">全部翻開</button>' : '') + '</div>' +
-      '</div><div class="spx-who"><span class="muted">誰最特別？</span>' + cols.map(function (c, i) { return '<button class="chip" data-spxwho="' + i + '" aria-pressed="' + (SPX.who === i) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
+      '</div><div class="spx-who"><span class="muted">誰最特別？</span>' + cols.map(function (c, i) { return c === '人' ? '' : '<button class="chip" data-spxwho="' + i + '" aria-pressed="' + (SPX.who === i) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
       '<div class="spx-wrap" id="spxWrap">' + spxTable() + '</div>' +
       '<div class="spx-legend"><span>' + spxGl('y') + '典型、完整存在</span><span>' + spxGl('s') + '有，但部分／較小／不恆定／形態位置不同</span><span>' + spxGl('n') + '沒有</span><span>' + spxGl('u') + '資料不足</span><span><i class="sw-odd"></i>和多數物種不同</span><span><i class="spx-star">★</i>考古重點點名</span><span class="muted">格子只寫和別的物種不同的地方，共通的寫在構造名下方</span></div>';
     if (SPX.focus && !SPX.nojump) requestAnimationFrame(function () {
