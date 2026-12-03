@@ -91,7 +91,7 @@
   "view": "heat_exchanger_p12",
   "showImage": false,
   "explain": "答案：Countercurrent heat exchange（逆流熱交換；講義 Male p.12 寫作 Counter current exchange，負責的構造是 Pampiniform plexus；寫講義的 counter current exchange 或單元名稱 countercurrent heat exchanger 也算對）。原理：由腹腔來的睪丸動脈血溫度接近核心體溫（約 39 °C），從睪丸回流的靜脈血較涼；蔓狀靜脈叢多條靜脈網狀包繞睪丸動脈，兩者流向相反，沿整段精索都維持溫差，熱就持續由動脈傳給靜脈。結果動脈血進入睪丸前已降到約 34 °C，而靜脈血在回到腹腔前被加溫，熱量留在體內。p.13 精索橫切面的箭頭也畫出動脈血流進、靜脈血流出的相反方向。它和陰囊肉膜（調節陰囊表面積）、提睪肌（調節睪丸高低）一起，把睪丸溫度維持在比體溫低 4–7 °C（Male p.14）。出處：Male p.12、p.13、p.14。",
-  "units": ["countercurrent-heat-exchanger", "pampiniform-plexus", "testicular-artery"],
+  "units": ["pampiniform-plexus", "testicular-artery"],
   "clozeAns": "countercurrent heat exchange",
   "clozeAccept": [
    "countercurrent heat exchange",
@@ -156,7 +156,7 @@
   "view": "heat_exchanger_p12",
   "showImage": false,
   "explain": "答案：它是睪丸靜脈在精索內形成的網狀靜脈叢，包繞睪丸動脈，讓動脈血先降溫。紅圈內是蔓狀靜脈叢（Pampiniform plexus）：睪丸回流的靜脈在精索內分成許多互相吻合的分支，像藤蔓一樣纏住盤曲的睪丸動脈，增加接觸面積；較涼的靜脈血吸走動脈血的熱，動脈血由約 39 °C 降到約 34 °C 再進入睪丸（Male p.12），回流的靜脈血則被加溫。它和陰囊肉膜、提睪肌同為睪丸調溫構造，輸精管不參與調溫（2021 考古 Q9）。其他選項：它屬靜脈系統，不是睪丸動脈分出的動脈網，睪丸動脈在精索內只有一條，只是高度盤曲；淋巴管雖然也在精索內，但不是這團網狀構造，也不負責熱交換；輸精管及其動靜脈位於精索後內側、由輸精管繫膜懸吊（Male p.13），和前方的蔓狀靜脈叢是分開的兩束。出處：Male p.12、p.13、p.14。",
-  "units": ["pampiniform-plexus", "testicular-artery", "countercurrent-heat-exchanger"],
+  "units": ["pampiniform-plexus", "testicular-artery"],
   "opts": [
    "睪丸靜脈在精索內分成多條互相吻合的網狀靜脈，包繞睪丸動脈，讓動脈血在進入睪丸前先降溫",
    "睪丸動脈在精索內分出的細小動脈網，直接把較涼的血送進睪丸",
@@ -196,7 +196,7 @@
   "view": "vesicular_gland_note",
   "showImage": false,
   "explain": "答案：管壁由外而內為外膜、縱—環—縱三層平滑肌、黏膜，左右各一，排出管開口在膀胱頸後方的骨盆部尿道起始處。Male p.29 原文重點：儲精囊開口於膀胱接尿道處（open on the bladder entry of urethra）；分為 Fundus、Body、Neck；左右各一（One from each side）；管壁三層為 Adventitia（Tunica externa）、Smooth muscles（Longitudinal, Circular, Longitudinal）、Mucosa；貓與犬沒有儲精囊。頸部就是囊體末端變窄、接到排出管的那一段，射精時平滑肌收縮把分泌物擠進尿道。講義的 bladder entry of urethra 是概略說法，精確位置是骨盆部尿道起始段背壁的精阜（Colliculus seminalis）：公馬的儲精囊排出管與同側輸精管壺腹匯合成射精管（Ejaculatory duct）開口於精阜，公牛的兩條排出管與兩條壺腹也都匯集在精阜開口（Male p.41 公馬腹側觀可見 Orifice of Deferent duct；Dyce）。其他選項：開口位置在骨盆部尿道的起始處，不在陰莖尿道末端；公犬與公貓根本沒有儲精囊，當然也沒有頸部（2021 考古 Q3 即考公貓缺儲精囊）；儲精囊是成對的，不會在中線融合，講義 p.41 公馬兩側輸精管之間的雄性子宮（Uterus masculinus）是中腎旁管的殘跡，和儲精囊無關。出處：Male p.29、p.41；Dyce, Sack & Wensing；University of Florida Visual Guide to Equine / Bovine Reproduction（accessory sex glands：排出管與壺腹於精阜開口）。",
-  "units": ["neck-of-vesicular-gland", "vesicular-gland", "wall-of-vesicular-gland"],
+  "units": ["vesicular-gland", "wall-of-vesicular-gland"],
   "opts": [
    "頸部開口於陰莖尿道末端、靠近龜頭處，射精時最後才排出",
    "公犬與公貓的儲精囊頸特別細長，以配合交配鎖結時持續射精",

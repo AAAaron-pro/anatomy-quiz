@@ -47,6 +47,10 @@
     (INCOMING[k] || []).forEach(function (r) { if (!seen[r[0]]) { seen[r[0]] = 1; out.push({ k: r[0], type: r[1], text: r[2], dir: 'in' }); } });
     return out;
   }
+  // 併進主單元的小部位：子 key → 主單元 content.parts 裡的介紹（單元頁「部位細節」、點圖上的字時的說明）
+  var PART = {};
+  Object.keys(U).forEach(function (k) { ((U[k].content && U[k].content.parts) || []).forEach(function (x) { if (U[x[0]]) PART[x[0]] = { to: k, text: x[1] || '' }; }); });
+  function partTo(k) { return k && U[k] && U[k].partOf && U[U[k].partOf] && U[U[k].partOf].content ? U[k].partOf : null; }
   var STUDY_UNITS = Object.keys(U).filter(function (k) { return U[k].content && !U[k].generic && U[k].tier !== 'ref'; });
 
   // ---------- storage (v2, non-destructive migration from v1) ----------
@@ -96,8 +100,9 @@
   function moveAliases(mem) {
     var alias = (D.legacy || {}).unitAlias || {};
     Object.keys(mem.units || {}).forEach(function (k) {
-      if (!U[k] && alias[k] && U[alias[k]]) {
-        var to = alias[k], a = mem.units[k], b = mem.units[to];
+      var to = !U[k] ? alias[k] : U[k].partOf; // partOf：併進主單元的小部位（scripts/unit_merge.json absorb），紀錄也搬過去
+      if (to && U[to] && (!U[k] || U[to].content)) {
+        var a = mem.units[k], b = mem.units[to];
         if (!b || (a.fsrs && (!b.fsrs || a.fsrs.due < b.fsrs.due))) { mem.units[to] = a; if (b && b.seen && !a.seen) a.seen = b.seen; if (b && b.weak) a.weak = true; }
         else { if (a.weak) b.weak = true; if (a.seen && !b.seen) b.seen = a.seen; }
         (mem.aliasMoved = mem.aliasMoved || {})[k] = to;
@@ -197,7 +202,7 @@
     return NT.has(META.module, k) ? '<a class="' + cls + ' note-on" href="../notes/#' + encodeURIComponent(NT.idFor(META.module, k)) + '" title="打開這張筆記卡">✓ 筆記卡</a>'
       : '<button type="button" class="' + cls + '" data-note-add="' + k + '" title="加入筆記區">＋ 筆記卡</button>';
   }
-  function unitHref(k) { var u = U[k], a = (u.apps || [])[0]; return u.content ? 'unit/' + k : a ? 'atlas/' + a.fig + '/' + a.view + '/' + k : 'unit/' + k; }
+  function unitHref(k) { var u = U[k], a = (u.apps || [])[0]; return u.content || partTo(k) ? 'unit/' + k : a ? 'atlas/' + a.fig + '/' + a.view + '/' + k : 'unit/' + k; }
   // 臨時筆記區（shared/quicknotes.js）要知道「現在看的是哪個構造」：圖譜選取、單元頁、複習卡
   var lastSel;
   function selectedUnit() { return (R.page === 'atlas' || R.page === 'unit') ? R.unit : R.page === 'review' ? RV.cur : null; }
@@ -322,9 +327,10 @@
       R.unit = ukey(p[3]);
       if (Store.mem.prefs.lastAtlas !== R.fig + '/' + R.view) { Store.mem.prefs.lastAtlas = R.fig + '/' + R.view; Store.save(); }
     } else if (page === 'unit') {
-      R.unit = ukey(p[1]) || R.unit || pickDefaultUnit();
+      var uk = ukey(p[1]); R.part = partTo(uk) ? uk : null; // 小部位的網址開主單元，捲到「部位細節」那一列
+      R.unit = (R.part ? partTo(uk) : uk) || R.unit || pickDefaultUnit();
     } else if (page === 'sp') {
-      R.unit = ukey(p[1]); // #sp/構造：捲到那一列並標出來
+      R.unit = ukey(p[1]); if (partTo(R.unit)) R.unit = partTo(R.unit); // #sp/構造：捲到那一列並標出來
     }
   }
   function pickDefaultUnit() { return STUDY_UNITS.filter(function (k) { return U[k].tier === 'key'; })[0] || STUDY_UNITS[0]; }
@@ -529,6 +535,11 @@
   function facetPanes(k) {
     var u = U[k], c = u.content;
     var sex = u.sex || 'M';
+    if (!c && partTo(k)) { var pk = partTo(k), pt = PART[k] || {};
+      return [['介紹', function () {
+        return '<p class="part-of">屬於 <a href="#unit/' + k + '"><b>' + esc(enName(U[pk])) + '</b> ' + esc(U[pk].zh) + '</a> 的一部分，內容整理在那個單元的「部位細節」。</p>' + (pt.text ? '<p>' + esc(pt.text) + '</p>' : '') + appearList(k);
+      }]];
+    }
     if (!c) {
       return [['介紹', function () {
         return '<p>' + (u.tier === 'ref' ? REF_TEXT : (u.generic ? '這是籠統的圖上標籤，請對照圖中位置理解它指的是哪一層或哪一條構造。' : '這個構造的詳細內容尚未建立。')) + '</p>' + appearList(k);
@@ -585,7 +596,7 @@
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="ins-body"><div class="pane" role="tabpanel">' + panes[facet][1]() + '</div>' +
       '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</button>'; }).join('') +
-      noteBtn(k, 'rel') + (u.content ? '<a class="rel primary" href="#unit/' + k + '">單元頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
+      noteBtn(k, 'rel') + (u.content || partTo(k) ? '<a class="rel primary" href="#unit/' + k + '">單元頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
   }
   function selectUnit(k) {
     R.unit = k; zhReset();
@@ -633,6 +644,15 @@
       return '<a class="row" href="#unit/' + k + '" aria-current="' + (k === R.unit) + '"><span class="sw ' + tierCls(k) + '"></span><span class="nm">' + nmHtml(k) + '</span>' + (U[k].exam ? '<span class="flag">考</span>' : '') + (Store.mem.units[k] && Store.mem.units[k].weak ? '<span class="flag" style="color:var(--ochre)">弱</span>' : '') + '</a>';
     }).join('');
   }
+  // 部位細節：併進這個單元的小部位與連接標籤（使用者 12-03：不用每個 head／body／吻合都開一個單元）
+  function partsHtml(c) {
+    var ps = (c.parts || []).filter(function (x) { return U[x[0]]; });
+    if (!ps.length) return '';
+    return '<h2>部位細節</h2><div><ul class="parts">' + ps.map(function (x) {
+      var k = x[0], v = unitViews(k)[0];
+      return '<li id="part-' + k + '"' + (R.part === k ? ' class="on"' : '') + '><b>' + esc(enName(U[k])) + '</b> ' + zhv(k, 'span') + (x[1] ? '<p>' + esc(x[1]) + '</p>' : '') + (v ? '<a class="muted" href="#atlas/' + v.fig + '/' + v.id + '/' + k + '">在圖上看 ›</a>' : '') + '</li>';
+    }).join('') + '</ul></div>';
+  }
   function renderUnit() {
     railTab = 'units';
     renderRail(RAIL_IDX, unitIndexHtml());
@@ -648,7 +668,7 @@
       body = '<div class="unit-grid"><section><h2>介紹</h2><div><p>' + (u.tier === 'ref' ? REF_TEXT : '籠統的圖上標籤，請到圖版上看它在各張圖中指的是什麼。') + '</p></div></section></div>';
     } else {
       body = '<div class="unit-grid">' +
-        '<section><h2>部位介紹</h2><div>' + c.intro.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        '<section><h2>部位介紹</h2><div>' + c.intro.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' + partsHtml(c) +
         '<h2>功能與重點功能</h2><div><p class="big">' + enZh(c.fnMainEn, c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></section>' +
         '<section><h2>生理交互作用</h2><div>' + (c.inter.length ? '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>' : '<p class="muted">沒有特別記載。</p>') + '</div>' +
         '<h2>考試要點</h2><div><ul class="pts plain">' + examLi(c) + '</ul></div></section>' +
@@ -1475,6 +1495,7 @@
     renderNav();
     ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, sp: renderSpx, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot, peek: renderPeek })[R.page]();
     if (R.page !== 'atlas') $('#work').scrollTop = 0;
+    if (R.page === 'unit' && R.part) { var pe = document.getElementById('part-' + R.part); if (pe && pe.scrollIntoView) pe.scrollIntoView({ block: 'center' }); }
     syncInert();
     notifySel(); notifyQ();
   }

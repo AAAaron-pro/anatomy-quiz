@@ -93,7 +93,7 @@
     ],
     "ans": 2,
     "explain": "正解 C。講義 p.59 圖上，膀胱頸之後先是一段相當長、還沒有腺體包圍的尿道，標為 Preprostatic urethra（前列腺前尿道）；接著是包圍尿道的 Prostate gland（前列腺），輸精管（Deferent duct）在這一帶匯入尿道；再往尾側，骨盆出口處有成對的 Bulbourethral gland（尿道球腺），最後進入陰莖（龜頭有棘狀乳頭，Glans penis covered in papillae）。公貓的副性腺只有前列腺與尿道球腺，沒有儲精囊（講義 p.61）。A 錯：前列腺前尿道在前列腺頭側，名稱就表示「前列腺之前」。B、D 錯：尿道球腺在骨盆部尿道的尾端、靠近骨盆出口，位在前列腺尾側，不會在前列腺之前。出處：Male p.59、p.61；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.189（骨盆部尿道分為前列腺前段與前列腺段）。",
-    "units": ["preprostatic-urethra", "prostate", "bulbourethral-gland"]
+    "units": ["urethra", "prostate", "bulbourethral-gland"]
   },
   {
     "id": "q_ai_cl_126",
@@ -168,7 +168,7 @@
     ],
     "ans": 1,
     "explain": "正解 B。講義 p.8 圖上，Blood and lymphatic vessels & nerves 由底部 Hilus 進入卵巢，往內分支進入中央的 d. Medulla（髓質）；p.10 的血管則從右上方標為 Mesovarium and blood vessels（卵巢繫膜與血管）的地方進入卵巢、往中央髓質分支，可見卵巢門就是卵巢繫膜附著、血管神經出入的地方。A 錯：這是母馬的排卵窩（Ovulation fossa，Female p.13–14），母馬皮質在內、髓質在外，只有排卵窩處皮質露出表面。C 錯：生殖上皮（a. Germinal epithelium）與含濾泡的皮質（c. Cortex）在卵巢的游離面；p.8 圖中卵巢門是血管束進出的柄狀部位，不是排卵處。D 錯：繖並不附著在卵巢門，而是位在輸卵管漏斗部的邊緣，排卵時靠近卵巢表面承接卵母細胞（Female p.17）。出處：Female p.8、p.10、p.13–14、p.17。",
-    "units": ["hilus-of-ovary", "medulla-of-ovary", "blood-and-lymphatic-vessels"]
+    "units": ["ovary", "medulla-of-ovary", "blood-and-lymphatic-vessels"]
   },
   {
     "id": "q_ai_cl_130",
@@ -186,7 +186,7 @@
       "Without pregnancy it regresses to the corpus albicans (degenerating corpus luteum)（未懷孕則退化為白體）"
     ],
     "explain": "⚡ 精簡版：葛氏濾泡排卵 → 留下的顆粒細胞＋內鞘膜細胞黃體化 → 發育中黃體 → 黃體（分泌 Progesterone）→ 未懷孕則退化為白體（Corpus albicans）。\n\n完整解析：(1) 講義 p.10 右側的 Vesicular (Graafian) follicle 排出帶放射冠的卵母細胞（Ovulated oocyte）後，剩下的濾泡壁塌陷，留在原處的顆粒細胞（Granulosa cells）與濾泡鞘膜（Theca folliculi，主要是內鞘膜）細胞黃體化，形成圖下方的 Developing corpus luteum（細胞來源講義沒有明寫，依 Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》4th ed. ch.5）。講義 p.9 也寫明卵巢的內分泌功能由 theca interna、granulosa 細胞與間質腺執行，並把排卵後的濾泡依序列為 a. Corpus hemorrhagicum、b. Corpus luteum（Yellow body）、c. Corpus albicans 三個階段。(2) 發育中黃體繼續長大成為圖左下的 Corpus luteum；講義 p.12 的黃體縱切標本旁標出 Progesterone，表示黃體的主要產物是助孕素。(3) 若沒有懷孕，黃體退化，成為圖左上的 Degenerating corpus luteum（corpus albicans，白體）。出處：Female p.9、p.10、p.12；Dyce, Sack & Wensing, Textbook of Veterinary Anatomy 4th ed. ch.5。",
-    "units": ["developing-corpus-luteum", "corpus-luteum", "degenerating-corpus-luteum-corpus-albicans"]
+    "units": ["corpus-luteum", "degenerating-corpus-luteum-corpus-albicans"]
   },
   {
     "id": "q_ai_cl_201",

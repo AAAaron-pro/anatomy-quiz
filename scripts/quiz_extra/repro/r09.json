@@ -11,9 +11,8 @@
   "showImage": true,
   "explain": "正解 C。兩條引線指到沿陰莖體背面一路往龜頭球走的動脈（紅）與靜脈（藍），標籤為 Dorsal artery and vein of penis；p.72、p.76 也畫出它們走在陰莖背面。(A) 陰莖深動、靜脈與 (B) 陰莖球動、靜脈的引線都指在圖上方陰莖根部（坐骨弓處）。(D) 迴旋支是繞在陰莖海綿體上的小分支。出處：Male p.72、p.75、p.76。",
   "units": [
-   "dorsal-artery-and-vein-of-penis",
-   "dorsal-vein-of-penis",
-   "dorsal-artery-of-penis"
+   "dorsal-artery-of-penis",
+   "vein-of-the-penis"
   ],
   "opts": [
    "陰莖深靜脈與陰莖深動脈（Deep vein and artery of penis）",
@@ -62,9 +61,7 @@
   "showImage": false,
   "explain": "答案 deep vein of penis（陰莖深靜脈）。p.72 左側 Deep vein of penis 的引線指到坐骨弓處、從陰莖腳出來的靜脈；p.75 綠線標為 Deep vein and artery of penis，p.77 在陰莖根部也標出 Deep artery and vein of penis。易混淆：Deep vein of glans（龜頭深靜脈）在龜頭長部裡面，位置完全不同。出處：Male p.72、p.75、p.76、p.77。",
   "units": [
-   "deep-vein-of-penis",
-   "common-trunk-of-deep-vein-of-penis-and-vein-of-bulbus-penis",
-   "vein-of-bulbus-penis"
+   "vein-of-the-penis"
   ],
   "clozeAns": "deep vein of penis",
   "clozeAccept": [
@@ -117,7 +114,6 @@
   "showImage": false,
   "explain": "正解 D。p.71 左側 Urethral 的引線往右下指到陰莖球（Artery of bulb 標籤所指處）頭側、骨盆部尿道後段的一條小動脈，p.72 把它和伴行靜脈標為 Urethral artery and vein，位置同在坐骨弓附近。圖下方 Urethral branch 的引線往上指到前列腺（Prostate）尾側旁的血管。(A) 兩者都不在膀胱頭側或陰莖體遠段。(B) 兩條引線指的是不同位置的血管。(C) 把兩者位置對調了。本題只考圖上位置，不考兩者的起源。出處：Male p.71、p.72。",
   "units": [
-   "urethral-artery-and-vein",
    "urethral-artery",
    "urethral-branch"
   ],
@@ -142,7 +138,6 @@
   "showImage": false,
   "explain": "正解 B。p.72 上方 Internal pudendal vein（藍）與 Internal pudendal artery（紅）緊貼並行，位在骨盆後部、往坐骨弓（陰莖根部）方向走；p.75、p.77 上方也合標為 Internal pudendal artery and vein。(A) 走在精索內的是睪丸靜脈（蔓狀靜脈叢）。(C) 股三角內的是股動、靜脈（p.72 右上 Femoral artery and vein，在骨盆外）。(D) 沿腰椎腹側走的是後腔靜脈。本題只考位置，不考回流去向。出處：Male p.72、p.75、p.77。",
   "units": [
-   "internal-pudendal-vein",
    "internal-pudendal-artery"
   ],
   "opts": [
@@ -166,9 +161,8 @@
   "showImage": true,
   "explain": "正解 C。圖最下方、綠色底線的標籤是 Artery of ductus deferens，引線往左上指到膀胱頸背側附近的一條動脈。(A) Caudal vesical 在它右上方、沒有底線。(B) Middle rectal 在它左側，引線往上指到直腸。(D) 下方的 Prostatic 在更左側、引線指向前列腺。本題只考圖上指認，不考起源（犬與大動物不同屬下學年脈管學內容）。出處：Male p.71。",
   "units": [
-   "artery-of-ductus-deferens",
-   "prostatic-artery",
-   "ductus-deferens"
+   "ductus-deferens",
+   "prostatic-artery"
   ],
   "opts": [
    "尾膀胱動脈（Caudal vesical）",
@@ -194,7 +188,7 @@
   "units": [
    "caudal-vesical-artery",
    "cranial-vesical-artery",
-   "artery-of-ductus-deferens"
+   "ductus-deferens"
   ],
   "opts": [
    "頭膀胱動脈（Cranial vesical）",
@@ -220,8 +214,7 @@
   "explain": "正解 D。深色框在圖左下角（原標籤為 Right dorsal artery of penis，綠線），引線往右上指到沿陰莖彎曲凹側（陰莖背面）一路往遠側走的長動脈；p.72、p.75 也可看到它沿陰莖體背面往龜頭走。(A) 球動脈（Artery of bulb）的引線指在坐骨弓處的陰莖球。(B) 陰莖動脈（Artery of penis）的引線指在分支前的主幹。(C) 尿道動脈（Urethral）的引線指在坐骨弓附近往尿道走的小分支。出處：Male p.71、p.72、p.75。",
   "units": [
    "dorsal-artery-of-penis",
-   "artery-of-penis",
-   "dorsal-artery-and-vein-of-penis"
+   "artery-of-penis"
   ],
   "opts": [
    "球動脈（Artery of bulb）",

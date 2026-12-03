@@ -138,7 +138,6 @@
     "ans": 0,
     "explain": "正解 A。講義 p.62 母犬子宮頸縱切圖：20 Vaginal portion of uterus「The end of uterus projects into vagina」，旁邊的 19 就是 Vaginal fornix；p.53 母馬寫子宮頸像「small volcano」一樣突入陰道；p.31 示意圖的黃色箭頭也指在子宮頸突出部與陰道壁之間；p.42 母牛照片綠圈圍住 Cervical os 周圍那一圈凹陷。所以穹窿是子宮頸突入陰道後，陰道壁圍著它形成的盲凹。沒有突入的就沒有穹窿：講義 p.29 母豬子宮頸與陰道平滑相接，標明「No fornix vagina」。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.194：母犬陰道最頭側的部分就是穹窿，沿著子宮頸的腹側緣往頭側延伸（母犬子宮頸管近乎垂直，外口朝腹側）。B 錯：p.31 的 Vulva-Vaginal Sphincter 位在陰道與前庭交界，離子宮頸很遠，和穹窿無關。C 錯：子宮頸環（Cervical rings）是子宮頸管內的皺襞，穹窿在子宮頸外面、陰道腔內。D 錯：直腸與生殖道之間的腹膜陷凹是直腸生殖陷凹（p.36），屬腹膜腔，不在陰道腔內。出處：Female p.29、p.31、p.42、p.53、p.62；Guide 8th ed. p.194。",
     "units": [
-      "cranial-vaginal-fornix",
       "fornix-of-vagina",
       "cervix-uteri"
     ]
@@ -230,7 +229,7 @@
     "ans": 3,
     "explain": "正解 D。講義 p.43 圖例：IUB = Internal Uterine Bifurcation（子宮內分叉）、EUB = External Uterine Bifurcation（子宮外分叉）。右圖中 IUB 的引線指到 CX 虛線範圍的頭端、標本中線上，也就是子宮腔裡左右兩個子宮角腔開始分開的地方；所以 IUB 幾乎就在子宮頸頭端，母牛真正的子宮體腔很短（Dyce：外觀上像子宮體的那一段，大部分是兩角尾段併在一起）。A 錯：子宮頸尾端、FV 處是子宮頸突入陰道的地方，在 CX 的另一端。B 錯：CX 範圍內是子宮頸管，管壁上是一道道子宮頸環（p.44 的 CR），子宮腔要過了子宮頸頭端才開始，分叉點不會在子宮頸管中段。C 錯：子宮角頭端接輸卵管的地方是子宮輸卵管連接處，離 IUB 最遠。出處：Female p.43；Dyce, Sack & Wensing《Textbook of Veterinary Anatomy》反芻類子宮一節。",
     "units": [
-      "internal-uterine-bifurcation",
+      "uterine-bifurcation",
       "external-uterine-bifurcation"
     ]
   },

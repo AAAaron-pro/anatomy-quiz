@@ -11,7 +11,6 @@
   "showImage": false,
   "explain": "正解 C。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.191：包皮有平滑的內層與有毛的外層，兩層在包皮口相接；在包皮腔最深處，也就是包皮穹窿，內層折返到龜頭上，成為龜頭的皮膚。勃起時穹窿就消失了，因為包皮外層緊貼在陰莖體上。講義 p.57 813A（弛緩狀態）的「包皮底部」與 p.76 上圖的 Fornix of prepuce，都畫在包皮腔最尾側、龜頭球旁邊，那是弛緩時才有的深凹。A 錯：龜頭球膨大是在陰莖伸出之後，穹窿這時已經不存在，不會加深去容納龜頭球。B 錯：Guide 明寫勃起時穹窿消失，不會留下一道固定的環狀溝。D 錯：包皮口是內、外兩層相接的開口，位置在包皮的頭側端；穹窿在最尾側，兩者是包皮的兩端，穹窿不會變成包皮口。比較：既有題 q_ai_cl_035 問的是公牛乙狀彎曲伸直時包皮腔內襯的變化，本題問的是公犬包皮最深處這個凹陷在勃起時的變化；q_ai_cl_071 問的是弛緩時包皮內襯在穹窿怎樣延續（折返到龜頭），本題詳解雖重述這點，但考點不同。出處：Male p.57（813A）、p.76；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.191。",
   "units": [
-   "fornix-of-prepuce",
    "prepuce",
    "glans-penis"
   ],
@@ -61,8 +60,7 @@
   "showImage": false,
   "explain": "正解 B。講義 p.75：陰莖背動、靜脈沿陰莖背面（圖中陰莖彎曲的內側）往遠側走；Circumflex branch of dorsal artery 的引線指在陰莖體中段，一條從背動脈分出、橫過陰莖海綿體側面往另一面走的細小紅色分支，位置在龜頭球的近側。p.76 圖 A：Circumflex branch 標在圖的最左端（近側），龜頭球還在它的遠側；那條小分支從背動脈往下彎、繞著陰莖體走。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.186 也寫，陰莖背動脈沿背面走到龜頭球高度才分支，送出到包皮與龜頭長部的分支（就是圖上的包皮支、淺支、深支），所以迴旋支是在這之前、陰莖體上的分支。A 錯：龜頭長部尖端只有背動脈深支的末段（p.75、p.76 上圖），圖上沒有在尿道外口繞成環的分支。C 錯：在龜頭球高度分出的是包皮支、淺支、深支；圖上也沒有畫出左右迴旋支吻合成的「龜頭動脈弓」。D 錯：背動脈本身是在坐骨弓高度由陰莖動脈分出的三支之一（Guide p.186），陰莖根部進入陰莖腳的是陰莖深動脈，不是背動脈的分支。本題只考圖上位置，屬下學年脈管學範圍。出處：Male p.75、p.76 圖 A；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、Fig. 4-48。",
   "units": [
-   "circumflex-branch-of-dorsal-artery",
-   "dorsal-artery-and-vein-of-penis",
+   "dorsal-artery-of-penis",
    "bulbus-glandis"
   ],
   "opts": [
@@ -87,8 +85,8 @@
   "target": "ventral-perineal-artery-and-vein",
   "explain": "正解 D。深色框在圖的左上角（原標籤 Ventral perineal artery and vein），兩條引線指到從上方主幹往圖的左方分出、再沿陰莖根部外緣外面往下走的一紅一藍兩條血管；它們始終畫在陰莖外面，沒有進入勃起組織。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.186：腹側會陰動脈往尾側走，分布到直腸、肛門以及會陰與陰囊的皮膚，不進入陰莖，所以圖上它是四個選項中唯一不往陰莖分布、只從陰莖根部外面經過的那一對。A 錯：內陰部動、靜脈（Internal pudendal artery and vein）的標籤在圖正上方，引線指到最上端、所有血管會合的那兩條主幹。B 錯：陰莖深靜脈與陰莖球靜脈共同幹（Common trunk）的引線指到主幹左側一段藍色靜脈，它是往下接到陰莖根的。C 錯：陰莖背動、靜脈（Dorsal artery and vein of penis）的引線指到沿陰莖彎曲內側（背面）一路往龜頭走的那一對粗血管。本題只考圖上指認，屬下學年脈管學範圍。出處：Male p.75；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、Fig. 4-48。",
   "units": [
-   "ventral-perineal-artery-and-vein",
-   "internal-pudendal-artery-and-vein"
+   "ventral-perineal-artery",
+   "internal-pudendal-artery"
   ],
   "opts": [
    "內陰部動、靜脈（Internal pudendal artery and vein）",
@@ -111,7 +109,7 @@
   "showImage": false,
   "explain": "正解 A。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.186：陰莖深動脈在陰莖球動脈附近分出，在坐骨弓高度、陰莖球的外側，由陰莖腳進入陰莖海綿體；p.193：每一條陰莖腳都由陰莖海綿體構成，由陰莖深動脈供應。伴行的陰莖深靜脈也從這裡離開。講義 p.75 的 Deep vein and artery of penis 兩條引線就指在陰莖根部、往兩側的陰莖腳去的血管。B 錯：陰莖球由同圖另一組 Vein and artery of bulbus penis 進出（Guide p.186、p.193：陰莖球由球動脈供應）。C 錯：龜頭球在陰莖遠端，由背動脈的分支供應（Guide p.186）。D 錯：沿陰莖體包住尿道的尿道海綿體，主要由球動脈往遠側延續供應（Guide p.186）。本題只考血管進出的位置，屬下學年脈管學範圍；陰莖深動脈在切斷面上的位置另見 q_ai_cl_091（p.77）。出處：Male p.75、p.77；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、p.193。",
   "units": [
-   "deep-vein-and-artery-of-penis",
+   "deep-artery-of-penis",
    "crus-of-penis",
    "corpus-cavernosum-penis"
   ],

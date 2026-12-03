@@ -11,7 +11,7 @@
   "showImage": true,
   "target": "penile-urethra",
   "explain": "答案：(B) 陰莖部尿道（Penile urethra）。Male p.28 這張模式圖由左到右是膀胱 → 骨盆部尿道 → 陰莖部尿道。深色框的引線水平向右，末端落在橘色肌肉團裡的那條白色管道上，位置已經越過綠色的尿道球腺（講義標 Cowper's Gland）。尿道在坐骨弓處繞出骨盆、轉向陰莖，從這裡開始外面改由尿道海綿體（起始膨大部就是陰莖球）與球海綿體肌包覆，這一段一路延伸到龜頭上的尿道外口，就是陰莖部尿道。其他選項：(A) 骨盆部尿道是膀胱頸到坐骨弓之間的一段，圖中位在前列腺下方、精阜與尿道球腺之間，外面包的是尿道肌（Male p.6 標號 4）；(C) 球海綿體肌是外面那整團橘色肌肉，它的引線從圖下方往上指進肌肉本身，不是指管道，功能是射精時協助排空尿道（Male p.6 標號 5）；(D) 尿道球腺是骨盆部尿道末端背側的綠色腺體，導管開口在骨盆部尿道，本身不是尿道。出處：Male p.6、p.28；Dyce, Sack & Wensing 雄性尿道段落。",
-  "units": ["penile-urethra", "pelvic-urethra", "bulbospongiosus-muscle"],
+  "units": ["penile-urethra", "urethra", "bulbospongiosus-muscle"],
   "opts": [
    "骨盆部尿道（Pelvic urethra）",
    "陰莖部尿道（Penile urethra）",
@@ -31,7 +31,7 @@
   "view": "accessory_overview",
   "showImage": false,
   "explain": "答案：(D)。骨盆部尿道從膀胱頸（尿道內口）開始，沿骨盆底往尾側走到坐骨弓為止。Male p.6 標號 4 寫明尿道肌（Urethral muscle / Urethralis）包圍骨盆部尿道，p.33 說它協助尿液與精液通過骨盆部尿道。Male p.28 模式圖可以看到輸精管壺腹與儲精囊在精阜（Colliculus seminalis）處開口，前列腺體部與散在部的導管開口在這一段，尿道球腺位在它的末端，所以副性腺分泌物都是在骨盆部尿道與精子混合（各物種具備哪幾種腺體不同，例如公犬只有前列腺與壺腹腺，Male p.65）。其他選項：(A) 由尿道海綿體包覆、交配時隨陰莖伸出包皮口的是陰莖部尿道；骨盆部尿道一直留在骨盆腔內（它的黏膜下雖有一層血管性的海綿層，但成形的尿道海綿體要到坐骨弓的陰莖球才開始）；(B) 從坐骨弓延伸到龜頭尿道外口、走在陰莖海綿體腹側溝內的也是陰莖部尿道；(C) 反芻類的尿道結石最常卡在公羊細長的尿道突（Male p.45）與牛、羊乙狀彎曲的遠端（MSD Veterinary Manual：Urolithiasis in Ruminants），不在骨盆部尿道；骨盆部尿道外圍是尿道肌與副性腺，也不是直接被骨壁箍住。附註：尿道肌屬哪一類肌肉，教科書（Dyce；Fletcher, Univ. of Minnesota 下泌尿道講義）寫橫紋肌，講義 p.33 則寫它由膀胱平滑肌延續而來，說法不同，所以本題不考肌肉類型。出處：Male p.6、p.28、p.33、p.45、p.65；Dyce, Sack & Wensing；MSD Veterinary Manual。",
-  "units": ["pelvic-urethra", "urethralis-muscle", "colliculus-seminalis"],
+  "units": ["urethra", "urethralis-muscle", "colliculus-seminalis"],
   "opts": [
    "外圍由尿道海綿體包覆，勃起、交配時隨陰莖一起伸出包皮口外",
    "起自坐骨弓，向遠側一路延伸到龜頭上的尿道外口，全程走在陰莖海綿體腹側的溝內",
@@ -194,7 +194,7 @@
   "view": "os_miller_p78",
   "showImage": false,
   "explain": "答案：(A)。Male p.78（Miller 圖 4-51）陰莖骨的橫切面呈倒 U 字形，開口朝腹側的凹槽就是尿道溝（Urethral groove），包著尿道海綿體的尿道嵌在溝裡。尿道一進入這段骨性凹槽，溝壁是骨頭，管腔無法像其他段一樣撐開，所以結石最常卡在陰莖骨基部（後端）正後方，造成急性尿道阻塞（Male p.57、p.78；美國獸醫外科學院 ACVS 尿道結石說明：結石常卡在陰莖骨後方的尿道）；坐骨弓處也有阻塞的病例報告，但最常見的仍是陰莖骨後端。其他選項：(B) 纖維軟骨是陰莖骨最遠端的延續（p.78 Fibrocartilage），不會擺動夾住結石；(C) 公犬前列腺雖然整圈包住骨盆部尿道起始段，但它的臨床問題是老年增生，主要壓迫直腸造成排便困難（Male p.73），不是結石最常卡住的部位；(D) 龜頭球只在勃起、交配鎖結時才大量充血膨大（Male p.58），平時不會壓扁尿道。出處：Male p.57、p.58、p.73、p.78；Dyce, Sack & Wensing；Miller's Anatomy of the Dog；ACVS（American College of Veterinary Surgeons）Urethral Stones。",
-  "units": ["urethral-groove-of-os-penis", "base-of-os-penis", "os-penis"],
+  "units": ["urethral-groove-of-os-penis", "os-penis"],
   "opts": [
    "陰莖骨基部（後端）：尿道從這裡開始被陰莖骨的溝壁圍住，管腔無法隨尿流撐開",
    "陰莖骨尖端的纖維軟骨段：纖維軟骨會隨尿流擺動，把結石夾住",

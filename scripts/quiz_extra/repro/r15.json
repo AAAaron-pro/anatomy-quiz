@@ -107,7 +107,7 @@
     "clozeAns": "Cumulus oophorus",
     "clozeAccept": ["Cumulus oophorus", "cumulus oophorus", "cumulus oophorous", "cumulus", "卵丘"],
     "explain": "答案：Cumulus oophorus（卵丘）。卵丘是葛氏濾泡內，一團把卵母細胞托住、突入濾泡腔的顆粒細胞；緊貼透明帶的最內層就是放射冠（Corona radiata，講義 p.10 右下 Ovulated oocyte 外圍那圈）。排卵時卵丘細胞跟著卵母細胞一起排出，成為卵丘－卵母細胞複合體；講義 p.17 把它畫在濾泡破口旁、漏斗部的繖（Fimbriae）下方，表示它正被漏斗部承接、經 Ostium 進入輸卵管。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.168：漏斗部邊緣成繖狀，排卵後負責把卵母細胞收進管內。易混淆：Cumulus 是卵母細胞外圍的整團顆粒細胞，Corona radiata 只是其中緊貼透明帶的那一層。出處：Female p.10、p.17；Guide 8th ed. p.168。",
-    "units": ["cumulus-oophorus-and-oocyte", "granulosa-cells"]
+    "units": ["oocyte", "granulosa-cells"]
   },
   {
     "id": "q_ai_cl_147",
@@ -166,7 +166,7 @@
     ],
     "ans": 2,
     "explain": "正解 C。深色框蓋住的是 Ampullary-Isthmic Junction（壺腹峽部連接處）的標籤；它的藍色箭頭指到輸卵管由粗大彎曲的壺腹部轉成細窄峽部的那一段。講義 p.17 由卵巢往子宮依序標出 Infundibulum → Ampulla → Ampullary-Isthmic Junction → Isthmus → Utero-Tubal Junction → Uterine Horn。它是兩段之間的過渡區，管徑、黏膜皺襞與肌層厚度在這裡逐漸改變，沒有明顯的外觀界線。A 錯：Isthmus 的標籤在圖上方，兩支藍色箭頭指到靠子宮端那段細窄、彎彎曲曲的管子。B 錯：Ampulla 的標籤在圖右側中段，箭頭指到較粗、大幅彎曲的那一段。D 錯：Utero-Tubal Junction 的標籤在圖左上，箭頭指到輸卵管接上子宮角（Uterine Horn）的地方。出處：Female p.17。",
-    "units": ["ampullary-isthmic-junction", "ampulla-of-uterine-tube", "isthmus-of-uterine-tube"]
+    "units": ["uterine-tube", "ampulla-of-uterine-tube", "isthmus-of-uterine-tube"]
   },
   {
     "id": "q_ai_cl_150",

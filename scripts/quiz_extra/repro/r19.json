@@ -58,7 +58,7 @@
     "showImage": false,
     "explain": "答案 Vulvar cleft（陰門裂）。講義 Female p.74 標號 11 Vulvar lip、12 Vulvar cleft；p.73 母犬發情前期照片則在 Vulva 標題下標為 Cleft。Evans 解剖指引 8th p.196 稱為 rima pudendi：陰門包括兩片陰唇與它們圍成的外泌尿生殖開口，兩唇在裂隙上、下端相連，形成背側與腹側聯合。陰門裂往內通到前庭。拉丁名 rima vulvae／rima pudendi 也算對（講義 Female p.73、p.74；Evans 8th p.196）。",
     "units": [
-      "cleft-of-vulva",
+      "vulva",
       "labium"
     ],
     "clozeAns": "Vulvar cleft",
@@ -112,7 +112,7 @@
     "scope": "next-year",
     "explain": "答案 D。圖上標號 3 的引線指到腎臟尾側、卵巢囊（標號 1）內側的一組紅、藍血管，它們從體中線的主動脈、後腔靜脈一帶往外側走到卵巢。講義 Female p.34 也寫這些韌帶（含卵巢懸韌帶與闊韌帶）是神經血管通往器官的通道。A 錯：在骨盆腔內沿陰道、子宮頸外側走的不是這組血管。B 錯：沿子宮角外側縱走的是標號 5 子宮動靜脈。C 錯：在腹股溝管內伴隨子宮圓韌帶的是圖例 c、h、i 那一帶，不是標號 3。血管屬下學年範圍，這裡只考圖上位置，不考起源（講義 Female p.34、p.74）。",
     "units": [
-      "ovarian-artery-and-vein",
+      "ovarian-artery",
       "ovarian-bursa"
     ],
     "opts": [
@@ -183,7 +183,7 @@
     "showImage": false,
     "explain": "答案 Descending（Descending uterine tube，輸卵管下行段）。Evans 解剖指引 8th p.168：母犬輸卵管在卵巢囊的外側壁內先往頭側走、再往尾側走到子宮角；p.169 Fig. 4-25A、B 外側觀把往尾側走、接到子宮角（tubouterine junction）的那段標為 Descending uterine tube，往頭側走的那段在內側觀標為 Ascending uterine tube。講義 p.37 的兩張圖正是這兩個角度（講義 Female p.37；Evans 8th p.168–169）。",
     "units": [
-      "descending-uterine-tube",
+      "uterine-tube",
       "ovarian-bursa"
     ],
     "clozeAns": "Descending uterine tube",
@@ -233,8 +233,7 @@
     "showImage": false,
     "explain": "答案 A。p.62 左側標號 13–18 是同一組，列在 Uterine tube 標題下（13 Ampulla、14 Infundibulum、15 Abdominal ostium and fimbriae、16 Isthmus、17 Uterine part、18 Uterine ostium and uterine papilla），所以標號 18 是輸卵管的子宮端開口（輸卵管子宮口）：引線指在輸卵管接上子宮角頭端之處（已看圖），標籤同時寫出此處的子宮乳頭（uterine papilla），即開口所在的小隆起。注意它和子宮頸外口不是同一個構造。Evans 解剖指引 8th p.169：輸卵管短而細，在 tubouterine junction 開口於寬得多的子宮角。B 錯：子宮頸尾端突入陰道、開口於陰道的是 p.62 中段子宮頸縱切小圖的標號 20、21（Ext. uterine ostium）。C 錯：子宮頸管頭端通子宮體的是標號 23 Internal uterine ostium。D 錯：輸卵管靠卵巢那端、帶繖的開口是標號 15 Abdominal ostium and fimbriae（講義 Female p.62；Evans 8th p.169）。",
     "units": [
-      "uterine-ostium-and-uterine-papilla",
-      "uterine-part-of-uterine-tube",
+      "uterine-tube",
       "uterine-horn"
     ],
     "opts": [
@@ -286,7 +285,7 @@
     "explain": "答案 B。Evans 解剖指引 8th p.168：輸卵管在卵巢囊外側壁內「先往頭側、再往尾側」走到子宮角。p.169 Fig. 4-25：漏斗部（腹腔口）在卵巢囊開口附近，接著是 Ascending uterine tube（往頭側），繞過卵巢頭端後成為 Descending uterine tube（往尾側），在 tubouterine junction 接到子宮角。講義 p.37 右圖內側觀標的是上行段，左圖外側觀標的是沿卵巢外側面彎曲往下的下行段。A 錯：少了往頭側的那一段。C 錯：方向顛倒，先往尾側再往頭側就到不了子宮角頭端。D 錯：講義 p.74 縱切小圖與 Evans 都顯示輸卵管走在卵巢囊壁（輸卵管繫膜）內（講義 Female p.37、p.74；Evans 8th p.168–169）。",
     "units": [
       "ovarian-bursa",
-      "descending-uterine-tube"
+      "uterine-tube"
     ],
     "opts": [
       "出發後直接沿卵巢內側往尾側走到子宮角，不繞過卵巢頭端",
