@@ -57,7 +57,7 @@ TEMPLATE = """<!doctype html>
       <a href="#home" data-p="home">總覽</a>
       <a href="#atlas" data-p="atlas">圖譜</a>
       <a href="#unit" data-p="unit">單元</a>
-      <a href="#map" data-p="map">關聯圖</a>
+      <a href="#sp" data-p="sp">跨物種</a>
       {quiz_link}
       <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
       <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
