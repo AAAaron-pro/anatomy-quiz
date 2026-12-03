@@ -194,6 +194,35 @@
   var lastSel;
   function selectedUnit() { return (R.page === 'atlas' || R.page === 'unit' || R.page === 'map') ? R.unit : R.page === 'review' ? RV.cur : null; }
   function notifySel() { var k = selectedUnit() || null; if (k === lastSel) return; lastSel = k; try { dispatchEvent(new CustomEvent('vr-select', { detail: { unit: k } })); } catch (e) {} }
+  // 刷題頁的筆記（使用者 2026-12-03：要能把這題的筆記加到想要的單元）：臨時筆記區用 VR.quizQ() 拿目前這題、預填相關單元
+  var QQ = null, lastQ;
+  function notifyQ() { var q = R.page === 'quiz' ? QQ : null, s = q ? q.id + (Q.answered[q.id] ? '+' : '') : null; if (s === lastQ) return; lastQ = s; try { dispatchEvent(new CustomEvent('vr-quizq', { detail: { id: q ? q.id : null } })); } catch (e) {} }
+  var NAMES; // 題目文字裡提到的構造：英文名（含括號裡的別名）整詞比對
+  function mentions(txt) {
+    if (!NAMES) { NAMES = []; Object.keys(U).forEach(function (k) { var u = U[k]; if (u.tier === 'ref' || u.generic) return; String(u.en || '').toLowerCase().split(/\s*[()\/]\s*/).forEach(function (n) { n = n.trim(); if (n.length >= 4) NAMES.push([n, k]); }); }); NAMES.sort(function (a, b) { return b[0].length - a[0].length; }); }
+    var t = ' ' + String(txt || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ', out = [], seen = {};
+    NAMES.forEach(function (x) { var n = ' ' + x[0].replace(/[^a-z0-9]+/g, ' ') + ' '; if (!seen[x[1]] && (t.indexOf(n) >= 0 || t.indexOf(n.slice(0, -1) + 's ') >= 0)) { seen[x[1]] = 1; out.push(x[1]); } });
+    return out;
+  }
+  function quizQ() {
+    var q = R.page === 'quiz' ? QQ : null; if (!q) return null;
+    var done = !!Q.answered[q.id], units = (q.units || []).filter(function (k) { return U[k]; });
+    // 作答前只從選項找（選項本來就看得到）；q.units 第一個常是正解，作答後才帶入，免得先洩題
+    var txt = [].concat(q.opts || [], (q.pairs || []).map(function (p) { return p.label; }), q.options || [], done ? [q.explain, q.clozeAns, (q.keyConcepts || []).join(' ')] : []).join(' . ');
+    var seenEn = {}; units.forEach(function (k) { seenEn[enName(U[k])] = 1; });
+    var ment = (done ? (q.rel || []).filter(function (k) { return U[k]; }) : []).concat(mentions(txt)).filter(function (k) { var e = enName(U[k]); if (units.indexOf(k) >= 0 || seenEn[e]) return false; seenEn[e] = 1; return true; }).slice(0, 8);
+    return { id: q.id, stem: q.q, sex: q.sex || '', answered: done, units: done ? units : [], mentions: ment };
+  }
+  function findUnits(t, n, sex) { // 名稱開頭符合的排前面；有給性別（這題是母畜題）時同性別的優先
+    t = String(t || '').trim().toLowerCase(); if (!t) return [];
+    var hits = [];
+    SEARCH.forEach(function (x, i) {
+      var at = x.s.indexOf(t); if (at < 0) return;
+      var en = enName(U[x.k]).toLowerCase(), r = en.indexOf(t) === 0 || at === 0 ? 0 : x.s.indexOf(' ' + t) >= 0 ? 1 : 2;
+      hits.push([r * 2 + (sex && U[x.k].sex && U[x.k].sex !== sex ? 1 : 0), i, x.k]);
+    });
+    return hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, n || 8).map(function (h) { return h[2]; });
+  }
   function addNote(k) {
     var NT = window.HubNotes, u = U[k], a = (u.apps || [])[0]; if (!NT || !u) return;
     NT.add({ mod: META.module, key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) });
@@ -726,12 +755,12 @@
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = shuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
-    var q = Q.list[Q.i], tp = testPanel('quiz');
+    var q = Q.list[Q.i], tp = testPanel('quiz'); QQ = null;
     var scopes = [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, HAS_PAST ? [['past', '考古題']] : [], [['weak', '只考弱點']], HAS_EXT ? [['ext', '延伸題']] : [], Q.filter.indexOf('xs:') === 0 ? [[Q.filter, '考古重點 ' + xsLabel(XS[Q.filter.slice(3)])]] : []);
     var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>測驗</h1>' + modeBar('quiz') + '<div class="wh-opts">' + (T.mode === 'paper' || testRunning() ? '' : optSel('qScope', '範圍', scopes.map(function (x) { return [x[0], x[1] + '（' + quizPool(x[0]).length + '）']; }), Q.filter)) + '</div>' + (tp == null ? '<div class="wh-count"><span class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div></div>' : '') + '</div>';
-    if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
-    if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; return; }
-    var a = Q.answered[q.id];
+    if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); notifyQ(); return; }
+    if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; notifyQ(); return; }
+    var a = Q.answered[q.id]; QQ = q;
     var img = q.fig && q.view && VIEW[q.fig + '|' + q.view] && q.showImage !== false;
     var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + ((q.pts || []).length ? '<span class="tag past">考古重點</span>' : '') + '<span>' + { mc: 'Multiple choice', cloze: 'Fill in', sa: 'Short answer', matching: 'Matching', essay: 'Essay' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">More than one answer</span>' : '') + '</div>';
     var body = '<div class="qgrid' + (img ? '' : ' noimg') + '"><div style="display:grid;gap:14px">' + meta + '<p class="qstem">' + esc(q.q) + '</p>' + quizInput(q, a) + (a ? quizFeedback(q, a) : '') + '</div>' +
@@ -742,6 +771,7 @@
       drawMarks($('#qov'), v, q.target || null, { coverAll: true, blind: true, noQ: true, noSpot: true, id: 'q' }); // 看圖指認題標出被問的標籤
       if (a) { $('#qov').textContent = ''; if (q.target) drawMarks($('#qov'), v, q.target, { noQ: true, noSpot: true, id: 'q' }); }
     }
+    notifyQ();
   }
   function quizInput(q, a) {
     if (q.type === 'mc') {
@@ -774,7 +804,7 @@
       if (q.rubric) out += '<div class="explain"><p><b>Rubric</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
     }
     out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).concat(q.rel || []).length ? '<div class="chiprow">' + (q.units || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; }).concat((q.rel || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel opt" href="#unit/' + k + '" title="其他選項的構造"><em>選項</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; })).join('') + '</div>' : '') + '</div>';
-    return out + xsBox(q);
+    return out + xsBox(q) + (window.HubNotes && META.module ? '<div class="qnote-row"><button type="button" class="btn ghost" data-qnote="1" title="寫下這題的筆記，選要加到哪些單元的筆記卡">✎ 這題寫筆記・加到單元</button></div>' : '');
   }
   // ---------- 考古重點整理（使用者 2026-12-02：每一題都要能指向考古重點整理；資料由 scripts/exam_style.py 寫入 META.examSummary 與 q.pts） ----------
   var XS = {}; ((META.examSummary || {}).items || []).forEach(function (it) { XS[it.id] = it; });
@@ -1331,11 +1361,12 @@
     if (R.page !== 'review') RV.only = null;
     else if (pendingDrill) { RV.only = pendingDrill; RV.cur = pendingDrill; RV.flipped = false; pendingDrill = null; }
     $('#railBtn').hidden = ['atlas', 'unit', 'map'].indexOf(R.page) < 0;
+    QQ = null;
     renderNav();
     ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, map: renderMap, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot, peek: renderPeek })[R.page]();
     if (R.page !== 'atlas') $('#work').scrollTop = 0;
     syncInert();
-    notifySel();
+    notifySel(); notifyQ();
   }
 
   // ---------- events ----------
@@ -1604,7 +1635,7 @@
   }
 
   // ---------- boot ----------
-  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { var u = U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, tierLabels: function () { var o = {}; Object.keys(TIER).forEach(function (t) { o[t] = TIER[t].label; }); return o; }, migrateV1: migrateV1, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS };
+  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { var u = U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, tierLabels: function () { var o = {}; Object.keys(TIER).forEach(function (t) { o[t] = TIER[t].label; }); return o; }, migrateV1: migrateV1, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, quizQ: quizQ, findUnits: findUnits };
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
   (function () { // 手機底部分頁列（CSS 只在 ≤640px 顯示）
     var ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
