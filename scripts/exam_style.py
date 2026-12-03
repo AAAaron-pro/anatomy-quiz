@@ -59,6 +59,49 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
     return n
 
 
+def _nm(s: str) -> str:
+    s = s.lower().replace("’", "'").replace("–", "-")
+    s = re.sub(r"\(.*?\)", "", s)
+    s = re.sub(r"^the\s+", "", s.strip())
+    s = re.sub(r"[^a-z0-9' -]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def link_rel(d: dict) -> int:
+    """選項／填空答案若是單元名稱、又不在 q.units，就放進 q.rel：詳解顯示「選項」連結、可給筆記用；
+    q.units 不動（答對答錯只記在 q.units，不讓干擾選項被記成弱點）。"""
+    ix: dict = {}
+    for k, u in d["units"].items():
+        names = [u["en"], k.replace("-", " ")]
+        m = re.search(r"\(([^)]+)\)", u["en"])
+        if m:
+            names += re.split(r"[,/;]", m.group(1))
+        for nm in names:
+            n = _nm(nm)
+            if not n:
+                continue
+            for f in {n, n[:-1] if n.endswith("s") and len(n) > 4 else n + "s"}:
+                ix.setdefault(f, k)
+
+    def hit(t):
+        return ix.get(_nm(str(t).replace(" a.", " artery").replace(" m.", " muscle").replace(" v.", " vein")))
+
+    n = 0
+    for q in d["quiz"]:
+        units, rel = q.get("units") or [], []
+        cand = q["opts"] if q["type"] == "mc" else [q.get("clozeAns") or ""] if q["type"] == "cloze" else []
+        for o in cand:
+            k = hit(o)
+            if k and k not in units and k not in rel:
+                rel.append(k)
+        n += bool(rel)
+        if rel:
+            q["rel"] = rel
+        else:
+            q.pop("rel", None)
+    return n
+
+
 def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     """回傳統計 {short, stale, add, units, exam, pts}；資料不合規就 AssertionError。"""
     full = (json.loads(SRC.read_text(encoding="utf-8")) if SRC.exists() else {}) if conf is None else conf
@@ -70,7 +113,11 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     for k, op in (m.get("units") or {}).items():
         assert k in U, f"[{uid}] exam_style：單元 {k} 不存在"
         U[k].update(op.get("set") or {})
-        c = U[k].setdefault("content", {})
+        if not (op.get("content") or op.get("examAdd")):
+            st["units"] += 1
+            continue  # 只改名稱等欄位（有些單元沒有 content）
+        c = U[k].get("content") or {}
+        U[k]["content"] = c
         c.update(op.get("content") or {})
         for tag, zh, en in op.get("examAdd") or []:
             if not any(x[1] == zh for x in c.get("exam", [])):
@@ -125,6 +172,7 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
             d["quiz"].append(nq)
         st["add"] += 1
     st["pts"] = apply_points(uid, d, full)
+    st["rel"] = link_rel(d)
     if st["stale"]:
         print(f"[{uid}] 題目短版有 {len(st['stale'])} 題原題已改，沒套（請更新 scripts/exam_style.json）：", st["stale"][:8])
     return st

@@ -6727,6 +6727,61 @@
       "Sow/bitch vestibular mucosal inflammation: small openings easily blocked, leading to purulent discharge accumulation"
      ]
     }
+   },
+   "testis-of-bull": {
+    "set": {
+     "en": "testis of bull"
+    }
+   },
+   "testis-of-ram": {
+    "set": {
+     "en": "testis of ram"
+    }
+   },
+   "hindlimb": {
+    "set": {
+     "en": "hindlimb"
+    }
+   },
+   "internal-iliac-artery": {
+    "set": {
+     "en": "internal iliac artery"
+    }
+   },
+   "external-iliac-artery": {
+    "set": {
+     "en": "external iliac artery"
+    }
+   },
+   "dorsal-artery-of-penis": {
+    "set": {
+     "en": "dorsal artery of penis"
+    }
+   },
+   "dorsal-artery-and-vein-of-penis": {
+    "set": {
+     "en": "dorsal artery and vein of penis"
+    }
+   },
+   "ovary": {
+    "set": {
+     "en": "ovary"
+    }
+   },
+   "uterine-horn": {
+    "set": {
+     "en": "uterine horn"
+    }
+   },
+   "kidney-caudal-pole": {
+    "set": {
+     "en": "caudal pole of kidney"
+    }
+   },
+   "adrenal-gland": {
+    "set": {
+     "en": "adrenal gland"
+    }
    }
   },
   "drop": [
@@ -11876,6 +11931,18 @@
      "Subclavian artery"
     ],
     "q": "Artery to esophagus, trachea and bronchi?"
+   }
+  },
+  "units": {
+   "atrium": {
+    "set": {
+     "en": "atrium"
+    }
+   },
+   "ventricle": {
+    "set": {
+     "en": "ventricle"
+    }
    }
   }
  },
