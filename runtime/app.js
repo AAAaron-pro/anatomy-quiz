@@ -345,11 +345,25 @@
     });
     return (html || '<p class="muted" style="padding:8px">這張圖沒有可辨識的構造標籤。</p>') + '<div class="muted" style="font-size:12px;border-top:1px solid var(--line);margin-top:10px;padding:10px 8px;display:grid;gap:4px">' + ['key', 'note', 'base', 'ref'].map(function (t) { return '<span><span class="sw t-' + t + '"></span> ' + TIER[t].label + '：' + TIER[t].hint + '</span>'; }).join('') + '</div>';
   }
+  // 側欄整個重繪會把清單捲回頂端：同一份清單（同分頁、同張圖）就還原原本位置，選中的列已看得到就不動；
+  // 換清單才把選中的列置中。只捲 .rail-body，不用 scrollIntoView（它會連整頁／抽屜一起捲）
+  var railKey = null;
   function renderRail(extraTabLabel, extraHtml) {
-    var rail = $('#rail');
+    var rail = $('#rail'), oldBody = $('.rail-body', rail), keepY = oldBody ? oldBody.scrollTop : 0;
+    var key = railTab === 'figs' ? 'figs' : extraTabLabel + (extraTabLabel === RAIL_ON ? '|' + R.fig + '|' + R.view : '');
+    var same = key === railKey && !rail.hidden && !!oldBody; railKey = key;
     rail.innerHTML = '<div class="rail-tabs" role="tablist"><button role="tab" data-rt="figs" aria-selected="' + (railTab === 'figs') + '">圖版目錄</button><button role="tab" data-rt="units" aria-selected="' + (railTab === 'units') + '">' + extraTabLabel + '</button></div><div class="rail-body">' + (railTab === 'figs' ? railFigs() : extraHtml) + '</div>';
-    var cur = $('.row[aria-current="true"]', rail);
-    if (cur) cur.scrollIntoView({ block: 'nearest' });
+    var body = $('.rail-body', rail), cur = $('.row[aria-current="true"]', body);
+    if (same) body.scrollTop = keepY;
+    if (!cur) return;
+    // 呼叫端接著才切版面（#main 欄位、#rail.hidden），等這一輪排版完再量
+    requestAnimationFrame(function () {
+      if (!cur.isConnected || !body.clientHeight) return;
+      var br = body.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+      if (!same) body.scrollTop += cr.top - br.top - (body.clientHeight - cr.height) / 2;
+      else if (cr.top < br.top) body.scrollTop += cr.top - br.top - 8;
+      else if (cr.bottom > br.bottom) body.scrollTop += cr.bottom - br.bottom + 8;
+    });
   }
 
   // ---------- atlas ----------
