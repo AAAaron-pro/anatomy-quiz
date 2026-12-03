@@ -12941,12 +12941,8 @@
   ],
   "q_ai_cl_012": [],
   "q_ai_cl_014": [],
-  "q_ai_cl_025": [
-   "mc18"
-  ],
-  "q_ai_cl_028": [
-   "mc18"
-  ],
+  "q_ai_cl_025": [],
+  "q_ai_cl_028": [],
   "q7": [
    "mc24"
   ],
@@ -13037,9 +13033,7 @@
   "q_gen_4": [
    "m4"
   ],
-  "q_gen_5": [
-   "mc35"
-  ],
+  "q_gen_5": [],
   "q_ai_cl_150": [],
   "q_ai_cl_191": [],
   "q_ai_cl_192": [],
@@ -13236,9 +13230,7 @@
   "q_xp_epid_mature": [
    "mc25"
   ],
-  "q_xp_epid_conc": [
-   "mc25"
-  ],
+  "q_xp_epid_conc": [],
   "q_xp_seasonal": [
    "mc24"
   ],
@@ -13428,9 +13420,7 @@
   ],
   "q_x3_pgf_route": [],
   "q_x3_pgf_inj": [],
-  "q_x3_pgf_src": [
-   "mc32"
-  ],
+  "q_x3_pgf_src": [],
   "q_x3_cl_alb": [],
   "q_x3_ov_goat": [
    "mc33"
@@ -13609,9 +13599,7 @@
   "av_x3_rect_def": [
    "mc6"
   ],
-  "av_x3_gas_sac": [
-   "mc7"
-  ],
+  "av_x3_gas_sac": [],
   "av_x3_parab": [],
   "av_x3_marek_cmp": [
    "mc8"
