@@ -1,0 +1,698 @@
+{
+ "_說明": "sp_audit.py 候選中人工判讀後維持原符號的（文字講的是別的構造、或只是正常的物種形態差異）。文字改過就要重新判讀。",
+ "ok": [
+  {
+   "u": "bone",
+   "k": "incisive-bone",
+   "i": 2,
+   "g": "s",
+   "t": "無上頜切齒，由齒墊取代，骨體較薄"
+  },
+  {
+   "u": "bone",
+   "k": "zygomatic-bone",
+   "i": 1,
+   "g": "y",
+   "t": "額突較長，眶環仍不完整"
+  },
+  {
+   "u": "bone",
+   "k": "zygomatic-bone",
+   "i": 4,
+   "g": "y",
+   "t": "眶環不完整"
+  },
+  {
+   "u": "bone",
+   "k": "basisphenoid",
+   "i": 2,
+   "g": "s",
+   "t": "無翼管，圓孔與眶裂合併為眶圓孔"
+  },
+  {
+   "u": "bone",
+   "k": "basisphenoid",
+   "i": 4,
+   "g": "s",
+   "t": "無翼管，圓孔與眶裂合併為眶圓孔"
+  },
+  {
+   "u": "bone",
+   "k": "pterygoid-bone",
+   "i": 5,
+   "g": "s",
+   "t": "無獨立翼骨，對應蝶骨翼突內側板"
+  },
+  {
+   "u": "bone",
+   "k": "zygomatic-process-frontal",
+   "i": 1,
+   "g": "y",
+   "t": "較長，仍不完整"
+  },
+  {
+   "u": "bone",
+   "k": "palatine-process-incisive",
+   "i": 2,
+   "g": "s",
+   "t": "牛：無上門齒，切齒骨前端為齒墊支撐"
+  },
+  {
+   "u": "bone",
+   "k": "frontal-foramen",
+   "i": 2,
+   "g": "s",
+   "t": "牛：無同名孔，額骨有明顯眶上孔與眶上溝，走眶上神經"
+  },
+  {
+   "u": "bone",
+   "k": "frontal-foramen",
+   "i": 3,
+   "g": "s",
+   "t": "馬：無同名孔，額骨顴突基部有眶上孔，走眶上神經"
+  },
+  {
+   "u": "bone",
+   "k": "frontal-foramen",
+   "i": 4,
+   "g": "s",
+   "t": "豬：無同名孔，額骨有眶上孔，向吻側接眶上溝"
+  },
+  {
+   "u": "bone",
+   "k": "spinous-foramen",
+   "i": 3,
+   "g": "s",
+   "t": "馬：無獨立棘孔，相應血管經破裂孔的棘切跡"
+  },
+  {
+   "u": "bone",
+   "k": "round-foramen",
+   "i": 1,
+   "g": "s",
+   "t": "貓：無翼管，圓孔直接開向眶裂後方"
+  },
+  {
+   "u": "bone",
+   "k": "muscular-process-temporal",
+   "i": 5,
+   "g": "s",
+   "t": "人：無同名突起，腭帆肌起於咽鼓管軟骨與附近顱底"
+  },
+  {
+   "u": "bone",
+   "k": "tympano-occipital-fissure",
+   "i": 2,
+   "g": "s",
+   "t": "牛：無同名裂，相應開口稱頸靜脈孔，IX–XI 由此出顱"
+  },
+  {
+   "u": "bone",
+   "k": "tympano-occipital-fissure",
+   "i": 3,
+   "g": "s",
+   "t": "馬：無同名裂，相應開口為破裂孔後部（頸靜脈孔），IX–XI 由此出顱"
+  },
+  {
+   "u": "bone",
+   "k": "tympano-occipital-fissure",
+   "i": 4,
+   "g": "s",
+   "t": "豬：無同名裂，相應開口稱頸靜脈孔，IX–XI 由此出顱"
+  },
+  {
+   "u": "bone",
+   "k": "tympano-occipital-fissure",
+   "i": 5,
+   "g": "s",
+   "t": "人：無此裂，IX–XI 直接經頸靜脈孔出顱"
+  },
+  {
+   "u": "bone",
+   "k": "trigeminal-canal",
+   "i": 5,
+   "g": "s",
+   "t": "人：無骨管，神經節位岩部尖的三叉神經壓跡"
+  },
+  {
+   "u": "bone",
+   "k": "jugular-foramen",
+   "i": 3,
+   "g": "s",
+   "t": "馬：無獨立頸靜脈孔，併入破裂孔後部"
+  },
+  {
+   "u": "bone",
+   "k": "transverse-canal",
+   "i": 5,
+   "g": "s",
+   "t": "人：無骨管，竇匯位枕內隆凸"
+  },
+  {
+   "u": "bone",
+   "k": "maxillary-nerve",
+   "i": 1,
+   "g": "s",
+   "t": "貓：無翼管，上頜神經由圓孔直接出顱"
+  },
+  {
+   "u": "bone",
+   "k": "mandibular-nerve",
+   "i": 3,
+   "g": "s",
+   "t": "馬：無卵圓孔，經破裂孔（卵圓切跡）出顱"
+  },
+  {
+   "u": "bone",
+   "k": "masseteric-fossa",
+   "i": 5,
+   "g": "s",
+   "t": "人：無深窩，以咬肌粗隆附著"
+  },
+  {
+   "u": "bone",
+   "k": "nucleus-pulposus",
+   "i": 0,
+   "g": "y",
+   "t": "犬：脊索殘留，軟骨發育不全犬早期退化。"
+  },
+  {
+   "u": "bone",
+   "k": "anconeal-process",
+   "i": 5,
+   "g": "s",
+   "t": "人：無明顯肘突，鷹嘴尖相當於此位置"
+  },
+  {
+   "u": "bone",
+   "k": "metacarpal-bones",
+   "i": 0,
+   "g": "y",
+   "t": "犬：五根，第一退化"
+  },
+  {
+   "u": "repro",
+   "k": "scrotal-septum",
+   "i": 2,
+   "g": "y",
+   "t": "中隔明確，陰囊縫不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "body-of-epididymis",
+   "i": 2,
+   "g": "y",
+   "t": "豬：副睪體相對短寬，與頭尾界限不明顯。"
+  },
+  {
+   "u": "repro",
+   "k": "seminiferous-tubule",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：管腔大、上皮高，季節性不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "gubernaculum",
+   "i": 0,
+   "g": "y",
+   "t": "出生前完成下降，引帶明顯增厚後退化"
+  },
+  {
+   "u": "repro",
+   "k": "gubernaculum",
+   "i": 1,
+   "g": "y",
+   "t": "出生前完成下降，引帶明顯增厚後退化"
+  },
+  {
+   "u": "repro",
+   "k": "gubernaculum",
+   "i": 2,
+   "g": "y",
+   "t": "出生前完成下降，引帶明顯增厚後退化"
+  },
+  {
+   "u": "repro",
+   "k": "gubernaculum",
+   "i": 3,
+   "g": "y",
+   "t": "出生後約 1 週完成下降，引帶退化較晚"
+  },
+  {
+   "u": "repro",
+   "k": "gubernaculum",
+   "i": 4,
+   "g": "y",
+   "t": "出生後約 2 個月完成下降，引帶退化較晚"
+  },
+  {
+   "u": "repro",
+   "k": "gubernaculum",
+   "i": 5,
+   "g": "y",
+   "t": "出生後約 1–2 個月完成下降，引帶退化較晚"
+  },
+  {
+   "u": "repro",
+   "k": "pelvic-urethra",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：前列腺體部小、散在部發達，精阜不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "pelvic-urethra",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：前列腺僅有體部、無散在部，精阜不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "pelvic-urethra",
+   "i": 5,
+   "g": "y",
+   "t": "公貓：前列腺體部小、位於尿道背側，尿道黏膜下另有少量散在腺組織，精阜不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "bulb-of-penis",
+   "i": 5,
+   "g": "y",
+   "t": "公貓：陰莖球存在，龜頭球退化，陰莖骨極微小，整體結構較簡單"
+  },
+  {
+   "u": "repro",
+   "k": "body-of-penis",
+   "i": 5,
+   "g": "y",
+   "t": "具退化陰莖骨，海綿體發達，龜頭具角質棘刺"
+  },
+  {
+   "u": "repro",
+   "k": "corpus-spongiosum-penis",
+   "i": 5,
+   "g": "y",
+   "t": "腹側單一條索，遠端擴大為龜頭，內含退化陰莖骨"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-tube",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：輸卵管相對短，壺腹部與峽部分界不明顯，UTJ 較寬鬆。"
+  },
+  {
+   "u": "repro",
+   "k": "cervix-uteri",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：子宮頸短厚、斜向開口於極長前陰道，環狀褶不明顯，黏膜具縱皺襞，頸外口非中央。"
+  },
+  {
+   "u": "repro",
+   "k": "cervix-uteri",
+   "i": 5,
+   "g": "y",
+   "t": "母貓：子宮頸極短、環狀褶極不明顯，頸管寬短，與子宮體界限不顯著，屬誘導排卵物種。"
+  },
+  {
+   "u": "repro",
+   "k": "labium",
+   "i": 3,
+   "g": "y",
+   "t": "薄而富彈性、無毛，發情時充血較不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "granulosa-cells",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：濾泡大（排卵前約 35–45 mm），因卵巢倒置僅能於排卵窩排卵"
+  },
+  {
+   "u": "repro",
+   "k": "degenerating-corpus-luteum-corpus-albicans",
+   "i": 3,
+   "g": "y",
+   "t": "有：母馬黃體退化亦形成白體，惟埋於卵巢內部、不突出表面"
+  },
+  {
+   "u": "repro",
+   "k": "developing-corpus-luteum",
+   "i": 1,
+   "g": "y",
+   "t": "體積較小，排卵冠不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "vestibule",
+   "i": 1,
+   "g": "y",
+   "t": "母羊：尿道外口腹側有尿道下憩室（講義 p.38）；前庭腺以小前庭腺為主，大前庭腺不恆定（p.33）"
+  },
+  {
+   "u": "repro",
+   "k": "vestibule",
+   "i": 5,
+   "g": "y",
+   "t": "母貓：前庭短小，尿道外口極接近陰門裂縫，發情期黏膜變化不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "cranial-vagina",
+   "i": 2,
+   "g": "y",
+   "t": "母豬：前段短寬，皺襞不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "cranial-vagina",
+   "i": 5,
+   "g": "y",
+   "t": "母貓：前段短，皺襞不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "orifice-of-minor-vestibular-gland",
+   "i": 1,
+   "g": "y",
+   "t": "母羊有小前庭腺（講義 p.33）；大前庭腺不恆定"
+  },
+  {
+   "u": "repro",
+   "k": "cleft-of-vulva",
+   "i": 5,
+   "g": "y",
+   "t": "裂隙較小，發情水腫不明顯"
+  },
+  {
+   "u": "repro",
+   "k": "female-urethra",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：沒有尿道下憩室（Female p.38）"
+  },
+  {
+   "u": "avian",
+   "k": "esophagus",
+   "i": 1,
+   "g": "s",
+   "t": "沒有真正嗉囊，只有食道紡錘狀膨大"
+  },
+  {
+   "u": "avian",
+   "k": "spur",
+   "i": 0,
+   "g": "y",
+   "t": "公雞明顯發達，母雞退化或無"
+  },
+  {
+   "u": "avian",
+   "k": "trachea",
+   "i": 5,
+   "g": "y",
+   "t": "哺乳類具喉（larynx）為發聲器官，氣管軟骨環為C型不完整環，無鳴管"
+  },
+  {
+   "u": "avian",
+   "k": "ileum",
+   "i": 2,
+   "g": "y",
+   "t": "迴腸明顯，盲腸退化為淋巴組織豐富的囊狀構造"
+  },
+  {
+   "u": "avian",
+   "k": "ileum",
+   "i": 3,
+   "g": "y",
+   "t": "迴腸明顯，盲腸退化或缺失"
+  },
+  {
+   "u": "avian",
+   "k": "lymphoid-tissue",
+   "i": 2,
+   "g": "y",
+   "t": "鴿盲腸退化為微小突起，但黏膜仍含大量淋巴組織"
+  },
+  {
+   "u": "avian",
+   "k": "lymphoid-tissue",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽盲腸較小，淋巴組織以彌漫分布為主結節不明顯"
+  },
+  {
+   "u": "avian",
+   "k": "pleuroperitoneal-cavity",
+   "i": 0,
+   "g": "y",
+   "t": "無橫膈，胸腔與腹腔相連"
+  },
+  {
+   "u": "avian",
+   "k": "pleuroperitoneal-cavity",
+   "i": 1,
+   "g": "y",
+   "t": "無橫膈，胸腔與腹腔相連"
+  },
+  {
+   "u": "avian",
+   "k": "pleuroperitoneal-cavity",
+   "i": 2,
+   "g": "y",
+   "t": "無橫膈，胸腔與腹腔相連"
+  },
+  {
+   "u": "avian",
+   "k": "pleuroperitoneal-cavity",
+   "i": 3,
+   "g": "y",
+   "t": "無橫膈，胸腔與腹腔相連"
+  },
+  {
+   "u": "avian",
+   "k": "pleuroperitoneal-cavity",
+   "i": 4,
+   "g": "y",
+   "t": "無橫膈，胸腔與腹腔相連"
+  },
+  {
+   "u": "avian",
+   "k": "ovary",
+   "i": 0,
+   "g": "y",
+   "t": "左側功能性發育，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "ovary",
+   "i": 1,
+   "g": "y",
+   "t": "左側功能性發育，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "ovary",
+   "i": 2,
+   "g": "y",
+   "t": "左側功能性發育，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "ovary",
+   "i": 3,
+   "g": "y",
+   "t": "左側功能性發育，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "mature-ovum",
+   "i": 0,
+   "g": "y",
+   "t": "單側左卵巢產生成熟卵，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "mature-ovum",
+   "i": 1,
+   "g": "y",
+   "t": "單側左卵巢產生成熟卵，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "mature-ovum",
+   "i": 2,
+   "g": "y",
+   "t": "單側左卵巢產生成熟卵，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "mature-ovum",
+   "i": 3,
+   "g": "y",
+   "t": "單側左卵巢產生成熟卵，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "uterus",
+   "i": 0,
+   "g": "y",
+   "t": "單側左子宮部發達，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "uterus",
+   "i": 1,
+   "g": "y",
+   "t": "單側左子宮部發達，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "uterus",
+   "i": 2,
+   "g": "y",
+   "t": "單側左子宮部發達，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "uterus",
+   "i": 3,
+   "g": "y",
+   "t": "單側左子宮部發達，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "oviduct",
+   "i": 0,
+   "g": "y",
+   "t": "左側輸卵管完整發育，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "oviduct",
+   "i": 1,
+   "g": "y",
+   "t": "左側輸卵管完整發育，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "oviduct",
+   "i": 2,
+   "g": "y",
+   "t": "左側輸卵管完整發育，右側退化"
+  },
+  {
+   "u": "avian",
+   "k": "oviduct",
+   "i": 3,
+   "g": "y",
+   "t": "左側輸卵管完整發育，右側退化"
+  },
+  {
+   "u": "neuro",
+   "k": "lateral-aperture",
+   "i": 0,
+   "g": "y",
+   "t": "有；家畜的正中孔不明顯或缺"
+  },
+  {
+   "u": "neuro",
+   "k": "maxillary-nerve",
+   "i": 1,
+   "g": "s",
+   "t": "無翼管，由圓孔直接進翼腭窩"
+  },
+  {
+   "u": "neuro",
+   "k": "maxillary-nerve",
+   "i": 2,
+   "g": "s",
+   "t": "無翼管，經眶圓孔出顱"
+  },
+  {
+   "u": "neuro",
+   "k": "maxillary-nerve",
+   "i": 4,
+   "g": "s",
+   "t": "無翼管，經眶圓孔出顱"
+  },
+  {
+   "u": "neuro",
+   "k": "maxillary-nerve",
+   "i": 5,
+   "g": "s",
+   "t": "無翼管，經圓孔直接進翼腭窩"
+  },
+  {
+   "u": "neuro",
+   "k": "mandibular-nerve",
+   "i": 3,
+   "g": "s",
+   "t": "無獨立卵圓孔，經破裂孔的卵圓切跡出顱"
+  },
+  {
+   "u": "neuro",
+   "k": "tympano-occipital-fissure",
+   "i": 2,
+   "g": "s",
+   "t": "無同名裂，相應開口稱頸靜脈孔"
+  },
+  {
+   "u": "neuro",
+   "k": "tympano-occipital-fissure",
+   "i": 3,
+   "g": "s",
+   "t": "無同名裂，相應開口為破裂孔後部"
+  },
+  {
+   "u": "neuro",
+   "k": "tympano-occipital-fissure",
+   "i": 4,
+   "g": "s",
+   "t": "無同名裂，相應開口稱頸靜脈孔"
+  },
+  {
+   "u": "neuro",
+   "k": "tympano-occipital-fissure",
+   "i": 5,
+   "g": "s",
+   "t": "無此裂，IX–XI 經頸靜脈孔出顱"
+  },
+  {
+   "u": "neuro",
+   "k": "lacrimal-gland",
+   "i": 5,
+   "g": "s",
+   "t": "無第三眼瞼腺"
+  },
+  {
+   "u": "neuro",
+   "k": "retina",
+   "i": 0,
+   "g": "s",
+   "t": "無典型中央小凹，有錐細胞密集區（area centralis）與視覺帶"
+  },
+  {
+   "u": "neuro",
+   "k": "retina",
+   "i": 2,
+   "g": "s",
+   "t": "無中央小凹，有水平視覺帶"
+  },
+  {
+   "u": "neuro",
+   "k": "retina",
+   "i": 3,
+   "g": "s",
+   "t": "無中央小凹，有明顯的水平視覺帶"
+  },
+  {
+   "u": "neuro",
+   "k": "retina",
+   "i": 4,
+   "g": "s",
+   "t": "無中央小凹，有中央區與視覺帶"
+  }
+ ]
+}
