@@ -1,5 +1,5 @@
 {
- "_說明": "sp_audit.py 候選中人工判讀後維持原符號的（文字講的是別的構造、或只是正常的物種形態差異）。文字改過就要重新判讀。",
+ "_說明": "sp_audit.py 候選中人工判讀後維持原符號的。2026-12-03 第二輪依嚴格規則全部重看過：留下的是文字講的是別的構造（例：骨盆部尿道格裡講前列腺、禽類胸腹腔「無橫膈」）、只是正常物種形態描述（例：骨骼的小孔、小結節本來就小），或整體完整、只差一個細節。文字或符號改過就會再跳出來。",
  "ok": [
   {
    "u": "bone",
@@ -42,13 +42,6 @@
    "i": 5,
    "g": "s",
    "t": "無獨立翼骨，對應蝶骨翼突內側板"
-  },
-  {
-   "u": "bone",
-   "k": "zygomatic-process-frontal",
-   "i": 1,
-   "g": "y",
-   "t": "較長，仍不完整"
   },
   {
    "u": "bone",
@@ -184,25 +177,11 @@
    "t": "人：無明顯肘突，鷹嘴尖相當於此位置"
   },
   {
-   "u": "bone",
-   "k": "metacarpal-bones",
-   "i": 0,
-   "g": "y",
-   "t": "犬：五根，第一退化"
-  },
-  {
    "u": "repro",
    "k": "scrotal-septum",
    "i": 2,
    "g": "y",
    "t": "中隔明確，陰囊縫不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "body-of-epididymis",
-   "i": 2,
-   "g": "y",
-   "t": "豬：副睪體相對短寬，與頭尾界限不明顯。"
   },
   {
    "u": "repro",
@@ -255,41 +234,6 @@
   },
   {
    "u": "repro",
-   "k": "pelvic-urethra",
-   "i": 2,
-   "g": "y",
-   "t": "公豬：前列腺體部小、散在部發達，精阜不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "pelvic-urethra",
-   "i": 3,
-   "g": "y",
-   "t": "公馬：前列腺僅有體部、無散在部，精阜不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "pelvic-urethra",
-   "i": 5,
-   "g": "y",
-   "t": "公貓：前列腺體部小、位於尿道背側，尿道黏膜下另有少量散在腺組織，精阜不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "bulb-of-penis",
-   "i": 5,
-   "g": "y",
-   "t": "公貓：陰莖球存在，龜頭球退化，陰莖骨極微小，整體結構較簡單"
-  },
-  {
-   "u": "repro",
-   "k": "body-of-penis",
-   "i": 5,
-   "g": "y",
-   "t": "具退化陰莖骨，海綿體發達，龜頭具角質棘刺"
-  },
-  {
-   "u": "repro",
    "k": "corpus-spongiosum-penis",
    "i": 5,
    "g": "y",
@@ -297,94 +241,10 @@
   },
   {
    "u": "repro",
-   "k": "uterine-tube",
-   "i": 4,
-   "g": "y",
-   "t": "母犬：輸卵管相對短，壺腹部與峽部分界不明顯，UTJ 較寬鬆。"
-  },
-  {
-   "u": "repro",
-   "k": "cervix-uteri",
-   "i": 4,
-   "g": "y",
-   "t": "母犬：子宮頸短厚、斜向開口於極長前陰道，環狀褶不明顯，黏膜具縱皺襞，頸外口非中央。"
-  },
-  {
-   "u": "repro",
-   "k": "cervix-uteri",
-   "i": 5,
-   "g": "y",
-   "t": "母貓：子宮頸極短、環狀褶極不明顯，頸管寬短，與子宮體界限不顯著，屬誘導排卵物種。"
-  },
-  {
-   "u": "repro",
-   "k": "labium",
-   "i": 3,
-   "g": "y",
-   "t": "薄而富彈性、無毛，發情時充血較不明顯"
-  },
-  {
-   "u": "repro",
    "k": "granulosa-cells",
    "i": 3,
    "g": "y",
    "t": "母馬：濾泡大（排卵前約 35–45 mm），因卵巢倒置僅能於排卵窩排卵"
-  },
-  {
-   "u": "repro",
-   "k": "degenerating-corpus-luteum-corpus-albicans",
-   "i": 3,
-   "g": "y",
-   "t": "有：母馬黃體退化亦形成白體，惟埋於卵巢內部、不突出表面"
-  },
-  {
-   "u": "repro",
-   "k": "developing-corpus-luteum",
-   "i": 1,
-   "g": "y",
-   "t": "體積較小，排卵冠不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "vestibule",
-   "i": 1,
-   "g": "y",
-   "t": "母羊：尿道外口腹側有尿道下憩室（講義 p.38）；前庭腺以小前庭腺為主，大前庭腺不恆定（p.33）"
-  },
-  {
-   "u": "repro",
-   "k": "vestibule",
-   "i": 5,
-   "g": "y",
-   "t": "母貓：前庭短小，尿道外口極接近陰門裂縫，發情期黏膜變化不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "cranial-vagina",
-   "i": 2,
-   "g": "y",
-   "t": "母豬：前段短寬，皺襞不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "cranial-vagina",
-   "i": 5,
-   "g": "y",
-   "t": "母貓：前段短，皺襞不明顯"
-  },
-  {
-   "u": "repro",
-   "k": "orifice-of-minor-vestibular-gland",
-   "i": 1,
-   "g": "y",
-   "t": "母羊有小前庭腺（講義 p.33）；大前庭腺不恆定"
-  },
-  {
-   "u": "repro",
-   "k": "cleft-of-vulva",
-   "i": 5,
-   "g": "y",
-   "t": "裂隙較小，發情水腫不明顯"
   },
   {
    "u": "repro",
@@ -399,20 +259,6 @@
    "i": 1,
    "g": "s",
    "t": "沒有真正嗉囊，只有食道紡錘狀膨大"
-  },
-  {
-   "u": "avian",
-   "k": "spur",
-   "i": 0,
-   "g": "y",
-   "t": "公雞明顯發達，母雞退化或無"
-  },
-  {
-   "u": "avian",
-   "k": "trachea",
-   "i": 5,
-   "g": "y",
-   "t": "哺乳類具喉（larynx）為發聲器官，氣管軟骨環為C型不完整環，無鳴管"
   },
   {
    "u": "avian",
@@ -437,13 +283,6 @@
   },
   {
    "u": "avian",
-   "k": "lymphoid-tissue",
-   "i": 4,
-   "g": "y",
-   "t": "猛禽盲腸較小，淋巴組織以彌漫分布為主結節不明顯"
-  },
-  {
-   "u": "avian",
    "k": "pleuroperitoneal-cavity",
    "i": 0,
    "g": "y",
@@ -476,118 +315,6 @@
    "i": 4,
    "g": "y",
    "t": "無橫膈，胸腔與腹腔相連"
-  },
-  {
-   "u": "avian",
-   "k": "ovary",
-   "i": 0,
-   "g": "y",
-   "t": "左側功能性發育，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "ovary",
-   "i": 1,
-   "g": "y",
-   "t": "左側功能性發育，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "ovary",
-   "i": 2,
-   "g": "y",
-   "t": "左側功能性發育，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "ovary",
-   "i": 3,
-   "g": "y",
-   "t": "左側功能性發育，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "mature-ovum",
-   "i": 0,
-   "g": "y",
-   "t": "單側左卵巢產生成熟卵，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "mature-ovum",
-   "i": 1,
-   "g": "y",
-   "t": "單側左卵巢產生成熟卵，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "mature-ovum",
-   "i": 2,
-   "g": "y",
-   "t": "單側左卵巢產生成熟卵，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "mature-ovum",
-   "i": 3,
-   "g": "y",
-   "t": "單側左卵巢產生成熟卵，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "uterus",
-   "i": 0,
-   "g": "y",
-   "t": "單側左子宮部發達，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "uterus",
-   "i": 1,
-   "g": "y",
-   "t": "單側左子宮部發達，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "uterus",
-   "i": 2,
-   "g": "y",
-   "t": "單側左子宮部發達，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "uterus",
-   "i": 3,
-   "g": "y",
-   "t": "單側左子宮部發達，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "oviduct",
-   "i": 0,
-   "g": "y",
-   "t": "左側輸卵管完整發育，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "oviduct",
-   "i": 1,
-   "g": "y",
-   "t": "左側輸卵管完整發育，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "oviduct",
-   "i": 2,
-   "g": "y",
-   "t": "左側輸卵管完整發育，右側退化"
-  },
-  {
-   "u": "avian",
-   "k": "oviduct",
-   "i": 3,
-   "g": "y",
-   "t": "左側輸卵管完整發育，右側退化"
   },
   {
    "u": "neuro",
@@ -693,6 +420,4045 @@
    "i": 4,
    "g": "s",
    "t": "無中央小凹，有中央區與視覺帶"
+  },
+  {
+   "u": "bone",
+   "k": "incisive-bone",
+   "i": 1,
+   "g": "y",
+   "t": "有三對上頜切齒，切齒細小"
+  },
+  {
+   "u": "bone",
+   "k": "nasal-bone",
+   "i": 0,
+   "g": "y",
+   "t": "細長，長度隨頭型差異大"
+  },
+  {
+   "u": "bone",
+   "k": "nasal-bone",
+   "i": 1,
+   "g": "y",
+   "t": "短，隨短吻頭型而縮短"
+  },
+  {
+   "u": "bone",
+   "k": "lacrimal-bone",
+   "i": 0,
+   "g": "y",
+   "t": "小，顏面部窄"
+  },
+  {
+   "u": "bone",
+   "k": "lacrimal-bone",
+   "i": 1,
+   "g": "y",
+   "t": "小，顏面部窄，與犬相同"
+  },
+  {
+   "u": "bone",
+   "k": "frontal-bone",
+   "i": 1,
+   "g": "y",
+   "t": "額竇較小"
+  },
+  {
+   "u": "bone",
+   "k": "parietal-bone",
+   "i": 0,
+   "g": "y",
+   "t": "顱頂大部分"
+  },
+  {
+   "u": "bone",
+   "k": "temporal-bone",
+   "i": 0,
+   "g": "y",
+   "t": "三部分明確"
+  },
+  {
+   "u": "bone",
+   "k": "occipital-bone",
+   "i": 0,
+   "g": "y",
+   "t": "三部分明確"
+  },
+  {
+   "u": "bone",
+   "k": "occipital-bone",
+   "i": 1,
+   "g": "y",
+   "t": "鱗部、外側部、基底部三部分，與犬相同"
+  },
+  {
+   "u": "bone",
+   "k": "pterygoid-bone",
+   "i": 0,
+   "g": "y",
+   "t": "小薄片"
+  },
+  {
+   "u": "bone",
+   "k": "pterygoid-bone",
+   "i": 1,
+   "g": "y",
+   "t": "小薄片，與犬相同"
+  },
+  {
+   "u": "bone",
+   "k": "exoccipital",
+   "i": 1,
+   "g": "y",
+   "t": "與枕骨癒合，髁旁突短，與犬相同"
+  },
+  {
+   "u": "bone",
+   "k": "tympanohyoid",
+   "i": 0,
+   "g": "y",
+   "t": "有，小段軟骨"
+  },
+  {
+   "u": "bone",
+   "k": "tympanohyoid",
+   "i": 2,
+   "g": "y",
+   "t": "有，連接莖舌骨與顳骨的小段軟骨"
+  },
+  {
+   "u": "bone",
+   "k": "tympanohyoid",
+   "i": 3,
+   "g": "y",
+   "t": "有，連接莖舌骨與顳骨的小段軟骨"
+  },
+  {
+   "u": "bone",
+   "k": "tympanohyoid",
+   "i": 4,
+   "g": "y",
+   "t": "有，連接莖舌骨與顳骨的小段軟骨"
+  },
+  {
+   "u": "bone",
+   "k": "stylohyoid",
+   "i": 0,
+   "g": "y",
+   "t": "細長"
+  },
+  {
+   "u": "bone",
+   "k": "stylohyoid",
+   "i": 1,
+   "g": "y",
+   "t": "細長，與犬相同"
+  },
+  {
+   "u": "bone",
+   "k": "angularis-oculi-groove",
+   "i": 0,
+   "g": "y",
+   "t": "有淺溝"
+  },
+  {
+   "u": "bone",
+   "k": "pterygoid-canal-rostral",
+   "i": 0,
+   "g": "y",
+   "t": "犬：細小孔，開入翼腭窩"
+  },
+  {
+   "u": "bone",
+   "k": "pterygoid-canal-caudal",
+   "i": 0,
+   "g": "y",
+   "t": "犬：位鼓泡前內側的小孔"
+  },
+  {
+   "u": "bone",
+   "k": "palatine-process-incisive",
+   "i": 0,
+   "g": "y",
+   "t": "犬：細長，構成硬腭前端"
+  },
+  {
+   "u": "bone",
+   "k": "minor-palatine-foramen",
+   "i": 0,
+   "g": "y",
+   "t": "犬：細小，位腭骨水平板"
+  },
+  {
+   "u": "bone",
+   "k": "minor-palatine-foramen",
+   "i": 1,
+   "g": "y",
+   "t": "貓：有，位腭骨，走腭小血管與神經"
+  },
+  {
+   "u": "bone",
+   "k": "minor-palatine-foramen",
+   "i": 2,
+   "g": "y",
+   "t": "牛：有，位腭骨，走腭小血管與神經"
+  },
+  {
+   "u": "bone",
+   "k": "minor-palatine-foramen",
+   "i": 3,
+   "g": "y",
+   "t": "馬：有，位腭骨，走腭小血管與神經"
+  },
+  {
+   "u": "bone",
+   "k": "minor-palatine-foramen",
+   "i": 4,
+   "g": "y",
+   "t": "豬：有，位腭骨，走腭小血管與神經"
+  },
+  {
+   "u": "bone",
+   "k": "caudal-nasal-spine",
+   "i": 0,
+   "g": "y",
+   "t": "犬：小而明顯"
+  },
+  {
+   "u": "bone",
+   "k": "pterygoid-hamulus",
+   "i": 0,
+   "g": "y",
+   "t": "犬：小而尖"
+  },
+  {
+   "u": "bone",
+   "k": "muscular-process-temporal",
+   "i": 0,
+   "g": "y",
+   "t": "犬：細小棘突"
+  },
+  {
+   "u": "bone",
+   "k": "petrotympanic-fissure",
+   "i": 0,
+   "g": "y",
+   "t": "犬：細縫，鼓索經過"
+  },
+  {
+   "u": "bone",
+   "k": "foramen-lacerum",
+   "i": 0,
+   "g": "y",
+   "t": "犬：小，內頸動脈在此形成彎環"
+  },
+  {
+   "u": "bone",
+   "k": "tensor-tympani-fossa",
+   "i": 0,
+   "g": "y",
+   "t": "犬：岩部鼓室面淺窩"
+  },
+  {
+   "u": "bone",
+   "k": "muscular-tubercle",
+   "i": 0,
+   "g": "y",
+   "t": "犬：成對小隆起"
+  },
+  {
+   "u": "bone",
+   "k": "hypoglossal-canal",
+   "i": 0,
+   "g": "y",
+   "t": "犬：枕髁前方小孔"
+  },
+  {
+   "u": "bone",
+   "k": "nuchal-tubercle",
+   "i": 0,
+   "g": "y",
+   "t": "犬：枕骨大孔附近小隆起"
+  },
+  {
+   "u": "bone",
+   "k": "frontal-sinus-medial",
+   "i": 0,
+   "g": "y",
+   "t": "犬：小於外側部"
+  },
+  {
+   "u": "bone",
+   "k": "alveolar-foramina",
+   "i": 0,
+   "g": "y",
+   "t": "犬：上頜結節數個小孔"
+  },
+  {
+   "u": "bone",
+   "k": "hypophyseal-fossa",
+   "i": 0,
+   "g": "y",
+   "t": "犬：淺圓凹"
+  },
+  {
+   "u": "bone",
+   "k": "trigeminal-canal",
+   "i": 0,
+   "g": "y",
+   "t": "犬：岩部前端短管"
+  },
+  {
+   "u": "bone",
+   "k": "condyloid-canal",
+   "i": 0,
+   "g": "y",
+   "t": "犬：細管，位舌下神經管背外"
+  },
+  {
+   "u": "bone",
+   "k": "middle-meningeal-groove",
+   "i": 0,
+   "g": "y",
+   "t": "犬：樹枝狀淺溝"
+  },
+  {
+   "u": "bone",
+   "k": "tentorium-osseum",
+   "i": 3,
+   "g": "y",
+   "t": "馬：有骨性小腦幕"
+  },
+  {
+   "u": "bone",
+   "k": "tectorial-lamina",
+   "i": 0,
+   "g": "y",
+   "t": "犬：迷路背側的薄骨板，被額骨、鼻骨覆蓋"
+  },
+  {
+   "u": "bone",
+   "k": "orbital-lamina",
+   "i": 0,
+   "g": "y",
+   "t": "犬：迷路外側壁，外表大多被鄰骨覆蓋"
+  },
+  {
+   "u": "bone",
+   "k": "mandibular-ramus",
+   "i": 0,
+   "g": "y",
+   "t": "犬：較短而寬，冠狀突高大"
+  },
+  {
+   "u": "bone",
+   "k": "mandibular-foramen",
+   "i": 5,
+   "g": "y",
+   "t": "人：位於下頜枝內面，前方有下頜小舌"
+  },
+  {
+   "u": "bone",
+   "k": "spinous-process",
+   "i": 0,
+   "g": "y",
+   "t": "犬：樞椎棘突長板狀，胸椎前段最高，T11直立，尾椎後段消失。"
+  },
+  {
+   "u": "bone",
+   "k": "transverse-process",
+   "i": 0,
+   "g": "y",
+   "t": "犬：腰椎橫突長、向前下，L1較短。"
+  },
+  {
+   "u": "bone",
+   "k": "vertebral-arch",
+   "i": 0,
+   "g": "y",
+   "t": "犬：頸、胸、腰、薦椎完整，尾椎往後逐漸消失。"
+  },
+  {
+   "u": "bone",
+   "k": "lamina",
+   "i": 0,
+   "g": "y",
+   "t": "犬：頸椎寬、腰椎較窄，椎弓板間有黃韌帶。"
+  },
+  {
+   "u": "bone",
+   "k": "pedicle",
+   "i": 0,
+   "g": "y",
+   "t": "犬：短而粗，前後緣凹成椎切跡。"
+  },
+  {
+   "u": "bone",
+   "k": "pedicle",
+   "i": 2,
+   "g": "y",
+   "t": "牛：構造相同，部分椎骨可形成額外孔。"
+  },
+  {
+   "u": "bone",
+   "k": "hemal-arch",
+   "i": 0,
+   "g": "y",
+   "t": "犬：約Cd4–Cd6腹側，常為獨立小骨。"
+  },
+  {
+   "u": "bone",
+   "k": "atlas-ventral-arch",
+   "i": 0,
+   "g": "y",
+   "t": "犬：短而窄，腹面有腹側結節。"
+  },
+  {
+   "u": "bone",
+   "k": "dorsal-tubercle-atlas",
+   "i": 2,
+   "g": "y",
+   "t": "牛：寰椎背側亦僅有結節。"
+  },
+  {
+   "u": "bone",
+   "k": "dorsal-tubercle-atlas",
+   "i": 3,
+   "g": "y",
+   "t": "馬：寰椎背側亦僅有結節。"
+  },
+  {
+   "u": "bone",
+   "k": "dorsal-tubercle-atlas",
+   "i": 4,
+   "g": "y",
+   "t": "豬：寰椎背側亦僅有結節。"
+  },
+  {
+   "u": "bone",
+   "k": "cranial-costal-fovea",
+   "i": 0,
+   "g": "y",
+   "t": "犬：T1–T13皆有，T11–T13只剩前肋凹。"
+  },
+  {
+   "u": "bone",
+   "k": "caudal-costal-fovea",
+   "i": 3,
+   "g": "y",
+   "t": "馬：構造相同，後段胸椎可能缺如。"
+  },
+  {
+   "u": "bone",
+   "k": "transverse-costal-fovea",
+   "i": 0,
+   "g": "y",
+   "t": "犬：T1–T13皆有，後段變小。"
+  },
+  {
+   "u": "bone",
+   "k": "transverse-costal-fovea",
+   "i": 3,
+   "g": "y",
+   "t": "馬：構造相同，後段胸椎肋凹變小。"
+  },
+  {
+   "u": "bone",
+   "k": "anulus-fibrosus",
+   "i": 0,
+   "g": "y",
+   "t": "犬：背側較薄，髓核偏背側。"
+  },
+  {
+   "u": "bone",
+   "k": "anulus-fibrosus",
+   "i": 3,
+   "g": "y",
+   "t": "馬：構造相同，椎間盤突出較少見。"
+  },
+  {
+   "u": "bone",
+   "k": "nucleus-pulposus",
+   "i": 1,
+   "g": "y",
+   "t": "貓：與犬相同；臨床上椎間盤疾病比犬少見。"
+  },
+  {
+   "u": "bone",
+   "k": "sacral-promontory",
+   "i": 2,
+   "g": "y",
+   "t": "牛：存在，骨盆入口較窄高。"
+  },
+  {
+   "u": "bone",
+   "k": "median-sacral-crest",
+   "i": 0,
+   "g": "y",
+   "t": "犬：三個結節狀棘突，部分融合。"
+  },
+  {
+   "u": "bone",
+   "k": "median-sacral-crest",
+   "i": 5,
+   "g": "y",
+   "t": "人：有正中薦嵴，由棘突融合。"
+  },
+  {
+   "u": "bone",
+   "k": "intermediate-sacral-crest",
+   "i": 5,
+   "g": "y",
+   "t": "人：有中間薦嵴，由關節突融合。"
+  },
+  {
+   "u": "bone",
+   "k": "lateral-sacral-crest",
+   "i": 5,
+   "g": "y",
+   "t": "人：有外側薦嵴，由橫突融合。"
+  },
+  {
+   "u": "bone",
+   "k": "sacral-wing",
+   "i": 0,
+   "g": "y",
+   "t": "犬：寬短，外側有耳狀面。"
+  },
+  {
+   "u": "bone",
+   "k": "sacral-auricular-surface",
+   "i": 0,
+   "g": "y",
+   "t": "犬：位於薦骨翼外側，面積小。"
+  },
+  {
+   "u": "bone",
+   "k": "sacral-apex",
+   "i": 0,
+   "g": "y",
+   "t": "犬：三節融合，尖接Cd1。"
+  },
+  {
+   "u": "bone",
+   "k": "sacral-apex",
+   "i": 1,
+   "g": "y",
+   "t": "貓：三節融合。"
+  },
+  {
+   "u": "bone",
+   "k": "rib-neck",
+   "i": 0,
+   "g": "y",
+   "t": "犬：前段肋骨頸較長，後段變短。"
+  },
+  {
+   "u": "bone",
+   "k": "rib-tubercle",
+   "i": 3,
+   "g": "y",
+   "t": "馬：構造相同，後段肋骨結節變小。"
+  },
+  {
+   "u": "bone",
+   "k": "first-rib",
+   "i": 0,
+   "g": "y",
+   "t": "犬：短而直。"
+  },
+  {
+   "u": "bone",
+   "k": "first-rib",
+   "i": 1,
+   "g": "y",
+   "t": "貓：短而直，與犬相同。"
+  },
+  {
+   "u": "bone",
+   "k": "first-rib",
+   "i": 2,
+   "g": "y",
+   "t": "牛：短而直，胸廓入口窄。"
+  },
+  {
+   "u": "bone",
+   "k": "first-rib",
+   "i": 3,
+   "g": "y",
+   "t": "馬：短，胸廓入口窄高。"
+  },
+  {
+   "u": "bone",
+   "k": "first-rib",
+   "i": 4,
+   "g": "y",
+   "t": "豬：短而直，與犬相同。"
+  },
+  {
+   "u": "bone",
+   "k": "intersternebral-cartilage",
+   "i": 0,
+   "g": "y",
+   "t": "犬：七個節間軟骨，老年常部分骨化。"
+  },
+  {
+   "u": "bone",
+   "k": "scapular-spine",
+   "i": 0,
+   "g": "y",
+   "t": "位於中央，兩窩大小相近，遠端為肩峰"
+  },
+  {
+   "u": "bone",
+   "k": "scapular-dorsal-border",
+   "i": 0,
+   "g": "y",
+   "t": "窄軟骨，菱形肌附著"
+  },
+  {
+   "u": "bone",
+   "k": "scapular-cranial-border",
+   "i": 0,
+   "g": "y",
+   "t": "較薄，略凸"
+  },
+  {
+   "u": "bone",
+   "k": "supraspinous-fossa",
+   "i": 0,
+   "g": "y",
+   "t": "與棘下窩大小相近"
+  },
+  {
+   "u": "bone",
+   "k": "infraspinous-fossa",
+   "i": 0,
+   "g": "y",
+   "t": "與棘上窩大小相近"
+  },
+  {
+   "u": "bone",
+   "k": "subscapular-fossa",
+   "i": 0,
+   "g": "y",
+   "t": "位於肋面，淺凹"
+  },
+  {
+   "u": "bone",
+   "k": "scapular-notch",
+   "i": 3,
+   "g": "y",
+   "t": "位於前緣遠端，肩胛上神經由此繞過（傷及時致肩萎縮 sweeny）"
+  },
+  {
+   "u": "bone",
+   "k": "infraglenoid-tubercle",
+   "i": 0,
+   "g": "y",
+   "t": "小隆起，位於後緣遠端"
+  },
+  {
+   "u": "bone",
+   "k": "coracoid-process",
+   "i": 0,
+   "g": "y",
+   "t": "小，位於盂上結節內側"
+  },
+  {
+   "u": "bone",
+   "k": "coracoid-process",
+   "i": 1,
+   "g": "y",
+   "t": "小，位於盂上結節內側"
+  },
+  {
+   "u": "bone",
+   "k": "coracoid-process",
+   "i": 2,
+   "g": "y",
+   "t": "小突起"
+  },
+  {
+   "u": "bone",
+   "k": "coracoid-process",
+   "i": 4,
+   "g": "y",
+   "t": "小突起，位於盂上結節內側"
+  },
+  {
+   "u": "bone",
+   "k": "glenoid-cavity",
+   "i": 0,
+   "g": "y",
+   "t": "淺卵圓形"
+  },
+  {
+   "u": "bone",
+   "k": "glenoid-cavity",
+   "i": 4,
+   "g": "y",
+   "t": "卵圓形淺窩"
+  },
+  {
+   "u": "bone",
+   "k": "lesser-tubercle",
+   "i": 0,
+   "g": "y",
+   "t": "內側，較小"
+  },
+  {
+   "u": "bone",
+   "k": "lesser-tubercle",
+   "i": 4,
+   "g": "y",
+   "t": "位於內側，較大結節小"
+  },
+  {
+   "u": "bone",
+   "k": "teres-minor-tuberosity",
+   "i": 0,
+   "g": "y",
+   "t": "外側小隆起"
+  },
+  {
+   "u": "bone",
+   "k": "brachialis-groove",
+   "i": 0,
+   "g": "y",
+   "t": "外側螺旋淺溝"
+  },
+  {
+   "u": "bone",
+   "k": "humeral-lateral-epicondyle",
+   "i": 0,
+   "g": "y",
+   "t": "小於內上髁"
+  },
+  {
+   "u": "bone",
+   "k": "radial-neck",
+   "i": 0,
+   "g": "y",
+   "t": "短收窄"
+  },
+  {
+   "u": "bone",
+   "k": "capitular-fovea",
+   "i": 0,
+   "g": "y",
+   "t": "淺凹，接小頭"
+  },
+  {
+   "u": "bone",
+   "k": "radial-articular-circumference",
+   "i": 0,
+   "g": "y",
+   "t": "僅占後內側周緣"
+  },
+  {
+   "u": "bone",
+   "k": "radius-lateral-border",
+   "i": 1,
+   "g": "y",
+   "t": "貓：與犬相同，橈骨較細"
+  },
+  {
+   "u": "bone",
+   "k": "ulnar-notch",
+   "i": 0,
+   "g": "y",
+   "t": "犬：存在，關節面小"
+  },
+  {
+   "u": "bone",
+   "k": "lateral-coronoid-process",
+   "i": 0,
+   "g": "y",
+   "t": "犬：有，較小"
+  },
+  {
+   "u": "bone",
+   "k": "ulnar-styloid",
+   "i": 5,
+   "g": "y",
+   "t": "人：有，位於內側（小指側）"
+  },
+  {
+   "u": "bone",
+   "k": "intermedioradial-carpal",
+   "i": 0,
+   "g": "y",
+   "t": "犬：融合為一塊"
+  },
+  {
+   "u": "bone",
+   "k": "intermedioradial-carpal",
+   "i": 1,
+   "g": "y",
+   "t": "貓：亦融合"
+  },
+  {
+   "u": "bone",
+   "k": "proximal-carpals",
+   "i": 1,
+   "g": "y",
+   "t": "貓：三塊，同樣融合"
+  },
+  {
+   "u": "bone",
+   "k": "iliac-wing",
+   "i": 0,
+   "g": "y",
+   "t": "近矢狀位，較窄"
+  },
+  {
+   "u": "bone",
+   "k": "iliac-body",
+   "i": 2,
+   "g": "y",
+   "t": "形態相近，較粗短"
+  },
+  {
+   "u": "bone",
+   "k": "greater-ischiatic-notch",
+   "i": 0,
+   "g": "y",
+   "t": "淺長，位於髂骨背緣"
+  },
+  {
+   "u": "bone",
+   "k": "lesser-ischiatic-notch",
+   "i": 0,
+   "g": "y",
+   "t": "淺"
+  },
+  {
+   "u": "bone",
+   "k": "ischiatic-arch",
+   "i": 0,
+   "g": "y",
+   "t": "寬而淺"
+  },
+  {
+   "u": "bone",
+   "k": "iliopubic-eminence",
+   "i": 0,
+   "g": "y",
+   "t": "小隆起"
+  },
+  {
+   "u": "bone",
+   "k": "pubic-tubercle",
+   "i": 0,
+   "g": "y",
+   "t": "小結節"
+  },
+  {
+   "u": "bone",
+   "k": "obturator-sulcus",
+   "i": 0,
+   "g": "y",
+   "t": "淺溝"
+  },
+  {
+   "u": "bone",
+   "k": "femoral-fovea",
+   "i": 0,
+   "g": "y",
+   "t": "小凹"
+  },
+  {
+   "u": "bone",
+   "k": "lesser-trochanter",
+   "i": 0,
+   "g": "y",
+   "t": "小錐狀"
+  },
+  {
+   "u": "bone",
+   "k": "third-trochanter",
+   "i": 0,
+   "g": "y",
+   "t": "小"
+  },
+  {
+   "u": "bone",
+   "k": "femoral-medial-lip",
+   "i": 0,
+   "g": "y",
+   "t": "犬的內側唇自小轉子延伸至內側髁上粗隆"
+  },
+  {
+   "u": "bone",
+   "k": "femoral-lateral-lip",
+   "i": 0,
+   "g": "y",
+   "t": "犬外側唇明顯，近端接很小的第三轉子"
+  },
+  {
+   "u": "bone",
+   "k": "femoral-lateral-condyle",
+   "i": 0,
+   "g": "y",
+   "t": "犬外側髁與內側髁大小相近"
+  },
+  {
+   "u": "bone",
+   "k": "femoral-medial-condyle",
+   "i": 0,
+   "g": "y",
+   "t": "犬內側髁大小與外側相近"
+  },
+  {
+   "u": "bone",
+   "k": "patellar-surface",
+   "i": 0,
+   "g": "y",
+   "t": "犬滑車兩嵴大小相近"
+  },
+  {
+   "u": "bone",
+   "k": "trochlear-medial-ridge",
+   "i": 0,
+   "g": "y",
+   "t": "犬內側嵴與外側嵴大小相近"
+  },
+  {
+   "u": "bone",
+   "k": "tibia",
+   "i": 5,
+   "g": "y",
+   "t": "人脛骨形態類似，為小腿主要承重骨"
+  },
+  {
+   "u": "bone",
+   "k": "fibula",
+   "i": 0,
+   "g": "y",
+   "t": "犬腓骨完整而細長"
+  },
+  {
+   "u": "bone",
+   "k": "fibula",
+   "i": 5,
+   "g": "y",
+   "t": "人腓骨完整細長"
+  },
+  {
+   "u": "bone",
+   "k": "tibial-cranial-border",
+   "i": 5,
+   "g": "y",
+   "t": "人稱脛骨前緣，即小腿脛"
+  },
+  {
+   "u": "bone",
+   "k": "tarsal-i",
+   "i": 2,
+   "g": "y",
+   "t": "牛有獨立小骨"
+  },
+  {
+   "u": "repro",
+   "k": "ductus-deferens",
+   "i": 1,
+   "g": "y",
+   "t": "壺腹明顯擴大，但較公馬細小"
+  },
+  {
+   "u": "repro",
+   "k": "tail-of-epididymis",
+   "i": 4,
+   "g": "y",
+   "t": "犬：尾部中等大小、三角錐狀，位於睪丸尾側腹面"
+  },
+  {
+   "u": "repro",
+   "k": "scrotal-skin",
+   "i": 2,
+   "g": "y",
+   "t": "皮膚較厚、皺褶明顯、毛較少"
+  },
+  {
+   "u": "repro",
+   "k": "scrotal-skin",
+   "i": 3,
+   "g": "y",
+   "t": "皮膚薄、較緊致、毛較少"
+  },
+  {
+   "u": "repro",
+   "k": "scrotal-skin",
+   "i": 4,
+   "g": "y",
+   "t": "皮膚薄、色素沉澱明顯、幾無毛"
+  },
+  {
+   "u": "repro",
+   "k": "scrotal-skin",
+   "i": 5,
+   "g": "y",
+   "t": "皮膚薄，被覆濃密被毛"
+  },
+  {
+   "u": "repro",
+   "k": "scrotum",
+   "i": 0,
+   "g": "y",
+   "t": "皮薄、毛稀、具汗腺、明顯陰囊縫"
+  },
+  {
+   "u": "repro",
+   "k": "scrotum",
+   "i": 1,
+   "g": "y",
+   "t": "皮薄、毛稀、具汗腺、囊大下垂"
+  },
+  {
+   "u": "repro",
+   "k": "scrotum",
+   "i": 3,
+   "g": "y",
+   "t": "皮薄、毛稀、具汗腺、囊較水平延伸"
+  },
+  {
+   "u": "repro",
+   "k": "tunica-dartos",
+   "i": 1,
+   "g": "y",
+   "t": "公羊肉膜發達，陰囊縮短能力強。"
+  },
+  {
+   "u": "repro",
+   "k": "tunica-dartos",
+   "i": 4,
+   "g": "y",
+   "t": "公犬肉膜明顯，陰囊縮短反應靈敏。"
+  },
+  {
+   "u": "repro",
+   "k": "tunica-dartos",
+   "i": 5,
+   "g": "y",
+   "t": "公貓肉膜發達，陰囊縮短將睪丸拉近腹股溝區。"
+  },
+  {
+   "u": "repro",
+   "k": "head-of-epididymis",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：副睪頭極明顯，呈扁平三角形，表面常見細小葉狀分隔"
+  },
+  {
+   "u": "repro",
+   "k": "efferent-ductules",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：15–20 條輸出小管，纖毛明顯"
+  },
+  {
+   "u": "repro",
+   "k": "efferent-ductules",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：輸出短而直，纖毛密集"
+  },
+  {
+   "u": "repro",
+   "k": "efferent-ductules",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：10–15 條，非纖毛細胞內吞作用強"
+  },
+  {
+   "u": "repro",
+   "k": "septa-testis",
+   "i": 0,
+   "g": "y",
+   "t": "公牛睪丸隔明顯，小葉分劃清晰"
+  },
+  {
+   "u": "repro",
+   "k": "septa-testis",
+   "i": 1,
+   "g": "y",
+   "t": "公羊睪丸隔發育良好，小葉結構明確"
+  },
+  {
+   "u": "repro",
+   "k": "septa-testis",
+   "i": 2,
+   "g": "y",
+   "t": "公豬睪丸隔明顯，小葉分隔完整"
+  },
+  {
+   "u": "repro",
+   "k": "septa-testis",
+   "i": 3,
+   "g": "y",
+   "t": "公馬睪丸隔發育，小葉分劃明確"
+  },
+  {
+   "u": "repro",
+   "k": "septa-testis",
+   "i": 4,
+   "g": "y",
+   "t": "公犬睪丸隔明顯，小葉結構清晰"
+  },
+  {
+   "u": "repro",
+   "k": "septa-testis",
+   "i": 5,
+   "g": "y",
+   "t": "公貓睪丸隔發育，小葉分隔明確"
+  },
+  {
+   "u": "repro",
+   "k": "seminiferous-tubule",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：管腔極大、上皮較薄，全年持續生精"
+  },
+  {
+   "u": "repro",
+   "k": "sertoli-cell",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：支持細胞高大、核明顯，ABP 分泌旺盛"
+  },
+  {
+   "u": "repro",
+   "k": "sertoli-cell",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：支持細胞形態與公牛相似，季節性生精活動明顯"
+  },
+  {
+   "u": "repro",
+   "k": "sertoli-cell",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：支持細胞核較大、核仁明顯，生精上皮高度較高"
+  },
+  {
+   "u": "repro",
+   "k": "sertoli-cell",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：支持細胞柱狀明顯，管腔大、生精效率高"
+  },
+  {
+   "u": "repro",
+   "k": "sertoli-cell",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：支持細胞基底核明顯，隱睪易發生支持細胞瘤分泌雌激素"
+  },
+  {
+   "u": "repro",
+   "k": "sertoli-cell",
+   "i": 5,
+   "g": "y",
+   "t": "公貓：支持細胞形態類犬，誘導排卵物種生精週期受光週期影響"
+  },
+  {
+   "u": "repro",
+   "k": "myoid-cell",
+   "i": 0,
+   "g": "y",
+   "t": "有，環繞曲細精管"
+  },
+  {
+   "u": "repro",
+   "k": "myoid-cell",
+   "i": 1,
+   "g": "y",
+   "t": "有，環繞曲細精管"
+  },
+  {
+   "u": "repro",
+   "k": "myoid-cell",
+   "i": 2,
+   "g": "y",
+   "t": "有，環繞曲細精管"
+  },
+  {
+   "u": "repro",
+   "k": "myoid-cell",
+   "i": 3,
+   "g": "y",
+   "t": "有，環繞曲細精管"
+  },
+  {
+   "u": "repro",
+   "k": "myoid-cell",
+   "i": 4,
+   "g": "y",
+   "t": "有，環繞曲細精管"
+  },
+  {
+   "u": "repro",
+   "k": "myoid-cell",
+   "i": 5,
+   "g": "y",
+   "t": "有，環繞曲細精管"
+  },
+  {
+   "u": "repro",
+   "k": "spermatid",
+   "i": 0,
+   "g": "y",
+   "t": "圓形與延長精細胞形態明顯，頂體蓋核前 2/3"
+  },
+  {
+   "u": "repro",
+   "k": "spermatid",
+   "i": 1,
+   "g": "y",
+   "t": "圓形與延長精細胞形態明顯，頂體蓋核前 2/3"
+  },
+  {
+   "u": "repro",
+   "k": "spermatid",
+   "i": 2,
+   "g": "y",
+   "t": "圓形與延長精細胞形態明顯，頂體蓋核前 1/2～2/3"
+  },
+  {
+   "u": "repro",
+   "k": "spermatid",
+   "i": 3,
+   "g": "y",
+   "t": "圓形與延長精細胞形態明顯，頂體蓋核前 1/2～2/3"
+  },
+  {
+   "u": "repro",
+   "k": "spermatid",
+   "i": 4,
+   "g": "y",
+   "t": "圓形與延長精細胞形態明顯，頂體蓋核前 1/2～2/3"
+  },
+  {
+   "u": "repro",
+   "k": "spermatid",
+   "i": 5,
+   "g": "y",
+   "t": "圓形與延長精細胞形態明顯，頂體蓋核前 1/2～2/3"
+  },
+  {
+   "u": "repro",
+   "k": "primary-spermatocyte",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：減數分裂前期約 18–22 天，細胞直徑約 25–30 μm"
+  },
+  {
+   "u": "repro",
+   "k": "primary-spermatocyte",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：減數分裂前期約 20–24 天，細胞稍大"
+  },
+  {
+   "u": "repro",
+   "k": "spermatogonium",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：基底室明顯排列單層精原細胞"
+  },
+  {
+   "u": "repro",
+   "k": "spermatogonium",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：曲細管直徑大，精原細胞密度高"
+  },
+  {
+   "u": "repro",
+   "k": "spermatogonium",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：基底膜明確，精原細胞核漿比高"
+  },
+  {
+   "u": "repro",
+   "k": "spermatogonium",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：隱睪時精原細胞明顯減少或缺失"
+  },
+  {
+   "u": "repro",
+   "k": "leydig-cell",
+   "i": 1,
+   "g": "y",
+   "t": "公羊季節性生殖，細胞數隨季變動"
+  },
+  {
+   "u": "repro",
+   "k": "leydig-cell",
+   "i": 2,
+   "g": "y",
+   "t": "公豬睪丸大，間質細胞數量多"
+  },
+  {
+   "u": "repro",
+   "k": "leydig-cell",
+   "i": 3,
+   "g": "y",
+   "t": "公馬間質組織發達，細胞體積大"
+  },
+  {
+   "u": "repro",
+   "k": "leydig-cell",
+   "i": 4,
+   "g": "y",
+   "t": "公犬可見 Leydig cell 腫瘤（多為良性、偶發）"
+  },
+  {
+   "u": "repro",
+   "k": "leydig-cell",
+   "i": 5,
+   "g": "y",
+   "t": "公貓間質細胞分布明確"
+  },
+  {
+   "u": "repro",
+   "k": "pampiniform-plexus",
+   "i": 2,
+   "g": "y",
+   "t": "公豬精索較短但仍具蔓狀靜脈叢"
+  },
+  {
+   "u": "repro",
+   "k": "spermatic-cord",
+   "i": 2,
+   "g": "y",
+   "t": "精索較短粗，蔓狀靜脈叢明顯，提睪肌發達"
+  },
+  {
+   "u": "repro",
+   "k": "inguinal-canal",
+   "i": 0,
+   "g": "y",
+   "t": "管腔寬大，精索粗壯，深淺環距離長"
+  },
+  {
+   "u": "repro",
+   "k": "inguinal-canal",
+   "i": 1,
+   "g": "y",
+   "t": "管腔較寬，精索構造明顯，疝氣較少見"
+  },
+  {
+   "u": "repro",
+   "k": "inguinal-canal",
+   "i": 2,
+   "g": "y",
+   "t": "管腔極寬短，腹壁薄弱，疝氣高發（1/200）"
+  },
+  {
+   "u": "repro",
+   "k": "inguinal-canal",
+   "i": 3,
+   "g": "y",
+   "t": "管腔長（約 10–15 cm），深淺環距離長，精索長"
+  },
+  {
+   "u": "repro",
+   "k": "inguinal-canal",
+   "i": 4,
+   "g": "y",
+   "t": "管腔中等，深環位於恥骨結節外側，淺環明顯"
+  },
+  {
+   "u": "repro",
+   "k": "inguinal-ring",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：環緊窄，腹橫筋腱膜邊緣明確"
+  },
+  {
+   "u": "repro",
+   "k": "external-abdominal-oblique-muscle",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：淺腹股溝環明顯，精索通過明確"
+  },
+  {
+   "u": "repro",
+   "k": "external-abdominal-oblique-muscle",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：淺腹股溝環明顯，精索通過明確"
+  },
+  {
+   "u": "repro",
+   "k": "external-abdominal-oblique-muscle",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：淺腹股溝環明顯，精索通過明確"
+  },
+  {
+   "u": "repro",
+   "k": "external-abdominal-oblique-muscle",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：淺腹股溝環明顯，精索通過明確"
+  },
+  {
+   "u": "repro",
+   "k": "external-abdominal-oblique-muscle",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：淺腹股溝環明顯，精索通過明確"
+  },
+  {
+   "u": "repro",
+   "k": "external-abdominal-oblique-muscle",
+   "i": 5,
+   "g": "y",
+   "t": "公貓：淺腹股溝環明顯，精索通過明確"
+  },
+  {
+   "u": "repro",
+   "k": "skin-and-dartos",
+   "i": 0,
+   "g": "y",
+   "t": "皮膚薄、毛稀、汗腺多，肉膜發達"
+  },
+  {
+   "u": "repro",
+   "k": "skin-and-dartos",
+   "i": 4,
+   "g": "y",
+   "t": "皮膚薄、毛稀，肉膜明顯"
+  },
+  {
+   "u": "repro",
+   "k": "skin-and-dartos",
+   "i": 5,
+   "g": "y",
+   "t": "皮膚薄、毛稀，肉膜明顯"
+  },
+  {
+   "u": "repro",
+   "k": "body-of-prostate",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：僅體部，左右葉經峽部連接成蝴蝶狀"
+  },
+  {
+   "u": "repro",
+   "k": "ampulla-of-ductus-deferens",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：構造類似公牛但體積較小"
+  },
+  {
+   "u": "repro",
+   "k": "disseminate-prostate",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：散在部發達，與小體部共存"
+  },
+  {
+   "u": "repro",
+   "k": "disseminate-prostate",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：唯一前列腺實體，無體部"
+  },
+  {
+   "u": "repro",
+   "k": "bulbourethral-gland",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：成對、卵圓形、中等大小（副性腺中最大者為儲精囊）"
+  },
+  {
+   "u": "repro",
+   "k": "pelvic-urethra",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：精阜明顯，尿道本身完整；周圍前列腺只有散在部（無體部）"
+  },
+  {
+   "u": "repro",
+   "k": "pelvic-urethra",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：前列腺體部發達、整圈包住尿道，散在部只有尿道黏膜下零星小島，精阜明顯"
+  },
+  {
+   "u": "repro",
+   "k": "penile-urethra",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：尿道海綿體發達，陰莖乙狀彎曲明顯，龜頭尖端有短小的尿道突。"
+  },
+  {
+   "u": "repro",
+   "k": "penile-urethra",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：尿道遠端伸出龜頭形成細長尿道突（約 3–4 cm），易見於體表。"
+  },
+  {
+   "u": "repro",
+   "k": "penile-urethra",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：螺旋狀陰莖末端尿道開口於龜頭尖端，具包皮憩室蓄存尿液與細菌。"
+  },
+  {
+   "u": "repro",
+   "k": "penile-urethra",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：龜頭呈鐘形凹陷形成龜頭窩，中央具短鈍尿道突完全藏於窩內，尿道竇易積聚恥垢石。"
+  },
+  {
+   "u": "repro",
+   "k": "neck-of-vesicular-gland",
+   "i": 0,
+   "g": "y",
+   "t": "頸部明顯、管狀狹窄"
+  },
+  {
+   "u": "repro",
+   "k": "neck-of-vesicular-gland",
+   "i": 1,
+   "g": "y",
+   "t": "頸部明顯、管狀狹窄"
+  },
+  {
+   "u": "repro",
+   "k": "neck-of-vesicular-gland",
+   "i": 2,
+   "g": "y",
+   "t": "頸部明顯、管狀狹窄"
+  },
+  {
+   "u": "repro",
+   "k": "neck-of-vesicular-gland",
+   "i": 3,
+   "g": "y",
+   "t": "頸部明顯、管狀狹窄"
+  },
+  {
+   "u": "repro",
+   "k": "urethra",
+   "i": 1,
+   "g": "y",
+   "t": "陰莖部尿道跟著陰莖 S 形彎折（陰囊後乙狀彎曲）；末端延伸成細長尿道突"
+  },
+  {
+   "u": "repro",
+   "k": "urethra",
+   "i": 3,
+   "g": "y",
+   "t": "陰莖部尿道不彎（無乙狀彎曲）；末端有短尿道突，藏在龜頭窩內"
+  },
+  {
+   "u": "repro",
+   "k": "glans-penis",
+   "i": 0,
+   "g": "y",
+   "t": "圓錐狀，尿道突短小（Male p.38）"
+  },
+  {
+   "u": "repro",
+   "k": "glans-penis",
+   "i": 1,
+   "g": "y",
+   "t": "末端具細長游離尿道突"
+  },
+  {
+   "u": "repro",
+   "k": "glans-penis",
+   "i": 5,
+   "g": "y",
+   "t": "具角質化細刺"
+  },
+  {
+   "u": "repro",
+   "k": "preputial-membrane-and-cavity",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：包皮腔極大呈囊狀，包皮膜薄且富彈性，開口朝尾側。"
+  },
+  {
+   "u": "repro",
+   "k": "preputial-membrane-and-cavity",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：包皮腔中等大小，包皮膜具明顯脂腺，包皮口有橫紋肌束。"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-penis",
+   "i": 0,
+   "g": "y",
+   "t": "雙側腳體明顯，白膜極厚，融合形成明顯中膈"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-penis",
+   "i": 1,
+   "g": "y",
+   "t": "雙側腳體明顯，白膜極厚，融合形成明顯中膈"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-penis",
+   "i": 2,
+   "g": "y",
+   "t": "雙側腳體明顯，白膜極厚，融合形成明顯中膈"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-penis",
+   "i": 3,
+   "g": "y",
+   "t": "雙側腳體明顯，海綿組織豐富，白膜較薄，中膈明顯"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-penis",
+   "i": 4,
+   "g": "y",
+   "t": "雙側腳體明顯，海綿組織豐富，白膜較薄，中膈明顯"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-penis",
+   "i": 5,
+   "g": "y",
+   "t": "雙側腳體明顯，海綿組織豐富，白膜較薄，中膈明顯"
+  },
+  {
+   "u": "repro",
+   "k": "urethral-groove",
+   "i": 2,
+   "g": "y",
+   "t": "腹側淺溝，隨尿道海綿體延伸至龜頭"
+  },
+  {
+   "u": "repro",
+   "k": "penile-urethral-groove",
+   "i": 2,
+   "g": "y",
+   "t": "公豬具尿道溝但無尿道突，末端開口於龜頭"
+  },
+  {
+   "u": "repro",
+   "k": "penis",
+   "i": 0,
+   "g": "y",
+   "t": "具S型彎曲、龜頭尖端有短小尿道突、纖維彈性型勃起"
+  },
+  {
+   "u": "repro",
+   "k": "penis",
+   "i": 1,
+   "g": "y",
+   "t": "具細長螺旋狀尿道突、S型彎曲、纖維彈性型勃起"
+  },
+  {
+   "u": "repro",
+   "k": "urethral-process",
+   "i": 1,
+   "g": "y",
+   "t": "公羊具細長游離尿道突"
+  },
+  {
+   "u": "repro",
+   "k": "free-end-of-penis",
+   "i": 0,
+   "g": "y",
+   "t": "具游離端，尿道突短小（Male p.38），龜頭在最前端"
+  },
+  {
+   "u": "repro",
+   "k": "free-end-of-penis",
+   "i": 1,
+   "g": "y",
+   "t": "具游離端，延伸出細長游離尿道突（UP）"
+  },
+  {
+   "u": "repro",
+   "k": "free-end-of-penis",
+   "i": 3,
+   "g": "y",
+   "t": "具游離端，龜頭大且具龜頭窩，短圓尿道突藏於窩內"
+  },
+  {
+   "u": "repro",
+   "k": "round-ligament-of-uterus",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：止於腹股溝深環，末端形成小的帽狀突起"
+  },
+  {
+   "u": "repro",
+   "k": "round-ligament-of-uterus",
+   "i": 5,
+   "g": "y",
+   "t": "母貓：細索狀，走向腹股溝管"
+  },
+  {
+   "u": "repro",
+   "k": "prostatic-duct-orifice",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：前列腺僅體部，導管口開於尿道丘區域"
+  },
+  {
+   "u": "repro",
+   "k": "prostatic-duct-orifice",
+   "i": 5,
+   "g": "y",
+   "t": "公貓：前列腺小，導管口開於尿道丘附近"
+  },
+  {
+   "u": "repro",
+   "k": "outer-layer-of-prepuce",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：包皮只有單一摺疊，沒有公馬那層內褶"
+  },
+  {
+   "u": "repro",
+   "k": "outer-layer-of-prepuce",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：包皮只有單一摺疊，沒有公馬那層內褶"
+  },
+  {
+   "u": "repro",
+   "k": "outer-layer-of-prepuce",
+   "i": 2,
+   "g": "y",
+   "t": "公豬：包皮只有單一摺疊，背側另有包皮憩室（Male p.51）"
+  },
+  {
+   "u": "repro",
+   "k": "outer-layer-of-prepuce",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：包皮只有單一摺疊，沒有公馬那層內褶"
+  },
+  {
+   "u": "repro",
+   "k": "outer-layer-of-prepuce",
+   "i": 5,
+   "g": "y",
+   "t": "公貓：包皮只有單一摺疊，沒有公馬那層內褶"
+  },
+  {
+   "u": "repro",
+   "k": "inner-layer-of-prepuce",
+   "i": 0,
+   "g": "y",
+   "t": "單層包皮，包皮腔長而窄"
+  },
+  {
+   "u": "repro",
+   "k": "inner-layer-of-prepuce",
+   "i": 4,
+   "g": "y",
+   "t": "單層包皮，內層含靈敏黏膜，近遠端有包皮小帶連接龜頭"
+  },
+  {
+   "u": "repro",
+   "k": "fossa-of-glans-penis",
+   "i": 3,
+   "g": "y",
+   "t": "有：公馬龜頭窩呈鐘形凹陷，具尿道竇與短尿道突"
+  },
+  {
+   "u": "repro",
+   "k": "trabecula-of-corpus-cavernosum-penis",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：纖維彈性型，小柱以緻密結締組織為主，海綿腔隙小"
+  },
+  {
+   "u": "repro",
+   "k": "trabecula-of-corpus-cavernosum-penis",
+   "i": 1,
+   "g": "y",
+   "t": "小柱結構明確，腔室較公馬細密"
+  },
+  {
+   "u": "repro",
+   "k": "trabecula-of-corpus-cavernosum-penis",
+   "i": 2,
+   "g": "y",
+   "t": "小柱網狀分布，腔室大小不一"
+  },
+  {
+   "u": "repro",
+   "k": "trabecula-of-corpus-cavernosum-penis",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：肌海綿體型，海綿腔隙大，小柱富含平滑肌"
+  },
+  {
+   "u": "repro",
+   "k": "trabecula-of-corpus-cavernosum-penis",
+   "i": 4,
+   "g": "y",
+   "t": "小柱明顯；兩條陰莖海綿體向遠側延伸到陰莖骨為止，陰莖骨不在小柱內"
+  },
+  {
+   "u": "repro",
+   "k": "trabecula-of-corpus-cavernosum-penis",
+   "i": 5,
+   "g": "y",
+   "t": "小柱細密，陰莖骨周圍海綿體結構緻密"
+  },
+  {
+   "u": "repro",
+   "k": "tendinous-cord",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：腱索存在，龜頭腹側細條索"
+  },
+  {
+   "u": "repro",
+   "k": "duct-of-vesicular-gland",
+   "i": 1,
+   "g": "y",
+   "t": "單側導管短而粗，開口同公牛"
+  },
+  {
+   "u": "repro",
+   "k": "prostatic-artery",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：前列腺唯一副性腺，動脈極重要"
+  },
+  {
+   "u": "repro",
+   "k": "dorsal-artery-of-penis",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：動脈粗大、走行淺表，易觸診脈搏"
+  },
+  {
+   "u": "repro",
+   "k": "external-pudendal-artery-and-vein",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：外陰部動脈起自股深動脈的陰部腹壁幹，由腹股溝淺環穿出，延續支供應包皮"
+  },
+  {
+   "u": "repro",
+   "k": "dorsal-artery-and-vein-of-penis",
+   "i": 2,
+   "g": "y",
+   "t": "背溝淺，血管較表淺易見"
+  },
+  {
+   "u": "repro",
+   "k": "dorsal-artery-and-vein-of-penis",
+   "i": 5,
+   "g": "y",
+   "t": "結構精細，背動脈為主要供血來源"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-branch-of-dorsal-artery-of-penis",
+   "i": 0,
+   "g": "y",
+   "t": "公牛具明顯淺支分布包皮與龜頭"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-branch-of-dorsal-artery-of-penis",
+   "i": 1,
+   "g": "y",
+   "t": "公羊淺支發育良好供應包皮"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-branch-of-dorsal-artery-of-penis",
+   "i": 2,
+   "g": "y",
+   "t": "公豬淺支明確走向包皮"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-branch-of-dorsal-artery-of-penis",
+   "i": 3,
+   "g": "y",
+   "t": "公馬淺支分布龜頭與包皮皮膚"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-branch-of-dorsal-artery-of-penis",
+   "i": 4,
+   "g": "y",
+   "t": "公犬淺支供應包皮與龜頭皮膚"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-branch-of-dorsal-artery-of-penis",
+   "i": 5,
+   "g": "y",
+   "t": "公貓淺支分布包皮及龜頭皮膚"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-veins-of-glans-penis",
+   "i": 0,
+   "g": "y",
+   "t": "公牛龜頭皮下淺靜脈網明顯"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-veins-of-glans-penis",
+   "i": 1,
+   "g": "y",
+   "t": "公羊龜頭淺靜脈分布明確"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-veins-of-glans-penis",
+   "i": 2,
+   "g": "y",
+   "t": "公豬龜頭淺靜脈發育良好"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-veins-of-glans-penis",
+   "i": 3,
+   "g": "y",
+   "t": "公馬龜頭淺靜脈網絡豐富"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-veins-of-glans-penis",
+   "i": 4,
+   "g": "y",
+   "t": "公犬龜頭淺靜脈解剖明顯"
+  },
+  {
+   "u": "repro",
+   "k": "superficial-veins-of-glans-penis",
+   "i": 5,
+   "g": "y",
+   "t": "公貓龜頭淺靜脈構造明確"
+  },
+  {
+   "u": "repro",
+   "k": "vagina",
+   "i": 1,
+   "g": "y",
+   "t": "長約 15–20 cm，構造類似牛但較短，亦有陰道穹窿"
+  },
+  {
+   "u": "repro",
+   "k": "vagina",
+   "i": 3,
+   "g": "y",
+   "t": "長約 15–20 cm，黏膜具縱向皺襞，子宮頸外口呈小火山狀突入，有淺穹窿"
+  },
+  {
+   "u": "repro",
+   "k": "uterus",
+   "i": 1,
+   "g": "y",
+   "t": "雙角較短、捲曲，肉阜中央凹陷呈杯狀常具黑色素"
+  },
+  {
+   "u": "repro",
+   "k": "uterus",
+   "i": 2,
+   "g": "y",
+   "t": "雙角極長（可達 1–1.5 公尺），盤曲似小腸"
+  },
+  {
+   "u": "repro",
+   "k": "uterus",
+   "i": 3,
+   "g": "y",
+   "t": "雙角短、少彎曲，子宮體明顯，無肉阜（瀰漫胎盤）"
+  },
+  {
+   "u": "repro",
+   "k": "uterus",
+   "i": 4,
+   "g": "y",
+   "t": "雙角短、V 型，子宮體短，無肉阜（帶狀胎盤）"
+  },
+  {
+   "u": "repro",
+   "k": "uterus",
+   "i": 5,
+   "g": "y",
+   "t": "雙角短、V 型，子宮體極短，無肉阜（帶狀胎盤）"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-corpus-cavernosum-penis",
+   "i": 2,
+   "g": "y",
+   "t": "腳部較短粗"
+  },
+  {
+   "u": "repro",
+   "k": "crus-of-corpus-cavernosum-penis",
+   "i": 3,
+   "g": "y",
+   "t": "腳部細長明顯"
+  },
+  {
+   "u": "repro",
+   "k": "testicular-vessels",
+   "i": 4,
+   "g": "y",
+   "t": "精索中等粗細，動靜脈關係明確，觸診可及"
+  },
+  {
+   "u": "repro",
+   "k": "rectogenital-pouch",
+   "i": 4,
+   "g": "y",
+   "t": "存在，小型動物骨盆腔緊湊，陷凹深度中等"
+  },
+  {
+   "u": "repro",
+   "k": "rectogenital-pouch",
+   "i": 5,
+   "g": "y",
+   "t": "存在，小型動物骨盆腔緊湊，陷凹深度中等"
+  },
+  {
+   "u": "repro",
+   "k": "external-anal-sphincter",
+   "i": 0,
+   "g": "y",
+   "t": "公牛：肌帶厚實，腹側明顯與球海綿體肌融合。"
+  },
+  {
+   "u": "repro",
+   "k": "ischiourethralis-muscle",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：小橫肌，起自坐骨結節背面外側，纖維環圍住左右陰莖背靜脈的共同幹；不是尿道外括約肌"
+  },
+  {
+   "u": "repro",
+   "k": "ventral-perineal-artery-and-vein",
+   "i": 3,
+   "g": "y",
+   "t": "公馬會陰部淺層血管網含腹側會陰支"
+  },
+  {
+   "u": "repro",
+   "k": "common-trunk-of-deep-vein-of-penis-and-vein-of-bulbus-penis",
+   "i": 5,
+   "g": "y",
+   "t": "公貓小型食肉動物結構相同"
+  },
+  {
+   "u": "repro",
+   "k": "deep-vein-and-artery-of-penis",
+   "i": 5,
+   "g": "y",
+   "t": "結構精細，深動脈伴隨深靜脈走行"
+  },
+  {
+   "u": "repro",
+   "k": "circumflex-branch-of-dorsal-artery",
+   "i": 1,
+   "g": "y",
+   "t": "公羊龜頭較小但迴旋支仍清晰可辨"
+  },
+  {
+   "u": "repro",
+   "k": "deep-veins-of-glans-penis",
+   "i": 3,
+   "g": "y",
+   "t": "公馬：龜頭深靜脈存在，但龜頭結構較簡單"
+  },
+  {
+   "u": "repro",
+   "k": "fornix-of-prepuce",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：穹窿在包皮腔最深處、龜頭球旁（Male p.57、p.76），離陰莖骨前端很遠；勃起時消失"
+  },
+  {
+   "u": "repro",
+   "k": "deep-branch-of-dorsal-artery-of-penis-to-corpus-spongiosum-penis-around-urethra",
+   "i": 4,
+   "g": "y",
+   "t": "公犬：深支存在，但陰莖骨（os penis）發育影響走行關係"
+  },
+  {
+   "u": "repro",
+   "k": "vein-of-the-penis",
+   "i": 0,
+   "g": "y",
+   "t": "具明顯背淺靜脈與深靜脈系統"
+  },
+  {
+   "u": "repro",
+   "k": "anastomosis-of-deep-artery-of-penis-and-artery-of-bulb",
+   "i": 4,
+   "g": "y",
+   "t": "公犬骨陰莖發育但吻合仍存在"
+  },
+  {
+   "u": "repro",
+   "k": "infundibulum-of-uterine-tube",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：漏斗部明顯、繖部細長，位於卵巢囊內背側視可見"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-tube",
+   "i": 2,
+   "g": "y",
+   "t": "母豬：輸卵管極長且迂曲，峽部明顯狹窄，UTJ 為主要精子篩選關卡。"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-horn",
+   "i": 4,
+   "g": "y",
+   "t": "V 字形細長筆直，長約 12–15 cm，子宮體極短。"
+  },
+  {
+   "u": "repro",
+   "k": "intercornual-ligament",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：存在，但因子宮體較長、子宮角基底部距離較遠，韌帶相對較長"
+  },
+  {
+   "u": "repro",
+   "k": "intercornual-ligament",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：存在，連接雙側細長筆直子宮角基底部（V 字形分叉處）"
+  },
+  {
+   "u": "repro",
+   "k": "broad-ligament-of-uterus",
+   "i": 2,
+   "g": "y",
+   "t": "母豬：子宮角極長盈滿骨盆腔，闊韌帶（特別是子宮繫膜）相對極長且薄。"
+  },
+  {
+   "u": "repro",
+   "k": "broad-ligament-of-uterus",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：闊韌帶較短寬，子宮體明顯，懸韌帶附著於腰椎區腹壁而非肋骨。"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-body",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：子宮體中等長度（約 10–15 cm），雙角較短，體部明顯可辨"
+  },
+  {
+   "u": "repro",
+   "k": "cervix-uteri",
+   "i": 1,
+   "g": "y",
+   "t": "母羊：子宮頸較短、環狀褶緊密彎曲（約 4–7 道，講義未列、依文獻），頸管呈 S 狀，人工授精困難常需腹腔鏡或手術授精。"
+  },
+  {
+   "u": "repro",
+   "k": "labium",
+   "i": 1,
+   "g": "y",
+   "t": "中等厚度、被毛較少，發情時充血明顯"
+  },
+  {
+   "u": "repro",
+   "k": "granulosa-cells",
+   "i": 0,
+   "g": "y",
+   "t": "母牛：多層立方上皮，黃體素化明顯形成大黃體細胞"
+  },
+  {
+   "u": "repro",
+   "k": "granulosa-cells",
+   "i": 1,
+   "g": "y",
+   "t": "母羊：結構相似，季節性繁殖期顆粒細胞增生活躍"
+  },
+  {
+   "u": "repro",
+   "k": "granulosa-cells",
+   "i": 2,
+   "g": "y",
+   "t": "母豬：濾泡快速生長期顆粒細胞增生極快，排卵數多"
+  },
+  {
+   "u": "repro",
+   "k": "granulosa-cells",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：排出初級卵母細胞，顆粒細胞於排卵前即開始黃體素化（排卵前孕酮上升）"
+  },
+  {
+   "u": "repro",
+   "k": "granulosa-cells",
+   "i": 5,
+   "g": "y",
+   "t": "母貓：誘導排卵，顆粒細胞 LH 受體上調需交配刺激"
+  },
+  {
+   "u": "repro",
+   "k": "primary-follicles",
+   "i": 3,
+   "g": "y",
+   "t": "母馬皮質亦有初級濾泡，但皮質較薄"
+  },
+  {
+   "u": "repro",
+   "k": "degenerating-corpus-luteum-corpus-albicans",
+   "i": 2,
+   "g": "y",
+   "t": "母豬白體存在，但因多排卵常叢集難以單獨計數"
+  },
+  {
+   "u": "repro",
+   "k": "primordial-follicles",
+   "i": 1,
+   "g": "y",
+   "t": "皮質外層明顯，數量較牛少"
+  },
+  {
+   "u": "repro",
+   "k": "primordial-follicles",
+   "i": 2,
+   "g": "y",
+   "t": "皮質寬廣，原始濾泡數量極大"
+  },
+  {
+   "u": "repro",
+   "k": "oocyte",
+   "i": 4,
+   "g": "y",
+   "t": "直徑約 100–120 µm，排卵為初級卵母細胞（Germinal vesicle 期），於輸卵管內 2–3 天成熟"
+  },
+  {
+   "u": "repro",
+   "k": "oocyte",
+   "i": 5,
+   "g": "y",
+   "t": "直徑約 100–120 µm，誘導排卵，排卵時為次級卵母細胞（MII）"
+  },
+  {
+   "u": "repro",
+   "k": "zona-pellucida",
+   "i": 4,
+   "g": "y",
+   "t": "母犬透明帶厚度中等（約 12–18 µm），排卵為初級卵母細胞，透明帶成熟過程與其他物種不同"
+  },
+  {
+   "u": "repro",
+   "k": "proper-ligament-of-ovary",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：條索明顯，但卵巢位置較腹側"
+  },
+  {
+   "u": "repro",
+   "k": "proper-ligament-of-ovary",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：條索明顯，子宮角較短時張力較大"
+  },
+  {
+   "u": "repro",
+   "k": "medulla-zona-vasculosa",
+   "i": 5,
+   "g": "y",
+   "t": "結構精細，適應誘導排卵機制"
+  },
+  {
+   "u": "repro",
+   "k": "ovulated-oocyte",
+   "i": 4,
+   "g": "y",
+   "t": "有：母犬排出者為初級卵母細胞（GV 期），需於輸卵管內 2–3 天完成減數分裂才具受精能力"
+  },
+  {
+   "u": "repro",
+   "k": "isthmus-of-uterine-tube",
+   "i": 1,
+   "g": "y",
+   "t": "峽部短而明顯、肌層厚、管腔極窄"
+  },
+  {
+   "u": "repro",
+   "k": "isthmus-of-uterine-tube",
+   "i": 2,
+   "g": "y",
+   "t": "峽部極短（約 0.5–1 cm）、肌層極厚、彎曲"
+  },
+  {
+   "u": "repro",
+   "k": "isthmus-of-uterine-tube",
+   "i": 3,
+   "g": "y",
+   "t": "峽部短、肌層厚、管腔呈細縫狀"
+  },
+  {
+   "u": "repro",
+   "k": "isthmus-of-uterine-tube",
+   "i": 4,
+   "g": "y",
+   "t": "峽部短、肌層厚、管腔狹窄"
+  },
+  {
+   "u": "repro",
+   "k": "isthmus-of-uterine-tube",
+   "i": 5,
+   "g": "y",
+   "t": "峽部極短、肌層厚、管腔極細"
+  },
+  {
+   "u": "repro",
+   "k": "utero-tubal-junction",
+   "i": 0,
+   "g": "y",
+   "t": "母牛 UTJ 明顯彎曲、管腔極窄"
+  },
+  {
+   "u": "repro",
+   "k": "utero-tubal-junction",
+   "i": 1,
+   "g": "y",
+   "t": "母羊 UTJ 短而彎曲"
+  },
+  {
+   "u": "repro",
+   "k": "utero-tubal-junction",
+   "i": 2,
+   "g": "y",
+   "t": "母豬 UTJ 位於子宮角尖端內側，管腔狹窄但相對較直"
+  },
+  {
+   "u": "repro",
+   "k": "utero-tubal-junction",
+   "i": 3,
+   "g": "y",
+   "t": "母馬 UTJ 開口於子宮角尖端之輸卵管乳頭，僅讓分泌 PGE2 的胚胎通過"
+  },
+  {
+   "u": "repro",
+   "k": "ampullary-isthmic-junction",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：壺腹部寬而彎曲、峽部細窄，過渡帶明確且肌層驟厚"
+  },
+  {
+   "u": "repro",
+   "k": "ampulla-of-uterine-tube",
+   "i": 4,
+   "g": "y",
+   "t": "壺腹部短而寬，黏膜皺襞複雜，受精於此"
+  },
+  {
+   "u": "repro",
+   "k": "ampulla-of-uterine-tube",
+   "i": 5,
+   "g": "y",
+   "t": "壺腹部短寬，絨毛分支豐富，為受精場所"
+  },
+  {
+   "u": "repro",
+   "k": "ostium-of-uterine-tube",
+   "i": 4,
+   "g": "y",
+   "t": "開口位於卵巢囊內，繖部細長，部分繖由卵巢囊開口伸入腹膜腔"
+  },
+  {
+   "u": "repro",
+   "k": "cumulus-oophorus-and-oocyte",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：排卵為初級卵母細胞（GV 階段），卵丘仍在輸卵管內完成擴張與成熟"
+  },
+  {
+   "u": "repro",
+   "k": "internal-cervical-os",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：內口明確，子宮頸短，其尾端（非子宮體）突入陰道形成陰道部"
+  },
+  {
+   "u": "repro",
+   "k": "internal-cervical-os",
+   "i": 5,
+   "g": "y",
+   "t": "母貓：內口明確，雙角子宮體短，內口靠近子宮分叉"
+  },
+  {
+   "u": "repro",
+   "k": "external-cervical-os",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：子宮頸平滑，外口呈火山狀隆起中央小孔，有淺穹窿"
+  },
+  {
+   "u": "repro",
+   "k": "vestibule",
+   "i": 1,
+   "g": "y",
+   "t": "母羊：前庭完整，尿道外口腹側有尿道下憩室（講義 p.38）；前庭腺以小前庭腺為主"
+  },
+  {
+   "u": "repro",
+   "k": "vestibule",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：前庭寬大，尿道外口位於腹側壁明顯凹陷處；前庭腺為小前庭腺"
+  },
+  {
+   "u": "repro",
+   "k": "vestibule",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：前庭中等長度，發情期黏膜充血水腫明顯，尿道外口位於腹側壁小乳頭"
+  },
+  {
+   "u": "repro",
+   "k": "cervical-canal",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：管長約 5–7.5 cm，具縱向子宮頸皺襞，突入陰道如「小火山」並形成穹窿，發情期鬆弛"
+  },
+  {
+   "u": "repro",
+   "k": "mesosalpinx",
+   "i": 0,
+   "g": "y",
+   "t": "為闊韌帶明確組成部分"
+  },
+  {
+   "u": "repro",
+   "k": "mesosalpinx",
+   "i": 1,
+   "g": "y",
+   "t": "為闊韌帶明確組成部分"
+  },
+  {
+   "u": "repro",
+   "k": "mesometrium",
+   "i": 0,
+   "g": "y",
+   "t": "闊韌帶極寬大，子宮繫膜佔大部分"
+  },
+  {
+   "u": "repro",
+   "k": "mesometrium",
+   "i": 3,
+   "g": "y",
+   "t": "子宮體大、雙角短，繫膜附著於子宮背側"
+  },
+  {
+   "u": "repro",
+   "k": "myometrium",
+   "i": 3,
+   "g": "y",
+   "t": "母馬子宮肌層發達，子宮體大、雙角較短"
+  },
+  {
+   "u": "repro",
+   "k": "external-uterine-bifurcation",
+   "i": 3,
+   "g": "y",
+   "t": "分叉明顯但子宮體較長，角度較鈍"
+  },
+  {
+   "u": "repro",
+   "k": "external-uterine-bifurcation",
+   "i": 4,
+   "g": "y",
+   "t": "分叉明顯，子宮角細長筆直"
+  },
+  {
+   "u": "repro",
+   "k": "external-uterine-bifurcation",
+   "i": 5,
+   "g": "y",
+   "t": "分叉明顯，子宮角細長筆直"
+  },
+  {
+   "u": "repro",
+   "k": "utero-ovarian-ligament",
+   "i": 0,
+   "g": "y",
+   "t": "短索狀，明顯可見"
+  },
+  {
+   "u": "repro",
+   "k": "utero-ovarian-ligament",
+   "i": 1,
+   "g": "y",
+   "t": "短索狀，明顯可見"
+  },
+  {
+   "u": "repro",
+   "k": "utero-ovarian-ligament",
+   "i": 4,
+   "g": "y",
+   "t": "短索狀，易於剝離辨識"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-bifurcation",
+   "i": 2,
+   "g": "y",
+   "t": "外分叉明顯（母豬子宮體短、子宮角極長；母馬子宮體大、兩角呈 T 形分開）"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-bifurcation",
+   "i": 3,
+   "g": "y",
+   "t": "外分叉明顯（母豬子宮體短、子宮角極長；母馬子宮體大、兩角呈 T 形分開）"
+  },
+  {
+   "u": "repro",
+   "k": "suspensory-ligament-of-uterus",
+   "i": 3,
+   "g": "y",
+   "t": "短而寬，附著於最後肋骨腹面"
+  },
+  {
+   "u": "repro",
+   "k": "orifice-of-minor-vestibular-gland",
+   "i": 1,
+   "g": "y",
+   "t": "母羊有小前庭腺（講義 p.33）"
+  },
+  {
+   "u": "repro",
+   "k": "orifice-of-minor-vestibular-gland",
+   "i": 2,
+   "g": "y",
+   "t": "母豬前庭底壁具明顯成排小開口"
+  },
+  {
+   "u": "repro",
+   "k": "orifice-of-minor-vestibular-gland",
+   "i": 3,
+   "g": "y",
+   "t": "母馬前庭具發達小前庭腺口"
+  },
+  {
+   "u": "repro",
+   "k": "orifice-of-minor-vestibular-gland",
+   "i": 4,
+   "g": "y",
+   "t": "母犬前庭底壁可見多個小開口"
+  },
+  {
+   "u": "repro",
+   "k": "descending-uterine-tube",
+   "i": 1,
+   "g": "y",
+   "t": "母羊：峽部中等長度（約 8–12 cm），UTJ 狹窄明確。"
+  },
+  {
+   "u": "repro",
+   "k": "descending-uterine-tube",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：峽部短而肌層厚，UTJ 為主要胚胎進入子宮的限速關卡。"
+  },
+  {
+   "u": "repro",
+   "k": "descending-uterine-tube",
+   "i": 4,
+   "g": "y",
+   "t": "母犬：峽部短（約 1–2 cm），UTJ 明顯，易發生黏液栓阻隔。"
+  },
+  {
+   "u": "repro",
+   "k": "ovarian-bursa",
+   "i": 2,
+   "g": "y",
+   "t": "母豬：發達，卵巢大部分被囊包住"
+  },
+  {
+   "u": "repro",
+   "k": "ovarian-bursa",
+   "i": 5,
+   "g": "y",
+   "t": "母貓：和母犬相似，但脂肪較少，卵巢較容易看見"
+  },
+  {
+   "u": "repro",
+   "k": "ovarian-artery-and-vein",
+   "i": 3,
+   "g": "y",
+   "t": "母馬：卵巢懸韌帶極短，動靜脈幾乎垂直進入卵巢囊，右靜脈常雙重"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-part-of-uterine-tube",
+   "i": 0,
+   "g": "y",
+   "t": "管腔極窄、肌層極厚，UTJ 明顯"
+  },
+  {
+   "u": "repro",
+   "k": "uterine-part-of-uterine-tube",
+   "i": 1,
+   "g": "y",
+   "t": "管腔極窄、肌層極厚，UTJ 明顯"
+  },
+  {
+   "u": "repro",
+   "k": "vaginal-ostium",
+   "i": 1,
+   "g": "y",
+   "t": "羊：與牛相似，但前庭較短，陰道口較靠近外陰唇"
+  },
+  {
+   "u": "repro",
+   "k": "vaginal-ostium",
+   "i": 4,
+   "g": "y",
+   "t": "犬：陰道口背側有明顯殘留皺襞（處女膜殘留），腹側緊鄰隆起的尿道結節"
+  },
+  {
+   "u": "repro",
+   "k": "ovarian-artery",
+   "i": 2,
+   "g": "y",
+   "t": "走行較短（約 15–20 cm），常與子宮動脈早期吻合"
+  },
+  {
+   "u": "avian",
+   "k": "feather",
+   "i": 3,
+   "g": "y",
+   "t": "擁有特化粉絨羽持續產生羽粉，羽色多樣"
+  },
+  {
+   "u": "avian",
+   "k": "lung",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽肺旁支氣管發達，部分鳥類具額外氣囊分支"
+  },
+  {
+   "u": "avian",
+   "k": "cranium",
+   "i": 0,
+   "g": "y",
+   "t": "頭頂骨融合完全，頂羽明顯"
+  },
+  {
+   "u": "avian",
+   "k": "cranium",
+   "i": 3,
+   "g": "y",
+   "t": "頭頂寬闊，部分品種具冠羽"
+  },
+  {
+   "u": "avian",
+   "k": "belly",
+   "i": 1,
+   "g": "y",
+   "t": "腹部較平坦、皮下脂肪較少，水禽腹部常有較密絨羽保溫"
+  },
+  {
+   "u": "avian",
+   "k": "arm",
+   "i": 2,
+   "g": "y",
+   "t": "肱骨短而寬、胸肌嵴巨大，提供高頻拍翅槓桿"
+  },
+  {
+   "u": "avian",
+   "k": "forearm",
+   "i": 0,
+   "g": "y",
+   "t": "次級飛羽排列緊密，飛行型態以短程拍翅為主"
+  },
+  {
+   "u": "avian",
+   "k": "side",
+   "i": 3,
+   "g": "y",
+   "t": "側腹羽色豐富，部分雄鳥具飾羽"
+  },
+  {
+   "u": "avian",
+   "k": "hand",
+   "i": 0,
+   "g": "y",
+   "t": "腕掌骨融合、三指、初級飛羽9-10枚"
+  },
+  {
+   "u": "avian",
+   "k": "beak",
+   "i": 0,
+   "g": "y",
+   "t": "喙短而強壯，呈圓錐形"
+  },
+  {
+   "u": "avian",
+   "k": "beak",
+   "i": 2,
+   "g": "y",
+   "t": "喙細長，基部有白色肉質蠟膜"
+  },
+  {
+   "u": "avian",
+   "k": "beak",
+   "i": 4,
+   "g": "y",
+   "t": "上喙強烈下鉤，cere 明顯，tomium 銳利，下喙短強，撕裂功能最發達"
+  },
+  {
+   "u": "avian",
+   "k": "cere",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽：具蠟膜，發達且顏色多為黃/橙/藍灰，幼鳥與成鳥不同"
+  },
+  {
+   "u": "avian",
+   "k": "nostril",
+   "i": 4,
+   "g": "y",
+   "t": "鼻孔開在蠟膜上，部分隼類鼻孔內有小骨柱"
+  },
+  {
+   "u": "avian",
+   "k": "ear-lobe",
+   "i": 0,
+   "g": "y",
+   "t": "單冠雞耳垂明顯、大小顏色差異大，為品種特徵關鍵。"
+  },
+  {
+   "u": "avian",
+   "k": "wattle",
+   "i": 0,
+   "g": "y",
+   "t": "雄雞發達、雌雞較小，紅色充血明顯"
+  },
+  {
+   "u": "avian",
+   "k": "rhamphotheca",
+   "i": 0,
+   "g": "y",
+   "t": "雞：上喙鞘彎曲、喙緣具微細鋸齒"
+  },
+  {
+   "u": "avian",
+   "k": "rhamphotheca",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽：上喙鞘尖端強烈鉤曲、喙緣鋒利、下喙鞘較短"
+  },
+  {
+   "u": "avian",
+   "k": "upper-beak",
+   "i": 0,
+   "g": "y",
+   "t": "短而強壯，略向下彎"
+  },
+  {
+   "u": "avian",
+   "k": "upper-beak",
+   "i": 2,
+   "g": "y",
+   "t": "細長，基部有白色蠟膜"
+  },
+  {
+   "u": "avian",
+   "k": "tomium",
+   "i": 0,
+   "g": "y",
+   "t": "雞：喙緣銳利微彎，適合啄食顆粒"
+  },
+  {
+   "u": "avian",
+   "k": "tomium",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：喙緣較平直薄，適合拾食種子"
+  },
+  {
+   "u": "avian",
+   "k": "tongue",
+   "i": 2,
+   "g": "y",
+   "t": "舌窄尖、角質化"
+  },
+  {
+   "u": "avian",
+   "k": "lower-beak",
+   "i": 0,
+   "g": "y",
+   "t": "短而強壯"
+  },
+  {
+   "u": "avian",
+   "k": "lower-beak",
+   "i": 2,
+   "g": "y",
+   "t": "細長"
+  },
+  {
+   "u": "avian",
+   "k": "lower-beak",
+   "i": 3,
+   "g": "y",
+   "t": "短而寬，咬合力強"
+  },
+  {
+   "u": "avian",
+   "k": "lower-beak",
+   "i": 4,
+   "g": "y",
+   "t": "較上喙短，配合鉤狀上喙撕肉"
+  },
+  {
+   "u": "avian",
+   "k": "barb",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽：飛羽外羽片羽枝窄而硬、內羽片寬，減少渦流噪音"
+  },
+  {
+   "u": "avian",
+   "k": "culmen",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：脊線細長，基部常有蠟膜（cere）覆蓋"
+  },
+  {
+   "u": "avian",
+   "k": "taste-bud",
+   "i": 1,
+   "g": "y",
+   "t": "分布同雞，水禽舌乳頭發達但味蕾仍集中於舌根、咽部"
+  },
+  {
+   "u": "avian",
+   "k": "esophagus",
+   "i": 3,
+   "g": "y",
+   "t": "頸部長、嗉囊發達（部分鳥類可分泌嗉囊乳）"
+  },
+  {
+   "u": "avian",
+   "k": "anterior-mandibular-region",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽：舌較短、舌乳頭銳利、適合撕裂進食"
+  },
+  {
+   "u": "avian",
+   "k": "base-of-oral-cavity",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽：舌較短、角質化強、乳頭明顯，喉口大"
+  },
+  {
+   "u": "avian",
+   "k": "contour-feather",
+   "i": 3,
+   "g": "y",
+   "t": "體羽色彩豐富，飛羽適應攀爬與短距飛行"
+  },
+  {
+   "u": "avian",
+   "k": "vane",
+   "i": 1,
+   "g": "y",
+   "t": "鴨鵝羽片具優異防水性，羽小枝扣合緊密"
+  },
+  {
+   "u": "avian",
+   "k": "vane",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡羽片結構完整，部分品種具特殊顏色結構"
+  },
+  {
+   "u": "avian",
+   "k": "vane",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽飛羽羽片具特化鋸齒緣（部分品種）減少飛行噪音"
+  },
+  {
+   "u": "avian",
+   "k": "proximal-barbule",
+   "i": 0,
+   "g": "y",
+   "t": "雞具典型近端羽小枝結構"
+  },
+  {
+   "u": "avian",
+   "k": "proximal-barbule",
+   "i": 1,
+   "g": "y",
+   "t": "鴨鵝近端羽小枝發育完善"
+  },
+  {
+   "u": "avian",
+   "k": "proximal-barbule",
+   "i": 2,
+   "g": "y",
+   "t": "鴿近端羽小枝結構明顯"
+  },
+  {
+   "u": "avian",
+   "k": "proximal-barbule",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡近端羽小枝發育良好"
+  },
+  {
+   "u": "avian",
+   "k": "proximal-barbule",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽近端羽小枝構造完整"
+  },
+  {
+   "u": "avian",
+   "k": "distal-barbule",
+   "i": 0,
+   "g": "y",
+   "t": "正羽與飛羽遠端羽小枝發育完善，鉤棘明顯"
+  },
+  {
+   "u": "avian",
+   "k": "distal-barbule",
+   "i": 1,
+   "g": "y",
+   "t": "水禽羽片緊密，遠端羽小枝鉤合密度高"
+  },
+  {
+   "u": "avian",
+   "k": "distal-barbule",
+   "i": 2,
+   "g": "y",
+   "t": "飛羽遠端羽小枝鉤棘強健，適應高速飛行"
+  },
+  {
+   "u": "avian",
+   "k": "distal-barbule",
+   "i": 3,
+   "g": "y",
+   "t": "具完善遠端羽小枝鉤合結構"
+  },
+  {
+   "u": "avian",
+   "k": "distal-barbule",
+   "i": 4,
+   "g": "y",
+   "t": "飛羽遠端羽小枝鉤棘發達，羽片堅韌"
+  },
+  {
+   "u": "avian",
+   "k": "down-feather",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡具絨羽，部分品種有粉絨羽"
+  },
+  {
+   "u": "avian",
+   "k": "afterfeather",
+   "i": 0,
+   "g": "y",
+   "t": "雞副羽明顯，羽根基部可見短小羽枝簇"
+  },
+  {
+   "u": "avian",
+   "k": "rectrix",
+   "i": 3,
+   "g": "y",
+   "t": "具 12 枚尾羽，長度較長，羽片較窄，助於機動"
+  },
+  {
+   "u": "avian",
+   "k": "primary-feather",
+   "i": 2,
+   "g": "y",
+   "t": "鴿具 10 條初級飛羽，P9–P10 末端具缺刻（notch）利於高速飛行。"
+  },
+  {
+   "u": "avian",
+   "k": "primary-feather",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡具 10 條初級飛羽，羽軸強韌適應攀爬與短程爆發飛行。"
+  },
+  {
+   "u": "avian",
+   "k": "primary-feather",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽具 10 條初級飛羽，P7–P10 末端明顯缺刻形成「指狀翼尖」，利於滑翔與盤旋。"
+  },
+  {
+   "u": "avian",
+   "k": "secondary-feather",
+   "i": 1,
+   "g": "y",
+   "t": "鴨鵝：次級飛羽發達，部分品種具金屬光澤鏡羽（speculum）。"
+  },
+  {
+   "u": "avian",
+   "k": "wing",
+   "i": 0,
+   "g": "y",
+   "t": "雞：飛羽完整，但只能短距離飛行"
+  },
+  {
+   "u": "avian",
+   "k": "wing",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽：初級飛羽末端有缺刻（emargination），利於翱翔"
+  },
+  {
+   "u": "avian",
+   "k": "third-digit",
+   "i": 5,
+   "g": "y",
+   "t": "哺乳類也有第三趾（馬只剩這一趾）"
+  },
+  {
+   "u": "avian",
+   "k": "scale",
+   "i": 1,
+   "g": "y",
+   "t": "腿趾被鱗片，趾間具蹼膜邊緣有小皮瓣"
+  },
+  {
+   "u": "avian",
+   "k": "leg-and-foot",
+   "i": 1,
+   "g": "y",
+   "t": "四趾不等趾型（anisodactyl），第二至四趾具完整趾間蹼，第一趾具小型趾緣皮瓣"
+  },
+  {
+   "u": "avian",
+   "k": "epidermis",
+   "i": 0,
+   "g": "y",
+   "t": "雞：表皮薄、角質層明顯，足鱗發達"
+  },
+  {
+   "u": "avian",
+   "k": "epidermis",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：表皮基本構造相同，飛羽羽囊表皮高度特化"
+  },
+  {
+   "u": "avian",
+   "k": "feather-pulp",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡羽毛色素細胞集中於羽髓外緣生發區"
+  },
+  {
+   "u": "avian",
+   "k": "stratum-corneum",
+   "i": 0,
+   "g": "y",
+   "t": "雞：角質層薄、角化明顯，趾端形成角質爪"
+  },
+  {
+   "u": "avian",
+   "k": "stratum-corneum",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：角質層薄，飛羽羽鞘脫落快，適應飛行"
+  },
+  {
+   "u": "avian",
+   "k": "stratum-corneum",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：嘴邊與趾端角質層特化成堅硬角質喙鞘與爪"
+  },
+  {
+   "u": "avian",
+   "k": "epidermal-cell",
+   "i": 0,
+   "g": "y",
+   "t": "表皮薄、角化明顯、分泌脂質"
+  },
+  {
+   "u": "avian",
+   "k": "epidermal-cell",
+   "i": 2,
+   "g": "y",
+   "t": "表皮薄、飛羽生長需快速角化"
+  },
+  {
+   "u": "avian",
+   "k": "skin",
+   "i": 0,
+   "g": "y",
+   "t": "皮膚薄、血管少、鬆散"
+  },
+  {
+   "u": "avian",
+   "k": "skin",
+   "i": 1,
+   "g": "y",
+   "t": "皮膚薄、血管少、鬆散"
+  },
+  {
+   "u": "avian",
+   "k": "skin",
+   "i": 2,
+   "g": "y",
+   "t": "皮膚薄、血管少、鬆散"
+  },
+  {
+   "u": "avian",
+   "k": "skin",
+   "i": 3,
+   "g": "y",
+   "t": "皮膚薄、血管少、鬆散"
+  },
+  {
+   "u": "avian",
+   "k": "skin",
+   "i": 4,
+   "g": "y",
+   "t": "皮膚薄、血管少、鬆散"
+  },
+  {
+   "u": "avian",
+   "k": "groin",
+   "i": 2,
+   "g": "y",
+   "t": "鴿腹股溝區皮膚薄，適合皮下給藥"
+  },
+  {
+   "u": "avian",
+   "k": "supracoracoideus-muscle",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：發達，適應短距離快速飛行與攀爬"
+  },
+  {
+   "u": "avian",
+   "k": "pectoralis-thoracicus-muscle",
+   "i": 0,
+   "g": "y",
+   "t": "雞：肌腹極大，適合短距爆發飛行"
+  },
+  {
+   "u": "avian",
+   "k": "pectoralis-thoracicus-muscle",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：肌腹發達，配合短寬翅膀進行靈活飛行"
+  },
+  {
+   "u": "avian",
+   "k": "sternum",
+   "i": 3,
+   "g": "y",
+   "t": "龍骨突發達，但胸骨側緣常有明顯缺刻"
+  },
+  {
+   "u": "avian",
+   "k": "humerus",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：肱骨短而寬，胸肌嵴巨大，適應高頻拍翅"
+  },
+  {
+   "u": "avian",
+   "k": "clavicle",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：叉骨粗壯，適應攀爬與短程飛行"
+  },
+  {
+   "u": "avian",
+   "k": "pectoral-muscle",
+   "i": 0,
+   "g": "y",
+   "t": "淺深胸肌發達，龍骨突高"
+  },
+  {
+   "u": "avian",
+   "k": "pectoral-muscle",
+   "i": 1,
+   "g": "y",
+   "t": "淺深胸肌發達，龍骨突高"
+  },
+  {
+   "u": "avian",
+   "k": "pectoral-muscle",
+   "i": 2,
+   "g": "y",
+   "t": "淺深胸肌極發達，飛行力強"
+  },
+  {
+   "u": "avian",
+   "k": "pectoral-muscle",
+   "i": 3,
+   "g": "y",
+   "t": "淺深胸肌發達，適應攀爬短飛"
+  },
+  {
+   "u": "avian",
+   "k": "pectoral-muscle",
+   "i": 4,
+   "g": "y",
+   "t": "淺深胸肌極發達，攻擊捕獵需爆發力"
+  },
+  {
+   "u": "avian",
+   "k": "colon",
+   "i": 0,
+   "g": "y",
+   "t": "短直管"
+  },
+  {
+   "u": "avian",
+   "k": "colon",
+   "i": 1,
+   "g": "y",
+   "t": "較雞稍長，但仍極短"
+  },
+  {
+   "u": "avian",
+   "k": "colon",
+   "i": 3,
+   "g": "y",
+   "t": "短直管，長度視體型而異"
+  },
+  {
+   "u": "avian",
+   "k": "colon",
+   "i": 4,
+   "g": "y",
+   "t": "短直管，猛禽較明顯"
+  },
+  {
+   "u": "avian",
+   "k": "proctodeum",
+   "i": 3,
+   "g": "y",
+   "t": "基本結構同雞，腺體大小有差"
+  },
+  {
+   "u": "avian",
+   "k": "cloacal-bursa",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡具有華氏囊，大小隨物種不同"
+  },
+  {
+   "u": "avian",
+   "k": "ear",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：耳羽覆蓋完整，飛行時減少風噪干擾"
+  },
+  {
+   "u": "avian",
+   "k": "ear",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽：耳羽特別發達，部分物種（如貓頭鷹）左右耳孔高度不對稱，利於聲源定位"
+  },
+  {
+   "u": "avian",
+   "k": "trachea",
+   "i": 4,
+   "g": "y",
+   "t": "氣管較長，鳴管構造與鴿類相似但體型較大"
+  },
+  {
+   "u": "avian",
+   "k": "liver",
+   "i": 3,
+   "g": "y",
+   "t": "雙葉明顯，體型較小"
+  },
+  {
+   "u": "avian",
+   "k": "testis",
+   "i": 1,
+   "g": "y",
+   "t": "鴨鵝：成對，部分鴨類有陰莖"
+  },
+  {
+   "u": "avian",
+   "k": "ductus-deferens",
+   "i": 1,
+   "g": "y",
+   "t": "具輸精管，部分鴨類另具陰莖構造"
+  },
+  {
+   "u": "avian",
+   "k": "ductus-deferens",
+   "i": 5,
+   "g": "y",
+   "t": "哺乳類具輸精管（vas deferens），解剖位置與功能相似但伴隨精囊、前列腺等第二性腺"
+  },
+  {
+   "u": "avian",
+   "k": "jugular-vein",
+   "i": 0,
+   "g": "y",
+   "t": "右頸靜脈較粗、表淺，小型鳥常用來採血"
+  },
+  {
+   "u": "avian",
+   "k": "jugular-vein",
+   "i": 3,
+   "g": "y",
+   "t": "右頸靜脈表淺，小型鸚鵡常用來採血"
+  },
+  {
+   "u": "avian",
+   "k": "thymus",
+   "i": 5,
+   "g": "y",
+   "t": "哺乳類胸腺位於前縱隔/頸部，同為 T 細胞分化器官"
+  },
+  {
+   "u": "avian",
+   "k": "lobe-of-liver",
+   "i": 3,
+   "g": "y",
+   "t": "多數鸚鵡沒有膽囊"
+  },
+  {
+   "u": "avian",
+   "k": "pyloric-part-of-stomach",
+   "i": 0,
+   "g": "y",
+   "t": "雞：短管狀，幽門括約肌明顯"
+  },
+  {
+   "u": "avian",
+   "k": "pyloric-part-of-stomach",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：短而寬，括約肌發達"
+  },
+  {
+   "u": "avian",
+   "k": "thick-muscle-of-ventriculus",
+   "i": 1,
+   "g": "y",
+   "t": "肌層厚實但腹背側差異較雞小"
+  },
+  {
+   "u": "avian",
+   "k": "thin-muscle-of-ventriculus",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：存在，可見明顯薄肌帶"
+  },
+  {
+   "u": "avian",
+   "k": "lateral-part-of-left-lobe-of-liver",
+   "i": 1,
+   "g": "y",
+   "t": "發達，形態似雞但較寬"
+  },
+  {
+   "u": "avian",
+   "k": "jejunum",
+   "i": 0,
+   "g": "y",
+   "t": "盤曲度高、長度佔小腸大部"
+  },
+  {
+   "u": "avian",
+   "k": "jejunum",
+   "i": 1,
+   "g": "y",
+   "t": "盤曲較雞少、管徑較粗"
+  },
+  {
+   "u": "avian",
+   "k": "large-intestine",
+   "i": 1,
+   "g": "y",
+   "t": "雙盲腸發達，形態似雞但相對較長"
+  },
+  {
+   "u": "avian",
+   "k": "rectum",
+   "i": 0,
+   "g": "y",
+   "t": "短直管，黏膜平滑"
+  },
+  {
+   "u": "avian",
+   "k": "rectum",
+   "i": 3,
+   "g": "y",
+   "t": "短而寬，適應果實食性"
+  },
+  {
+   "u": "avian",
+   "k": "longitudinal-muscle",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：發達，適應飛行輕量化但排泄需求高"
+  },
+  {
+   "u": "avian",
+   "k": "syrinx",
+   "i": 0,
+   "g": "y",
+   "t": "具完整鳴管，發聲多為單音或簡單叫聲"
+  },
+  {
+   "u": "avian",
+   "k": "syrinx",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡鳴管有特化肌肉，模仿能力強"
+  },
+  {
+   "u": "avian",
+   "k": "interclavicular-air-sac",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：飛行適應下擴張囊極發達，深入多數氣化骨"
+  },
+  {
+   "u": "avian",
+   "k": "rib-cage",
+   "i": 2,
+   "g": "y",
+   "t": "飛行適應下胸骨龍骨突高大、肋骨輕薄氣化"
+  },
+  {
+   "u": "avian",
+   "k": "epididymis",
+   "i": 1,
+   "g": "y",
+   "t": "鴨鵝具副睪，部分鴨類有陰莖"
+  },
+  {
+   "u": "avian",
+   "k": "mature-ovum",
+   "i": 5,
+   "g": "y",
+   "t": "哺乳類雙側卵巢皆功能性，排出微小卵母細胞（約 0.1 mm）經輸卵管纖毛輸送"
+  },
+  {
+   "u": "avian",
+   "k": "ostium",
+   "i": 4,
+   "g": "y",
+   "t": "部分品種右側輸卵管口具功能"
+  },
+  {
+   "u": "avian",
+   "k": "infundibulum",
+   "i": 4,
+   "g": "y",
+   "t": "猛禽部分種類右側輸卵管功能性較大，漏斗部同側發達"
+  },
+  {
+   "u": "avian",
+   "k": "magnum",
+   "i": 4,
+   "g": "y",
+   "t": "存在，部分猛禽右側亦功能性"
+  },
+  {
+   "u": "avian",
+   "k": "follicle",
+   "i": 1,
+   "g": "y",
+   "t": "成熟卵泡數較少，發育模式類似雞"
+  },
+  {
+   "u": "avian",
+   "k": "follicle",
+   "i": 2,
+   "g": "y",
+   "t": "單側卵巢具多枚同步發育卵泡，數量較雞少"
+  },
+  {
+   "u": "avian",
+   "k": "follicle",
+   "i": 3,
+   "g": "y",
+   "t": "卵泡發育週期較長，成熟卵泡大小差異明顯"
+  },
+  {
+   "u": "avian",
+   "k": "utero-vaginal-junction",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡具 UVJ 與 SST，細節文獻較少"
+  },
+  {
+   "u": "avian",
+   "k": "atrium",
+   "i": 0,
+   "g": "y",
+   "t": "左心房明顯，壁薄，接收肺靜脈血"
+  },
+  {
+   "u": "avian",
+   "k": "atrium",
+   "i": 1,
+   "g": "y",
+   "t": "左心房明顯，壁薄，接收肺靜脈血"
+  },
+  {
+   "u": "avian",
+   "k": "atrium",
+   "i": 2,
+   "g": "y",
+   "t": "左心房明顯，壁薄，接收肺靜脈血"
+  },
+  {
+   "u": "avian",
+   "k": "atrium",
+   "i": 3,
+   "g": "y",
+   "t": "左心房明顯，壁薄，接收肺靜脈血"
+  },
+  {
+   "u": "avian",
+   "k": "atrium",
+   "i": 4,
+   "g": "y",
+   "t": "左心房明顯，壁薄，接收肺靜脈血"
+  },
+  {
+   "u": "avian",
+   "k": "brachial-artery",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：肱動脈明顯，支撐攀爬與短距離爆發飛行"
+  },
+  {
+   "u": "avian",
+   "k": "cranial-mesenteric-artery",
+   "i": 1,
+   "g": "y",
+   "t": "單一主幹，供應小腸與盲腸"
+  },
+  {
+   "u": "avian",
+   "k": "cranial-mesenteric-artery",
+   "i": 2,
+   "g": "y",
+   "t": "單一主幹，供應小腸與盲腸"
+  },
+  {
+   "u": "avian",
+   "k": "cranial-mesenteric-artery",
+   "i": 3,
+   "g": "y",
+   "t": "單一主幹，供應小腸與盲腸"
+  },
+  {
+   "u": "avian",
+   "k": "cranial-mesenteric-artery",
+   "i": 4,
+   "g": "y",
+   "t": "單一主幹，供應小腸與盲腸"
+  },
+  {
+   "u": "avian",
+   "k": "caudal-renal-vein",
+   "i": 2,
+   "g": "y",
+   "t": "鴿：尾腎靜脈存在，大小與腎臟比例相稱"
+  },
+  {
+   "u": "avian",
+   "k": "femoral-vein",
+   "i": 1,
+   "g": "y",
+   "t": "水禽大腿較短，走行較淺表"
+  },
+  {
+   "u": "avian",
+   "k": "femoral-vein",
+   "i": 2,
+   "g": "y",
+   "t": "飛行肌發達，後肢靜脈回流量相對較小"
+  },
+  {
+   "u": "avian",
+   "k": "medial-metatarsal-vein",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：中大型鸚鵡常用，小型種較難"
+  },
+  {
+   "u": "avian",
+   "k": "occipital-venous-sinus",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：構造相似，臨床較少作為採血首選"
+  },
+  {
+   "u": "avian",
+   "k": "occipital-venous-sinus",
+   "i": 5,
+   "g": "y",
+   "t": "哺乳類：有對應枕竇，屬硬腦膜竇系統一部分"
+  },
+  {
+   "u": "avian",
+   "k": "disseminated-lymphoid-tissue",
+   "i": 2,
+   "g": "y",
+   "t": "腸道淋巴小結發育良好"
+  },
+  {
+   "u": "avian",
+   "k": "disseminated-lymphoid-tissue",
+   "i": 4,
+   "g": "y",
+   "t": "盲腸扁桃體等特化結構明顯"
+  },
+  {
+   "u": "avian",
+   "k": "eyelid",
+   "i": 5,
+   "g": "y",
+   "t": "有上下眼瞼與第三眼瞼，但眨眼主要靠上眼瞼"
+  },
+  {
+   "u": "avian",
+   "k": "upper-eyelid",
+   "i": 0,
+   "g": "y",
+   "t": "具小羽毛邊緣，睡眠閉合"
+  },
+  {
+   "u": "avian",
+   "k": "lower-eyelid",
+   "i": 0,
+   "g": "y",
+   "t": "薄且活動大，邊緣具小羽毛"
+  },
+  {
+   "u": "avian",
+   "k": "parathyroid-gland",
+   "i": 0,
+   "g": "y",
+   "t": "雞：每側 2 顆明顯小腺體"
+  },
+  {
+   "u": "avian",
+   "k": "parathyroid-gland",
+   "i": 3,
+   "g": "y",
+   "t": "鸚鵡：每側 2 顆，大小隨體型變異"
+  },
+  {
+   "u": "avian",
+   "k": "carotid-body-artery",
+   "i": 0,
+   "g": "y",
+   "t": "雞具明確頸動脈小體動脈"
+  },
+  {
+   "u": "avian",
+   "k": "ultimobranchial-body",
+   "i": 0,
+   "g": "y",
+   "t": "雞明顯成對小結節"
+  },
+  {
+   "u": "neuro",
+   "k": "purkinje-cell",
+   "i": 0,
+   "g": "y",
+   "t": "小腦皮質排成單層的大型抑制性神經元"
+  },
+  {
+   "u": "neuro",
+   "k": "grey-matter",
+   "i": 0,
+   "g": "y",
+   "t": "大腦、小腦表面為皮質，脊髓灰質在中央呈 H 形"
+  },
+  {
+   "u": "neuro",
+   "k": "oligodendrocyte",
+   "i": 0,
+   "g": "y",
+   "t": "中樞神經系統的髓鞘形成細胞"
+  },
+  {
+   "u": "neuro",
+   "k": "fasciculus",
+   "i": 0,
+   "g": "y",
+   "t": "名詞定義通用：功能相同的一小束纖維"
+  },
+  {
+   "u": "neuro",
+   "k": "claustrum",
+   "i": 0,
+   "g": "y",
+   "t": "有，位於殼核外側的薄層灰質"
+  },
+  {
+   "u": "neuro",
+   "k": "ovlt",
+   "i": 0,
+   "g": "y",
+   "t": "位於終板內，缺乏血腦屏障，偵測血漿滲透壓"
+  },
+  {
+   "u": "neuro",
+   "k": "fourth-ventricle",
+   "i": 0,
+   "g": "y",
+   "t": "位於橋腦、延腦背側與小腦之間"
+  },
+  {
+   "u": "neuro",
+   "k": "arachnoid-villus",
+   "i": 0,
+   "g": "y",
+   "t": "顯微鏡下的小絨毛，突入硬膜靜脈竇"
+  },
+  {
+   "u": "neuro",
+   "k": "dura-mater",
+   "i": 0,
+   "g": "y",
+   "t": "有大腦鐮與小腦幕；小腦幕常部分骨化（骨性小腦幕）"
+  },
+  {
+   "u": "neuro",
+   "k": "dura-mater",
+   "i": 1,
+   "g": "y",
+   "t": "有骨性小腦幕，骨化明顯"
+  },
+  {
+   "u": "neuro",
+   "k": "dura-mater",
+   "i": 2,
+   "g": "y",
+   "t": "有大腦鐮與小腦幕"
+  },
+  {
+   "u": "neuro",
+   "k": "dura-mater",
+   "i": 3,
+   "g": "y",
+   "t": "有大腦鐮與小腦幕"
+  },
+  {
+   "u": "neuro",
+   "k": "dura-mater",
+   "i": 4,
+   "g": "y",
+   "t": "有大腦鐮與小腦幕"
+  },
+  {
+   "u": "neuro",
+   "k": "pia-mater",
+   "i": 0,
+   "g": "y",
+   "t": "緊貼腦與脊髓表面的薄膜"
+  },
+  {
+   "u": "neuro",
+   "k": "thalamus",
+   "i": 0,
+   "g": "y",
+   "t": "間腦最大的部分，感覺中繼站"
+  },
+  {
+   "u": "neuro",
+   "k": "corpora-quadrigemina",
+   "i": 0,
+   "g": "y",
+   "t": "吻側丘與尾側丘大小相近"
+  },
+  {
+   "u": "neuro",
+   "k": "tectum",
+   "i": 0,
+   "g": "y",
+   "t": "中腦導水管背側的部分，含四疊體"
+  },
+  {
+   "u": "neuro",
+   "k": "cerebellar-vermis",
+   "i": 0,
+   "g": "y",
+   "t": "小腦正中部，連接左右半球"
+  },
+  {
+   "u": "neuro",
+   "k": "primary-fissure",
+   "i": 0,
+   "g": "y",
+   "t": "分隔小腦吻側葉與尾側葉的深裂"
+  },
+  {
+   "u": "neuro",
+   "k": "rostral-lobe",
+   "i": 0,
+   "g": "y",
+   "t": "原裂吻側的部分"
+  },
+  {
+   "u": "neuro",
+   "k": "caudal-lobe",
+   "i": 0,
+   "g": "y",
+   "t": "原裂與後外側裂之間的部分"
+  },
+  {
+   "u": "neuro",
+   "k": "flocculonodular-lobe",
+   "i": 0,
+   "g": "y",
+   "t": "由絨球與小結組成，與前庭系統相關"
+  },
+  {
+   "u": "neuro",
+   "k": "flocculus",
+   "i": 0,
+   "g": "y",
+   "t": "位於小腦半球腹外側，絨球小結葉的外側部"
+  },
+  {
+   "u": "neuro",
+   "k": "nodulus",
+   "i": 0,
+   "g": "y",
+   "t": "蚓部最尾腹側的小葉"
+  },
+  {
+   "u": "neuro",
+   "k": "granule-cell",
+   "i": 0,
+   "g": "y",
+   "t": "小腦顆粒層的小型興奮性神經元"
+  },
+  {
+   "u": "neuro",
+   "k": "parallel-fiber",
+   "i": 0,
+   "g": "y",
+   "t": "顆粒細胞軸突在分子層的分支"
+  },
+  {
+   "u": "neuro",
+   "k": "basket-cell",
+   "i": 0,
+   "g": "y",
+   "t": "分子層的抑制性中間神經元，包繞浦金氏細胞胞體"
+  },
+  {
+   "u": "neuro",
+   "k": "climbing-fiber",
+   "i": 0,
+   "g": "y",
+   "t": "來自下橄欖核，纏繞浦金氏細胞樹突"
+  },
+  {
+   "u": "neuro",
+   "k": "mossy-fiber",
+   "i": 0,
+   "g": "y",
+   "t": "來自脊髓、橋腦核等，終止於顆粒細胞"
+  },
+  {
+   "u": "neuro",
+   "k": "fastigial-nucleus",
+   "i": 0,
+   "g": "y",
+   "t": "最內側的深部小腦核"
+  },
+  {
+   "u": "neuro",
+   "k": "rostral-cerebellar-peduncle",
+   "i": 0,
+   "g": "y",
+   "t": "連接小腦與中腦，主要為傳出纖維"
+  },
+  {
+   "u": "neuro",
+   "k": "rostral-cerebellar-peduncle",
+   "i": 5,
+   "g": "y",
+   "t": "與犬相同；人稱小腦上腳"
+  },
+  {
+   "u": "neuro",
+   "k": "middle-cerebellar-peduncle",
+   "i": 0,
+   "g": "y",
+   "t": "連接小腦與橋腦，傳入橋腦核纖維"
+  },
+  {
+   "u": "neuro",
+   "k": "middle-cerebellar-peduncle",
+   "i": 5,
+   "g": "y",
+   "t": "與犬相同；人稱小腦中腳"
+  },
+  {
+   "u": "neuro",
+   "k": "caudal-cerebellar-peduncle",
+   "i": 0,
+   "g": "y",
+   "t": "連接小腦與延腦，含脊髓小腦與前庭纖維"
+  },
+  {
+   "u": "neuro",
+   "k": "caudal-cerebellar-peduncle",
+   "i": 5,
+   "g": "y",
+   "t": "與犬相同；人稱小腦下腳"
+  },
+  {
+   "u": "neuro",
+   "k": "dorsal-funiculus",
+   "i": 0,
+   "g": "y",
+   "t": "位於背中溝與背外側溝之間，含薄束與楔束"
+  },
+  {
+   "u": "neuro",
+   "k": "nucleus-gracilis",
+   "i": 0,
+   "g": "y",
+   "t": "位於延腦尾側背面，薄束止於此"
+  },
+  {
+   "u": "neuro",
+   "k": "medial-lemniscus",
+   "i": 0,
+   "g": "y",
+   "t": "薄核、楔核發出的纖維交叉後上行到視丘"
+  },
+  {
+   "u": "neuro",
+   "k": "tactile-disc",
+   "i": 0,
+   "g": "y",
+   "t": "表皮基底層的 Merkel 細胞與神經末梢"
+  },
+  {
+   "u": "neuro",
+   "k": "filiform-papillae",
+   "i": 0,
+   "g": "y",
+   "t": "有，細小"
+  },
+  {
+   "u": "neuro",
+   "k": "cornea",
+   "i": 0,
+   "g": "y",
+   "t": "眼球外層前方透明部分，無血管"
+  },
+  {
+   "u": "neuro",
+   "k": "choroid",
+   "i": 0,
+   "g": "y",
+   "t": "有細胞性反光毯"
+  },
+  {
+   "u": "neuro",
+   "k": "choroid",
+   "i": 1,
+   "g": "y",
+   "t": "有細胞性反光毯"
+  },
+  {
+   "u": "neuro",
+   "k": "lens",
+   "i": 0,
+   "g": "y",
+   "t": "雙凸透明體，以睫狀小帶懸掛"
+  },
+  {
+   "u": "neuro",
+   "k": "retina",
+   "i": 5,
+   "g": "y",
+   "t": "有黃斑與中央小凹"
+  },
+  {
+   "u": "neuro",
+   "k": "bipolar-cell",
+   "i": 0,
+   "g": "y",
+   "t": "連接感光細胞與神經節細胞"
+  },
+  {
+   "u": "neuro",
+   "k": "rod",
+   "i": 4,
+   "g": "y",
+   "t": "以桿細胞為主"
+  },
+  {
+   "u": "neuro",
+   "k": "rod",
+   "i": 5,
+   "g": "y",
+   "t": "中央小凹沒有桿細胞"
+  },
+  {
+   "u": "neuro",
+   "k": "utricle",
+   "i": 0,
+   "g": "y",
+   "t": "膜迷路的一部分，偵測水平直線加速度"
+  },
+  {
+   "u": "neuro",
+   "k": "saccule",
+   "i": 0,
+   "g": "y",
+   "t": "膜迷路的一部分，偵測垂直直線加速度"
+  },
+  {
+   "u": "repro",
+   "k": "disseminate-prostate",
+   "i": 1,
+   "g": "y",
+   "t": "公羊：散在部完整，是公羊唯一的前列腺實體（另無體部）"
   }
  ]
 }
