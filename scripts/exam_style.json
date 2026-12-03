@@ -6693,7 +6693,25 @@
    "uterine-horn",
    "uterine-body",
    "interdigitating-prominence",
-   "caruncle"
+   "caruncle",
+   "abdominal-ostium-and-fimbriae",
+   "annular-rings",
+   "artery-of-bulb",
+   "colliculus-seminalis",
+   "deep-artery-of-penis",
+   "dorsal-artery-of-penis",
+   "duct-of-vesicular-gland",
+   "granulosa-cells",
+   "inguinal-canal",
+   "interdigitating-pad",
+   "internal-pudendal-artery",
+   "ostium-of-uterine-tube",
+   "tail-of-epididymis",
+   "theca-folliculi",
+   "urethral-artery",
+   "urethral-process",
+   "ventral-perineal-artery",
+   "vulvovaginal-sphincter"
   ],
   "units": {
    "vulvovaginal-sphincter": {
@@ -7110,7 +7128,8 @@
    },
    "dorsal-artery-of-penis": {
     "set": {
-     "en": "dorsal artery of penis"
+     "en": "dorsal artery of penis",
+     "tier": "note"
     }
    },
    "dorsal-artery-and-vein-of-penis": {
@@ -7185,6 +7204,96 @@
        "公貓：沒有壺腹腺"
       ]
      ]
+    }
+   },
+   "abdominal-ostium-and-fimbriae": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "ampulla-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "artery-of-bulb": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "artery-of-penis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "colliculus-seminalis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "deep-artery-of-penis": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "duct-of-vesicular-gland": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "fimbriae-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "granulosa-cells": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "infundibulum-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "internal-pudendal-artery": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "isthmus-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "mammary-gland": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "ostium-of-uterine-tube": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "teat-canal": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "theca-folliculi": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "urethral-artery": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "ventral-perineal-artery": {
+    "set": {
+     "tier": "note"
     }
    }
   },
@@ -10047,7 +10156,23 @@
    "kidney",
    "lung",
    "atrium",
-   "ventricle"
+   "ventricle",
+   "caudal-division-of-kidney",
+   "cranial-division-of-kidney",
+   "ductus-deferens",
+   "esophagus",
+   "flight-feather",
+   "humerus",
+   "middle-division-of-kidney",
+   "occipital-venous-sinus",
+   "oviduct",
+   "proventriculus",
+   "rib-cage",
+   "stigma",
+   "testis",
+   "uropygial-gland-papilla",
+   "utero-vaginal-junction",
+   "vent"
   ],
   "drop": [
    "av_xp_aorta",
@@ -12704,12 +12829,65 @@
   "units": {
    "atrium": {
     "set": {
-     "en": "atrium"
+     "en": "atrium",
+     "tier": "note",
+     "zh": "心房"
     }
    },
    "ventricle": {
     "set": {
-     "en": "ventricle"
+     "en": "ventricle",
+     "zh": "心室"
+    }
+   },
+   "caudal-division-of-kidney": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "coprodeum": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "cranial-division-of-kidney": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "lower-eyelid": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "middle-division-of-kidney": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "pneumatic-bone": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "proctodeum": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "stigma": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "upper-eyelid": {
+    "set": {
+     "tier": "note"
+    }
+   },
+   "vent": {
+    "set": {
+     "tier": "note"
     }
    }
   }
