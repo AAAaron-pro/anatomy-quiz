@@ -2138,7 +2138,7 @@
    {
     "id": "q_px_dog_gland",
     "type": "mc",
-    "q": "Which is the only accessory sex gland of the dog?",
+    "q": "Which is the dog's only well-developed accessory sex gland?",
     "badges": [
      "past_exam",
      "important"
@@ -2147,8 +2147,8 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "The dog has only the prostate as its accessory sex gland; it has no vesicular glands and no bulbourethral glands (the tom has a prostate and bulbourethral glands).",
-    "explainZh": "公犬唯一的副性腺是前列腺，沒有儲精囊也沒有尿道球腺（公貓有前列腺和尿道球腺）。",
+    "explain": "The dog has only the prostate as its accessory sex gland; it has no vesicular glands and no bulbourethral glands (the tom has a prostate and bulbourethral glands). The ampulla is one of the four accessory glands in the general list (ampulla, vesicular gland, prostate, bulbourethral gland), but in the dog it is only a slight widening of the ductus deferens with poorly developed glands (some texts say absent), so the prostate is counted as the dog's only accessory gland.",
+    "explainZh": "公犬唯一的副性腺是前列腺，沒有儲精囊也沒有尿道球腺（公貓有前列腺和尿道球腺）。通論的四種副性腺是壺腹、儲精囊、前列腺、尿道球腺；但犬的壺腹只是輸精管末端稍微膨大、腺體不發達（有些書直接寫沒有），所以犬只算前列腺一個副性腺。",
     "units": [
      "prostate",
      "vesicular-gland",
@@ -3936,7 +3936,7 @@
    {
     "id": "q_xp_dog_prost",
     "type": "cloze",
-    "q": "The dog's only accessory sex gland is the ______.",
+    "q": "The dog's only well-developed accessory sex gland is the ______.",
     "badges": [
      "important"
     ],
@@ -3944,8 +3944,8 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "The dog has a large prostate and no vesicular or bulbourethral glands.",
-    "explainZh": "犬只有發達的前列腺，沒有儲精囊與尿道球腺。",
+    "explain": "Prostate. The dog has a large prostate and no vesicular or bulbourethral glands. The ampulla is one of the four accessory glands in the general list (ampulla, vesicular gland, prostate, bulbourethral gland), but in the dog it is only a slight widening of the ductus deferens with poorly developed glands (some texts say absent), so the prostate is counted as the dog's only accessory gland.",
+    "explainZh": "答案 prostate。犬有很大的前列腺，沒有儲精囊與尿道球腺。通論的四種副性腺是壺腹、儲精囊、前列腺、尿道球腺；但犬的壺腹只是輸精管末端稍微膨大、腺體不發達（有些書直接寫沒有），所以犬只算前列腺一個副性腺。",
     "units": [
      "prostate"
     ],
@@ -4343,8 +4343,8 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Dog: prostate only. Tom: prostate + bulbourethral. Boar and bull: all three.",
-    "explainZh": "犬只有前列腺；公貓有前列腺＋尿道球腺；公豬、公牛三種都有。",
+    "explain": "Dog: prostate only. Tom: prostate + bulbourethral. Boar and bull: all three. (The dog's ampulla is rudimentary and not counted.)",
+    "explainZh": "犬只有前列腺；公貓有前列腺＋尿道球腺；公豬、公牛三種都有。（犬的壺腹不發達，不算進去。）",
     "units": [
      "prostate"
     ],
@@ -6781,6 +6781,55 @@
    "adrenal-gland": {
     "set": {
      "en": "adrenal gland"
+    }
+   },
+   "ampulla-of-ductus-deferens": {
+    "content": {
+     "exam": [
+      [
+       "past",
+       "公牛直腸觸診時，輸精管壺腹與儲精囊為骨盆腔最易觸及之成對構造（講義 p.36–37）。"
+      ],
+      [
+       "mix",
+       "通論把壺腹（壺腹腺）列為四種副性腺之一（壺腹、儲精囊、前列腺、尿道球腺）；但犬的壺腹不發達、貓沒有，所以考題說「犬唯一的副性腺是前列腺」。"
+      ],
+      [
+       "clin",
+       "公犬壺腹不發達、公貓沒有壺腹腺，臨床較依賴前列腺液評估生殖功能。"
+      ]
+     ],
+     "examEn": [
+      "On rectal palpation in bulls, the ampullae of ductus deferens and vesicular glands are the most easily palpated paired structures in the pelvic cavity (handout p.36–37).",
+      "The ampulla (ampullary gland) is one of the four accessory sex glands (ampulla, vesicular gland, prostate, bulbourethral gland); it is rudimentary in the dog and absent in the cat, so the prostate is called the dog's only accessory gland.",
+      "The ampulla is rudimentary in the dog and absent in the tom; clinical assessment relies more on prostatic fluid."
+     ],
+     "sp": [
+      [
+       "y",
+       "公牛：壺腹明顯擴大呈腺狀囊，直腸易觸及"
+      ],
+      [
+       "y",
+       "公羊：構造類似公牛但體積較小"
+      ],
+      [
+       "n",
+       "無壺腹或極小"
+      ],
+      [
+       "y",
+       "公馬：極粗大、長達 15–20 cm，為家畜中最大"
+      ],
+      [
+       "s",
+       "公犬：只有輸精管末端稍微膨大，腺體不發達（有些書寫沒有）"
+      ],
+      [
+       "n",
+       "公貓：沒有壺腹腺"
+      ]
+     ]
     }
    }
   },
