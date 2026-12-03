@@ -490,7 +490,8 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .zhv:not(.on)::after{content:'中文';font:500 11px/1 var(--f-body);font-style:normal;letter-spacing:.1em;color:var(--muted);padding:4px 9px;border:1px dashed var(--muted);border-radius:999px;opacity:.75;transition:opacity .15s}
 .zhv:not(.on):hover::after{opacity:1}
 i.zhv:not(.on){display:flex!important}
-[aria-current="true"] .zhv:not(.on)::after,[aria-current="page"] .zhv:not(.on)::after,.node.center .zhv:not(.on)::after{color:inherit;border-color:currentColor}
+/* 選中列／關聯圖中心是深底：遮住時本體字色是 transparent，::after 不能 inherit，要直接給淺色 */
+.row[aria-current="true"] .zhv:not(.on)::after,.node.center .zhv:not(.on)::after{color:var(--panel);border-color:currentColor;opacity:.9}
 .zhv.on{animation:zhIn .18s ease-out}
 @keyframes zhIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.zhv.on{animation:none}}
