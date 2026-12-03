@@ -13,7 +13,11 @@
    "fibrocartilage": "fibrocartilaginous-end-of-os-penis",
    "artery-of-the-bulbus-glandis": "artery-of-bulb",
    "crus-of-corpus-cavernosum-penis": "crus-of-penis",
-   "cranial-vaginal-fornix": "fornix-of-vagina"
+   "cranial-vaginal-fornix": "fornix-of-vagina",
+   "cervical-ring": "annular-rings",
+   "interdigitating-prominence": "interdigitating-pad",
+   "anterior-vagina": "cranial-vagina",
+   "utero-ovarian-ligament": "proper-ligament-of-ovary"
   },
   "spSee": {
    "orifice-of-greater-vestibular-gland": {
@@ -312,6 +316,9 @@
    "follicle": [
     "post-ovulatory-follicle"
    ]
+  },
+  "merge": {
+   "carotid-artery": "common-carotid-artery"
   }
  },
  "bone": {

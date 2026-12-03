@@ -2178,7 +2178,7 @@
     "explainZh": "公豬螺旋狀龜頭鎖進母豬子宮頸的交錯指狀軟墊，精液直接射入子宮頸與子宮。",
     "units": [
      "cervix-uteri",
-     "interdigitating-prominence"
+     "interdigitating-pad"
     ],
     "opts": [
      "Vestibule",
@@ -2604,7 +2604,7 @@
     "units": [
      "vulvovaginal-sphincter",
      "vestibule",
-     "anterior-vagina"
+     "cranial-vagina"
     ],
     "opts": [
      "Cervix and vagina",
@@ -3521,7 +3521,7 @@
     "explainZh": "螺旋狀的尖端卡進母豬子宮頸的交錯突起，精液射入子宮頸。",
     "units": [
      "glans-penis",
-     "interdigitating-prominence"
+     "interdigitating-pad"
     ],
     "opts": [
      "Corkscrew",
@@ -5972,7 +5972,7 @@
     "explain": "4–5 prominent annular rings (2021 Q10 figure).",
     "explainZh": "4–5 個明顯的環狀皺襞（2021 Q10 的圖）。",
     "units": [
-     "cervical-ring"
+     "annular-rings"
     ],
     "opts": [
      "4–5",
@@ -5996,7 +5996,7 @@
     "explain": "Sow: interlocking pads; cow: annular rings; mare: longitudinal folds.",
     "explainZh": "豬：交錯突起；牛：環狀皺襞；馬：縱皺襞。",
     "units": [
-     "interdigitating-prominence"
+     "interdigitating-pad"
     ],
     "opts": [
      "Sow",
@@ -6336,7 +6336,7 @@
    "uterus",
    "uterine-horn",
    "uterine-body",
-   "interdigitating-prominence",
+   "interdigitating-pad",
    "caruncle"
   ],
   "units": {
@@ -6448,7 +6448,7 @@
        "括約肌是陰道前庭的頭側邊界"
       ],
       [
-       "anterior-vagina",
+       "cranial-vagina",
        "空間",
        "括約肌頭側是前陰道"
       ],
@@ -7204,6 +7204,58 @@
    "fornix-of-vagina": {
     "set": {
      "en": "fornix (fornix of vagina, cranial vaginal fornix)"
+    }
+   },
+   "annular-rings": {
+    "set": {
+     "en": "annular rings (cervical rings)",
+     "zh": "環狀褶（子宮頸環）"
+    },
+    "content": {
+     "intro": [
+      "位於母牛、母羊子宮頸管腔黏膜層，由黏膜與黏膜下層共同向管腔突出形成一道道環狀皺襞（母牛 4–5 道），將子宮頸管腔分隔成數個相通的環狀腔室。",
+      "屬黏膜皺襞結構，表面覆蓋單層柱狀上皮（含分泌黏液的杯狀細胞），核心為富含膠原纖維的致密結締組織。",
+      "別名：cervical rings（子宮頸環）。講義母牛子宮頸圖標「Annular rings」，母牛、母羊剖開圖標「Cervical ring」，指的是同一個構造，所以合成一個單元。"
+     ]
+    }
+   },
+   "interdigitating-pad": {
+    "set": {
+     "en": "interdigitating pad (interdigitating prominence)",
+     "zh": "交錯指狀墊（交錯指狀隆起）"
+    },
+    "content": {
+     "intro": [
+      "位於母豬子宮頸管腔內，為兩排相互交錯咬合的肉質軟墊突起，形成螺旋狀通道；子宮頸後端與陰道平滑過渡，完全無陰道穹窿。",
+      "屬子宮頸黏膜固有層增生形成的永久性構造，非暫時性皺襞。",
+      "別名：interdigitating prominence（交錯指狀隆起）。講義母馬與母豬比較圖標「Interdigitating pads」，母豬剖開圖標「Interdigitating prominences」，是同一個構造，所以合成一個單元。"
+     ]
+    }
+   },
+   "cranial-vagina": {
+    "set": {
+     "en": "cranial vagina (anterior vagina)",
+     "zh": "陰道前段（前陰道）"
+    },
+    "content": {
+     "intro": [
+      "陰道前段位於子宮頸外口尾側，前庭頭側，背側緊鄰直腸，腹側與膀胱頸及尿道相接，尿道開口於其尾側的前庭。",
+      "黏膜具縱向皺襞，中層為平滑肌層，外層為外膜，屬於肌性管道。",
+      "別名：anterior vagina（前陰道）。講義上皮分區圖用「Anterior vagina」，其他剖開圖用「Cranial vagina」，指的都是子宮頸外口到陰道前庭交界之間的陰道本體，所以合成一個單元。"
+     ]
+    }
+   },
+   "proper-ligament-of-ovary": {
+    "set": {
+     "en": "ovarian ligament (proper ligament of ovary, utero-ovarian ligament)",
+     "zh": "卵巢固有韌帶（子宮卵巢韌帶）"
+    },
+    "content": {
+     "intro": [
+      "卵巢固有韌帶為纖維結締組織索，連接卵巢子宮端與輸卵管末端（子宮角頭端），走行於闊韌帶內側緣的卵巢繫膜內。",
+      "屬於子宮闊韌帶的組成部分之一，與卵巢懸韌帶、輸卵管繫膜、子宮繫膜共同維持卵巢與輸卵管的相對位置。",
+      "別名：proper ligament of ovary、utero-ovarian ligament（子宮卵巢韌帶）。講義母羊剖開圖標「Utero-ovarian ligament」，就是這條連接卵巢與子宮角頭端的韌帶，所以合成一個單元。"
+     ]
     }
    }
   },
@@ -12456,6 +12508,19 @@
       ]
      ]
     }
+   },
+   "common-carotid-artery": {
+    "set": {
+     "en": "common carotid artery (carotid artery)",
+     "zh": "總頸動脈（頸動脈）"
+    },
+    "content": {
+     "intro": [
+      "總頸動脈成對，分別由左右臂頭動脈幹（brachiocephalic trunk）發出，在頸部沿頸椎腹面中線的深處向頭側走行（多數鳥種兩條靠在一起）；甲狀腺貼在它基部旁。",
+      "血管壁中膜厚、彈性纖維豐富，屬肌彈性型動脈，頸部無明顯分支，至頭部始分出腦動脈等終末分支。",
+      "別名：carotid artery（頸動脈）。講義 p.62 標的「Carotid artery」就是總頸動脈，所以合成一個單元。"
+     ]
+    }
    }
   }
  },
@@ -12729,7 +12794,6 @@
     "n": 22,
     "t": "公豬的陰莖可以到母豬的子宮頸",
     "units": [
-     "interdigitating-prominence",
      "interdigitating-pad",
      "preputial-diverticulum"
     ]

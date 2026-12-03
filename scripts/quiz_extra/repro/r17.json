@@ -161,7 +161,7 @@
     "ans": 2,
     "explain": "正解 C。講義 p.44 圖例 CR = Cervical Rings；p.28 寫母牛子宮頸由厚的結締組織構成，有 4–5 道 annular rings。虛線表示通過子宮頸管的路徑：一道道環從管壁突入管腔，通道只能在環與環之間左彎右拐，這就是講義 p.30 說母牛、母羊（還有母犬、母貓）的子宮頸是精子運輸屏障的原因，人工授精時授精管也因此不易通過（講義沒畫出虛線的圖說，這裡依兩張照片的走向解讀）；p.47 母羊照片的虛線同樣在一道道 CR 之間迂迴。A 錯：交錯咬合的肉墊（Interdigitating pads）是母豬子宮頸的特徵（p.29、p.59）。B 錯：只有縱向皺襞（Longitudinal folds）、通道暢通的是母馬子宮頸（p.29「No obstacles」、p.53 Cervical Folds）。D 錯：p.44 的血管（V = Blood Vessels）標在右下方另一張子宮組織照片上，不是這條虛線。出處：Female p.28–30、p.44、p.47。",
     "units": [
-      "cervical-ring",
+      "annular-rings",
       "cervix-uteri"
     ]
   },
