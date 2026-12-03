@@ -474,6 +474,7 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 
 /* 考古重點整理：作答後的對應條目、整份整理對話框 */
 .xsum{display:grid;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.qnote-row{display:flex;flex-wrap:wrap;gap:8px} /* 刷題詳解下：這題寫筆記・加到單元（shared/quicknotes.js） */
 .xsum-h{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .xs-item{display:block;width:100%;min-height:44px;text-align:left;background:var(--soft);border:0;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:inherit;cursor:pointer;touch-action:manipulation}
 .xsum-dlg{width:min(94vw,760px)}
