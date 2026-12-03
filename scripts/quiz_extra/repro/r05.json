@@ -30,7 +30,7 @@
   "view": "penis",
   "showImage": false,
   "explain": "答案：(A)。Male p.38 公牛與 p.42 公馬的橫切面都是陰莖體（shaft）的切面，dorsal groove 是陰莖白膜（Tunica albuginea）背面正中的一道淺凹。陰莖海綿體起自左右兩條陰莖腳，往前會合成陰莖體，背溝就落在兩側會合的正中線上；p.42 公馬圖可以看到溝底的白膜往深部伸出一道縱向纖維隔、分隔左右陰莖海綿體，也就是陰莖中隔（Septum of penis；講義 p.42 中文標「陰莖中膈」）。背溝是白膜表面的凹痕，中隔是白膜向內伸出的隔板，兩者在同一條正中線上，但不是同一個構造。其他選項：(B) 描述的是腹側的尿道溝（Male p.38 的 Penile urethral groove）：尿道海綿體與尿道嵌在陰莖海綿體腹面的凹溝內，背溝裡沒有尿道；(C) 陰莖縮肌（Retractor penis muscle）是成對的平滑肌，沿陰莖腹面走（p.42 橫切面最下方標出 Retractor penis muscles），不在背側；(D) 背溝出現在陰莖體中段的橫切面上，不是只在陰莖根部，陰莖腳的分叉位於坐骨弓處，是另一回事。出處：Male p.38、p.42；Dyce, Sack & Wensing 雄性生殖器章（陰莖海綿體成對起始、正中有中隔，尿道海綿體位於腹側尿道溝內）。",
-  "units": ["penile-dorsal-groove", "septum-of-penis", "penile-urethral-groove"],
+  "units": ["penile-dorsal-groove", "corpus-cavernosum-penis", "penile-urethral-groove"],
   "opts": [
    "陰莖白膜背面正中的縱向凹陷，位在左右陰莖海綿體會合的正中線上；公馬圖中可見溝底的白膜向深部伸出陰莖中隔",
    "陰莖白膜上的縱溝，裡面嵌著包住尿道的尿道海綿體，精液由此通過",
@@ -70,7 +70,7 @@
   "view": "torsion_p22",
   "showImage": false,
   "explain": "⚡ 精簡版：正常＝副睪頭在頭側、副睪尾（連同韌帶）在尾側；180°＝頭尾對調，觸診摸得出來；360°＝轉一整圈回到原位，摸副睪方位抓不到，不能據此排除扭轉。\n\n完整解析：(1) 公馬睪丸長軸接近水平（cards c_stallion_glands）。Male p.22 圖 A（Anatomy of normal testis）中，副睪頭（Head of epididymis）在睪丸頭側端，副睪沿睪丸背緣往後，副睪尾（Tail of epididymis）在尾側端，再由副睪尾往尾側延伸出 Elongated ligament of the tail of epididymis；睪丸與副睪尾之間另有一小段睪丸固有韌帶（Proper ligament）。所以觸診時以副睪尾（及其韌帶）的位置辨認睪丸的尾端。(2) 圖 B：180° 扭轉時，副睪尾轉到頭側、副睪頭轉到尾側；圖 C：360° 扭轉時，精索絞了一整圈，但副睪頭、尾都回到正常位置。(3) 陰囊觸診若摸到副睪尾在頭側，可以判斷有 180° 扭轉；但副睪方位正常並不代表沒有扭轉，360° 扭轉照樣會絞住精索內的血管，要再配合精索腫脹、疼痛與超音波血流等檢查。補充：臨床上 180° 扭轉在健康公馬相當常見，多半沒有症狀、不影響生育力；360° 扭轉則常見急性陰囊疼痛與腫脹（Merck Veterinary Manual 公馬繁殖健康檢查章；AAEP Proceedings 2015, vol. 61）。副睪尾韌帶或睪丸固有韌帶過長、睪丸繫膜過長，被認為使公馬精索容易扭轉（AAEP Proceedings 2015）；Pozor 等（Equine Vet J 2016;48(4):490–495）的解剖研究發現，95% 隱睪與 34% 陰囊內睪丸有睪丸固有韌帶過長的情形。出處：Male p.21–22（p.22 圖下註 Veterinary Research Communications 46(1):1–11）；講義卡片 c_stallion_glands（公馬易發生 180° 或 360° 精索扭轉）。",
-  "units": ["elongated-ligament-of-the-tail-of-epididymis", "tail-of-epididymis", "head-of-epididymis"],
+  "units": ["ligament-of-tail-of-epididymis", "tail-of-epididymis", "head-of-epididymis"],
   "keyConcepts": [
    "Normal（0°）：head of epididymis 在頭側（cranial），tail of epididymis 與其韌帶在尾側（caudal）",
    "180° torsion：tail of epididymis 轉到頭側、head 轉到尾側，觸診可摸出方位顛倒",
@@ -103,7 +103,7 @@
   "view": "flaccid_p43",
   "showImage": false,
   "explain": "答案：(D)。Male p.43 弛緩縱切圖的灰色部分有兩層摺疊：最外面那層由腹壁皮膚延續而來、開口是包皮口（preputial orifice），圖上標 outer layer of prepuce；它的內面往深處走到底，再往前摺出第二層完整的摺疊，圖上標 inner layer of prepuce，這層的游離緣圍成包皮環（preputial ring），龜頭、龜頭窩與尿道竇弛緩時就收在它圍出的腔裡。每一層摺疊都有朝外與朝內兩面，在各自的游離緣相接。所以講義的 outer／inner layer 指的是外、內兩層「摺疊」：outer layer 相當於教科書的外褶（包皮本身），inner layer 相當於內褶，也就是包皮褶（plica preputialis），這層內褶是馬特有的。要注意 NAV 的 lamina externa／lamina interna 是另一回事，指的是同一摺疊外表的有毛皮膚與內面的無毛襯裡。其他選項：(A) 描述的是外層摺疊內面的襯裡（NAV 的 lamina interna），它在包皮口與外表皮膚相連，但講義標成 inner layer 的是包在外層裡面、另外獨立的一層摺疊；(B) 緊貼陰莖、不能滑動的是陰莖游離部本身的被覆，不是可以展開的包皮摺疊；(C) 勃起時留在陰莖基部、靠近腹壁的是外層（p.43 勃起圖標 Prepuce (outer layer)），不是內層。出處：Male p.43（弛緩與勃起圖）、p.46；Dyce, Sack & Wensing 馬的生殖器章（包皮外褶、包皮褶 plica preputialis 與包皮環 anulus preputialis）；König & Liebich。",
-  "units": ["inner-layer-of-prepuce", "outer-layer-of-prepuce", "preputial-ring"],
+  "units": ["prepuce", "double-fold-of-prepuce"],
   "opts": [
    "外層摺疊內面那片無毛的襯裡，在包皮口與外表的有毛皮膚相連，本身不另成一褶",
    "緊貼在陰莖游離部與龜頭表面的被覆，和陰莖白膜之間沒有可以滑動的空間",
@@ -123,7 +123,7 @@
   "view": "flaccid_p43",
   "showImage": false,
   "explain": "答案：(B)。Male p.43 弛緩縱切圖：灰色的外層（Outer layer of prepuce）由腹壁皮膚延續而來，在最前端圍出包皮口（Preputial orifice），再往內反折成為外側包皮腔的內襯；外側包皮腔深處又摺出第二層，就是內層（Inner layer of prepuce），它的開口叫包皮環（Preputial ring），龜頭、尿道突與尿道竇都收在內層圍成的腔裡。所以陰莖伸出時，龜頭先穿出內層的包皮環，再穿出外層的包皮口。其他選項：(A) 順序顛倒；(C) 把兩個開口所屬的層次弄反；(D) 順序與層次都錯。記法：包皮口在最外面、屬外層；包皮環在裡面、屬內層。出處：Male p.43；Dyce, Sack & Wensing 馬的生殖器章（外褶開口為包皮口 ostium preputiale，內褶 plica preputialis 的開口由包皮環 anulus preputialis 圍繞）；König & Liebich。",
-  "units": ["outer-layer-of-prepuce", "inner-layer-of-prepuce", "preputial-ring"],
+  "units": ["prepuce", "double-fold-of-prepuce"],
   "opts": [
    "先穿過包皮口（外層的開口），再穿過包皮環（內層的開口）",
    "先穿過包皮環（內層的開口），再穿過包皮口（外層的開口）",
@@ -144,7 +144,7 @@
   "showImage": true,
   "target": "preputial-ring",
   "explain": "答案：(C) 包皮環（Preputial ring）。Male p.43 勃起圖由左（腹壁）到右（遠端）依序是：留在基部的包皮外層 → 展開後呈皺褶網紋、鋪在陰莖近段的包皮內層 → 一圈明顯隆起的包皮環 → 表面平滑的陰莖體 → 最前端的龜頭與龜頭窩、尿道突。深色框的引線落在那一圈隆起上。包皮環就是包皮內層（內褶）的游離緣：弛緩時它圍出內層的開口、位在包皮口內側（p.43 弛緩縱切圖），勃起時內層被拉平，包皮環就移到陰莖體上成為一圈隆起。其他選項：(A) 包皮內層是包皮環近側那段皺褶網紋；(B) 陰莖體是包皮環遠側、表面平滑的那一段；(D) 龜頭在最前端、呈膨大的帽狀。出處：Male p.43；Dyce, Sack & Wensing 馬的生殖器章（包皮環 anulus preputialis 圍繞內褶的開口，勃起時移到陰莖體上）；König & Liebich。",
-  "units": ["preputial-ring", "inner-layer-of-prepuce", "body-of-penis"],
+  "units": ["double-fold-of-prepuce", "prepuce", "body-of-penis"],
   "opts": [
    "包皮內層（Inner layer of prepuce）",
    "陰莖體（Body of penis）",

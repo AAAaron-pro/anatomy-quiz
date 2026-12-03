@@ -18,8 +18,7 @@
   "ans": 1,
   "explain": "正解 B。813A 圖上，包皮腔的內襯（點狀線）往尾側走到最深處（包皮穹窿，fornix of prepuce；圖上在背側那一面標為「包皮底部」，腹側「包皮壁」這一面的內襯在同一圈穹窿轉折）時轉一個彎，接到陰莖前端的表面，再往遠側一路蓋到龜頭尖端；包皮腔因此是由同一片上皮圍成、只在包皮口對外開放的腔。Evans & de Lahunta《Guide to the Dissection of the Dog》（以下稱 Miller's Guide）8th ed. 書頁 p.191 也寫：包皮最深處的穹窿，內層折返到龜頭上，成為龜頭的皮膚（skin of the glans）；弛緩時龜頭整個收在包皮內。(A) 錯：圖上的內襯在包皮底部是轉折接到陰莖，不是盲端，也不附著在腹壁肌肉上。(C) 錯：尿道黏膜是從尿道外口往內延續，與包皮內襯無關；包皮內襯只蓋在龜頭外表。(D) 錯：813A 的包皮底部就在龜頭球旁邊，弛緩時包皮不會往後包住陰莖體，更不會到坐骨弓。出處：Male p.57（813A）；Miller's Guide 8th ed. p.191。",
   "units": [
-   "preputial-wall",
-   "fornix-of-prepuce",
+   "prepuce",
    "glans-penis"
   ]
  },
@@ -42,7 +41,7 @@
   "ans": 0,
   "explain": "正解 A。p.68 左圖（腹面觀）中 preputial orifice 在包皮最頭側的一端，往尾側依序是包皮（Prepuce, skin）、陰莖體與陰囊；右圖用手指把包皮往尾側推退，龜頭便從包皮口露出，External urethral orifice 標在露出的龜頭最前端。弛緩時龜頭整個收在包皮內（Miller's Guide 8th ed. p.191），所以要把包皮往後推、讓龜頭從包皮口出來。(B) 錯：把包皮往頭側拉只會把龜頭包得更深。(C) 錯：p.57 的 813A 矢狀圖把「外尿道口」標在包皮腔內的陰莖尖端、「包皮開口」標在包皮最前緣，兩者是不同的開口；尿液由尿道外口先流進包皮腔，再由包皮口排出。(D) 錯：包皮口不會因往前拉而外翻，尿道外口也不在包皮上，而是在龜頭尖端。出處：Male p.57（813A）、p.68；Miller's Guide（Evans & de Lahunta, Guide to the Dissection of the Dog, 8th ed.）p.191。",
   "units": [
-   "preputial-orifice",
+   "prepuce",
    "external-urethral-ostium",
    "glans-penis"
   ]
@@ -90,7 +89,7 @@
   "ans": 3,
   "explain": "正解 D。深色框的引線指到切開的龜頭長部（Pars longa glandis (cut)）裡面、陰莖骨背側的藍色靜脈，標籤為 Deep veins of glans。(A) 龜頭淺靜脈在龜頭背面、靠近包皮穹窿處離開龜頭，位在龜頭外面（圖左上）。(B) 深支是紅色動脈，走在龜頭長部的腹側、陰莖骨旁。(C) 包皮支在圖左方、龜頭球近端往包皮走。出處：Male p.75、p.76。",
   "units": [
-   "deep-veins-of-glans-penis",
+   "vein-of-the-penis",
    "pars-longa-glandis",
    "bulbus-glandis"
   ],
@@ -146,9 +145,9 @@
   ],
   "explain": "答案：superficial veins of glans（龜頭淺靜脈）。p.76 上圖把在龜頭背面、靠近包皮穹窿處離開龜頭的幾條靜脈標為 Superficial veins of glans；p.75 在同一位置畫出被切斷的一小段（Superficial vein of glans）。易混淆：Deep veins of glans（龜頭深靜脈）在切開的龜頭長部裡面，不從龜頭背面離開。出處：Male p.75、p.76。",
   "units": [
-   "superficial-veins-of-glans-penis",
+   "vein-of-the-penis",
    "bulbus-glandis",
-   "fornix-of-prepuce"
+   "prepuce"
   ],
   "scope": "next-year"
  },
@@ -169,7 +168,7 @@
   ],
   "explain": "⚡ 精簡版：包皮支＝陰莖背面、龜頭球區離開陰莖到包皮；外陰部動、靜脈＝腹股溝穿出→淺腹股溝淋巴結旁→包皮頭側（包皮口）那端。\n\n完整解析：p.72 下方標 Preputial branch of dorsal artery 的引線指在龜頭球區（Region of bulbus glandis）的陰莖背面，這支血管從這裡離開陰莖進入包皮；p.75 同樣在龜頭球近端標出 Preputial branch of dorsal artery。p.72 右側 External pudendal artery and vein 從腹股溝區穿出，往下經過綠色的淺腹股溝淋巴結旁，分支沿包皮往頭側、到包皮口附近。本題只考圖上位置，不考兩者的起源。出處：Male p.72、p.75。",
   "units": [
-   "preputial-branch-of-dorsal-artery-of-penis",
+   "dorsal-artery-of-penis",
    "external-pudendal-artery-and-vein",
    "prepuce"
   ],
@@ -194,7 +193,7 @@
   "ans": 1,
   "explain": "正解 B。p.76 上圖的標籤寫明 Deep branch of dorsal artery 到 corpus spongiosum penis around urethra；圖 A 右側也可見深支沿著標為 Corpus spongiosum 的那條組織往遠側走。(A) 貼著龜頭球表面走的是淺支（Superficial branch）。(C) 進入包皮的是包皮支（Preputial branch）。(D) 陰莖海綿體在龜頭近端，深支不進入它。出處：Male p.75、p.76。",
   "units": [
-   "deep-branch-of-dorsal-artery-of-penis",
+   "dorsal-artery-of-penis",
    "corpus-spongiosum-penis",
    "bulbus-glandis"
   ],
@@ -220,8 +219,7 @@
   "ans": 3,
   "explain": "正解 D。深色框的引線往右上指到一條貼著龜頭球（黃綠色那團）表面、沿龜頭球下緣往遠側走的細動脈，這是陰莖背動脈淺支（Superficial branch of dorsal artery）。(B) 深支往深部走到包圍尿道的尿道海綿體，圖上兩個深支標籤一個在龜頭球近端腹側、一個在龜頭長部裡。(A) 陰莖背動、靜脈的引線指在陰莖體背面、還沒分支的主幹。(C) 迴旋支的引線指在陰莖體近段、繞在陰莖海綿體上的分支。出處：Male p.75、p.76 圖 A。",
   "units": [
-   "superficial-branch-of-dorsal-artery-of-penis",
-   "deep-branch-of-dorsal-artery-of-penis",
+   "dorsal-artery-of-penis",
    "bulbus-glandis"
   ],
   "scope": "next-year"

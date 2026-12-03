@@ -12,7 +12,7 @@
     "explain": "答案：corona radiata（輻射冠）。講義 p.10 右下角，Ovulated oocyte 的標籤在右側，Corona radiata 的標籤在正下方，引線指向卵母細胞外圍那一圈放射狀排列的細胞。輻射冠是卵丘（cumulus oophorus）最內層、緊貼透明帶外面的顆粒細胞，排卵時跟著卵母細胞一起離開濾泡；它來自顆粒細胞，不是濾泡膜（theca）細胞。受精時，精子要先穿過這層細胞，才碰得到透明帶。易混淆：(1) 透明帶（zona pellucida）是緊貼卵母細胞的無細胞醣蛋白層，在輻射冠的內側；(2) 卵丘（cumulus oophorus）是排卵前濾泡裡托住卵母細胞的那團顆粒細胞，輻射冠只是它最內層。出處：Female p.10；Dellmann's Textbook of Veterinary Histology（卵巢章）。",
     "units": [
       "corona-radiata",
-      "ovulated-oocyte"
+      "oocyte"
     ],
     "clozeAns": "corona radiata",
     "clozeAccept": [
@@ -33,7 +33,6 @@
     "showImage": false,
     "explain": "正解 C。多數家畜（牛、羊、豬、貓等）在排卵前的 LH 高峰後恢復減數分裂、完成第一次分裂並排出第一極體，排卵時是停在第二次減數分裂中期（MII）的次級卵母細胞，要等精子進入才完成第二次分裂。母犬（和狐）是例外：排出的是還沒完成第一次減數分裂的初級卵母細胞（生發泡期），要在輸卵管內再成熟約 2–3 天才能受精。A 錯：卵母細胞要到受精時才完成第二次減數分裂，排卵時還不是卵細胞；而且母豬排卵時也是 MII，不算例外。B 錯：停在第一次減數分裂前期是母犬排卵時的狀態，不是多數家畜；母牛排卵時是 MII，也談不上例外。D 錯：多數家畜是 MII 沒錯，但母貓（誘發排卵）排出的也是 MII 的次級卵母細胞，例外的是母犬。出處：Hafez & Hafez, Reproduction in Farm Animals 7th ed.（卵子發生、排卵章）；Concannon, Theriogenology 犬排卵生理相關文獻；本單元內容。",
     "units": [
-      "ovulated-oocyte",
       "oocyte"
     ],
     "opts": [

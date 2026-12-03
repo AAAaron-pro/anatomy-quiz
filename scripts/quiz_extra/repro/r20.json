@@ -18,9 +18,8 @@
     "ans": 1,
     "explain": "正解 B。p.17 輸卵管分段圖由卵巢端往子宮端依序為 Infundibulum、Ampulla、Ampullary-Isthmic Junction、Isthmus，最後以 Utero-Tubal Junction 接上 Uterine Horn；p.18 也標 UT Junction。p.62 母犬圖的 17 Uterine part（輸卵管子宮部）就是輸卵管穿過子宮角壁的那一段，18 Uterine ostium and uterine papilla 是它在子宮角腔內的開口。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. p.169：輸卵管短而細，在 tubouterine junction 開口於寬得多的子宮角；精子與卵通過這裡時受到調控，生理上很重要。A 錯：壺腹—峽部交界在輸卵管中段（p.17）；輸卵管通往腹膜腔的開口在卵巢那一端，不在子宮端。C 錯：方向相反，輸卵管細、子宮角寬（Guide p.169）。D 錯：位在卵巢囊內、以繖接卵的是卵巢端的腹腔口與繖（p.62 標號 15）。出處：Female p.17、p.18、p.62；Guide 8th ed. p.169。",
     "units": [
-      "uterine-part-of-uterine-tube",
-      "utero-tubal-junction",
-      "uterine-tube"
+      "uterine-tube",
+      "utero-tubal-junction"
     ]
   },
   {
@@ -116,9 +115,7 @@
     ],
     "explain": "答案：commissure（Dorsal commissure，陰門背側交合）。p.73 右側線圖在 Vulva: 底下由上而下列 Dorsal commissure、Cleft、Labium (swollen)，最下方另標 Bloody discharge in ventral labial commissure。Guide to the Dissection of the Dog 8th ed. p.196：陰門包括兩片陰唇與它們圍成的陰門裂（rima pudendi）；兩唇在裂的上、下端相連，形成背側與腹側交合（dorsal and ventral commissures）；背側交合位在通過骨盆聯合的背側平面之腹側，腹側交合朝向尾腹側。易混淆：講義圖上發情前期的血樣分泌物聚在另一端的腹側交合，不在背側交合；Cleft 是兩唇之間的裂隙本身，不是兩唇相連處。出處：Female p.73；Guide 8th ed. p.196。",
     "units": [
-      "dorsal-commissure-of-vulva",
-      "vulva",
-      "cleft-of-vulva"
+      "vulva"
     ]
   },
   {
@@ -190,7 +187,7 @@
     "ans": 3,
     "explain": "正解 D。p.77 線圖左列由上而下：vv. hepaticae、v. cava caudalis、liver caudate process、a. mesenterica cranialis、right kidney caudal pole、v. ovarica、ovary、v. cava caudalis、v. ovarica、ureter、aorta abdominalis。兩個 v. ovarica（卵巢靜脈）的引線都指到藍色的細靜脈：上面那條指右卵巢頭側一段剪斷的短靜脈；下面那條指從左卵巢往內側彎、伸向腹主動脈旁的靜脈（圖上沒有把它們的注入處畫完整）。Guide to the Dissection of the Dog 8th ed. p.179：右側卵巢靜脈注入尾腔靜脈，左側通常注入左腎靜脈，這在手術上很重要。A 錯：v. cava caudalis 有兩個標籤，引線指到中線那條粗大的藍色主幹。B 錯：ureter 指到從腎臟往尾側走、較細的淡綠色管子。C 錯：aorta abdominalis 指到尾腔靜脈旁那條紅色主幹。本題屬脈管學（下學年範圍），只考圖上指認。出處：Female p.77；Guide 8th ed. p.179。",
     "units": [
-      "ovarian-vein",
+      "ovarian-artery",
       "caudal-vena-cava",
       "ovary"
     ]

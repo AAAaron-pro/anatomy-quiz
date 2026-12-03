@@ -103,7 +103,7 @@
     "view": "testis_sagittal_duct_system",
     "showImage": false,
     "explain": "答案是睪丸隔（Septula testis，講義 Male p.9 標為 Septa）。白膜（Tunica albuginea）向內延伸成睪丸隔，將實質分為睪丸小葉，隔膜匯集處即為睪丸縱隔（Mediastinum testis，多數家畜位於睪丸長軸中央），睪丸網就在縱隔內（Male p.9 睪丸縱切圖）。易混淆：睪丸縱隔是隔膜匯集的中軸結締組織，不是分隔小葉的隔膜本身；白膜是包住整個睪丸的緻密被膜。NAV 正式名為 septula testis，講義與許多教科書寫作 septa testis。",
-    "units": ["septa-testis", "tunica-albuginea", "mediastinum-testis"],
+    "units": ["testis", "tunica-albuginea", "mediastinum-testis"],
     "clozeAns": "septula testis",
     "clozeAccept": ["septula testis", "septa testis", "septum testis", "septa", "septula", "testicular septa", "septa of testis", "septa of the testis", "interlobular septa"]
   },

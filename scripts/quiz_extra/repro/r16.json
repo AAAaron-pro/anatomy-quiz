@@ -50,7 +50,7 @@
     "view": "cow_rings_p28",
     "showImage": false,
     "explain": "答案：External cervical os（子宮頸外口）。講義 p.28 母牛子宮頸縱切圖上方標 Internal Cervical Os（接 Uterine Body），下方標 External Cervical Os（接 Vagina），中間是有 4–5 道環狀褶的子宮頸管；Os 就是 Orifice（開口）。同一個開口在 p.38 模式圖寫作 external os of cervix，p.62 母犬圖寫作 Ext. uterine ostium，NAV 為 ostium uteri externum。母牛的子宮頸尾端突入陰道，所以外口四周有陰道穹窿（p.28 插圖 FORNIX）；母豬的子宮頸直接移行成陰道，沒有穹窿（p.29）。易混淆：不要寫成 internal（內口，在頭側、開向子宮體）；也不要和尿道外口（external urethral ostium）搞混，後者開在更尾側的陰道與前庭交界底壁（p.38）。出處：Female p.28、p.29、p.38、p.62。",
-    "units": ["external-cervical-os", "cervix-uteri"],
+    "units": ["cervix-uteri"],
     "clozeAns": "External cervical os",
     "clozeAccept": [
       "External cervical os",
@@ -94,7 +94,7 @@
     "view": "cow_rings_p28",
     "showImage": false,
     "explain": "正解 A。講義 p.28 圖上方，子宮頸管頭端的開口標為 Internal Cervical Os（子宮頸內口），再往前就是 Uterine Body。直腸把握法人工授精時，授精槍穿過全部環狀褶、剛越過內口進入子宮體就注入精液，精液再流向兩側子宮角；母牛子宮頸有 4–5 道環狀褶、屬精子屏障型（p.28、p.30），把精液送過內口就避開了這道屏障。B 錯：陰道穹窿在子宮頸外圍、靠陰道那一端（p.28 插圖 FORNIX），把精液放在那裡等於回到自然配種的射精部位，失去越過子宮頸的意義；操作時槍頭誤入穹窿反而是常見失誤。C 錯：停在子宮頸管內，精液多半留在子宮頸或回流，受胎率較低。D 錯：授精槍不會、也不需要進入輸卵管，常規人工授精只送到子宮體。出處：Female p.28、p.30；Senger, Pathways to Pregnancy and Parturition（牛的人工授精）。",
-    "units": ["internal-cervical-os", "uterine-body"],
+    "units": ["cervix-uteri", "uterine-body"],
     "opts": [
       "剛穿出子宮頸管頭端的開口、進入子宮體處",
       "子宮頸尾端外圍的陰道穹窿內",

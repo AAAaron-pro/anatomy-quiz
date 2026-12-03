@@ -9,6 +9,11 @@
          合併後的名稱（主名＋括號別名，填空都算對）與內容寫在 exam_style.json units.{新 key}。
   spSee  {單元 key: {"to": 主構造 key, "note": 一句補充}}：拿掉這個單元自己的 content.sp，
          單元頁跨物種改成「見主構造」，大表也不再重複列一次。
+  absorb {主單元 key: [子部位 key, ...]}：使用者 2026-12-03「沒必要 head body 什麼的全部做出來吧，甚至這個（吻合）也能是一個單元」。
+         只收一般標註（base、非考古）的小部位與「A 與 B」「吻合」「分支」這類連接標籤。子部位留在 units（圖上的字照樣可點、
+         看圖指認題的 target 不變），但拿掉 content、記 partOf＝主單元：單元索引、跨物種表、複習卡、學習進度都不再算它；
+         它的第一段介紹寫進主單元 content.parts（[子 key, 介紹]），單元頁「部位細節」列出，點圖上的字或舊網址都開主單元並捲到那一列。
+         題目 units／rel、考古重點對應、其他單元的關聯改指主單元；前端把子部位的學習紀錄搬到主單元。
 
 assemble.py 在 exam_style 之後最後呼叫 apply()；直接改已組好的檔：python scripts/unit_merge.py [--only repro]
 （exam_style.py、quiz_units.py 直接套用時也會在最後呼叫，避免舊 key 被加回來）。
@@ -48,8 +53,14 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     for old, new in mp.items():
         assert new in U, f"[{uid}] unit_merge：合併目標 {new} 不存在"
         assert old not in mp.values(), f"[{uid}] unit_merge：{old} 不能同時是來源和目標"
-    st = {"merged": 0, "spSee": 0}
+    ab = {c: p for p, cs in (m.get("absorb") or {}).items() for c in cs}
+    for c, p in ab.items():
+        assert c in U and p in U, f"[{uid}] unit_merge absorb：{c} 或 {p} 不存在"
+        assert p not in ab and c not in mp and p not in mp, f"[{uid}] unit_merge absorb：{c}→{p} 跟其他設定衝突"
+        assert c not in (m.get("spSee") or {}), f"[{uid}] unit_merge：{c} 已併入 {p}，spSee 拿掉"
+    st = {"merged": 0, "spSee": 0, "absorbed": 0}
     to = lambda k: mp.get(k, k)
+    tu = lambda k: ab.get(to(k), to(k))  # 題目、關聯、考古對應：子部位也改指主單元（圖上的框不改）
     for old, new in mp.items():
         if old in U:  # 第一次套：合併頂層屬性（分級取較高、考古旗標取或、出現的圖取聯集）
             a, b = U.pop(old), U[new]
@@ -73,7 +84,7 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     for q in d.get("quiz") or []:
         for f in ("units", "rel"):
             if q.get(f):
-                q[f] = _dedup([to(k) for k in q[f]])
+                q[f] = _dedup([tu(k) for k in q[f]])
         if q.get("rel"):
             q["rel"] = [k for k in q["rel"] if k not in (q.get("units") or [])]
             if not q["rel"]:
@@ -82,25 +93,40 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
             q["target"] = to(q["target"])
     lg = d.setdefault("legacy", {})
     for c, ks in (lg.get("cardUnits") or {}).items():
-        lg["cardUnits"][c] = _dedup([to(k) for k in ks])
+        lg["cardUnits"][c] = _dedup([tu(k) for k in ks])
     al = lg.setdefault("unitAlias", {})
     for k in list(al):
         al[k] = to(al[k])
     al.update(mp)
     for it in ((d.get("meta") or {}).get("examSummary") or {}).get("items") or []:
         if it.get("units"):
-            it["units"] = _dedup([to(k) for k in it["units"]])
+            it["units"] = _dedup([tu(k) for k in it["units"]])
     for k, u in U.items():
         c = u.get("content") or {}
         if c.get("rel"):
             rel, seen = [], set()
             for r in c["rel"]:
-                r = [to(r[0])] + list(r[1:])
+                r = [tu(r[0])] + list(r[1:])
                 if r[0] == k or r[0] in seen:
                     continue  # 合併後變成指向自己或重複
                 seen.add(r[0])
                 rel.append(r)
             c["rel"] = rel
+    for c, p in ab.items():  # 子部位：介紹第一段＋一句重點收進主單元，自己只留圖上標籤
+        assert U[p].get("content"), f"[{uid}] unit_merge absorb：主單元 {p} 沒有內容"
+        cu, pc = U[c], U[p]["content"]
+        parts = pc.setdefault("parts", [])
+        cc = cu.pop("content", None)
+        if cc:  # 只帶介紹第一段（位置與構成）；子部位自己的「考點」多是推論，不搬，避免把沒根據的句子升格
+            old = next((x for x in parts if x[0] == c), None)
+            if old is None:
+                parts.append([c, (cc.get("intro") or [""])[0]])
+            elif not old[1]:
+                old[1] = (cc.get("intro") or [""])[0]
+            st["absorbed"] += 1
+        cu["partOf"] = p
+        if c not in [x[0] for x in parts]:
+            parts.append([c, ""])
     for k, op in (m.get("spSee") or {}).items():
         assert k in U and op["to"] in U, f"[{uid}] unit_merge spSee：{k} 或 {op['to']} 不存在"
         c = U[k].get("content")
@@ -113,6 +139,11 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     refs |= {r[0] for u in U.values() for r in (u.get("content") or {}).get("rel") or []}
     left = [old for old in mp if old in refs or old in U]
     assert not left, f"[{uid}] unit_merge：合併後還有地方指到舊單元 {left}"
+    qrefs = {k for q in d.get("quiz") or [] for k in (q.get("units") or []) + (q.get("rel") or [])}
+    qrefs |= {r[0] for u in U.values() for r in (u.get("content") or {}).get("rel") or []}
+    qrefs |= {k for it in ((d.get("meta") or {}).get("examSummary") or {}).get("items") or [] for k in it.get("units") or []}
+    left = [c for c in ab if c in qrefs or U[c].get("content")]
+    assert not left, f"[{uid}] unit_merge：併入的子部位還被題目／關聯指到或還有內容 {left}"
     return st
 
 
@@ -127,7 +158,7 @@ def main() -> None:
         d = json.loads(s[s.index("{"): s.rindex("}") + 1])
         st = apply(uid, d, conf)
         p.write_text("window.VR_DATA = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-        print(f"[{uid}] 單元合併：本次刪 {st['merged']} 個（設定 {len(conf[uid].get('merge') or {})} 組）、跨物種改指主構造 {st['spSee']} 個")
+        print(f"[{uid}] 單元合併：本次刪 {st['merged']} 個（設定 {len(conf[uid].get('merge') or {})} 組）、跨物種改指主構造 {st['spSee']} 個、小部位併入主單元 {st['absorbed']} 個")
 
 
 if __name__ == "__main__":

@@ -613,3 +613,10 @@ i.zhv:not(.on){display:flex!important}
   .mk-seg button{padding:0 4px;font-size:13.5px}
   .ss-w{font-size:13px}
 }
+/* 部位細節：併進主單元的小部位（scripts/unit_merge.json absorb） */
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.parts li{padding:8px 10px;border-radius:8px;border:1px solid var(--line);scroll-margin:24px}
+.parts li p{margin:4px 0;font-size:14px}
+.parts li a.muted{font-size:13px;display:inline-flex;align-items:center;min-height:32px}
+.parts li.on{border-color:var(--tc,var(--ink));box-shadow:0 0 0 2px color-mix(in srgb,var(--tc,var(--ink)) 25%,transparent)}
+.part-of a{font-weight:400}

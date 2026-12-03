@@ -3,6 +3,7 @@
 - legacy.unitAlias 有舊→新（前端靠它搬學習紀錄、轉舊網址與管理員校正）
 - 合併後的單元英文名括號裡有舊名（填空、指認都算對）
 - spSee 的單元沒有自己的 sp、指到的主構造有 sp
+- absorb 的小部位：沒有 content、partOf 指主單元，主單元 content.parts 有它且有介紹；題目／關聯不再指到它，但圖上的框還在
 - 再套一次結果不變（可重複套用）
 """
 import copy
@@ -35,6 +36,14 @@ for uid, m in conf.items():
         c = U[k]["content"]
         if "sp" in c or c.get("spSee", [None])[0] != op["to"] or not U[op["to"]]["content"].get("sp"):
             errs.append(f"[{uid}] spSee {k}→{op['to']} 沒套好")
+    marked = {mk["u"] for f in d["figs"].values() for v in f["views"] for mk in v.get("marks", [])}
+    for p, cs in (m.get("absorb") or {}).items():
+        parts = {x[0]: x[1] for x in U[p]["content"].get("parts") or []}
+        for c in cs:
+            if U[c].get("content") or U[c].get("partOf") != p or not parts.get(c):
+                errs.append(f"[{uid}] absorb {c}→{p} 沒套好")
+            if c not in marked:
+                errs.append(f"[{uid}] absorb {c} 圖上的框不見了")
     d2 = copy.deepcopy(d)
     unit_merge.apply(uid, d2, conf)  # 內含「不得再指到舊 key」的檢查
     if d2 != d:

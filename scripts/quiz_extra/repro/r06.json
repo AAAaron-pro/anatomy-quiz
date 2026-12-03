@@ -30,7 +30,7 @@
   "view": "dorsal",
   "showImage": false,
   "explain": "正解 B。Guide to the Dissection of the Dog（8th ed.，第 4 章，書頁 p.190）：精阜（colliculus seminalis）兩側是輸精管開口，前列腺的許多開口則分布在尿道嵴（urethral crest，精阜就長在尿道嵴上）兩側，擠壓前列腺時通常就能看到。UF Visual Guide to Equine Reproduction 也寫公馬前列腺導管開在尿道側壁。講義 p.41 腹側觀 Ductus orifice of prostate 的引線同樣指向精阜一帶的尿道壁；p.30 說前列腺位在膀胱頸與尿道起始處之間。A 描述的是公馬精阜上成對的裂縫狀開口，那是輸精管壺腹與儲精囊導管會合後的射精管口（講義標為 Orifice of Deferent duct），不是前列腺導管；C 膀胱三角上的開口是輸尿管口（p.41 Orifice of Ureter、p.73 Ureteral orifice），前列腺液不會先流進膀胱；D 坐骨弓高度、排成兩列的是尿道球腺導管口（公馬；公犬沒有尿道球腺，p.31），前列腺導管口不會跑到它們的尾側。出處：Male p.30、p.31、p.41、p.73；Guide to the Dissection of the Dog 8th ed.；UF Visual Guide to Equine Reproduction。",
-  "units": ["prostatic-duct-orifice", "prostate", "colliculus-seminalis"],
+  "units": ["prostate", "colliculus-seminalis"],
   "opts": [
    "每側只有一條粗大導管，與輸精管壺腹會合後，開在精阜頂端那對裂縫狀開口",
    "為許多細小開口，分布在骨盆部尿道起始段、精阜與尿道嵴兩側的黏膜上",
@@ -71,7 +71,7 @@
   "view": "penis_xsec_p42",
   "showImage": false,
   "explain": "正解 A。陰莖海綿體外面包著緻密纖維性的陰莖白膜，白膜在正中線伸入成陰莖中膈，並由白膜與中膈向內伸出許多小柱（trabeculae），小柱之間是內襯內皮、可充血的海綿腔（血竇）。小柱由膠原纖維、彈性纖維與平滑肌構成，勃起時平滑肌舒張、海綿腔充血擴大。公馬屬肌海綿體型（又稱血管海綿體型）陰莖，海綿組織多、海綿腔大，就是 p.42 紅字強調的 large amount cavernous tissue；p.46 也說陰莖海綿體是陰莖主要的勃起組織。公牛屬纖維彈性型，p.38 橫切面的白膜很厚、海綿組織相對少。B 球海綿體肌在 p.42 圖中位於腹側、包在尿道海綿體外面（p.33：公馬此肌沿陰莖全長延伸），不伸入陰莖海綿體；C 描述的是尿道海綿體（Corpus spongiosum）；D 家畜中只有犬、貓有陰莖骨（p.57、p.78），公馬沒有。出處：Male p.33、p.38、p.42、p.46；Guide to the Dissection of the Dog 8th ed.（書頁 p.193：陰莖腳切面可見 trabeculae 與血管腔）；Dellmann's Textbook of Veterinary Histology 雄性生殖系統章（陰莖勃起組織：小柱含膠原、彈性纖維與平滑肌）。",
-  "units": ["trabecula-of-corpus-cavernosum-penis", "corpus-cavernosum-penis", "tunica-albuginea-of-penis"],
+  "units": ["corpus-cavernosum-penis", "tunica-albuginea-of-penis"],
   "opts": [
    "由陰莖白膜與中膈向內伸出的結締組織小柱，含平滑肌，圍出許多可充血的海綿腔（血竇）",
    "由球海綿體肌伸入陰莖海綿體的橫紋肌束，收縮時把血液擠入海綿腔，使陰莖勃起",
@@ -91,7 +91,7 @@
   "view": "penis_xsec_p42",
   "showImage": false,
   "explain": "答案：septum penis（陰莖中膈）。p.42 橫切面中，這片正中纖維板上端接背側溝下方的白膜、下端接腹側白膜，把陰莖海綿體分成左右兩半；海綿體小柱也由白膜與中膈向內伸出。Guide to the Dissection of the Dog（8th ed.，第 4 章，書頁 p.193）寫明公犬的 median septum 把兩條陰莖海綿體完全隔開，兩條海綿體在腹側合成一條溝，容納尿道與包住尿道的尿道海綿體；所以中膈分隔的是陰莖海綿體，不會把尿道海綿體分成兩半。易混淆：睪丸內的結締組織板是 septula testis（睪丸隔），陰囊正中的是 scrotal septum（陰囊中隔），都不是本題答案。出處：Male p.42；Guide to the Dissection of the Dog 8th ed.",
-  "units": ["septum-of-penis", "corpus-cavernosum-penis", "tunica-albuginea-of-penis"],
+  "units": ["corpus-cavernosum-penis", "tunica-albuginea-of-penis"],
   "clozeAns": "septum penis",
   "clozeAccept": ["septum penis", "septum of penis", "septum of the penis", "penile septum", "median septum of penis", "median septum of the penis", "median septum"]
  },
@@ -146,7 +146,7 @@
   "view": "ram_drawing_p45",
   "showImage": false,
   "explain": "答案：tendinous cord（腱索）。講義三張圖：p.38 公牛龜頭繪圖（Tendinous cord 由包皮處沿陰莖游離部延伸到龜頭附近）、p.45 公羊繪圖（Fig.807，沿 Free end of penis 斜行到龜頭基部）、p.50 公豬繪圖（Fig.808 與非勃起／勃起模式圖）。公豬非勃起時腱索沿游離部近乎直行，勃起時隨陰莖游離部螺旋扭轉而呈螺旋狀，這是講義把它同時畫在 Non erectile state 與 Erectile state 兩張圖上的重點。易混淆：tendinous cord 不是 Urethral process（尿道突，公羊、公牛尿道末端伸出的部分），也不是 penile suspensory ligament（陰莖懸韌帶，在陰莖近端連到坐骨弓處）。講義只標名稱與位置，沒有說明它的組織構造與功能，本題只考辨認。出處：Male p.38、p.45、p.50。",
-  "units": ["tendinous-cord", "free-end-of-penis", "glans-penis"],
+  "units": ["tendinous-cord", "penis", "glans-penis"],
   "clozeAns": "tendinous cord",
   "clozeAccept": ["tendinous cord", "tendinous cords"]
  },
