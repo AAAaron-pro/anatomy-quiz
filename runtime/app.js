@@ -773,7 +773,7 @@
       else out += '<div class="verdict ' + (ok ? 'ok">Self-check: got it' : 'no">Self-check: missed key points') + '</div>';
       if (q.rubric) out += '<div class="explain"><p><b>Rubric</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
     }
-    out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).length ? '<div class="chiprow">' + q.units.map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+    out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).concat(q.rel || []).length ? '<div class="chiprow">' + (q.units || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; }).concat((q.rel || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel opt" href="#unit/' + k + '" title="其他選項的構造"><em>選項</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; })).join('') + '</div>' : '') + '</div>';
     return out + xsBox(q);
   }
   // ---------- 考古重點整理（使用者 2026-12-02：每一題都要能指向考古重點整理；資料由 scripts/exam_style.py 寫入 META.examSummary 與 q.pts） ----------
