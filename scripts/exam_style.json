@@ -7912,8 +7912,8 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Sites: brachial (wing) vein, right external jugular vein, medial metatarsal (caudal tibial) vein, occipital venous sinus, and the nail.",
-    "explainZh": "採血部位：翼下肱靜脈、右頸外靜脈、蹠內側靜脈（脛後靜脈）、枕靜脈竇、剪趾甲。",
+    "explain": "Sites: brachial (wing) vein, external jugular vein, medial metatarsal (caudal tibial) vein, occipital venous sinus, and the nail. Handout p.64 lists the LEFT external jugular for small birds; most avian textbooks say the right jugular is larger and is usually used. For this course's exam, answer as the handout (left).",
+    "explainZh": "採血部位：翼下肱靜脈、頸外靜脈、蹠內側靜脈（脛後靜脈）、枕靜脈竇、剪趾甲。講義 p.64 寫小型鳥用「左」頸外靜脈；多數鳥類醫學教科書則說右頸靜脈較粗、臨床多用右側。考試照講義答左。",
     "units": [
      "brachial-vein",
      "medial-metatarsal-vein"
@@ -8713,7 +8713,7 @@
    {
     "id": "av_xp_jug_side",
     "type": "mc",
-    "q": "Which jugular vein is larger in birds?",
+    "q": "Which external jugular vein does the handout list for blood sampling in small birds?",
     "badges": [
      "important"
     ],
@@ -8721,15 +8721,15 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "The right jugular vein is larger, so it is preferred for blood sampling.",
-    "explainZh": "右頸靜脈較粗，所以採血優先選右側。",
+    "explain": "Left (handout p.64; also in the 2013 notes). Note: most avian textbooks say the right jugular is larger and is usually used. For this course's exam, answer as the handout (left).",
+    "explainZh": "左側（講義 p.64；2013 考古筆記也寫左）。注意：多數鳥類醫學教科書說右頸靜脈較粗、臨床多用右側；考試照講義答左。",
     "units": [
      "jugular-vein"
     ],
     "opts": [
-     "Right",
      "Left",
-     "Equal",
+     "Right",
+     "Both equally",
      "Neither"
     ],
     "ans": 0
@@ -8958,8 +8958,8 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Sites: right jugular, brachial and medial metatarsal veins; occipital sinus and toenail clipping are also listed.",
-    "explainZh": "採血：右頸靜脈、臂靜脈、蹠內側靜脈；整理也列了枕靜脈竇與剪趾甲。",
+    "explain": "Sites: external jugular, brachial and medial metatarsal veins; occipital sinus and toenail clipping are also listed. Handout p.64 lists the LEFT external jugular for small birds; most avian textbooks say the right jugular is larger and is usually used. For this course's exam, answer as the handout (left).",
+    "explainZh": "採血：頸外靜脈、臂靜脈、蹠內側靜脈；整理也列了枕靜脈竇與剪趾甲。講義 p.64 寫小型鳥用「左」頸外靜脈；多數鳥類醫學教科書則說右頸靜脈較粗、臨床多用右側。考試照講義答左。",
     "units": [
      "medial-metatarsal-vein"
     ],
@@ -9369,7 +9369,7 @@
     ],
     "opts": [
      "Hepatic portal vein",
-     "Right jugular vein",
+     "External jugular vein",
      "Brachial vein",
      "Medial metatarsal vein"
     ],
@@ -10358,8 +10358,8 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "The external jugular vein is commonly used in small birds (the right one is larger).",
-    "explainZh": "頸外靜脈常用於小型鳥（右側較大）。",
+    "explain": "The external jugular vein is commonly used in small birds. Handout p.64 lists the LEFT external jugular for small birds; most avian textbooks say the right jugular is larger and is usually used. For this course's exam, answer as the handout (left).",
+    "explainZh": "頸外靜脈常用於小型鳥。講義 p.64 寫小型鳥用「左」頸外靜脈；多數鳥類醫學教科書則說右頸靜脈較粗、臨床多用右側。考試照講義答左。",
     "units": [
      "jugular-vein"
     ],
@@ -10602,6 +10602,10 @@
    "av_fn_eyeball": {
     "explain": "Retina: the light-sensitive inner layer of the eyeball; its photoreceptors turn light into nerve signals. Birds have a very high cone density (excellent acuity and color vision); the retina is avascular and nourished by the pecten oculi. Choroid = vascular middle layer; cornea = transparent front window that refracts light. Exam point: the avian sclera contains 11–15 bony plates (scleral ossicles), absent in mammals.",
     "explainZh": "視網膜：眼球最內層的感光層，感光細胞把光轉成神經訊號；鳥類視錐細胞密度很高（視力與辨色好），視網膜本身無血管，由櫛膜（pecten oculi）供應養分。脈絡膜是中間的血管層；角膜是前方透明、負責折光的窗。考點：鳥類鞏膜內有 11–15 塊骨板（scleral ossicles），哺乳類沒有。"
+   },
+   "av_2021_q15": {
+    "explain": "The usual blood collection sites in birds are the brachial (wing) vein under the wing, the external jugular vein (small birds; the handout says left, textbooks usually the right) and the medial metatarsal vein (medium-sized and large birds); the cranial vena cava (the \"Superior vena cava\" of option B) lies inside the thoracic cavity and is not used as a blood collection site.",
+    "explainZh": "禽類常用採血部位是翼下的臂靜脈（brachial／wing vein）、頸外靜脈（external jugular vein，小型鳥；講義寫左側，教科書多用右側）與內側蹠靜脈（medial metatarsal vein，中大型鳥）；前腔靜脈位於胸腔內，不作為採血部位。"
    }
   },
   "fnfix": {
@@ -11843,7 +11847,7 @@
      "Occipital venous sinus",
      "Jugular vein"
     ],
-    "q": "Vein draining the head and neck, larger on the right?"
+    "q": "Vein draining the head and neck, used to bleed small birds?"
    },
    "av_fn_duodenal-loop": {
     "from": "07a243e93753",
@@ -13402,6 +13406,62 @@
       "別名：carotid artery（頸動脈）。講義 p.62 標的「Carotid artery」就是總頸動脈，所以合成一個單元。"
      ]
     }
+   },
+   "jugular-vein": {
+    "content": {
+     "exam": [
+      [
+       "past",
+       "講義 vs 文獻：講義 p.64 寫小型鳥採血用 External jugular vein（Left），2013 考古筆記也寫左；多數鳥類醫學教科書則說右頸靜脈較粗、臨床多用右側。考試照講義答左。中大型鳥用內側蹠靜脈；翼靜脈壁很薄，採血後容易血腫（2021 Q15）。"
+      ],
+      [
+       "past",
+       "左右頸靜脈間具吻合支，頸部扭轉單側受壓時可維持腦部靜脈回流"
+      ],
+      [
+       "mix",
+       "頸靜脈吻合（jugular anastomosis）讓頭轉向、一側受壓時血液可由右流向左（講義 p.63）"
+      ],
+      [
+       "clin",
+       "頸靜脈在頸部皮下的無羽區（apterium）最容易看見，穿刺後要壓迫止血"
+      ]
+     ],
+     "examEn": [
+      "Handout vs literature: handout p.64 lists the left external jugular for small birds (so do the 2013 notes); most avian textbooks say the right jugular is larger and usually used. For the exam, answer left. Medium-to-large birds: medial metatarsal vein; the wing vein is thin-walled and hematomas are common (2021 Q15).",
+      "Anastomosis between left and right jugular veins maintains cerebral venous return when one side is compressed by neck twisting",
+      "Jugular anastomosis lets blood flow from right to left when the head turns and one side is compressed (lecture p.63)",
+      "Jugular vein is most visible in the featherless tract (apterium) of the neck; apply pressure after venipuncture"
+     ]
+    }
+   },
+   "neck": {
+    "content": {
+     "exam": [
+      [
+       "mix",
+       "雞頸椎 14 節，各鳥種約 11–25 節不等；哺乳類幾乎都是 7 節"
+      ],
+      [
+       "past",
+       "胸腺位於頸部從下頜角至胸腔入口，幼鳥最大，性成熟後退縮"
+      ],
+      [
+       "mix",
+       "嗉囊為食道腹側擴張部位於頸部右側，非胃部構造"
+      ],
+      [
+       "clin",
+       "頸部是頸靜脈採血部位（講義寫左側；教科書說右頸靜脈較粗），也是皮下注射部位（頸基背側，講義 p.21）"
+      ]
+     ],
+     "examEn": [
+      "Chicken: 14 cervical vertebrae; ~11–25 across bird species; mammals almost always 7",
+      "Thymus lies in the neck from angle of mandible to thoracic inlet; largest in young birds, regresses after sexual maturity",
+      "Crop = ventral dilation of the esophagus on the right side of the neck; not a gastric structure",
+      "Neck = jugular venipuncture site (handout: left; textbooks: right jugular larger), also SC injection site (dorsal base of neck, handout p.21)"
+     ]
+    }
    }
   },
   "keyNeedsExam": true
@@ -14082,7 +14142,7 @@
     "mod": "avian",
     "sec": "考古筆記",
     "n": 1,
-    "t": "禽類靜脈穿刺：Brachial（翼）vein 很薄、穿刺後常形成血腫；頸外靜脈常用於小型鳥；Medial metatarsal（caudal tibial）vein 用於中大型鳥；枕靜脈竇與剪趾甲可用於研究",
+    "t": "禽類靜脈穿刺：Brachial（翼）vein 很薄、穿刺後常形成血腫；頸外靜脈（講義、筆記都寫左側）常用於小型鳥；Medial metatarsal（caudal tibial）vein 用於中大型鳥；枕靜脈竇與剪趾甲可用於研究",
     "units": [
      "brachial-vein",
      "jugular-vein",
@@ -14407,7 +14467,9 @@
    "mc14"
   ],
   "av_xp_nict_dir": [],
-  "av_xp_jug_side": [],
+  "av_xp_jug_side": [
+   "n1"
+  ],
   "av_xp_brach": [],
   "av_xp_im": [
    "sa2"
