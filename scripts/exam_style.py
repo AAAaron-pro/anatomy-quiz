@@ -44,7 +44,7 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
     if not any(it["mod"] == uid for it in items):
         return 0  # 這個單元沒有考古整理（例：神經只套題幹改寫），不分延伸題
     known = {it["id"] for it in items}
-    d.setdefault("meta", {})["examSummary"] = {"title": sm["title"], "items": [{k: it[k] for k in ("id", "mod", "sec", "n", "t")} for it in items]}
+    d.setdefault("meta", {})["examSummary"] = {"title": sm["title"], "items": [dict({k: it[k] for k in ("id", "mod", "sec", "n", "t")}, **({"units": [k for k in it["units"] if k in d["units"]]} if it["mod"] == uid and it.get("units") else {})) for it in items]}  # units：跨物種大表標「考古」列用（條目拆分時人工列的構造）
     n = 0
     for q in d["quiz"]:
         pts = fix.get(q["id"]) or []

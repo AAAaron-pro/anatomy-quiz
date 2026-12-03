@@ -204,20 +204,96 @@ table.sp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
 .unit-foot .strip .thumb{width:132px}
 .chiprow{display:flex;gap:6px;flex-wrap:wrap}
 
-/* relation map */
-.map{position:relative;overflow:auto}
-.map-inner{position:relative;min-height:100%;min-width:760px}
-.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.map svg line{stroke:var(--line);stroke-width:2}
-.map svg line.sp{stroke:var(--slate)} .map svg line.fn{stroke:var(--teal)} .map svg line.fl{stroke:var(--carmine)}
-.node{position:absolute;min-height:44px;width:min(240px,27%);overflow-wrap:anywhere;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);text-align:left;line-height:1.3;font-size:13.5px;color:inherit}
-.node i{display:block;font:italic 11.5px var(--f-display);color:var(--muted)}
-.node.center{width:auto;max-width:min(300px,34%);background:var(--ink);color:var(--panel);border-color:var(--ink);font:600 18px/1.3 var(--f-display);padding:10px 16px}
-.node.center i{color:inherit;opacity:.7}
-.node small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
-.colhead{position:absolute;top:14px;font-size:12px;letter-spacing:.08em;color:var(--muted);display:flex;gap:6px;align-items:center}
-.colhead .sw{width:14px;height:3px;border-radius:2px}
-.map-more{position:absolute;right:12px;bottom:8px;font-size:12px}
+/* 跨物種大表（取代關聯圖）：左欄構造、上排物種，兩邊都固定；格子只寫和別的物種不同的地方 */
+.spx-head .wh-opts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%}
+.spx-head .filter{padding:0}
+.spx-head .spx-q-in{width:240px;min-height:44px;padding:0 12px}
+.spx-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%;font-size:12.5px}
+.spx-who .muted{margin-right:4px}
+.spx-wrap{overflow:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+table.spx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:13.5px;line-height:1.45}
+.spx thead th{position:sticky;top:0;z-index:3;background:var(--panel);border-bottom:2px solid var(--ink);padding:0;text-align:center;vertical-align:bottom}
+.spx-col{width:100%;min-height:52px;border:0;background:none;padding:6px 4px;display:grid;place-items:center;gap:1px;font:600 17px/1.1 var(--f-display);border-radius:10px 10px 0 0}
+.spx-col small{font:400 10.5px var(--f-body);color:var(--muted);letter-spacing:.04em}
+.spx-col:hover{background:var(--soft)}
+.spx-col[aria-pressed="true"]{background:var(--teal);color:#fff}
+.spx-col[aria-pressed="true"] small{color:inherit;opacity:.8}
+.spx thead th.spx-corner{left:0;z-index:4;text-align:left;padding:0 14px 10px;font:600 13px var(--f-body);color:var(--muted)}
+.spx-corner small{font:12px var(--f-mono);margin-left:4px}
+.spx tbody th[scope="row"]{position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;vertical-align:top;width:232px;min-width:232px;max-width:232px;padding:6px 12px 10px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-weight:400}
+.spx tbody th[scope="row"]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:var(--tc)}
+.spx th[scope="row"] a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-height:40px;text-decoration:none;color:var(--ink);font:600 14.5px/1.25 var(--f-display);overflow-wrap:anywhere}
+.spx th[scope="row"] a:hover .nm{text-decoration:underline;text-decoration-color:var(--tc)}
+.spx th[scope="row"] .zhv{font-size:12.5px;color:var(--muted)}
+.spx-common{font-size:11.5px;line-height:1.4;color:var(--muted);margin-top:4px}
+.spx-common b,.spx-ex b{font-weight:600;font-size:10.5px;letter-spacing:.08em;margin-right:5px}
+.spx-ex span{display:block;font-size:11.5px;line-height:1.4;margin-top:5px;padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--ochre) 13%,transparent)}
+.spx-ex b{color:var(--ochre)}
+.spx td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;min-width:112px}
+.spx td.c-s{background:color-mix(in srgb,var(--ochre) 7%,transparent)}
+.spx td.c-n{background:color-mix(in srgb,var(--carmine) 6%,transparent)}
+.spx td.c-u{background:var(--soft)}
+.spx td.odd{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 70%,transparent);font-weight:600}
+.spx td.odd.c-s{background:color-mix(in srgb,var(--ochre) 16%,transparent)}
+.spx td.odd.c-n{background:color-mix(in srgb,var(--carmine) 14%,transparent)}
+.spx td.odd.c-y{background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.spx td.oddt{outline:1.5px dashed color-mix(in srgb,var(--ink) 45%,transparent);outline-offset:-4px}
+.spx td.refc,.spx th.refc{border-left:2px dashed var(--line)}
+.spx td.refc{opacity:.8}
+.spx td.whoc{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--teal) 7%,transparent)}
+.spx td.whoc.odd{box-shadow:inset 0 0 0 2px var(--teal),inset 0 0 0 999px color-mix(in srgb,var(--teal) 10%,transparent)}
+.gl{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px;flex:none;box-sizing:border-box}
+/* ● 綠（骨骼單元色是赭色，要和 ◐ 分得開，固定用綠）、◐ 赭色半圓、○ 紅色空心、– 灰線 */
+.gl.d-y{background:var(--ok)}
+.gl.d-s{border:2px solid var(--ochre);background:linear-gradient(90deg,var(--ochre) 50%,transparent 50%)}
+.gl.d-n{border:2px solid var(--carmine)}
+.gl.d-u{border-radius:2px;height:3px;vertical-align:3px;background:var(--muted)}
+.spx-star{font-style:normal;color:var(--ochre);font-size:12px;margin-right:3px;vertical-align:2px}
+.spx .tx b{font-weight:700}
+.spx .tx b.neg{color:var(--carmine)} .spx .tx b.pos{color:var(--teal)}
+.spx.compact{min-width:600px}
+.spx.compact td{text-align:center;vertical-align:middle;min-width:60px}
+.spx.compact .gl{width:20px;height:20px;margin:0}
+.spx.compact .gl.d-u{height:4px}
+.spx.compact .spx-common,.spx.compact .spx-ex,.spx.compact th[scope="row"] .zhv{display:none!important}
+.spx td.hid{padding:4px 6px}
+.spx-q{width:100%;min-height:44px;border:1.5px dashed var(--teal);border-radius:10px;background:color-mix(in srgb,var(--teal) 6%,transparent);color:var(--teal);font-weight:700}
+.spx-sec th{padding:18px 0 6px;text-align:left;background:var(--soft);border-bottom:1px solid var(--line)}
+.spx-sec th>span{position:sticky;left:16px;display:inline-flex;align-items:baseline;gap:10px}
+.spx-sec th b{font:600 16px var(--f-display)}
+.spx-sec th small{color:var(--muted);font-size:12px;font-weight:400}
+.spx tr.focus th[scope="row"],.spx tr.focus td{animation:spxFocus 2.6s ease-out}
+.spx tr.focus th[scope="row"]{box-shadow:inset 4px 0 0 var(--teal)}
+@keyframes spxFocus{0%,40%{background-color:color-mix(in srgb,var(--teal) 22%,var(--panel))}}
+@media (hover:hover){.spx tbody tr:not(.spx-sec):hover td{filter:brightness(.97)}}
+.spx-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 18px;border-top:1px solid var(--line);font-size:12px}
+.sw-odd{display:inline-block;width:16px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--ink);margin-right:5px;vertical-align:-1px}
+.spx-link{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.spx tr.focus th[scope="row"],.spx tr.focus td{animation:none}}
+@media (max-width:1023px){
+  .spx-wrap{max-height:calc(100dvh - 84px)}
+  .spx-page{overflow:visible}
+}
+@media (max-width:640px){
+  .spx-head{gap:8px}
+  .spx-head .spx-q-in{width:auto;flex:1 1 140px}
+  .spx-head .wh-opts{flex-wrap:nowrap}
+  .spx-who{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;width:calc(100% + 24px)}
+  .spx-who::-webkit-scrollbar{display:none}
+  .spx-who .chip{flex:none;min-height:44px}
+  .spx-who .muted{flex:none}
+  .spx-wrap{max-height:calc(100dvh - var(--tabh) - 64px)}
+  table.spx{min-width:0;font-size:12.5px}
+  .spx tbody th[scope="row"]{width:118px;min-width:118px;max-width:118px;padding:6px 8px 8px 11px}
+  .spx th[scope="row"] a{font-size:13px;min-height:44px}
+  .spx td{min-width:104px;padding:7px 8px}
+  .spx.compact td{min-width:44px}
+  .spx thead th.spx-corner{padding:0 8px 8px}
+  .spx-col{font-size:15px;min-height:48px}
+  .spx-legend{padding:8px 12px;font-size:11px;gap:2px 12px}
+  .spx-legend>span:last-child{display:none}
+  .spx-go{min-height:44px;padding:0 14px}
+}
 /* 目錄是彈性直欄：項目不可被壓縮，否則長學名會溢出蓋到隔壁列 */
 .rail-body>*,.tier-list>*,details.br>*{flex-shrink:0}
 .row .nm,.row i,.ins-head h2,.ins-head .zh,.unit-head h1,.unit-head .zh,.answer h2,.answer .zh{overflow-wrap:anywhere}
@@ -352,7 +428,6 @@ dialog::backdrop{background:var(--dim)}
 @media (max-width:640px){.unit-head h1{font-size:26px}.search input{width:130px}.match label{grid-template-columns:1fr}}
 /* 滑鼠精準指向時用字框本身當熱區，避免密集標籤互相蓋住；觸控仍保留 44px */
 @media (pointer:fine){.mk{min-width:0;min-height:0}.mk.at{min-width:28px;min-height:28px}}
-.node[data-col="up"],.node[data-col="down"]{width:min(200px,19%)}
 @media (max-width:1280px){.tabs kbd{display:none}.tabs button{min-width:0;padding:0 4px;font-size:13px}}
 /* 學習內容英文為主、中文為輔（2026-11-30）：中文是名稱後的小字 */
 small.zh{font-size:.72em;font-weight:400;color:var(--muted);margin-left:.45em;letter-spacing:0}
@@ -492,8 +567,8 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .zhv:not(.on)::after{content:'中文';font:500 11px/1 var(--f-body);font-style:normal;letter-spacing:.1em;color:var(--muted);padding:4px 9px;border:1px dashed var(--muted);border-radius:999px;opacity:.75;transition:opacity .15s}
 .zhv:not(.on):hover::after{opacity:1}
 i.zhv:not(.on){display:flex!important}
-/* 選中列／關聯圖中心是深底：遮住時本體字色是 transparent，::after 不能 inherit，要直接給淺色 */
-.row[aria-current="true"] .zhv:not(.on)::after,.node.center .zhv:not(.on)::after{color:var(--panel);border-color:currentColor;opacity:.9}
+/* 選中列是深底：遮住時本體字色是 transparent，::after 不能 inherit，要直接給淺色 */
+.row[aria-current="true"] .zhv:not(.on)::after{color:var(--panel);border-color:currentColor;opacity:.9}
 .zhv.on{animation:zhIn .18s ease-out}
 @keyframes zhIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.zhv.on{animation:none}}

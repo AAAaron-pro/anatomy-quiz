@@ -25,11 +25,11 @@ const layout = () => {
   for (const el of document.querySelectorAll('button, a[href], input, select')) {
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     if (!r.width || !r.height || cs.visibility === 'hidden' || el.closest('[hidden],dialog:not([open])')) continue;
-    if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > W || el.closest('.wh-opts,.strip')) continue;
+    if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > W || el.closest('.wh-opts,.strip,.spx-who')) continue;
     if (r.width < 43.5 || r.height < 43.5) small.push((el.id || el.className || el.tagName) + ' ' + (el.textContent || '').trim().slice(0, 12) + ` ${r.width.toFixed(0)}x${r.height.toFixed(0)}`);
   }
   for (const el of document.querySelectorAll('#work, #work *, .top, .top *')) {
-    if (el.closest('.wh-opts,.crop,.strip,[hidden]')) continue;
+    if (el.closest('.wh-opts,.crop,.strip,.spx-who,.spx-wrap,[hidden]')) continue; // 跨物種大表本身就是可橫滑的表格
     const r = el.getBoundingClientRect(); if (r.width && r.right > W + 1) wide.push(el.tagName + '.' + el.className + ' ' + Math.round(r.right));
   }
   return { small, wide: wide.slice(0, 5), W, tabs: getComputedStyle(document.querySelector('.mtabs')).display, nav: getComputedStyle(document.querySelector('nav.pages')).display };
@@ -40,7 +40,7 @@ for (const u of READY) {
   const go = async (h) => { await ev(p, (x) => { location.hash = x; }, h); await sleep(700); };
   await check(`[phone] ${u.name}：底部分頁列取代頂部分頁、沒有橫向溢出、可點元件 ≥ 44px`, async () => {
     await p.goto(srv.baseUrl + '/' + u.id + '/#home'); await sleep(1500);
-    for (const h of ['home', 'review', 'peek', 'spot', 'quiz', 'atlas', 'unit']) {
+    for (const h of ['home', 'review', 'peek', 'sp', 'spot', 'quiz', 'atlas', 'unit']) {
       await go(h); const s = await ev(p, layout);
       assert(s.tabs === 'grid' && s.nav === 'none', h + ' 分頁列：' + s.tabs + '/' + s.nav);
       assert(!s.wide.length && s.W === 390, h + ' 溢出：' + s.wide.join('; ') + ' W=' + s.W);
