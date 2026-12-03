@@ -23,11 +23,40 @@
     return out;
   }
 
+  // 清除刷題紀錄：qz＝清除的時間。早於 qz 的錯題、每次測驗紀錄、作答流水、單元弱點（錯幾次、連對、弱點標記）一律丟掉；
+  // FSRS 複習排程、看過、偏好、筆記不動。qz 會跟著紀錄同步，其他裝置下次合併時也會丟掉自己的舊紀錄，不會再傳回雲端
+  var QUIZ_UNIT_KEYS = ['wrong', 'streak', 'weak', 'src', 'lastOkSession', 'wTs'];
+  function clearQuiz(s, qz) {
+    if (!s || typeof s !== 'object' || !(qz > 0)) return false;
+    var ch = false, n;
+    if ((+s.qz || 0) < qz) { s.qz = qz; ch = true; }
+    var qw = s.qwrong || {};
+    Object.keys(qw).forEach(function (id) { if (!qw[id] || (+qw[id].ts || 0) < qz) { delete qw[id]; ch = true; } });
+    ['sessions', 'attempts'].forEach(function (f) {
+      if (!Array.isArray(s[f])) return;
+      n = s[f].length;
+      s[f] = s[f].filter(function (x) { return x && (+(f === 'sessions' ? x.t1 || x.t0 : x.ts) || 0) >= qz; });
+      if (s[f].length !== n) ch = true;
+    });
+    Object.keys(s.units || {}).forEach(function (k) {
+      var u = s.units[k];
+      if (!u || (+u.wTs || 0) >= qz) return;
+      if ((+u.wrong || 0) || (+u.streak || 0) || u.weak || 'src' in u || 'lastOkSession' in u || 'wTs' in u) {
+        QUIZ_UNIT_KEYS.forEach(function (x) { delete u[x]; });
+        u.wrong = 0; u.streak = 0; u.weak = false; ch = true;
+      }
+    });
+    return ch;
+  }
+
   // 整份紀錄：逐單元合併；錯題取較新的時間；偏好以 savedAt 較新的一方為準
   function mergeState(local, remote) {
     if (!remote || typeof remote !== 'object') return { state: local, changed: false };
     if (!local || typeof local !== 'object') return { state: remote, changed: true };
     var out = JSON.parse(JSON.stringify(local)), changed = false;
+    // 任一方清除過刷題紀錄：兩邊都先丟掉清除前的部分再合併
+    var qz = Math.max(+local.qz || 0, +remote.qz || 0);
+    if (qz) { remote = JSON.parse(JSON.stringify(remote)); clearQuiz(remote, qz); if (clearQuiz(out, qz)) changed = true; }
     out.units = out.units || {};
     Object.keys(remote.units || {}).forEach(function (k) {
       var m = mergeUnit(out.units[k], remote.units[k]);
@@ -88,6 +117,6 @@
       sweepPerDay: sweepPerDay, minutes: minutes, sweepMin: Math.round(sweepPerDay * 10 / 60), feasible: minutes <= 180 };
   }
 
-  var api = { mergeUnit: mergeUnit, mergeState: mergeState, recall: recall, summarize: summarize, plan: plan };
+  var api = { mergeUnit: mergeUnit, mergeState: mergeState, clearQuiz: clearQuiz, recall: recall, summarize: summarize, plan: plan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else g.HubMerge = api;
 })(this);

@@ -52,7 +52,7 @@ export async function signOut() { const f = await load(); if (f) await f.auth.si
 
 function slim(mem) {
   // 只同步排程需要的欄位；作答流水與舊版原始資料留在本機，避免文件超過 1 MB
-  return { v: 2, units: mem.units || {}, qwrong: mem.qwrong || {}, prefs: { newPerDay: (mem.prefs || {}).newPerDay, introduced: (mem.prefs || {}).introduced }, savedAt: mem.savedAt || Date.now() };
+  return { v: 2, units: mem.units || {}, qwrong: mem.qwrong || {}, qz: mem.qz || 0, prefs: { newPerDay: (mem.prefs || {}).newPerDay, introduced: (mem.prefs || {}).introduced }, savedAt: mem.savedAt || Date.now() };
 }
 
 export async function getProgress(module, expectUid) {
