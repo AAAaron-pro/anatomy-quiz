@@ -155,7 +155,7 @@
     "view": "epithelium_zones",
     "showImage": false,
     "explain": "正解 D。講義 p.31 頭側那段標 Anterior Vagina（前陰道），接子宮頸、周圍有 Fornix；p.32 陰道的功能列出 Copulatory organ、Birth canal、Semen deposited place for most animals（另有分泌潤滑與費洛蒙）。A 錯：精液直接射進子宮體的是公馬（p.26），公豬射在子宮頸（p.30）；多數家畜的精液射在陰道。B 錯：陰道本身就是交配器官，交配時陰莖會伸入前陰道，不只停在前庭；它同時也是產道。C 錯：講義把精子獲能（Capacitation）列為子宮的功能（p.26），把精子儲存庫（Reservoir for sperm）列為子宮頸的功能（p.30），都不是陰道。出處：Female p.26、p.30、p.31、p.32。",
-    "units": ["anterior-vagina", "vagina"],
+    "units": ["cranial-vagina", "vagina"],
     "opts": [
       "交配器官與產道；但多數家畜自然配種時精液直接射入子宮體，這一段只負責導引",
       "只是產道；自然配種時陰莖只伸到尾側那段（前庭），不進入這一段",

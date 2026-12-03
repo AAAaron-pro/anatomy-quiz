@@ -33,7 +33,6 @@
     "fig": "f_ewe_tract",
     "view": "ewe_open",
     "units": [
-      "utero-ovarian-ligament",
       "proper-ligament-of-ovary",
       "round-ligament-of-uterus"
     ],
