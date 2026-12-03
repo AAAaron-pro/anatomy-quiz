@@ -41,6 +41,8 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
     if not sm:
         return 0
     items, fix = sm["items"], full.get("_ptsFix") or {}
+    if not any(it["mod"] == uid for it in items):
+        return 0  # 這個單元沒有考古整理（例：神經只套題幹改寫），不分延伸題
     known = {it["id"] for it in items}
     d.setdefault("meta", {})["examSummary"] = {"title": sm["title"], "items": [{k: it[k] for k in ("id", "mod", "sec", "n", "t")} for it in items]}
     n = 0
@@ -91,7 +93,7 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         if q["q"] == e["q"] and q.get("opts") == e.get("opts", q.get("opts")):
             st["short"] += 1  # 已套過
             continue
-        if sig(q) != e["from"]:
+        if sig(q) != e["from"] and sig(q) not in (e.get("also") or []):  # also＝之前短版的指紋（短版再改寫時用）
             st["stale"].append(q["id"])
             continue
         if "opts" in e:
