@@ -1102,12 +1102,15 @@
    },
    "q_ai_cl_085": {
     "from": "46bdc2171c51",
-    "q": "Where do \"Urethral\" and \"Urethral branch\" point (dog, Male p.71)?",
+    "q": "In the male dog, where are the urethral artery and the urethral branch, respectively?",
     "opts": [
      "Bladder neck; distal penis",
      "Same vessel by the prostate",
      "Prostate; near ischial arch",
      "Near ischial arch; prostate"
+    ],
+    "also": [
+     "dc27499f223c"
     ]
    },
    "q_ai_cl_086": {
@@ -1662,12 +1665,15 @@
    },
    "q_ai_cl_157": {
     "from": "1e86cee3194d",
-    "q": "Where is the sphincter marked on Female p.31?",
+    "q": "Where is the vestibulovaginal sphincter?",
     "opts": [
      "At the vulvar cleft",
-     "Vagina–vestibule junction; urethra just caudal",
+     "Vagina–vestibule junction, just cranial to the urethral opening",
      "Cervix–fornix junction",
      "Mid-vestibule"
+    ],
+    "also": [
+     "6b12e6c24f34"
     ]
    },
    "q_ai_cl_158": {
@@ -1686,7 +1692,10 @@
    },
    "q_ai_cl_160": {
     "from": "6ee0a8414896",
-    "q": "The lower \"Constrictor\" muscle above the clitoris is the Constrictor ______ muscle. (1 word)"
+    "q": "The perineal muscle within the labia, caudal to the constrictor vestibuli, is the constrictor ______ muscle. (1 word)",
+    "also": [
+     "4464daa3e142"
+    ]
    },
    "q_ai_cl_204": {
     "from": "04a3532ae5eb",
@@ -1758,12 +1767,15 @@
    },
    "q_ai_cl_168": {
     "from": "bda224577eda",
-    "q": "Which species have Gartner's ducts (handout)?",
+    "q": "Which species have Gartner's ducts?",
     "opts": [
      "Mare and bitch",
      "Ewe and mare",
      "Cow and sow",
      "Bitch and queen"
+    ],
+    "also": [
+     "676aa93b06cb"
     ]
    },
    "q_ai_cl_169": {
@@ -1852,12 +1864,15 @@
    },
    "q_ai_cl_177": {
     "from": "c6af0e7a8fd8",
-    "q": "Why is the ewe's endometrium labelled C/IcE but the mare's and sow's EF?",
+    "q": "Ruminant vs. mare and sow endometrium: which is correct?",
     "opts": [
-     "C is muscle; EF are cervical rings",
-     "EF are flat caruncles",
-     "C appears only in pregnancy",
-     "Ruminants have caruncles; mare and sow only folds"
+     "Ruminants: folds only; mare and sow: caruncles",
+     "Caruncles appear only in pregnancy",
+     "Caruncles are raised myometrium",
+     "Ruminants: caruncles; mare and sow: folds only"
+    ],
+    "also": [
+     "897cb4f3cf61"
     ]
    },
    "q_ai_cl_178": {
@@ -6226,6 +6241,77 @@
      "Uterine tube"
     ],
     "ans": 0
+   },
+   {
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "units": [
+     "oocyte",
+     "theca-folliculi",
+     "granulosa-cells",
+     "corpus-luteum"
+    ],
+    "id": "q_x3_oo_cell",
+    "type": "mc",
+    "q": "Which ovarian cell secretes NO hormone?",
+    "opts": [
+     "Oocyte",
+     "Granulosa cell",
+     "Theca interna cell",
+     "Luteal cell"
+    ],
+    "ans": 0,
+    "explain": "The oocyte is the germ cell and has no endocrine role. Granulosa cells, theca interna cells and luteal (corpus luteum) cells all secrete hormones.",
+    "explainZh": "卵母細胞是生殖細胞，不分泌激素；顆粒細胞、內鞘膜細胞、黃體細胞都會分泌激素。"
+   },
+   {
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "units": [
+     "oocyte",
+     "theca-folliculi",
+     "granulosa-cells",
+     "corpus-luteum"
+    ],
+    "id": "q_x3_oo_yn",
+    "type": "mc",
+    "q": "Does the oocyte secrete hormones?",
+    "opts": [
+     "No",
+     "Yes, estrogen",
+     "Yes, progesterone",
+     "Yes, inhibin"
+    ],
+    "ans": 0,
+    "explain": "No. The oocyte is the germ cell; the hormones of the follicle come from the surrounding theca interna and granulosa cells, and progesterone from the corpus luteum.",
+    "explainZh": "不會。卵母細胞是生殖細胞；濾泡的激素來自周圍的內鞘膜與顆粒細胞，黃體素來自黃體。"
+   },
+   {
+    "badges": [],
+    "fig": null,
+    "view": null,
+    "showImage": false,
+    "units": [
+     "oocyte",
+     "theca-folliculi",
+     "granulosa-cells",
+     "corpus-luteum"
+    ],
+    "id": "q_x3_oo_cl",
+    "type": "cloze",
+    "q": "Theca interna, granulosa cells and the corpus luteum are endocrine; the ______ is not.",
+    "clozeAns": "oocyte",
+    "explain": "Answer: oocyte. It is the germ cell, not an endocrine cell.",
+    "explainZh": "答案：oocyte（卵母細胞）。它是生殖細胞，不是內分泌細胞。",
+    "clozeAccept": [
+     "oocyte",
+     "ovum",
+     "egg"
+    ]
    }
   ],
   "exam": [
@@ -6649,7 +6735,9 @@
    "q_xp_tom_sp_t",
    "q_xp_apenis_src",
    "q_xp_car_gland",
-   "q_xp_ewe_car"
+   "q_xp_ewe_car",
+   "q_x3_gran",
+   "q_x3_noendo"
   ],
   "explainFix": {
    "q_ai_ewe_vestibule_mc": {
@@ -6659,6 +6747,14 @@
    "q_ai_cl_206": {
     "explain": "⚡ Quick answer: Cow = greater vestibular glands, one large mass on each side of the vestibule, each with one duct; bitch = minor vestibular glands, small and numerous, with openings arranged in a row; both open into the vestibule.\n\nFull explanation: Key points from the original text of Handout Female p.33: Cow, queen and sometimes the ewe have major vestibular glands; In the cow and ewe, a large glandular mass is present on each side of the vestibule. This drains via a single duct; Vestibular glands are small in the bitch, but numerous. Duct openings are arranged in a linear series. Corresponding figures: the cow plate on p.42 shows the Greater vestibular gland and the Orifice of greater vestibular gland on the lateral wall of the vestibule; the bitch figure on p.62 outlines the Orifices of Minor vestibular gland (a group of small openings) with red dashed lines on the left and right sides of the vestibule, and the sow plate on p.56 shows the Orifices of minor vestibular gland in rows on the floor of the vestibule. The vestibular glands are also called Bartholin glands (p.33) and secrete mucus that lubricates the vestibule and the copulatory passage. Note: the ewe varies between individuals (p.33: greater vestibular glands only 'sometimes'; otherwise only minor glands; the p.45 plate notes 'No vestibular gland', i.e. no greater gland in that specimen), so the ewe is not used in this question.",
     "explainZh": "⚡ 精簡版：母牛＝大前庭腺，前庭兩側各一大團、各一條導管；母犬＝小前庭腺，小而多、開口排成一列；都開在前庭。\n\n完整解析：講義 Female p.33 原文要點：Cow, queen and sometimes the ewe have major vestibular glands；In the cow and ewe, a large glandular mass is present on each side of the vestibule. This drains via a single duct；Vestibular glands are small in the bitch, but numerous. Duct openings are arranged in a linear series。對照圖：p.42 母牛版畫在前庭側壁畫出 Greater vestibular gland 與 Orifice of greater vestibular gland；p.62 母犬圖在前庭左右兩側用紅色虛線圈出 Orifices of Minor vestibular gland（一群小開口），p.56 母豬版畫則在前庭底壁畫出成列的 Orifices of minor vestibular gland。前庭腺又稱 Bartholin glands（p.33），分泌黏液潤滑前庭與交配通道。注意：母羊個體差異大（p.33：大前庭腺只是「有時」才有，其餘只有小前庭腺；p.45 圖註 No vestibular gland 是指那張圖沒有大前庭腺），所以本題不拿母羊比較。"
+   },
+   "q_ai_cl_177": {
+    "explain": "D is correct. Ruminants (cow, ewe, goat) have caruncles: permanent, gland-free elevations of the endometrium, with glands in the intercaruncular endometrium; each caruncle joins a fetal cotyledon to form a placentome (2021 Q12). The mare and sow have no caruncles; their endometrium forms folds only. A swaps the two. B is wrong: caruncles are present in the non-pregnant uterus too. C is wrong: a caruncle is a raised endometrium (mucosa), not myometrium.",
+    "explainZh": "D 正確。反芻類（牛、羊）子宮內膜有子宮阜：永久存在、本身沒有腺體的內膜隆起，腺體在阜間內膜；子宮阜與胎兒子葉結合成胎盤節（2021 Q12）。母馬、母豬沒有子宮阜，內膜只有皺襞。A 把兩者對調。B 錯：未懷孕的子宮也有子宮阜。C 錯：子宮阜是內膜（黏膜）的隆起，不是肌層。"
+   },
+   "q_ai_cl_085": {
+    "explain": "Correct answer: D. The leader line of Urethral on the left side of p.71 points down and to the right to a small artery on the caudal part of the pelvic urethra, cranial to the bulb of penis (where the Artery of bulb label points); p.72 labels it together with its accompanying vein as Urethral artery and vein, likewise positioned near the ischial arch. The leader line of Urethral branch at the bottom of the figure points upward to a vessel beside the caudal side of the prostate. (A) Neither is cranial to the bladder or in the distal part of the body of the penis. (B) The two leader lines point to vessels at different positions. (C) It swaps the positions of the two. Source: Male p.71, p.72.",
+    "explainZh": "正解 D。p.71 左側 Urethral 的引線往右下指到陰莖球（Artery of bulb 標籤所指處）頭側、骨盆部尿道後段的一條小動脈，p.72 把它和伴行靜脈標為 Urethral artery and vein，位置同在坐骨弓附近。圖下方 Urethral branch 的引線往上指到前列腺（Prostate）尾側旁的血管。(A) 兩者都不在膀胱頭側或陰莖體遠段。(B) 兩條引線指的是不同位置的血管。(C) 把兩者位置對調了。出處：Male p.71、p.72。"
    }
   }
  },
@@ -12489,18 +12585,10 @@
   "q_ai_cl_157": [
    "slide1"
   ],
-  "q_ai_cl_159": [
-   "slide1"
-  ],
-  "q_ai_gen_vagina_epithelium_mc": [
-   "slide1"
-  ],
-  "q_ai_dog_tie_mc": [
-   "slide1"
-  ],
-  "q_ai_dog_tie_sa": [
-   "slide1"
-  ],
+  "q_ai_cl_159": [],
+  "q_ai_gen_vagina_epithelium_mc": [],
+  "q_ai_dog_tie_mc": [],
+  "q_ai_dog_tie_sa": [],
   "q_xp_cow_teats": [
    "mc15",
    "x3"
@@ -12537,10 +12625,7 @@
    "mc28",
    "x3"
   ],
-  "q_xp_bitch_names": [
-   "mc28",
-   "x3"
-  ],
+  "q_xp_bitch_names": [],
   "q_xp_most_pairs": [
    "mc28",
    "x3"
@@ -12587,9 +12672,7 @@
   "q_xp_vg_colli": [
    "mc27"
   ],
-  "q_xp_apenis_br": [
-   "mc17"
-  ],
+  "q_xp_apenis_br": [],
   "q_xp_scr_perineal": [
    "m4"
   ],
@@ -12636,12 +12719,9 @@
   "av_xp_crop_fn": [
    "mc1"
   ],
-  "av_xp_crop_of": [
-   "mc1"
-  ],
+  "av_xp_crop_of": [],
   "av_xp_crop_folds": [
-   "x1",
-   "mc1"
+   "x1"
   ],
   "av_xp_pigeon": [
    "x1"
@@ -12667,28 +12747,20 @@
   "av_xp_rect_name": [
    "mc6"
   ],
-  "av_xp_rect_fn": [
-   "mc6"
-  ],
+  "av_xp_rect_fn": [],
   "av_xp_rect_n": [
    "mc6"
   ],
   "av_xp_gas_site": [
    "mc7"
   ],
-  "av_xp_aircap": [
-   "mc7"
-  ],
-  "av_xp_lung_vol": [
-   "mc7",
-   "mc10"
-  ],
+  "av_xp_aircap": [],
+  "av_xp_lung_vol": [],
   "av_xp_airsac_fn": [
    "mc7",
    "mc10"
   ],
   "av_xp_air_both": [
-   "mc10",
    "sa3"
   ],
   "av_xp_marek_n": [
@@ -12697,9 +12769,7 @@
   "av_xp_marek_find": [
    "mc8"
   ],
-  "av_xp_marek_pose": [
-   "mc8"
-  ],
+  "av_xp_marek_pose": [],
   "av_xp_marek_cl": [
    "mc8"
   ],
@@ -12716,16 +12786,9 @@
   "av_xp_lowlid": [
    "mc14"
   ],
-  "av_xp_nict_dir": [
-   "mc14",
-   "mc3"
-  ],
-  "av_xp_jug_side": [
-   "mc4"
-  ],
-  "av_xp_brach": [
-   "mc4"
-  ],
+  "av_xp_nict_dir": [],
+  "av_xp_jug_side": [],
+  "av_xp_brach": [],
   "av_xp_im": [
    "sa2"
   ],
@@ -12741,24 +12804,14 @@
   "q2": [
    "mc16"
   ],
-  "q_ai_cl_064": [
-   "mc16"
-  ],
-  "q_ai_cl_073": [
-   "mc16"
-  ],
+  "q_ai_cl_064": [],
+  "q_ai_cl_073": [],
   "q3": [
    "x2"
   ],
-  "q_lab_acc": [
-   "x2"
-  ],
-  "q_ai_stallion_glands_mc": [
-   "x2"
-  ],
-  "q_ai_boar_glands_sa": [
-   "x2"
-  ],
+  "q_lab_acc": [],
+  "q_ai_stallion_glands_mc": [],
+  "q_ai_boar_glands_sa": [],
   "q_ai_cl_030": [
    "x2",
    "mc27"
@@ -12770,12 +12823,8 @@
   "q9": [
    "mc18"
   ],
-  "q_ai_cl_012": [
-   "mc18"
-  ],
-  "q_ai_cl_014": [
-   "mc18"
-  ],
+  "q_ai_cl_012": [],
+  "q_ai_cl_014": [],
   "q_ai_cl_025": [
    "mc18"
   ],
@@ -12794,9 +12843,7 @@
   "q_sa1": [
    "sa4"
   ],
-  "q_ai_cl_022": [
-   "sa4"
-  ],
+  "q_ai_cl_022": [],
   "q8": [
    "mc17"
   ],
@@ -12807,9 +12854,7 @@
    "m1",
    "x4"
   ],
-  "q_ai_cl_180": [
-   "x4"
-  ],
+  "q_ai_cl_180": [],
   "q_px_duplex": [
    "m1",
    "x4"
@@ -12817,18 +12862,14 @@
   "q_ai_sow_cervix_mc": [
    "mc22"
   ],
-  "q_ai_sow_cervix_cloze": [
-   "mc22"
-  ],
+  "q_ai_sow_cervix_cloze": [],
   "q_ai_boar_sigmoid_penis_mc": [
    "mc22"
   ],
   "q_ai_boar_sigmoid_penis_cloze": [
    "mc22"
   ],
-  "q_ai_cl_151": [
-   "mc22"
-  ],
+  "q_ai_cl_151": [],
   "q_px_boar_cervix": [
    "mc22"
   ],
@@ -12841,15 +12882,11 @@
   "q12": [
    "mc29"
   ],
-  "q_ai_cl_177": [
-   "mc29"
-  ],
+  "q_ai_cl_177": [],
   "q_ai_gen_testis_ducts_cloze": [
    "mc23"
   ],
-  "q_ai_cl_006": [
-   "mc23"
-  ],
+  "q_ai_cl_006": [],
   "q_px_sperm_route": [
    "mc23"
   ],
@@ -12887,15 +12924,9 @@
   "q_gen_5": [
    "mc35"
   ],
-  "q_ai_cl_150": [
-   "mc35"
-  ],
-  "q_ai_cl_191": [
-   "mc35"
-  ],
-  "q_ai_cl_192": [
-   "mc35"
-  ],
+  "q_ai_cl_150": [],
+  "q_ai_cl_191": [],
+  "q_ai_cl_192": [],
   "q_px_tube_fn": [
    "mc35"
   ],
@@ -12905,21 +12936,13 @@
   "q_px_tube_order": [
    "mc37"
   ],
-  "q_ai_cl_059": [
-   "mc27"
-  ],
+  "q_ai_cl_059": [],
   "q_px_vg_open": [
    "mc27"
   ],
-  "q_ai_cl_130": [
-   "mc30"
-  ],
-  "q_ai_cl_201": [
-   "mc30"
-  ],
-  "q_ai_cl_133": [
-   "mc30"
-  ],
+  "q_ai_cl_130": [],
+  "q_ai_cl_201": [],
+  "q_ai_cl_133": [],
   "q_px_ovary_endo": [
    "mc30"
   ],
@@ -13023,9 +13046,7 @@
    "mc3",
    "mc14"
   ],
-  "av_fn_eyeball": [
-   "mc3"
-  ],
+  "av_fn_eyeball": [],
   "av_fn_upper-eyelid": [
    "mc14"
   ],
@@ -13065,9 +13086,7 @@
   "av_px_oviduct_sa": [
    "sa1"
   ],
-  "av_fn_rectrix": [
-   "mc6"
-  ],
+  "av_fn_rectrix": [],
   "av_px_rectrix": [
    "mc6"
   ],
@@ -13122,9 +13141,7 @@
   "q_xp_pgf_cloze": [
    "mc32"
   ],
-  "q_xp_pgf_hyst": [
-   "mc32"
-  ],
+  "q_xp_pgf_hyst": [],
   "av_xp_heart_v": [
    "mc2"
   ],
@@ -13191,21 +13208,15 @@
    "mc15",
    "x3"
   ],
-  "q_x3_os_groove": [
-   "mc16"
-  ],
-  "q_x3_os_entry": [
-   "mc16"
-  ],
+  "q_x3_os_groove": [],
+  "q_x3_os_entry": [],
   "q_x3_os_none": [
    "mc16"
   ],
   "q_x3_apen_src": [
    "mc17"
   ],
-  "q_x3_apen_three": [
-   "mc17"
-  ],
+  "q_x3_apen_three": [],
   "q_x3_vperineal": [
    "mc17"
   ],
@@ -13227,9 +13238,7 @@
   "q_x3_dog_bu": [
    "mc21"
   ],
-  "q_x3_dog_bph": [
-   "mc21"
-  ],
+  "q_x3_dog_bph": [],
   "q_x3_only_prost": [
    "mc21"
   ],
@@ -13237,12 +13246,9 @@
    "x2"
   ],
   "q_x3_vg_alias": [
-   "x2",
-   "mc27"
-  ],
-  "q_x3_vg_boar": [
    "x2"
   ],
+  "q_x3_vg_boar": [],
   "q_x3_route_cl": [
    "mc23",
    "m2"
@@ -13250,9 +13256,7 @@
   "q_x3_route_first": [
    "mc23"
   ],
-  "q_x3_route_rete": [
-   "mc23"
-  ],
+  "q_x3_route_rete": [],
   "q_x3_route_ok": [
    "mc23"
   ],
@@ -13271,57 +13275,27 @@
   "q_x3_epid_fn": [
    "mc25"
   ],
-  "q_x3_epid_time": [
-   "mc25"
-  ],
-  "q_x3_epid_head": [
-   "mc25"
-  ],
-  "q_x3_tom_cast": [
-   "mc26"
-  ],
+  "q_x3_epid_time": [],
+  "q_x3_epid_head": [],
+  "q_x3_tom_cast": [],
   "q_x3_tom_sp_cl": [
    "mc26"
   ],
-  "q_x3_queen_ovul": [
-   "mc26"
-  ],
-  "q_x3_tom_sp_dir": [
-   "mc26"
-  ],
+  "q_x3_queen_ovul": [],
+  "q_x3_tom_sp_dir": [],
   "q_x3_vg_pelvic": [
    "mc27"
   ],
-  "q_x3_vg_ejac": [
-   "mc27"
-  ],
-  "q_x3_bitch_abd": [
-   "mc28",
-   "x3"
-  ],
-  "q_x3_bitch_caud": [
-   "mc28",
-   "x3"
-  ],
+  "q_x3_vg_ejac": [],
+  "q_x3_bitch_abd": [],
+  "q_x3_bitch_caud": [],
   "q_x3_car_coty": [
    "mc29"
   ],
-  "q_x3_car_type": [
-   "mc29"
-  ],
-  "q_x3_car_n": [
-   "mc29"
-  ],
-  "q_x3_theca": [
-   "mc30"
-  ],
-  "q_x3_gran": [
-   "mc30"
-  ],
+  "q_x3_car_type": [],
+  "q_x3_car_n": [],
+  "q_x3_theca": [],
   "q_x3_cl_p4": [
-   "mc30"
-  ],
-  "q_x3_noendo": [
    "mc30"
   ],
   "q_x3_ewe_teats": [
@@ -13336,24 +13310,16 @@
    "mc31",
    "x3"
   ],
-  "q_x3_pgf_route": [
-   "mc32"
-  ],
-  "q_x3_pgf_inj": [
-   "mc32"
-  ],
+  "q_x3_pgf_route": [],
+  "q_x3_pgf_inj": [],
   "q_x3_pgf_src": [
    "mc32"
   ],
-  "q_x3_cl_alb": [
-   "mc32"
-  ],
+  "q_x3_cl_alb": [],
   "q_x3_ov_goat": [
    "mc33"
   ],
-  "q_x3_ov_cow_cl": [
-   "mc33"
-  ],
+  "q_x3_ov_cow_cl": [],
   "q_x3_ov_left": [
    "mc34"
   ],
@@ -13363,9 +13329,7 @@
   "q_x3_tube_fert": [
    "mc35"
   ],
-  "q_x3_tube_embryo": [
-   "mc35"
-  ],
+  "q_x3_tube_embryo": [],
   "q_x3_tube_catch": [
    "mc37"
   ],
@@ -13375,9 +13339,7 @@
   "q_x3_tube_ost": [
    "mc37"
   ],
-  "q_x3_tube_long": [
-   "mc37"
-  ],
+  "q_x3_tube_long": [],
   "q_x3_bicorn": [
    "m1",
    "x4"
@@ -13390,10 +13352,7 @@
    "m1",
    "x4"
   ],
-  "q_x3_mare_body": [
-   "m1",
-   "x4"
-  ],
+  "q_x3_mare_body": [],
   "q_x3_f_first": [
    "m2"
   ],
@@ -13418,10 +13377,7 @@
   "q_e1_type": [
    "e1"
   ],
-  "q_e1_noflex": [
-   "e1",
-   "e3"
-  ],
+  "q_e1_noflex": [],
   "q_e1_proc_cl": [
    "e1"
   ],
@@ -13432,8 +13388,7 @@
    "e2"
   ],
   "q_e2_vs": [
-   "e2",
-   "mc18"
+   "e2"
   ],
   "q_e2_fn": [
    "e2"
@@ -13447,21 +13402,15 @@
   "q_e3_type": [
    "e3"
   ],
-  "q_e3_ischio": [
-   "e3"
-  ],
+  "q_e3_ischio": [],
   "q_e4_rings": [
    "e4"
   ],
   "q_e4_sow": [
    "e4"
   ],
-  "q_e4_ewe": [
-   "e4"
-  ],
-  "q_e4_ai": [
-   "e4"
-  ],
+  "q_e4_ewe": [],
+  "q_e4_ai": [],
   "q_e5_where": [
    "e5"
   ],
@@ -13501,18 +13450,14 @@
   "av_x3_crop_not": [
    "mc1"
   ],
-  "av_x3_crop_where": [
-   "mc1"
-  ],
+  "av_x3_crop_where": [],
   "av_x3_heart_v2": [
    "mc2"
   ],
   "av_x3_heart_like": [
    "mc2"
   ],
-  "av_x3_heart_mix": [
-   "mc2"
-  ],
+  "av_x3_heart_mix": [],
   "av_x3_heart_cl": [
    "mc2"
   ],
@@ -13541,9 +13486,7 @@
   "av_x3_uro_true": [
    "mc5"
   ],
-  "av_x3_uro_alias": [
-   "mc5"
-  ],
+  "av_x3_uro_alias": [],
   "av_x3_rect_pairs": [
    "mc6"
   ],
@@ -13553,18 +13496,12 @@
   "av_x3_gas_sac": [
    "mc7"
   ],
-  "av_x3_parab": [
-   "mc7"
-  ],
+  "av_x3_parab": [],
   "av_x3_marek_cmp": [
    "mc8"
   ],
-  "av_x3_marek_plex": [
-   "mc8"
-  ],
-  "av_x3_marek_look": [
-   "mc8"
-  ],
+  "av_x3_marek_plex": [],
+  "av_x3_marek_look": [],
   "av_x3_kid_total": [
    "mc9"
   ],
@@ -13580,9 +13517,7 @@
   "av_x3_clo_first": [
    "mc11"
   ],
-  "av_x3_male_testis": [
-   "mc12"
-  ],
+  "av_x3_male_testis": [],
   "av_x3_male_phal": [
    "mc12"
   ],
@@ -13601,9 +13536,7 @@
   "av_x3_sc_groin": [
    "sa2"
   ],
-  "av_x3_im_leg": [
-   "sa2"
-  ],
+  "av_x3_im_leg": [],
   "av_x3_diff_blad": [
    "sa3"
   ],
@@ -13631,8 +13564,69 @@
   "av_e8_bursa": [
    "e8"
   ],
-  "av_e8_duck": [
-   "e8"
+  "av_e8_duck": [],
+  "q_x3_oo_cell": [
+   "mc30"
+  ],
+  "q_x3_oo_yn": [
+   "mc30"
+  ],
+  "q_x3_oo_cl": [
+   "mc30"
   ]
+ },
+ "neuro": {
+  "short": {
+   "qa3": {
+    "from": "d40cc1e9aafc",
+    "q": "Which structure integrates emotion and affect and can adjust heart rate and blood pressure?"
+   },
+   "qn11": {
+    "from": "05db231ba009",
+    "q": "Which two structures integrate the nervous and endocrine systems?"
+   },
+   "qn12": {
+    "from": "6a1af67316ee",
+    "q": "How does the subthalamic nucleus (STN) regulate movement?",
+    "opts": [
+     "Directly inhibits skeletal muscle motor neurons",
+     "Excites GPi, which suppresses unwanted movement",
+     "Relays auditory signals to the cortex",
+     "Secretes melatonin"
+    ]
+   },
+   "qn19": {
+    "from": "b3c4ae977656",
+    "q": "Which pairing of the cerebellar lobes with their functions is correct?",
+    "opts": [
+     "Rostral: vestibular; caudal: tone; flocculonodular: coordination",
+     "All three: visual reflexes only",
+     "Rostral: tone; caudal: coordination; flocculonodular: vestibular",
+     "Only the vermis is functional"
+    ]
+   },
+   "qn21": {
+    "from": "51ec37039f6b",
+    "q": "Which pair of cerebellar cortex elements is entirely inhibitory (GABA)?"
+   },
+   "qa20": {
+    "from": "11577187a562",
+    "q": "The blind part of the retina includes:"
+   },
+   "qn40": {
+    "from": "5a38466118bf",
+    "q": "Which statement about the olfactory pathway is correct?",
+    "opts": [
+     "Nerves enter via the mandibular foramen",
+     "Receptors lie in the spiral organ",
+     "Synapses first in the medial geniculate nucleus",
+     "Bypasses the thalamus; bipolar neurons reach mitral cells"
+    ]
+   },
+   "qn41": {
+    "from": "afd6b01c765e",
+    "q": "What do the spiral organ, utricular macula and crista ampullaris detect, respectively?"
+   }
+  }
  }
 }
