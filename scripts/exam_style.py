@@ -143,8 +143,11 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         d.setdefault("meta", {})["keyNeedsExam"] = True  # 前端分級說明跟著改
         for k, u in U.items():
             if u.get("tier") == "key" and not u.get("exam"):
-                u["tier"] = "note"
+                u["tier"], u["tierKey"] = "note", True  # tierKey：講義原本是醒目，之後補標考古會升回來
                 st["demote"] = st.get("demote", 0) + 1
+            elif u.get("tierKey") and u.get("exam"):
+                u["tier"] = "key"
+                u.pop("tierKey")
     short = m.get("short") or {}
     for q in d["quiz"]:
         e = short.get(q["id"])
