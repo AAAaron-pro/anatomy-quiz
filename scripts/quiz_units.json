@@ -32,7 +32,7 @@
     "q_ai_boar_glands_mc": ["bulbourethral-gland", "vesicular-gland"],
     "q_ai_boar_divert_mc": ["preputial-diverticulum", "prepuce"],
     "q_ai_gen_testis_ducts_cloze": ["rete-testis", "efferent-ductules", "head-of-epididymis"],
-    "q_ai_ewe_vestibule_mc": ["caruncle", "vestibular-gland", "cervix-uteri", "ovary"],
+    "q_ai_ewe_vestibule_mc": ["caruncle", "gartner-s-duct", "cervix-uteri", "ovary"],
     "q_ai_ewe_vestibule_sa": ["cervix-uteri", "cervical-ring"],
     "q_ai_sow_cervix_mc": ["interdigitating-prominence", "cervix-uteri", "glans-penis"],
     "q_ai_sow_cervix_cloze": ["interdigitating-prominence", "cervix-uteri"],

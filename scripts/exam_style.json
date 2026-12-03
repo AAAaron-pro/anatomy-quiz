@@ -222,7 +222,7 @@
     "from": "a8870c4e20d6",
     "q": "Which is true of the ewe's reproductive tract?",
     "opts": [
-     "Distinct vestibular gland",
+     "Gartner's ducts present",
      "Cervix has only 2–3 rings",
      "Cup-shaped caruncles",
      "Both ovaries equally active"
@@ -6393,7 +6393,254 @@
       "陰道前庭的頭側界是 vulvo-vaginal sphincter（vestibulovaginal sphincter），尿道外口就在它尾側",
       "The cranial limit of the vestibule is the vulvo-vaginal (vestibulovaginal) sphincter; the urethral opening lies just caudal to it"
      ]
-    ]
+    ],
+    "content": {
+     "sp": [
+      [
+       "y",
+       "母牛：前庭較長寬，尿道外口位於腹側壁明顯乳頭狀隆起"
+      ],
+      [
+       "y",
+       "母羊：尿道外口腹側有尿道下憩室（講義 p.38）；前庭腺以小前庭腺為主，大前庭腺不恆定（p.33）"
+      ],
+      [
+       "y",
+       "母豬：前庭極長（約 15–20 cm），尾端有明顯陰道前庭括約肌，人工授精導管須通過此處"
+      ],
+      [
+       "y",
+       "母馬：前庭寬大，尿道外口位於腹側壁明顯凹陷處，僅具前庭小腺"
+      ],
+      [
+       "y",
+       "母犬：前庭中等長度，發情期黏膜充血水腫明顯，尿道外口位於腹側壁小乳頭"
+      ],
+      [
+       "y",
+       "母貓：前庭短小，尿道外口極接近陰門裂縫，發情期黏膜變化不明顯"
+      ]
+     ]
+    }
+   },
+   "vestibular-gland": {
+    "content": {
+     "intro": [
+      "前庭腺（vestibular glands，又稱 Bartholin glands）是開口於陰道前庭黏膜的副性腺，相當於公畜的尿道球腺（講義 p.33）；分大前庭腺（每側一大團、單一導管）與小前庭腺（小而多、成列開口）兩型。",
+      "這個標籤在講義 p.45 母綿羊圖上，圖註「No vestibular gland」（綠字）是指這張圖的母羊沒有大前庭腺；講義 p.33 紅字寫母羊只是「有時」有大前庭腺，通常只有小前庭腺，所以不是完全沒有前庭腺。"
+     ],
+     "inter": [
+      [
+       "性興奮或交配刺激",
+       "前庭腺分泌上皮",
+       "分泌黏液",
+       "潤滑陰道前庭與交配通道"
+      ],
+      [
+       "雌激素升高（發情期）",
+       "前庭腺與前庭黏膜",
+       "分泌增加",
+       "前庭濕潤，利於交配"
+      ]
+     ],
+     "fnMain": "分泌黏液潤滑陰道前庭與交配通道；母羊的大前庭腺不恆定，多半靠小前庭腺潤滑。",
+     "fnMainEn": "Secretes mucus to lubricate the vestibule and copulatory passage; in the ewe the greater vestibular glands are inconstant, so lubrication usually comes from the minor vestibular glands.",
+     "fnPts": [
+      "又稱 Bartholin glands，相當於公畜的尿道球腺（講義 p.33）",
+      "大前庭腺：母牛、母貓，有時母羊；每側一大團腺體，經單一導管開口（p.33、p.42）",
+      "小前庭腺：母犬、母羊、母馬、母豬；小而多，母犬的導管開口排成一列（p.33、p.54、p.56、p.62）"
+     ],
+     "sp": [
+      [
+       "y",
+       "有：大前庭腺發達，每側一大團、單一導管開口（p.33、p.42）"
+      ],
+      [
+       "s",
+       "有小前庭腺；大前庭腺不恆定（p.33：sometimes the ewe）。p.45 圖註「No vestibular gland」指圖上沒有大前庭腺"
+      ],
+      [
+       "y",
+       "有：只有小前庭腺，開口成列於前庭底壁（p.56）"
+      ],
+      [
+       "y",
+       "有：只有小前庭腺（p.33、p.54）"
+      ],
+      [
+       "y",
+       "有：只有小前庭腺，小而多，導管開口排成一列（p.33、p.62）"
+      ],
+      [
+       "y",
+       "有：大前庭腺（p.33）"
+      ]
+     ],
+     "exam": [
+      [
+       "past",
+       "大前庭腺：母牛、母貓、有時母羊；只有小前庭腺：母犬、母羊、母馬、母豬（講義 p.33 紅字）"
+      ],
+      [
+       "mix",
+       "p.45 母羊圖註「No vestibular gland」是指沒有大前庭腺，不是母羊完全沒有前庭腺；母羊有小前庭腺（p.33）"
+      ],
+      [
+       "mix",
+       "前庭腺（Bartholin glands）相當於公畜的尿道球腺，不是前列腺或儲精囊（p.33）"
+      ],
+      [
+       "clin",
+       "大前庭腺導管阻塞可形成前庭囊腫（母牛較常見），需引流"
+      ]
+     ],
+     "examEn": [
+      "Greater (major) vestibular glands: cow, queen and sometimes the ewe; only minor vestibular glands: bitch, ewe, mare and sow (handout p.33, red text)",
+      "The 'No vestibular gland' note on the ewe plate (p.45) means no greater vestibular gland is shown, not that the ewe lacks vestibular glands altogether; the ewe has minor vestibular glands (p.33)",
+      "Vestibular (Bartholin) glands are homologous to the male bulbourethral glands, not the prostate or vesicular glands (p.33)",
+      "A blocked greater vestibular gland duct can form a vestibular cyst (more common in the cow) that needs drainage"
+     ],
+     "rel": [
+      [
+       "vestibule",
+       "空間",
+       "前庭腺的導管開口於陰道前庭黏膜"
+      ],
+      [
+       "greater-vestibular-gland",
+       "功能",
+       "大型的前庭腺：母牛、母貓，有時母羊"
+      ],
+      [
+       "orifice-of-minor-vestibular-gland",
+       "功能",
+       "小前庭腺經多個小開口排入前庭：母犬、母羊、母馬、母豬"
+      ],
+      [
+       "clitoris",
+       "空間",
+       "大前庭腺位於前庭側壁（講義 p.42 母牛），陰蒂在前庭尾端腹側"
+      ]
+     ]
+    }
+   },
+   "greater-vestibular-gland": {
+    "content": {
+     "sp": [
+      [
+       "y",
+       "母牛具單一大型大前庭腺，開口明顯"
+      ],
+      [
+       "s",
+       "不恆定：有時具大前庭腺，通常只有小前庭腺（p.33）；p.45 圖上沒有大前庭腺"
+      ],
+      [
+       "n",
+       "母豬無大前庭腺，屬小前庭腺型態"
+      ],
+      [
+       "n",
+       "母馬無大前庭腺，具發達小前庭腺"
+      ],
+      [
+       "n",
+       "母犬無大前庭腺，屬小前庭腺型態"
+      ],
+      [
+       "y",
+       "母貓具大前庭腺，結構類似母牛"
+      ]
+     ]
+    }
+   },
+   "orifice-of-greater-vestibular-gland": {
+    "content": {
+     "fnPts": [
+      "開口位置固定於尿道外口兩側，為臨床導管插管或腺體炎引流的定位標誌。",
+      "母牛、母貓（有時母羊）具單一大型開口；母馬、母豬、母犬則以多發小前庭腺開口為主，本構造不明顯或缺如。"
+     ],
+     "sp": [
+      [
+       "y",
+       "母牛具單一明顯大前庭腺開口"
+      ],
+      [
+       "s",
+       "母羊大前庭腺不恆定（p.33），有時才有單一導管開口；p.45 圖上沒有"
+      ],
+      [
+       "n",
+       "母豬以小前庭腺為主，無大前庭腺開口"
+      ],
+      [
+       "n",
+       "母馬以小前庭腺為主，無大前庭腺開口"
+      ],
+      [
+       "n",
+       "母犬無大前庭腺，僅具小前庭腺"
+      ],
+      [
+       "y",
+       "母貓具單一明顯大前庭腺開口"
+      ]
+     ]
+    }
+   },
+   "orifice-of-minor-vestibular-gland": {
+    "content": {
+     "fnPts": [
+      "開口呈多個微小孔狀排列，非單一大導管",
+      "分泌物為漿液性，與大前庭腺（greater vestibular gland）的黏液性不同",
+      "為馬、豬、犬、羊前庭主要潤滑來源（講義 p.33）"
+     ],
+     "sp": [
+      [
+       "n",
+       "母牛無小前庭腺口，僅具大前庭腺"
+      ],
+      [
+       "y",
+       "母羊有小前庭腺（講義 p.33）；大前庭腺不恆定"
+      ],
+      [
+       "y",
+       "母豬前庭底壁具明顯成排小開口"
+      ],
+      [
+       "y",
+       "母馬前庭具發達小前庭腺口"
+      ],
+      [
+       "y",
+       "母犬前庭底壁可見多個小開口"
+      ],
+      [
+       "u",
+       "母貓講義未明確記載小前庭腺口"
+      ]
+     ],
+     "exam": [
+      [
+       "past",
+       "講義標示小前庭腺口見於母馬（p.54）、母豬（p.56）、母犬（p.62）；母牛具大前庭腺；母羊有小前庭腺、大前庭腺不恆定（p.33）"
+      ],
+      [
+       "mix",
+       "小前庭腺口為多個微小開口，大前庭腺為單一大導管開口，兩者易混淆"
+      ],
+      [
+       "clin",
+       "母豬、母犬前庭黏膜發炎時，小開口易阻塞導致膿性分泌物積聚"
+      ]
+     ],
+     "examEn": [
+      "Handout labels minor vestibular gland orifices in the mare (p.54), sow (p.56) and bitch (p.62); the cow has greater vestibular glands; the ewe has minor vestibular glands, and greater ones only sometimes (p.33)",
+      "Minor vestibular gland orifices = multiple tiny openings; greater vestibular gland = single large duct opening; easily confused",
+      "Sow/bitch vestibular mucosal inflammation: small openings easily blocked, leading to purulent discharge accumulation"
+     ]
+    }
    }
   },
   "drop": [
@@ -6403,7 +6650,17 @@
    "q_xp_apenis_src",
    "q_xp_car_gland",
    "q_xp_ewe_car"
-  ]
+  ],
+  "explainFix": {
+   "q_ai_ewe_vestibule_mc": {
+    "explain": "C is correct: the ewe has concave, cup-shaped caruncles, and the uterine velum joins the two uterine horns (Female p.45–47). A is wrong: the handout labels Gartner's ducts only in the cow and sow (p.42, p.56: \"found in sow and cow\"). B is wrong: the ewe's cervix has about 4–7 misaligned annular folds (number not given in the handout; from the literature), forming a tortuous, narrow passage. D is wrong: the right ovary is functionally more active than the left. Note: the green 'No vestibular gland' note on p.45 means that plate shows no greater vestibular gland; the ewe still has minor vestibular glands, and greater ones only sometimes (p.33).",
+    "explainZh": "C 正確：母綿羊的肉阜呈凹面杯狀，子宮帆連接左右子宮角（Female p.45–47）。A 錯：講義只在母牛、母豬標出 Gartner's ducts（p.42、p.56：found in sow and cow）。B 錯：母綿羊子宮頸環狀皺襞約 4–7 道（講義未列，依文獻）、排列不對齊，形成彎曲狹窄通道。D 錯：右側卵巢功能較左側活躍。補充：p.45 綠字「No vestibular gland」是指這張圖沒有大前庭腺；母羊仍有小前庭腺，大前庭腺只是有時才有（p.33）。"
+   },
+   "q_ai_cl_206": {
+    "explain": "⚡ Quick answer: Cow = greater vestibular glands, one large mass on each side of the vestibule, each with one duct; bitch = minor vestibular glands, small and numerous, with openings arranged in a row; both open into the vestibule.\n\nFull explanation: Key points from the original text of Handout Female p.33: Cow, queen and sometimes the ewe have major vestibular glands; In the cow and ewe, a large glandular mass is present on each side of the vestibule. This drains via a single duct; Vestibular glands are small in the bitch, but numerous. Duct openings are arranged in a linear series. Corresponding figures: the cow plate on p.42 shows the Greater vestibular gland and the Orifice of greater vestibular gland on the lateral wall of the vestibule; the bitch figure on p.62 outlines the Orifices of Minor vestibular gland (a group of small openings) with red dashed lines on the left and right sides of the vestibule, and the sow plate on p.56 shows the Orifices of minor vestibular gland in rows on the floor of the vestibule. The vestibular glands are also called Bartholin glands (p.33) and secrete mucus that lubricates the vestibule and the copulatory passage. Note: the ewe varies between individuals (p.33: greater vestibular glands only 'sometimes'; otherwise only minor glands; the p.45 plate notes 'No vestibular gland', i.e. no greater gland in that specimen), so the ewe is not used in this question.",
+    "explainZh": "⚡ 精簡版：母牛＝大前庭腺，前庭兩側各一大團、各一條導管；母犬＝小前庭腺，小而多、開口排成一列；都開在前庭。\n\n完整解析：講義 Female p.33 原文要點：Cow, queen and sometimes the ewe have major vestibular glands；In the cow and ewe, a large glandular mass is present on each side of the vestibule. This drains via a single duct；Vestibular glands are small in the bitch, but numerous. Duct openings are arranged in a linear series。對照圖：p.42 母牛版畫在前庭側壁畫出 Greater vestibular gland 與 Orifice of greater vestibular gland；p.62 母犬圖在前庭左右兩側用紅色虛線圈出 Orifices of Minor vestibular gland（一群小開口），p.56 母豬版畫則在前庭底壁畫出成列的 Orifices of minor vestibular gland。前庭腺又稱 Bartholin glands（p.33），分泌黏液潤滑前庭與交配通道。注意：母羊個體差異大（p.33：大前庭腺只是「有時」才有，其餘只有小前庭腺；p.45 圖註 No vestibular gland 是指那張圖沒有大前庭腺），所以本題不拿母羊比較。"
+   }
+  }
  },
  "avian": {
   "short": {
