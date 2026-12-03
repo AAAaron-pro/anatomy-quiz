@@ -42,7 +42,7 @@
     "ans": 3,
     "explain": "正解 D。p.17 畫出 Fimbriae（繖）與 Ostium（開口）正對卵巢上的 Follicle，並標出排出的 Cumulus Oophorus and Oocyte；p.62 母犬圖標號 15 Abdominal ostium and Fimbriae（輸卵管腹腔口與繖）就是這個開口連同邊緣的繖。繖與漏斗部黏膜為具纖毛的柱狀上皮，纖毛朝腹腔口方向擺動，加上排卵時繖貼近卵巢表面，把卵母細胞與包在外面的細胞團掃進開口，再送往壺腹部（Dyce, Sack & Wensing 母畜生殖器章；Dellmann 獸醫組織學輸卵管章）。講義 p.16 也把配子運輸（Oocyte transport）列為輸卵管的功能。A 錯：繖是黏膜皺褶的延伸，沒有骨骼肌，不會主動抓取。B 錯：腹腔口沒有括約肌，也不是靠壓力吸入。C 錯：卵母細胞不會自己移動，有鞭毛的是精子。出處：Female p.16、p.17、p.62；Dyce 母畜生殖器章；Dellmann 輸卵管章。",
     "units": [
-      "abdominal-ostium-and-fimbriae",
+      "ostium-of-uterine-tube",
       "infundibulum-of-uterine-tube"
     ]
   },
@@ -66,7 +66,7 @@
     "explain": "正解 A。p.62 右上角由上而下依序是 24 Constrictor vestibuli m.、25 Vestibular bulb（前庭球）、26 Clitoridal fossa；25 的引線指到紅色肌束（24）內側、較靠管腔的藍色構造。Guide to the Dissection of the Dog 8th ed. p.195：前庭底壁與腹外側壁、黏膜深面有兩團長形的勃起組織，就是前庭球，靠近陰蒂體；解剖時若切口沒有切過它們，不容易辨認。B 錯：前庭球在前庭收縮肌內側（較靠黏膜），不在肌肉外側，也不是脂肪。C 錯：這是小前庭腺（p.62 紅字 Orifices of Minor vestibular gland；p.33 母犬前庭腺小而多、開口排成一列）。D 錯：陰道與前庭交界的括約構造在講義 p.31 另標為 Vulva-Vaginal Sphincter，不是前庭球。出處：Female p.31、p.33、p.62；Guide 8th ed. p.195。",
     "units": [
       "vestibular-bulb",
-      "constrictor-vestibuli-muscle",
+      "vulvovaginal-sphincter",
       "vestibule"
     ]
   },
@@ -140,7 +140,7 @@
     "ans": 1,
     "explain": "正解 B。p.78 線圖可見陰道與前庭在骨盆腔內往尾腹側斜行，vaginal orifice at vaginovestibular junction（陰道前庭交界處之陰道口）的引線指在前庭頭端；它的尾側依序標 vestibule, caudal wall removed、vulva, ventral labial commissure 與 clitoris。p.62 母犬背側圖也一樣：29 Vaginal ostium 在前庭頭端，28 Ext. urethral ostium 緊接在它尾側。Guide to the Dissection of the Dog 8th ed. p.195–196：陰道縱皺襞在背側止於尿道開口的高度，也就是陰道接前庭之處；陰道與前庭都向尾腹側傾斜；尿道結節在前庭頭段底壁、約坐骨弓高度，位在陰門裂（rima pudendi）背側；尿道接到陰道前庭交界的尾側。A 錯：陰門在更尾腹側，從陰門到陰道口之間還隔著整段前庭。C 錯：那是子宮頸的開口（p.62 標號 21），在陰道頭端。D 錯：方向相反，陰門才是較腹側的開口（Guide p.195 提醒注意尿道結節與位置較腹側的陰門的關係）。出處：Female p.62、p.78；Guide 8th ed. p.195–196。",
     "units": [
-      "vaginal-orifice-at-vaginovestibular-junction",
+      "vaginal-ostium",
       "vestibule",
       "urethral-tubercle"
     ]

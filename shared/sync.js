@@ -41,7 +41,7 @@ async function syncNow(VR, save) {
     const remote = await getProgress(MOD, me);
     if (uid !== me) return;
     const r = M.mergeState(VR.Store.mem, remote && remote.state);
-    if (r.changed) { VR.Store.mem = r.state; save(); VR.render(); changed = true; }
+    if (r.changed) { VR.Store.mem = VR.moveAliases ? VR.moveAliases(r.state) : r.state; save(); VR.render(); changed = true; } // 別的裝置還用合併前的單元名時轉到新名字
     pending = false;
     const ok = await putProgress(MOD, VR.Store.mem, me);
     if (!ok) { pending = true; setBadge(uid ? 'err' : 'local'); return; }

@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+import unit_merge
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "scripts" / "quiz_units.json"
 
@@ -41,6 +43,7 @@ def main() -> None:
         s = p.read_text(encoding="utf-8")
         d = json.loads(s[s.index("{"): s.rindex("}") + 1])
         n = apply(uid, d, conf)
+        unit_merge.apply(uid, d)  # 直接套到組好的檔時，把設定裡還寫舊 key 的地方轉到合併後的單元
         p.write_text("window.VR_DATA = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
         print(f"[{uid}] 題目單元校正：改了 {n} 題（校正層共 {len(conf[uid])} 題）")
 

@@ -94,6 +94,20 @@
     m.savedAt = +o.savedAt || 0;
     return m;
   }
+  // 內容改版時被合併或改名的單元，把學習紀錄搬到新名字（舊名留在 aliasMoved 以便追查）；讀檔、匯入、雲端合併後都跑一次
+  function moveAliases(mem) {
+    var alias = (D.legacy || {}).unitAlias || {};
+    Object.keys(mem.units || {}).forEach(function (k) {
+      if (!U[k] && alias[k] && U[alias[k]]) {
+        var to = alias[k], a = mem.units[k], b = mem.units[to];
+        if (!b || (a.fsrs && (!b.fsrs || a.fsrs.due < b.fsrs.due))) { mem.units[to] = a; if (b && b.seen && !a.seen) a.seen = b.seen; if (b && b.weak) a.weak = true; }
+        else { if (a.weak) b.weak = true; if (a.seen && !b.seen) b.seen = a.seen; }
+        (mem.aliasMoved = mem.aliasMoved || {})[k] = to;
+        delete mem.units[k];
+      }
+    });
+    return mem;
+  }
   var Store = {
     mem: blank(),
     ready: false,
@@ -106,17 +120,7 @@
         self.ready = true;
         if (cur) {
           self.mem = normalize(cur);
-          // 內容改版時被合併或改名的單元，把學習紀錄搬到新名字（舊名留在 aliasMoved 以便追查）
-          var alias = D.legacy.unitAlias || {};
-          Object.keys(self.mem.units).forEach(function (k) {
-            if (!U[k] && alias[k] && U[alias[k]]) {
-              var to = alias[k], a = self.mem.units[k], b = self.mem.units[to];
-              if (!b || (a.fsrs && (!b.fsrs || a.fsrs.due < b.fsrs.due))) self.mem.units[to] = a;
-              else if (a.weak) b.weak = true;
-              (self.mem.aliasMoved = self.mem.aliasMoved || {})[k] = to;
-              delete self.mem.units[k];
-            }
-          });
+          moveAliases(self.mem);
           return 'v2';
         }
         var oldLs = lsGet(LS_V1);
@@ -181,6 +185,9 @@
 
   // ---------- helpers ----------
   function has(o, k) { return k != null && Object.prototype.hasOwnProperty.call(o, k); }
+  // 合併掉的舊單元 key（scripts/unit_merge.json）：舊網址、舊筆記連結、舊題目紀錄都轉到合併後的單元
+  function ukey(k) { if (has(U, k)) return k; var a = ((D.legacy || {}).unitAlias || {})[k]; return a && has(U, a) ? a : null; }
+  function aliases(u) { var out = []; (u.en.match(/\(([^)]+)\)/g) || []).forEach(function (g) { g.slice(1, -1).split(/\s*[,;\/]\s*/).forEach(function (x) { if (x) out.push(x); }); }); return out; } // 括號裡是別名，可有多個（逗號分隔）
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -248,7 +255,7 @@
   function vZh(v) { return v.en ? '<small class="zh">' + esc(v.label.replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '')) + '</small>' : ''; }
   function figEn(f) { return f.en || f.title; }
   function vEn(v) { return v.en || v.label; }
-  function enName(u) { return u.en.replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }).replace(/ Of /g, ' of ').replace(/ And /g, ' and '); }
+  function enName(u) { return u.en.replace(/(^|[\s(])\S/g, function (c) { return c.toUpperCase(); }).replace(/ Of /g, ' of ').replace(/ And /g, ' and '); }
   // 講義圖網址：公開網站沒有明文圖（shared/imgcrypt.js 會解密）。知道是加密站後，重繪時直接用解密好的圖，
   // 還沒解密完就先放透明圖，不要每次重繪都先打一次明文網址拿 404 再換圖
   var BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -314,12 +321,12 @@
       R.fig = has(FIGS, p[1]) ? p[1] : (R.fig || FIG_ORDER[0]);
       var f = FIGS[R.fig];
       R.view = f.views.some(function (v) { return v.id === p[2]; }) ? p[2] : (R.view && f.views.some(function (v) { return v.id === R.view; }) ? R.view : f.views[0].id);
-      R.unit = has(U, p[3]) ? p[3] : null;
+      R.unit = ukey(p[3]);
       if (Store.mem.prefs.lastAtlas !== R.fig + '/' + R.view) { Store.mem.prefs.lastAtlas = R.fig + '/' + R.view; Store.save(); }
     } else if (page === 'unit') {
-      R.unit = has(U, p[1]) ? p[1] : (R.unit || pickDefaultUnit());
+      R.unit = ukey(p[1]) || R.unit || pickDefaultUnit();
     } else if (page === 'sp') {
-      R.unit = has(U, p[1]) ? p[1] : null; // #sp/構造：捲到那一列並標出來
+      R.unit = ukey(p[1]); // #sp/構造：捲到那一列並標出來
     }
   }
   function pickDefaultUnit() { return STUDY_UNITS.filter(function (k) { return U[k].tier === 'key'; })[0] || STUDY_UNITS[0]; }
@@ -556,6 +563,9 @@
   }
   // 六個物種寫的都一樣時，收成一行，避免灌水表格
   function spTable(c, sex, k) {
+    if (!c.sp && c.spSee && U[c.spSee[0]]) { var to = c.spSee[0]; // 開口／部位單元：物種差異就是主構造的差異，不重複列一次
+      return '<p>物種差異同 <a href="#' + unitHref(to) + '"><b>' + esc(enName(U[to]).replace(/\s*\(.*?\)\s*/g, ' ').trim()) + '</b> ' + esc(U[to].zh) + '</a>，看那個單元的跨物種表 ›</p>' + (c.spSee[1] ? '<p>' + esc(c.spSee[1]) + '</p>' : ''); }
+    if (!c.sp) return '<p class="muted">沒有特別記載。</p>';
     var names = SPECIES[sex] || SPECIES['*'] || SPECIES[Object.keys(SPECIES)[0]];
     var core = c.sp.map(function (s, i) { return s[0] + '|' + s[1].replace(names[i], '').replace(/^[（(]?(公|母)?(牛|羊|豬|馬|犬|貓)[）)]?/, '').replace(/^(具有|具|有)/, '').trim(); });
     var uniq = core.filter(function (x, i) { return core.indexOf(x) === i; });
@@ -1155,8 +1165,8 @@
   function lev(a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j; for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
   function spotCheck(text, k) { // 回傳 0＝對、正數＝差幾個字母
     var t = spotNorm(text), u = U[k]; if (!t) return 99;
-    var alias = (/\(([^)]+)\)/.exec(u.en) || [])[1]; // 括號裡是別名（例如講義用語與 NAV 名稱），兩個都算對
-    var keys = [spotNorm(u.en), spotNorm(u.en.replace(/ (bone|of the \w+|of \w+)$/, '')), spotNorm(alias), spotNorm(u.zh)].filter(Boolean);
+    // 括號裡是別名（例如講義用語與 NAV 名稱、合併進來的舊單元名），都算對
+    var keys = [spotNorm(u.en), spotNorm(u.en.replace(/ (bone|of the \w+|of \w+)$/, '')), spotNorm(u.zh)].concat(aliases(u).map(spotNorm)).filter(Boolean);
     if (keys.indexOf(t) >= 0) return 0;
     var c = keys[0], d = lev(t, c), tol = c.length > 8 ? 2 : (c.length > 4 ? 1 : 0);
     return d <= tol ? 0 : d;
@@ -1316,9 +1326,9 @@
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   // 圖版標題常直接含答案（例：「提睪肌起源」），翻面前把這個單元的中英文名換成底線
   function maskName(t, u) { // 英文標題大小寫不一（Testis／testis），別名在括號裡：由長到短、不分大小寫遮掉
-    var alias = (/\(([^)]+)\)/.exec(u.en) || [])[1], base = u.en.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    var base = u.en.replace(/\s*\(.*?\)\s*/g, ' ').trim();
     var core = base.replace(/\s+(muscles?|bones?|glands?|nerves?|arter(y|ies)|veins?|ligaments?)$/i, ''); // 「origin of the cremaster」也要遮
-    [u.zh, u.zh.replace(/（.*?）|\(.*?\)/g, '').trim(), u.en, base, alias, core.length > 3 ? core : ''].filter(function (x) { return x && x.length > 1; }).sort(function (a, b) { return b.length - a.length; }).forEach(function (x) { t = t.replace(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '＿＿'); });
+    [u.zh, u.zh.replace(/（.*?）|\(.*?\)/g, '').trim(), u.en, base, core.length > 3 ? core : ''].concat(aliases(u), (u.zh.match(/（([^）]+)）/g) || []).map(function (x) { return x.slice(1, -1); })).filter(function (x) { return x && x.length > 1; }).sort(function (a, b) { return b.length - a.length; }).forEach(function (x) { t = t.replace(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '＿＿'); });
     return t;
   }
   function interleave(ks) { var by = {}, order = []; ks.forEach(function (k) { var f = U[k].apps[0].fig; if (!by[f]) { by[f] = []; order.push(f); } by[f].push(k); }); var out = []; for (var i = 0; out.length < ks.length; i++) order.forEach(function (f) { if (by[f][i]) out.push(by[f][i]); }); return out; }
@@ -1944,8 +1954,8 @@
     {
       try {
         var obj = JSON.parse(text);
-        if (obj && obj.v === 2) pendingImport = normalize(obj);
-        else if (obj && (obj.fsrs || obj.concepts)) pendingImport = normalize(migrateV1(obj, D.legacy, Date.now()));
+        if (obj && obj.v === 2) pendingImport = moveAliases(normalize(obj));
+        else if (obj && (obj.fsrs || obj.concepts)) pendingImport = moveAliases(normalize(migrateV1(obj, D.legacy, Date.now())));
         else throw new Error('格式不符');
         var box = $('#importConfirm'), n = Object.keys(pendingImport.units).length;
         box.innerHTML = '<span style="font-size:13px">檔案有 ' + n + ' 個單元的紀錄，會取代目前的紀錄（目前 ' + Object.keys(Store.mem.units).length + ' 個）。建議先匯出備份。</span><button class="btn" id="importOk">確認取代</button><button class="btn ghost" id="importCancel">取消</button>';
@@ -1955,7 +1965,7 @@
   }
 
   // ---------- boot ----------
-  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { var u = U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, tierLabels: function () { var o = {}; Object.keys(TIER).forEach(function (t) { o[t] = TIER[t].label; }); return o; }, migrateV1: migrateV1, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, quizQ: quizQ, findUnits: findUnits };
+  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { k = ukey(k); var u = k && U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, tierLabels: function () { var o = {}; Object.keys(TIER).forEach(function (t) { o[t] = TIER[t].label; }); return o; }, migrateV1: migrateV1, moveAliases: moveAliases, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, quizQ: quizQ, findUnits: findUnits };
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
   (function () { // 手機底部分頁列（CSS 只在 ≤640px 顯示）
     var ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };

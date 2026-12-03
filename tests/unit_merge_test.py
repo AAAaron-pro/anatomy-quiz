@@ -1,0 +1,43 @@
+"""單元合併層的合約：python3 tests/unit_merge_test.py
+- 組好的 data.js 已經沒有被合併掉的舊單元，也沒有任何框、題目、關聯、考古重點還指到舊 key
+- legacy.unitAlias 有舊→新（前端靠它搬學習紀錄、轉舊網址與管理員校正）
+- 合併後的單元英文名括號裡有舊名（填空、指認都算對）
+- spSee 的單元沒有自己的 sp、指到的主構造有 sp
+- 再套一次結果不變（可重複套用）
+"""
+import copy
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import unit_merge  # noqa: E402
+
+conf = json.loads((ROOT / "scripts" / "unit_merge.json").read_text(encoding="utf-8"))
+errs = []
+for uid, m in conf.items():
+    if uid.startswith("_"):
+        continue
+    s = (ROOT / uid / "data.js").read_text(encoding="utf-8")
+    d = json.loads(s[s.index("{"): s.rindex("}") + 1])
+    U = d["units"]
+    al = d["legacy"]["unitAlias"]
+    for old, new in (m.get("merge") or {}).items():
+        if old in U:
+            errs.append(f"[{uid}] 舊單元 {old} 還在")
+        if al.get(old) != new:
+            errs.append(f"[{uid}] unitAlias 缺 {old}→{new}")
+        sg = lambda k: [w[:-3] + "y" if w.endswith("ies") else w.rstrip("s") for w in k.split("-")]
+        if U[new].get("content") and sg(old) != sg(new) and "(" not in U[new]["en"]:
+            errs.append(f"[{uid}] {new} 的英文名沒有括號別名")
+    for k, op in (m.get("spSee") or {}).items():
+        c = U[k]["content"]
+        if "sp" in c or c.get("spSee", [None])[0] != op["to"] or not U[op["to"]]["content"].get("sp"):
+            errs.append(f"[{uid}] spSee {k}→{op['to']} 沒套好")
+    d2 = copy.deepcopy(d)
+    unit_merge.apply(uid, d2, conf)  # 內含「不得再指到舊 key」的檢查
+    if d2 != d:
+        errs.append(f"[{uid}] 再套一次結果不同（data.js 不是最新，請跑 python scripts/unit_merge.py）")
+print("\n".join(errs) or "OK")
+sys.exit(1 if errs else 0)

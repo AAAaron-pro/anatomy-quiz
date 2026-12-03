@@ -11,6 +11,9 @@
   // 還沒成功寫到雲端的校正：雲端版本不會蓋掉它們，下次以管理員登入時重傳
   function pending() { try { return JSON.parse(localStorage.getItem(LSP) || '{}') || {}; } catch (e) { return {}; } }
   function setPending(p) { try { localStorage.setItem(LSP, JSON.stringify(p)); } catch (e) {} }
+  // 合併掉的舊單元（scripts/unit_merge.json）：管理員校正存的框若還寫舊 key，轉到合併後的單元，不讓框消失
+  var ALIAS = (D.legacy || {}).unitAlias || {};
+  function realias(m) { if (m && !D.units[m.u] && D.units[ALIAS[m.u]]) m.u = ALIAS[m.u]; return m; }
   function valid(m) { return m && D.units[m.u] && Array.isArray(m.box) && m.box.length === 4 && m.box.every(isFinite) && (!m.at || (m.at.length === 2 && m.at.every(isFinite))); }
 
   // 分級以「單字」為準（使用者 12-02）：同一個單字在每一頁的框都同一級。AI 原判＝資料裡的單元分級（組裝時已照講義紅框校正）；
@@ -38,7 +41,7 @@
   // 套用一張圖的校正（null＝還原原始資料）；新出現在這張圖的單元也補進 apps，單元頁和複習才找得到這張圖
   function applyOne(key, marks) {
     var v = VIEWS[key]; if (!v) return;
-    v.marks = (marks || ORIG[key]).filter(valid).map(function (m) { var c = JSON.parse(JSON.stringify(m)); if (c.t && !RANK.hasOwnProperty(c.t)) delete c.t; return c; }); // 分級值不認得就當沒設，不丟掉整個框
+    v.marks = (marks || ORIG[key]).map(function (m) { return m && realias(JSON.parse(JSON.stringify(m))); }).filter(valid).map(function (m) { var c = m; if (c.t && !RANK.hasOwnProperty(c.t)) delete c.t; return c; }); // 分級值不認得就當沒設，不丟掉整個框
     var fid = key.split('|')[0];
     v.marks.forEach(function (m) {
       var apps = D.units[m.u].apps || (D.units[m.u].apps = []);
