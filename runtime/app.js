@@ -653,6 +653,7 @@
   // ---------- 跨物種大表（使用者 2026-12-03：取代關聯圖。有物種差異的構造列在左邊一長排，格子只寫「和別的物種不一樣的地方」，方便記憶） ----------
   // 符號沿用各單元 content.sp（● 典型完整存在；◐ 有但部分／較小／不恆定／形態位置不同；○ 沒有；– 資料不足），內容不另寫，改單元資料這裡就跟著變
   var SPX = { g: 'all', t: 'all', ex: false, who: -1, mode: 'full', q: '', exs: !PHONE.matches, shown: {}, rows: null, focus: null }; // exs：顯示考古句（手機欄寬窄，預設收起）
+  SPX.sort = 'lvl'; try { if (localStorage.getItem('vr_spx_sort') === 'ord') SPX.sort = 'ord'; } catch (e) {}
   try { var spm = localStorage.getItem('vr_spx_mode'); if (['full', 'glyph', 'quiz'].indexOf(spm) >= 0) SPX.mode = spm; } catch (e) {}
   var SP_EN = { '牛': 'cattle', '羊': 'sheep', '豬': 'pig', '馬': 'horse', '犬': 'dog', '貓': 'cat', '雞': 'chicken', '鴨鵝': 'duck · goose', '鴿': 'pigeon', '鸚鵡': 'parrot', '猛禽': 'raptor', '哺乳類': 'mammal', '人': 'human' };
   var SP_TOK = { // 考古整理句子裡點名到哪個物種（只用在已人工對到該構造的條目上，標 ★）
@@ -726,11 +727,21 @@
         return 0;
       });
       var items = exItems[k] || [], star = shorts.map(function (s) { return items.some(function (it) { return SP_TOK[s] && SP_TOK[s].test(it.t); }); });
-      rows.push({ k: k, u: u, gi: has(gi, u.sex) ? gi[u.sex] : GROUPS.length, ord: has(first, k) ? first[k] : 1e6, names: names, shorts: shorts, ref: ref, gl: gl, res: res, common: common.join('，'), odd: odd, items: items, star: star, exam: !!(u.exam || items.length), gDiff: gDiff, nOdd: odd.filter(Boolean).length });
+      rows.push({ k: k, u: u, gi: has(gi, u.sex) ? gi[u.sex] : GROUPS.length, ord: has(first, k) ? first[k] : 1e6, names: names, shorts: shorts, ref: ref, gl: gl, res: res, common: common.join('，'), odd: odd, items: items, star: star, exam: !!(u.exam || items.length), gDiff: gDiff, lvl: spxLvl(gl, ref), nOdd: odd.filter(Boolean).length });
     });
     rows.sort(function (a, b) { return a.gi - b.gi || a.ord - b.ord; });
     return (SPX.rows = rows);
   }
+  // 差異程度（使用者 2026-12-03：紅色差異優先、黃色部分差異其次、綠色沒太大差異放最下面）。對照欄（哺乳類／人）另成一級，不然禽類幾乎每列都因哺乳類 ○ 排到最上面
+  var SPX_LVL = ['有物種沒有（○）', '有物種只有部分或較小（◐）', '只和對照欄不同', '符號都一樣，只有描述不同'];
+  function spxLvl(gl, ref) {
+    var core = gl.filter(function (g, i) { return !ref[i]; });
+    if (core.indexOf('n') >= 0 && core.some(function (g) { return g !== 'n'; })) return 0;
+    if (core.indexOf('s') >= 0 && core.some(function (g) { return g !== 's'; })) return 1;
+    if (core.some(function (g) { return g !== core[0]; })) return 1; // 例：● 與 – 混在一起
+    return gl.some(function (g, i) { return ref[i] && g !== core[0]; }) ? 2 : 3;
+  }
+  function spxSorted(rows) { return SPX.sort === 'lvl' ? rows.slice().sort(function (a, b) { return a.gi - b.gi || a.lvl - b.lvl || a.ord - b.ord; }) : rows; }
   function spxRow(k) { return spxRows().filter(function (r) { return r.k === k; })[0] || null; }
   function spxFilter(r) {
     if (SPX.g !== 'all' && r.u.sex !== SPX.g) return false;
@@ -750,13 +761,18 @@
     return '<td class="' + cls + '">' + spxGl(g) + star + body + '</td>';
   }
   function spxTable() {
-    var rows = spxRows().filter(spxFilter);
-    var cols = rows[0] ? rows[0].shorts : spNames(GROUPS[0][0]).map(spShort), nc = cols.length, html = '', lastG = null;
+    var rows = spxSorted(spxRows().filter(spxFilter));
+    var cols = rows[0] ? rows[0].shorts : spNames(GROUPS[0][0]).map(spShort), nc = cols.length, html = '', lastG = null, lastL = null;
     var sameCols = rows.every(function (r) { return r.shorts.join() === cols.join(); });
     rows.forEach(function (r) {
       if (r.gi !== lastG) {
         lastG = r.gi; var g = GROUPS[r.gi], n = rows.filter(function (x) { return x.gi === r.gi; }).length;
         html += '<tr class="spx-sec"><th scope="rowgroup" colspan="' + (nc + 1) + '"><span><b>' + esc(g ? g[1] : '其他') + '</b><small>' + n + ' 個構造' + (sameCols ? '' : '　' + r.names.map(esc).join('・')) + '</small></span></th></tr>';
+        lastL = null;
+      }
+      if (SPX.sort === 'lvl' && r.lvl !== lastL) {
+        lastL = r.lvl; var nl = rows.filter(function (x) { return x.gi === r.gi && x.lvl === r.lvl; }).length;
+        html += '<tr class="spx-lvl l' + r.lvl + '"><th colspan="' + (nc + 1) + '"><span><i></i>' + SPX_LVL[r.lvl] + '<small>' + nl + '</small></span></th></tr>';
       }
       var ex = SPX.exs && r.items.length ? '<div class="spx-ex">' + r.items.slice(0, 2).map(function (it) { return '<span><b>考古</b>' + esc(it.t) + '</span>'; }).join('') + '</div>' : '';
       html += '<tr data-k="' + r.k + '"' + (SPX.focus === r.k ? ' class="focus"' : '') + '><th scope="row" class="' + tierCls(r.k) + '"><a href="#unit/' + r.k + '"><span class="nm">' + esc(enName(r.u)) + '</span>' + (r.exam ? '<span class="flag">考</span>' : '') + '</a>' + zhv(r.k) +
@@ -783,6 +799,7 @@
       '<div class="wh-opts">' + grp +
       '<div class="filter">' + chips('spxt', [['all', '全部等級'], ['key', TIER.key.label], ['note', TIER.note.label], ['base', TIER.base.label]], SPX.t) + '</div>' +
       '<div class="filter"><button class="chip" data-spxex="1" aria-pressed="' + SPX.ex + '">只看考古</button><button class="chip" data-spxexs="1" aria-pressed="' + SPX.exs + '">顯示考古句</button></div>' +
+      '<div class="filter" role="group" aria-label="排序">' + chips('spxs', [['lvl', '差異大的先'], ['ord', '講義順序']], SPX.sort) + '</div>' +
       '<div class="filter spx-mode" role="group" aria-label="顯示方式">' + chips('spxm', [['full', '完整'], ['glyph', '只看符號'], ['quiz', '遮住自測']], SPX.mode) + (SPX.mode === 'quiz' ? '<button class="chip" data-spxall="1">全部翻開</button>' : '') + '</div>' +
       '</div><div class="spx-who"><span class="muted">誰最特別？</span>' + cols.map(function (c, i) { return '<button class="chip" data-spxwho="' + i + '" aria-pressed="' + (SPX.who === i) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
       '<div class="spx-wrap" id="spxWrap">' + spxTable() + '</div>' +
@@ -796,10 +813,11 @@
   }
   function spxRedraw() { var wr = $('#spxWrap'); if (!wr) return renderSpx(); var st = wr.scrollTop, sl = wr.scrollLeft; renderSpx(); wr = $('#spxWrap'); if (wr) { wr.scrollTop = st; wr.scrollLeft = sl; } }
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('[data-spxg],[data-spxt],[data-spxex],[data-spxexs],[data-spxm],[data-spxwho],[data-spxc],[data-spxall]'); if (!el || R.page !== 'sp') return;
+    var el = e.target.closest && e.target.closest('[data-spxs],[data-spxg],[data-spxt],[data-spxex],[data-spxexs],[data-spxm],[data-spxwho],[data-spxc],[data-spxall]'); if (!el || R.page !== 'sp') return;
     var d = el.dataset, keep = false;
     if (d.spxc) { SPX.shown[d.spxc] = 1; var td = el.parentNode, p = d.spxc.split(':'), r = spxRow(p[0]); if (r && td) td.outerHTML = spxCell(r, +p[1]); return; }
-    if (d.spxg) SPX.g = d.spxg;
+    if (d.spxs) { SPX.sort = d.spxs; try { localStorage.setItem('vr_spx_sort', SPX.sort); } catch (er) {} }
+    else if (d.spxg) SPX.g = d.spxg;
     else if (d.spxt) SPX.t = d.spxt;
     else if (d.spxex) SPX.ex = !SPX.ex;
     else if (d.spxexs) { SPX.exs = !SPX.exs; keep = true; }

@@ -262,6 +262,14 @@ table.spx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;f
 .spx-sec th>span{position:sticky;left:16px;display:inline-flex;align-items:baseline;gap:10px}
 .spx-sec th b{font:600 16px var(--f-display)}
 .spx-sec th small{color:var(--muted);font-size:12px;font-weight:400}
+.spx-lvl th{padding:10px 0 4px;text-align:left;font-size:12.5px;font-weight:600;border-bottom:1px solid var(--line)}
+.spx-lvl th>span{position:sticky;left:16px;display:inline-flex;align-items:center;gap:8px}
+.spx-lvl small{font:12px var(--f-mono);color:var(--muted);font-weight:400}
+.spx-lvl i{width:10px;height:10px;border-radius:50%}
+.spx-lvl.l0 th{color:var(--carmine)} .spx-lvl.l0 i{background:var(--carmine)}
+.spx-lvl.l1 th{color:var(--ochre)} .spx-lvl.l1 i{background:var(--ochre)}
+.spx-lvl.l2 th{color:var(--muted)} .spx-lvl.l2 i{border:2px dashed var(--muted)}
+.spx-lvl.l3 th{color:var(--ok)} .spx-lvl.l3 i{background:var(--ok)}
 .spx tr.focus th[scope="row"],.spx tr.focus td{animation:spxFocus 2.6s ease-out}
 .spx tr.focus th[scope="row"]{box-shadow:inset 4px 0 0 var(--teal)}
 @keyframes spxFocus{0%,40%{background-color:color-mix(in srgb,var(--teal) 22%,var(--panel))}}
