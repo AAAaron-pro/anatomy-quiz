@@ -5,7 +5,7 @@
    本機（localhost、127.0.0.1、file://）開發時不鎖；網址加 ?lock=1 可在本機模擬正式版（只能加鎖、不能解鎖）。 */
 (function () {
   var LOCKED = ['muscle', 'neuro'];
-  var PREVIEW_OPEN = [];
+  var PREVIEW_OPEN = ['muscle', 'neuro'];
   if (/\/preview\//.test(location.pathname)) LOCKED = LOCKED.filter(function (x) { return PREVIEW_OPEN.indexOf(x) < 0; });
   var local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname), sim = !!window.HUB_FORCE_LOCK;
   try { if (/[?&]lock=1(&|$)/.test(location.search)) sessionStorage.setItem('hub_sim_lock', '1'); sim = sim || sessionStorage.getItem('hub_sim_lock') === '1'; } catch (e) {}
