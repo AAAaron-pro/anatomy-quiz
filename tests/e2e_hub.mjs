@@ -234,7 +234,8 @@ await p.close();
 // 每個單元頁
 // 上鎖單元（shared/release.js）：模擬正式版，所有進入路徑都要擋下；沒鎖的骨骼照常進得去
 lockTests: {
-  const LOCKED = (fs.readFileSync(path.join(ROOT, 'shared', 'release.js'), 'utf8').match(/var LOCKED = \[([^\]]*)\]/)[1].match(/[a-z0-9_-]+/g)) || []; // 跟著 release.js 走
+  const REL = fs.readFileSync(path.join(ROOT, 'shared', 'release.js'), 'utf8'); // 跟著 release.js 走：模擬的是正式版，LOCKED 與 LOCKED_PROD 都算
+  const LOCKED = ['LOCKED', 'LOCKED_PROD'].flatMap((v) => ((REL.match(new RegExp('var ' + v + ' = \\[([^\\]]*)\\]')) || [])[1] || '').match(/[a-z0-9_-]+/g) || []);
   const LOCKED_PAGES = LOCKED.filter((id) => fs.existsSync(path.join(ROOT, id, 'index.html'))); // 有單元頁的上鎖單元（肌肉還沒有）
   if (!LOCKED_PAGES.length) { console.log('SKIP  release.js 沒有上鎖的單元頁，略過上鎖測試'); break lockTests; }
   const lockPage = async (w, h, touch) => { const p = await page(w, h, touch); await p.send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.HUB_FORCE_LOCK = true;' }); return p; };
