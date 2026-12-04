@@ -28,3 +28,4 @@ __pycache__/
 # 含 Firebase uid 的完整題庫備份只留本機
 bone_quiz_backup_*.json
 hub_image_key*
+muscle/images/

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const KEY_FILE = path.resolve(ROOT, '..', '_private_backups', 'hub_image_key.txt');
-export const MODULES = ['repro', 'avian', 'neuro'];
+export const MODULES = ['repro', 'avian', 'neuro', 'muscle'];
 
 export function encryptOne(key, pt) {
   const ivKey = crypto.createHash('sha256').update('hub-img-iv').update(key).digest();

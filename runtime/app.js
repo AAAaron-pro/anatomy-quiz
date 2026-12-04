@@ -260,7 +260,7 @@
   function vZh(v) { return v.en ? '<small class="zh">' + esc(v.label.replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '')) + '</small>' : ''; }
   function figEn(f) { return f.en || f.title; }
   function vEn(v) { return v.en || v.label; }
-  function enName(u) { return u.en.replace(/(^|[\s(])\S/g, function (c) { return c.toUpperCase(); }).replace(/ Of /g, ' of ').replace(/ And /g, ' and '); }
+  function enName(u) { return u.en.replace(/(^|[\s(])\S/g, function (c) { return c.toUpperCase(); }).replace(/ (Of|And|The|In|To|With|Et|For|By|On|At) /g, function (m) { return m.toLowerCase(); }); }
   // 講義圖網址：公開網站沒有明文圖（shared/imgcrypt.js 會解密）。知道是加密站後，重繪時直接用解密好的圖，
   // 還沒解密完就先放透明圖，不要每次重繪都先打一次明文網址拿 404 再換圖
   var BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -321,6 +321,7 @@
     if (page === 'map') page = 'sp'; // 舊的關聯圖網址（筆記、書籤）改到跨物種大表
     if (['home', 'atlas', 'unit', 'sp', 'quiz', 'review', 'mistakes', 'spot', 'peek'].concat(TABLES.length ? ['tables'] : []).indexOf(page) < 0) page = 'home'; // spot 各單元都能用（手機刷題的看圖指認），peek＝手機速查
     if (META.spot && page === 'quiz') page = 'spot'; // 骨骼的測驗就是圖上指認（跑台考），沒有文字題
+    if (NOSP && page === 'sp') page = TABLES.length ? 'tables' : 'home'; // 肌肉、神經沒有跨物種表（使用者 2026-12-04：換成起止點／支配／作用對照）
     R.page = page;
     if (page === 'atlas') {
       R.fig = has(FIGS, p[1]) ? p[1] : (R.fig || FIG_ORDER[0]);
@@ -561,18 +562,25 @@
         return '<p>' + (u.tier === 'ref' ? REF_TEXT : (u.generic ? '這是籠統的圖上標籤，請對照圖中位置理解它指的是哪一層或哪一條構造。' : '這個構造的詳細內容尚未建立。')) + '</p>' + appearList(k);
       }]];
     }
-    return [
+    var tabs = [
       ['介紹', function () { return c.intro.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + appearList(k); }],
       ['交互作用', function () {
         if (!c.inter.length) return '<p class="muted">講義與教科書沒有特別描述這個構造的交互作用。</p>';
         return '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>';
       }],
       ['功能', function () { return '<p class="big">' + enZh(c.fnMainEn, c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'; }],
-      ['跨物種', function () { return spTable(c, sex, k); }],
-      ['考點', function () { return '<ul class="pts plain">' + examLi(c) + '</ul>'; }]
+      NOSP ? [META.factsShort || '整理', function () { return factsTable(c); }] : ['跨物種', function () { return spTable(c, sex, k); }],
+      ['考點', function () { return c.exam.length ? '<ul class="pts plain">' + examLi(c) + '</ul>' : '<p class="muted">考古與講義沒有特別標出。</p>'; }]
     ];
+    return NOSP ? tabs.filter(function (t) { return !(t[0] === '交互作用' && !c.inter.length); }) : tabs; // 肌肉、神經沒有交互作用資料時不放空分頁
   }
   // 六個物種寫的都一樣時，收成一行，避免灌水表格
+  // 肌肉、神經（META.noSp）：跨物種比較換成「起止點・支配・作用」這類條列事實（content.facts＝[[標題, 內容]]，英文，照講義）
+  var NOSP = !!META.noSp, FACTS_TITLE = META.factsTitle || '重點整理';
+  function factsTable(c) {
+    if (!c.facts || !c.facts.length) return '<p class="muted">沒有特別記載。</p>';
+    return '<table class="sp facts"><tbody>' + c.facts.map(function (f) { return '<tr><th scope="row">' + esc(f[0]) + '</th><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
   function spTable(c, sex, k) {
     if (!c.sp && c.spSee && U[c.spSee[0]]) { var to = c.spSee[0]; // 開口／部位單元：物種差異就是主構造的差異，不重複列一次
       return '<p>物種差異同 <a href="#' + unitHref(to) + '"><b>' + esc(enName(U[to]).replace(/\s*\(.*?\)\s*/g, ' ').trim()) + '</b> ' + esc(U[to].zh) + '</a>，看那個單元的跨物種表 ›</p>' + (c.spSee[1] ? '<p>' + esc(c.spSee[1]) + '</p>' : ''); }
@@ -686,9 +694,9 @@
       body = '<div class="unit-grid">' +
         '<section><h2>部位介紹</h2><div>' + c.intro.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' + partsHtml(c) +
         '<h2>功能與重點功能</h2><div><p class="big">' + enZh(c.fnMainEn, c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></section>' +
-        '<section><h2>生理交互作用</h2><div>' + (c.inter.length ? '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>' : '<p class="muted">沒有特別記載。</p>') + '</div>' +
-        '<h2>考試要點</h2><div><ul class="pts plain">' + examLi(c) + '</ul></div></section>' +
-        '<section><h2>跨物種比較</h2><div>' + spTable(c, sex, k) + '</div></section></div>';
+        '<section>' + (NOSP && !c.inter.length ? '' : '<h2>生理交互作用</h2><div>' + (c.inter.length ? '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>' : '<p class="muted">沒有特別記載。</p>') + '</div>') +
+        '<h2>考試要點</h2><div>' + (c.exam.length ? '<ul class="pts plain">' + examLi(c) + '</ul>' : '<p class="muted">考古與講義沒有特別標出，照上面的整理背即可。</p>') + '</div></section>' +
+        (NOSP ? '<section><h2>' + esc(FACTS_TITLE) + '</h2><div>' + factsTable(c) + '</div></section></div>' : '<section><h2>跨物種比較</h2><div>' + spTable(c, sex, k) + '</div></section></div>');
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1>' + esc(enName(u)) + '</h1>' + zhv(k, 'span') + '</div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
       noteBtn(k, 'btn ghost') + (c && spxRow(k) ? '<a class="btn ghost" href="#sp/' + k + '">跨物種表</a>' : '') + (c ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div></div>' + body +
@@ -800,7 +808,7 @@
     return gl.some(function (g, i) { return ref[i] && g !== core[0]; }) ? 2 : 3; // 只算禽類的哺乳類欄；骨骼的「人」不看（使用者 2026-12-03）
   }
   function spxSorted(rows) { return SPX.sort === 'lvl' ? rows.slice().sort(function (a, b) { return a.gi - b.gi || a.lvl - b.lvl || a.ord - b.ord; }) : rows; }
-  function spxRow(k) { return spxRows().filter(function (r) { return r.k === k; })[0] || null; }
+  function spxRow(k) { if (NOSP) return null; return spxRows().filter(function (r) { return r.k === k; })[0] || null; }
   function spxFilter(r) {
     if (SPX.g !== 'all' && r.u.sex !== SPX.g) return false;
     if (!tierPass(SPX.t, r.u.tier)) return false;
@@ -979,7 +987,7 @@
     var d = $('#xsumDlg');
     if (!d) { d = document.createElement('dialog'); d.id = 'xsumDlg'; d.className = 'xsum-dlg'; document.body.appendChild(d); }
     var cnt = {}; QUIZ.forEach(function (q) { (q.pts || []).forEach(function (p) { cnt[p] = (cnt[p] || 0) + 1; }); });
-    var mods = { repro: '生殖', avian: '禽類' }, own = META.module, groups = [];
+    var mods = { repro: '生殖', avian: '禽類', muscle: '肌肉', neuro: '神經' }, own = META.module, groups = [];
     (META.examSummary.items || []).slice().sort(function (x, y) { return (x.mod !== own) - (y.mod !== own); }).forEach(function (it) { var g = (it.sec === '補充投影片' ? '補充投影片（不在整理內）' : (mods[it.mod] || it.mod) + '・' + it.sec); if (!groups.length || groups[groups.length - 1][0] !== g) groups.push([g, []]); groups[groups.length - 1][1].push(it); });
     d.innerHTML = '<form method="dialog"><button class="icon-btn dlg-close" aria-label="關閉">✕</button></form><div class="xsum-doc"><h2>' + esc(META.examSummary.title) + '</h2><p class="muted" style="margin:0 0 8px">點「刷這條」只出對到這一條的題目；數字是這個單元對到的題數。</p>' +
       groups.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><ol>' + g[1].map(function (it) { return '<li id="xs-' + it.id + '" class="' + (it.id === id ? 'on' : '') + (it.mod !== own && !cnt[it.id] ? ' other' : '') + '"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + (cnt[it.id] ? ' <button class="chip" data-xsdrill="' + it.id + '">刷這條（' + cnt[it.id] + ' 題）</button>' : '') + '</li>'; }).join('') + '</ol>'; }).join('') + '</div>';
@@ -1192,7 +1200,7 @@
   }
   function spotCount() { var n = 0; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { n += spotItems(v, FIGS[fid]).length; }); }); return n; }
   function spotName(k) { return enName(U[k]).replace(/\s*\(.*?\)\s*/g, ' ').trim(); }
-  function spotNorm(s) { return String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/^(the|a|an)\s+/, '').replace(/\bbones\b/g, 'bone').replace(/\bmammillary\b/g, 'mamillary').replace(/[^a-z0-9一-鿿]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function spotNorm(s) { return String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/^(the|a|an)\s+/, '').replace(/\bbones\b/g, 'bone').replace(/\bmammillary\b/g, 'mamillary').replace(/[^a-z0-9一-鿿]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(m|mm|musculus|musculi) (?=\S)/, '').replace(/(\S) (muscle|muscles|m)$/, '$1'); } // 肌肉名前面的 M.、後面的 muscle 不影響對錯
   function lev(a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j; for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
   function spotCheck(text, k) { // 回傳 0＝對、正數＝差幾個字母
     var t = spotNorm(text), u = U[k]; if (!t) return 99;
@@ -1617,13 +1625,13 @@
     return '<p class="muted pk-n">' + ks.length + ' 個單元</p>' + (ks.length ? ks.map(function (k) {
       var u = U[k], c = u.content;
       return '<article class="pk ' + tierCls(k) + '"><a class="pk-h" href="#unit/' + k + '"><span class="sw ' + tierCls(k) + '"></span><span class="nm">' + nmHtml(k) + '</span>' + (u.exam ? '<span class="flag">考</span>' : '') + '</a>' +
-        '<p class="pk-fn">' + enZh(c.fnMainEn, c.fnMain) + '</p>' + (c.exam.length ? '<ul class="pts plain">' + examLi(c) + '</ul>' : '') + '</article>';
+        '<p class="pk-fn">' + enZh(c.fnMainEn, c.fnMain) + '</p>' + (NOSP && c.facts && c.facts.length ? factsTable(c) : '') + (c.exam.length ? '<ul class="pts plain">' + examLi(c) + '</ul>' : '') + '</article>';
     }).join('') : '<div class="empty"><div><strong>找不到符合的單元</strong>換個關鍵字或篩選。</div></div>');
   }
   function renderPeek() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
-    w.innerHTML = '<div class="work-head"><h1>速查</h1><a class="btn ghost spx-go" href="#sp">跨物種大表</a><input class="field" id="pkIn" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造" value="' + esc(PK.q) + '"><div class="wh-opts"><div class="filter" style="padding:0">' +
+    w.innerHTML = '<div class="work-head"><h1>速查</h1>' + (NOSP ? (TABLES.length ? '<a class="btn ghost spx-go" href="#tables">對照表</a>' : '') : '<a class="btn ghost spx-go" href="#sp">跨物種大表</a>') + '<input class="field" id="pkIn" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造" value="' + esc(PK.q) + '"><div class="wh-opts"><div class="filter" style="padding:0">' +
       [['all', '全部'], ['exam', '考古'], ['key', '醒目'], ['weak', '弱點']].map(function (x) { return '<button class="chip" data-pkf="' + x[0] + '" aria-pressed="' + (PK.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="work-body" id="pkList">' + peekList() + '</div>';
   }

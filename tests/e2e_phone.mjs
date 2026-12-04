@@ -29,7 +29,7 @@ const layout = () => {
     if (r.width < 43.5 || r.height < 43.5) small.push((el.id || el.className || el.tagName) + ' ' + (el.textContent || '').trim().slice(0, 12) + ` ${r.width.toFixed(0)}x${r.height.toFixed(0)}`);
   }
   for (const el of document.querySelectorAll('#work, #work *, .top, .top *')) {
-    if (el.closest('.wh-opts,.crop,.strip,.spx-wrap,[hidden]')) continue; // 跨物種大表本身就是可橫滑的表格
+    if (el.closest('.wh-opts,.crop,.strip,.spx-wrap,.tb-wrap,[hidden]')) continue; // 跨物種大表、對照表本身就是可橫滑的表格
     const r = el.getBoundingClientRect(); if (r.width && r.right > W + 1) wide.push(el.tagName + '.' + el.className + ' ' + Math.round(r.right));
   }
   return { small, wide: wide.slice(0, 5), W, tabs: getComputedStyle(document.querySelector('.mtabs')).display, nav: getComputedStyle(document.querySelector('nav.pages')).display };

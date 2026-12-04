@@ -47,6 +47,11 @@ window.HUB_UNITS = [
   "id": "muscle",
   "name": "肌肉",
   "latin": "Myologia",
-  "ready": false
+  "ready": true,
+  "ls": "VetMuscle_v1",
+  "db": "VetMuscle_DB_v1",
+  "lsV1": "VetMuscle_none",
+  "total": 148,
+  "title": "獸醫肌肉與關節解剖圖譜"
  }
 ];

@@ -33,7 +33,7 @@ UNITS = [
     ("repro", "生殖系統", "Organa genitalia", SRC / "生殖系統", {"db": "VetRepro_DB_v1", "ls": "VetRepro_v2", "lsV1": "VetRepro_Fallback_v1", "file": "vet-repro-v2"}),
     ("avian", "禽類", "Anatomia avium", SRC / "禽類解剖", None),
     ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v2", None),
-    ("muscle", "肌肉", "Myologia", None, None),
+    ("muscle", "肌肉", "Myologia", SRC / "肌肉" / "v1", None),
 ]
 # 學習內容英文為主、中文為輔（使用者 2026-11-30）：圖版標題英文對照在 scripts/en_labels.json；介面文字維持中文
 SIMPLIFIED = re.compile(r"[体阴输肾产发经类图错题练习医兽动鸟猪猫马鸡与这们说时后会对过还没进开关见问记边复颅]")
@@ -58,7 +58,7 @@ TEMPLATE = """<!doctype html>
       <a href="#home" data-p="home">總覽</a>
       <a href="#atlas" data-p="atlas">圖譜</a>
       <a href="#unit" data-p="unit">單元</a>
-      <a href="#sp" data-p="sp">跨物種</a>
+{sp_link}
       {quiz_link}
       <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
       <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
@@ -436,7 +436,8 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     assert len(ids) == len(set(ids)), f"[{uid}] 題目 id 重複"
     if meta.get("spot"):
         d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
-    apply_en_quiz(uid, d)
+    if not meta.get("quizEn"):  # 肌肉、神經重建版的題庫本來就用英文寫（另附中文詳解），不走中翻英對照
+        apply_en_quiz(uid, d)
     quiz_units.apply(uid, d)  # 題目↔構造單元人工校正（原本依配圖取標記，配錯圖就連錯單元）；考古重點對應會用到，要在 exam_style 之前
     exam_style.apply(uid, d)  # 考古題風格：短題幹短選項、考古整理補題、補充投影片（scripts/exam_style.json）
     print(f"[{uid}] 單元合併：", unit_merge.apply(uid, d))  # 別名重複的單元併成一個、開口／部位單元跨物種改指主構造（scripts/unit_merge.json）；要在最後，前面各層還認得舊 key
@@ -462,7 +463,10 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
     link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
     quiz_link = '<a href="#spot" data-p="spot">測驗</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">測驗</a>'
-    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link), encoding="utf-8")
+    if meta.get("spotToo"):  # 肌肉：考試有「圖上標號寫名稱」，文字題之外再給看圖指認
+        quiz_link += '\n      <a href="#spot" data-p="spot">看圖指認</a>'
+    sp_link = "" if meta.get("noSp") else '      <a href="#sp" data-p="sp">跨物種</a>'  # 肌肉、神經沒有跨物種表，改用單元裡的整理表與對照表
+    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link, sp_link=sp_link), encoding="utf-8")
     total = study_total(d)
     print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
     return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "title": meta["title"]}

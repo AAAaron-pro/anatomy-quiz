@@ -173,6 +173,8 @@ details.br>summary:hover{background:var(--soft)}
 table.sp{width:100%;border-collapse:collapse;font-size:13.5px}
 table.sp th{font-weight:600;text-align:left;white-space:nowrap;padding:6px 10px 6px 0;width:4.5em;border-top:1px solid var(--line);vertical-align:top}
 table.sp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+table.sp.facts th{width:auto;min-width:5.5em;max-width:11em;white-space:normal;color:var(--ink-2,inherit)}
+.pk table.sp.facts{font-size:12.5px;margin:6px 0 2px}
 .g{font:14px var(--f-mono);margin-right:6px}
 .g.y{color:var(--teal)} .g.n{color:var(--carmine)} .g.s{color:var(--ochre)} .g.u{color:var(--muted)}
 .tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;border:1px solid currentColor;margin-right:6px;vertical-align:1px;white-space:nowrap}
@@ -454,7 +456,7 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 /* 手機直向（≤640px）：頂列一行、底部分頁列、速查卡、題目圖局部放大。平板與桌機不套用 */
 @media (max-width:640px){
   :root{--tabh:calc(58px + env(safe-area-inset-bottom,0px))}
-  .app{padding-bottom:calc(var(--tabh) + 8px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));gap:8px}
+  .app{padding-bottom:calc(var(--tabh) + 8px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));gap:8px;grid-template-columns:minmax(0,1fr)}
   .top{flex-wrap:nowrap;min-height:52px;gap:4px}
   .top nav.pages,.top .search{display:none}
   .brand{flex:1;min-width:0;display:block;line-height:44px;overflow:hidden;text-overflow:ellipsis;font-size:15px}
