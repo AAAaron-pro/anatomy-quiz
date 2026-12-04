@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAP = (1.5, 0.6, 1.5, 0.6)  # 左、上、右、下最多長幾個行高：使用者改過的框，左右最多長約 1.3 行高、上下（不含多行）約 0.7
 DUP_DY, DUP_DX = 0.8, 0.5  # 同單元兩框：中心上下差 < 0.8 行高、左右重疊 > 較窄框的一半 → 同一個標籤被讀了兩次
 MARGIN = 0.15  # 字和框邊的距離（× 字高）
-TIDY_UNITS = ("repro", "avian", "neuro")
+TIDY_UNITS = ("repro", "avian", "neuro", "muscle")
 
 
 def _rects(v):
