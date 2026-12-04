@@ -13,7 +13,7 @@
 | 骨骼 | `bone/` | 開放 |
 | 生殖 | `repro/` | 開放 |
 | 禽類 | `avian/` | 開放 |
-| 神經 | `neuro/` | 校正中（上鎖） |
+| 神經 | `neuro/` | 驗收中（上鎖） |
 | 肌肉 | `muscle/` | 驗收中（上鎖） |
 
 上鎖清單在 `shared/release.js` 的 `var LOCKED = [...]` 這一行。正式版和預覽版都照這份清單上鎖；部署時會把上鎖單元的 `data.js` 與加密講義圖一起拿掉。本機（localhost、file://）開發時不鎖，網址加 `?lock=1` 可以模擬上鎖。
@@ -67,10 +67,10 @@ bash tests/pages_prep.test.sh         # 部署前處理（上鎖）
 | 骨骼 | `../骨骼v2` |
 | 生殖 | `../生殖系統` |
 | 禽類 | `../禽類解剖` |
-| 神經 | `../神經/v2` |
+| 神經 | `../神經/v3`（`scripts/build.py` 產生 `app/data.js`） |
 | 肌肉 | `../肌肉/v1`（`scripts/build.py` 產生 `app/data.js`） |
 
-肌肉沒有跨物種表：`meta.noSp` 讓單元頁改顯示「起止點・支配・作用」整理表，導覽列拿掉「跨物種」、加上「看圖指認」（`meta.spotToo`）；題庫直接寫英文（`meta.quizEn`）。這類單元的檢查是 `tests/noSp_quiz.test.mjs`（資料合約）與 `tests/e2e_noSp.mjs`（桌機、iPad、手機實測）。
+肌肉、神經沒有跨物種表：`meta.noSp` 讓單元頁改顯示整理表（肌肉「起止點・支配・作用」、神經「位置・連結・功能」），導覽列拿掉「跨物種」、加上「看圖指認」（`meta.spotToo`）；題庫直接寫英文（`meta.quizEn`）。這類單元的檢查是 `tests/noSp_quiz.test.mjs`（資料合約）與 `tests/e2e_noSp.mjs`（桌機、iPad、手機實測）。
 
 查核修正不改動來源，改寫在 `scripts/content_fixes.json` 和 `scripts/mark_fixes.json`，組裝時才套用；要修正的原文找不到時，組裝會直接失敗。生殖補充題放在 `scripts/quiz_extra/repro/`，每一輪的審查紀錄與單元改動清單見 `UNIT_CHANGES.md`。
 

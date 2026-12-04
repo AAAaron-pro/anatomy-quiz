@@ -37,10 +37,10 @@ window.HUB_UNITS = [
   "name": "神經",
   "latin": "Systema nervosum",
   "ready": true,
-  "ls": "VetNeuro2_v2",
-  "db": "VetNeuro2_DB_v1",
-  "lsV1": "VetNeuro2_none",
-  "total": 233,
+  "ls": "VetNeuro3_v1",
+  "db": "VetNeuro3_DB_v1",
+  "lsV1": "VetNeuro3_none",
+  "total": 291,
   "title": "獸醫神經解剖圖譜"
  },
  {

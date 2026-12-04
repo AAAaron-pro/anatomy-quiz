@@ -33,7 +33,7 @@ for (const reg of REG.filter((u) => u.ready && fs.existsSync(path.join(ROOT, u.i
     for (const m of v.marks) {
       if (!U[m.u]) bad(id, `${f.id}/${v.id} 標到不存在的單元 ${m.u}`);
       const [x, y, w, h] = m.box; if (!(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 101 && y + h <= 101)) bad(id, `${f.id}/${v.id} ${m.u} 框超出圖：${m.box}`);
-      if ((w > 45 && y >= 20) || h > 22) bad(id, `${f.id}/${v.id} ${m.u} 框太大（可能兩個標籤併成一框；投影片標題列 y<20 不算）：${m.box}`);
+      if ((w > 45 && y >= 20 && h > 10) || h > 22) bad(id, `${f.id}/${v.id} ${m.u} 框太大（可能兩個標籤併成一框；單行的大字標題不算）：${m.box}`);
     }
   }
   for (const g of D.tree) for (const b of g.branches) { if (!b.intro || !b.en) bad(id, `目錄 ${b.id} 缺中文介紹或英文名`); for (const fid of b.figs) if (!D.figs[fid]) bad(id, `目錄 ${b.id} 指到不存在的圖 ${fid}`); }
@@ -42,7 +42,8 @@ for (const reg of REG.filter((u) => u.ready && fs.existsSync(path.join(ROOT, u.i
     const t = `${q.id}`;
     if (ids.has(q.id)) bad(id, `${t} id 重複`); ids.add(q.id);
     const stem = q.q.replace(/^\[[^\]]+\]\s*/, '');
-    if (stem.length > 110) bad(id, `${t} 題幹超過 110 字元（${stem.length}）`);
+    const isPast = (q.badges || []).includes('past_exam'); // 考古原題照原卷文字與選項，題幹放寬到 130、選項可以 5 個
+    if (stem.length > (isPast ? 130 : 110)) bad(id, `${t} 題幹超過 ${isPast ? 130 : 110} 字元（${stem.length}）`);
     const texts = [q.q, q.explain, ...(q.opts || []), q.clozeAns || '', ...(q.clozeAccept || []), ...(q.keyConcepts || []), ...(q.options || []), ...(q.pairs || []).flatMap((p) => [p.label, p.ans])];
     if (texts.some((x) => CJK.test(x))) bad(id, `${t} 題目、選項、詳解要全英文`);
     if (!q.explain || !q.explainZh || !CJK.test(q.explainZh)) bad(id, `${t} 要有英文詳解與中文詳解`);
@@ -53,7 +54,7 @@ for (const reg of REG.filter((u) => u.ready && fs.existsSync(path.join(ROOT, u.i
     if (/lesion|damage to|injur|paraly/i.test(stem)) bad(id, `${t} 不出病灶定位／損傷題`);
     if (q.type === 'mc') {
       const tf = q.opts.length === 2 && q.opts[0] === 'True' && q.opts[1] === 'False';
-      if (!tf && q.opts.length !== 4) bad(id, `${t} 選擇題要 4 個選項（是非題 True/False）`);
+      if (!tf && q.opts.length !== 4 && !(isPast && q.opts.length === 5)) bad(id, `${t} 選擇題要 4 個選項（是非題 True/False；考古原題可 5 個）`);
       if (new Set(q.opts.map((o) => o.toLowerCase())).size !== q.opts.length) bad(id, `${t} 選項重複`);
       if (!(q.ans >= 0 && q.ans < q.opts.length)) bad(id, `${t} 答案索引不合法`);
       if (!tf) { const s = stem.toLowerCase(); for (const o of q.opts) if (o.length >= 4 && s.includes(o.toLowerCase())) bad(id, `${t} 題幹出現選項文字「${o}」`); if (q.opts.some((o) => o.length > 60)) bad(id, `${t} 選項太長`); }
@@ -77,6 +78,10 @@ for (const reg of REG.filter((u) => u.ready && fs.existsSync(path.join(ROOT, u.i
   }
   for (const [k, c] of KP) if (c < 3) bad(id, `考古重點 ${k} 只有 ${c} 題（至少 3 題）`);
   for (const it of (D.meta.examSummary || {}).items || []) for (const k of it.units || []) if (!U[k]) bad(id, `考古重點 ${it.id} 連到不存在的單元 ${k}`);
+  // 平台照存的順序顯示選項：正解不能都擠在同一個位置（肌肉第一版 168/173 題答案都是第一個）
+  const pos = [0, 0, 0, 0, 0]; let n4 = 0;
+  for (const q of D.quiz) if (q.type === 'mc' && q.opts.length >= 4 && !(q.badges || []).includes('past_exam')) { pos[q.ans]++; n4++; }
+  if (n4 >= 20 && Math.max(...pos) / n4 > 0.4) bad(id, `選擇題正解位置太集中：${pos.slice(0, 4).join('／')}`);
   const ext = D.quiz.filter((q) => q.ext).length;
   if (D.quiz.length && ext / D.quiz.length > 0.2) bad(id, `延伸題比例過高：${ext}/${D.quiz.length}`);
   const all = JSON.stringify(D); if (SIMPLIFIED.test(all)) bad(id, '資料含簡體字');

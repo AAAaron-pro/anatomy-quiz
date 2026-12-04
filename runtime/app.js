@@ -1175,7 +1175,7 @@
 
   // ---------- 指認（META.spot）：模擬跑台考，圖上標出一處，寫出名稱；沿用舊版骨骼 App 的選擇／填空／整張圖巡覽 ----------
   var SP = { type: PHONE.matches ? 'mc' : 'fill', opt: 4, scope: 'rand', order: 'topdown', grp: 'all', view: null, list: [], i: 0, a: null, tries: 0, hint: false, ok: 0, n: 0 }; // 手機預設 4 選 1（用點的）
-  function spotItems(v, fig) { var seen = {}, out = []; v.marks.forEach(function (m) { if (U[m.u] && U[m.u].content && U[m.u].tier !== 'ref' && !seen[m.u]) { seen[m.u] = 1; out.push({ fig: fig.id, view: v.id, u: m.u, box: m.box }); } }); return out; }
+  function spotItems(v, fig) { var seen = {}, out = []; v.marks.forEach(function (m) { if (m.tx) return; /* 內文或標題裡的字（肌肉、神經的文字投影片）：不是指認圖上的構造，不出題 */ if (U[m.u] && U[m.u].content && U[m.u].tier !== 'ref' && !seen[m.u]) { seen[m.u] = 1; out.push({ fig: fig.id, view: v.id, u: m.u, box: m.box }); } }); return out; }
   function spotOrder(list, mode) {
     var c = function (it) { return [it.box[0] + it.box[2] / 2, it.box[1] + it.box[3] / 2]; };
     if (mode === 'random') return shuffle(list);

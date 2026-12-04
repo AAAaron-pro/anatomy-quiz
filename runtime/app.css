@@ -620,5 +620,6 @@ i.zhv:not(.on){display:flex!important}
 .parts li{padding:8px 10px;border-radius:8px;border:1px solid var(--line);scroll-margin:24px}
 .parts li p{margin:4px 0;font-size:14px}
 .parts li a.muted{font-size:13px;display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:640px){.parts li a.muted{min-height:44px;padding:0 4px}}
 .parts li.on{border-color:var(--tc,var(--ink));box-shadow:0 0 0 2px color-mix(in srgb,var(--tc,var(--ink)) 25%,transparent)}
 .part-of a{font-weight:400}

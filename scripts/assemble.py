@@ -32,7 +32,7 @@ UNITS = [
     ("bone", "骨骼", "Osteologia", SRC / "骨骼v2", None),
     ("repro", "生殖系統", "Organa genitalia", SRC / "生殖系統", {"db": "VetRepro_DB_v1", "ls": "VetRepro_v2", "lsV1": "VetRepro_Fallback_v1", "file": "vet-repro-v2"}),
     ("avian", "禽類", "Anatomia avium", SRC / "禽類解剖", None),
-    ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v2", None),
+    ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v3", None),
     ("muscle", "肌肉", "Myologia", SRC / "肌肉" / "v1", None),
 ]
 # 學習內容英文為主、中文為輔（使用者 2026-11-30）：圖版標題英文對照在 scripts/en_labels.json；介面文字維持中文

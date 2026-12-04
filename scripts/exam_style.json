@@ -15358,59 +15358,5 @@
    "n4",
    "sa1"
   ]
- },
- "neuro": {
-  "short": {
-   "qa3": {
-    "from": "d40cc1e9aafc",
-    "q": "Which structure integrates emotion and affect and can adjust heart rate and blood pressure?"
-   },
-   "qn11": {
-    "from": "05db231ba009",
-    "q": "Which two structures integrate the nervous and endocrine systems?"
-   },
-   "qn12": {
-    "from": "6a1af67316ee",
-    "q": "How does the subthalamic nucleus (STN) regulate movement?",
-    "opts": [
-     "Directly inhibits skeletal muscle motor neurons",
-     "Excites GPi, which suppresses unwanted movement",
-     "Relays auditory signals to the cortex",
-     "Secretes melatonin"
-    ]
-   },
-   "qn19": {
-    "from": "b3c4ae977656",
-    "q": "Which pairing of the cerebellar lobes with their functions is correct?",
-    "opts": [
-     "Rostral: vestibular; caudal: tone; flocculonodular: coordination",
-     "All three: visual reflexes only",
-     "Rostral: tone; caudal: coordination; flocculonodular: vestibular",
-     "Only the vermis is functional"
-    ]
-   },
-   "qn21": {
-    "from": "51ec37039f6b",
-    "q": "Which pair of cerebellar cortex elements is entirely inhibitory (GABA)?"
-   },
-   "qa20": {
-    "from": "11577187a562",
-    "q": "The blind part of the retina includes:"
-   },
-   "qn40": {
-    "from": "5a38466118bf",
-    "q": "Which statement about the olfactory pathway is correct?",
-    "opts": [
-     "Nerves enter via the mandibular foramen",
-     "Receptors lie in the spiral organ",
-     "Synapses first in the medial geniculate nucleus",
-     "Bypasses the thalamus; bipolar neurons reach mitral cells"
-    ]
-   },
-   "qn41": {
-    "from": "afd6b01c765e",
-    "q": "What do the spiral organ, utricular macula and crista ampullaris detect, respectively?"
-   }
-  }
  }
 }
