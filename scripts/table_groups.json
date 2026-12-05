@@ -1,0 +1,47 @@
+{
+  "_說明": "對照表分組（使用者 2026-12-05：30 張對照表平鋪太亂）。第一層＝講義的三大段（同圖版目錄的大分類），第二層＝小分組；陣列順序就是學習順序，也是對照表頁「上一張／下一張」的順序。short 是按鈕上的短名（完整標題仍在表格上方）。assemble.py 的 apply_table_groups 套用；新增或改 id 的對照表要補進來，否則組裝時會報錯。",
+  "neuro": [
+    {"name": "腦與脊髓", "subs": [
+      {"name": "總論與分區", "ids": ["fiber_terms", "brain_div", "csf_route", "meninges"]},
+      {"name": "大腦與間腦", "ids": ["basal_nuclei", "commissures", "diencephalon"]},
+      {"name": "腦幹與小腦", "ids": ["midbrain", "cbl_lobes", "cbl_peduncles", "cbl_cortex", "modulatory"]},
+      {"name": "脊髓", "ids": ["cord_matter", "tracts"]}
+    ]},
+    {"name": "腦神經與自律神經", "subs": [
+      {"name": "腦神經", "ids": ["cranial_nerves", "foramina", "trigeminal", "facial_branches"]},
+      {"name": "自律神經", "ids": ["parasympathetic"]}
+    ]},
+    {"name": "感覺器官", "subs": [
+      {"name": "一般感覺", "ids": ["receptor_classes", "tactile", "proprioceptors"]},
+      {"name": "味覺", "ids": ["papillae"]},
+      {"name": "眼", "ids": ["eye_muscles", "eye_tunics", "iris_muscles", "retina_cells"]},
+      {"name": "耳", "ids": ["middle_ear", "ear_parts", "ear_receptors"]}
+    ]}
+  ],
+  "muscle": [
+    {"name": "總論與關節", "subs": [
+      {"name": "關節", "ids": ["joint_classes", "joint_shapes"]}
+    ]},
+    {"name": "軀幹與頸部", "subs": [
+      {"name": "起止點・支配・作用", "ids": ["oina_t_ext", "oina_t_epax", "oina_t_neckv", "oina_t_thor", "oina_t_abd", "oina_t_tail"]},
+      {"name": "整理表", "ids": ["epaxial", "breathing"]}
+    ]},
+    {"name": "頭部", "subs": [
+      {"name": "起止點・支配・作用", "ids": ["oina_h_face", "oina_h_mast", "oina_h_tongue"]},
+      {"name": "整理表", "ids": ["head_groups", "tongue", "foramina", "glands"]}
+    ]}
+  ],
+  "short": {
+    "muscle": {
+      "oina_t_ext": "連接前肢與軀幹",
+      "oina_t_epax": "軸上肌群",
+      "oina_t_neckv": "頸部腹側與氣管周圍",
+      "oina_t_thor": "胸壁",
+      "oina_t_abd": "腹壁",
+      "oina_t_tail": "尾部",
+      "oina_h_face": "顏面表情肌",
+      "oina_h_mast": "咀嚼肌與二腹肌",
+      "oina_h_tongue": "舌、舌骨、咽與喉"
+    }
+  }
+}

@@ -309,6 +309,30 @@ def apply_tree_intro(uid: str, d: dict) -> None:
         print(f"[{uid}] 目錄介紹有 {len(miss)} 個鍵對不上目前的目錄（請更新 scripts/tree_intro.json）：", miss)
 
 
+def apply_table_groups(uid: str, d: dict) -> None:
+    """scripts/table_groups.json：對照表分兩層（講義大段 → 小分組）並照學習順序排（使用者 2026-12-05：平鋪 30 個按鈕太亂）。
+    每張表寫入 group、sub（必要時 short 短名）；表格 id 與設定要一一對上，否則報錯提醒更新。"""
+    p = ROOT / "scripts" / "table_groups.json"
+    cfg = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    groups = cfg.get(uid)
+    if not groups or not d.get("tables"):
+        return
+    by = {t["id"]: t for t in d["tables"]}
+    short = cfg.get("short", {}).get(uid, {})
+    out = []
+    for g in groups:
+        for s in g["subs"]:
+            for i in s["ids"]:
+                assert i in by, f"[{uid}] table_groups.json：找不到對照表 {i}"
+                t = by.pop(i)
+                t.update({"group": g["name"], "sub": s["name"]})
+                if short.get(i):
+                    t["short"] = short[i]
+                out.append(t)
+    assert not by, f"[{uid}] 對照表沒有分組（請補進 scripts/table_groups.json）：{sorted(by)}"
+    d["tables"] = out
+
+
 def apply_en_content(uid: str, d: dict) -> None:
     """scripts/en_content.json：功能一句話與考點的英文版（使用者 2026-11-30 只要這兩項，其他內文維持中文）。
     每筆存翻譯時的中文；中文已改就不套（畫面只顯示中文），並印出提醒重譯。"""
@@ -425,6 +449,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     apply_en(uid, d)
     apply_en_content(uid, d)
     apply_tree_intro(uid, d)
+    apply_table_groups(uid, d)
     if uid in box_rules.TIDY_UNITS:  # 依管理員校正歸納的框規則（補邊、併重複框）；雲端校正過的圖執行時整張覆蓋，不受影響
         print(f"[{uid}] 標籤框規則：", box_rules.tidy(d, src))
     align_tiers(uid, d)
