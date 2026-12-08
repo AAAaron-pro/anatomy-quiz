@@ -116,11 +116,11 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function depth(y) { return Math.max(0, Math.min(1, (y - HZ) / (100 - HZ))); }
   function persp(y) { return 0.42 + 0.58 * depth(y); }
   function bandOf(y) { var v = depth(y); return v < 0.34 ? 0 : v < 0.67 ? 1 : 2; }
-  // 單元：放在不同區域，一直看得到；y＝圖示底部的位置
+  // 單元：放在不同區域，一直看得到；y＝圖示底部的位置；px＝直向平板的 x（場景左右會裁掉，往內收才看得到）
   var SPOTS = {
-    avian: { x: 16, y: 46, w: 6.5, how: 'drop' },
+    avian: { x: 16, px: 27, y: 46, w: 6.5, how: 'drop' },
     muscle: { x: 44, y: 35, w: 6, how: 'gallop' },
-    neuro: { x: 79, y: 47, w: 6.5, how: 'draw' },
+    neuro: { x: 79, px: 71, y: 47, w: 6.5, how: 'draw' },
     repro: { x: 30, y: 77, w: 7, how: 'grow' },
     bone: { x: 72, y: 83, w: 7.5, how: 'pop' }
   };
@@ -131,7 +131,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   var R = rng(20261208), OCC = [], PROPS = [];
   function free(x, y, r) { for (var i = 0; i < OCC.length; i++) { var o = OCC[i]; if (Math.hypot(x - o[0], (y - o[1]) * 0.7) < r + o[2]) return false; } return true; }
   function take(x, y, r) { OCC.push([x, y, r]); }
-  Object.keys(SPOTS).forEach(function (id) { var s = SPOTS[id]; take(s.x, s.gy - 3, 7); take(s.x, s.gy + 2.5, 6); });
+  Object.keys(SPOTS).forEach(function (id) { var s = SPOTS[id]; [s.x].concat(s.px == null ? [] : [s.px]).forEach(function (x) { take(x, s.gy - 3, 7); take(x, s.gy + 2.5, 6); }); });
   PONDS.forEach(function (p) { take(p.x, p.y, Math.max(p.rx, p.ry * 1.4) + 0.6); });
   for (var ry = HZ + 2; ry < 102; ry += 1.5) take(roadX(ry), ry, roadW(ry) / 2 + 0.4);
   var UC = ['neuro', 'bone', 'repro', 'avian', 'muscle'];
