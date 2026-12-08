@@ -69,7 +69,7 @@ TEMPLATE = """<!doctype html>
       <ul id="qlist" hidden></ul>
     </div>
     <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區">✎</a>
-    <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
+    <button type="button" class="sync-btn" id="syncBtn" aria-label="雲端同步：未登入"><span class="sync-dot" id="syncDot" data-s="local" aria-hidden="true"></span><span id="syncTxt">未登入</span></button>
     <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
   </header>
   <div class="page" id="main">

@@ -455,7 +455,7 @@
         if (!r) continue;
         if (r.examDate === null) { if (exams[u.id]) cloud.putExamDate(u.id, exams[u.id]); } // 雲端沒有欄位：把本機的補上去
         else if (r.examDate !== (exams[u.id] || '')) { if (r.examDate) exams[u.id] = r.examDate; else delete exams[u.id]; changed = true; }
-        var merged = M.mergeState(lsGet(u.ls), r.state);
+        var merged = M.mergeState(lsGet(u.ls), r.state, Math.max(Date.now(), r.at || 0)); // 「現在」不早於雲端上次寫入的時間（shared/merge.js 規則 2）
         if (merged.changed) { merged.state.savedAt = Date.now(); lsSet(u.ls, merged.state); changed = true; }
       } catch (e) { toast('雲端讀取失敗（' + (e.code || e.message) + '），先用本機紀錄'); break; }
     }

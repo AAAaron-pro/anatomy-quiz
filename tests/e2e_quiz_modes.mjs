@@ -76,6 +76,9 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
   await check(`[${label}] 生殖：整份考古題依原卷順序、每題即時對錯、最後一題後出成績`, async () => {
     await click(p, '[data-tmode="paper"]'); await sleep(200);
     assert(await ev(p, () => !!document.querySelector('[data-tpaper="2021"][aria-pressed="true"]')), '沒有 2021 卷');
+    // 手機不出簡答（和刷題同一個規則，紅隊 D-06）：2021 卷少 4 題，開始畫面要說明
+    const nSa = label === 'phone' ? 0 : 4, intro = await ev(p, () => document.querySelector('.tstart').textContent);
+    assert(nSa ? !/left out on a phone/.test(intro) : /4 short-answer or essay questions left out on a phone/.test(intro), '開始畫面：' + intro);
     await click(p, '[data-tstart]'); await sleep(300);
     const refs = [];
     for (let i = 0; i < 40; i++) {
@@ -84,8 +87,8 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
       if (i === 0) { await click(p, '[data-opt="0"]'); await sleep(100); assert((await state(p)).verdict, '考古卷沒有即時對錯'); }
       await click(p, '[data-qnav="1"]'); await sleep(60);
     }
-    assert(refs.length === 21 && refs[0] === '2021 Q1' && refs.indexOf('2021 Matching') > refs.indexOf('2021 Q20') && refs.at(-1).startsWith('2021 SA'), '順序：' + refs.join(','));
-    assert((await state(p)).score.endsWith('/ 21'), '沒有出成績');
+    assert(refs.length === 17 + nSa && refs[0] === '2021 Q1' && refs.indexOf('2021 Matching') > refs.indexOf('2021 Q20') && (nSa ? refs.at(-1).startsWith('2021 SA') : refs.at(-1) === '2021 Matching'), '順序：' + refs.join(','));
+    assert((await state(p)).score.endsWith('/ ' + (17 + nSa)), '沒有出成績');
     await click(p, '[data-tmode="drill"]'); await sleep(200);
     assert(!(await state(p)).start, '回不到刷單題');
   });
@@ -109,6 +112,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
     s = await state(p); assert(/^1 \/ 20/.test(s.count.trim()) && s.clock, '開始後：' + JSON.stringify(s));
     await click(p, '[data-sp-opt]'); await sleep(200);
     s = await state(p); assert(/^2 \/ 20/.test(s.count.trim()) && !s.verdict, '作答後：' + JSON.stringify(s));
+    await click(p, '[data-sp-go]'); await sleep(200); // 再跳過一題：第一題可能剛好答對（選項修好後含正解，紅隊 D-08），回顧至少要列出這題跳過的
     await click(p, '[data-tfinish]'); await sleep(300);
     s = await state(p); assert(s.score.endsWith('/ 20') && s.miss >= 1, '成績頁：' + JSON.stringify(s));
     assert(await ev(p, () => document.querySelectorAll('.tmiss svg .lead, .tmiss svg rect, .tmiss svg *').length > 0), '錯題圖沒有畫出框');

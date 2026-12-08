@@ -46,9 +46,14 @@ h1,h2,h3,.brand{font-family:var(--f-display)}
 .hub-link:hover{background:var(--soft)}
 .notes-link{text-decoration:none;color:var(--ink);font-size:18px}
 .search li .s-tier{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--tc)} /* 搜尋結果也看得到標示等級 */
-.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;margin:0 4px}
+/* 頂列的同步狀態（shared/sync.js）：圓點＋文字，點一下用 toast 說明。實心綠＝已同步、空心綠＝同步中／尚未上傳、紅＝失敗、空心土黃＝紀錄屬於另一個帳號、灰＝未登入 */
+.sync-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;border:0;border-radius:8px;background:none;flex:none;font:inherit;font-size:12.5px;color:var(--muted);white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.sync-btn:hover{background:var(--soft)}
+.sync-dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid transparent;background:var(--line);flex:none}
 .sync-dot[data-s="ok"]{background:var(--ok)}
+.sync-dot[data-s="ok"][data-w="busy"],.sync-dot[data-s="ok"][data-w="pend"]{background:transparent;border-color:var(--ok)}
 .sync-dot[data-s="err"]{background:var(--carmine)}
+.sync-dot[data-s="other"]{background:transparent;border-color:var(--ochre)}
 @media (hover:none) and (pointer:coarse){.kbd-only{display:none}}
 /* 直向平板／手機：看圖題的圖放在選項上面，被問的框不會被擠到畫面外 */
 @media (max-width:900px){.qgrid .qimg{order:-1}}

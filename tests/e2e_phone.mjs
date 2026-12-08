@@ -79,9 +79,14 @@ for (const u of READY) {
     assert(n1 >= 1 && n1 < n0, `搜尋「${first.en.slice(0, 6)}」後 ${n1}（原 ${n0}）`);
     assert(await ev(p, () => document.activeElement.id === 'pkIn'), '打字時搜尋框失去焦點');
     await p.fillInput('#pkIn', ''); await sleep(200);
-    await ev(p, () => document.querySelector('[data-pkf="exam"]').click()); await sleep(300);
-    const n2 = await ev(p, () => [document.querySelectorAll('.pk').length, document.querySelectorAll('.pk .pk-h .flag').length]);
-    assert(n2[0] <= n0 && n2[0] === n2[1], '考古篩選後應全部帶「考」：' + n2);
+    // 沒有考古構造的單元（骨骼）不畫「考古」篩選（紅隊 D-02：永遠是空的篩選不出現）
+    const hasExam = await ev(p, () => window.VR.STUDY_UNITS.some((k) => window.VR_DATA.units[k].exam));
+    assert((await ev(p, () => !!document.querySelector('[data-pkf="exam"]'))) === hasExam, '「考古」篩選鈕應該' + (hasExam ? '有' : '沒有'));
+    if (hasExam) {
+      await ev(p, () => document.querySelector('[data-pkf="exam"]').click()); await sleep(300);
+      const n2 = await ev(p, () => [document.querySelectorAll('.pk').length, document.querySelectorAll('.pk .pk-h .flag').length]);
+      assert(n2[0] >= 1 && n2[0] <= n0 && n2[0] === n2[1], '考古篩選後應全部帶「考」：' + n2);
+    }
     const txt = await ev(p, () => document.body.innerText); assert(!SIMPLIFIED.test(txt), '速查出現簡體字：' + txt.match(SIMPLIFIED));
     await ev(p, () => document.querySelector('[data-pkf="all"]').click());
     await ev(p, () => document.querySelector('.pk .pk-h').click()); await sleep(500);

@@ -76,24 +76,49 @@
       } catch (e) { res(null); }
     });
   }
-  function lsGet(k) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function lsRaw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsGet(k) { try { var s = lsRaw(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 
   var migrateV1 = window.VR_migrateV1;
 
-  // 讀進來的紀錄一律補齊結構，壞檔或舊格式不會讓整個 App 每次都當掉
+  var SESS_MAX = (window.HubMerge && window.HubMerge.SESS_MAX) || 60;
+  var ATT_MAX = 2000; // 作答流水（attempts）只有錯題本「較早的練習」會讀（測驗紀錄上線前那一段）；之後的只留最近這麼多筆，紀錄才不會越答越大
+  function capAttempts(m) { // 上線前的（ts < sessSince）全留，之後的只留最近 ATT_MAX 筆
+    var cut = m.sessSince || Infinity, n = 0, i;
+    for (i = m.attempts.length - 1; i >= 0; i--) if (!(+m.attempts[i].ts < cut) && ++n > ATT_MAX) break;
+    if (i >= 0) m.attempts = m.attempts.filter(function (a, j) { return j > i || +a.ts < cut; });
+  }
+  // 讀進來的紀錄一律補齊結構、丟掉型別不對的值：壞檔、舊格式、別台裝置或雲端合併帶進來的壞值都不會讓整個 App 每次都當掉
+  // （讀檔、匯入、分頁合併都會跑；雲端合併後由 shared/sync.js 呼叫 VR.normalize）
   function normalize(o) {
     var m = blank();
     if (!o || typeof o !== 'object') return m;
     var obj = function (x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; };
+    var key = function (x) { return typeof x === 'string' && x !== '' && !(x in Object.prototype); }; // constructor、toString 這類鍵會查到原型上的函式
     m.units = obj(o.units);
-    Object.keys(m.units).forEach(function (k) { if (!m.units[k] || typeof m.units[k] !== 'object') delete m.units[k]; });
-    m.attempts = Array.isArray(o.attempts) ? o.attempts.filter(function (a) { return a && typeof a === 'object'; }) : [];
-    m.qwrong = obj(o.qwrong);
-    m.sessions = Array.isArray(o.sessions) ? o.sessions.filter(function (x) { return x && typeof x === 'object' && x.id && Array.isArray(x.it); }) : [];
+    Object.keys(m.units).forEach(function (k) {
+      var u = m.units[k];
+      if (!u || typeof u !== 'object' || Array.isArray(u) || !key(k)) delete m.units[k];
+      else if (u.fsrs && typeof u.fsrs !== 'object') delete u.fsrs;
+    });
     m.sessSince = +o.sessSince || 0;
-    m.qz = +o.qz || 0; // 清除刷題紀錄的時間（shared/merge.js clearQuiz）
+    m.attempts = (Array.isArray(o.attempts) ? o.attempts : []).filter(function (a) { return a && typeof a === 'object' && key(a.qid) && +a.ts > 0; }).sort(function (a, b) { return a.ts - b.ts; });
+    capAttempts(m);
+    var qw = obj(o.qwrong); // 值必須是 {n: 數字, ts}
+    Object.keys(qw).forEach(function (id) { var w = qw[id]; if (w && typeof w === 'object' && key(id) && isFinite(+w.n)) m.qwrong[id] = { n: Math.max(0, +w.n), ts: +w.ts || 0 }; });
+    // 每次測驗：錯題項必須是 {q: 題號} 或 {s: '圖|視角|單元'}；數字欄位轉成數字；只留最近 SESS_MAX 次
+    m.sessions = (Array.isArray(o.sessions) ? o.sessions : []).filter(function (x) { return x && typeof x === 'object' && typeof x.id === 'string' && x.id && Array.isArray(x.it) && +x.t0 > 0; });
+    m.sessions.forEach(function (x) {
+      x.it = x.it.filter(function (it) { return it && typeof it === 'object' && (it.s == null ? key(it.q) : typeof it.s === 'string' && it.s.split('|').length === 3 && key(it.s.split('|')[2])); });
+      x.t0 = +x.t0; x.t1 = Math.max(x.t0, +x.t1 || 0); x.n = Math.max(0, +x.n || 0); x.ok = Math.min(x.n, Math.max(0, +x.ok || 0));
+      x.k = x.k === 'spot' ? 'spot' : 'quiz'; if (typeof x.m !== 'string') x.m = 'drill'; if (typeof x.sc !== 'string') x.sc = '';
+    });
+    m.sessions.sort(function (a, b) { return a.t0 - b.t0; });
+    if (m.sessions.length > SESS_MAX) m.sessions = m.sessions.slice(-SESS_MAX);
+    m.qz = +o.qz || 0; // 清除刷題紀錄的時間（shared/merge.js clearNow）
     var pr = obj(o.prefs);
     m.prefs = { newPerDay: [10, 20, 30, 50].indexOf(+pr.newPerDay) >= 0 ? +pr.newPerDay : 20, introduced: obj(pr.introduced), theme: pr.theme, lastAtlas: typeof pr.lastAtlas === 'string' ? pr.lastAtlas : null };
+    if (+pr.npdTs > 0) m.prefs.npdTs = +pr.npdTs; // 每日新單元是哪時候改的（shared/merge.js 兩台裝置取較新的那次）
     m.migrated = o.migrated && typeof o.migrated === 'object' ? o.migrated : null;
     if (o.legacyV1) m.legacyV1 = o.legacyV1;
     m.savedAt = +o.savedAt || 0;
@@ -114,12 +139,23 @@
     });
     return mem;
   }
+  // 別的分頁（或首頁的雲端合併）寫進 localStorage 的紀錄併進這個分頁。shared/merge.js 不管作答流水（attempts 不上雲），這裡自己聯集
+  function mergeDisk(mem, disk) {
+    disk = normalize(disk);
+    var out = window.HubMerge.mergeState(mem, disk).state, seen = {}, qz = +out.qz || 0;
+    out.attempts = mem.attempts.concat(disk.attempts).filter(function (a) { var id = a.qid + '|' + a.ts; if (seen[id] || +a.ts < qz) return false; return (seen[id] = 1); });
+    out.sessSince = Math.min(mem.sessSince || Infinity, disk.sessSince || Infinity); if (!isFinite(out.sessSince)) out.sessSince = 0;
+    return moveAliases(normalize(out));
+  }
+  var LS_ATLAS = LS_V2 + '_atlas', LS_REPLACED = LS_V2 + '_replaced';
   var Store = {
     mem: blank(),
     ready: false,
+    raw: null, // 這個分頁上次讀到或寫出的 localStorage 內容；和現在的不一樣＝別的分頁存過
     init: function () {
       var self = this;
       var ls = lsGet(LS_V2);
+      self.raw = lsRaw(LS_V2);
       return idb('readonly', 'state_v2').then(function (db) {
         var a = ls && ls.v === 2 ? ls : null, b = db && db.v === 2 ? db : null;
         var cur = a && b ? ((+b.savedAt || 0) > (+a.savedAt || 0) ? b : a) : (a || b); // 取較新的一份
@@ -127,6 +163,8 @@
         if (cur) {
           self.mem = normalize(cur);
           moveAliases(self.mem);
+          // 計時測驗／考古卷的進度只在記憶體裡，重新整理（或分頁被回收）後接不回去：紀錄裡沒交卷的那一筆標成中途離開
+          self.mem.sessions.forEach(function (s) { if (s.m !== 'drill' && !s.done && !s.quit) s.quit = 1; });
           return 'v2';
         }
         var oldLs = lsGet(LS_V1);
@@ -141,17 +179,30 @@
         });
       });
     },
+    // 同一單元開兩個分頁各自作答：把別的分頁存的紀錄併進記憶體（存檔前、收到 storage 事件時），後存的才不會整份蓋掉先存的。回傳有沒有併
+    // shortcut: 靠 localStorage 發現別的分頁；localStorage 寫不進去（滿了或被停用）時退回「後存蓋先存」
+    pull: function (raw) {
+      if (!raw || raw === this.raw || !window.HubMerge) return false;
+      try { this.mem = mergeDisk(this.mem, JSON.parse(raw)); this.raw = raw; return true; } catch (e) { return false; }
+    },
     save: function () {
       if (!this.ready) return; // 初始化讀取完成前不寫入，避免空白狀態蓋掉真正的紀錄
+      if (this.replace) { this.replace = false; try { localStorage.setItem(LS_REPLACED, String(Date.now())); } catch (e) {} } // 匯入取代：不併回舊紀錄，並通知同單元的其他分頁重新載入
+      else this.pull(lsRaw(LS_V2));
       this.mem.savedAt = Date.now();
-      try { localStorage.setItem(LS_V2, JSON.stringify(this.mem)); } catch (e) {}
-      idb('readwrite', 'state_v2', JSON.parse(JSON.stringify(this.mem)));
+      var s = JSON.stringify(this.mem);
+      try { localStorage.setItem(LS_V2, s); this.raw = s; } catch (e) {}
+      idb('readwrite', 'state_v2', JSON.parse(s));
     },
     u: function (k) { return (this.mem.units[k] = this.mem.units[k] || { wrong: 0, streak: 0, weak: false }); }
   };
-  var SESSION = Date.now();
+  addEventListener('storage', function (e) {
+    if (e.key === LS_REPLACED && e.newValue) { location.reload(); return; } // 別的分頁匯入並取代了整份紀錄：這個分頁記憶體裡的舊紀錄不能再併回去
+    if (e.key === LS_V2 && Store.ready && Store.pull(e.newValue)) navBadges(); // 不重畫（可能正在作答或打字），只更新徽章
+  });
   function markWrong(k, why) { var s = Store.u(k); s.wTs = Date.now(); s.wrong = (s.wrong || 0) + 1; s.streak = 0; s.weak = true; s.src = why || s.src; }
-  function markRight(k) { var s = Store.u(k); if (!s.weak || s.lastOkSession === SESSION) return; s.wTs = Date.now(); s.lastOkSession = SESSION; s.streak = (s.streak || 0) + 1; if (s.streak >= 2) s.weak = false; }
+  // 弱點要答對兩次、兩次相隔 30 分鐘以上才移除（lastOkSession＝上次計入的答對時間；舊紀錄存的是頁面載入時間，同樣是時間戳）
+  function markRight(k) { var s = Store.u(k), now = Date.now(); if (!s.weak || now - (+s.lastOkSession || 0) < SESS_GAP) return; s.wTs = now; s.lastOkSession = now; s.streak = (s.streak || 0) + 1; if (s.streak >= 2) s.weak = false; }
   // 學習進度：在圖譜或單元頁點開過、或在複習翻過面，就算看過（記第一次的時間；已有複習排程的也算）
   function markSeen(k) {
     if (!k || !U[k] || !U[k].content || U[k].generic || U[k].tier === 'ref') return;
@@ -329,7 +380,8 @@
       var f = FIGS[R.fig];
       R.view = f.views.some(function (v) { return v.id === p[2]; }) ? p[2] : (R.view && f.views.some(function (v) { return v.id === R.view; }) ? R.view : f.views[0].id);
       R.unit = ukey(p[3]);
-      if (Store.mem.prefs.lastAtlas !== R.fig + '/' + R.view) { Store.mem.prefs.lastAtlas = R.fig + '/' + R.view; Store.save(); }
+      var la = R.fig + '/' + R.view; // 上次看的圖只記在這台裝置（不上雲）：另存一個小鍵，換圖不必重寫整份紀錄、也不觸發雲端同步
+      if (Store.mem.prefs.lastAtlas !== la) { Store.mem.prefs.lastAtlas = la; try { localStorage.setItem(LS_ATLAS, la); } catch (e) {} }
     } else if (page === 'unit') {
       var uk = ukey(p[1]); R.part = partTo(uk) ? uk : null; // 小部位的網址開主單元，捲到「部位細節」那一列
       R.unit = (R.part ? partTo(uk) : uk) || R.unit || pickDefaultUnit();
@@ -665,7 +717,7 @@
     var order = { key: 0, note: 1, base: 2, ref: 3 };
     ks.sort(function (a, b) { return order[U[a].tier] - order[U[b].tier] || enName(U[a]).localeCompare(enName(U[b]), 'en'); });
     var chips = '<div class="filter">' + [['all', '全部']].concat(GROUPS).map(function (x) { return '<button class="chip" data-usex="' + x[0] + '" aria-pressed="' + (unitFilter.sex === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="filter">' +
-      [['study', '有內容'], ['key', '醒目'], ['exam', '考古']].map(function (x) { return '<button class="chip" data-utier="' + x[0] + '" aria-pressed="' + (unitFilter.tier === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      [['study', '有內容'], ['key', KEY_SHORT]].concat(HAS_EXAM ? [['exam', '考古']] : []).map(function (x) { return '<button class="chip" data-utier="' + x[0] + '" aria-pressed="' + (unitFilter.tier === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
     return chips + '<h3>' + ks.length + ' 個單元</h3>' + ks.map(function (k) {
       return '<a class="row" href="#unit/' + k + '" aria-current="' + (k === R.unit) + '"><span class="sw ' + tierCls(k) + '"></span><span class="nm">' + nmHtml(k) + '</span>' + (U[k].exam ? '<span class="flag">考</span>' : '') + (Store.mem.units[k] && Store.mem.units[k].weak ? '<span class="flag" style="color:var(--ochre)">弱</span>' : '') + '</a>';
     }).join('');
@@ -707,7 +759,9 @@
   }
 
   // ---------- 標示等級多選（使用者 2026-12-03：拿掉「全部等級」，三個預設都選，可多選；最後一個不能取消） ----------
-  var TIERS3 = ['key', 'note', 'base'];
+  var TIERS3 = ['key', 'note', 'base'].filter(function (t) { return STUDY_UNITS.some(function (k) { return U[k].tier === t; }); }); // 只列這個單元真的有的等級（骨骼沒有「重要單字」）
+  var HAS_EXAM = STUDY_UNITS.some(function (k) { return U[k].exam; }); // 沒有考古構造的單元（骨骼）不畫「考古」篩選
+  var KEY_SHORT = META.tierText ? TIER.key.label : '醒目'; // 篩選鈕上的短名：等級文字被覆寫的單元（骨骼＝講義重點）用它自己的叫法
   function tierSet() { return { key: 1, note: 1, base: 1 }; }
   function tierAllOn(set) { return TIERS3.every(function (t) { return set[t]; }); }
   function tierPass(set, t) { return tierAllOn(set) || !!set[t]; } // 三個都選＝不篩（背景構造、沒有單元的題目也照常列出）
@@ -899,9 +953,49 @@
 
   // ---------- quiz ----------
   var Q = { filter: 'all', list: [], i: 0, answered: {} };
-  // 題目順序每次隨機（選項不洗：詳解會引用 A–D）
-  var QID = {}; QUIZ.forEach(function (q) { QID[q.id] = 1; });
-  function openWrong() { return Object.keys(Store.mem.qwrong).filter(function (id) { return Store.mem.qwrong[id].n > 0 && QID[id]; }); }
+  // 題目順序每次隨機
+  var QID = Object.create(null); QUIZ.forEach(function (q) { QID[q.id] = 1; }); // 不帶原型：紀錄裡叫 constructor 的題號不會查到東西
+  function qwN(id) { var w = Store.mem.qwrong[id]; return w && w.n > 0 ? w.n : 0; } // 這題還沒改正的錯誤次數（紀錄裡的壞值當 0）
+  function openWrong() { return Object.keys(Store.mem.qwrong).filter(function (id) { return qwN(id) && QID[id]; }); }
+  // 選項顯示順序：題庫裡自編題的正解多半排第一個（生殖 67%、禽類 66%），顯示時洗牌。data-opt、作答與錯題紀錄仍用題庫原本的序號，代號 A–E 照顯示位置給。
+  // 詳解裡寫死的選項代號（Answer: (B)、Option A is wrong、選項 C、D 錯…；生殖 120 題、禽類 2 題）跟著改寫成新位置（optText）。
+  // 不洗的題（optFixed）：是非題、整份考古題（照原卷）、題幹或選項引用了選項代號（OPT_LET）、任何地方引用了選項位置（OPT_POS）、
+  // 詳解裡有認不出是不是選項代號的獨立字母（圖上的 A–E 切面、「A places …」這類不規則寫法）
+  var OPT_LET = /\b([Oo]ptions?|[Cc]hoices?|[Aa]nswers?|[Dd]istractors?)\s*:?\s*\(?[A-E]\b|\([A-E]\)|（[A-E]）|\b[A-E]\s+(is|are|was|were)\s+(the\s+)?(correct|wrong|incorrect|right|true|false|not)\b|\b[A-E](\s*,\s*[A-E])*\s*,?\s*(and|or|&)\s+[A-E]\b(?![-'’])|選項\s*[A-E]|[A-E]\s*選項/;
+  var OPT_POS = /\b([Aa]ll|[Nn]one|[Bb]oth|[Nn]either|[Ee]ither|[Aa]ny|[Tt]wo|[Ee]ach) of the (above|following|options|choices|answers)\b|\b([Aa]bove|[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Ll]ast) (options?|distractors?)\b|以上皆|以上都|以上何|上述|(^|\n)([Tt]he )?([Rr]everse|[Oo]pposite)\.?(\n|$)/; // 最後一種：整個選項就是「The reverse」（指前一個選項）
+  var LETTERS = 'ABCDEFGH', ORD = new WeakMap(); // 以 Q.answered 這個物件為鍵：每一輪（Q.answered 換新）重洗一次，同一輪內重畫順序不變
+  // 詳解裡算「選項代號」的寫法（只認這幾種；一串代號＝A、B and C 這樣的列舉）：
+  //   句首的 (A)／Answer: B、正解 B、答案：(B)／Option A、選項 A、B／句首的「A is wrong」「B and D are wrong」「C 正確」「A、D 錯」
+  var EX_REF = (function () {
+    var L = '[A-E]', sep = '(?:\\s*[,、]\\s*|\\s*,?\\s+(?:and|or)\\s+|\\s*[和與及或]\\s*)', list = L + '(?:' + sep + L + ')*', end = "(?![A-Za-z0-9'’-])";
+    return new RegExp('(?:^|[.;:。；：，、]\\s*)\\(' + L + '\\)(?:' + sep + '\\(' + L + '\\))*' +
+      '|(?:[Aa]nswers?(?:\\s+(?:is|are))?|正確答案|正解|答案)\\s*[:：為是選]?\\s*\\(?' + list + '\\)?' + end +
+      '|(?:[Oo]ptions?|選項)\\s*' + list + end +
+      '|(?:^|[.;:。；：，)）]\\s*)' + list + '(?=\\s*(?:錯|正確|不正確|皆|均|都)|\\s+(?:is|are|was|were)\\s+(?:therefore\\s+|thus\\s+|also\\s+|all\\s+|both\\s+)?(?:wrong|correct|incorrect|right|not)\\b)', 'g');
+  })();
+  var EX_OK = /[Tt]ype [A-E]\b|[A-E]\s*型|[Vv]itamin [A-E]\b|維生素\s*[A-E]|\bB(?= (?:cells?|lymphocytes?)\b|\s*(?:細胞|淋巴))/g; // 不是選項代號的字母：type B、A 型、vitamin D、B cells
+  var EX_LONE = /(^|[^A-Za-z0-9'’&°-])[A-E](?![A-Za-z0-9'’-])/, EX_ART = /(^|[^A-Za-z0-9'’&°-])A(?= [a-z])/g; // 獨立的大寫 A–E；句子裡的冠詞 A
+  // 把詳解裡的選項代號換成顯示位置的代號（ord[顯示位置]＝題庫序號）。回傳 null＝樣式不規則：還有認不出來的獨立字母，或代號超出這題的選項數
+  function optText(text, ord) {
+    text = String(text || ''); var refs = 0, bad = false;
+    var out = text.replace(EX_REF, function (m) {
+      refs++;
+      return m.replace(/(^|[^A-Za-z])([A-E])(?![A-Za-z])/g, function (_, pre, c) { var pos = ord.indexOf(LETTERS.indexOf(c)); if (pos < 0) bad = true; return pre + '\u0001' + LETTERS[pos]; });
+    });
+    var rest = out.replace(/\u0001./g, '~').replace(EX_OK, '~');
+    if (!refs) rest = rest.replace(EX_ART, '$1~'); // 詳解完全沒提選項代號時，「A hen can…」的 A 是冠詞；有提的話分不出來，當不規則
+    return bad || EX_LONE.test(rest) ? null : out.replace(/\u0001/g, '');
+  }
+  function optFixed(q) {
+    var id = q.opts.map(function (_, i) { return i; });
+    return q.opts.length < 3 || OPT_LET.test([q.q].concat(q.opts).join('\n')) || OPT_POS.test([q.q, q.explain, q.explainZh].concat(q.opts).join('\n')) || optText(q.explain, id) == null || optText(q.explainZh, id) == null;
+  }
+  function qord(q) {
+    var m = ORD.get(Q.answered); if (!m) ORD.set(Q.answered, m = Object.create(null));
+    var paper = T.mode === 'paper', k = (paper ? 'p ' : '') + q.id; // 考古卷照原卷順序，和刷題的洗牌分開記
+    if (!m[k]) { var id = q.opts.map(function (_, i) { return i; }); m[k] = paper || optFixed(q) ? id : shuffle(id); }
+    return m[k];
+  }
   var HAS_PAST = QUIZ.some(function (q) { return (q.badges || []).indexOf('past_exam') >= 0; }); // 沒有考古題就不顯示這個篩選
   var HAS_EXT = QUIZ.some(function (q) { return q.ext; });
   // 加權洗牌（q.w：考古卷原題 3、考古重點 2）：權重越高越常排在前面，一輪內每題仍只出一次
@@ -917,7 +1011,7 @@
       if (GROUPS.some(function (g) { return g[0] === f; })) return q.sex === f;
       if (f === 'past') return (q.badges || []).indexOf('past_exam') >= 0;
       if (f.indexOf('xs:') === 0) return (q.pts || []).indexOf(f.slice(3)) >= 0; // 只刷對到某一條考古重點的題目
-      if (f === 'weak') return (q.units || []).some(function (k) { return Store.mem.units[k] && Store.mem.units[k].weak; }) || (Store.mem.qwrong[q.id] && Store.mem.qwrong[q.id].n > 0);
+      if (f === 'weak') return (q.units || []).some(function (k) { return Store.mem.units[k] && Store.mem.units[k].weak; }) || qwN(q.id) > 0;
       return true;
     });
   }
@@ -946,9 +1040,9 @@
   function quizInput(q, a) {
     if (q.type === 'mc') {
       var acc = (q.accept && q.accept.length ? q.accept : [q.ans]);
-      return '<div class="opts">' + q.opts.map(function (o, i) {
-        var cls = a ? (acc.indexOf(i) >= 0 ? ' right' : (a.pick === i ? ' wrong' : '')) : '';
-        return '<button class="opt' + cls + '" data-opt="' + i + '"' + (a ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span>' + (a && acc.indexOf(i) >= 0 ? '<span style="margin-left:auto">✓</span>' : (a && a.pick === i ? '<span style="margin-left:auto">✗</span>' : '')) + '</button>';
+      return '<div class="opts">' + qord(q).map(function (i, pos) { // i＝題庫原本的序號（紀錄用），pos＝顯示位置（代號用）
+        var o = q.opts[i], cls = a ? (acc.indexOf(i) >= 0 ? ' right' : (a.pick === i ? ' wrong' : '')) : '';
+        return '<button class="opt' + cls + '" data-opt="' + i + '"' + (a ? ' disabled' : '') + '><span class="k">' + LETTERS[pos] + '</span><span>' + esc(o) + '</span>' + (a && acc.indexOf(i) >= 0 ? '<span style="margin-left:auto">✓</span>' : (a && a.pick === i ? '<span style="margin-left:auto">✗</span>' : '')) + '</button>';
       }).join('') + '</div>';
     }
     if (q.type === 'cloze') return '<div style="display:flex;gap:8px"><input class="field" id="clozeIn" autocomplete="off" placeholder="Type the answer (English)" ' + (a ? 'readonly value="' + esc(a.text) + '"' : '') + '><button class="btn" data-cloze="1"' + (a ? ' disabled' : '') + '>Submit</button></div>';
@@ -964,7 +1058,7 @@
   function quizFeedback(q, a, noNote) {
     var ok = a.ok;
     var out = '';
-    if (q.type === 'mc') out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + (q.accept && q.accept.length > 1 ? q.accept.map(function (i) { return 'ABCD'[i]; }).join(', ') : 'ABCD'[q.ans]) + '</div>';
+    if (q.type === 'mc') { var ord = qord(q); out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + (q.accept && q.accept.length > 1 ? q.accept : [q.ans]).map(function (i) { return LETTERS[ord.indexOf(i)]; }).sort().join(', ') + '</div>'; }
     if (q.type === 'cloze') out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + esc(q.clozeAns) + '</div>';
     if (q.type === 'matching') out += '<div class="verdict ' + (ok ? 'ok">All correct' : 'no">Some incorrect') + '</div>';
     if (q.type === 'sa' || q.type === 'essay') {
@@ -980,7 +1074,8 @@
       else out += '<div class="verdict ' + (ok ? 'ok">Self-check: got it' : 'no">Self-check: missed key points') + '</div>';
       if (q.rubric) out += '<div class="explain"><p><b>Rubric</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
     }
-    out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).concat(q.rel || []).length ? '<div class="chiprow">' + (q.units || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; }).concat((q.rel || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel opt" href="#unit/' + k + '" title="其他選項的構造"><em>選項</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; })).join('') + '</div>' : '') + '</div>';
+    var ex = function (t) { return q.type === 'mc' ? optText(t, qord(q)) || t || '' : t || ''; }; // 選擇題：詳解裡的選項代號跟著顯示順序改寫
+    out += '<div class="explain"><p>' + (q.explainZh ? enZh(ex(q.explain), ex(q.explainZh)) : esc(ex(q.explain))) + '</p>' + ((q.units || []).concat(q.rel || []).length ? '<div class="chiprow">' + (q.units || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; }).concat((q.rel || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel opt" href="#unit/' + k + '" title="其他選項的構造"><em>選項</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; })).join('') + '</div>' : '') + '</div>';
     return out + xsBox(q) + (!noNote && window.HubNotes && META.module ? '<div class="qnote-row"><button type="button" class="btn ghost" data-qnote="1" title="寫下這題的筆記，選要加到哪些單元的筆記卡">這題寫筆記・加到單元</button></div>' : '');
   }
   // ---------- 考古重點整理（使用者 2026-12-02：每一題都要能指向考古重點整理；資料由 scripts/exam_style.py 寫入 META.examSummary 與 q.pts） ----------
@@ -1008,8 +1103,8 @@
   // 一筆＝{id, k:'quiz'|'spot', m:'drill'|'t10'|'t30'|'paper', sc:範圍文字, t0, t1, n:作答數, ok:答對數, tot?:測驗題數, done?, quit?,
   //        it:[錯題 {q:題號, a?:你的答案} 或 {s:'圖|視角|單元', p?|a?}；交卷時沒作答的加 sk:1]}，跟著學習紀錄同步（shared/cloud.js slim、shared/merge.js）
   // 刷單題：同一範圍連續作答算一次，停超過 30 分鐘、換範圍或換模式就開新的一次；計時測驗與考古卷：按開始到交卷算一次
-  var SESS_MAX = (window.HubMerge && window.HubMerge.SESS_MAX) || 60, SESS_ITEMS = 100, SESS_GAP = 30 * 60000, SS = { drill: null };
-  var QBY = {}; QUIZ.forEach(function (q) { QBY[q.id] = q; });
+  var SESS_ITEMS = 100, SESS_GAP = 30 * 60000, SS = { drill: null };
+  var QBY = Object.create(null); QUIZ.forEach(function (q) { QBY[q.id] = q; });
   function sessFind(id) { var ss = Store.mem.sessions || []; for (var i = 0; i < ss.length; i++) if (ss[i].id === id) return ss[i]; return null; }
   function sessNew(o) {
     var now = Date.now(); if (!Store.mem.sessSince) Store.mem.sessSince = now;
@@ -1053,12 +1148,13 @@
     if (done) {
       c.done = 1;
       if (T.page === 'spot') SP.list.slice(0, SP.i).forEach(function (it) { if (!T.log.some(function (x) { return x.it === it; })) push({ s: it.fig + '|' + it.view + '|' + it.u, sk: 1 }); });
-      else Q.list.forEach(function (q) { if (!Q.answered[q.id]) push({ q: q.id, sk: 1 }); });
+      else Q.list.forEach(function (q) { if (!graded(q)) push({ q: q.id, sk: 1 }); });
     } else c.quit = 1;
     if (!c.n) Store.mem.sessions = Store.mem.sessions.filter(function (x) { return x !== c; });
     else c.t1 = Date.now();
     Store.save();
   }
+  function graded(q) { var a = Q.answered[q.id]; return !!a && a.ok != null; } // 問答題按了 Check 還沒自評的不算作答（沒記分、沒進錯題）
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9一-鿿]+/g, ' ').trim(); }
   function recordQuiz(q, ok, a) {
     sessLog('quiz', ok ? null : { q: q.id, a: ansBrief(a) }, ok); // 先記（第一次會設 sessSince），這筆 attempts 才不會被當成上線前的舊紀錄
@@ -1068,20 +1164,27 @@
     (q.units || []).forEach(function (k) { fsrsQuiz(k, ok); });
     Store.save(); navBadges();
   }
+  // 問答題自評的預勾：只是幫忙，不是送分。一個重點要預勾，答案得寫到它多數的關鍵字（4 個字母以上、整字比對），題幹本來就有的字不算
+  function saHits(q, text) {
+    var words = function (t) { var o = {}; norm(t).split(' ').forEach(function (w) { o[' ' + w] = 1; }); return o; }, ans = words(text), stem = words(q.q);
+    return (q.keyConcepts || []).map(function (k) {
+      var ws = norm(k).split(' ').filter(function (w) { return w.length > 3 && !stem[' ' + w]; });
+      return ws.length > 0 && ws.filter(function (w) { return ans[' ' + w]; }).length * 2 > ws.length;
+    });
+  }
   function answerQuiz(kind, val) {
     var q = Q.list[Q.i]; if (!q || Q.answered[q.id] || T.done) return;
     var a;
-    if (kind === 'mc') { var acc = q.accept && q.accept.length ? q.accept : [q.ans]; a = { pick: val, ok: acc.indexOf(val) >= 0 }; }
+    if (kind === 'mc') { if (q.type !== 'mc' || !(val >= 0 && val < q.opts.length && val % 1 === 0)) return; var acc = q.accept && q.accept.length ? q.accept : [q.ans]; a = { pick: val, ok: acc.indexOf(val) >= 0 }; }
     else if (kind === 'cloze') { var t = $('#clozeIn').value; if (!t.trim()) return; a = { text: t, ok: (q.clozeAccept || [q.clozeAns]).some(function (x) { return norm(x) === norm(t); }) }; }
     else if (kind === 'match') { var picks = $$('[data-pair]').map(function (s) { return s.value; }); a = { picks: picks, ok: q.pairs.every(function (p, i) { return picks[i] === p.ans; }) }; }
     else if (kind === 'sa') {
-      var tx = $('#saIn').value, n = norm(tx);
-      var hits = (q.keyConcepts || []).map(function (k) { return norm(k).split(' ').filter(function (w) { return w.length > 3; }).some(function (w) { return n.indexOf(w) >= 0; }); });
+      var tx = $('#saIn').value, hits = saHits(q, tx);
       a = { text: tx, hits: hits, ok: null };
     }
     Q.answered[q.id] = a;
     if (a.ok != null) recordQuiz(q, a.ok, a);
-    if (timed()) { qStep(1); return; } // 計時測驗：作答後直接下一題，交卷才看對錯
+    if (timed()) { T.lock = Date.now(); qStep(1); return; } // 計時測驗：作答後直接下一題，交卷才看對錯
     renderQuiz();
   }
   function kpToggle(i) { var q = Q.list[Q.i], a = q && Q.answered[q.id]; if (!a || a.ok != null || !a.marks || a.marks[i] == null) return; a.marks[i] = !a.marks[i]; renderQuiz(); var b = $('[data-kp="' + i + '"]'); if (b) b.focus(); }
@@ -1106,8 +1209,16 @@
   var PAPERS = {}; // examRef 開頭的年份＝一份考古卷
   QUIZ.forEach(function (q) { var y = (/^(\d{4})\b/.exec(q.examRef || '') || [])[1]; if (y) (PAPERS[y] = PAPERS[y] || []).push(q); });
   var PAPER_IDS = Object.keys(PAPERS).sort(); T.paper = PAPER_IDS[PAPER_IDS.length - 1] || '';
-  function paperKey(q) { var r = q.examRef.replace(/^\d{4}\s*/, ''); return (/^Q/i.test(r) ? 0 : /^SA/i.test(r) ? 2 : 1) * 1000 + +((r.match(/\d+/) || [0])[0]); } // 原卷順序：選擇 Q 號 → 配對 → 簡答 SA 號
+  // 考古卷依題號分三段、段內照號碼：選擇（Q／MC／Quiz）→ 填充、配對（Fill、Matching）→ 簡答申論（SA／Essay）
+  function paperKey(q) { var r = q.examRef.replace(/^\d{4}\s*/, ''); return (/^(Q|MC)/i.test(r) ? 0 : /^(SA|Essay)/i.test(r) ? 2 : 1) * 1000 + +((r.match(/\d+/) || [0])[0]); }
+  function isLong(q) { return q.type === 'sa' || q.type === 'essay'; }
+  function paperQs(y) { return (PAPERS[y] || []).filter(function (q) { return !(PHONE.matches && isLong(q)); }).sort(function (a, b) { return paperKey(a) - paperKey(b); }); } // 手機不出長文作答（和刷題同一個規則）
   function testRunning() { return T.on && !T.done; }
+  // 計時測驗作答後馬上換下一題，選項鈕出現在同一個位置：0.4 秒內手指／滑鼠的下一下（手抖、雙擊）是上一題的殘留，不算作答
+  function tapGuard(e) { return e.isTrusted && timed() && Date.now() - (T.lock || 0) < 400; }
+  // 計時用的時鐘：照牆上時鐘走（裝置睡著、分頁被凍住的時間也算，時間到照樣交卷），但系統時間往回調時不跟著倒退（否則 10 分鐘測驗會變 70 分鐘）
+  var TN = { wall: 0, t: 0 };
+  function tnow() { var w = Date.now(), d = w - TN.wall; TN.wall = w; if (d > 0) TN.t += d; return TN.t; }
   function timed() { return testRunning() && !!TMIN[T.mode]; }
   function fmtLeft(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   // 測驗結果寫回單元 FSRS：答錯＝重來；答對只在到期或還沒學過時記「良好」（未到期答對不動排程）；同樣結果 10 分鐘內不重複記
@@ -1121,19 +1232,20 @@
   function startTest(page) {
     var n = TMIN[T.mode];
     if (page === 'spot') { SP.scope = 'rand'; spotBuild(); SP.built = true; SP.list = SP.list.slice(0, n * 2); } // 指認約 30 秒一題
-    else Q.list = T.mode === 'paper' ? PAPERS[T.paper].slice().sort(function (a, b) { return paperKey(a) - paperKey(b); })
-      : wshuffle(quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; })).slice(0, n * 1.5); // 約 40 秒一題；簡答申論要自評，不放進計時測驗
-    Q.i = 0; Q.answered = {}; T.log = []; T.on = true; T.done = false; T.page = page; T.start = Date.now(); T.end = n ? T.start + n * 60000 : 0;
+    else Q.list = T.mode === 'paper' ? paperQs(T.paper)
+      : wshuffle(quizPool().filter(function (q) { return !isLong(q); })).slice(0, n * 1.5); // 約 40 秒一題；簡答申論要自評，不放進計時測驗
+    if (!(page === 'spot' ? SP.list : Q.list).length) return; // 這個範圍沒有題目：不開始（開始畫面也不給 Start）
+    Q.i = 0; Q.answered = {}; T.log = []; T.on = true; T.done = false; T.page = page; T.start = tnow(); T.end = n ? T.start + n * 60000 : 0;
     T.sid = sessNew({ k: page === 'spot' ? 'spot' : 'quiz', m: T.mode, sc: T.mode === 'paper' ? T.paper : (page === 'spot' ? spotScopeLabel() : quizScopeLabel()), tot: page === 'spot' ? SP.list.length : Q.list.length }).id;
     clearInterval(T.tick); if (n) T.tick = setInterval(tickTest, 1000);
   }
   function tickTest() {
     if (!timed()) { clearInterval(T.tick); return; }
-    var left = T.end - Date.now(), el = $('#tleft');
+    var left = T.end - tnow(), el = $('#tleft');
     if (el) { el.textContent = fmtLeft(left); el.classList.toggle('low', left < 60000); }
     if (left <= 0) finishTest();
   }
-  function finishTest() { clearInterval(T.tick); T.done = true; T.used = Math.min(Date.now(), T.end || Infinity) - T.start; sessClose(true); if (R.page === T.page) render(); }
+  function finishTest() { clearInterval(T.tick); T.done = true; T.used = Math.min(tnow(), T.end || Infinity) - T.start; sessClose(true); if (R.page === T.page) render(); }
   function modeBar(page) {
     var ms = [['drill', '刷單題'], ['t10', '10 分鐘測驗'], ['t30', '30 分鐘測驗']].concat(page === 'quiz' && PAPER_IDS.length ? [['paper', '整份考古題']] : []);
     var short = { drill: '刷題', t10: '10 分鐘', t30: '30 分鐘', paper: '考古卷' }; // 手機一排放四格，用短名
@@ -1145,7 +1257,7 @@
   }
   function testClock() {
     if (!testRunning()) return '';
-    return (T.end ? '<span class="mono tclock" id="tleft" role="timer" aria-label="Time left">' + fmtLeft(T.end - Date.now()) + '</span>' : '') + '<button class="btn ghost" data-tfinish="1">' + (T.end ? 'Submit' : 'Finish') + '</button>';
+    return (T.end ? '<span class="mono tclock" id="tleft" role="timer" aria-label="Time left">' + fmtLeft(T.end - tnow()) + '</span>' : '') + '<button class="btn ghost" data-tfinish="1">' + (T.end ? 'Submit' : 'Finish') + '</button>';
   }
   function testDraw() { T.draw.forEach(function (d) { var s = $('#' + d[0]); if (s) drawMarks(s, d[1], d[2], { noQ: true, noSpot: true, id: d[0] }); }); T.draw = []; }
   // 回傳測驗模式要畫的內容（開始畫面／成績）；null＝照一般作答畫面
@@ -1153,11 +1265,14 @@
     if (T.mode === 'drill' || (testRunning() && T.page === page)) return null;
     if (testRunning()) return '<div class="empty"><div><strong>A test is running in the other tab</strong><p><a class="btn" href="#' + T.page + '">Back to the test</a> <button class="btn ghost" data-tquit="1">Quit the test</button></p></div></div>';
     if (T.done && T.page === page) return testSummary(page);
-    var n = TMIN[T.mode], intro;
-    if (T.mode === 'paper') intro = '<div class="filter" style="padding:0;justify-content:center">' + PAPER_IDS.map(function (y) { return '<button class="chip" data-tpaper="' + y + '" aria-pressed="' + (T.paper === y) + '">' + y + ' · ' + PAPERS[y].length + ' questions</button>'; }).join('') + '</div><p>The whole paper in its original order (multiple choice → matching → short answer). Each answer is marked right away; your score comes at the end.</p>';
-    else if (page === 'spot') intro = '<p>' + Math.min(n * 2, spotCount()) + ' labels · ' + n + ' minutes. Answer type and range follow the menus above. Answers are marked when you submit; then you see your score and every label you missed.</p>';
-    else intro = '<p>' + Math.min(n * 1.5, quizPool().filter(function (q) { return q.type !== 'sa' && q.type !== 'essay'; }).length) + ' questions · ' + n + ' minutes (multiple choice and fill-in, range follows the menu above). Answers are marked when you submit; then you see your score and every question you missed.</p>';
-    return '<div class="empty"><div class="tstart"><strong>' + (n ? n + '-minute test' : 'Past paper ' + esc(T.paper)) + '</strong>' + intro + '<p><button class="btn" data-tstart="1">Start</button></p></div></div>';
+    var n = TMIN[T.mode], intro, cnt, num = function (c, w) { return c + ' ' + w + (c === 1 ? '' : 's'); };
+    if (T.mode === 'paper') {
+      cnt = paperQs(T.paper).length; var cut = (PAPERS[T.paper] || []).length - cnt;
+      intro = '<div class="filter" style="padding:0;justify-content:center">' + PAPER_IDS.map(function (y) { return '<button class="chip" data-tpaper="' + y + '" aria-pressed="' + (T.paper === y) + '">' + y + ' · ' + num(paperQs(y).length, 'question') + '</button>'; }).join('') + '</div><p>All questions from this paper, grouped by section and in question-number order (multiple choice → fill-in and matching → short answer and essay). Each answer is marked right away; your score comes at the end.</p>' +
+        (cut ? '<p class="muted">' + num(cut, 'short-answer or essay question') + ' left out on a phone. Open this paper on a tablet or computer to do ' + (cut === 1 ? 'it' : 'them') + '.</p>' : '');
+    } else if (page === 'spot') { cnt = Math.min(n * 2, spotGrp(spotAll()).length); intro = '<p>' + num(cnt, 'label') + ' · ' + n + ' minutes. Answer type and range follow the menus above. Answers are marked when you submit; then you see your score and every label you missed.</p>'; }
+    else { cnt = Math.min(n * 1.5, quizPool().filter(function (q) { return !isLong(q); }).length); intro = '<p>' + num(cnt, 'question') + ' · ' + n + ' minutes (multiple choice and fill-in, range follows the menu above). Answers are marked when you submit; then you see your score and every question you missed.</p>'; }
+    return '<div class="empty"><div class="tstart"><strong>' + (n ? n + '-minute test' : 'Past paper ' + esc(T.paper)) + '</strong>' + intro + '<p>' + (cnt ? '<button class="btn" data-tstart="1">Start</button>' : '<span class="muted">' + (T.mode === 'paper' ? 'Nothing in this paper can be done on a phone.' : 'Nothing to test in this range. Pick another range above.') + '</span>') + '</p></div></div>';
   }
   function testSummary(page) {
     var ok = 0, n, rows = [], skipped = 0; T.draw = [];
@@ -1173,11 +1288,11 @@
     } else {
       n = Q.list.length;
       Q.list.forEach(function (q, i) {
-        var a = Q.answered[q.id]; if (a && a.ok) { ok++; return; }
-        if (!a) skipped++;
+        var a = Q.answered[q.id], gr = graded(q); if (a && a.ok) { ok++; return; }
+        if (!gr) skipped++;
         var b = a ? Object.assign({}, a, { ok: false }) : { ok: false, text: '', picks: [], pick: -1, hits: [] };
         var v = q.target && VIEW[q.fig + '|' + q.view], id = 'tq' + i; if (v) T.draw.push([id, v, q.target]);
-        rows.push('<details class="tmiss"><summary><span class="tag past">' + (a ? 'Wrong' : 'Skipped') + '</span>' + (q.examRef ? esc(q.examRef) + '　' : '') + esc(q.q) + '</summary><div class="tmiss-b">' + quizInput(q, b) + quizFeedback(q, b) + (v ? qimgHtml(v, v.marks.filter(function (m) { return m.u === q.target; })[0], id, '題目圖片') : '') + '</div></details>');
+        rows.push('<details class="tmiss"><summary><span class="tag past">' + (gr ? 'Wrong' : a ? 'Not self-checked' : 'Skipped') + '</span>' + (q.examRef ? esc(q.examRef) + '　' : '') + esc(q.q) + '</summary><div class="tmiss-b">' + quizInput(q, b) + quizFeedback(q, b) + (v ? qimgHtml(v, v.marks.filter(function (m) { return m.u === q.target; })[0], id, '題目圖片') : '') + '</div></details>');
       });
     }
     return '<div class="tsum"><div class="tscore"><b>' + ok + ' / ' + n + '</b><span>' + (n ? Math.round(ok / n * 100) : 0) + '% correct · ' + fmtLeft(T.used) + ' used' + (skipped ? ' · ' + skipped + ' not answered' : '') + '</span></div>' +
@@ -1198,9 +1313,13 @@
     var out = list.slice().sort(function (a, b) { return ang(a) - ang(b); });
     return mode === 'ccw' ? [out[0]].concat(out.slice(1).reverse()) : out;
   }
+  function spotAll() { var all = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { all = all.concat(spotItems(v, FIGS[fid])); }); }); return all; }
+  function spotGrp(all) { // 隨機出題的範圍（全部／分組／只考弱點）
+    var weak = {}; weakUnits().forEach(function (k) { weak[k] = 1; });
+    return all.filter(function (it) { return SP.grp === 'all' || (SP.grp === 'weak' ? weak[it.u] : U[it.u].sex === SP.grp); });
+  }
   function spotBuild() {
-    var all = [];
-    FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { all = all.concat(spotItems(v, FIGS[fid])); }); });
+    var all = spotAll();
     if (SP.scope === 'paper') {
       var pv = paperViews(), pk = pv.some(function (x) { return x[0] === SP.view; }) ? SP.view : (pv[0] && pv[0][0]);
       SP.view = pk;
@@ -1210,11 +1329,8 @@
       var key = SP.view || (all[0] && all[0].fig + '|' + all[0].view);
       SP.view = key;
       SP.list = spotOrder(all.filter(function (it) { return it.fig + '|' + it.view === key; }), SP.order);
-    } else {
-      var weak = {}; weakUnits().forEach(function (k) { weak[k] = 1; });
-      SP.list = shuffle(all.filter(function (it) { return SP.grp === 'all' || (SP.grp === 'weak' ? weak[it.u] : U[it.u].sex === SP.grp); }));
-    }
-    SP.i = 0; SP.a = null; SP.tries = 0; SP.hint = false; SP.ok = 0; SP.n = 0;
+    } else SP.list = shuffle(spotGrp(all));
+    SP.i = 0; SP.a = null; SP.opts = null; SP.tries = 0; SP.hint = false; SP.ok = 0; SP.n = 0; // opts 一定要清：換了題目清單還留著上一題的選項，裡面不會有這題的正解
   }
   // 填圖卷：模擬肌肉段考的線稿填圖（一張圖標號 8–20 格，全部寫完再交卷），只出標籤夠多的圖
   var PAPER_MIN = 8, PAPER_MAX = 20;
@@ -1258,27 +1374,40 @@
   function paperSubmit() {
     var P = SP.paper; if (!P || P.done) return;
     $$('[data-pp]').forEach(function (x) { P.ans[x.dataset.pp] = x.value; });
+    var empty = SP.list.filter(function (it, i) { return !String(P.ans[i + 1] || '').trim(); }).length;
+    if (empty && !confirm('還有 ' + empty + ' 格沒填，空白會算答錯。確定交卷？')) return;
     P.res = SP.list.map(function (it, i) { return { ok: spotCheck(P.ans[i + 1] || '', it.u) === 0 }; });
     P.done = true; P.sec = Math.round((Date.now() - P.t0) / 1000);
+    // 一次交卷＝一筆自己的紀錄（不併進刷單題那一筆）：錯題本才分得出每一次幾分、那次寫了什麼
+    var pv = VIEW[SP.view], c = sessNew({ k: 'spot', m: 'fill', sc: pv ? figEn(FIGS[pv.fig]) + '｜' + vEn(pv) : '', tot: SP.list.length });
+    c.t0 = Math.min(c.t0, P.t0); c.done = 1;
     SP.list.forEach(function (it, i) {
       var ok = P.res[i].ok;
       if (ok) markRight(it.u); else markWrong(it.u, '填圖卷：' + FIGS[it.fig].title);
       fsrsQuiz(it.u, ok);
-      sessLog('spot', ok ? null : { s: it.fig + '|' + it.view + '|' + it.u, a: String(P.ans[i + 1] || '').slice(0, 60) }, ok);
+      c.n++; if (ok) c.ok++; else c.it.push({ s: it.fig + '|' + it.view + '|' + it.u, a: String(P.ans[i + 1] || '').slice(0, 60) });
     });
     Store.save(); navBadges(); renderSpot();
   }
-  function spotCount() { var n = 0; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { n += spotItems(v, FIGS[fid]).length; }); }); return n; }
   function spotName(k) { return enName(U[k]).replace(/\s*\(.*?\)\s*/g, ' ').trim(); }
   function spotNorm(s) { return String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/^(the|a|an)\s+/, '').replace(/\bbones\b/g, 'bone').replace(/\bmammillary\b/g, 'mamillary').replace(/[^a-z0-9一-鿿]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(m|mm|musculus|musculi) (?=\S)/, '').replace(/(\S) (muscle|muscles|m)$/, '$1'); } // 肌肉名前面的 M.、後面的 muscle 不影響對錯
   function lev(a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j; for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
-  function spotCheck(text, k) { // 回傳 0＝對、正數＝差幾個字母
+  // 一個構造算對的寫法：英文名、去掉結尾 bone／of … 的短名、中文名、括號裡的別名（講義用語與 NAV 名稱、合併進來的舊單元名）
+  function spotKeys(u) { return [spotNorm(u.en), spotNorm(u.en.replace(/ (bone|of the \w+|of \w+)$/, '')), spotNorm(u.zh)].concat(aliases(u).map(spotNorm)).filter(Boolean); }
+  var SPOT_NAMES; // 每個構造的英文全名與別名（不含短名、中文），用來擋「拼字容錯其實是寫成另一個構造」
+  function spotCheck(text, k) { // 回傳 0＝對、正數＝差幾個字母（99＝空白，或寫的是另一個構造）
     var t = spotNorm(text), u = U[k]; if (!t) return 99;
-    // 括號裡是別名（例如講義用語與 NAV 名稱、合併進來的舊單元名），都算對
-    var keys = [spotNorm(u.en), spotNorm(u.en.replace(/ (bone|of the \w+|of \w+)$/, '')), spotNorm(u.zh)].concat(aliases(u).map(spotNorm)).filter(Boolean);
+    var keys = spotKeys(u);
     if (keys.indexOf(t) >= 0) return 0;
     var c = keys[0], d = lev(t, c), tol = c.length > 8 ? 2 : (c.length > 4 ? 1 : 0);
-    return d <= tol ? 0 : d;
+    if (d > tol) return d;
+    // 容錯命中（差 1–2 個字母）：內／外、大／小、mesencephalon／metencephalon 這種只差一兩個字母的是不同構造。
+    // 輸入和另一個構造的名稱一樣近或更近（含完全相同）就判錯，而且不給「差一點」重試
+    if (!SPOT_NAMES) SPOT_NAMES = Object.keys(U).map(function (x) { return [x, [spotNorm(U[x].en)].concat(aliases(U[x]).map(spotNorm)).filter(Boolean)]; });
+    var other = SPOT_NAMES.some(function (x) {
+      return x[0] !== k && x[1].some(function (n) { return keys.indexOf(n) < 0 && Math.abs(n.length - t.length) <= d && lev(t, n) <= d; }); // 和這題同名的構造（別的圖上的同一個名稱）不算「另一個」
+    });
+    return other ? 99 : 0;
   }
   function spotOpts(it) {
     var same = shuffle(FIGS[it.fig].views.filter(function (v) { return v.id === it.view; })[0].marks.map(function (m) { return m.u; }).filter(function (k, i, a) { return k !== it.u && a.indexOf(k) === i && U[k].content && U[k].tier !== 'ref' && spotName(k) !== spotName(it.u); }));
@@ -1291,7 +1420,7 @@
     if (!SP.list.length && !SP.built) { SP.built = true; spotBuild(); }
     var w = $('#work'); w.className = 'panel work';
     var it = SP.list[SP.i], a = SP.a;
-    var views = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { views.push([fid + '|' + v.id, figEn(FIGS[fid]) + '｜' + vEn(v)]); }); });
+    var views = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { if (spotItems(v, FIGS[fid]).length) views.push([fid + '|' + v.id, figEn(FIGS[fid]) + '｜' + vEn(v)]); }); }); // 只列有構造可以指認的圖（純文字投影片、沒有標籤的照片不列）
     var drill = T.mode === 'drill', run = testRunning(), tp = testPanel('spot');
     var paper = drill && !run && SP.scope === 'paper', pviews = drill ? paperViews() : [];
     var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>測驗：圖上指認</h1>' + modeBar('spot') + '<div class="wh-opts">' + (run || paper ? '' :
@@ -1299,7 +1428,7 @@
       (drill ? optSel('spScope', '出題', [['rand', '隨機出題'], ['sheet', '整張圖']].concat(pviews.length ? [['paper', '填圖卷']] : []), SP.scope) : '') +
       (paper ? optSel('spView', '圖', pviews.map(function (x) { return [x[0], x[1]]; }), SP.view) : run ? '' : drill && SP.scope === 'sheet'
         ? optSel('spView', '圖', views, SP.view) + optSel('spOrder', '順序', [['topdown', '由上而下'], ['cw', '順時針'], ['ccw', '逆時針'], ['random', '隨機']], SP.order)
-        : optSel('spGrp', '範圍', [['all', '全部']].concat(GROUPS, [['weak', '只考弱點']]), SP.grp)) +
+        : optSel('spGrp', '範圍', (SP.only ? [['__only', SP.only + '（' + SP.list.length + '）']] : []).concat([['all', '全部']], GROUPS, [['weak', '只考弱點']]), SP.only ? '__only' : SP.grp)) +
       '</div>' + (tp == null && !paper ? '<div class="wh-count"><span class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n && !run ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span>' + testClock() + '</div>' : '') + '</div>';
     if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
     if (paper) { renderPaper(w, head); return; }
@@ -1333,14 +1462,14 @@
     else {
       if (!String(text || '').trim()) return;
       var d = spotCheck(text, it.u); ok = d === 0;
-      if (!ok && !SP.tries && d <= 3) { SP.tries = d; renderSpot(); var inp = $('#spIn'); if (inp) { inp.value = text; inp.focus(); inp.select(); } return; } // 差一點點：給一次重試，不算錯
+      if (!ok && !SP.tries && d <= 3 && !timed()) { SP.tries = d; renderSpot(); var inp = $('#spIn'); if (inp) { inp.value = text; inp.focus(); inp.select(); } return; } // 差一點點：給一次重試，不算錯
     }
     SP.a = { text: text, pick: pick, ok: ok }; SP.n++; if (ok) SP.ok++;
     if (ok) markRight(it.u); else markWrong(it.u, '指認：' + FIGS[it.fig].title);
     fsrsQuiz(it.u, ok);
     sessLog('spot', ok ? null : (pick ? { s: it.fig + '|' + it.view + '|' + it.u, p: pick } : { s: it.fig + '|' + it.view + '|' + it.u, a: String(text || '').slice(0, 60) }), ok);
     Store.save(); navBadges();
-    if (timed()) { T.log.push({ it: it, a: SP.a }); spotNext(); return; } // 計時測驗：直接下一題，交卷才看對錯
+    if (timed()) { T.lock = Date.now(); T.log.push({ it: it, a: SP.a }); spotNext(); return; } // 計時測驗：直接下一題，交卷才看對錯
     renderSpot();
   }
   function spotNext() { SP.i++; SP.a = null; SP.opts = null; SP.tries = 0; SP.hint = false; if (timed() && SP.i >= SP.list.length) { finishTest(); return; } renderSpot(); }
@@ -1561,7 +1690,7 @@
   // ---------- 錯題本：依測驗／答錯的題目／弱點單元三個分頁（使用者 2026-12-03），都能用公母、標示等級篩選 ----------
   var MK = { view: 'sess', sex: 'all', tier: tierSet(), open: {}, firstOpen: true };
   try { var mkv = localStorage.getItem('vr_mk_view'); if (['sess', 'qs', 'units'].indexOf(mkv) >= 0) MK.view = mkv; } catch (e) {}
-  var MODE_ZH = { drill: '刷單題', t10: '10 分鐘測驗', t30: '30 分鐘測驗', paper: '考古卷', old: '較早的練習' };
+  var MODE_ZH = { drill: '刷單題', t10: '10 分鐘測驗', t30: '30 分鐘測驗', paper: '考古卷', fill: '填圖卷', old: '較早的練習' };
   function qUnit(q) { return q && (q.units || []).filter(function (k) { return U[k]; })[0]; }
   // 篩選用的分類：題目看它主要考的構造（q.units 第一個）的標示等級，公母先看題目自己標的
   function mkMeta(x) {
@@ -1590,7 +1719,7 @@
     var diff = Math.round((z - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
     return (diff === 0 ? '今天 ' : diff === 1 ? '昨天 ' : '') + (d.getMonth() + 1) + '/' + d.getDate() + '（' + '日一二三四五六'[d.getDay()] + '）';
   }
-  function sessTitle(s) { return (s.k === 'spot' ? '圖上指認・' : '') + (s.m === 'paper' ? '考古卷 ' + s.sc : (MODE_ZH[s.m] || s.m)); }
+  function sessTitle(s) { return (s.k === 'spot' && s.m !== 'fill' ? '圖上指認・' : '') + (s.m === 'paper' ? '考古卷 ' + s.sc : (MODE_ZH[s.m] || s.m)); }
   // 這個功能上線前的作答（只存在這台裝置的 attempts）：依作答時間每隔 30 分鐘以上切成一次，沒有模式資訊
   function oldSessions() {
     var cut = Store.mem.sessSince || Infinity, out = [], cur = null;
@@ -1631,7 +1760,7 @@
       var q = QBY[x.q], a = { ok: false, text: '', picks: [], pick: -1, hits: [] };
       if (!x.sk) { if (typeof x.a === 'number') a.pick = x.a; else if (Array.isArray(x.a)) a.picks = x.a; else if (typeof x.a === 'string') a.text = x.a; }
       k = q.target; v = k && q.fig && VIEW[q.fig + '|' + q.view];
-      html = '<div class="ss-acts"><button class="btn ghost" data-redo="' + esc(q.id) + '">重做這題</button></div>' + quizInput(q, a) + quizFeedback(q, a, true) + (v ? qimgHtml(v, v.marks.filter(function (m) { return m.u === k; })[0], id, '題目圖片') : '');
+      html = '<div class="ss-acts"><button class="btn ghost" data-redo1="' + esc(q.id) + '">重做這題</button></div>' + quizInput(q, a) + quizFeedback(q, a, true) + (v ? qimgHtml(v, v.marks.filter(function (m) { return m.u === k; })[0], id, '題目圖片') : '');
     }
     b.innerHTML = html;
     var sv = document.getElementById(id); if (sv && v) drawMarks(sv, v, k, { noQ: true, noSpot: true, id: id });
@@ -1673,7 +1802,7 @@
   function mkUnitsView() {
     var ws = weakUnits().sort(function (a, b) { return (Store.mem.units[b].wrong || 0) - (Store.mem.units[a].wrong || 0); });
     var shown = ws.filter(function (k) { return mkOk({ k: k }); });
-    return mkChips(ws.map(function (k) { return { unit: k }; })) + '<p class="muted" style="margin:0;font-size:13px">在兩個不同的學習時段各答對一次，弱點才會移除。</p>' +
+    return mkChips(ws.map(function (k) { return { unit: k }; })) + '<p class="muted" style="margin:0;font-size:13px">答對兩次、而且兩次相隔 30 分鐘以上，弱點才會移除。</p>' +
       (shown.length ? '<div class="list">' + shown.map(function (k) {
         var s = Store.mem.units[k];
         return '<div class="item"><div><h3>' + esc(enName(U[k])) + ' ' + zhv(k) + '</h3></div><div class="acts"><a class="btn ghost" href="#unit/' + k + '">看單元</a>' + (U[k].content && bestMark(k) ? '<button class="btn" data-drill="' + k + '">複習</button>' : '') + '</div><p>錯 ' + (s.wrong || 0) + ' 次 · 連對 ' + (s.streak || 0) + '/2' + (s.src ? ' · 來源：' + esc(s.src) : '') + '<span class="mk-tags">' + sexTag({ k: k }) + tierTag(k) + '</span></p></div>';
@@ -1683,16 +1812,19 @@
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     var mig = Store.mem.migrated, nq = openWrong().length, nu = weakUnits().length;
-    var tabs = [['sess', '依測驗', ''], ['qs', '答錯的題目', nq], ['units', '弱點單元', nu]];
+    var tabs = [['sess', '依測驗', '']].concat(QUIZ.length ? [['qs', '答錯的題目', nq]] : [], [['units', '弱點單元', nu]]); // 沒有文字題的單元（骨骼）不畫「答錯的題目」
+    if (MK.view === 'qs' && !QUIZ.length) MK.view = 'sess'; // vr_mk_view 各單元共用，別的單元記住的分頁這裡可能沒有
     w.innerHTML = '<div class="work-head wh-mk"><h1>錯題與弱點</h1><div class="tseg mk-seg" role="tablist" aria-label="錯題本檢視">' + tabs.map(function (t) { return '<button role="tab" data-mkview="' + t[0] + '" aria-pressed="' + (MK.view === t[0]) + '" aria-selected="' + (MK.view === t[0]) + '">' + t[1] + (t[2] !== '' ? ' <span class="mono">' + t[2] + '</span>' : '') + '</button>'; }).join('') + '</div></div><div class="work-body mk-body">' +
       (mig && MK.view === 'units' ? '<div class="explain"><p>已從舊版轉入學習紀錄：' + (+mig.cards || 0) + ' 張卡片的複習排程、' + (+mig.concepts || 0) + ' 個概念，對應到 ' + (+mig.units || 0) + ' 個新單元。舊資料原樣保留在備份中。</p></div>' : '') +
       (MK.view === 'qs' ? mkQsView() : MK.view === 'units' ? mkUnitsView() : mkSessView()) +
       '</div><div class="work-foot"><a class="btn ghost" href="#' + (META.spot ? 'spot' : 'quiz') + '">去測驗</a><a class="btn ghost" href="#review">去複習</a></div>';
   }
   // 重做：題目放進刷單題的清單（範圍顯示「重做…」），從按的那題開始，做完接著照範圍隨機刷
+  function quitOk() { return !testRunning() || confirm('測驗還在進行，去重做會結束這次測驗（記成中途離開）。確定？'); }
   function redoQs(ids, startId, label) {
     var qs = ids.map(function (id) { return QBY[id]; }).filter(function (q) { return q && !(PHONE.matches && (q.type === 'sa' || q.type === 'essay')); });
     if (!qs.length) { toast(PHONE.matches ? '這些是簡答／申論題，請在平板或電腦上重做' : '沒有可以重做的題目'); return; }
+    if (!quitOk()) return;
     setMode('drill');
     Q.list = qs; Q.i = Math.max(0, qs.map(function (q) { return q.id; }).indexOf(startId)); Q.answered = {}; Q.stale = false; Q.only = label;
     go('quiz');
@@ -1704,7 +1836,9 @@
     if (s.k !== 'spot') { redoQs(its.map(function (x) { return x.q; }), null, label); return; }
     var list = its.map(function (x) { var p = x.s.split('|'), v = VIEW[p[0] + '|' + p[1]], m = v && v.marks.filter(function (mm) { return mm.u === p[2]; })[0]; return m && U[p[2]] ? { fig: p[0], view: p[1], u: p[2], box: m.box } : null; }).filter(Boolean);
     if (!list.length) { toast('這次的錯題已不在目前的圖上'); return; }
+    if (!quitOk()) return;
     setMode('drill');
+    SP.scope = 'rand'; // 重做是一題一題指認：上次停在「填圖卷／整張圖」也要換回來
     SP.list = list; SP.built = true; SP.i = 0; SP.a = null; SP.opts = null; SP.tries = 0; SP.hint = false; SP.ok = SP.n = 0; SP.only = label;
     go('spot');
   }
@@ -1730,7 +1864,7 @@
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     w.innerHTML = '<div class="work-head"><h1>速查</h1>' + (NOSP ? (TABLES.length ? '<a class="btn ghost spx-go" href="#tables">對照表</a>' : '') : '<a class="btn ghost spx-go" href="#sp">跨物種大表</a>') + '<input class="field" id="pkIn" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造" value="' + esc(PK.q) + '"><div class="wh-opts"><div class="filter" style="padding:0">' +
-      [['all', '全部'], ['exam', '考古'], ['key', '醒目'], ['weak', '弱點']].map(function (x) { return '<button class="chip" data-pkf="' + x[0] + '" aria-pressed="' + (PK.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
+      [['all', '全部']].concat(HAS_EXAM ? [['exam', '考古']] : [], [['key', KEY_SHORT], ['weak', '弱點']]).map(function (x) { return '<button class="chip" data-pkf="' + x[0] + '" aria-pressed="' + (PK.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="work-body" id="pkList">' + peekList() + '</div>';
   }
   document.addEventListener('toggle', function (e) { var d = e.target; if (d.matches && d.matches('details.lp')) HOME.open[d.dataset.br] = d.open; }, true); // 總覽：記住哪些目錄展開，重畫後維持
@@ -1789,7 +1923,7 @@
       }).join('') + '</div></section>';
     }).join('');
     var seenN = STUDY_UNITS.filter(isSeen).length;
-    w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個單元 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotCount() + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span>' +
+    w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個單元 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotAll().length + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span>' +
       '<div class="hseg" role="group" aria-label="進度類型">' + [['learn', '學習進度'], ['review', '複習進度']].map(function (x) { return '<button type="button" data-hmode="' + x[0] + '" aria-pressed="' + (HOME.mode === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<span class="muted" style="font-size:13px" data-testid="home-progress-sum">' + (HOME.mode === 'learn' ? '已看過 ' + seenN + '/' + STUDY_UNITS.length + '　' + TIER3.filter(function (t) { return STUDY_UNITS.some(function (k) { return U[k].tier === t; }); }).map(function (t) { return '<span class="sw t-' + t + '"></span> ' + TIER[t].label; }).join('　') : '已排入複習 ' + STUDY_UNITS.filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + STUDY_UNITS.length) + '</span></div>' +
       '<div class="work-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.8fr);align-items:start">' + cols +
@@ -1869,11 +2003,11 @@
     if ((el = t.closest('[data-tmode]'))) { if (testRunning() && !confirm('Quit the running test?')) return; setMode(el.dataset.tmode); render(); return; }
     if (t.closest('[data-tstart]')) { startTest(R.page); render(); return; }
     if ((el = t.closest('[data-tpaper]'))) { T.paper = el.dataset.tpaper; render(); return; }
-    if (t.closest('[data-tfinish]')) { var left = R.page === 'spot' ? SP.list.length - SP.i : Q.list.filter(function (x) { return !Q.answered[x.id]; }).length; if (!left || confirm(left + ' not answered yet. Submit now?')) finishTest(); return; }
+    if (t.closest('[data-tfinish]')) { var left = R.page === 'spot' ? SP.list.length - SP.i : Q.list.filter(function (x) { return !graded(x); }).length; if (!left || confirm(left + ' not answered yet. Submit now?')) finishTest(); return; }
     if (t.closest('[data-tquit]')) { setMode(T.mode); render(); return; }
     if ((el = t.closest('[data-xsum]'))) { openXsum(el.dataset.xsum); return; }
     if ((el = t.closest('[data-xsdrill]'))) { $('#xsumDlg').close(); if (testRunning()) return; setMode('drill'); Q.filter = 'xs:' + el.dataset.xsdrill; Q.stale = true; Q.i = 0; Q.answered = {}; go('quiz'); return; }
-    if ((el = t.closest('[data-opt]'))) { answerQuiz('mc', +el.dataset.opt); return; }
+    if ((el = t.closest('[data-opt]'))) { if (!tapGuard(e)) answerQuiz('mc', +el.dataset.opt); return; }
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }
     if (t.closest('[data-match]')) { answerQuiz('match'); return; }
     if (t.closest('[data-sa]')) { answerQuiz('sa'); return; }
@@ -1884,9 +2018,9 @@
     // 舊版用 quizPool() 找這題：延伸題、手機的簡答題不在範圍裡就找不到，結果從隨機一題開始（使用者 2026-12-03 回報）
     if ((el = t.closest('[data-redo]'))) {
       var rl = openWrong().filter(function (id) { return mkOk(mkMeta({ q: id })); }).sort(function (a, b) { return (Store.mem.qwrong[b].ts || 0) - (Store.mem.qwrong[a].ts || 0); });
-      if (el.dataset.redo && rl.indexOf(el.dataset.redo) < 0) rl.unshift(el.dataset.redo); // 依測驗裡已改正的題也能單獨重做
       redoQs(rl, el.dataset.redo, '重做答錯的題目'); return;
     }
+    if ((el = t.closest('[data-redo1]'))) { redoQs([el.dataset.redo1], el.dataset.redo1, '重做這一題'); return; } // 依測驗裡展開的那一題：只重做它
     if ((el = t.closest('[data-sredo]'))) { sessRedo(el.dataset.sredo); return; }
     if ((el = t.closest('[data-mkview]'))) { MK.view = el.dataset.mkview; try { localStorage.setItem('vr_mk_view', MK.view); } catch (e) {} renderMistakes(); $('#work').scrollTop = 0; return; }
     if ((el = t.closest('[data-mksex]'))) { MK.sex = el.dataset.mksex; renderMistakes(); return; }
@@ -1895,7 +2029,7 @@
     if (t.closest('[data-flip]')) { RV.flipped = true; markSeen(RV.cur); renderReview(); return; }
     if ((el = t.closest('[data-rate]'))) { rate(+el.dataset.rate); return; }
     if ((el = t.closest('[data-z]'))) { zoomBtn(el.dataset.z); return; }
-    if ((el = t.closest('[data-sp-opt]'))) { spotAnswer(null, el.dataset.spOpt); return; }
+    if ((el = t.closest('[data-sp-opt]'))) { if (!tapGuard(e)) spotAnswer(null, el.dataset.spOpt); return; }
     if (t.closest('[data-sp-send]')) { spotAnswer($('#spIn').value); return; }
     if (t.closest('[data-sp-hint]')) { SP.hint = true; renderSpot(); return; }
     if (t.closest('[data-sp-go]')) { spotNext(); return; }
@@ -1911,13 +2045,19 @@
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'edUnit') { var hit = Object.keys(U).filter(function (k) { return unitLabel(k) === e.target.value || U[k].zh === e.target.value.trim() || U[k].en.toLowerCase() === e.target.value.trim().toLowerCase(); })[0]; if (hit && ED.marks[ED.sel]) { ED.marks[ED.sel].u = hit; edChange(); } else toast('找不到這個構造，請從清單選'); return; }
+    if (/^sp(View|Scope|Order|Grp)$/.test(e.target.id)) { // 換出題選單＝重新出題
+      if (e.target.value === '__only') return;
+      var pp = SP.scope === 'paper' && SP.paper && !SP.paper.done && Object.keys(SP.paper.ans).some(function (n) { return String(SP.paper.ans[n]).trim(); });
+      if (pp && !confirm('這張填圖卷已經填的答案會清掉。確定要換？')) { renderSpot(); return; } // 取消：選單畫回原本的值，答案還在 SP.paper.ans
+      SP.only = null;
+    }
     if (e.target.id === 'spView') { SP.view = e.target.value; spotBuild(); renderSpot(); return; }
     if (e.target.id === 'qScope') { if (e.target.value === '__only') return; Q.only = null; Q.filter = e.target.value; Q.stale = true; Q.i = 0; Q.answered = {}; renderQuiz(); return; } // 換範圍＝重新測，不顯示舊作答
-    if (e.target.id === 'spType') { SP.type = e.target.value === 'fill' ? 'fill' : 'mc'; SP.opt = e.target.value === 'mc6' ? 6 : 4; SP.opts = null; SP.a = null; SP.tries = 0; renderSpot(); return; }
+    if (e.target.id === 'spType') { SP.type = e.target.value === 'fill' ? 'fill' : 'mc'; SP.opt = e.target.value === 'mc6' ? 6 : 4; SP.opts = null; SP.tries = 0; renderSpot(); return; } // 已作答的題保留作答（SP.a）：換題型不能把同一題再答一次
     if (e.target.id === 'spScope') { SP.scope = e.target.value; spotBuild(); renderSpot(); return; }
     if (e.target.id === 'spOrder') { SP.order = e.target.value; spotBuild(); renderSpot(); return; }
     if (e.target.id === 'spGrp') { SP.grp = e.target.value; spotBuild(); renderSpot(); return; }
-    if (e.target.id === 'npd') { Store.mem.prefs.newPerDay = +e.target.value; Store.save(); RV.cur = null; renderReview(); }
+    if (e.target.id === 'npd') { Store.mem.prefs.newPerDay = +e.target.value; Store.mem.prefs.npdTs = Date.now(); Store.save(); RV.cur = null; renderReview(); }
   });
   document.addEventListener('keydown', function (e) {
     if (e.target.id === 'spIn') { if (e.key === 'Enter') { e.preventDefault(); spotAnswer(e.target.value); } else if (e.key === 'Tab' && !SP.hint) { e.preventDefault(); SP.hint = true; var tv = e.target.value; renderSpot(); $('#spIn').value = tv; } return; }
@@ -1949,7 +2089,7 @@
       var q = Q.list[Q.i];
       if (!q || testPanel('quiz') != null) return; // 開始畫面／成績頁不接作答鍵
       var a = Q.answered[q.id];
-      if (/^[1-4]$/.test(key) && q.type === 'mc' && !a) answerQuiz('mc', +key - 1);
+      if (/^[1-9]$/.test(key) && q.type === 'mc' && !a) { if (+key <= q.opts.length && !e.repeat) answerQuiz('mc', qord(q)[+key - 1]); } // 數字鍵＝顯示位置；超出這題選項數的鍵不作答（是非題只有 1、2）
       else if (a && a.ok == null && a.marks && /^[1-9]$/.test(key)) kpToggle(+key - 1);
       else if (a && a.ok == null && a.marks && key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) selfConfirm();
       else if ((key === '1' || key === '2') && a && a.ok == null && !a.marks) selfGrade(key === '1');
@@ -1958,7 +2098,7 @@
     } else if (R.page === 'spot') {
       if (testPanel('spot') != null || SP.scope === 'paper') return; // 填圖卷沒有單題快捷鍵
       var sit = SP.list[SP.i];
-      if (sit && !SP.a && SP.type === 'mc' && SP.opts && /^[1-6]$/.test(key) && SP.opts[+key - 1]) spotAnswer(null, SP.opts[+key - 1]);
+      if (sit && !SP.a && SP.type === 'mc' && SP.opts && /^[1-6]$/.test(key) && SP.opts[+key - 1]) { if (!e.repeat) spotAnswer(null, SP.opts[+key - 1]); }
       else if (key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) spotNext();
     } else if (R.page === 'review') {
       if (key === ' ' && !RV.flipped && RV.cur) { e.preventDefault(); RV.flipped = true; markSeen(RV.cur); renderReview(); }
@@ -2069,10 +2209,14 @@
     if (e.target.closest('#importBtn')) { $('#importIn').click(); return; }
     if (e.target.closest('#clearQuizBtn')) {
       if (Date.now() - clearAsk > 6000) { clearAsk = Date.now(); toast('再按一次「清除刷題紀錄」確認，清掉後無法復原'); return; }
-      clearAsk = 0; window.HubMerge.clearQuiz(Store.mem, Date.now()); Q.stale = true; Store.save();
+      clearAsk = 0; (window.HubMerge.clearNow || window.HubMerge.clearQuiz)(Store.mem, Date.now()); Q.stale = true; Store.save(); // clearNow：清除時間取「現在」與本機最大時間戳較晚的，別台的舊紀錄合併後才不會復活
       toast('已清除這個單元的刷題與錯題紀錄'); $('#settings').close(); render(); return;
     }
-    if (e.target.closest('#importOk')) { Store.mem = pendingImport; pendingImport = null; Store.save(); toast('已匯入學習紀錄'); $('#settings').close(); render(); return; }
+    if (e.target.closest('#importOk')) {
+      var mg = cloudOn(); // 已登入同步：就算本機整份取代，下一次同步雲端紀錄也會併回來，所以直接合併、文字照實寫
+      if (mg) Store.mem = mergeDisk(pendingImport, Store.mem); else { Store.mem = pendingImport; Store.replace = true; }
+      pendingImport = null; Store.save(); toast(mg ? '已匯入，並和目前的紀錄合併' : '已匯入學習紀錄'); $('#settings').close(); render(); return;
+    }
     if (e.target.closest('#importCancel')) { pendingImport = null; $('#importConfirm').hidden = true; return; }
     if (e.target.closest('#copyBtn')) {
       var txt = JSON.stringify(Store.mem);
@@ -2098,6 +2242,8 @@
     r.onload = function () { loadImportText(r.result); };
     r.readAsText(e.target.files[0]);
   });
+  // 這個分頁正在和雲端同步（shared/sync.js 把頂列圓點標成 ok／err；local＝未登入、other＝紀錄屬於別的帳號不同步）
+  function cloudOn() { var b = $('#syncDot'), st = b && b.dataset.s; return !!window.HubMerge && (st === 'ok' || st === 'err'); }
   function loadImportText(text) {
     {
       try {
@@ -2106,14 +2252,17 @@
         else if (obj && (obj.fsrs || obj.concepts)) pendingImport = moveAliases(normalize(migrateV1(obj, D.legacy, Date.now())));
         else throw new Error('格式不符');
         var box = $('#importConfirm'), n = Object.keys(pendingImport.units).length;
-        box.innerHTML = '<span style="font-size:13px">檔案有 ' + n + ' 個單元的紀錄，會取代目前的紀錄（目前 ' + Object.keys(Store.mem.units).length + ' 個）。建議先匯出備份。</span><button class="btn" id="importOk">確認取代</button><button class="btn ghost" id="importCancel">取消</button>';
+        var cur = Object.keys(Store.mem.units).length;
+        box.innerHTML = cloudOn()
+          ? '<span style="font-size:13px">檔案有 ' + n + ' 個單元的紀錄（目前 ' + cur + ' 個）。你已登入雲端同步，匯入的紀錄會和目前（含雲端）的紀錄合併，不會取代：兩邊都有的單元各取較新的。</span><button class="btn" id="importOk">確認合併</button><button class="btn ghost" id="importCancel">取消</button>'
+          : '<span style="font-size:13px">檔案有 ' + n + ' 個單元的紀錄，會取代這台裝置目前的紀錄（目前 ' + cur + ' 個）。建議先匯出備份。之後登入時，雲端的紀錄仍會併進來。</span><button class="btn" id="importOk">確認取代</button><button class="btn ghost" id="importCancel">取消</button>';
         box.hidden = false;
       } catch (err) { toast('匯入失敗：內容不是這個系統的學習紀錄'); }
     }
   }
 
   // ---------- boot ----------
-  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { k = ukey(k); var u = k && U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, tierLabels: function () { var o = {}; Object.keys(TIER).forEach(function (t) { o[t] = TIER[t].label; }); return o; }, migrateV1: migrateV1, moveAliases: moveAliases, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, quizQ: quizQ, findUnits: findUnits };
+  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { k = ukey(k); var u = k && U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, migrateV1: migrateV1, moveAliases: moveAliases, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, navBadges: navBadges, optText: optText, optFixed: optFixed, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, quizQ: quizQ, findUnits: findUnits };
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
   (function () { // 手機底部分頁列（CSS 只在 ≤640px 顯示）
     var ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
@@ -2126,6 +2275,7 @@
     if (PHONE.addEventListener) PHONE.addEventListener('change', onPhone); else PHONE.addListener(onPhone);
   })();
   Store.init().then(function (how) {
+    var la = lsRaw(LS_ATLAS); if (la) Store.mem.prefs.lastAtlas = la;
     applyTheme(Store.mem.prefs.theme);
     render();
     if (how === 'migrated') toast('已把舊版學習紀錄轉入新版單元（舊資料保留）');

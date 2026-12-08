@@ -147,6 +147,19 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     return st
 
 
+def sync_total(uid: str, d: dict) -> None:
+    """直接改寫 data.js 的腳本（這支、exam_style.py、quiz_units.py）寫完後呼叫：可學單元數變了，首頁進度分母（shared/units.js 的 total）跟著改。
+    算法同 runtime/app.js 的 STUDY_UNITS 與 assemble.py 的 study_total；tests/units_total_test.py 檢查兩邊一致。"""
+    total = sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
+    p = ROOT / "shared" / "units.js"
+    reg = json.loads(p.read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))
+    for u in reg:
+        if u["id"] == uid and u.get("total") != total:
+            print(f"[{uid}] shared/units.js 的 total {u.get('total')} → {total}（記得跑 python scripts/cache_bust.py）")
+            u["total"] = total
+            p.write_text("window.HUB_UNITS = " + json.dumps(reg, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+
+
 def main() -> None:
     conf = json.loads(SRC.read_text(encoding="utf-8"))
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
@@ -158,6 +171,7 @@ def main() -> None:
         d = json.loads(s[s.index("{"): s.rindex("}") + 1])
         st = apply(uid, d, conf)
         p.write_text("window.VR_DATA = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+        sync_total(uid, d)
         print(f"[{uid}] 單元合併：本次刪 {st['merged']} 個（設定 {len(conf[uid].get('merge') or {})} 組）、跨物種改指主構造 {st['spSee']} 個、小部位併入主單元 {st['absorbed']} 個")
 
 

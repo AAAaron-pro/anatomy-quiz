@@ -1,0 +1,261 @@
+// 筆記區的資料安全測試（紅隊 b4 的 D1–D6 等）：離開頁面不丟字、兩個分頁、寫入失敗有回報、同步衝突留副本、
+// 手寫清除可復原、壞掉的清單先備份、同步失敗自己重試、超過雲端上限的卡不擋其他卡、空白卡不留、標籤框。
+// 雲端用假的 shared/cloud.js（容器連不到 Firebase）：遠端狀態放 window.__cloud，測試直接注入。
+// 用法：node tests/e2e_notes_safety.mjs（本機 Chrome；其他路徑用 CHROME_PATH 環境變數）
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { startStaticServer, launchChrome, PageSession } from './cdp_helper.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let n = 0; const ok = name => { n++; console.log('PASS', name); };
+const jsErrors = p => p.getTelemetry().exceptions.map(e => String(e.text || e.message || JSON.stringify(e)));
+
+// 站台的影子：每個項目都是連回 repo 的符號連結，只有 shared/cloud.js 換成假的
+const STUB = `const S = window.__cloud = { user: null, remote: {}, puts: [], lists: 0, failPut: false, listeners: new Set() };
+S.setUser = u => { S.user = u; S.listeners.forEach(f => f(u)); };
+export function onUser(fn) { S.listeners.add(fn); Promise.resolve().then(() => fn(S.user)); return () => S.listeners.delete(fn); }
+export async function signIn() { S.setUser({ uid: 'u1' }); }
+export async function signOut() { S.setUser(null); }
+export async function listNotes(uid) { if (!S.user || S.user.uid !== uid) return null; S.lists++; return JSON.parse(JSON.stringify(S.remote)); }
+export async function putNote(id, d, uid) {
+  if (!S.user || S.user.uid !== uid) return false;
+  if (S.failPut) throw Object.assign(new Error('offline'), { code: 'unavailable' });
+  if (d.text && d.text.length >= 100000 || d.ink && d.ink.length >= 900000) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); // 同 firestore.rules
+  S.puts.push(id); S.remote[id] = JSON.parse(JSON.stringify(d)); return true;
+}
+export function isReady() { return true; } export function takeRedirectError() { return null; }
+export async function getProgress() { return null; } export async function syncProgress() { return null; } export function fingerprint() { return ""; } export async function putExamDate() { return false; }
+export async function touchUser() {} export async function getCorrections() { return null; } export async function putCorrection() { return false; }
+export async function isAdmin() { return false; } export async function getImageKey() { return null; }
+`;
+function shadowSite() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aq-notes-'));
+  for (const f of fs.readdirSync(ROOT)) if (f !== 'shared' && f[0] !== '.') fs.symlinkSync(path.join(ROOT, f), path.join(dir, f));
+  fs.mkdirSync(path.join(dir, 'shared'));
+  for (const f of fs.readdirSync(path.join(ROOT, 'shared'))) if (f !== 'cloud.js') fs.symlinkSync(path.join(ROOT, 'shared', f), path.join(dir, 'shared', f));
+  fs.writeFileSync(path.join(dir, 'shared', 'cloud.js'), STUB);
+  return dir;
+}
+async function sameCtxPage(br, p) { // 同一個瀏覽器環境（共用 localStorage／IndexedDB）的第二個分頁
+  const tgt = await br.client.send('Target.createTarget', { url: 'about:blank', browserContextId: p.browserContextId });
+  const att = await br.client.send('Target.attachToTarget', { targetId: tgt.targetId, flatten: true });
+  const s = new PageSession(br, br.client, p.browserContextId, tgt.targetId, att.sessionId); await s.init();
+  s.close = () => br.client.send('Target.closeTarget', { targetId: tgt.targetId }); // 只關這個分頁（原本的 close 會連整個環境一起關）
+  return s;
+}
+const type = (p, text) => p.send('Input.insertText', { text }); // 真的輸入（會觸發 input 事件）
+const focusEnd = (p, sel) => p.evalJs(`(() => { const t = document.querySelector(${JSON.stringify(sel)}); t.focus(); t.setSelectionRange(t.value.length, t.value.length); })()`);
+const stroke = (sel, id = 1) => `(() => { const c = document.querySelector(${JSON.stringify(sel)}), r = c.getBoundingClientRect();
+  const ev = (t, x, y) => c.dispatchEvent(new PointerEvent(t, { pointerId: ${id}, pointerType: 'mouse', pressure: .5, clientX: r.left + x, clientY: r.top + y, bubbles: true, cancelable: true, isPrimary: true, button: 0, buttons: t === 'pointerup' ? 0 : 1 }));
+  ev('pointerdown', 40, 40); for (let i = 1; i < 10; i++) ev('pointermove', 40 + i * 10, 40 + i * 4); ev('pointerup', 130, 76); })()`;
+const body = (p, id) => p.evalJs(`HubNotes.getBody(${JSON.stringify(id)})`);
+const saved = p => p.evalJs(`document.getElementById('edSaved').textContent`);
+const toastTxt = p => p.evalJs(`document.querySelector('#toast.on') ? document.getElementById('toast').textContent : ''`);
+const openCard = async (p, id) => { await p.evalJs(`document.querySelector('.card[data-id="${id}"] .card-open').click()`); await p.waitFor(`document.getElementById('ed').open && !document.getElementById('edText').readOnly`, 8000); await sleep(400); };
+const T = 'repro~testis';
+
+const dir = shadowSite();
+const srv = await startStaticServer(dir), br = await launchChrome();
+const U = srv.baseUrl;
+try {
+  // ---------- D1 離開頁面不丟字 ----------
+  const p = await br.newPage(); await p.setViewport(1366, 900);
+  await p.goto(U + '/notes/', { timeoutMs: 60000 }); await sleep(600);
+  await p.evalJs(`HubNotes.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', href: 'unit/testis' })`);
+  await p.reload({ timeoutMs: 60000 }); await sleep(600);
+  await openCard(p, T); await focusEnd(p, '#edText'); await type(p, '重新整理前 50ms 打的字'); await sleep(50);
+  await p.reload({ timeoutMs: 60000 }); await sleep(700);
+  assert.equal((await body(p, T)).text, '重新整理前 50ms 打的字');
+  assert.equal(await p.evalJs(`HubNotes.get('${T}').hasText`), true);
+  await openCard(p, T); await p.evalJs(stroke('#ink .ink-live')); await sleep(40);
+  await p.reload({ timeoutMs: 60000 }); await sleep(700);
+  const b1 = await body(p, T);
+  assert.equal(b1.ink && b1.ink.s.length, 1, '畫一筆 40ms 後重新整理，筆畫還在'); assert.equal(b1.text, '重新整理前 50ms 打的字', '文字沒有被手寫那次存檔洗掉');
+  await sleep(300);
+  assert.equal(await p.evalJs(`localStorage.getItem('hub_notes_pending_v1')`), null, '暫存補寫回 IndexedDB 後清掉');
+  ok('D1 筆記區：打字／手寫後馬上重新整理，內容還在，hasText 與內文一致');
+
+  await p.goto(U + '/repro/#unit/testis', { timeoutMs: 60000 }); await p.waitFor(`!!(window.VR && VR.Store && VR.Store.ready)`, 30000); await sleep(800);
+  await p.evalJs(`document.querySelector('.notes-link').click()`); await p.waitFor(`document.querySelector('.qn-text').value !== ''`, 8000);
+  await focusEnd(p, '.qn-text'); await type(p, '＋臨時筆記離開前一句'); await sleep(80);
+  await p.evalJs(`location.href = '../notes/'`); await p.waitFor(`location.pathname.endsWith('/notes/') && !!window.HubNotes`, 30000); await sleep(600);
+  assert.equal((await body(p, T)).text, '重新整理前 50ms 打的字＋臨時筆記離開前一句');
+  ok('D1 臨時筆記：打字 80ms 後換頁，最後一句還在');
+
+  // ---------- D2 兩個分頁 ----------
+  const q = await sameCtxPage(br, p);
+  await q.goto(U + '/notes/', { timeoutMs: 60000 }); await sleep(600);
+  await openCard(p, T); await openCard(q, T);
+  await p.send('Page.bringToFront'); await focusEnd(p, '#edText'); await type(p, '｜A 分頁加的');
+  await p.waitFor(`document.getElementById('edSaved').textContent === '已存在這台裝置'`, 8000);
+  await q.send('Page.bringToFront');
+  await q.waitFor(`document.getElementById('edText').value.endsWith('｜A 分頁加的')`, 8000);
+  assert.equal(await saved(q), '已換成別的分頁或裝置剛存的內容');
+  await focusEnd(q, '#edText'); await type(q, '｜B 分頁加的');
+  await q.waitFor(`document.getElementById('edSaved').textContent === '已存在這台裝置'`, 8000);
+  assert.match((await body(p, T)).text, /｜A 分頁加的｜B 分頁加的$/, '兩邊寫的都在');
+  ok('D2 沒在打字的分頁換成另一個分頁剛存的內容，接著寫不會蓋掉對方');
+  // 兩邊同時有沒存的字：後存的那邊不可以靜靜蓋掉先存的 → 先存的那一版另存副本
+  await p.send('Page.bringToFront'); await p.waitFor(`document.getElementById('edText').value.endsWith('｜B 分頁加的')`, 8000);
+  await q.evalJs(`(() => { const t = document.getElementById('edText'); t.value += '｜B 還沒存'; t.dispatchEvent(new Event('input')); })()`);
+  await focusEnd(p, '#edText'); await type(p, '｜A 先存'); await p.waitFor(`document.getElementById('edSaved').textContent === '已存在這台裝置'`, 8000);
+  await q.waitFor(`/^已存在這台裝置/.test(document.getElementById('edSaved').textContent)`, 8000); await sleep(300);
+  const copies = await q.evalJs(`HubNotes.list().filter(m => /^c~conflict-/.test(m.id)).map(m => m.id)`);
+  assert.equal(copies.length, 1, '留了一張衝突副本');
+  assert.match((await body(q, copies[0])).text, /｜A 先存$/); assert.match((await body(q, T)).text, /｜B 還沒存$/);
+  await q.evalJs(`document.getElementById('edClose').click()`); await sleep(300);
+  await q.evalJs(`HubNotes.remove(${JSON.stringify(copies[0])})`); await sleep(100);
+  ok('D2 兩個分頁都有沒存的字：先存的那一版另存成「衝突副本」卡');
+  // 一個分頁刪卡：另一個分頁的編輯器關掉並說明
+  await q.evalJs(`HubNotes.remove('${T}')`);
+  await p.waitFor(`!document.getElementById('ed').open`, 8000);
+  assert.match(await toastTxt(p), /被刪除了/);
+  await q.evalJs(`HubNotes.restore('${T}')`); await sleep(300);
+  assert.deepEqual(jsErrors(q), []);
+  await q.close(); await p.send('Page.bringToFront');
+  ok('D2 別的分頁刪了正開著的卡：編輯器關掉並提示');
+
+  // ---------- D3 寫入失敗有回報 ----------
+  await p.reload({ timeoutMs: 60000 }); await sleep(600);
+  await openCard(p, T);
+  await p.evalJs(`IDBObjectStore.prototype.put = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); }`);
+  await focusEnd(p, '#edText'); await type(p, '｜資料庫寫不進去時打的'); await sleep(1300);
+  assert.match(await saved(p), /^已暫存在這台裝置/, 'IndexedDB 寫不進去：不可以顯示「已存在這台裝置」');
+  await p.reload({ timeoutMs: 60000 }); await sleep(800);
+  assert.match((await body(p, T)).text, /｜資料庫寫不進去時打的$/, '暫存的內容重新整理後還在');
+  await openCard(p, T);
+  await p.evalJs(`(() => { const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { if (/^hub_notes/.test(k)) throw new DOMException('full', 'QuotaExceededError'); return o.apply(this, arguments); }; window.__unfull = () => { Storage.prototype.setItem = o; }; })()`);
+  await focusEnd(p, '#edText'); await type(p, '｜清單寫不進去時打的'); await sleep(1300);
+  assert.match(await saved(p), /^沒存到：這台裝置的儲存空間滿了/); assert.match(await toastTxt(p), /沒存到/);
+  await p.evalJs(`document.getElementById('edClose').click()`); await sleep(400);
+  assert.equal(await p.evalJs(`document.getElementById('ed').open`), true, '存不進去時第一次按關閉先不關');
+  assert.match(await toastTxt(p), /沒存到這台裝置/);
+  await p.evalJs(`__unfull()`); await type(p, '。'); await p.waitFor(`document.getElementById('edSaved').textContent === '已存在這台裝置'`, 8000);
+  await p.evalJs(`document.getElementById('edClose').click()`); await sleep(400);
+  assert.equal(await p.evalJs(`document.getElementById('ed').open`), false);
+  assert.match((await body(p, T)).text, /｜清單寫不進去時打的。$/);
+  assert.equal(await p.evalJs(`HubNotes.list().filter(m => /^c~conflict-/.test(m.id)).length`), 0, '自己前一次存的不會被當成別人改的');
+  ok('D3 IndexedDB／localStorage 寫不進去：狀態文字與提示講沒存到，存不進去先不關編輯器');
+
+  // ---------- D5 手寫「清除」可復原（關掉再開也行）----------
+  await openCard(p, T);
+  assert.equal(await p.evalJs(`document.querySelector('#ink [data-act="clear"]').disabled`), false);
+  await p.evalJs(`document.querySelector('#ink [data-act="clear"]').click()`); await sleep(100);
+  assert.equal(await p.evalJs(`document.querySelector('#ink [data-act="clear"]').textContent`), '再按一次清除');
+  await p.evalJs(`document.querySelector('#ink [data-act="clear"]').click()`); await sleep(1000);
+  await p.evalJs(`document.getElementById('edClose').click()`); await sleep(400);
+  assert.equal((await body(p, T)).ink, null);
+  await p.reload({ timeoutMs: 60000 }); await sleep(600); await openCard(p, T);
+  assert.equal(await p.evalJs(`document.querySelector('#ink [data-act="undo"]').disabled`), false, '清除後關掉、重新整理再打開，「復原」還能按');
+  await p.evalJs(`document.querySelector('#ink [data-act="undo"]').click()`); await sleep(1000);
+  assert.equal((await body(p, T)).ink.s.length, 1);
+  await p.evalJs(`document.getElementById('edClose').click()`); await sleep(300);
+  ok('D5 手寫清除後關掉再打開，按「復原」筆畫回來');
+
+  // ---------- I5 空白卡不留、I6 標籤框 ----------
+  const cards0 = await p.evalJs(`HubNotes.list().length`);
+  await p.evalJs(`document.getElementById('addBtn').click()`); await sleep(300);
+  await p.evalJs(`document.querySelector('[data-free]').click()`); await sleep(500);
+  await p.pressKey('Escape'); await sleep(400);
+  assert.equal(await p.evalJs(`HubNotes.list().length`), cards0, '開了空白卡沒寫就關：不留「（未命名）」');
+  await openCard(p, T);
+  await p.evalJs(`window.__w = 0; (() => { const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { if (k === 'hub_notes_v1') window.__w++; return o.apply(this, arguments); }; })()`);
+  await p.evalJs(`document.getElementById('edTagIn').focus()`); await type(p, '考前'); await p.pressKey('Enter'); await sleep(200);
+  assert.deepEqual(await p.evalJs(`[HubNotes.get('${T}').tags, window.__w, document.activeElement.id, document.getElementById('edTagIn').value]`), [['考前'], 1, 'edTagIn', ''], 'Enter 一次只寫一次、焦點留在標籤框');
+  await type(p, '還沒送出'); await p.evalJs(`document.querySelector('[data-untag="考前"]').dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true })); document.querySelector('[data-untag="考前"]').click()`); await sleep(200);
+  assert.deepEqual(await p.evalJs(`[HubNotes.get('${T}').tags, document.getElementById('edTagIn').value]`), [[], '還沒送出'], '框裡有字時按 ×：標籤拿掉、框裡的字不會被加成標籤');
+  await p.evalJs(`document.getElementById('edTagIn').value = ''; document.getElementById('edClose').click()`); await sleep(300);
+  ok('I5／I6 空白卡不留；標籤 Enter 只寫一次、× 有效');
+
+  // ---------- D6 壞掉的清單 ----------
+  const raw = (await p.evalJs(`localStorage.getItem('hub_notes_v1')`)).slice(0, -1); // 少一個 }
+  await p.evalJs(`localStorage.setItem('hub_notes_v1', ${JSON.stringify(raw)})`);
+  await p.reload({ timeoutMs: 60000 }); await sleep(700);
+  assert.match(await toastTxt(p), /原始資料已另存一份備份/);
+  await p.evalJs(`HubNotes.add({ en: 'After corrupt' })`);
+  const bk = await p.evalJs(`Object.keys(localStorage).filter(k => /^hub_notes_v1_corrupt_/.test(k)).map(k => localStorage.getItem(k))`);
+  assert.deepEqual(bk, [raw], '寫入新卡後，壞掉的原字串原封不動留著');
+  assert.equal((await body(p, T)).text.length > 0, true, 'IndexedDB 的內文沒有被動到');
+  await p.evalJs(`localStorage.setItem('hub_notes_v1', ${JSON.stringify(raw + '}')}); Object.keys(localStorage).filter(k => /corrupt/.test(k)).forEach(k => localStorage.removeItem(k))`);
+  await p.reload({ timeoutMs: 60000 }); await sleep(600);
+  assert.ok(await p.evalJs(`!!HubNotes.get('${T}')`), '把備份放回去就救得回來');
+  assert.deepEqual(jsErrors(p), []);
+  ok('D6 壞 JSON：畫面有講、原字串先備份、之後寫入不蓋掉');
+
+  // ---------- D4 同步：兩邊都改過不靜靜蓋掉（假雲端）----------
+  const mine = (await body(p, T)).text;
+  await p.evalJs(`__cloud.remote['${T}'] = { mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', href: 'unit/testis', tags: ['別台'], text: '另一台後來寫的', ink: '', createdAt: 1, updatedAt: Date.now() + 60000, deleted: false, hasText: true, hasInk: false }`);
+  await p.evalJs(`__cloud.setUser({ uid: 'u1' })`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'ok'`, 15000);
+  assert.match(await toastTxt(p), /另存成「衝突副本」卡/);
+  assert.equal((await body(p, T)).text, '另一台後來寫的');
+  const cc = await p.evalJs(`HubNotes.list().filter(m => /^c~conflict-/.test(m.id)).map(m => [m.id, m.zh, m.tags])`);
+  assert.equal(cc.length, 1); assert.match(cc[0][1], /（衝突副本）$/); assert.ok(cc[0][2].includes('衝突副本'));
+  const cb = await body(p, cc[0][0]);
+  assert.equal(cb.text, mine, '本機沒同步過的打字在副本裡'); assert.equal(cb.ink.s.length, 1, '手寫也在');
+  await p.waitFor(`!!__cloud.remote[${JSON.stringify(cc[0][0])}]`, 15000);
+  assert.equal(await p.evalJs(`__cloud.remote[${JSON.stringify(cc[0][0])}].text`), mine, '副本也同步上雲端');
+  ok('D4 本機未同步的修改遇到較新的雲端版本：本機那版另存衝突副本並提示');
+  // 反方向：本機較新要推上去，但雲端那份在上次同步後被別台改過
+  await p.waitFor(`HubNotes.dirtyCount() === 0`, 15000);
+  await p.evalJs(`__cloud.setUser(null)`); await sleep(100);
+  await p.evalJs(`HubNotes.putBody('${T}', { text: '這台離線又改了', ink: null })`); await sleep(200);
+  await p.evalJs(`(() => { const d = __cloud.remote['${T}']; d.text = '別台在這之間寫的'; d.updatedAt += 0.5; })()`); // 比上次同步的那版新、比這台剛改的舊
+  await p.evalJs(`__cloud.setUser({ uid: 'u1' })`); await p.waitFor(`__cloud.remote['${T}'].text === '這台離線又改了'`, 15000);
+  const texts = await p.evalJs(`Promise.all(HubNotes.list().filter(m => /^c~conflict-/.test(m.id)).map(m => HubNotes.getBody(m.id).then(b => b.text)))`);
+  assert.ok(texts.includes('別台在這之間寫的'), '會被蓋掉的雲端那版留成副本：' + JSON.stringify(texts));
+  // 雲端是刪除、本機有沒同步的內容：留本機
+  await p.waitFor(`HubNotes.dirtyCount() === 0`, 15000);
+  await p.evalJs(`__cloud.setUser(null)`); await sleep(100);
+  await p.evalJs(`HubNotes.putBody('${T}', { text: '離線改的重要內容', ink: null })`); await sleep(200);
+  await p.evalJs(`__cloud.remote['${T}'] = { mod: 'repro', key: 'testis', deleted: true, createdAt: 1, updatedAt: Date.now() + 9000000 }`);
+  await p.evalJs(`__cloud.setUser({ uid: 'u1' })`); await p.waitFor(`__cloud.remote['${T}'].text === '離線改的重要內容'`, 15000);
+  assert.ok(await p.evalJs(`!!HubNotes.get('${T}')`)); assert.match(await toastTxt(p), /在別台被刪除，但這台有還沒同步的內容/);
+  ok('D4 反方向（雲端被別台改過／刪除）也不會靜靜不見');
+
+  // ---------- I2 失敗後自己重試、I3 超過上限 ----------
+  await p.waitFor(`HubNotes.dirtyCount() === 0 && document.getElementById('sync').dataset.s === 'ok'`, 15000);
+  await p.evalJs(`__cloud.failPut = true; HubNotes.update('${T}', { tags: ['重試'] })`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'err'`, 15000);
+  assert.equal(await p.evalJs(`document.getElementById('syncTxt').textContent`), '同步失敗，會自動重試');
+  await p.evalJs(`__cloud.failPut = false`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'ok' && __cloud.remote['${T}'].tags.includes('重試')`, 20000); // 沒有人按，8 秒後自己重試
+  ok('I2 同步失敗後不用按就會自己重試');
+  await p.evalJs(`(async () => { await HubNotes.putBody('${T}', { text: '字'.repeat(100001), ink: null }); const o = HubNotes.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); await HubNotes.putBody(o, { text: '後面的小卡', ink: null }); })()`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'big'`, 15000);
+  assert.equal(await p.evalJs(`document.getElementById('syncTxt').textContent`), '有卡片太大，雲端存不下');
+  assert.match(await p.evalJs(`document.getElementById('sync').title`), /「Testis」打字超過 10 萬字/);
+  assert.equal(await p.evalJs(`__cloud.remote['repro~ovary'].text`), '後面的小卡', '太大的卡不擋其他卡');
+  await openCard(p, T);
+  assert.match(await saved(p), /打字超過 10 萬字，這張卡不會同步到雲端（仍存在這台裝置）/, '編輯器裡也講');
+  await p.evalJs(`(() => { const t = document.getElementById('edText'); t.value = '字'.repeat(85000); t.dispatchEvent(new Event('input')); })()`);
+  await p.waitFor(`/已用雲端上限的 85%/.test(document.getElementById('edSaved').textContent)`, 8000);
+  await p.evalJs(`document.getElementById('edClose').click()`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'ok' && __cloud.remote['${T}'].text.length === 85000`, 20000);
+  assert.deepEqual(jsErrors(p), []);
+  ok('I3 超過雲端上限：同步狀態與編輯器都講得出是哪張、為什麼；快到上限先提醒；其他卡照常同步');
+  await p.close();
+
+  // ---------- 手機：同步狀態看得到字、提示上的「復原」按得到 ----------
+  const m = await br.newPage(); await m.setViewport(390, 844, { mobile: true, hasTouch: true });
+  await m.goto(U + '/notes/', { timeoutMs: 60000 }); await sleep(600);
+  const pill = await m.evalJs(`(() => { const s = document.getElementById('syncShort'), r = document.getElementById('sync').getBoundingClientRect(); return [s.textContent, getComputedStyle(s).display !== 'none', Math.round(r.width) >= 44, Math.round(r.height) >= 44]; })()`);
+  assert.deepEqual(pill, ['登入', true, true, true], '手機的同步鈕有字（T3）');
+  await m.evalJs(`HubNotes.add({ en: 'Del me', zh: '' })`); await m.reload({ timeoutMs: 60000 }); await sleep(600);
+  await m.evalJs(`document.querySelector('.card-open').click()`); await sleep(600);
+  await m.evalJs(`document.getElementById('edDel').click()`); await sleep(700); await m.evalJs(`document.getElementById('edDel').click()`); await sleep(500);
+  const ub = await m.evalJs(`(() => { const b = document.querySelector('#toast.on button'); if (!b) return null; const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return [b.textContent, Math.round(r.width) >= 44, Math.round(r.height) >= 44, hit === b, r.right <= innerWidth]; })()`);
+  assert.deepEqual(ub, ['復原', true, true, true, true], '「復原」≥44px、點得到、在畫面內');
+  assert.equal(await m.evalJs(`document.documentElement.scrollWidth > innerWidth`), false);
+  assert.deepEqual(jsErrors(m), []);
+  await m.close();
+  ok('手機：同步鈕有短字、刪除提示上的「復原」≥44px 且點得到');
+  console.log(n + ' passed');
+} finally {
+  await br.close(); await srv.close();
+  fs.rmSync(dir, { recursive: true, force: true });
+}

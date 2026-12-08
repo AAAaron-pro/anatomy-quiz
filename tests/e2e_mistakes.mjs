@@ -61,8 +61,10 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
     await ev(p, () => document.querySelectorAll('details.sess')[1].querySelector('.mz summary').click()); await sleep(150);
     const b = await ev(p, () => { const d = document.querySelectorAll('details.sess')[1].querySelector('.mz'); return { v: !!d.querySelector('.verdict.no'), ex: !!d.querySelector('.explain'), wrongOpt: !!d.querySelector('.opt.wrong') || !!d.querySelector('#clozeIn[readonly]'), note: !!d.querySelector('[data-qnote]') }; });
     assert(b.v && b.ex && b.wrongOpt && !b.note, '展開錯題：' + JSON.stringify(b));
-    const one = await ev(p, () => { const d = document.querySelectorAll('details.sess')[1].querySelector('.mz [data-redo]'); d.click(); return d.dataset.redo; }); await sleep(400);
+    const one = await ev(p, () => { const d = document.querySelectorAll('details.sess')[1].querySelector('.mz [data-redo1]'); d.click(); return d.dataset.redo1; }); await sleep(400);
     assert((await curId(p)) === one, '「重做這題」沒有跳到那題');
+    const cnt = await ev(p, () => ({ n: document.querySelector('.wh-count .mono').textContent.trim(), sel: (document.querySelector('#qScope option:checked') || {}).textContent || '' }));
+    assert(cnt.n === '1 / 1' && /^重做這一題（1）$/.test(cnt.sel), '「重做這題」應該只有這一題（D-14a）：' + JSON.stringify(cnt));
     await nav(p, '#mistakes'); await sleep(300);
   });
 

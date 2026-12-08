@@ -1,21 +1,48 @@
-// shared/notes-store.js 的單元測試：卡片增刪改、墓碑、同步比對（新的贏）。用法：node tests/notes_store.test.mjs
-// Node 沒有 IndexedDB：內文讀寫會安靜失敗、回空白，這裡只測卡片清單與同步規則。
+// shared/notes-store.js 的單元測試：卡片增刪改、墓碑、同步比對（新的贏），以及資料安全：
+// 離開頁面的暫存、寫入失敗回報、壞 JSON 備份、刪除復原、兩邊都改過留衝突副本、別的分頁改動的通知、整批拉取只寫一次清單。
+// 用法：node tests/notes_store.test.mjs（Node 沒有 IndexedDB，這裡用記憶體版代替；ctl.fail＝true 模擬寫不進去）
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
-function load(pathname = '/anatomy-quiz/notes/') {
-  const store = {}, events = [];
+function fakeIDB(ctl) {
+  const data = ctl.data || (ctl.data = new Map());
+  const db = {
+    objectStoreNames: { contains: () => true }, createObjectStore() {}, close() {},
+    transaction() {
+      const t = {}, ops = [];
+      const st = {
+        put: (v, k) => ops.push(() => data.set(k, JSON.parse(JSON.stringify(v)))),
+        delete: k => ops.push(() => data.delete(k)),
+        get: k => { const g = {}; ops.push(() => { g.result = data.has(k) ? JSON.parse(JSON.stringify(data.get(k))) : undefined; if (g.onsuccess) g.onsuccess(); }); return g; }
+      };
+      t.objectStore = () => st;
+      setTimeout(() => { if (ctl.fail) { if (t.onabort) t.onabort(); return; } ops.forEach(f => f()); ctl.tx = (ctl.tx || 0) + 1; if (t.oncomplete) t.oncomplete(); }, 0);
+      return t;
+    }
+  };
+  return { open() { const req = { result: db }; setTimeout(() => req.onsuccess && req.onsuccess(), 0); return req; } };
+}
+// opt.store／opt.ctl 給了就沿用（模擬同一台裝置重新開頁面）；opt.quota＝這個鍵寫入時丟 QuotaExceededError
+function load(pathname = '/anatomy-quiz/notes/', opt = {}) {
+  const store = opt.store || {}, events = [], ctl = opt.ctl || {}, listeners = {}, writes = {};
   const win = {
     location: { pathname },
-    localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
-    addEventListener() {}, dispatchEvent: e => events.push(e),
-    CustomEvent: class { constructor(type, o) { this.type = type; this.detail = o && o.detail; } }
+    localStorage: new Proxy({
+      getItem: k => (k in store ? store[k] : null),
+      setItem: (k, v) => { if (ctl.quota && ctl.quota(k, String(v))) throw new Error('QuotaExceededError'); store[k] = String(v); writes[k] = (writes[k] || 0) + 1; },
+      removeItem: k => { delete store[k]; }
+    }, { ownKeys: () => Object.keys(store), getOwnPropertyDescriptor: (t, k) => (k in store ? { enumerable: true, configurable: true, value: store[k] } : undefined) }),
+    indexedDB: fakeIDB(ctl),
+    addEventListener: (type, fn) => { (listeners[type] = listeners[type] || []).push(fn); }, dispatchEvent: e => events.push(e),
+    CustomEvent: class { constructor(type, o) { this.type = type; this.detail = o && o.detail; } },
+    setTimeout, clearTimeout
   };
   win.window = win;
   vm.runInNewContext(fs.readFileSync(new URL('../shared/notes-store.js', import.meta.url), 'utf8'), win);
-  return { N: win.HubNotes, store, events };
+  return { N: win.HubNotes, store, events, ctl, writes, fire: (type, e) => (listeners[type] || []).forEach(fn => fn(e)) };
 }
+const tick = (ms = 5) => new Promise(r => setTimeout(r, ms));
 const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b); // vm 裡的陣列和這裡不是同一個 realm
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('PASS', name); };
 
@@ -90,5 +117,147 @@ await t('預覽版的本機紀錄和正式版分開', () => {
 await t('壞掉的本機資料不會讓頁面當掉', () => {
   const s = load(); s.store.hub_notes_v1 = '{oops';
   const again = load(); assert.equal(again.N.list().length, 0);
+});
+
+// ---------- 資料安全（紅隊 b4：D1–D6、E1、I3）----------
+const INK = { w: 1000, h: 700, s: [{ c: '#000', z: 6, t: 'p', p: [1, 2, 50, 30, 40, 50] }] };
+await t('D1 離開頁面：內文同步寫進暫存，IndexedDB 沒寫到也讀得回來，下次開啟補寫；hasText 與內文一致', async () => {
+  const a = load(); const id = a.N.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸' });
+  a.ctl.fail = true; // 模擬頁面在 IndexedDB 寫入前就被關掉
+  a.N.putBody(id, { text: '離開前最後一句', ink: INK }, { leaving: true });
+  assert.match(a.store.hub_notes_pending_v1, /離開前最後一句/, '呼叫當下（同步）就在 localStorage');
+  assert.equal(JSON.parse(a.store.hub_notes_v1).items[id].hasText, true);
+  const b = load(undefined, { store: a.store, ctl: { data: a.ctl.data } }); // 重新開頁面
+  const body = await b.N.getBody(id);
+  assert.equal(body.text, '離開前最後一句'); assert.equal(body.ink.s.length, 1);
+  await tick(20);
+  assert.equal(b.ctl.data.get(id).text, '離開前最後一句', '補寫回 IndexedDB');
+  assert.ok(!('hub_notes_pending_v1' in b.store), '補寫成功後清掉暫存');
+  // 還沒存到就離開、連暫存都沒有的舊情況：hasText 不會先變 true
+  const c = load(); const id2 = c.N.add({ en: 'X' }); c.ctl.fail = true;
+  c.ctl.quota = k => /pending/.test(k);
+  const r = await c.N.putBody(id2, { text: '存不進去', ink: null });
+  assert.equal(r.code, 'fail'); assert.equal(c.N.get(id2).hasText, false, '內文沒存到，卡片不可以標成有筆記');
+});
+await t('D2 別的分頁改了：通知帶得出是哪幾張卡', async () => {
+  const a = load(); const id = a.N.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸' }); const other = a.N.add({ en: 'Other' });
+  const b = load(undefined, { store: a.store, ctl: a.ctl }); // 第二個分頁（共用 localStorage／IndexedDB）
+  await a.N.putBody(id, { text: 'A 分頁寫的', ink: null });
+  b.events.length = 0; b.fire('storage', { key: 'hub_notes_v1' });
+  const ev = b.events.filter(e => e.type === 'hubnotes-change').pop();
+  assert.ok(ev && ev.detail.remote, '是別處改的'); eq(ev.detail.ids, [id]); assert.equal(ev.detail.id, id);
+  assert.ok(ev.detail.ids.indexOf(other) < 0, '沒變的卡不在裡面');
+  assert.equal((await b.N.getBody(id)).text, 'A 分頁寫的', '收到通知時讀得到新內容');
+  // 開著舊內容的分頁再存：被蓋掉的那一版另存成衝突副本
+  const base0 = undefined, r = await b.N.putBody(id, { text: 'B 分頁沒看到 A 就寫的', ink: null }, { base: base0 });
+  assert.match(r.copy, /^c~conflict-/);
+  assert.equal((await b.N.getBody(r.copy)).text, 'A 分頁寫的'); assert.ok(b.N.get(r.copy).tags.includes('衝突副本'));
+});
+await t('D3 寫入失敗有回報：IndexedDB 寫不進去→暫存；清單寫不進去→list＋hubnotes-store；都不行→fail', async () => {
+  const a = load(); const id = a.N.add({ en: 'A' });
+  a.ctl.fail = true;
+  let r = await a.N.putBody(id, { text: '資料庫壞了', ink: null });
+  assert.equal(r.code, 'stashed'); assert.equal((await a.N.getBody(id)).text, '資料庫壞了', '暫存裡讀得到');
+  a.ctl.fail = false; a.ctl.quota = k => k === 'hub_notes_v1'; a.events.length = 0;
+  r = await a.N.putBody(id, { text: '清單寫不進去', ink: null });
+  assert.equal(r.code, 'list');
+  assert.ok(a.events.some(e => e.type === 'hubnotes-store' && e.detail.ok === false && e.detail.why === 'quota'));
+  assert.equal(a.N.update(id, { zh: 'x' }), false, 'update 回報沒寫進去');
+  assert.equal(a.N.health().ok, false);
+  a.ctl.quota = null; assert.equal(a.N.update(id, { zh: 'y' }), true); assert.equal(a.N.health().ok, true, '恢復後狀態也恢復');
+  // 讀不到不等於空白：不可以拿空白去推雲端
+  a.ctl.fail = true; const b = await a.N.getBody(a.N.add({ en: 'B' }));
+  assert.equal(b.failed, true); assert.equal(await a.N.toDoc(id), null);
+});
+await t('D5 刪除可復原：內文先留著，過了期限才真的清掉', async () => {
+  const a = load(); const id = a.N.add({ mod: 'bone', key: 'atlas', en: 'Atlas', zh: '寰椎', tags: ['考前'] });
+  await a.N.putBody(id, { text: '很重要', ink: INK });
+  await a.N.remove(id);
+  assert.equal(a.N.get(id), null); assert.equal(a.ctl.data.get(id).text, '很重要', '內文還在');
+  assert.equal(a.N.restore(id), true);
+  assert.equal(a.N.get(id).zh, '寰椎'); eq(a.N.get(id).tags, ['考前']); assert.equal((await a.N.getBody(id)).ink.s.length, 1);
+  assert.equal(a.N.restore(id), false, '沒有可復原的就回 false');
+  await a.N.remove(id);
+  const o = JSON.parse(a.store.hub_notes_v1); o.items[id].delAt -= 11 * 60000; a.store.hub_notes_v1 = JSON.stringify(o);
+  const b = load(undefined, { store: a.store, ctl: a.ctl }); await tick(20);
+  assert.ok(!b.ctl.data.has(id), '過期後內文清掉'); assert.equal(b.N.restore(id), false);
+  assert.equal((await b.N.toDoc(id)).deleted, true, '墓碑還在，會推上雲端');
+  // 手寫「清除」的那一份（bak）跟著內文存、讀得回來
+  const id2 = b.N.add({ en: 'Ink' }); await b.N.putBody(id2, { text: '', ink: null, bak: INK });
+  assert.equal((await b.N.getBody(id2)).bak.s.length, 1);
+  assert.equal((await b.N.toDoc(id2)).ink, '', '清除前的那一份不上雲端');
+});
+await t('D6 壞掉的清單：原字串先備份、之後的寫入不會蓋掉它；欄位型別不對會修正', () => {
+  const s = { hub_notes_v1: '{"v":1,"items":{"a~b":{"mod":"repro","en":"Testis","zh":"睪丸","tags":"oops","updatedAt":5},"bad":7}' }; // 少一個 }
+  const raw = s.hub_notes_v1, a = load(undefined, { store: s });
+  const bk = Object.keys(s).filter(k => /^hub_notes_v1_corrupt_/.test(k));
+  assert.equal(bk.length, 1); assert.equal(s[bk[0]], raw, '備份和原字串一模一樣');
+  assert.ok(a.events.some(e => e.type === 'hubnotes-store' && e.detail.why === 'corrupt')); assert.equal(a.N.health().corrupt, bk[0]);
+  a.N.add({ en: 'New' }); assert.equal(s[bk[0]], raw, '寫入後備份還在');
+  const s2 = { hub_notes_v1: '{"v":1,"items":{"a~b":{"mod":"repro","en":"Testis","zh":"睪丸","tags":"oops","updatedAt":"5"},"bad":7,"arr":[]}}' };
+  const b = load(undefined, { store: s2 });
+  eq(b.N.list().map(m => [m.id, m.tags, m.updatedAt]), [['a~b', [], 5]]); assert.doesNotThrow(() => b.N.tags());
+  // 備份不了（儲存空間滿）：不准寫入，免得蓋掉
+  const s3 = { hub_notes_v1: '{oops' }, c = load(undefined, { store: s3, ctl: { quota: k => /corrupt/.test(k) } });
+  c.N.add({ en: 'New' }); assert.equal(s3.hub_notes_v1, '{oops'); assert.equal(c.N.health().corrupt, 'lost');
+});
+await t('D4 兩邊都改過：本機未同步的修改遇到較新的雲端版本，先另存衝突副本；雲端是刪除就留本機', async () => {
+  const a = load(); const id = a.N.add({ id: 'c~quick-repro', mod: 'repro', en: 'Quick notes', zh: '隨手記', tags: ['臨時'] });
+  await a.N.putBody(id, { text: 'iPad 上課記的（沒同步過）', ink: INK });
+  const remote = { mod: 'repro', key: '', en: 'Quick notes', zh: '隨手記', tags: ['臨時'], text: '手機後來記的一行', ink: '', updatedAt: Date.now() + 60000 };
+  eq(a.N.plan(a.N.items(), { [id]: remote }).pull, [id]);
+  const k = await a.N.keepLocal(id, remote);
+  assert.equal(k.act, 'pull'); assert.match(k.id, /^c~conflict-/);
+  await a.N.applyRemote(id, remote);
+  assert.equal((await a.N.getBody(id)).text, '手機後來記的一行');
+  const copy = await a.N.getBody(k.id);
+  assert.equal(copy.text, 'iPad 上課記的（沒同步過）'); assert.equal(copy.ink.s.length, 1); assert.equal(a.N.get(k.id).dirty, true, '副本也會同步上去');
+  // 本機內容雲端都有（沒有東西會不見）：不留副本
+  const id2 = a.N.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); await a.N.putBody(id2, { text: '一樣的', ink: null });
+  eq(await a.N.keepLocal(id2, { mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢', tags: ['別台加的'], text: '一樣的', ink: '', updatedAt: Date.now() + 9e5 }), { act: 'pull' });
+  // 雲端墓碑較新、本機有沒同步的內容：不刪，改成推上去
+  const k3 = await a.N.keepLocal(id2, { mod: 'repro', key: 'ovary', deleted: true, updatedAt: Date.now() + 9e6 });
+  assert.equal(k3.act, 'push'); assert.equal(k3.why, 'deleted'); assert.ok(a.N.get(id2).updatedAt > Date.now() + 8e6, '比墓碑新');
+  // 沒有未同步修改的卡：照常換成雲端版
+  a.N.markClean(id2, a.N.get(id2).updatedAt);
+  eq(await a.N.keepLocal(id2, { text: 'x', updatedAt: Date.now() + 9e7 }), { act: 'pull' });
+  // 反方向：本機較新要推上去，但雲端那份在上次同步後被別台改過 → 雲端那份另存副本
+  await a.N.putBody(id2, { text: '這台又改了', ink: null });
+  const c = await a.N.keepRemote(id2, { mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢', text: '別台在這之間寫的', ink: '', updatedAt: a.N.get(id2).sv + 1 });
+  assert.match(c, /^c~conflict-/); assert.equal((await a.N.getBody(c)).text, '別台在這之間寫的');
+  assert.equal(await a.N.keepRemote(id2, { text: '上次同步的那一版', ink: '', updatedAt: a.N.get(id2).sv }), '', '雲端沒被別台動過：直接推');
+});
+await t('D4 同一張構造卡兩台各建一次（一邊有內文、一邊空白）：不留副本，內文留著、標籤合起來', async () => {
+  // 這台剛建（空白、較新），雲端那張有內文 → 把雲端內文接過來再推
+  const a = load(); const id = a.N.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', tags: ['這台'] });
+  const R = { mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', tags: ['別台'], text: '別台寫的', ink: JSON.stringify(INK), updatedAt: a.N.get(id).updatedAt - 5000 };
+  eq(a.N.plan(a.N.items(), { [id]: R }).push, [id]);
+  assert.equal(await a.N.keepRemote(id, R), '');
+  const d = await a.N.toDoc(id);
+  assert.equal(d.text, '別台寫的'); assert.equal(d.ink, R.ink); eq(d.tags, ['這台', '別台']); assert.equal(a.N.list().length, 1, '沒有多出副本卡');
+  // 這台有內文（沒同步過），雲端那張較新但空白 → 留這台的內文，推上去
+  const b = load(); const id2 = b.N.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸' }); await b.N.putBody(id2, { text: '這台寫的', ink: null });
+  const k = await b.N.keepLocal(id2, { mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', tags: ['別台'], text: '', ink: '', updatedAt: Date.now() + 60000 });
+  assert.equal(k.act, 'push'); assert.equal(k.why, 'blank'); assert.ok(b.N.get(id2).updatedAt > Date.now() + 50000);
+  eq(b.N.get(id2).tags, ['別台']); assert.equal((await b.N.toDoc(id2)).text, '這台寫的'); assert.equal(b.N.list().length, 1);
+});
+await t('E1 從雲端拉一批卡：清單只寫一次、只通知一次', async () => {
+  const a = load(); const docs = Array.from({ length: 100 }, (_, i) => ['c~r' + i, { mod: '', en: 'R' + i, zh: '', tags: [], text: 't' + i, ink: '', updatedAt: 10 + i }]);
+  a.events.length = 0; a.writes.hub_notes_v1 = 0; a.ctl.tx = 0;
+  assert.equal(await a.N.applyRemoteAll(docs), true);
+  assert.equal(a.N.list().length, 100); assert.equal(a.writes.hub_notes_v1, 1, '清單寫入次數');
+  assert.equal(a.events.filter(e => e.type === 'hubnotes-change').length, 1); assert.ok(a.ctl.tx <= 3, 'IndexedDB 交易數 ' + a.ctl.tx);
+  assert.equal((await a.N.getBody('c~r99')).text, 't99');
+  // 內文寫不進去：清單不可以先改（不然卡片在、內文空）
+  a.ctl.fail = true;
+  assert.equal(await a.N.applyRemoteAll([['c~zz', { en: 'Z', text: 'z', updatedAt: 999 }]]), false); assert.equal(a.N.get('c~zz'), null);
+});
+await t('I3 雲端上限：快到先提醒，超過講清楚不會同步', () => {
+  const { N } = load();
+  assert.equal(N.limitNote({ text: 'a'.repeat(1000), ink: null }), '');
+  assert.match(N.limitNote({ text: 'a'.repeat(85000), ink: null }), /已用雲端上限的 85%/);
+  assert.match(N.limitNote({ text: 'a'.repeat(100000), ink: null }), /超過 10 萬字.*不會同步到雲端/);
+  assert.equal(N.tooBig('字'.repeat(99999), 0), ''); assert.equal(N.tooBig('字'.repeat(100000), 0), '打字超過 10 萬字');
+  assert.equal(N.tooBig('', 890000), '手寫太多'); assert.equal(N.tooBig('字'.repeat(90000), 800000), '打字加手寫太大', '各自沒超過但合起來超過一份文件');
 });
 console.log(n + ' passed');

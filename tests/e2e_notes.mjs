@@ -67,12 +67,20 @@ try {
   assert.equal(await p.evalJs(`HubNotes.getBody('bone~acromion').then(b => b.ink && b.ink.s.length)`), 2);
   ok('重新整理後打字與手寫都還在');
 
-  // 刪除要按兩次
+  // 刪除要按兩次；同一個位置連點兩下（間隔不到半秒）不算確認；刪掉後提示上有「復原」
   await p.evalJs(`document.getElementById('edDel').click()`); await sleep(100);
   assert.equal(await p.evalJs(`HubNotes.list().length`), 2, '按一次不會刪');
+  await p.evalJs(`document.getElementById('edDel').click()`); await sleep(500);
+  assert.equal(await p.evalJs(`HubNotes.list().length`), 2, '連點兩下不算確認');
   await p.evalJs(`document.getElementById('edDel').click()`); await sleep(400);
   assert.equal(await p.evalJs(`HubNotes.list().length`), 1);
   ok('刪除要按兩次');
+  assert.equal(await p.evalJs(`(document.querySelector('#toast.on button') || {}).textContent`), '復原');
+  await p.evalJs(`document.querySelector('#toast button').click()`); await sleep(400);
+  assert.equal(await p.evalJs(`HubNotes.list().length`), 2);
+  assert.deepEqual(await p.evalJs(`HubNotes.getBody('bone~acromion').then(b => [b.text, b.ink && b.ink.s.length])`), ['肩胛棘末端', 2]);
+  assert.deepEqual(await p.evalJs(`HubNotes.get('bone~acromion').tags`), ['考前']);
+  ok('刪除後按「復原」：卡片、標籤、打字、手寫都回來');
   assert.deepEqual(jsErrors(p), []);
   await p.close();
 

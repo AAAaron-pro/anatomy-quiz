@@ -49,9 +49,10 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .icon-btn{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);display:inline-grid;place-items:center;padding:0}
 .pill{min-height:44px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:0 14px;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .pill .dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.pill #syncShort{display:none}
 .pill[data-s="ok"] .dot{background:var(--ok)}
 .pill[data-s="busy"] .dot{background:var(--tint);animation:blink 1s infinite alternate}
-.pill[data-s="err"] .dot,.pill[data-s="rules"] .dot,.pill[data-s="other"] .dot{background:var(--bad)}
+.pill[data-s="err"] .dot,.pill[data-s="rules"] .dot,.pill[data-s="other"] .dot,.pill[data-s="big"] .dot{background:var(--bad)}
 @keyframes blink{to{opacity:.3}}
 
 /* ---- 篩選 ---- */
@@ -127,17 +128,18 @@ dialog::backdrop{background:rgba(10,16,15,.45);backdrop-filter:blur(3px);-webkit
 .ed-tags .tag.mod{padding:0 10px}
 .ed-tags input{flex:1 1 120px;min-width:100px;min-height:44px;border:0;background:none;font-size:16px;padding:0 4px}
 .ed-tags input:focus{outline:none}
-.ed-sug{display:contents}
+.ed-taglist,.ed-sug{display:contents} /* 標籤、輸入框、建議各自重畫，輸入框本身不重建（打到一半的字與焦點不會被洗掉） */
 .ed-sug button{min-height:44px;border:1px dashed var(--line);background:none;border-radius:8px;padding:0 10px;font-size:13px;color:var(--muted)}
 .ed-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 22px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:18px;align-content:start}
 .ed-sec h3{margin:0 0 6px;font:700 13px var(--f-body);color:var(--muted);letter-spacing:.06em;display:flex;align-items:center;gap:8px}
-.ed-sec h3 small{font-weight:400;letter-spacing:0}
 #edText{width:100%;min-height:120px;max-height:50dvh;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;font-size:16px;line-height:1.7;field-sizing:content}
-.saved{font-size:12px;color:var(--muted);margin-left:auto;font-weight:400;letter-spacing:0}
+.saved{font-size:12px;color:var(--muted);margin-left:auto;font-weight:400;letter-spacing:0;text-align:right;min-width:0}
 
 
 #toast{position:fixed;z-index:20;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:calc(100vw - 32px);background:var(--ink);color:var(--ground);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
 #toast.on{opacity:1}
+#toast button{pointer-events:none;min-width:44px;min-height:44px;margin:-10px -12px -10px 8px;padding:0 12px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#toast.on button{pointer-events:auto} /* 「復原」：提示本身不擋點擊，只有這顆按得到 */
 
 /* 平板直向與手機：編輯卡片佔滿整個畫面 */
 @media (max-width:900px){
@@ -148,9 +150,9 @@ dialog::backdrop{background:rgba(10,16,15,.45);backdrop-filter:blur(3px);-webkit
   .top h1{font-size:19px}
   .top .btn.primary span{display:none}
   .top .btn.primary{padding:0 14px}
-  .pill{width:44px;padding:0;justify-content:center}
-  .pill span:not(.dot){display:none} /* 手機只留狀態燈，文字放在 aria-label／title */
-  .pill .dot{width:12px;height:12px}
+  .pill{padding:0 10px;gap:6px}
+  .pill #syncTxt{display:none} /* 手機放不下整句：換成兩三個字的短狀態（登入／已同步／同步失敗…），整句在 aria-label，按下去會顯示 */
+  .pill #syncShort{display:inline}
   .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
   .card{min-height:104px}
   .card .en{font-size:15.5px}

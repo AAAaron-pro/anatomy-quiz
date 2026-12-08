@@ -570,7 +570,7 @@ const KEYF = path.resolve(ROOT, '..', '_private_backups', 'hub_image_key.txt');
 if (fs.existsSync(KEYF)) {
   const KEY = fs.readFileSync(KEYF, 'utf8').trim();
   const stub = 'export function onUser(f){setTimeout(()=>f({uid:"t"}),300);return()=>{}}export async function getImageKey(){return ' + JSON.stringify(KEY) + '}' +
-    ['isReady', 'takeRedirectError', 'signIn', 'signOut', 'getProgress', 'putProgress', 'putExamDate', 'touchUser', 'getCorrections', 'putCorrection', 'isAdmin'].map((n) => 'export async function ' + n + '(){return null}').join('');
+    ['isReady', 'takeRedirectError', 'signIn', 'signOut', 'getProgress', 'syncProgress', 'fingerprint', 'putExamDate', 'touchUser', 'getCorrections', 'putCorrection', 'isAdmin'].map((n) => 'export async function ' + n + '(){return null}').join('');
   const p = await page(1440, 900, false); let plain = 0;
   p.client.onSession(p.sessionId, (m, a) => {
     if (m !== 'Fetch.requestPaused') return;

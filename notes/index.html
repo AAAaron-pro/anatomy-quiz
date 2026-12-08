@@ -17,7 +17,7 @@
   <h1>筆記區</h1>
   <span class="count" id="count" data-testid="notes-count"></span>
   <span class="spacer"></span>
-  <button type="button" class="pill" id="sync" data-s="local" data-testid="notes-sync"><span class="dot"></span><span id="syncTxt">只存在這台裝置</span></button>
+  <button type="button" class="pill" id="sync" data-s="local" data-testid="notes-sync"><span class="dot"></span><span id="syncTxt">只存在這台裝置・登入同步</span><span id="syncShort">登入</span></button>
   <button type="button" class="btn primary" id="addBtn" data-testid="notes-add" aria-label="新增卡片">＋<span>新增卡片</span></button>
 </header>
 <div class="filters">
@@ -48,10 +48,10 @@
       <button type="button" class="icon-btn" id="edClose" aria-label="關閉">✕</button>
     </div>
   </div>
-  <div class="ed-tags" id="edTags"></div>
+  <div class="ed-tags" id="edTags"><span class="ed-taglist" id="edTagList"></span><input id="edTagIn" placeholder="＋ 加標籤（Enter）" aria-label="加標籤" autocomplete="off" enterkeyhint="done"><span class="ed-sug" id="edSug"></span></div>
   <div class="ed-body" id="edBody">
     <section class="ed-sec"><h3>打字 <span class="saved" id="edSaved"></span></h3><textarea id="edText" placeholder="在這裡打字。iPad 也可以直接用 Apple Pencil 在框裡寫，會自動轉成文字。" data-testid="notes-text"></textarea></section>
-    <section class="ed-sec"><h3>手寫／畫畫 <small class="muted" id="inkHint"></small></h3><div id="ink" data-testid="notes-ink"></div></section>
+    <section class="ed-sec"><h3>手寫／畫畫</h3><div id="ink" data-testid="notes-ink"></div></section>
   </div>
 </dialog>
 

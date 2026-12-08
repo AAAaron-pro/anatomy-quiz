@@ -209,6 +209,7 @@ def main() -> None:
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         assert not SIMPLIFIED.search(text), f"[{uid}] 有簡體字"
         p.write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
+        unit_merge.sync_total(uid, d)
         core = [q for q in d["quiz"] if not q.get("ext")]
         print(f"[{uid}] 短版 {st['short']}、新題 {st['add']}、單元更新 {st['units']}、新標考古 {st['exam']}、對到考古重點 {st['pts']}/{len(d['quiz'])} 題、沒套 {len(st['stale'])}；"
               f"測驗預設 {len(core)} 題（考古重點 {sum(bool(q.get('pts')) for q in core)}、考古卷原題 {sum(not q.get('pts') for q in core)}），延伸題 {len(d['quiz']) - len(core)}")

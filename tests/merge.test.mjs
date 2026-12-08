@@ -6,6 +6,7 @@ const M = require('../shared/merge.js');
 const DAY = 864e5, now = Date.UTC(2026, 10, 29);
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('PASS', name); };
 
+const clone = (x) => JSON.parse(JSON.stringify(x));
 const f = (last, due, S = 5) => ({ lastReview: last, due, stability: S, difficulty: 5, reps: 1, lapses: 0 });
 
 t('較新一次複習的紀錄勝出', () => {
@@ -27,7 +28,8 @@ t('雲端是空的不會改動本機', () => {
 });
 t('本機是空的就採用雲端', () => {
   const remote = { units: { a: { fsrs: f(now, now) } } };
-  assert.equal(M.mergeState(null, remote).state, remote);
+  const r = M.mergeState(null, remote, now);
+  assert.deepEqual(r.state, remote); assert.equal(r.changed, true);
 });
 t('同樣的資料合併兩次結果不變（冪等）', () => {
   const a = { units: { u: { fsrs: f(now - DAY, now) } } }, b = { units: { u: { fsrs: f(now - 3 * DAY, now) } } };
@@ -90,10 +92,10 @@ t('弱點狀態依 wTs 取較新的一份，與排程分開比', () => {
   const m2 = M.mergeState(B, A).state.units.u;
   assert.deepEqual([m2.fsrs.lastReview, m2.weak], [now, true], '合併順序不影響結果');
 });
-t('錯題次數取兩邊最大值，不是跟著弱點勝出的一方', () => {
+t('錯幾次跟著弱點狀態一起取 wTs 較新的一份；兩邊都沒有 wTs 的舊資料才取較大值', () => {
   const A = { units: { u: { weak: true, wTs: 100, wrong: 5 } } }, B = { units: { u: { weak: false, wTs: 300, wrong: 3 } } };
-  const m = M.mergeState(A, B).state.units.u;
-  assert.deepEqual([m.weak, m.wrong], [false, 5]);
+  for (const m of [M.mergeState(A, B, now).state.units.u, M.mergeState(B, A, now).state.units.u]) assert.deepEqual([m.weak, m.wrong, m.wTs], [false, 3, 300]);
+  assert.equal(M.mergeState({ units: { u: { wrong: 2 } } }, { units: { u: { wrong: 4 } } }, now).state.units.u.wrong, 4);
 });
 t('每天已新學數逐天取較大值，不被較新的一方整包覆蓋', () => {
   const A = { units: {}, prefs: { introduced: { '2026-11-29': 20, '2026-11-28': 5 } }, savedAt: 1 };
@@ -176,5 +178,84 @@ t('清除刷題紀錄（qz）：清除前的錯題、測驗、作答、弱點丟
   assert.deepEqual(Object.keys(r2.state.qwrong), ['q2']);
   assert.equal(r2.state.units.u.wrong, 0);
   assert.equal(M.mergeState(r2.state, old).changed, false, '冪等');
+});
+// ---- 紅隊 B5 擋下的情境 ----
+const HOUR = 36e5;
+t('B5-02 時鐘快一天的裝置按了清除（qz 在未來）：不會刪掉正常裝置之後的錯題、測驗、弱點，未來的 qz 作廢', () => {
+  const fast = { units: {}, qwrong: {}, sessions: [], qz: now + DAY };
+  const mine = { units: { u1: { wrong: 1, streak: 0, weak: true, wTs: now + 3 * HOUR, src: '測驗：q1' } }, qwrong: { q1: { n: 1, ts: now + 3 * HOUR } },
+    sessions: [{ id: 's1', t0: now + 3 * HOUR - 60000, t1: now + 3 * HOUR, it: [{ q: 'q1' }] }] };
+  for (const r of [M.mergeState(mine, fast, now + 3 * HOUR + 1000), M.mergeState(fast, mine, now + 3 * HOUR + 1000)]) {
+    assert.equal(r.state.qwrong.q1.n, 1); assert.equal(r.state.sessions.length, 1); assert.equal(r.state.units.u1.weak, true);
+    assert.equal(r.state.qz || 0, 0, '未來的清除時間不留在合併結果裡（寫回雲端後也就修好了）');
+  }
+  // 年份錯成 2030 的那一次清除：之後每天同步都不受影響；時鐘正常的裝置清除（qz ≤ 現在）照常生效
+  const y2030 = { units: {}, qwrong: {}, qz: Date.UTC(2030, 0, 1) };
+  assert.ok(M.mergeState({ units: {}, qwrong: { q9: { n: 1, ts: now + 5 * DAY } } }, y2030, now + 5 * DAY + 1).state.qwrong.q9);
+  assert.equal(M.mergeState({ units: {}, qwrong: { q9: { n: 1, ts: now - DAY } } }, { units: {}, qz: now }, now + 1).state.qwrong.q9, undefined);
+});
+t('B5-02 排程：未來時間的那份遇到時間正常的一律讓；只有它一份時留下，時間改成現在、間隔不變', () => {
+  const fast = { units: { u: { fsrs: { ...f(now + DAY, now + 4 * DAY), reps: 2 } } } };
+  const mine = { units: { u: { fsrs: { ...f(now + 2 * HOUR, now + 3 * DAY), reps: 3 } } } };
+  const at = now + 2 * HOUR + 1000;
+  assert.equal(M.mergeState(mine, fast, at).state.units.u.fsrs.reps, 3);
+  assert.equal(M.mergeState(mine, fast, at).changed, false, '本機剛做的這次複習不會被換掉');
+  assert.equal(M.mergeState(fast, mine, at).state.units.u.fsrs.reps, 3);
+  const alone = M.mergeState({ units: {} }, fast, at).state.units.u.fsrs;
+  assert.deepEqual([alone.reps, alone.lastReview, alone.due - alone.lastReview], [2, at, 3 * DAY]);
+  // 容忍值以內（2 分鐘）的時鐘誤差照一般「較新的贏」
+  const near = { units: { u: { fsrs: { ...f(at + 60000, at + DAY), reps: 9 } } } };
+  assert.equal(M.mergeState(mine, near, at).state.units.u.fsrs.reps, 9);
+});
+t('B5-02 clearNow：本機的時間戳比時鐘超前也清得掉，寫出的 qz 不會落在未來太遠', () => {
+  const s = { units: { u: { wrong: 2, weak: true, wTs: now + 30000 } }, qwrong: { q1: { n: 1, ts: now + 30000 }, q2: { n: 1, ts: now + 9 * DAY } }, sessions: [], attempts: [] };
+  const qz = M.clearNow(s, now);
+  assert.deepEqual([Object.keys(s.qwrong).length, s.units.u.wrong, s.units.u.weak, s.qz], [0, 0, false, qz]);
+  assert.ok(qz > now && qz <= now + M.TOL, 'qz 仍在容忍值以內，別台不會把它當成未來而作廢');
+});
+t('B5-05 每日新單元：依 npdTs 取較晚改的那份，不看每次作答都會變的 savedAt；沒有 npdTs 的舊資料輸給有的', () => {
+  const desk = { units: {}, prefs: { newPerDay: 50, npdTs: now, introduced: {} }, savedAt: now };
+  const ipad = { units: {}, prefs: { newPerDay: 20, introduced: {} }, savedAt: now + HOUR }; // 舊分頁之後又做了一次複習
+  assert.equal(M.mergeState(ipad, desk, now + HOUR).state.prefs.newPerDay, 50);
+  assert.equal(M.mergeState(desk, ipad, now + HOUR).state.prefs.newPerDay, 50);
+  const back = { units: {}, prefs: { newPerDay: 20, npdTs: now + 2 * HOUR }, savedAt: now + 2 * HOUR }; // 之後改回 20
+  assert.deepEqual([M.mergeState(desk, back, now + DAY).state.prefs.newPerDay, M.mergeState(back, desk, now + DAY).state.prefs.npdTs], [20, now + 2 * HOUR]);
+  // 兩邊都是舊資料（沒有 npdTs）：改過的值（不是預設 20）贏，結果與合併順序無關
+  const o1 = { units: {}, prefs: { newPerDay: 20 }, savedAt: 9 }, o2 = { units: {}, prefs: { newPerDay: 30 }, savedAt: 1 };
+  assert.deepEqual([M.mergeState(o1, o2, now).state.prefs.newPerDay, M.mergeState(o2, o1, now).state.prefs.newPerDay], [30, 30]);
+});
+t('B5-06 清除後才答錯的那一份只算清除後那一次，合併順序不影響', () => {
+  const Q = now - DAY, T = now - HOUR;
+  const desk = { units: { u1: { wrong: 0, streak: 0, weak: false } }, qwrong: {}, qz: Q }; // 桌機清除了
+  const ipad = { units: { u1: { wrong: 4, streak: 0, weak: true, wTs: T } }, qwrong: { q1: { n: 4, ts: T } } }; // iPad 不知道，累計 3 次後又錯 1 次
+  for (const m of [M.mergeState(ipad, desk, now).state, M.mergeState(desk, ipad, now).state]) assert.deepEqual([m.qwrong.q1.n, m.units.u1.wrong, m.units.u1.weak, m.qz], [1, 1, true, Q]);
+  // 紅隊的最小反例：三份紀錄不管先併哪兩份結果都一樣
+  const a = { units: { u0: { wrong: 3 } } }, b = { units: { u0: { wTs: T } } }, c = { qz: Q };
+  const mg = (x, y) => M.mergeState(x, y, now).state;
+  assert.deepEqual(mg(mg(a, b), c), mg(a, mg(b, c)));
+  // 已經知道這次清除的裝置（qz 相同）之後累計的次數照算
+  const known = { units: {}, qwrong: { q1: { n: 3, ts: T } }, qz: Q };
+  assert.equal(mg(known, desk).qwrong.q1.n, 3);
+});
+t('B5-04 雲端或本機有壞值：不拋例外，壞掉的單元、錯題、測驗不會併進來', () => {
+  const local = { units: { u1: { wrong: 1 }, u2: 7 }, qwrong: { q1: { n: 1, ts: 1 }, q2: null }, sessions: 'x', prefs: null };
+  const remote = { units: { u1: 5, u3: null, u4: { seen: 3 } }, qwrong: { q1: null, q3: 'x' }, sessions: [null, 3, { id: 'a', it: [] }, { id: 'b' }], prefs: 'p', qz: 'x' };
+  const m = M.mergeState(local, remote, now).state;
+  assert.deepEqual([m.units, m.qwrong, m.sessions], [{ u1: { wrong: 1 }, u4: { seen: 3 } }, { q1: { n: 1, ts: 1 } }, [{ id: 'a', it: [] }]]);
+  for (const bad of [5, 'x', [], [1], true]) { assert.equal(M.mergeState(local, bad, now).changed, false); assert.ok(M.mergeState(bad, remote, now).state.units.u4); }
+  assert.equal(M.mergeState({ units: 'x', qwrong: 3 }, { units: null, qwrong: [] }, now).state.units.constructor, Object);
+  assert.equal(M.summarize({ units: { a: 5, b: { fsrs: 'x' } } }, 3, now).learned, 0);
+  assert.equal(M.clearQuiz({ units: { a: null }, qwrong: 5, sessions: [null], attempts: [null, 3] }, now), true);
+});
+t('B5-18 兩台各 60 次測驗、對方的都比較舊：合併結果和本機一樣時 changed=false', () => {
+  const s = (id, t0) => ({ id, k: 'quiz', m: 'drill', t0, t1: t0 + 1000, n: 5, ok: 3, it: [] });
+  const mine = { units: {}, sessions: Array.from({ length: 60 }, (_, i) => s('a' + i, now - 60 * HOUR + i * HOUR)) };
+  const old = { units: {}, sessions: Array.from({ length: 60 }, (_, i) => s('b' + i, now - 90 * DAY + i * HOUR)) };
+  const r = M.mergeState(mine, old, now);
+  assert.equal(r.changed, false); assert.deepEqual(r.state.sessions, mine.sessions);
+  assert.equal(M.mergeState(old, mine, now).changed, true);
+  // 同一毫秒開始的兩次測驗維持本機原來的先後（不會因為重排而誤報有變動）
+  const tie = { units: {}, sessions: [s('z', now), s('a', now)] };
+  assert.equal(M.mergeState(tie, clone(tie), now).changed, false);
 });
 console.log(`\n${n} passed`);
