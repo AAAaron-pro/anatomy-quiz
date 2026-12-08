@@ -12,6 +12,7 @@
   var META = D.meta || {}; // 沒有 meta 時沿用生殖系統的預設值
   var REF_TEXT = META.refText || '非生殖構造，在圖上用來定位鄰近的生殖器官。';
   var GROUPS = META.groups || [['M', '公畜'], ['F', '母畜']];
+  var GROUP_WORD = GROUPS.every(function (g) { return g[0] === 'M' || g[0] === 'F'; }) ? '公母' : '分區'; // 神經、肌肉的分組是部位，不是公母（錯題本篩選列的字要跟著換）
   var TABLES = D.tables || []; // 選配：[{id, title, note?, cols:[...], rows:[[...]]}]
   var U = D.units, FIGS = D.figs, QUIZ = D.quiz, IMG_BASE = META.imgBase || '../'; // 整合站每個單元的圖片放在自己資料夾裡（imgBase './'）
   var TIER = {
@@ -1577,7 +1578,7 @@
   }
   function mkChips(items) {
     var ms = items.map(mkMeta), cnt = function (sx, tr) { return ms.filter(function (m) { return mkOk(m, sx, tr); }).length; };
-    var sexRow = META.quizGroups === false ? '' : '<div class="filter" role="group" aria-label="公母">' + [['all', '公母都看']].concat(GROUPS).map(function (g) { return '<button class="chip" data-mksex="' + esc(g[0]) + '" aria-pressed="' + (MK.sex === g[0]) + '">' + esc(g[1]) + '<span class="mono">' + cnt(g[0], MK.tier) + '</span></button>'; }).join('') + '</div>';
+    var sexRow = META.quizGroups === false ? '' : '<div class="filter" role="group" aria-label="' + GROUP_WORD + '">' + [['all', GROUP_WORD === '公母' ? '公母都看' : '全部分區']].concat(GROUPS).map(function (g) { return '<button class="chip" data-mksex="' + esc(g[0]) + '" aria-pressed="' + (MK.sex === g[0]) + '">' + esc(g[1]) + '<span class="mono">' + cnt(g[0], MK.tier) + '</span></button>'; }).join('') + '</div>';
     var tierRow = '<div class="filter" role="group" aria-label="標示等級（可多選）">' + tierChips('mktier', MK.tier, function (t) { var o = {}; o[t] = 1; return cnt(MK.sex, o); }) + '</div>';
     return '<div class="mk-filters">' + sexRow + tierRow + '</div>';
   }
