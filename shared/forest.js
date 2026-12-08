@@ -143,18 +143,28 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function lockTxt(id) { return units[id] && units[id].ready ? '校正中，還不能進入' : '講義待補，還不能進入'; }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
 
-  // 地面分層（12-08 使用者要森林更有深度）：遠山脊、中景草地、前景地面三層實心地形，越遠越淡越偏藍（空氣透視），
-  // 地形頂端留一條細線維持線條風格；遠景與中景各蓋一層薄霧。全是靜態圖層，不加濾鏡，iPad 不多算動畫
-  function ridge(top, amp, n, seed) { // 0–100 的 viewBox：top＝稜線平均高度、amp＝起伏
-    var d = 'M0 ' + top, step = 100 / n;
-    for (var i = 0; i < n; i++) { var y = top + amp * Math.sin(seed + i * 1.9) * (i % 2 ? 1 : -0.6); d += ' Q' + (i * step + step / 2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + ((i + 1) * step).toFixed(1) + ' ' + top; }
-    return d;
+  // 地面（12-08 使用者：要俯視一點、地面不要一條直線、保留線條與留白）：不塗實心，只用線條。
+  // 每層幾段彎曲的地面線（不畫滿整寬，中間留白），越遠越密、越細、越淡；中景有一條彎進遠方的小路。
+  function arc(x0, x1, y, bow, wob) { // 一段微彎的地面線：兩端略低（俯視時地面的弧度），中間帶一點起伏
+    var xm = (x0 + x1) / 2;
+    return 'M' + x0 + ' ' + (y + bow).toFixed(1) + ' C' + (x0 + (x1 - x0) * 0.3).toFixed(1) + ' ' + (y - bow * 0.6 + wob).toFixed(1) + ' ' + (xm + (x1 - x0) * 0.2).toFixed(1) + ' ' + (y - bow * 0.4 - wob).toFixed(1) + ' ' + x1 + ' ' + (y + bow * 0.7).toFixed(1);
   }
-  var GROUND = [[0, 46, 14, 4, 1.1], [1, 27, 9, 4, 2.3], [2, 12, 6, 3, 0.4]].map(function (g) {
-    var h = g[1] + 6, line = ridge(g[2] + 1, g[2], g[3] * 2, g[4]); // 圖框底部比畫面低 6%，視差平移時不露底
-    // 薄霧放在下一層的最前面：蓋住後一層（遠景變淡），但在這一層地面之下
-    return (g[0] ? '<div class="haze z' + g[0] + '"></div>' : '') +
-      '<svg class="ground g' + g[0] + '" style="height:' + h + '%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="gf" d="' + line + ' V100 H0 Z"/><path class="gl" d="' + line + '"/></svg>';
+  var GROUND = [
+    // 遠景：地平線附近，短、密、細（y＝從上往下的 %）
+    [[2, 16, 52.5, .8, .3], [21, 38, 51.8, .7, -.3], [47, 60, 52.8, .6, .2], [66, 84, 52, .8, -.2], [88, 99, 52.6, .6, .3], [8, 27, 55.6, 1, .4], [36, 52, 56.2, .9, -.3], [71, 93, 55.8, 1, .3]],
+    // 中景：間距拉開、線段變長
+    [[-4, 18, 62, 1.6, .6], [27, 44, 63.5, 1.2, -.5], [80, 104, 62.5, 1.6, .5], [3, 29, 70.5, 2, -.6], [70, 96, 71, 2, .6], [-6, 14, 80, 2.4, .8], [86, 106, 79, 2.4, -.7]],
+    // 前景：最寬、最疏
+    [[16, 40, 88.5, 3, -1], [60, 86, 90, 3, 1], [-8, 12, 97, 3, .8]]
+  ].map(function (rows, b) {
+    var d = rows.map(function (r) { return arc(r[0], r[1], r[2], r[3], r[4]); }).join(' ');
+    // 中景的小路：從前景右下方彎進遠方，越遠越窄（兩條邊線，中間斷開留白）
+    var path = b === 1 ? '<path class="road" d="M74 101 C66 90 52 86 50 78 S58 66 56 61 S52 56 53.5 53.4"/><path class="road" d="M88 101 C80 92 64 87 62 78 M61.2 72 C62 66 59 63 58.6 60.5 S56 56 54.6 53.4"/>' : '';
+    // 池塘（12-08 使用者：加個池塘讓視線拉遠）：扁橢圓水岸（近岸斷開留白）、幾道水紋、遠山與樹的倒影，全是線
+    var pond = b === 1 ? '<g class="pond" transform="translate(42.8 79.3) scale(.66 .74) translate(-39 -80.2)"><path d="M30.6 80.4 C30.8 78.2 35 77 39.5 77.1 C44.6 77.2 47.6 78.4 47.4 80.2"/><path d="M47.2 80.9 C46.6 82.6 43 83.4 39 83.3"/><path d="M34.6 83 C32.4 82.6 30.9 81.8 30.6 80.9"/>' +
+      '<path class="rip" d="M34 79.4 H37.6 M41.6 80.6 H45 M36.4 81.9 H39.8"/><path class="refl" d="M38.6 78.2 L40.2 81.4 L41.8 78.2 M40.2 78.2 V77.6 M43.2 78.3 C43.9 79.3 44.6 79.3 45.3 78.3"/>' +
+      '<path class="reed" d="M46.6 80.6 C46.4 79 46.2 78.2 45.8 77.4 M47.2 80.4 C47.3 78.9 47.5 78 47.9 77.2 M30.9 80.6 C30.7 79.3 30.4 78.6 30 78"/></g>' : '';
+    return '<svg class="ground g' + b + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/>' + path + pond + '</svg>';
   });
   function mount(list, enter) {
     onEnter = enter;
@@ -185,7 +195,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     h += '</div></div><button type="button" class="f-menu-btn" aria-expanded="false" aria-controls="fMenu">單元</button>' +
       '<nav class="f-menu" id="fMenu" aria-label="單元" hidden><div class="f-menu-h">在森林裡找單元</div>' +
       list.map(function (u) { var lk = locked(u.id); return '<button type="button" data-find="' + u.id + '"' + (lk ? ' aria-disabled="true" class="lk"' : '') + ' style="--c:' + (lk ? 'var(--lock)' : col(u.id)) + '"><i></i><span>' + u.name + '</span><small>' + (lk ? (u.ready ? '🔒 校正中' : '🔒 講義待補') : u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
-      '</nav><button type="button" class="f-reset" hidden>↩ 縮回全景</button><div class="f-guide" role="status"></div>';
+      '</nav><button type="button" class="f-reset" hidden>縮回全景</button><div class="f-guide" role="status"></div>';
     root.innerHTML = h;
     world = root.querySelector('.world'); focused = null; centers = null; bands = [].slice.call(root.querySelectorAll('.band'));
     fit();
@@ -251,14 +261,13 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     focused = id;
     var sp = id && spotEl(id);
     centers = null;
-    if (!sp) { world.style.transform = ''; root.classList.remove('focused'); root.querySelector('.f-reset').hidden = true; return; }
+    if (!sp) { setZ(1, 0, 0, true); root.classList.remove('focused'); return; }
     // 先在沒有縮放的狀態量位置（關掉過渡，否則量到的是動畫中途），再把藏身處拉到畫面中間偏下、放大
     world.style.transition = 'none'; world.style.transform = '';
     var c = center(sp), W = innerWidth, H = innerHeight, k = 1.45;
     world.offsetWidth; world.style.transition = '';
-    world.style.transformOrigin = c[0] + 'px ' + c[1] + 'px';
-    world.style.transform = 'translate(' + (W / 2 - c[0]) + 'px,' + (H * 0.55 - c[1]) + 'px) scale(' + k + ')';
-    root.classList.add('focused'); root.querySelector('.f-reset').hidden = false;
+    setZ(k, W / 2 - c[0] * k, H * 0.55 - c[1] * k, true);
+    root.classList.add('focused');
     root.querySelector('.f-guide').classList.remove('on'); // 聚焦後只留「再點一下」那句，不要兩句提示
   }
   // 上鎖的：不聚焦、不進入，只讓圖示冒一下、鎖鍊晃一下，泡泡說「校正中」
@@ -278,6 +287,56 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     centers = null;
     // 聚焦 → 提示事件 → 圖標出現；聚焦期間不自己躲回去，按「縮回全景」才收
     setTimeout(function () { if (focused === id) { show(id, 0); sp.classList.add('fx'); } }, RM ? 0 : 1700);
+  }
+  // 鏡頭縮放（12-08 使用者：手機平板要能兩指縮放、拖曳找單元）：world 以左上角為原點 translate＋scale
+  var Z = { k: 1, x: 0, y: 0 };
+  function setZ(k, x, y, anim) {
+    var W = innerWidth, H = innerHeight;
+    k = Math.max(1, Math.min(3, k));
+    Z.k = k; Z.x = Math.min(0, Math.max(W * (1 - k), x)); Z.y = Math.min(0, Math.max(H * (1 - k), y)); // 不讓森林拖出畫面
+    if (k < 1.02) { Z.k = 1; Z.x = Z.y = 0; }
+    world.style.transition = anim ? '' : 'none';
+    world.style.transformOrigin = '0 0';
+    world.style.transform = Z.k === 1 ? '' : 'translate(' + Z.x.toFixed(1) + 'px,' + Z.y.toFixed(1) + 'px) scale(' + Z.k.toFixed(3) + ')';
+    root.classList.toggle('zoomed', Z.k > 1);
+    root.querySelector('.f-reset').hidden = Z.k === 1;
+  }
+  function bindPinch() {
+    var t0 = null, moved = false, lastTap = 0;
+    function pts(e) { return [].slice.call(e.touches).map(function (t) { return [t.clientX, t.clientY]; }); }
+    function mid(p) { return [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]; }
+    function dist(p) { return Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); }
+    root.addEventListener('touchstart', function (e) {
+      if (view < 0.9 || e.target.closest('.f-menu,.f-menu-btn,.f-reset')) { t0 = null; return; }
+      var p = pts(e); moved = false;
+      if (p.length === 2) { if (focused) { var ps = spotEl(focused); focused = null; root.classList.remove('focused'); if (ps) { ps.classList.remove('fx'); hideNow(ps.dataset.spot); } } t0 = { two: true, d: dist(p), m: mid(p), k: Z.k, x: Z.x, y: Z.y }; }
+      else if (p.length === 1 && Z.k > 1) t0 = { two: false, p: p[0], x: Z.x, y: Z.y };
+      else t0 = null;
+    }, { passive: true });
+    root.addEventListener('touchmove', function (e) {
+      if (!t0) return;
+      var p = pts(e);
+      if (t0.two && p.length === 2) { // 兩指：以兩指中點為準縮放，同時跟著平移
+        var k = Math.max(1, Math.min(3, t0.k * dist(p) / t0.d)), m = mid(p), r = k / t0.k;
+        setZ(k, m[0] - (t0.m[0] - t0.x) * r, m[1] - (t0.m[1] - t0.y) * r, false);
+        moved = true; e.preventDefault(); return;
+      }
+      if (!t0.two && p.length === 1) { // 放大後一指拖曳＝在森林裡移動，不換頁
+        var dx = p[0][0] - t0.p[0], dy = p[0][1] - t0.p[1];
+        if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
+        setZ(Z.k, t0.x + dx, t0.y + dy, false); e.preventDefault();
+      }
+    }, { passive: false });
+    root.addEventListener('touchend', function (e) {
+      if (e.touches.length) { var p = pts(e); t0 = p.length === 1 && Z.k > 1 ? { two: false, p: p[0], x: Z.x, y: Z.y } : null; return; } // 放開一指：剩下那指接著拖
+      t0 = null;
+      if (moved) { root._dragT = Date.now(); return; }
+      var now = Date.now(); // 點兩下：放大到那一點／縮回全景
+      if (now - lastTap < 300 && !e.target.closest('.spot,.f-menu,.f-menu-btn,.f-reset')) { var c = e.changedTouches[0]; if (Z.k > 1) setZ(1, 0, 0, true); else setZ(2, c.clientX - c.clientX * 2, c.clientY - c.clientY * 2, true); lastTap = 0; e.preventDefault(); return; }
+      lastTap = now;
+    });
+    root.addEventListener('click', function (e) { if (root._dragT && Date.now() - root._dragT < 350) { e.stopPropagation(); e.preventDefault(); } }, true); // 拖曳、縮放後放開不算點擊
+    document.addEventListener('gesturestart', function (e) { if (view >= 0.9) e.preventDefault(); }); // iPad Safari：森林裡兩指交給森林，不放大整頁
   }
   // 森林的寬度單位：橫向就是 1vw；直向平板讓場景比畫面寬一點（左右裁掉），才不會上半部空空的
   function fit() { root.style.setProperty('--fw', (Math.max(innerWidth, innerHeight * 1.25) / 100).toFixed(2) + 'px'); root.classList.toggle('portrait', innerWidth < innerHeight); }
@@ -332,7 +391,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function guide() {
     if (guided) return; guided = true;
     var g = root.querySelector('.f-guide');
-    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠靠近 ✦ 閃光處，單元就會冒出來' : '點 ✦ 閃光處，或左下「單元」';
+    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠靠近 ✦ 閃光處，單元就會冒出來' : '點 ✦ 閃光處，兩指放大找找看，或左下「單元」';
     g.classList.add('on'); root.classList.add('guiding'); setTimeout(function () { g.classList.remove('on'); root.classList.remove('guiding'); }, 6000);
     setTimeout(function () { tip(); setInterval(tip, 4800); }, 1200); // 泡泡一次只冒一個
   }
@@ -363,7 +422,8 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if (focused && !t.closest('.spot')) setFocus(null);
     });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setFocus(null); } });
-    addEventListener('resize', function () { fit(); centers = null; if (focused) setFocus(focused); });
+    addEventListener('resize', function () { fit(); centers = null; if (focused) setFocus(focused); else if (Z.k > 1) setZ(1, 0, 0, false); });
+    bindPinch();
   }
 
   window.HubForest = {
@@ -374,7 +434,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       root.style.opacity = k.toFixed(3);
       root.classList.toggle('idle', k < 0.5);
       document.documentElement.classList.toggle('in-forest', k > 0.5); // 只當背景（進度頁）或還沒進森林時，動畫全部暫停
-      if (k < 0.9 && was >= 0.9 && focused) setFocus(null); // 只在「離開」森林時取消聚焦；鏡頭還在進場途中就按選單不能被取消
+      if (k < 0.9 && was >= 0.9 && (focused || Z.k > 1)) setFocus(null); // 只在「離開」森林時取消聚焦；鏡頭還在進場途中就按選單不能被取消
       if (k > 0.95) guide();
       root.style.pointerEvents = k > 0.9 ? 'auto' : 'none';
       root.style.transform = 'scale(' + (1 + (1 - Math.min(1, k)) * 0.18).toFixed(4) + ')'; // 從 NTUVM 穿過來時，森林由遠而近

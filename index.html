@@ -128,22 +128,24 @@ a{color:inherit}
 #forest .band{position:absolute;inset:0;transition:translate .8s cubic-bezier(.2,.8,.2,1)}
 #forest svg .F>*,#forest svg .Ff,#forest svg .F2{fill:var(--tf);transition:fill 5s}
 #forest .band{pointer-events:none}
-/* 地面分層與薄霧（12-08）：越遠越淡越偏藍，前景最深；稜線一條細線維持線條風格。靜態、無濾鏡 */
-#forest{--g0:color-mix(in srgb,#aebfcc 34%,var(--ground));--g1:color-mix(in srgb,#a8c09c 34%,var(--ground));--g2:color-mix(in srgb,#8daa80 46%,var(--ground));--gl:color-mix(in srgb,var(--ink) 22%,transparent);--hz:color-mix(in srgb,#f4f1e6 70%,var(--ground))}
-#forest.is-dusk{--g0:color-mix(in srgb,#c4b4c0 34%,var(--ground));--hz:color-mix(in srgb,#f6dcc4 60%,var(--ground))}
-#forest.is-night{--g0:#283a52;--g1:#1f3038;--g2:#17262a;--gl:rgba(200,220,235,.28);--hz:#2c3d55}
-#forest .ground{position:absolute;left:-10%;width:120%;bottom:-6%;overflow:visible;pointer-events:none}
-#forest .ground .gf{stroke:none;transition:fill 5s}
-#forest .ground .gl{fill:none;stroke:var(--gl);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linecap:round}
-#forest .g0 .gf{fill:var(--g0)} #forest .g1 .gf{fill:var(--g1)} #forest .g2 .gf{fill:var(--g2)}
-#forest .haze{position:absolute;left:-10%;right:-10%;pointer-events:none;transition:background 5s}
-#forest .haze.z1{bottom:22%;height:40%;background:linear-gradient(to top,transparent,color-mix(in srgb,var(--hz) 50%,transparent) 45%,color-mix(in srgb,var(--hz) 20%,transparent) 80%,transparent)} /* 蓋在遠景上 */
-#forest .haze.z2{bottom:6%;height:26%;background:linear-gradient(to top,transparent,color-mix(in srgb,var(--hz) 22%,transparent) 50%,transparent)} /* 蓋在中景上，比較淡 */
-#forest .b0 .prop:not(.k-hill){color:color-mix(in srgb,var(--c) 40%,#8a9fb0)} /* 遠景偏藍灰（空氣透視） */
+/* 地面線與俯視（12-08 二版）：只用線條、留白；遠景整層往上收、縮小＝視角拉高 */
+#forest{--gl:color-mix(in srgb,var(--ink) 30%,transparent)}
+#forest.is-night{--gl:rgba(205,222,238,.38)}
+#forest .ground{position:absolute;left:-10%;width:120%;top:0;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--gl);stroke-linecap:round;transition:stroke 5s}
+#forest .ground path{vector-effect:non-scaling-stroke}
+#forest .g0{stroke-width:1;opacity:.55} #forest .g1{stroke-width:1.4;opacity:.8} #forest .g2{stroke-width:1.8}
+#forest .ground .road{stroke-dasharray:none;stroke-width:1.5}
+#forest .pond path{stroke:color-mix(in srgb,#3f7f95 60%,var(--gl));stroke-width:1.5}
+#forest .pond .rip{stroke-width:1.1;opacity:.7}
+#forest .pond .refl{stroke:color-mix(in srgb,var(--u-repro,#0a6a6a) 45%,var(--gl));stroke-width:1;opacity:.55}
+#forest .pond .reed{stroke:var(--gl);stroke-width:1.2}
+#forest.is-night .pond path{stroke:rgba(150,190,220,.6)}
+#forest .b0{transform:translateY(-7%) scale(.9);transform-origin:50% 60%}
+#forest .b1{transform:translateY(-2.5%) scale(.97);transform-origin:50% 75%}
+#forest .b0 .prop:not(.k-hill){color:color-mix(in srgb,var(--c) 40%,#8a9fb0)} /* 遠景線條偏藍灰（空氣透視） */
 #forest.is-night .b0 .prop:not(.k-hill){color:color-mix(in srgb,var(--c) 30%,#7f93ab)}
-/* 接地陰影：中前景的樹落在地上 */
-#forest .b1 .prop.k-oak::after,#forest .b1 .prop.k-pine::after,#forest .b1 .prop.k-apple::after,#forest .b2 .prop.big::after{content:"";position:absolute;left:28%;right:22%;bottom:-2.5%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,48,32,.22),transparent);z-index:-1}
-#forest.is-night .b1 .prop::after,#forest.is-night .b2 .prop.big::after{background:radial-gradient(closest-side,rgba(0,0,0,.3),transparent)}
+/* 樹腳下一小段地面弧線，讓樹落地（線條，不塗陰影） */
+#forest .b1 .prop.k-oak::after,#forest .b1 .prop.k-pine::after,#forest .b1 .prop.k-apple::after,#forest .b2 .prop.big::after{content:"";position:absolute;left:30%;right:24%;bottom:-1.5%;height:4%;border-bottom:1.4px solid var(--gl);border-radius:50%;pointer-events:none}
 /* 看不到森林時（停在 NTUVM 或進度頁）暫停所有動畫，省電也不卡 */
 #forest.idle *{animation-play-state:paused!important}
 #forest .prop,#forest .runner,#forest .flyby,#forest .bfly{position:absolute;aspect-ratio:1;pointer-events:none;color:color-mix(in srgb,var(--c) 70%,var(--muted));transition:color 5s}
@@ -353,7 +355,7 @@ a.ib{text-decoration:none;font-size:14px}
 <script src="shared/units.js?v=36db9c15"></script>
 <script src="shared/release.js?v=712a313e"></script>
 <script src="shared/merge.js?v=49e40b00"></script>
-<script src="shared/forest.js?v=66f3f142"></script>
+<script src="shared/forest.js?v=757cafa4"></script>
 <script src="shared/hub.js?v=bbeb6015"></script>
 </body>
 </html>
