@@ -73,6 +73,16 @@ bush: `<g class="F"><path d="M30 160c-10-18 6-40 26-34 4-22 32-30 46-14 12-18 42
 mushroom: `<g class="F"><path d="M86 120h28v40H86z"/><path d="M50 122c0-30 22-50 50-50s50 20 50 50z"/></g><circle cx="80" cy="100" r="6" class="thin"/><circle cx="114" cy="92" r="8" class="thin"/><circle cx="128" cy="110" r="5" class="thin"/>`,
 cloud: `<g class="F"><path d="M40 130c-16 0-26-12-22-26 4-12 18-16 28-10 4-20 26-30 44-20 10-16 38-16 48 4 18-4 34 10 30 28 14 4 18 24 0 24z"/></g>`,
   hill: `<path d="M0 185c30-50 70-85 110-85s70 35 90 85z" style="fill:var(--tf);stroke:none"/><path d="M0 185c30-50 70-85 110-85s70 35 90 85"/><path d="M40 150c10-4 20-4 30 0M120 130c10-4 20-4 30 2" class="thin"/>`,
+duck: `<g class="F"><path d="M40 150C40 128 62 116 92 118L120 118C118 104 124 86 142 84C158 83 168 94 166 106L182 110L166 118C162 126 154 130 148 132C160 140 158 156 140 166C120 178 66 178 48 166C42 162 40 156 40 150Z"/></g><circle cx="150" cy="100" r="3" class="dot"/><path d="M70 140C84 132 104 132 118 140" class="thin"/><path d="M28 182H66M118 184H174" class="thin"/>`,
+frog: `<g class="F"><path d="M50 170C44 140 62 112 96 106C104 92 120 88 130 96C142 88 158 94 158 108C170 118 172 140 162 156C150 172 120 176 96 176C76 176 56 176 50 170Z"/></g><circle cx="130" cy="98" r="5"/><circle cx="148" cy="102" r="5"/><circle cx="131" cy="99" r="2" class="dot"/><circle cx="149" cy="103" r="2" class="dot"/><path d="M128 128C138 134 150 132 158 124" class="thin"/><path d="M62 164C52 176 40 182 30 186H60M118 176L114 188H136"/>`,
+sheep: `<g class="F"><path d="M46 118C38 104 50 88 66 92C70 78 90 74 100 84C110 72 132 76 136 90C150 88 160 102 154 114C164 124 156 142 140 140C132 152 112 154 102 144C92 154 70 152 64 140C48 144 38 130 46 118Z"/><path d="M146 96C150 84 164 80 174 86C182 92 182 108 172 114C164 118 152 114 148 108Z"/></g><circle cx="168" cy="96" r="3" class="dot"/><path d="M150 92L140 86" class="thin"/><path d="M72 146V184M92 150V186M120 150V186M138 142V182"/>`,
+pig: `<g class="F"><path d="M40 120C40 96 62 84 96 84H128C150 84 164 96 168 108L184 110C188 120 186 132 180 136L166 136C160 148 146 156 128 158H90C60 158 40 146 40 120Z"/></g><path d="M150 88L156 72L166 90"/><circle cx="160" cy="108" r="3" class="dot"/><ellipse cx="182" cy="123" rx="3" ry="6" class="thin"/><path d="M40 116C30 112 28 104 34 100C38 98 40 104 36 108" class="thin"/><path d="M66 154V184M86 158V186M128 158V186M148 152V182"/>`,
+bear: `<g class="F"><path d="M30 140C28 106 52 80 90 76C110 74 124 78 134 84C140 70 154 64 166 70C180 76 186 92 180 106C176 116 168 120 158 120C152 132 150 150 148 166H128L124 146C110 150 86 150 72 146L70 168H50C40 160 32 152 30 140Z"/><circle cx="152" cy="68" r="8"/></g><circle cx="166" cy="90" r="3" class="dot"/><ellipse cx="181" cy="100" rx="4" ry="3" class="dot"/><path d="M50 168H72M128 168H150"/>`,
+cat: `<g class="F"><path d="M70 180C58 150 64 116 88 104C84 86 92 70 106 66L112 46L124 62C132 62 138 62 144 64L158 46L160 70C168 80 166 98 154 106C150 108 146 110 140 110C150 128 152 156 140 180Z"/></g><circle cx="128" cy="84" r="3" class="dot"/><circle cx="150" cy="84" r="3" class="dot"/><path d="M136 96L140 100L144 96M120 98H104M120 102L106 108" class="thin"/><path d="M70 178C40 180 28 160 40 146C48 138 58 144 54 152"/>`,
+hen: `<g class="F"><path d="M40 110C50 90 60 80 70 86C80 70 104 66 118 80C124 64 136 52 150 56C162 60 166 72 162 84L176 90L162 96C158 120 140 140 110 146C80 150 52 140 40 110Z"/></g><path d="M146 52C148 44 156 44 156 52C160 46 166 50 162 58"/><circle cx="150" cy="72" r="3" class="dot"/><path d="M156 98C160 104 158 110 152 110" class="thin"/><path d="M78 108C92 118 110 118 120 108" class="thin"/><path d="M96 146V180L88 186M96 180L104 186M120 142V178L112 186M120 178L128 186"/>`,
+chick: `<g class="F"><circle cx="96" cy="128" r="40"/><circle cx="132" cy="92" r="24"/></g><circle cx="138" cy="86" r="3" class="dot"/><path d="M154 92L168 96L154 100"/><path d="M70 126C82 136 98 136 108 126" class="thin"/><path d="M88 168V186M108 168V186"/>`,
+turtle: `<g class="F"><path d="M40 150C40 110 70 90 104 90C138 90 164 112 164 150Z"/><path d="M160 136C164 124 176 120 186 126C194 132 192 146 180 148L164 148Z"/></g><circle cx="180" cy="134" r="2.5" class="dot"/><path d="M60 150L80 112H128L148 150M80 112L104 92L128 112M60 150H148" class="thin"/><path d="M58 150L52 168H70L72 152M130 152L132 168H150L146 150"/><path d="M40 146L26 152"/>`,
+snail: `<g class="F"><path d="M30 176C40 164 56 160 70 160H150C162 160 166 150 164 138L170 110L176 112L172 138C176 160 166 176 146 178Z"/><circle cx="96" cy="120" r="44"/></g><path d="M96 92C120 92 128 118 112 130C100 138 86 128 90 116C94 108 104 110 104 118" class="thin"/><path d="M164 114L158 90M170 112L176 88"/><circle cx="158" cy="88" r="3" class="dot"/><circle cx="176" cy="86" r="3" class="dot"/>`,
 log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="12" ry="15"/></g><ellipse cx="160" cy="155" rx="5" ry="7" class="thin"/><path d="M50 150h40M70 160h50" class="thin"/>`
 });
   // 上鎖單元的鎖鍊：兩條斜纏的鏈環＋一個鎖頭，線條風格，蓋在圖示上
@@ -104,7 +114,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   // px／py：直向平板的位置（場景左右會裁掉，要另外排才不會疊在一起）；hint：輪流冒出的一行提示
     avian: { x: 14, px: 31, py: 30, y: 48, w: 12, band: 2, how: 'drop', hint: ['樹冠在沙沙作響……', '有羽毛飄下來了'] },
     bone: { x: 80, px: 71, y: 11, w: 13, band: 2, how: 'pop', hint: ['狗在樹根下挖東西……', '土裡有喀啦喀啦的聲音'] },
-    repro: { x: 34, px: 36, y: 10, w: 12, band: 2, how: 'grow', hint: ['花叢裡有東西在長……', '花苞好像要開了'] },
+    repro: { x: 29, px: 33, y: 7, w: 12, band: 2, how: 'grow', hint: ['花叢裡有東西在長……', '花苞好像要開了'] },
     neuro: { x: 62, px: 60, y: 26, py: 33, w: 11, band: 1, how: 'draw', hint: ['藤蔓的節點在發光……', '有訊號一閃一閃'] },
     muscle: { x: 49, y: 40, w: 9, band: 1, how: 'gallop', hint: ['山丘後面有馬蹄聲……', '有東西在用力奔跑'] }
   };
@@ -118,15 +128,24 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     ['pine', 37, 41, 7, 0, 'muscle', 'sway'], ['pine', 66, 40, 8, 0, 'repro', 'sway s2'], ['oak', 74, 38, 10, 0, 'avian', 'sway'], ['pine', 84, 39, 8, 0, 'neuro', 'sway s3'], ['oak', 92, 37, 10, 0, 'bone', 'sway s2'],
     ['horse', 56, 38, 9, 0, 'muscle', 'paw'],
     ['apple', 20, 18, 17, 1, 'avian', 'sway s2'], ['pine', 46, 20, 12, 1, 'repro', 'sway'], ['oak', 70, 17, 18, 1, 'neuro', 'sway s3'], ['pine', 88, 19, 12, 1, 'muscle', 'sway'],
-    ['vine', 58, 20, 11, 1, 'neuro', 'vine'], ['fern', 69, 18, 8, 1, 'neuro', 'sway s2'], ['deer', 60, 15, 11, 1, 'neuro', 'graze'],
+    ['vine', 58, 20, 11, 1, 'neuro', 'vine'], ['fern', 69, 18, 8, 1, 'neuro', 'sway s2'], ['deer', 55, 12, 10, 1, 'neuro', 'graze'],
     ['bush', 4, 14, 12, 1, 'repro', ''], ['mushroom', 30, 15, 5, 1, 'bone', ''], ['log', 22, 11, 11, 1, 'bone', ''],
     ['oak', -9, -4, 38, 2, 'avian', 'sway big'], ['oak', 74, -6, 34, 2, 'bone', 'sway big s2'],
     ['dog', 71, 4, 11, 2, 'bone', 'dig'], ['cow', 41, 6, 13, 2, 'repro', 'graze'], ['cow', 55, 4, 8, 2, 'repro', 'graze s2'], // 大牛在左、小牛在右：不要蓋到神經的字
     ['flower', 30, 2, 6, 2, 'repro', 'sway s3'], ['flower', 34, 3, 5, 2, 'avian', 'sway'], ['flower', 42, 2, 6, 2, 'muscle', 'sway s2'], ['flower', 47, 1, 5, 2, 'neuro', 'sway s3'],
     ['grass', 0, -2, 14, 2, 'bone', 'sway fast'], ['grass', 22, -3, 12, 2, 'repro', 'sway fast s2'], ['grass', 58, -3, 13, 2, 'avian', 'sway fast'], ['grass', 92, -2, 12, 2, 'neuro', 'sway fast s3'],
     ['fern', 12, 0, 9, 2, 'neuro', 'sway s2'], ['bush', 96, 2, 10, 2, 'muscle', ''],
-    ['owl', 2, 47, 5, 2, 'avian', 'owl']
+    ['owl', 2, 47, 5, 2, 'avian', 'owl'],
+    // 12-08 使用者：森林要一大片、動物超多 → 遠方加一整排小樹（遠景樹林）、各層加動物
+    ['sheep', 30, 44, 3, 0, 'repro', 'graze'], ['sheep', 33.5, 44.6, 2.6, 0, 'avian', 'graze s2'], ['sheep', 36, 43.8, 2.8, 0, 'bone', 'graze'],
+    ['bear', 86, 40.5, 5, 0, 'bone', ''], ['deer', 14, 44, 3.5, 0, 'neuro', 'graze s2'],
+    ['duck', 37.2, 19.4, 3.2, 1, 'avian', 'bob'], ['duck', 43.4, 19.8, 2.6, 1, 'avian', 'bob s2'], ['frog', 33.4, 19.6, 2.6, 1, 'avian', ''],
+    ['sheep', 64.5, 9, 6, 1, 'repro', 'graze'], ['sheep', 70, 8.5, 5, 1, 'muscle', 'graze s2'], ['pig', 86, 10, 6, 1, 'repro', 'graze'], ['cat', 25, 15.5, 4.5, 1, 'bone', ''],
+    ['pine', 96, 22, 9, 1, 'avian', 'sway s2'], ['oak', 53, 27, 8, 1, 'bone', 'sway s3'],
+    ['hen', 13, 3, 6, 2, 'muscle', 'graze'], ['chick', 19, 2, 2.8, 2, 'avian', ''], ['chick', 21.6, 2.6, 2.4, 2, 'repro', ''],
+    ['turtle', 52, 1, 5, 2, 'neuro', ''], ['snail', 66, 1, 3, 2, 'muscle', '']
   ];
+  for (var fi = 0; fi < 24; fi++) PROPS.unshift([fi % 3 ? 'pine' : 'oak', fi * 4.4 - 2 + (fi % 2) * 1.3, 50.5 + (fi * 7) % 3, 2.8 + (fi % 3) * 0.6, 0, ['neuro', 'bone', 'repro', 'avian', 'muscle'][fi % 5], 'far dense']); // 地平線上的遠景樹林：先畫＝在最後面
   // 跑來跑去的動物：[圖, bottom%, 寬vw, 從x, 到x, 秒數, 延遲, 層, 色]；狐狸追兔子、兩隻松鼠互追、刺蝟慢慢走
   var RUN = [
     ['rabbit', 9, 6, -10, 104, 24, -1.8, 1, 'repro'], ['fox', 9, 8, -10, 104, 24, 0, 1, 'bone'], // 兔子時間超前＝跑在前面，狐狸在後面追
@@ -166,6 +185,8 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       '<path class="reed" d="M46.6 80.6 C46.4 79 46.2 78.2 45.8 77.4 M47.2 80.4 C47.3 78.9 47.5 78 47.9 77.2 M30.9 80.6 C30.7 79.3 30.4 78.6 30 78"/></g>' : '';
     return '<svg class="ground g' + b + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/>' + path + pond + '</svg>';
   });
+  var REACT = { horse: 'look', deer: 'hop', cow: 'look', calf: 'hop', dog: 'hop', owl: 'look', rabbit: 'hop', squirrel: 'hop', fox: 'look', hedgehog: 'hide', duck: 'swim', frog: 'hop', sheep: 'look', pig: 'look', bear: 'look', cat: 'hop', hen: 'look', chick: 'hop', turtle: 'hide', snail: 'hide' };
+  function crCls(k) { return REACT[k] ? ' critter r-' + REACT[k] : ''; }
   function mount(list, enter) {
     onEnter = enter;
     list.forEach(function (u) { units[u.id] = u; });
@@ -174,14 +195,14 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" class="dark"/><path class="lit" d=""/></svg></div><div class="world"><div class="scene">';
     [0, 1, 2].forEach(function (b) {
       h += '<div class="band b' + b + '" data-band="' + b + '">' + GROUND[b];
-      PROPS.forEach(function (p) { if (p[4] === b) h += '<div class="prop ' + p[6] + ' k-' + p[0] + '" style="left:' + p[1] + '%;bottom:' + p[2] + '%;width:calc(var(--fw) * ' + p[3] + ');--c:' + col(p[5]) + ';--sd:-' + ((p[1] * 7) % 6).toFixed(1) + 's">' + art(p[0]) + '</div>'; });
-      RUN.forEach(function (r) { if (r[7] === b) h += '<div class="runner" style="bottom:' + r[1] + '%;width:calc(var(--fw) * ' + r[2] + ');--from:calc(var(--fw) * ' + r[3] + ');--to:calc(var(--fw) * ' + r[4] + ');--dur:' + r[5] + 's;--del:' + r[6] + 's;--c:' + col(r[8]) + '"><div class="face">' + art(r[0]) + '</div></div>'; });
+      PROPS.forEach(function (p) { if (p[4] === b) h += '<div class="prop ' + p[6] + ' k-' + p[0] + crCls(p[0]) + '" style="left:' + p[1] + '%;bottom:' + p[2] + '%;width:calc(var(--fw) * ' + p[3] + ');--c:' + col(p[5]) + ';--sd:-' + ((p[1] * 7) % 6).toFixed(1) + 's">' + art(p[0]) + '</div>'; });
+      RUN.forEach(function (r) { if (r[7] === b) h += '<div class="runner' + crCls(r[0]) + '" style="bottom:' + r[1] + '%;width:calc(var(--fw) * ' + r[2] + ');--from:calc(var(--fw) * ' + r[3] + ');--to:calc(var(--fw) * ' + r[4] + ');--dur:' + r[5] + 's;--del:' + r[6] + 's;--c:' + col(r[8]) + '"><div class="face">' + art(r[0]) + '</div></div>'; });
       Object.keys(SPOTS).forEach(function (id) {
         var s = SPOTS[id], u = units[id]; if (s.band !== b || !u) return;
         var lk = locked(id);
-        h += '<div class="spot how-' + s.how + (u.ready ? '' : ' soon') + (lk ? ' locked' : '') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--py:' + (s.py == null ? s.y : s.py) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + (lk ? 'var(--lock)' : col(id)) + ';--gd:-' + ((s.x % 15) / 10).toFixed(1) + 's">' +
+        h += '<div class="spot open near how-' + s.how + (u.ready ? '' : ' soon') + (lk ? ' locked' : '') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--py:' + (s.py == null ? s.y : s.py) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + (lk ? 'var(--lock)' : col(id)) + ';--gd:-' + ((s.x % 15) / 10).toFixed(1) + 's">' +
           '<button type="button" class="hide-btn" data-spot-open="' + id + '" aria-label="' + (lk ? u.name + '：' + lockTxt(id) : '找找看：' + u.name) + '"></button>' +
-          '<div class="win"><button type="button" class="ico" data-enter="' + id + '"' + (u.ready && !lk ? '' : ' aria-disabled="true"') + ' aria-label="' + (lk ? u.name + '（' + lockTxt(id) + '）' : '進入' + u.name) + '" tabindex="-1">' +
+          '<div class="win"><button type="button" class="ico" data-enter="' + id + '"' + (u.ready && !lk ? '' : ' aria-disabled="true"') + ' aria-label="' + (lk ? u.name + '（' + lockTxt(id) + '）' : '進入' + u.name) + '">' +
           '<span class="beam"></span><span class="shadow"></span><span class="tilt"><span class="float">' + icon(id, s.how === 'draw') + '</span></span>' + (lk ? CHAIN : '') + '</button></div>' +
           '<div class="ico-cap"><b>' + u.name + '</b><i>' + (lk ? (u.ready ? '校正中' : '講義待補') : u.latin + (u.ready ? ' · 已學 ' + u.sum.learned + '/' + u.sum.total : ' · 講義待補')) + '</i></div>' +
           (lk ? '' : '<i class="ff"></i><i class="ff f2"></i>') + // 夜裡繞著藏身處飛的螢火蟲（上鎖的沒有）
@@ -293,13 +314,16 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function setZ(k, x, y, anim) {
     var W = innerWidth, H = innerHeight;
     k = Math.max(1, Math.min(3, k));
-    Z.k = k; Z.x = Math.min(0, Math.max(W * (1 - k), x)); Z.y = Math.min(0, Math.max(H * (1 - k), y)); // 不讓森林拖出畫面
-    if (k < 1.02) { Z.k = 1; Z.x = Z.y = 0; }
+    if (k < 1.02) k = 1;
+    // 可拖的範圍＝整片場景（手機直向時場景比畫面寬，沒放大也能左右拖去看兩邊）
+    var sw = Math.max(W, parseFloat(getComputedStyle(root).getPropertyValue('--fw')) * 100 || W), sL = (W - sw) / 2, sR = (W + sw) / 2;
+    Z.k = k; Z.x = Math.min(-k * sL, Math.max(W - k * sR, x)); Z.y = Math.min(0, Math.max(H * (1 - k), y));
+    if (k === 1 && Math.abs(Z.x) < 0.5) Z.x = 0;
     world.style.transition = anim ? '' : 'none';
     world.style.transformOrigin = '0 0';
-    world.style.transform = Z.k === 1 ? '' : 'translate(' + Z.x.toFixed(1) + 'px,' + Z.y.toFixed(1) + 'px) scale(' + Z.k.toFixed(3) + ')';
-    root.classList.toggle('zoomed', Z.k > 1);
-    root.querySelector('.f-reset').hidden = Z.k === 1;
+    world.style.transform = Z.k === 1 && !Z.x ? '' : 'translate(' + Z.x.toFixed(1) + 'px,' + Z.y.toFixed(1) + 'px) scale(' + Z.k.toFixed(3) + ')';
+    root.classList.toggle('zoomed', Z.k > 1); critDirty = true;
+    root.querySelector('.f-reset').hidden = Z.k === 1 && !Z.x;
   }
   function bindPinch() {
     var t0 = null, moved = false, lastTap = 0;
@@ -310,7 +334,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if (view < 0.9 || e.target.closest('.f-menu,.f-menu-btn,.f-reset')) { t0 = null; return; }
       var p = pts(e); moved = false;
       if (p.length === 2) { if (focused) { var ps = spotEl(focused); focused = null; root.classList.remove('focused'); if (ps) { ps.classList.remove('fx'); hideNow(ps.dataset.spot); } } t0 = { two: true, d: dist(p), m: mid(p), k: Z.k, x: Z.x, y: Z.y }; }
-      else if (p.length === 1 && Z.k > 1) t0 = { two: false, p: p[0], x: Z.x, y: Z.y };
+      else if (p.length === 1) t0 = { two: false, p: p[0], x: Z.x, y: Z.y, free: Z.k > 1 }; // 沒放大時：橫向滑才算拖森林，直向滑照常換頁
       else t0 = null;
     }, { passive: true });
     root.addEventListener('touchmove', function (e) {
@@ -323,16 +347,17 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       }
       if (!t0.two && p.length === 1) { // 放大後一指拖曳＝在森林裡移動，不換頁
         var dx = p[0][0] - t0.p[0], dy = p[0][1] - t0.p[1];
-        if (Math.abs(dx) + Math.abs(dy) > 8) moved = true;
-        setZ(Z.k, t0.x + dx, t0.y + dy, false); e.preventDefault();
+        if (!t0.free) { if (Math.abs(dx) + Math.abs(dy) < 8) return; if (Math.abs(dy) >= Math.abs(dx) || innerWidth >= innerHeight * 1.25) { t0 = null; return; } t0.free = 'x'; } // 第一下判斷方向
+        moved = true;
+        setZ(Z.k, t0.x + dx, t0.free === 'x' ? t0.y : t0.y + dy, false); e.preventDefault();
       }
     }, { passive: false });
     root.addEventListener('touchend', function (e) {
-      if (e.touches.length) { var p = pts(e); t0 = p.length === 1 && Z.k > 1 ? { two: false, p: p[0], x: Z.x, y: Z.y } : null; return; } // 放開一指：剩下那指接著拖
+      if (e.touches.length) { var p = pts(e); t0 = p.length === 1 && Z.k > 1 ? { two: false, p: p[0], x: Z.x, y: Z.y, free: true } : null; return; } // 放開一指：剩下那指接著拖
       t0 = null;
       if (moved) { root._dragT = Date.now(); return; }
       var now = Date.now(); // 點兩下：放大到那一點／縮回全景
-      if (now - lastTap < 300 && !e.target.closest('.spot,.f-menu,.f-menu-btn,.f-reset')) { var c = e.changedTouches[0]; if (Z.k > 1) setZ(1, 0, 0, true); else setZ(2, c.clientX - c.clientX * 2, c.clientY - c.clientY * 2, true); lastTap = 0; e.preventDefault(); return; }
+      if (now - lastTap < 300 && !e.target.closest('.spot,.f-menu,.f-menu-btn,.f-reset')) { var c = e.changedTouches[0]; if (Z.k > 1) setZ(1, 0, 0, true); else setZ(2, c.clientX - (c.clientX - Z.x) * 2, c.clientY - (c.clientY - Z.y) * 2, true); lastTap = 0; e.preventDefault(); return; }
       lastTap = now;
     });
     root.addEventListener('click', function (e) { if (root._dragT && Date.now() - root._dragT < 350) { e.stopPropagation(); e.preventDefault(); } }, true); // 拖曳、縮放後放開不算點擊
@@ -351,9 +376,10 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     if (!locked(id)) sp.querySelector('.ico').tabIndex = 0;
     if (ms) timers[id] = setTimeout(function () { hide(id); }, ms);
   }
-  function hideNow(id) { var sp = spotEl(id); if (!sp) return; sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1; setTimeout(function () { sp.classList.remove('away'); }, 900); }
+  // 12-08 使用者：單元不再藏起來，一直站在森林裡、寫著名稱 → 不躲回去
+  function hideNow(id) { return; var sp = spotEl(id); if (!sp) return; sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1; setTimeout(function () { sp.classList.remove('away'); }, 900); }
   function hide(id) {
-    var sp = spotEl(id); if (!sp) return;
+    return; var sp = spotEl(id); if (!sp) return;
     // 觸控點完 :hover 會黏著，不能當成「還停在上面」
     if ((matchMedia('(hover: hover)').matches && sp.matches(':hover')) || sp.contains(document.activeElement)) { timers[id] = setTimeout(function () { hide(id); }, 1000); return; }
     sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1;
@@ -365,21 +391,38 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function onMove() {
     var e = pend; pend = null; if (!e) return;
     var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
-    measure(); // 每次都重量（先讀再寫）：森林進場縮放、視差位移後位置都會變，舊位置會讓禽類、骨骼偶爾觸發不了
     root.querySelectorAll('.spot.open').forEach(function (sp) { sp.style.setProperty('--mx', mx.toFixed(3)); sp.style.setProperty('--my', my.toFixed(3)); });
     bands.forEach(function (b, i) { var k = (i + 1) * 0.9; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
-    // 滑鼠：靠近就冒出來、遠離就躲回去（點擊和平板選單叫出來的才用計時）
-    Object.keys(centers).forEach(function (id) {
-      var sp = spotEl(id), c = centers[id], d = Math.hypot((e.clientX - c[0]) / innerWidth, (e.clientY - c[1]) / innerHeight);
-      if (d < 0.1) { if (!sp.classList.contains('open')) { show(id, 0); hovered[id] = true; } }
-      else if (hovered[id] && d > 0.13) { hovered[id] = false; clearTimeout(timers[id]); hideNow(id); }
+    poke(e.clientX, e.clientY, 50);
+  }
+  // 動物對游標／手指的反應：靠近就轉頭看你，太近就跳、躲、游開（位置量一次存起來，縮放或改大小才重量；跑動的動物每次現量）
+  var crit = [], critDirty = true;
+  function critMeasure() {
+    crit = [].map.call(root.querySelectorAll('.critter'), function (el) { return { el: el, run: el.classList.contains('runner'), t: 0 }; });
+    crit.forEach(function (o) { if (!o.run) { var r = o.el.getBoundingClientRect(); o.c = [r.left + r.width / 2, r.top + r.height * 0.6]; o.w = r.width; } });
+    critDirty = false;
+  }
+  function poke(x, y, rad) {
+    if (critDirty) critMeasure();
+    var now = Date.now();
+    crit.forEach(function (o) {
+      var c = o.c;
+      if (o.run) { var r = o.el.getBoundingClientRect(); c = [r.left + r.width / 2, r.top + r.height / 2]; o.w = r.width; }
+      var d = Math.hypot(x - c[0], y - c[1]), R = rad + o.w * 0.45;
+      if (!o.run && d < R * 2.4) { var f = x < c[0] ? '-1' : '1'; if (o.el.style.getPropertyValue('--face') !== f) o.el.style.setProperty('--face', f); }
+      if (d < R && !(o.t > now)) {
+        o.t = now + 2400;
+        if (o.el.classList.contains('r-swim')) o.el.style.setProperty('--away', x < c[0] ? '1' : '-1');
+        o.el.classList.remove('react'); void o.el.offsetWidth; o.el.classList.add('react');
+        setTimeout(function () { o.el.classList.remove('react'); }, 1700);
+      }
     });
   }
   var bands = [], lastPtr = 'mouse';
   // 提示泡泡：每幾秒輪到一個還藏著的單元，冒一句一行的小提示（同一處兩句輪流）
   var tipN = 0, guided = false;
   function tip() {
-    if (view < 0.9 || document.hidden || focused) return;
+    return; // 12-08：單元一直看得到，不再輪流冒提示
     var ids = Object.keys(SPOTS).filter(function (id) { var sp = spotEl(id); return sp && !sp.classList.contains('open') && !locked(id); });
     if (!ids.length) return;
     var id = ids[tipN % ids.length], sp = spotEl(id), hs = SPOTS[id].hint;
@@ -391,12 +434,12 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function guide() {
     if (guided) return; guided = true;
     var g = root.querySelector('.f-guide');
-    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠靠近 ✦ 閃光處，單元就會冒出來' : '點 ✦ 閃光處，兩指放大找找看，或左下「單元」';
+    g.textContent = matchMedia('(hover: hover)').matches ? '點單元進入；動物會注意到你的游標' : (innerWidth < innerHeight * 1.25 ? '點單元進入；左右滑看整片森林，兩指放大' : '點單元進入；兩指放大逛逛森林，點動物看看');
     g.classList.add('on'); root.classList.add('guiding'); setTimeout(function () { g.classList.remove('on'); root.classList.remove('guiding'); }, 6000);
     setTimeout(function () { tip(); setInterval(tip, 4800); }, 1200); // 泡泡一次只冒一個
   }
   function bind() {
-    addEventListener('pointerdown', function (e) { lastPtr = e.pointerType || 'mouse'; }, true);
+    addEventListener('pointerdown', function (e) { lastPtr = e.pointerType || 'mouse'; if (view >= 0.9 && lastPtr !== 'mouse') poke(e.clientX, e.clientY, 80); }, true);
     document.documentElement.addEventListener('pointerleave', function () { Object.keys(hovered).forEach(function (id) { if (hovered[id]) { hovered[id] = false; hideNow(id); } }); });
     addEventListener('pointermove', function (e) { // 綁在 window：滑鼠移到導覽列或視窗外時也知道它離開了
       if (e.pointerType === 'touch' || view < 0.9) return; // 觸控沒有「靠近」，改用選單或直接點
@@ -411,8 +454,6 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if ((x = t.closest('[data-spot-open]')) && locked(x.dataset.spotOpen)) { sayLocked(x.dataset.spotOpen); return; }
       if ((x = t.closest('[data-enter]'))) {
         var sp = x.closest('.spot');
-        if (!sp.classList.contains('open')) { show(x.dataset.enter, 6000); return; }
-        if (lastPtr === 'touch' && focused !== x.dataset.enter) { find(x.dataset.enter); return; } // 平板：還沒聚焦的先聚焦
         if (!units[x.dataset.enter].ready) { sp.classList.add('nope'); setTimeout(function () { sp.classList.remove('nope'); }, 900); return; }
         onEnter(x.dataset.enter); return;
       }
@@ -422,14 +463,14 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if (focused && !t.closest('.spot')) setFocus(null);
     });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setFocus(null); } });
-    addEventListener('resize', function () { fit(); centers = null; if (focused) setFocus(focused); else if (Z.k > 1) setZ(1, 0, 0, false); });
+    addEventListener('resize', function () { fit(); centers = null; critDirty = true; if (focused) setFocus(focused); else if (Z.k > 1) setZ(1, 0, 0, false); });
     bindPinch();
   }
 
   window.HubForest = {
     mount: mount, open: open, find: find,
     view: function (k) {
-      var was = view; view = k;
+      var was = view; view = k; if (k !== was) critDirty = true;
       if (!root) return;
       root.style.opacity = k.toFixed(3);
       root.classList.toggle('idle', k < 0.5);

@@ -153,6 +153,22 @@ a{color:inherit}
 #forest .thin{stroke-width:1.1}#forest .dot{fill:currentColor}
 #forest .b0 .prop{opacity:.5}
 #forest .b0 .far{opacity:.3}
+#forest .b0 .dense{opacity:.2}
+#forest .b0 .graze svg{animation:none} /* 遠景動物太小，不吃草省效能 */
+/* 動物對游標／手指的反應（12-08）：--face 轉頭看你；react＝跳、點頭、縮起來、游開。只動 transform */
+#forest .critter{scale:var(--face,1) 1;transition:scale .3s}
+#forest .critter svg{transform-origin:50% 100%}
+#forest .critter.react.r-hop svg{animation:r-hop .7s cubic-bezier(.3,1.4,.5,1)}
+#forest .critter.react.r-look svg{animation:r-look .9s ease-in-out}
+#forest .critter.react.r-hide svg{animation:r-hide 1.6s ease-in-out}
+#forest .critter.react.r-swim svg{animation:r-swim 1.6s ease-in-out}
+@keyframes r-hop{40%{transform:translateY(-30%) scaleY(1.05)}75%{transform:translateY(0) scaleY(.9)}}
+@keyframes r-look{30%{transform:rotate(-5deg) translateY(-4%)}60%{transform:rotate(3deg)}}
+@keyframes r-hide{15%,75%{transform:scale(.92,.72)}}
+@keyframes r-swim{50%{transform:translateX(calc(var(--away,1) * 45%))}}
+#forest .bob svg{animation:bob 3.4s ease-in-out infinite}#forest .bob.s2 svg{animation-delay:-1.6s}
+@keyframes bob{50%{transform:translateY(4%) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#forest .critter.react svg{animation:none}}
 #forest .cloud{position:absolute;aspect-ratio:1;color:color-mix(in srgb,var(--muted) 60%,transparent);animation:drift var(--dur) linear var(--del) infinite alternate;pointer-events:none}
 #forest .cloud svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 #forest.is-night .cloud{color:#5d6f86}
@@ -355,7 +371,7 @@ a.ib{text-decoration:none;font-size:14px}
 <script src="shared/units.js?v=36db9c15"></script>
 <script src="shared/release.js?v=712a313e"></script>
 <script src="shared/merge.js?v=49e40b00"></script>
-<script src="shared/forest.js?v=757cafa4"></script>
+<script src="shared/forest.js?v=2729367f"></script>
 <script src="shared/hub.js?v=bbeb6015"></script>
 </body>
 </html>
