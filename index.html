@@ -101,8 +101,8 @@ a{color:inherit}
 /* ===== 線條森林（shared/forest.js） ===== */
 #forest{position:fixed;inset:0;overflow:hidden;overflow:clip;will-change:transform,opacity;opacity:0;pointer-events:none;transform-origin:50% 60%;--tf:var(--ground)}
 #forest .sky{position:absolute;inset:0;transition:opacity 5s}
-#forest .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f6d58a 22%,var(--ground)),var(--ground) 70%)}
-#forest .sky.night{background:linear-gradient(to bottom,#0f1d36,#1d2c3a 60%,#22302f);opacity:0}
+#forest .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f6d58a 26%,var(--ground)),var(--ground) 16%)} /* 12-08 天空只留上面一小條 */
+#forest .sky.night{background:linear-gradient(to bottom,#0f1d36,#1d2c3a 13%,#1d292b 17%,#18221f);opacity:0}
 #forest.is-night .sky.night{opacity:1}
 #forest .stars{position:absolute;inset:0;opacity:0;transition:opacity 5s}
 #forest.is-night .stars{opacity:1}
@@ -140,8 +140,6 @@ a{color:inherit}
 #forest .pond .refl{stroke:color-mix(in srgb,var(--u-repro,#0a6a6a) 45%,var(--gl));stroke-width:1;opacity:.55}
 #forest .pond .reed{stroke:var(--gl);stroke-width:1.2}
 #forest.is-night .pond path{stroke:rgba(150,190,220,.6)}
-#forest .b0{transform:translateY(-7%) scale(.9);transform-origin:50% 60%}
-#forest .b1{transform:translateY(-2.5%) scale(.97);transform-origin:50% 75%}
 #forest .b0 .prop:not(.k-hill){color:color-mix(in srgb,var(--c) 40%,#8a9fb0)} /* 遠景線條偏藍灰（空氣透視） */
 #forest.is-night .b0 .prop:not(.k-hill){color:color-mix(in srgb,var(--c) 30%,#7f93ab)}
 /* 樹腳下一小段地面弧線，讓樹落地（線條，不塗陰影） */
@@ -151,9 +149,9 @@ a{color:inherit}
 #forest .prop,#forest .runner,#forest .flyby,#forest .bfly{position:absolute;aspect-ratio:1;pointer-events:none;color:color-mix(in srgb,var(--c) 70%,var(--muted));transition:color 5s}
 #forest .prop svg,#forest .runner svg,#forest .flyby svg,#forest .bfly svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #forest .thin{stroke-width:1.1}#forest .dot{fill:currentColor}
-#forest .b0 .prop{opacity:.5}
-#forest .b0 .far{opacity:.3}
-#forest .b0 .dense{opacity:.2}
+#forest .b0 .prop{opacity:.82}
+#forest .b0 .far{opacity:.55}
+#forest .b0 .dense{opacity:.45}
 #forest .b0 .graze svg{animation:none} /* 遠景動物太小，不吃草省效能 */
 /* 動物對游標／手指的反應（12-08）：--face 轉頭看你；react＝跳、點頭、縮起來、游開。只動 transform */
 #forest .critter{scale:var(--face,1) 1;transition:scale .3s}
@@ -175,10 +173,10 @@ a{color:inherit}
 @keyframes drift{to{transform:translateX(calc(var(--fw) * 30))}}
 #forest .k-hill{aspect-ratio:3/1!important;opacity:.32!important}
 #forest .k-hill svg *{vector-effect:non-scaling-stroke}#forest .b0 .prop svg{stroke-width:1.6}
-#forest .b1 .prop,#forest .b1 .runner{opacity:.82}
+#forest .b1 .prop,#forest .b1 .runner{opacity:.92}
 #forest{--lock:#8b9491;--chain:#56605d}
 #forest.is-night{--lock:#9aa5a9;--chain:#c2ccce;--tf:#1f2b33;--u-bone:#dfe1dc;--u-repro:#52c4c0;--u-avian:#a9c96a;--u-neuro:#a3a6ea;--u-muscle:#f2677c} /* 夜裡單元色改用亮的那組，深色天空上才看得清楚；骨骼用偏冷的骨白，琥珀在夜裡會被看成金光 */
-#forest.is-dusk .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f0a46a 40%,var(--ground)),var(--ground) 70%)}
+#forest.is-dusk .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f0a46a 40%,var(--ground)),var(--ground) 16%)}
 #forest.is-night .prop,#forest.is-night .runner,#forest.is-night .flyby,#forest.is-night .bfly{color:color-mix(in srgb,var(--c,#9fb) 45%,#d7e4f0)}
 /* 風：樹從根部擺動，一陣風來時擺幅變大 */
 #forest .sway svg{transform-origin:50% 98%;animation:sway 6s ease-in-out infinite;animation-delay:var(--sd,0s)}
@@ -208,7 +206,7 @@ a{color:inherit}
 #forest .flyby svg{animation:flap .3s ease-in-out infinite alternate}
 @keyframes flyby{from{transform:translateX(calc(var(--fw) * -12)) translateY(0)}50%{transform:translateX(calc(var(--fw) * 50)) translateY(-4vh)}to{transform:translateX(calc(var(--fw) * 112)) translateY(2vh)}}
 @keyframes flap{to{transform:scaleY(.4)}}
-#forest .bfly{width:calc(var(--fw) * 2.6);animation:bfly 9s ease-in-out var(--del) infinite}
+#forest .bfly{width:calc(var(--fw) * 1.2);animation:bfly 9s ease-in-out var(--del) infinite}
 #forest .bfly svg{color:#d98aa8;animation:flap .22s ease-in-out infinite alternate}
 @keyframes bfly{0%,100%{transform:translate(0,0)}25%{transform:translate(4vw,-6vh)}50%{transform:translate(-2vw,-10vh)}75%{transform:translate(-5vw,-3vh)}}
 /* 藏起來的單元：靠近露一點、點下去各自用不同方式整個出現 */
@@ -371,7 +369,7 @@ a.ib{text-decoration:none;font-size:14px}
 <script src="shared/units.js?v=36db9c15"></script>
 <script src="shared/release.js?v=712a313e"></script>
 <script src="shared/merge.js?v=49e40b00"></script>
-<script src="shared/forest.js?v=2729367f"></script>
+<script src="shared/forest.js?v=3fb8d6da"></script>
 <script src="shared/hub.js?v=bbeb6015"></script>
 </body>
 </html>

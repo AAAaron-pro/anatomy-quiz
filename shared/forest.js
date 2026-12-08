@@ -108,53 +108,79 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     return out;
   }
 
-  // ---------- 場景配置（位置用畫面百分比；band＝前後層，滑鼠視差與大小不同） ----------
-  // 藏身處：每個單元一個主題角落與提示動物
+  // ---------- 場景（12-08 使用者：視角拉遠五倍、更俯視、天空少一點、畫面要滿滿的東西） ----------
+  // 用固定亂數種子生成一整片地景：地平線在畫面上方 HZ%，往下是越來越近的地面。
+  // 座標：x＝場景寬度 %（1% ＝ 1fw），y＝畫面由上往下 %；物件大小照深度縮放（越遠越小）
+  var HZ = 15;
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function depth(y) { return Math.max(0, Math.min(1, (y - HZ) / (100 - HZ))); }
+  function persp(y) { return 0.42 + 0.58 * depth(y); }
+  function bandOf(y) { var v = depth(y); return v < 0.34 ? 0 : v < 0.67 ? 1 : 2; }
+  // 單元：放在不同區域，一直看得到；y＝圖示底部的位置
   var SPOTS = {
-  // px／py：直向平板的位置（場景左右會裁掉，要另外排才不會疊在一起）；hint：輪流冒出的一行提示
-    avian: { x: 14, px: 31, py: 30, y: 48, w: 12, band: 2, how: 'drop', hint: ['樹冠在沙沙作響……', '有羽毛飄下來了'] },
-    bone: { x: 80, px: 71, y: 11, w: 13, band: 2, how: 'pop', hint: ['狗在樹根下挖東西……', '土裡有喀啦喀啦的聲音'] },
-    repro: { x: 29, px: 33, y: 7, w: 12, band: 2, how: 'grow', hint: ['花叢裡有東西在長……', '花苞好像要開了'] },
-    neuro: { x: 62, px: 60, y: 26, py: 33, w: 11, band: 1, how: 'draw', hint: ['藤蔓的節點在發光……', '有訊號一閃一閃'] },
-    muscle: { x: 49, y: 40, w: 9, band: 1, how: 'gallop', hint: ['山丘後面有馬蹄聲……', '有東西在用力奔跑'] }
+    avian: { x: 16, y: 46, w: 6.5, how: 'drop' },
+    muscle: { x: 44, y: 35, w: 6, how: 'gallop' },
+    neuro: { x: 79, y: 47, w: 6.5, how: 'draw' },
+    repro: { x: 30, y: 77, w: 7, how: 'grow' },
+    bone: { x: 72, y: 83, w: 7.5, how: 'pop' }
   };
-  // [圖, x%, bottom%, 寬vw, band, 單元色, 動畫類別]
-  var PROPS = [
-    ['pine', 5, 47, 6, 0, 'neuro', 'sway far'], ['oak', 13, 46, 7, 0, 'bone', 'sway far s2'], ['pine', 24, 48, 5, 0, 'repro', 'sway far'], ['oak', 33, 47, 6, 0, 'avian', 'sway far s3'], ['pine', 43, 49, 5, 0, 'bone', 'sway far'],
-    ['oak', 58, 48, 6, 0, 'muscle', 'sway far s2'], ['pine', 70, 47, 6, 0, 'avian', 'sway far'], ['oak', 80, 46, 7, 0, 'repro', 'sway far s3'], ['pine', 90, 48, 6, 0, 'neuro', 'sway far'],
-    ['apple', 8, 22, 15, 1, 'repro', 'sway s3'], ['pine', 34, 24, 10, 1, 'muscle', 'sway s2'], ['oak', 82, 24, 14, 1, 'avian', 'sway'],
-    ['hill', -6, 30, 58, 0, 'muscle', ''], ['hill', 44, 28, 64, 0, 'neuro', ''],
-    ['pine', 2, 38, 8, 0, 'avian', 'sway'], ['oak', 9, 37, 10, 0, 'repro', 'sway'], ['pine', 19, 39, 7, 0, 'neuro', 'sway s2'], ['oak', 28, 40, 9, 0, 'bone', 'sway s3'],
-    ['pine', 37, 41, 7, 0, 'muscle', 'sway'], ['pine', 66, 40, 8, 0, 'repro', 'sway s2'], ['oak', 74, 38, 10, 0, 'avian', 'sway'], ['pine', 84, 39, 8, 0, 'neuro', 'sway s3'], ['oak', 92, 37, 10, 0, 'bone', 'sway s2'],
-    ['horse', 56, 38, 9, 0, 'muscle', 'paw'],
-    ['apple', 20, 18, 17, 1, 'avian', 'sway s2'], ['pine', 46, 20, 12, 1, 'repro', 'sway'], ['oak', 70, 17, 18, 1, 'neuro', 'sway s3'], ['pine', 88, 19, 12, 1, 'muscle', 'sway'],
-    ['vine', 58, 20, 11, 1, 'neuro', 'vine'], ['fern', 69, 18, 8, 1, 'neuro', 'sway s2'], ['deer', 55, 12, 10, 1, 'neuro', 'graze'],
-    ['bush', 4, 14, 12, 1, 'repro', ''], ['mushroom', 30, 15, 5, 1, 'bone', ''], ['log', 22, 11, 11, 1, 'bone', ''],
-    ['oak', -9, -4, 38, 2, 'avian', 'sway big'], ['oak', 74, -6, 34, 2, 'bone', 'sway big s2'],
-    ['dog', 71, 4, 11, 2, 'bone', 'dig'], ['cow', 41, 6, 13, 2, 'repro', 'graze'], ['cow', 55, 4, 8, 2, 'repro', 'graze s2'], // 大牛在左、小牛在右：不要蓋到神經的字
-    ['flower', 30, 2, 6, 2, 'repro', 'sway s3'], ['flower', 34, 3, 5, 2, 'avian', 'sway'], ['flower', 42, 2, 6, 2, 'muscle', 'sway s2'], ['flower', 47, 1, 5, 2, 'neuro', 'sway s3'],
-    ['grass', 0, -2, 14, 2, 'bone', 'sway fast'], ['grass', 22, -3, 12, 2, 'repro', 'sway fast s2'], ['grass', 58, -3, 13, 2, 'avian', 'sway fast'], ['grass', 92, -2, 12, 2, 'neuro', 'sway fast s3'],
-    ['fern', 12, 0, 9, 2, 'neuro', 'sway s2'], ['bush', 96, 2, 10, 2, 'muscle', ''],
-    ['owl', 2, 47, 5, 2, 'avian', 'owl'],
-    // 12-08 使用者：森林要一大片、動物超多 → 遠方加一整排小樹（遠景樹林）、各層加動物
-    ['sheep', 30, 44, 3, 0, 'repro', 'graze'], ['sheep', 33.5, 44.6, 2.6, 0, 'avian', 'graze s2'], ['sheep', 36, 43.8, 2.8, 0, 'bone', 'graze'],
-    ['bear', 86, 40.5, 5, 0, 'bone', ''], ['deer', 14, 44, 3.5, 0, 'neuro', 'graze s2'],
-    ['duck', 37.2, 19.4, 3.2, 1, 'avian', 'bob'], ['duck', 43.4, 19.8, 2.6, 1, 'avian', 'bob s2'], ['frog', 33.4, 19.6, 2.6, 1, 'avian', ''],
-    ['sheep', 64.5, 9, 6, 1, 'repro', 'graze'], ['sheep', 70, 8.5, 5, 1, 'muscle', 'graze s2'], ['pig', 86, 10, 6, 1, 'repro', 'graze'], ['cat', 25, 15.5, 4.5, 1, 'bone', ''],
-    ['pine', 96, 22, 9, 1, 'avian', 'sway s2'], ['oak', 53, 27, 8, 1, 'bone', 'sway s3'],
-    ['hen', 13, 3, 6, 2, 'muscle', 'graze'], ['chick', 19, 2, 2.8, 2, 'avian', ''], ['chick', 21.6, 2.6, 2.4, 2, 'repro', ''],
-    ['turtle', 52, 1, 5, 2, 'neuro', ''], ['snail', 66, 1, 3, 2, 'muscle', '']
-  ];
-  for (var fi = 0; fi < 24; fi++) PROPS.unshift([fi % 3 ? 'pine' : 'oak', fi * 4.4 - 2 + (fi % 2) * 1.3, 50.5 + (fi * 7) % 3, 2.8 + (fi % 3) * 0.6, 0, ['neuro', 'bone', 'repro', 'avian', 'muscle'][fi % 5], 'far dense']); // 地平線上的遠景樹林：先畫＝在最後面
-  // 跑來跑去的動物：[圖, bottom%, 寬vw, 從x, 到x, 秒數, 延遲, 層, 色]；狐狸追兔子、兩隻松鼠互追、刺蝟慢慢走
+  Object.keys(SPOTS).forEach(function (id) { var s = SPOTS[id]; s.band = bandOf(s.y); s.gy = s.y; s.y = 100 - s.gy; s.hint = ['點一下進入', '點一下進入']; });
+  var PONDS = [{ x: 55, y: 60, rx: 8.5, ry: 3.6 }, { x: 12, y: 87, rx: 4.6, ry: 2.2 }, { x: 88, y: 25, rx: 3.2, ry: 1.1 }];
+  function roadX(y) { return 58 + 9 * Math.sin((y - HZ) / 13) - 6 * depth(y); }
+  function roadW(y) { return 0.5 + 5.5 * depth(y); }
+  var R = rng(20261208), OCC = [], PROPS = [];
+  function free(x, y, r) { for (var i = 0; i < OCC.length; i++) { var o = OCC[i]; if (Math.hypot(x - o[0], (y - o[1]) * 0.7) < r + o[2]) return false; } return true; }
+  function take(x, y, r) { OCC.push([x, y, r]); }
+  Object.keys(SPOTS).forEach(function (id) { var s = SPOTS[id]; take(s.x, s.gy - 3, 7); take(s.x, s.gy + 2.5, 6); });
+  PONDS.forEach(function (p) { take(p.x, p.y, Math.max(p.rx, p.ry * 1.4) + 0.6); });
+  for (var ry = HZ + 2; ry < 102; ry += 1.5) take(roadX(ry), ry, roadW(ry) / 2 + 0.4);
+  var UC = ['neuro', 'bone', 'repro', 'avian', 'muscle'];
+  // [圖, 中心x, 底部y, 前景寬度(fw), 類別]
+  function add(art, x, y, w, cls, r) {
+    var s = persp(y), ww = w * s, rr = r == null ? ww * 0.38 : r * s;
+    if (!free(x, y, rr)) return false;
+    take(x, y, rr);
+    PROPS.push([art, +(x - ww / 2).toFixed(2), +(100 - y).toFixed(2), +ww.toFixed(2), bandOf(y), UC[PROPS.length % 5], cls || '', y]);
+    return true;
+  }
+  // 地平線上的遠景樹林（很小、很淡、不動）
+  for (var hx = -3; hx < 103; hx += 1.7) PROPS.push([R() < 0.6 ? 'pine' : 'oak', +(hx + R() * 0.6).toFixed(2), +(100 - HZ - 0.4 - R() * 2.2).toFixed(2), +(1.5 + R() * 0.7).toFixed(2), 0, UC[Math.floor(hx + 3) % 5], 'far dense', HZ]);
+  // 一叢叢樹林
+  for (var g = 0; g < 24; g++) {
+    var gx = R() * 104 - 2, gy = HZ + 3 + R() * 84, gr = (5 + R() * 7) * persp(gy), n = 18 + Math.floor(R() * 18);
+    for (var t = 0; t < n * 3 && n > 0; t++) {
+      var a = R() * Math.PI * 2, d = Math.sqrt(R()) * gr, tx = gx + Math.cos(a) * d, ty = gy + Math.sin(a) * d * 0.6;
+      if (ty < HZ + 2 || ty > 104) continue;
+      var kind = R(), tk = kind < 0.45 ? 'pine' : kind < 0.85 ? 'oak' : 'apple';
+      if (add(tk, tx, ty, tk === 'pine' ? 5 : 7, bandOf(ty) === 2 && R() < 0.15 ? 'sway' : '', tk === 'pine' ? 1 : 1.5)) n--; // 樹林裡樹可以互相疊一點，才像一整片
+    }
+  }
+  // 零星的樹
+  for (var st = 0; st < 260; st++) { var qx = R() * 104 - 2, qy = HZ + 3 + R() * 86, k2 = R(); add(k2 < 0.5 ? 'pine' : 'oak', qx, qy, k2 < 0.5 ? 4.5 : 6.5, ''); }
+  // 動物：一群一群放在空地上
+  function herd(art, cx, cy, n, w, spread, cls) { var c = 0; for (var i = 0; i < n * 8 && c < n; i++) if (add(art, cx + (R() - 0.5) * spread, cy + (R() - 0.5) * spread * 0.45, w, i % 3 === 0 ? cls : '', w * 0.3)) c++; }
+  herd('sheep', 34, 50, 12, 2.4, 16, 'graze'); herd('sheep', 90, 66, 8, 2.4, 12, 'graze'); herd('sheep', 8, 30, 6, 2.4, 10, '');
+  herd('cow', 64, 74, 6, 3.6, 14, 'graze'); herd('calf', 64, 76, 3, 2.6, 10, ''); herd('cow', 24, 62, 3, 3.6, 10, ''); herd('horse', 40, 96, 2, 3.8, 10, 'paw');
+  herd('horse', 66, 38, 3, 3.8, 12, 'paw'); herd('deer', 22, 30, 3, 3.4, 12, 'graze'); herd('deer', 92, 44, 2, 3.4, 8, 'graze');
+  herd('pig', 88, 82, 3, 2.6, 8, 'graze'); herd('hen', 20, 92, 2, 2, 8, 'graze'); herd('chick', 22, 94, 5, 1, 8, '');
+  herd('rabbit', 40, 62, 4, 1.8, 16, ''); herd('rabbit', 8, 60, 3, 1.8, 10, ''); herd('rabbit', 84, 56, 3, 1.8, 10, ''); herd('deer', 50, 24, 3, 3.4, 10, 'graze'); herd('pig', 4, 96, 2, 2.6, 6, ''); herd('hen', 94, 94, 2, 2, 6, ''); herd('chick', 92, 96, 4, 1, 6, ''); herd('cat', 86, 38, 1, 2, 4, ''); herd('fox', 70, 30, 1, 2.6, 6, ''); herd('fox', 6, 40, 1, 2.6, 6, '');
+  herd('bear', 34, 22, 1, 3.6, 6, ''); herd('bear', 96, 30, 1, 3.6, 6, ''); herd('dog', 80, 92, 1, 2.6, 6, 'dig'); herd('cat', 46, 88, 1, 2, 6, '');
+  herd('turtle', 18, 85, 1, 1.8, 4, ''); herd('snail', 52, 96, 2, 1.1, 10, ''); herd('hedgehog', 4, 74, 1, 1.8, 6, ''); herd('owl', 58, 22, 1, 1.6, 6, 'owl');
+  herd('squirrel', 28, 58, 2, 1.3, 8, ''); herd('frog', 47, 63, 2, 1.1, 3, ''); herd('frog', 16, 89, 1, 1.1, 3, '');
+  // 池塘裡的鴨子（直接放在水面上，不檢查空位）
+  [[50, 59.6, 2.6, 'bob'], [55, 61, 2.2, 'bob s2'], [59.5, 59.4, 2.4, 'bob'], [12, 87.4, 2.2, 'bob s2'], [87.6, 25, 2, 'bob']].forEach(function (d) { var s = persp(d[1]), ww = d[2] * s; PROPS.push(['duck', +(d[0] - ww / 2).toFixed(2), +(100 - d[1] - ww * 0.2).toFixed(2), +ww.toFixed(2), bandOf(d[1]), 'avian', d[3], d[1]]); });
+  // 林下：灌木、花、草、蕨、蘑菇、木頭
+  for (var u = 0; u < 320; u++) { var ux = R() * 104 - 2, uy = HZ + 4 + R() * 86, k3 = R(); add(k3 < 0.22 ? 'bush' : k3 < 0.5 ? 'flower' : k3 < 0.72 ? 'grass' : k3 < 0.86 ? 'fern' : k3 < 0.95 ? 'mushroom' : 'log', ux, uy, k3 < 0.22 ? 3.4 : k3 < 0.5 ? 1.5 : k3 < 0.72 ? 2.6 : k3 < 0.86 ? 2.2 : k3 < 0.95 ? 1.2 : 3, ''); }
+  PROPS.sort(function (a, b) { return a[7] - b[7]; }); // 遠的先畫，近的蓋在上面
+  // 跑來跑去的動物：[圖, bottom%, 寬fw, 從x, 到x, 秒數, 延遲, 層, 色]
   var RUN = [
-    ['rabbit', 9, 6, -10, 104, 24, -1.8, 1, 'repro'], ['fox', 9, 8, -10, 104, 24, 0, 1, 'bone'], // 兔子時間超前＝跑在前面，狐狸在後面追
-    ['squirrel', 16, 4.5, 14, 34, 7, 0, 1, 'avian'], ['squirrel', 16, 4, 14, 34, 7, -1.1, 1, 'muscle'],
-    ['hedgehog', 1, 6.5, 10, 60, 46, -12, 2, 'bone'], ['rabbit', 30, 3.5, 60, 96, 15, -6, 0, 'neuro']
+    ['rabbit', 6, 1.7, -4, 104, 30, -2.2, 2, 'repro'], ['fox', 6, 2.5, -4, 104, 30, 0, 2, 'bone'],
+    ['squirrel', 44, 1, 24, 34, 8, 0, 1, 'avian'], ['squirrel', 44, 0.9, 24, 34, 8, -1.2, 1, 'muscle'],
+    ['hedgehog', 2, 1.6, 36, 62, 50, -14, 2, 'bone'], ['rabbit', 72, 0.9, 60, 92, 18, -6, 0, 'neuro']
   ];
-  var CLOUD = [[8, 14, 16, 90, 0], [46, 8, 12, 120, -40], [70, 22, 14, 100, -70]];
-  var FLY = [['flyer', 74, 5, 22, 0], ['flyer', 80, 3.5, 30, -9], ['flyer', 70, 4, 26, -17]];
-  var BUTTERFLY = [[33, 14, 0], [44, 10, -2.4], [77, 36, -4.1]]; // 第三隻原本在神經圖示上飛
+  var CLOUD = [[6, 1, 7, 90, 0], [40, 0, 6, 120, -40], [72, 2, 6.5, 100, -70]];
+  var FLY = [['flyer', 88, 2.4, 22, 0], ['flyer', 80, 1.8, 30, -9], ['flyer', 70, 2, 26, -17]];
+  var BUTTERFLY = [[26, 40, 0], [48, 30, -2.4], [74, 22, -4.1], [60, 70, -1.3]];
 
   var root, world, units = {}, onEnter, focused = null, view = 0, bound = false;
   function col(u) { return 'var(--u-' + u + ')'; }
@@ -162,39 +188,36 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function lockTxt(id) { return units[id] && units[id].ready ? '校正中，還不能進入' : '講義待補，還不能進入'; }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
 
-  // 地面（12-08 使用者：要俯視一點、地面不要一條直線、保留線條與留白）：不塗實心，只用線條。
-  // 每層幾段彎曲的地面線（不畫滿整寬，中間留白），越遠越密、越細、越淡；中景有一條彎進遠方的小路。
-  function arc(x0, x1, y, bow, wob) { // 一段微彎的地面線：兩端略低（俯視時地面的弧度），中間帶一點起伏
-    var xm = (x0 + x1) / 2;
-    return 'M' + x0 + ' ' + (y + bow).toFixed(1) + ' C' + (x0 + (x1 - x0) * 0.3).toFixed(1) + ' ' + (y - bow * 0.6 + wob).toFixed(1) + ' ' + (xm + (x1 - x0) * 0.2).toFixed(1) + ' ' + (y - bow * 0.4 - wob).toFixed(1) + ' ' + x1 + ' ' + (y + bow * 0.7).toFixed(1);
+  // 地面（只用線條、留白）：地平線兩道稜線、零星的草地短弧線（越遠越短越密）、彎曲小路、三個池塘
+  function sx(x) { return ((x + 10) / 1.2).toFixed(2); }
+  function arcAt(x, y, len, bow) { return 'M' + sx(x - len / 2) + ' ' + (y + bow).toFixed(2) + ' Q' + sx(x) + ' ' + (y - bow).toFixed(2) + ' ' + sx(x + len / 2) + ' ' + (y + bow * 0.6).toFixed(2); }
+  function pondPath(p) {
+    var P = function (deg) { var a = deg * Math.PI / 180; return sx(p.x + p.rx * Math.cos(a)) + ' ' + (p.y + p.ry * Math.sin(a)).toFixed(2); }, A = ' A' + (p.rx / 1.2).toFixed(2) + ' ' + p.ry + ' 0 0 1 ';
+    var rim = 'M' + P(180) + A + P(360) + ' M' + P(0) + A + P(58) + ' M' + P(122) + A + P(180);
+    var rip = 'M' + sx(p.x - p.rx * 0.5) + ' ' + (p.y - p.ry * 0.1).toFixed(2) + ' H' + sx(p.x - p.rx * 0.15) + ' M' + sx(p.x + p.rx * 0.1) + ' ' + (p.y + p.ry * 0.35).toFixed(2) + ' H' + sx(p.x + p.rx * 0.45) + ' M' + sx(p.x - p.rx * 0.25) + ' ' + (p.y + p.ry * 0.62).toFixed(2) + ' H' + sx(p.x + p.rx * 0.05);
+    var rx = p.x + p.rx * 0.55, ry0 = p.y - p.ry * 0.55, rh = p.ry * 0.9; // 對岸一棵樹的倒影（倒過來的三角）
+    var refl = 'M' + sx(rx - p.rx * 0.08) + ' ' + ry0.toFixed(2) + ' L' + sx(rx) + ' ' + (ry0 + rh).toFixed(2) + ' L' + sx(rx + p.rx * 0.08) + ' ' + ry0.toFixed(2);
+    return '<g class="pond"><path d="' + rim + '"/><path class="rip" d="' + rip + '"/><path class="refl" d="' + refl + '"/></g>';
   }
-  var GROUND = [
-    // 遠景：地平線附近，短、密、細（y＝從上往下的 %）
-    [[2, 16, 52.5, .8, .3], [21, 38, 51.8, .7, -.3], [47, 60, 52.8, .6, .2], [66, 84, 52, .8, -.2], [88, 99, 52.6, .6, .3], [8, 27, 55.6, 1, .4], [36, 52, 56.2, .9, -.3], [71, 93, 55.8, 1, .3]],
-    // 中景：間距拉開、線段變長
-    [[-4, 18, 62, 1.6, .6], [27, 44, 63.5, 1.2, -.5], [80, 104, 62.5, 1.6, .5], [3, 29, 70.5, 2, -.6], [70, 96, 71, 2, .6], [-6, 14, 80, 2.4, .8], [86, 106, 79, 2.4, -.7]],
-    // 前景：最寬、最疏
-    [[16, 40, 88.5, 3, -1], [60, 86, 90, 3, 1], [-8, 12, 97, 3, .8]]
-  ].map(function (rows, b) {
-    var d = rows.map(function (r) { return arc(r[0], r[1], r[2], r[3], r[4]); }).join(' ');
-    // 中景的小路：從前景右下方彎進遠方，越遠越窄（兩條邊線，中間斷開留白）
-    var path = b === 1 ? '<path class="road" d="M74 101 C66 90 52 86 50 78 S58 66 56 61 S52 56 53.5 53.4"/><path class="road" d="M88 101 C80 92 64 87 62 78 M61.2 72 C62 66 59 63 58.6 60.5 S56 56 54.6 53.4"/>' : '';
-    // 池塘（12-08 使用者：加個池塘讓視線拉遠）：扁橢圓水岸（近岸斷開留白）、幾道水紋、遠山與樹的倒影，全是線
-    var pond = b === 1 ? '<g class="pond" transform="translate(42.8 79.3) scale(.66 .74) translate(-39 -80.2)"><path d="M30.6 80.4 C30.8 78.2 35 77 39.5 77.1 C44.6 77.2 47.6 78.4 47.4 80.2"/><path d="M47.2 80.9 C46.6 82.6 43 83.4 39 83.3"/><path d="M34.6 83 C32.4 82.6 30.9 81.8 30.6 80.9"/>' +
-      '<path class="rip" d="M34 79.4 H37.6 M41.6 80.6 H45 M36.4 81.9 H39.8"/><path class="refl" d="M38.6 78.2 L40.2 81.4 L41.8 78.2 M40.2 78.2 V77.6 M43.2 78.3 C43.9 79.3 44.6 79.3 45.3 78.3"/>' +
-      '<path class="reed" d="M46.6 80.6 C46.4 79 46.2 78.2 45.8 77.4 M47.2 80.4 C47.3 78.9 47.5 78 47.9 77.2 M30.9 80.6 C30.7 79.3 30.4 78.6 30 78"/></g>' : '';
-    return '<svg class="ground g' + b + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/>' + path + pond + '</svg>';
-  });
+  var GROUND = (function () {
+    var G = rng(7), d = '', i;
+    // 遠山稜線：兩道起伏的線
+    [[HZ - 0.2, 1.6, 0.6], [HZ + 1.2, 1, 2.1]].forEach(function (r) { d += 'M' + sx(-10); for (var x = -10; x <= 110; x += 4) d += ' L' + sx(x) + ' ' + (r[0] - r[1] * Math.abs(Math.sin(x / 9 + r[2])) - 0.5 * Math.sin(x / 3.1)).toFixed(2); d += ' '; });
+    for (i = 0; i < 160; i++) { var y = HZ + 3 + Math.pow(G(), 0.8) * 86, x = G() * 110 - 5, s = persp(y); if (free(x, y, 0.4)) d += arcAt(x, y, (2 + G() * 4) * s, 0.25 + G() * 0.3 * s) + ' '; }
+    var L = '', Rr = '', y2;
+    for (y2 = 101; y2 >= HZ + 1.5; y2 -= 1.5) { var c = roadX(y2), w = roadW(y2) / 2; L += (L ? ' L' : 'M') + sx(c - w) + ' ' + y2.toFixed(2); Rr += (Rr ? ' L' : 'M') + sx(c + w) + ' ' + y2.toFixed(2); }
+    return '<svg class="ground g1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/><path class="road" d="' + L + '"/><path class="road" d="' + Rr + '"/>' + PONDS.map(pondPath).join('') + '</svg>';
+  })();
   var REACT = { horse: 'look', deer: 'hop', cow: 'look', calf: 'hop', dog: 'hop', owl: 'look', rabbit: 'hop', squirrel: 'hop', fox: 'look', hedgehog: 'hide', duck: 'swim', frog: 'hop', sheep: 'look', pig: 'look', bear: 'look', cat: 'hop', hen: 'look', chick: 'hop', turtle: 'hide', snail: 'hide' };
   function crCls(k) { return REACT[k] ? ' critter r-' + REACT[k] : ''; }
   function mount(list, enter) {
     onEnter = enter;
     list.forEach(function (u) { units[u.id] = u; });
     root = document.getElementById('forest');
-    var stars = ''; for (var i = 0; i < 60; i++) stars += '<i' + (i % 3 ? ' class="s"' : '') + ' style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * 17.9) % 50).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
+    var stars = ''; for (var i = 0; i < 60; i++) stars += '<i' + (i % 3 ? ' class="s"' : '') + ' style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * i * 0.61 + i * 3.7) % 13.5).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
     var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" class="dark"/><path class="lit" d=""/></svg></div><div class="world"><div class="scene">';
     [0, 1, 2].forEach(function (b) {
-      h += '<div class="band b' + b + '" data-band="' + b + '">' + GROUND[b];
+      h += '<div class="band b' + b + '" data-band="' + b + '">' + (b === 0 ? GROUND : '');
       PROPS.forEach(function (p) { if (p[4] === b) h += '<div class="prop ' + p[6] + ' k-' + p[0] + crCls(p[0]) + '" style="left:' + p[1] + '%;bottom:' + p[2] + '%;width:calc(var(--fw) * ' + p[3] + ');--c:' + col(p[5]) + ';--sd:-' + ((p[1] * 7) % 6).toFixed(1) + 's">' + art(p[0]) + '</div>'; });
       RUN.forEach(function (r) { if (r[7] === b) h += '<div class="runner' + crCls(r[0]) + '" style="bottom:' + r[1] + '%;width:calc(var(--fw) * ' + r[2] + ');--from:calc(var(--fw) * ' + r[3] + ');--to:calc(var(--fw) * ' + r[4] + ');--dur:' + r[5] + 's;--del:' + r[6] + 's;--c:' + col(r[8]) + '"><div class="face">' + art(r[0]) + '</div></div>'; });
       Object.keys(SPOTS).forEach(function (id) {
@@ -247,7 +270,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   }
   function place(el, p) {
     // 面向南方看天空：東在左、西在右；方位角從正南起算、往西為正。地平線＝遠山稜線（畫面 44% 高），天頂在 8%；落到山後就不畫，免得疊在樹和動物上
-    var alt = p.alt / RAD, x = Math.max(7, Math.min(93, 50 + p.az / (Math.PI / 2) * 40)), y = 44 - Math.max(0, alt) / 90 * 36;
+    var alt = p.alt / RAD, x = Math.max(7, Math.min(93, 50 + p.az / (Math.PI / 2) * 40)), y = 14 - Math.max(0, alt) / 90 * 12; // 12-08 地平線移到畫面上方 15%
     el.style.transform = 'translate(' + x.toFixed(2) + 'vw,' + y.toFixed(2) + 'vh)';
     el.style.opacity = alt > 1 ? 1 : 0;
   }
@@ -285,7 +308,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     if (!sp) { setZ(1, 0, 0, true); root.classList.remove('focused'); return; }
     // 先在沒有縮放的狀態量位置（關掉過渡，否則量到的是動畫中途），再把藏身處拉到畫面中間偏下、放大
     world.style.transition = 'none'; world.style.transform = '';
-    var c = center(sp), W = innerWidth, H = innerHeight, k = 1.45;
+    var c = center(sp), W = innerWidth, H = innerHeight, k = 2.2;
     world.offsetWidth; world.style.transition = '';
     setZ(k, W / 2 - c[0] * k, H * 0.55 - c[1] * k, true);
     root.classList.add('focused');
@@ -333,7 +356,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     root.addEventListener('touchstart', function (e) {
       if (view < 0.9 || e.target.closest('.f-menu,.f-menu-btn,.f-reset')) { t0 = null; return; }
       var p = pts(e); moved = false;
-      if (p.length === 2) { if (focused) { var ps = spotEl(focused); focused = null; root.classList.remove('focused'); if (ps) { ps.classList.remove('fx'); hideNow(ps.dataset.spot); } } t0 = { two: true, d: dist(p), m: mid(p), k: Z.k, x: Z.x, y: Z.y }; }
+      if (p.length === 2) { if (focused) { var ps = spotEl(focused); focused = null; root.classList.remove('focused'); if (ps) { ps.classList.remove('fx'); hideNow(ps.dataset.spot); } } t0 = { two: true, d: dist(p), m: mid(p), k: Z.k, x: Z.x, y: Z.y }; world.style.willChange = 'transform'; } // 縮放中當成一張圖層移動，放開再重畫清楚
       else if (p.length === 1) t0 = { two: false, p: p[0], x: Z.x, y: Z.y, free: Z.k > 1 }; // 沒放大時：橫向滑才算拖森林，直向滑照常換頁
       else t0 = null;
     }, { passive: true });
@@ -354,7 +377,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     }, { passive: false });
     root.addEventListener('touchend', function (e) {
       if (e.touches.length) { var p = pts(e); t0 = p.length === 1 && Z.k > 1 ? { two: false, p: p[0], x: Z.x, y: Z.y, free: true } : null; return; } // 放開一指：剩下那指接著拖
-      t0 = null;
+      t0 = null; world.style.willChange = '';
       if (moved) { root._dragT = Date.now(); return; }
       var now = Date.now(); // 點兩下：放大到那一點／縮回全景
       if (now - lastTap < 300 && !e.target.closest('.spot,.f-menu,.f-menu-btn,.f-reset')) { var c = e.changedTouches[0]; if (Z.k > 1) setZ(1, 0, 0, true); else setZ(2, c.clientX - (c.clientX - Z.x) * 2, c.clientY - (c.clientY - Z.y) * 2, true); lastTap = 0; e.preventDefault(); return; }
@@ -392,7 +415,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     var e = pend; pend = null; if (!e) return;
     var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
     root.querySelectorAll('.spot.open').forEach(function (sp) { sp.style.setProperty('--mx', mx.toFixed(3)); sp.style.setProperty('--my', my.toFixed(3)); });
-    bands.forEach(function (b, i) { var k = (i + 1) * 0.9; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
+    bands.forEach(function (b, i) { var k = (i + 1) * 0.25; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
     poke(e.clientX, e.clientY, 50);
   }
   // 動物對游標／手指的反應：靠近就轉頭看你，太近就跳、躲、游開（位置量一次存起來，縮放或改大小才重量；跑動的動物每次現量）
