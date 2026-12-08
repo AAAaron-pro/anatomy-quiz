@@ -1,8 +1,8 @@
 /* 筆記區：自己挑的構造捷徑卡（英文名、中文名、標籤），點開可以打字或手寫／畫畫。
    卡片存在本機（shared/notes-store.js），登入後同步到 Firestore（shared/notes-sync.js）。 */
-import { createInk } from './ink.js';
-import { syncNotes, syncState } from '../shared/notes-sync.js';
-import { signIn } from '../shared/cloud.js';
+import { createInk } from './ink.js?v=2b59527c';
+import { syncNotes, syncState } from '../shared/notes-sync.js?v=3c161b0c';
+import { signIn } from '../shared/cloud.js?v=7d432fba';
 
 const N = window.HubNotes;
 const $ = id => document.getElementById(id);
@@ -167,7 +167,7 @@ function loadData(mod) {
   if (DATA[mod]) return DATA[mod];
   return (DATA[mod] = new Promise((res, rej) => {
     const prev = window.VR_DATA, s = document.createElement('script');
-    s.src = '../' + mod + '/data.js';
+    s.src = '../' + mod + '/data.js?v=91ff0b01';
     s.onload = () => {
       const d = window.VR_DATA; window.VR_DATA = prev; s.remove();
       if (!d || !d.units) { delete DATA[mod]; rej(new Error('資料格式不對')); return; }

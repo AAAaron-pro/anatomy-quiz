@@ -17,7 +17,7 @@ whenReady().then(VR => {
   if (!N || !MOD || !VR.unitInfo) return;
   const link = $('.notes-link'); if (!link) return;
   const css = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(h, import.meta.url).href; document.head.appendChild(l); };
-  css('../notes/ink.css'); css('../notes/quick.css');
+  css('../notes/ink.css?v=1bd86f6a'); css('../notes/quick.css?v=94e48263');
   const unitName = (document.title || '').replace(/^獸醫|解剖圖譜$/g, '') || MOD;
   const SCRATCH = 'c~quick-' + MOD, DRAFT = 'draft~' + MOD, DKEY = PFX + 'hub_qdraft_' + MOD;
 
@@ -163,7 +163,7 @@ whenReady().then(VR => {
     T.placeholder = t.draft ? '這題想記的重點…寫完在上面選單元，按「加到筆記卡」' : '打字記下來…（iPad 可以直接用 Apple Pencil 在框裡寫）';
     $('.qn-q', panel).value = ''; $('.qn-res', panel).innerHTML = '';
     paintMeta();
-    if (!ink) { const m = await import('../notes/ink.js'); ink = m.createInk($('.qn-ink', panel), { onChange: dirty, onInfo: VR.toast }); }
+    if (!ink) { const m = await import('../notes/ink.js?v=2b59527c'); ink = m.createInk($('.qn-ink', panel), { onChange: dirty, onInfo: VR.toast }); }
     const b = t.draft ? { text: D.text || '', ink: D.ink || null, bak: D.bak || null } : N.get(cur.id) ? await N.getBody(cur.id) : { text: '', ink: null };
     if (cur !== t) return;
     if (b.failed) { T.value = ''; T.readOnly = true; ink.load(null); setSaved('讀不到這張卡的內容（筆記資料庫打不開），先不要寫，重新整理再試'); return; } // loading 維持 true：不會把空白存回去
