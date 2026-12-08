@@ -246,7 +246,7 @@
     if (mostDue && totalDue) chips += '<button type="button" class="chip" data-go="' + mostDue.id + '" data-open="review" style="--c:' + col(mostDue.id) + '"><i></i>今天到期 <b>' + totalDue + '</b> 張，從' + esc(mostDue.name) + '開始</button>';
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
     if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
-    add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">往下滑或點一下畫面，走進森林找單元 ↓</div>',
+    add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">點一下畫面，走進森林找單元</div>',
       'hello', -40, 0, 0.36, 0, 0.345);
 
     layers.push({ name: '森林', tint: '#4d6b1f' }); // 單元藏在森林裡（shared/forest.js），這一層只有森林本身
@@ -302,9 +302,9 @@
       active = a; document.documentElement.style.setProperty('--tint', layers[a].tint);
       document.querySelectorAll('#depth button').forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.l === a)); });
     }
-    $('brand').style.opacity = $('depth').style.opacity = camZ < SP * 0.4 ? 0 : 1;
+    $('brand').style.opacity = camZ < SP * 0.4 ? 0 : 1; // 頁面導覽一直看得到：現在只能靠它（或點第一頁）換層
     $('splash').style.opacity = Math.max(0, 1 - camZ / (SP * 0.55)).toFixed(3); // 潑漆只屬於第一頁，往森林走就淡掉
-    $('depth').style.pointerEvents = camZ < SP * 0.4 ? 'none' : ''; // 看不見時也不能被點到
+    
     requestAnimationFrame(frame);
   }
   // 分頁式：滾輪或鍵盤一次只跳一頁（NTUVM → 森林 → 進度），不讓視角自由滑動
@@ -315,28 +315,18 @@
     if (to !== cur) jump(to);
   }
   // 用事件自己的時間戳：主執行緒卡住時（森林第一次繪製）Date.now() 照走，會誤以為 wheel 已經停了
+  // 12-08 使用者：拿掉滾輪／滑動換層。滾輪只留給考試排程面板自己捲，其他一律不動頁面
   addEventListener('wheel', function (e) {
-    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // 縮放與左右滑（瀏覽器上一頁）不攔
-    if (autoNav) { e.preventDefault(); lastT = e.timeStamp; lastD = Math.abs(e.deltaY); pageLock = e.timeStamp + 200; return; } // 點擊後視角正在滑：吃掉滾輪，並記住慣性，滑完後的尾巴不能當新手勢
-    var now = e.timeStamp, d = Math.abs(e.deltaY), gap = now - lastT, prevD = lastD;
-    lastT = now; lastD = d;
-    if (now < pageLock) { e.preventDefault(); pageLock = Math.max(pageLock, now + 200); return; } // 換頁中：慣性全部吃掉，也不捲進度面板
-    if (now < pageLock + 400 && gap < 1500 && d < prevD) { e.preventDefault(); pageLock = now + 200; return; } // 機器卡住時晚到的慣性尾巴：不能落到進度面板把它捲下去
-    var sc = e.target.closest && e.target.closest('.sched');
-    if (sc && sc.scrollHeight > sc.clientHeight + 2 && !(e.deltaY < 0 && sc.scrollTop <= 0) && !(e.deltaY > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1)) { panelLock = now + 250; return; } // 進度面板自己還能捲就讓它捲
+    if (e.ctrlKey) return; // 觸控板縮放不攔
+    var sc = e.target.closest && e.target.closest('.sched,.f-menu');
+    if (sc && sc.scrollHeight > sc.clientHeight + 2) return;
     e.preventDefault();
-    if (now < panelLock) { panelLock = now + 200; return; } // 面板捲到頂／底後剩下的慣性不算換頁
-    if (d < 4) return;
-    if (gap < 1500 && d < prevD) { pageLock = now + 200; return; } // 間隔不久而且還在變小＝同一次慣性的尾巴（機器卡一下也會拉開間隔）
-    pageLock = now + 800;
-    page(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
+  addEventListener('touchmove', function (e) { if (!(e.target.closest && e.target.closest('.sched,.f-menu'))) e.preventDefault(); }, { passive: false }); // iOS 不一定理 overflow:hidden，觸控滑動也擋掉（森林自己的縮放拖曳照常）
   addEventListener('keydown', function (e) {
     if (autoNav) return;
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.sched,.f-menu')) return; // 進度面板裡的方向鍵留給面板自己捲
-    if (e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); page(1); }
-    else if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); page(-1); }
-    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); jump(e.key === 'Home' ? 0 : layers.length - 1); }
+    // 12-08：方向鍵、PageUp/Down、Home/End 不再換層
   });
   // ---------- 第一頁點一下：點擊處水面漣漪 → 字母像被打到的果凍彈開 → 視角慢慢滑到森林 ----------
   var springing = false, springT = 0, autoNav = false;

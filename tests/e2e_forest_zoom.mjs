@@ -51,10 +51,10 @@ for (const [label, w, h] of [['phone', 390, 844], ['ipad', 820, 1180], ['desktop
     await p.evalJs("document.querySelector('#forest .f-reset').click()"); await sleep(300);
   });
   if (!mob) await check('[desktop] 游標靠近動物：轉頭、反應', async () => {
-    const c = await p.evalJs("(function(){var el=document.querySelector('#forest .b2 .critter.k-cow');var r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*0.6]})()");
-    await p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: c[0] - 120, y: c[1] }); await sleep(100);
-    await p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: c[0] - 10, y: c[1] }); await sleep(150);
-    const r = await p.evalJs("(function(){var el=document.querySelector('#forest .b2 .critter.k-cow');return [el.classList.contains('react'), el.style.getPropertyValue('--face')]})()");
+    const c = await p.evalJs("(function(){var el=[...document.querySelectorAll('#forest .critter.k-cow,#forest .critter.k-sheep')].filter(function(e){var r=e.getBoundingClientRect();return r.top>200&&r.bottom<innerHeight-50&&r.left>150&&r.right<innerWidth-150})[0];el.id='tcrit';var r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*0.6]})()");
+    await p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: c[0] - 90, y: c[1] }); await sleep(100);
+    await p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: c[0] - 6, y: c[1] }); await sleep(150);
+    const r = await p.evalJs("(function(){var el=document.getElementById('tcrit');return [el.classList.contains('react'), el.style.getPropertyValue('--face')]})()");
     assert(r[0] && r[1] === '-1', '牛沒有反應／沒轉向游標：' + JSON.stringify(r));
   });
   if (mob) await check(`[${label}] 點動物：動物有反應`, async () => {

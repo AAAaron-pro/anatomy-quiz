@@ -111,21 +111,21 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   // ---------- 場景（12-08 使用者：視角拉遠五倍、更俯視、天空少一點、畫面要滿滿的東西） ----------
   // 用固定亂數種子生成一整片地景：地平線在畫面上方 HZ%，往下是越來越近的地面。
   // 座標：x＝場景寬度 %（1% ＝ 1fw），y＝畫面由上往下 %；物件大小照深度縮放（越遠越小）
-  var HZ = 15;
+  var HZ = 24; // 12-08 使用者：15% 太俯視，地平線往下、遠近差加大
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function depth(y) { return Math.max(0, Math.min(1, (y - HZ) / (100 - HZ))); }
-  function persp(y) { return 0.42 + 0.58 * depth(y); }
+  function persp(y) { return 0.3 + 0.7 * Math.pow(depth(y), 1.15); }
   function bandOf(y) { var v = depth(y); return v < 0.34 ? 0 : v < 0.67 ? 1 : 2; }
   // 單元：放在不同區域，一直看得到；y＝圖示底部的位置；px＝直向平板的 x（場景左右會裁掉，往內收才看得到）
   var SPOTS = {
     avian: { x: 16, px: 27, y: 46, w: 6.5, how: 'drop' },
-    muscle: { x: 44, y: 35, w: 6, how: 'gallop' },
+    muscle: { x: 44, y: 40, w: 6, how: 'gallop' },
     neuro: { x: 79, px: 71, y: 47, w: 6.5, how: 'draw' },
     repro: { x: 30, y: 77, w: 7, how: 'grow' },
     bone: { x: 72, y: 83, w: 7.5, how: 'pop' }
   };
   Object.keys(SPOTS).forEach(function (id) { var s = SPOTS[id]; s.band = bandOf(s.y); s.gy = s.y; s.y = 100 - s.gy; s.hint = ['點一下進入', '點一下進入']; });
-  var PONDS = [{ x: 55, y: 60, rx: 8.5, ry: 3.6 }, { x: 12, y: 87, rx: 4.6, ry: 2.2 }, { x: 88, y: 25, rx: 3.2, ry: 1.1 }];
+  var PONDS = [{ x: 55, y: 60, rx: 8.5, ry: 3.6 }, { x: 12, y: 87, rx: 4.6, ry: 2.2 }, { x: 88, y: 33, rx: 3.2, ry: 1.1 }];
   function roadX(y) { return 58 + 9 * Math.sin((y - HZ) / 13) - 6 * depth(y); }
   function roadW(y) { return 0.5 + 5.5 * depth(y); }
   var R = rng(20261208), OCC = [], PROPS = [];
@@ -168,7 +168,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   herd('turtle', 18, 85, 1, 1.8, 4, ''); herd('snail', 52, 96, 2, 1.1, 10, ''); herd('hedgehog', 4, 74, 1, 1.8, 6, ''); herd('owl', 58, 22, 1, 1.6, 6, 'owl');
   herd('squirrel', 28, 58, 2, 1.3, 8, ''); herd('frog', 47, 63, 2, 1.1, 3, ''); herd('frog', 16, 89, 1, 1.1, 3, '');
   // 池塘裡的鴨子（直接放在水面上，不檢查空位）
-  [[50, 59.6, 2.6, 'bob'], [55, 61, 2.2, 'bob s2'], [59.5, 59.4, 2.4, 'bob'], [12, 87.4, 2.2, 'bob s2'], [87.6, 25, 2, 'bob']].forEach(function (d) { var s = persp(d[1]), ww = d[2] * s; PROPS.push(['duck', +(d[0] - ww / 2).toFixed(2), +(100 - d[1] - ww * 0.2).toFixed(2), +ww.toFixed(2), bandOf(d[1]), 'avian', d[3], d[1]]); });
+  [[50, 59.6, 2.6, 'bob'], [55, 61, 2.2, 'bob s2'], [59.5, 59.4, 2.4, 'bob'], [12, 87.4, 2.2, 'bob s2'], [87.6, 33, 2, 'bob']].forEach(function (d) { var s = persp(d[1]), ww = d[2] * s; PROPS.push(['duck', +(d[0] - ww / 2).toFixed(2), +(100 - d[1] - ww * 0.2).toFixed(2), +ww.toFixed(2), bandOf(d[1]), 'avian', d[3], d[1]]); });
   // 林下：灌木、花、草、蕨、蘑菇、木頭
   for (var u = 0; u < 320; u++) { var ux = R() * 104 - 2, uy = HZ + 4 + R() * 86, k3 = R(); add(k3 < 0.22 ? 'bush' : k3 < 0.5 ? 'flower' : k3 < 0.72 ? 'grass' : k3 < 0.86 ? 'fern' : k3 < 0.95 ? 'mushroom' : 'log', ux, uy, k3 < 0.22 ? 3.4 : k3 < 0.5 ? 1.5 : k3 < 0.72 ? 2.6 : k3 < 0.86 ? 2.2 : k3 < 0.95 ? 1.2 : 3, ''); }
   PROPS.sort(function (a, b) { return a[7] - b[7]; }); // 遠的先畫，近的蓋在上面
@@ -214,7 +214,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     onEnter = enter;
     list.forEach(function (u) { units[u.id] = u; });
     root = document.getElementById('forest');
-    var stars = ''; for (var i = 0; i < 60; i++) stars += '<i' + (i % 3 ? ' class="s"' : '') + ' style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * i * 0.61 + i * 3.7) % 13.5).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
+    var stars = ''; for (var i = 0; i < 60; i++) stars += '<i' + (i % 3 ? ' class="s"' : '') + ' style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * i * 0.61 + i * 3.7) % (HZ - 2)).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
     var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" class="dark"/><path class="lit" d=""/></svg></div><div class="world"><div class="scene">';
     [0, 1, 2].forEach(function (b) {
       h += '<div class="band b' + b + '" data-band="' + b + '">' + (b === 0 ? GROUND : '');
@@ -270,7 +270,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   }
   function place(el, p) {
     // 面向南方看天空：東在左、西在右；方位角從正南起算、往西為正。地平線＝遠山稜線（畫面 44% 高），天頂在 8%；落到山後就不畫，免得疊在樹和動物上
-    var alt = p.alt / RAD, x = Math.max(7, Math.min(93, 50 + p.az / (Math.PI / 2) * 40)), y = 14 - Math.max(0, alt) / 90 * 12; // 12-08 地平線移到畫面上方 15%
+    var alt = p.alt / RAD, x = Math.max(7, Math.min(93, 50 + p.az / (Math.PI / 2) * 40)), y = HZ - 1 - Math.max(0, alt) / 90 * (HZ - 4); // 地平線＝HZ
     el.style.transform = 'translate(' + x.toFixed(2) + 'vw,' + y.toFixed(2) + 'vh)';
     el.style.opacity = alt > 1 ? 1 : 0;
   }

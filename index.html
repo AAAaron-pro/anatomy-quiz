@@ -28,7 +28,7 @@
   --ok:#5fcf95; --bad:#f2677c; --cardsh:0 40px 80px -30px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.4); color-scheme:dark}
 
 *{box-sizing:border-box}
-html{scroll-snap-type:y mandatory} /* 一次一頁：觸控滑一下就到下一頁 */
+html,body{overflow:hidden;overscroll-behavior:none} /* 12-08 使用者：拿掉滑動換層，只能點導覽（首頁／森林／考試排程）或點第一頁進森林；程式捲動照常 */
 body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit;touch-action:manipulation}
 button{cursor:pointer}
@@ -101,8 +101,8 @@ a{color:inherit}
 /* ===== 線條森林（shared/forest.js） ===== */
 #forest{position:fixed;inset:0;overflow:hidden;overflow:clip;will-change:transform,opacity;opacity:0;pointer-events:none;transform-origin:50% 60%;--tf:var(--ground)}
 #forest .sky{position:absolute;inset:0;transition:opacity 5s}
-#forest .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f6d58a 26%,var(--ground)),var(--ground) 16%)} /* 12-08 天空只留上面一小條 */
-#forest .sky.night{background:linear-gradient(to bottom,#0f1d36,#1d2c3a 13%,#1d292b 17%,#18221f);opacity:0}
+#forest .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f6d58a 26%,var(--ground)),var(--ground) 25%)} /* 12-08 天空到地平線（約 24%） */
+#forest .sky.night{background:linear-gradient(to bottom,#0f1d36,#1d2c3a 22%,#1d292b 26%,#18221f);opacity:0}
 #forest.is-night .sky.night{opacity:1}
 #forest .stars{position:absolute;inset:0;opacity:0;transition:opacity 5s}
 #forest.is-night .stars{opacity:1}
@@ -176,7 +176,7 @@ a{color:inherit}
 #forest .b1 .prop,#forest .b1 .runner{opacity:.92}
 #forest{--lock:#8b9491;--chain:#56605d}
 #forest.is-night{--lock:#9aa5a9;--chain:#c2ccce;--tf:#1f2b33;--u-bone:#dfe1dc;--u-repro:#52c4c0;--u-avian:#a9c96a;--u-neuro:#a3a6ea;--u-muscle:#f2677c} /* 夜裡單元色改用亮的那組，深色天空上才看得清楚；骨骼用偏冷的骨白，琥珀在夜裡會被看成金光 */
-#forest.is-dusk .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f0a46a 40%,var(--ground)),var(--ground) 16%)}
+#forest.is-dusk .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f0a46a 40%,var(--ground)),var(--ground) 25%)}
 #forest.is-night .prop,#forest.is-night .runner,#forest.is-night .flyby,#forest.is-night .bfly{color:color-mix(in srgb,var(--c,#9fb) 45%,#d7e4f0)}
 /* 風：樹從根部擺動，一陣風來時擺幅變大 */
 #forest .sway svg{transform-origin:50% 98%;animation:sway 6s ease-in-out infinite;animation-delay:var(--sd,0s)}
@@ -369,7 +369,7 @@ a.ib{text-decoration:none;font-size:14px}
 <script src="shared/units.js?v=36db9c15"></script>
 <script src="shared/release.js?v=712a313e"></script>
 <script src="shared/merge.js?v=49e40b00"></script>
-<script src="shared/forest.js?v=4e9ce609"></script>
-<script src="shared/hub.js?v=bbeb6015"></script>
+<script src="shared/forest.js?v=3d2c58ae"></script>
+<script src="shared/hub.js?v=a987b827"></script>
 </body>
 </html>
