@@ -6,7 +6,7 @@
   var UID = document.documentElement.dataset.unit;
   if (window.hubLocked && UID && window.hubLocked(UID)) {
     document.title = '校正中';
-    document.body.innerHTML = '<main class="locked-page" data-testid="locked-page" style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center"><div><h1 style="margin:0 0 8px">這個單元還在校正中</h1><p style="margin:0 0 20px">內容確認完成後就會開放。</p><a href="../" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid currentColor;text-decoration:none">回首頁</a></div></main>';
+    document.body.innerHTML = '<main class="locked-page" data-testid="locked-page" style="min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center"><div><h1 style="margin:0 0 8px">這個單元還在校正中</h1><p style="margin:0 0 20px">內容確認完成後就會開放。</p><a href="../" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid currentColor;text-decoration:none">回首頁</a></div></main>';
     return;
   }
   var META = D.meta || {}; // 沒有 meta 時沿用生殖系統的預設值
@@ -505,11 +505,12 @@
       var x = m.box[0] - PADX, y = m.box[1] - PADY, w = m.box[2] + 2 * PADX, h = m.box[3] + 2 * PADY;
       var covered = ('coverAll' in opts) ? (opts.coverAll === true || !!(opts.coverAll && opts.coverAll[m.u])) : (mode === 'cover' && !revealed[mi]);
       if (covered) {
-        ov.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, rx: .4, fill: on ? '#17201f' : '#dfe6e4', stroke: c, 'stroke-width': on ? 1.5 : 1, 'vector-effect': 'non-scaling-stroke' }));
-        if (!opts.noQ) {
-          var t = svgEl('text', { x: x + w / 2, y: y + h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.min(h * 0.7, 3.2), fill: on ? '#fff' : '#36597a', 'font-family': 'system-ui' });
+        var num = opts.nums && opts.nums[m.u], rs = opts.res && m.u in opts.res ? opts.res[m.u] : null; // 填圖卷：格子印題號，交卷後框線改對錯色
+        ov.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, rx: .4, fill: on ? '#17201f' : (num ? '#fff' : '#dfe6e4'), stroke: rs == null ? (num ? '#36597a' : c) : (rs ? 'var(--ok)' : 'var(--carmine)'), 'stroke-width': on || rs != null ? 1.5 : 1, 'vector-effect': 'non-scaling-stroke' }));
+        if (!opts.noQ || num) {
+          var t = svgEl('text', { x: x + w / 2, y: y + h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.min(h * 0.7, 3.2), 'font-weight': num ? 600 : 400, fill: on ? '#fff' : (rs === false ? 'var(--carmine)' : '#36597a'), 'font-family': 'system-ui' });
           t.setAttribute('transform', 'translate(' + (x + w / 2) + ' ' + (y + h / 2) + ') scale(' + (1 / AR) + ' 1) translate(' + -(x + w / 2) + ' ' + -(y + h / 2) + ')');
-          t.textContent = '?'; ov.appendChild(t);
+          t.textContent = num || '?'; ov.appendChild(t);
         }
       } else if ((!opts.hideOthers || on) && !(m.hl === false && !on)) { // 管理員可以把某個標籤設成不打光
         if (vt === 'key' || vt === 'note') {
@@ -911,6 +912,7 @@
       if (PHONE.matches && (q.type === 'sa' || q.type === 'essay')) return false; // 手機刷題只出點選／短填空，長文作答留給平板與電腦
       if (f === 'ext') return !!q.ext;
       if (q.ext && f !== 'weak') return false; // 延伸題（對不到考古重點）預設不出（使用者 2026-12-02：九成題目要對應考古）
+      if (f === 'sa') return q.type === 'sa' || q.type === 'essay'; // 問答題：先寫再逐點自評
       if (GROUPS.some(function (g) { return g[0] === f; })) return q.sex === f;
       if (f === 'past') return (q.badges || []).indexOf('past_exam') >= 0;
       if (f.indexOf('xs:') === 0) return (q.pts || []).indexOf(f.slice(3)) >= 0; // 只刷對到某一條考古重點的題目
@@ -923,7 +925,7 @@
     if (T.mode === 'drill' && (!Q.list.length || Q.stale)) { Q.list = wshuffle(quizPool()); Q.i = Math.min(Q.i, Math.max(0, Q.list.length - 1)); Q.stale = false; }
     var w = $('#work'); w.className = 'panel work';
     var q = Q.list[Q.i], tp = testPanel('quiz'); QQ = null;
-    var scopes = [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, HAS_PAST ? [['past', '考古題']] : [], [['weak', '只考弱點']], HAS_EXT ? [['ext', '延伸題']] : [], Q.filter.indexOf('xs:') === 0 ? [[Q.filter, '考古重點 ' + xsLabel(XS[Q.filter.slice(3)])]] : []);
+    var scopes = [['all', '全部']].concat(META.quizGroups === false ? [] : GROUPS, HAS_PAST ? [['past', '考古題']] : [], !PHONE.matches && quizPool('sa').length ? [['sa', '問答題']] : [], [['weak', '只考弱點']], HAS_EXT ? [['ext', '延伸題']] : [], Q.filter.indexOf('xs:') === 0 ? [[Q.filter, '考古重點 ' + xsLabel(XS[Q.filter.slice(3)])]] : []);
     var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>測驗</h1>' + modeBar('quiz') + '<div class="wh-opts">' + (T.mode === 'paper' || testRunning() ? '' : optSel('qScope', '範圍', (Q.only ? [['__only', Q.only + '（' + Q.list.length + '）']] : []).concat(scopes.map(function (x) { return [x[0], x[1] + '（' + quizPool(x[0]).length + '）']; })), Q.only ? '__only' : Q.filter)) + '</div>' + (tp == null ? '<div class="wh-count"><span class="mono muted">' + (q ? (Q.i + 1) + ' / ' + Q.list.length : '0') + '</span>' + testClock() + '<div class="progress"><i style="width:' + (Q.list.length ? (Q.list.filter(function (x) { return Q.answered[x.id]; }).length / Q.list.length * 100) : 0) + '%"></i></div></div>' : '') + '</div>';
     if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); notifyQ(); return; }
     if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No questions for this filter</strong>Try another filter.</div></div></div><div class="work-foot"></div>'; notifyQ(); return; }
@@ -965,13 +967,20 @@
     if (q.type === 'cloze') out += '<div class="verdict ' + (ok ? 'ok">Correct' : 'no">Incorrect') + '　Answer: ' + esc(q.clozeAns) + '</div>';
     if (q.type === 'matching') out += '<div class="verdict ' + (ok ? 'ok">All correct' : 'no">Some incorrect') + '</div>';
     if (q.type === 'sa' || q.type === 'essay') {
-      out += '<div class="kc">' + (q.keyConcepts || []).map(function (k, i) { return '<span class="' + (a.hits && a.hits[i] ? 'hit' : '') + '">' + esc(k) + '</span>'; }).join('') + '</div>';
-      if (a.ok == null) out += '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted" style="align-self:center">Self-check:</span><button class="btn ghost" data-self="1">Got the key points <kbd>1</kbd></button><button class="btn ghost" data-self="0">Missed key points <kbd>2</kbd></button></div>';
+      var kcs = q.keyConcepts || [];
+      if (kcs.length) { // 逐點自評：自動比對到的先勾，自己對照答案增減，達七成算答對
+        if (!a.marks) a.marks = kcs.map(function (k, i) { return !!(a.hits && a.hits[i]); });
+        var got = a.marks.filter(Boolean).length, done = a.ok != null;
+        out += '<div class="kp-wrap"><p class="kp-head"><b>Key points</b>　<span class="muted">' + (done ? 'Your self-check' : 'Tick each point your answer covered (auto-matched ones are pre-ticked)') + '</span></p><ol class="kp-list">' + kcs.map(function (k, i) {
+          return '<li><button type="button" class="kp' + (a.marks[i] ? ' on' : '') + '" data-kp="' + i + '" aria-pressed="' + a.marks[i] + '"' + (done ? ' disabled' : '') + '><span class="kp-box" aria-hidden="true">' + (a.marks[i] ? '✓' : '') + '</span><span>' + esc(k) + '</span>' + (done ? '' : '<kbd class="kbd-only">' + (i < 9 ? i + 1 : '') + '</kbd>') + '</button></li>';
+        }).join('') + '</ol>' + (done ? '<div class="verdict ' + (ok ? 'ok' : 'no') + '">Self-check: ' + got + ' / ' + kcs.length + ' key points' + (ok ? '' : ' (below 70%)') + '</div>'
+          : '<div class="kp-foot"><span class="mono">' + got + ' / ' + kcs.length + '</span><button class="btn" data-self-done="1">Confirm score <kbd class="kbd-only">Enter</kbd></button></div>') + '</div>';
+      } else if (a.ok == null) out += '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="muted" style="align-self:center">Self-check:</span><button class="btn ghost" data-self="1">Got the key points <kbd class="kbd-only">1</kbd></button><button class="btn ghost" data-self="0">Missed key points <kbd class="kbd-only">2</kbd></button></div>';
       else out += '<div class="verdict ' + (ok ? 'ok">Self-check: got it' : 'no">Self-check: missed key points') + '</div>';
       if (q.rubric) out += '<div class="explain"><p><b>Rubric</b></p><ul class="pts">' + q.rubric.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>';
     }
     out += '<div class="explain"><p>' + (q.explainZh ? enZh(q.explain, q.explainZh) : esc(q.explain || '')) + '</p>' + ((q.units || []).concat(q.rel || []).length ? '<div class="chiprow">' + (q.units || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel" href="#unit/' + k + '"><em>Unit</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; }).concat((q.rel || []).filter(function (k) { return U[k]; }).map(function (k) { return '<a class="rel opt" href="#unit/' + k + '" title="其他選項的構造"><em>選項</em>' + esc(enName(U[k])) + zhv(k) + '</a>'; })).join('') + '</div>' : '') + '</div>';
-    return out + xsBox(q) + (!noNote && window.HubNotes && META.module ? '<div class="qnote-row"><button type="button" class="btn ghost" data-qnote="1" title="寫下這題的筆記，選要加到哪些單元的筆記卡">✎ 這題寫筆記・加到單元</button></div>' : '');
+    return out + xsBox(q) + (!noNote && window.HubNotes && META.module ? '<div class="qnote-row"><button type="button" class="btn ghost" data-qnote="1" title="寫下這題的筆記，選要加到哪些單元的筆記卡">這題寫筆記・加到單元</button></div>' : '');
   }
   // ---------- 考古重點整理（使用者 2026-12-02：每一題都要能指向考古重點整理；資料由 scripts/exam_style.py 寫入 META.examSummary 與 q.pts） ----------
   var XS = {}; ((META.examSummary || {}).items || []).forEach(function (it) { XS[it.id] = it; });
@@ -1013,10 +1022,11 @@
   function quizScopeLabel() {
     if (Q.only) return Q.only;
     if (Q.filter.indexOf('xs:') === 0) return '考古重點 ' + xsLabel(XS[Q.filter.slice(3)]);
-    return scopeName([['all', '全部'], ['past', '考古題'], ['weak', '只考弱點'], ['ext', '延伸題']].concat(GROUPS), Q.filter);
+    return scopeName([['all', '全部'], ['past', '考古題'], ['sa', '問答題'], ['weak', '只考弱點'], ['ext', '延伸題']].concat(GROUPS), Q.filter);
   }
   function spotScopeLabel() {
     if (SP.only) return SP.only;
+    if (SP.scope === 'paper') { var pv0 = VIEW[SP.view], pf = SP.view && FIGS[SP.view.split('|')[0]]; return '填圖卷' + (pv0 && pf ? '：' + figEn(pf) + '｜' + vEn(pv0) : ''); }
     if (SP.scope === 'sheet') { var v = VIEW[SP.view], f = SP.view && FIGS[SP.view.split('|')[0]]; return '整張圖' + (v && f ? '：' + figEn(f) + '｜' + vEn(v) : ''); }
     return scopeName([['all', '全部'], ['weak', '只考弱點']].concat(GROUPS), SP.grp);
   }
@@ -1073,6 +1083,8 @@
     if (timed()) { qStep(1); return; } // 計時測驗：作答後直接下一題，交卷才看對錯
     renderQuiz();
   }
+  function kpToggle(i) { var q = Q.list[Q.i], a = q && Q.answered[q.id]; if (!a || a.ok != null || !a.marks || a.marks[i] == null) return; a.marks[i] = !a.marks[i]; renderQuiz(); var b = $('[data-kp="' + i + '"]'); if (b) b.focus(); }
+  function selfConfirm() { var q = Q.list[Q.i], a = q && Q.answered[q.id]; if (!a || a.ok != null || !a.marks) return; selfGrade(a.marks.filter(Boolean).length / a.marks.length >= 0.7); }
   function selfGrade(ok) { var q = Q.list[Q.i], a = q && Q.answered[q.id]; if (!a || a.ok != null) return; a.ok = ok; recordQuiz(q, ok, a); renderQuiz(); }
   function qStep(d) {
     var n = Q.list.length;
@@ -1188,7 +1200,12 @@
   function spotBuild() {
     var all = [];
     FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { all = all.concat(spotItems(v, FIGS[fid])); }); });
-    if (SP.scope === 'sheet') {
+    if (SP.scope === 'paper') {
+      var pv = paperViews(), pk = pv.some(function (x) { return x[0] === SP.view; }) ? SP.view : (pv[0] && pv[0][0]);
+      SP.view = pk;
+      SP.list = spotOrder(paperPick(all.filter(function (it) { return it.fig + '|' + it.view === pk; })), 'topdown');
+      SP.paper = { ans: {}, done: false, peek: false, t0: Date.now() };
+    } else if (SP.scope === 'sheet') {
       var key = SP.view || (all[0] && all[0].fig + '|' + all[0].view);
       SP.view = key;
       SP.list = spotOrder(all.filter(function (it) { return it.fig + '|' + it.view === key; }), SP.order);
@@ -1197,6 +1214,58 @@
       SP.list = shuffle(all.filter(function (it) { return SP.grp === 'all' || (SP.grp === 'weak' ? weak[it.u] : U[it.u].sex === SP.grp); }));
     }
     SP.i = 0; SP.a = null; SP.tries = 0; SP.hint = false; SP.ok = 0; SP.n = 0;
+  }
+  // 填圖卷：模擬肌肉段考的線稿填圖（一張圖標號 8–20 格，全部寫完再交卷），只出標籤夠多的圖
+  var PAPER_MIN = 8, PAPER_MAX = 20;
+  function paperViews() {
+    var out = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { var n = spotItems(v, FIGS[fid]).length; if (n >= PAPER_MIN) out.push([fid + '|' + v.id, figEn(FIGS[fid]) + '｜' + vEn(v) + '（' + Math.min(n, PAPER_MAX) + ' 格）', n]); }); });
+    return out.sort(function (a, b) { return b[2] - a[2]; });
+  }
+  function paperPick(list) { // 超過 20 格：考古構造、醒目、重要單字優先，固定挑法（再做一次是同一張卷）
+    if (list.length <= PAPER_MAX) return list;
+    var rank = function (it) { var u = U[it.u], t = { key: 0, note: 1 }[u.tier]; return (u.exam ? 0 : 3) + (t == null ? 2 : t); };
+    return list.map(function (it, i) { return [rank(it), i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, PAPER_MAX).map(function (x) { return list[x[1]]; });
+  }
+  function paperFmt(sec) { return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+  function renderPaper(w, head) {
+    var P = SP.paper, list = SP.list;
+    if (!list.length) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>No figure has enough labels for a paper</strong></div></div></div><div class="work-foot"></div>'; return; }
+    var v = VIEW[list[0].fig + '|' + list[0].view], got = 0;
+    var rows = list.map(function (it, i) {
+      var n = i + 1, r = P.res && P.res[i], val = P.ans[n] || '';
+      if (r && r.ok) got++;
+      return '<li class="pp-row' + (r ? (r.ok ? ' ok' : ' no') : '') + '"><span class="pp-n mono">' + n + '</span>' + (P.done
+        ? '<span class="pp-a">' + (val ? '<span class="pp-you">' + esc(val) + '</span>' : '<span class="muted">(blank)</span>') + (r.ok ? '' : '<a class="pp-key" href="#unit/' + it.u + '">' + esc(spotName(it.u)) + '</a>') + '</span><span class="pp-mark" role="img" aria-label="' + (r.ok ? '答對' : '答錯') + '">' + (r.ok ? '✓' : '✗') + '</span>'
+        : '<input class="field pp-in" data-pp="' + n + '" value="' + esc(val) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第 ' + n + ' 格">') + '</li>';
+    }).join('');
+    var filled = list.filter(function (it, i) { return String(P.ans[i + 1] || '').trim(); }).length;
+    var score = P.done ? '<p class="pp-score"><b>' + got + ' / ' + list.length + '</b>　' + Math.round(got / list.length * 100) + ' points　<span class="muted">time ' + paperFmt(P.sec) + '</span></p>' : '<p class="qstem">Write the English name for each numbered label.</p>';
+    w.innerHTML = head + '<div class="work-body"><div class="qgrid paper">' + qimgHtml(v, null, 'spov', '填圖卷圖片') + '<div class="pp-side">' + score + '<ol class="pp-list">' + rows + '</ol></div></div></div>' +
+      '<div class="work-foot">' + (P.done
+        ? '<button class="btn" data-pp-again="1">Try again</button> <button class="btn ghost" data-pp-peek="1">' + (P.peek ? 'Show numbers' : 'Show original labels') + '</button> <button class="btn ghost" data-sp-next="1">Next figure</button>'
+        : '<span class="muted mono" id="ppFilled">' + filled + ' / ' + list.length + '</span> <button class="btn" data-pp-submit="1">Submit paper</button>') + '</div>';
+    paperDraw(null);
+  }
+  function paperDraw(focusU) {
+    var P = SP.paper, ov = $('#spov'); if (!ov || !SP.list.length) return;
+    var v = VIEW[SP.list[0].fig + '|' + SP.list[0].view];
+    if (P.done && P.peek) { drawMarks(ov, v, null, { coverAll: false, noSpot: true, id: 's' }); return; }
+    var nums = {}, res = null; SP.list.forEach(function (it, i) { nums[it.u] = i + 1; });
+    if (P.done) { res = {}; SP.list.forEach(function (it, i) { res[it.u] = P.res[i].ok; }); }
+    drawMarks(ov, v, focusU, { coverAll: true, blind: true, noQ: true, noSpot: true, nums: nums, res: res, id: 's' }); // 沒出題的標籤只遮不印問號
+  }
+  function paperSubmit() {
+    var P = SP.paper; if (!P || P.done) return;
+    $$('[data-pp]').forEach(function (x) { P.ans[x.dataset.pp] = x.value; });
+    P.res = SP.list.map(function (it, i) { return { ok: spotCheck(P.ans[i + 1] || '', it.u) === 0 }; });
+    P.done = true; P.sec = Math.round((Date.now() - P.t0) / 1000);
+    SP.list.forEach(function (it, i) {
+      var ok = P.res[i].ok;
+      if (ok) markRight(it.u); else markWrong(it.u, '填圖卷：' + FIGS[it.fig].title);
+      fsrsQuiz(it.u, ok);
+      sessLog('spot', ok ? null : { s: it.fig + '|' + it.view + '|' + it.u, a: String(P.ans[i + 1] || '').slice(0, 60) }, ok);
+    });
+    Store.save(); navBadges(); renderSpot();
   }
   function spotCount() { var n = 0; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { n += spotItems(v, FIGS[fid]).length; }); }); return n; }
   function spotName(k) { return enName(U[k]).replace(/\s*\(.*?\)\s*/g, ' ').trim(); }
@@ -1223,14 +1292,16 @@
     var it = SP.list[SP.i], a = SP.a;
     var views = []; FIG_ORDER.forEach(function (fid) { FIGS[fid].views.forEach(function (v) { views.push([fid + '|' + v.id, figEn(FIGS[fid]) + '｜' + vEn(v)]); }); });
     var drill = T.mode === 'drill', run = testRunning(), tp = testPanel('spot');
-    var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>測驗：圖上指認</h1>' + modeBar('spot') + '<div class="wh-opts">' + (run ? '' :
+    var paper = drill && !run && SP.scope === 'paper', pviews = drill ? paperViews() : [];
+    var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>測驗：圖上指認</h1>' + modeBar('spot') + '<div class="wh-opts">' + (run || paper ? '' :
       optSel('spType', '題型', [['fill', '填空'], ['mc4', '4 選 1'], ['mc6', '6 選 1']], SP.type === 'fill' ? 'fill' : 'mc' + SP.opt)) +
-      (drill ? optSel('spScope', '出題', [['rand', '隨機出題'], ['sheet', '整張圖']], SP.scope) : '') +
-      (run ? '' : drill && SP.scope === 'sheet'
+      (drill ? optSel('spScope', '出題', [['rand', '隨機出題'], ['sheet', '整張圖']].concat(pviews.length ? [['paper', '填圖卷']] : []), SP.scope) : '') +
+      (paper ? optSel('spView', '圖', pviews.map(function (x) { return [x[0], x[1]]; }), SP.view) : run ? '' : drill && SP.scope === 'sheet'
         ? optSel('spView', '圖', views, SP.view) + optSel('spOrder', '順序', [['topdown', '由上而下'], ['cw', '順時針'], ['ccw', '逆時針'], ['random', '隨機']], SP.order)
         : optSel('spGrp', '範圍', [['all', '全部']].concat(GROUPS, [['weak', '只考弱點']]), SP.grp)) +
-      '</div>' + (tp == null ? '<div class="wh-count"><span class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n && !run ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span>' + testClock() + '</div>' : '') + '</div>';
+      '</div>' + (tp == null && !paper ? '<div class="wh-count"><span class="mono muted">' + (it ? (SP.i + 1) + ' / ' + SP.list.length : '0') + (SP.n && !run ? '　答對 ' + SP.ok + '/' + SP.n : '') + '</span>' + testClock() + '</div>' : '') + '</div>';
     if (tp != null) { w.innerHTML = head + '<div class="work-body">' + tp + '</div><div class="work-foot"></div>'; testDraw(); return; }
+    if (paper) { renderPaper(w, head); return; }
     if (!it) {
       w.innerHTML = head + '<div class="work-body"><div class="empty"><div>' + (SP.n ? '<strong>Round finished: ' + SP.ok + '/' + SP.n + ' correct</strong>' : '<strong>No labels to identify in this range</strong>') + '<p><button class="btn" data-sp-again="1">Another round</button>' + (SP.scope === 'sheet' ? ' <button class="btn ghost" data-sp-next="1">Next figure</button>' : '') + '</p></div></div></div><div class="work-foot"></div>';
       return;
@@ -1662,6 +1733,8 @@
       '<div class="work-body" id="pkList">' + peekList() + '</div>';
   }
   document.addEventListener('toggle', function (e) { var d = e.target; if (d.matches && d.matches('details.lp')) HOME.open[d.dataset.br] = d.open; }, true); // 總覽：記住哪些目錄展開，重畫後維持
+  document.addEventListener('input', function (e) { if (e.target.dataset && e.target.dataset.pp && SP.paper) { SP.paper.ans[e.target.dataset.pp] = e.target.value; var pf = $('#ppFilled'); if (pf) pf.textContent = $$('[data-pp]').filter(function (x) { return x.value.trim(); }).length + ' / ' + SP.list.length; } });
+  document.addEventListener('focusin', function (e) { if (e.target.dataset && e.target.dataset.pp && SP.list[e.target.dataset.pp - 1]) paperDraw(SP.list[e.target.dataset.pp - 1].u); }); // 正在寫的那格在圖上反白
   document.addEventListener('input', function (e) { if (e.target.id === 'pkIn') { PK.q = e.target.value; $('#pkList').innerHTML = peekList(); } });
 
   // ---------- home ----------
@@ -1803,6 +1876,8 @@
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }
     if (t.closest('[data-match]')) { answerQuiz('match'); return; }
     if (t.closest('[data-sa]')) { answerQuiz('sa'); return; }
+    if ((el = t.closest('[data-kp]'))) { kpToggle(+el.dataset.kp); return; }
+    if (t.closest('[data-self-done]')) { selfConfirm(); return; }
     if ((el = t.closest('[data-self]'))) { selfGrade(el.dataset.self === '1'); return; }
     if ((el = t.closest('[data-qnav]'))) { qStep(+el.dataset.qnav); return; }
     // 舊版用 quizPool() 找這題：延伸題、手機的簡答題不在範圍裡就找不到，結果從隨機一題開始（使用者 2026-12-03 回報）
@@ -1823,6 +1898,9 @@
     if (t.closest('[data-sp-send]')) { spotAnswer($('#spIn').value); return; }
     if (t.closest('[data-sp-hint]')) { SP.hint = true; renderSpot(); return; }
     if (t.closest('[data-sp-go]')) { spotNext(); return; }
+    if (t.closest('[data-pp-submit]')) { paperSubmit(); return; }
+    if (t.closest('[data-pp-again]')) { spotBuild(); renderSpot(); var f0 = $('[data-pp]'); if (f0 && matchMedia('(pointer:fine)').matches) f0.focus(); return; }
+    if (t.closest('[data-pp-peek]')) { SP.paper.peek = !SP.paper.peek; renderSpot(); return; }
     if (t.closest('[data-sp-again]')) { SP.only = null; spotBuild(); renderSpot(); return; }
     if (t.closest('[data-sp-next]')) { var ks = $$('#spView option').map(function (o) { return o.value; }); SP.view = ks[(ks.indexOf(SP.view) + 1) % ks.length]; spotBuild(); renderSpot(); return; }
     if ((el = t.closest('#qimg'))) { openZoom(el); return; }
@@ -1842,6 +1920,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.target.id === 'spIn') { if (e.key === 'Enter') { e.preventDefault(); spotAnswer(e.target.value); } else if (e.key === 'Tab' && !SP.hint) { e.preventDefault(); SP.hint = true; var tv = e.target.value; renderSpot(); $('#spIn').value = tv; } return; }
+    if (e.target.dataset && e.target.dataset.pp && e.key === 'Enter') { e.preventDefault(); var nx = $('[data-pp="' + (+e.target.dataset.pp + 1) + '"]'); if (nx) nx.focus(); else { var sb = $('[data-pp-submit]'); if (sb) sb.focus(); } return; } // Enter 跳下一格；最後一格跳到交卷鈕（不直接交，免得誤按）
     if (e.target.closest && e.target.closest('input,textarea,select')) { if (e.key === 'Enter' && e.target.id === 'clozeIn') answerQuiz('cloze'); return; }
     if ($('dialog[open]')) return;
     var key = e.key;
@@ -1870,11 +1949,13 @@
       if (!q || testPanel('quiz') != null) return; // 開始畫面／成績頁不接作答鍵
       var a = Q.answered[q.id];
       if (/^[1-4]$/.test(key) && q.type === 'mc' && !a) answerQuiz('mc', +key - 1);
-      else if ((key === '1' || key === '2') && a && a.ok == null) selfGrade(key === '1');
+      else if (a && a.ok == null && a.marks && /^[1-9]$/.test(key)) kpToggle(+key - 1);
+      else if (a && a.ok == null && a.marks && key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) selfConfirm();
+      else if ((key === '1' || key === '2') && a && a.ok == null && !a.marks) selfGrade(key === '1');
       else if ((key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) || key === 'j') qStep(1);
       else if (key === 'k') qStep(-1);
     } else if (R.page === 'spot') {
-      if (testPanel('spot') != null) return;
+      if (testPanel('spot') != null || SP.scope === 'paper') return; // 填圖卷沒有單題快捷鍵
       var sit = SP.list[SP.i];
       if (sit && !SP.a && SP.type === 'mc' && SP.opts && /^[1-6]$/.test(key) && SP.opts[+key - 1]) spotAnswer(null, SP.opts[+key - 1]);
       else if (key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) spotNext();

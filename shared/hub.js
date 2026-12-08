@@ -88,17 +88,12 @@
         if (pts.length < 2) continue;
         [[w * 5, 'rgba(210,255,250,.22)', px * 0.06], [w, 'rgba(255,255,255,.95)', px * 0.03]].forEach(function (st) {
           r.beginPath(); pts.forEach(function (q, n) { if (n) r.lineTo(q[0], q[1]); else r.moveTo(q[0], q[1]); });
-          r.lineWidth = st[0]; r.strokeStyle = st[1]; r.shadowColor = st[1]; r.shadowBlur = st[2]; r.stroke();
+          r.lineWidth = st[0]; r.strokeStyle = st[1]; r.stroke(); // R2：光紋不加發光
         });
       }
     });
     r.shadowBlur = 0;
-    // 彩虹光帶：斜斜一道，像光被果凍分開
-    var g = r.createLinearGradient(-s0 + spanW * 0.15, top, -s0 + spanW * 0.15 + px * 1.1, bottom + px * 0.6);
-    [[0, 'rgba(255,255,255,0)'], [0.36, 'rgba(110,255,240,.0)'], [0.42, 'rgba(110,255,240,.55)'], [0.5, 'rgba(255,240,120,.55)'], [0.58, 'rgba(255,120,220,.55)'], [0.64, 'rgba(255,120,220,0)'], [1, 'rgba(255,255,255,0)']].forEach(function (st) { g.addColorStop(st[0], st[1]); });
-    r.fillStyle = g; r.fillRect(0, 0, W, H);
-    // 幾團強亮光
-    for (var k = 0; k < 2; k++) { var ex = bx + R() * tw, ey = top + (bottom - top) * (0.2 + R() * 0.6), er = px * (0.12 + R() * 0.1), eg = r.createRadialGradient(ex, ey, 0, ex, ey, er); eg.addColorStop(0, 'rgba(255,255,255,.9)'); eg.addColorStop(0.35, rgba(palAt(PAL, (offsetX + ex - bx) / spanW).map(function (v) { return Math.min(255, v + 60); }), 0.6)); eg.addColorStop(1, 'rgba(255,255,255,0)'); r.fillStyle = eg; r.fillRect(ex - er, ey - er, er * 2, er * 2); }
+    // 12-08 照 R2 拿掉彩虹光帶與強亮光團（無意義漸層／發光），只留折射光紋
   }
   function drawJelly(cv, text, px, offsetX, spanW) {
     var dpr = Math.min(2, window.devicePixelRatio || 1), font = JFONT.replace('{px}', px);
@@ -128,7 +123,7 @@
     var sx2 = sc.getContext('2d'); sx2.scale(dpr, dpr * SY); sx2.lineCap = 'round';
     caustics(sx2, W, H, bx + dx, by + dy, px, tw, offsetX, spanW, by - px * 0.72 + dy * 0.3, by + dy, Math.round(offsetX) + 29);
     var R = (function (seed) { return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; })(Math.round(offsetX) + 11);
-    for (i = 0; i < 9; i++) { var ex = bx + dx + R() * tw, ey = by + dy * (0.7 + R() * 0.3), er = px * (0.03 + R() * 0.05), eg = sx2.createRadialGradient(ex, ey, 0, ex, ey, er * 2.2); eg.addColorStop(0, 'rgba(255,255,255,.95)'); eg.addColorStop(0.4, rgba(palAt(PAL, (offsetX + ex - bx) / spanW), 0.7)); eg.addColorStop(1, 'rgba(255,255,255,0)'); sx2.fillStyle = eg; sx2.fillRect(ex - er * 3, ey - er * 3, er * 6, er * 6); }
+    // 12-08 照 R2 拿掉底部亮點
     sx2.setTransform(1, 0, 0, 1, 0, 0); sx2.globalCompositeOperation = 'destination-in'; sx2.drawImage(dm, 0, 0);
     d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'screen'; d.globalAlpha = 0.85; d.drawImage(sc, 0, 0); d.restore();
     d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.8; d.fillText(text, bx, by); d.globalAlpha = 1; // 正面後面挖空：中間透得到背景，厚度只在側面看到
@@ -151,28 +146,13 @@
     var gl0 = o.createRadialGradient(W * 0.36, by - px * 0.42, 0, W * 0.36, by - px * 0.42, px * 0.55); gl0.addColorStop(0, 'rgba(255,255,255,.28)'); gl0.addColorStop(1, 'rgba(255,255,255,0)');
     o.fillStyle = gl0; o.fillRect(0, 0, W, H);
     // 斜面：左上亮邊、右下暗邊（字看起來是鼓起來的）
-    o.save(); o.lineWidth = px * 0.03; o.strokeStyle = 'rgba(255,255,255,.85)'; o.shadowColor = 'rgba(255,255,255,.9)'; o.shadowBlur = px * 0.04; o.strokeText(text, bx - px * 0.018, by - px * 0.024); o.restore();
-    o.save(); o.lineWidth = px * 0.035; o.strokeStyle = rgba(mid, 0.45); o.shadowColor = rgba(mid, 0.4); o.shadowBlur = px * 0.05; o.strokeText(text, bx + px * 0.022, by + px * 0.03); o.restore(); // 暗邊用這個字母自己的深色，不要灰濁
+    o.save(); o.lineWidth = px * 0.03; o.strokeStyle = 'rgba(255,255,255,.85)'; o.strokeText(text, bx - px * 0.018, by - px * 0.024); o.restore();
+    o.save(); o.lineWidth = px * 0.035; o.strokeStyle = rgba(mid, 0.45); o.strokeText(text, bx + px * 0.022, by + px * 0.03); o.restore(); // 暗邊用這個字母自己的深色，不要灰濁
     // 上緣反光、底部焦散、一道銳利小高光
     var shade = o.createLinearGradient(0, by - px * 0.72, 0, by);
     shade.addColorStop(0, 'rgba(255,255,255,.6)'); shade.addColorStop(0.25, 'rgba(255,255,255,.08)'); shade.addColorStop(0.75, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(255,255,255,.18)');
     o.fillStyle = shade; o.fillRect(0, 0, W, H);
-    var cau = o.createRadialGradient(W * 0.6, by - px * 0.08, 0, W * 0.6, by - px * 0.08, px * 0.5);
-    cau.addColorStop(0, 'rgba(240,255,250,.7)'); cau.addColorStop(1, 'rgba(240,255,250,0)');
-    o.fillStyle = cau; o.fillRect(0, 0, W, H);
-    o.save(); o.translate(bx + tw * 0.18, by - px * 0.6); o.rotate(-0.35); o.scale(1, 0.28);
-    var sp = o.createRadialGradient(0, 0, 0, 0, 0, px * 0.16); sp.addColorStop(0, 'rgba(255,255,255,.95)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
-    o.fillStyle = sp; o.fillRect(-px * 0.2, -px * 0.2, px * 0.4, px * 0.4); o.restore();
-    // 邊緣像稜鏡一樣分出一點青與洋紅（色散）
-    o.save(); o.lineWidth = px * 0.018; o.strokeStyle = 'rgba(120,255,250,.55)'; o.strokeText(text, bx - px * 0.012, by - px * 0.01); o.strokeStyle = 'rgba(255,120,210,.45)'; o.strokeText(text, bx + px * 0.012, by + px * 0.012); o.restore();
-    // 散落的折射亮點：細細的四芒星
-    var G = (function (seed) { return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; })(Math.round(offsetX) + 3);
-    for (var g = 0; g < 3; g++) {
-      var gx = bx + G() * tw, gy = by - px * (0.1 + G() * 0.6), gs = px * (0.04 + G() * 0.05);
-      o.save(); o.translate(gx, gy); o.fillStyle = 'rgba(255,255,255,.95)'; o.shadowColor = '#fff'; o.shadowBlur = px * 0.04;
-      for (var a = 0; a < 2; a++) { o.beginPath(); o.ellipse(0, 0, gs, gs * 0.12, a * Math.PI / 2, 0, Math.PI * 2); o.fill(); }
-      o.restore();
-    }
+    // 12-08 照 R2 拿掉焦散光團、小高光、稜鏡色散與四芒星亮點（發光／裝飾），保留果凍的透明感與厚度
     o.globalCompositeOperation = 'source-over'; o.lineWidth = Math.max(1.2, px * 0.008); o.strokeStyle = 'rgba(255,255,255,.7)'; o.strokeText(text, bx, by);
     c.globalAlpha = 1; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(off, 0, 0);
     [dc, dm, sc, off, rc].forEach(function (t) { t.width = t.height = 0; }); // 暫存畫布馬上釋放

@@ -21,13 +21,13 @@
 :root{--r:16px;--f-display:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
 body{background:radial-gradient(70% 60% at 60% 35%,color-mix(in srgb,var(--teal) 11%,transparent),transparent 70%) fixed,var(--ground)}
 .panel{border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(16,24,23,.05),0 18px 40px -28px rgba(16,24,23,.35)}
-nav.pages a{border-radius:999px}
+nav.pages a{border-radius:8px}
 nav.pages a[aria-current="page"]{color:#fff;background:var(--teal);box-shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.pages a[aria-current="page"]{color:var(--ground)}}
 :root[data-theme="dark"] nav.pages a[aria-current="page"]{color:var(--ground)}
 .row[aria-current="true"]{background:var(--teal)}
 .thumb[aria-current="true"]{outline-color:var(--teal)}
-.btn{border-radius:999px}
+.btn{border-radius:8px}
 .btn:not(.ghost){background:var(--ink);border-color:var(--ink)}
 h1,h2,h3,.brand{font-family:var(--f-display)}
 

@@ -143,6 +143,19 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function lockTxt(id) { return units[id] && units[id].ready ? '校正中，還不能進入' : '講義待補，還不能進入'; }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
 
+  // 地面分層（12-08 使用者要森林更有深度）：遠山脊、中景草地、前景地面三層實心地形，越遠越淡越偏藍（空氣透視），
+  // 地形頂端留一條細線維持線條風格；遠景與中景各蓋一層薄霧。全是靜態圖層，不加濾鏡，iPad 不多算動畫
+  function ridge(top, amp, n, seed) { // 0–100 的 viewBox：top＝稜線平均高度、amp＝起伏
+    var d = 'M0 ' + top, step = 100 / n;
+    for (var i = 0; i < n; i++) { var y = top + amp * Math.sin(seed + i * 1.9) * (i % 2 ? 1 : -0.6); d += ' Q' + (i * step + step / 2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + ((i + 1) * step).toFixed(1) + ' ' + top; }
+    return d;
+  }
+  var GROUND = [[0, 46, 14, 4, 1.1], [1, 27, 9, 4, 2.3], [2, 12, 6, 3, 0.4]].map(function (g) {
+    var h = g[1] + 6, line = ridge(g[2] + 1, g[2], g[3] * 2, g[4]); // 圖框底部比畫面低 6%，視差平移時不露底
+    // 薄霧放在下一層的最前面：蓋住後一層（遠景變淡），但在這一層地面之下
+    return (g[0] ? '<div class="haze z' + g[0] + '"></div>' : '') +
+      '<svg class="ground g' + g[0] + '" style="height:' + h + '%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="gf" d="' + line + ' V100 H0 Z"/><path class="gl" d="' + line + '"/></svg>';
+  });
   function mount(list, enter) {
     onEnter = enter;
     list.forEach(function (u) { units[u.id] = u; });
@@ -150,7 +163,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     var stars = ''; for (var i = 0; i < 60; i++) stars += '<i' + (i % 3 ? ' class="s"' : '') + ' style="left:' + ((i * 37.3) % 100).toFixed(1) + '%;top:' + ((i * 17.9) % 50).toFixed(1) + '%;--s:' + (2 + i % 3) + 'px;--t:' + (1.6 + (i * 0.37) % 3).toFixed(2) + 's;animation-delay:-' + ((i * 0.53) % 4).toFixed(2) + 's"></i>';
     var h = '<div class="sky day"></div><div class="sky night"></div><div class="stars">' + stars + '</div><div class="orb sun">' + art('sun') + '</div><div class="orb moon"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" class="dark"/><path class="lit" d=""/></svg></div><div class="world"><div class="scene">';
     [0, 1, 2].forEach(function (b) {
-      h += '<div class="band b' + b + '" data-band="' + b + '">';
+      h += '<div class="band b' + b + '" data-band="' + b + '">' + GROUND[b];
       PROPS.forEach(function (p) { if (p[4] === b) h += '<div class="prop ' + p[6] + ' k-' + p[0] + '" style="left:' + p[1] + '%;bottom:' + p[2] + '%;width:calc(var(--fw) * ' + p[3] + ');--c:' + col(p[5]) + ';--sd:-' + ((p[1] * 7) % 6).toFixed(1) + 's">' + art(p[0]) + '</div>'; });
       RUN.forEach(function (r) { if (r[7] === b) h += '<div class="runner" style="bottom:' + r[1] + '%;width:calc(var(--fw) * ' + r[2] + ');--from:calc(var(--fw) * ' + r[3] + ');--to:calc(var(--fw) * ' + r[4] + ');--dur:' + r[5] + 's;--del:' + r[6] + 's;--c:' + col(r[8]) + '"><div class="face">' + art(r[0]) + '</div></div>'; });
       Object.keys(SPOTS).forEach(function (id) {
@@ -169,7 +182,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if (b === 2) BUTTERFLY.forEach(function (f) { h += '<div class="bfly" style="left:' + f[0] + '%;bottom:' + f[1] + '%;--del:' + f[2] + 's">' + art('butterfly') + '</div>'; });
       h += '</div>';
     });
-    h += '</div></div><button type="button" class="f-menu-btn" aria-expanded="false" aria-controls="fMenu">☰ 單元</button>' +
+    h += '</div></div><button type="button" class="f-menu-btn" aria-expanded="false" aria-controls="fMenu">單元</button>' +
       '<nav class="f-menu" id="fMenu" aria-label="單元" hidden><div class="f-menu-h">在森林裡找單元</div>' +
       list.map(function (u) { var lk = locked(u.id); return '<button type="button" data-find="' + u.id + '"' + (lk ? ' aria-disabled="true" class="lk"' : '') + ' style="--c:' + (lk ? 'var(--lock)' : col(u.id)) + '"><i></i><span>' + u.name + '</span><small>' + (lk ? (u.ready ? '🔒 校正中' : '🔒 講義待補') : u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
       '</nav><button type="button" class="f-reset" hidden>↩ 縮回全景</button><div class="f-guide" role="status"></div>';
@@ -319,7 +332,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function guide() {
     if (guided) return; guided = true;
     var g = root.querySelector('.f-guide');
-    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠靠近 ✦ 閃光處，單元就會冒出來' : '點 ✦ 閃光處，或左下「☰ 單元」';
+    g.textContent = matchMedia('(hover: hover)').matches ? '滑鼠靠近 ✦ 閃光處，單元就會冒出來' : '點 ✦ 閃光處，或左下「單元」';
     g.classList.add('on'); root.classList.add('guiding'); setTimeout(function () { g.classList.remove('on'); root.classList.remove('guiding'); }, 6000);
     setTimeout(function () { tip(); setInterval(tip, 4800); }, 1200); // 泡泡一次只冒一個
   }
