@@ -17,7 +17,7 @@ whenReady().then(VR => {
   if (!N || !MOD || !VR.unitInfo) return;
   const link = $('.notes-link'); if (!link) return;
   const css = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(h, import.meta.url).href; document.head.appendChild(l); };
-  css('../notes/ink.css?v=1bd86f6a'); css('../notes/quick.css?v=94e48263');
+  css('../notes/ink.css?v=1bd86f6a'); css('../notes/quick.css?v=efaa90f9');
   const unitName = (document.title || '').replace(/^獸醫|解剖圖譜$/g, '') || MOD;
   const SCRATCH = 'c~quick-' + MOD, DRAFT = 'draft~' + MOD, DKEY = PFX + 'hub_qdraft_' + MOD;
 

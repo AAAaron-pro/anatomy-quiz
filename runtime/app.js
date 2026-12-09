@@ -1465,7 +1465,7 @@
   // 第一次開看圖指認時才載入；還沒載到時先只比這個單元
   function loadNames() {
     if (window.VR_NAMES || $('#vrNames')) return;
-    var s = document.createElement('script'); s.id = 'vrNames'; s.src = '../runtime/names.js'; s.onload = function () { SPOT_NAMES = null; };
+    var s = document.createElement('script'); s.id = 'vrNames'; s.src = '../runtime/names.js?v=00828040'; s.onload = function () { SPOT_NAMES = null; };
     document.head.appendChild(s);
   }
   // 別的單元對同一個構造的寫法（單複數 papilla／papillae、eyelid／eyelids，英美拼法 coeliac／celiac）不算「另一個構造」
@@ -2348,7 +2348,7 @@
   // 清除這台裝置上的紀錄（B8-05）：全部單元的進度（shared/units.js 的 ls／lsV1／db）與筆記（shared/notes-store.js、quicknotes.js 的鍵）。雲端不動，登出在首頁
   function wipeDevice() {
     Store.ready = false; // 這個分頁之後不再存檔，記憶體裡的紀錄不會寫回去
-    var units = window.HUB_UNITS ? Promise.resolve() : new Promise(function (ok) { var s = document.createElement('script'); s.src = '../shared/units.js'; s.onload = s.onerror = ok; document.head.appendChild(s); });
+    var units = window.HUB_UNITS ? Promise.resolve() : new Promise(function (ok) { var s = document.createElement('script'); s.src = '../shared/units.js?v=9ee53a6a'; s.onload = s.onerror = ok; document.head.appendChild(s); });
     return units.then(function () {
       var pfx = /\/preview\//.test(location.pathname) ? 'Preview_' : '', dbs = [DB_NAME, pfx + 'HubNotes_DB_v1'], now = String(Date.now()), rm = function (k) { try { localStorage.removeItem(k); } catch (e) {} };
       [LS_V2, LS_ATLAS, LS_V1, 'hub_notes_from'].forEach(rm);

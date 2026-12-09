@@ -464,7 +464,7 @@
     }
     if (changed) { saveExams(); rebuildKeepScroll(); toast('已同步雲端的學習紀錄'); }
   }
-  import('./cloud.js?v=ad99d5f4').then(function (c) {
+  import('./cloud.js?v=9b16fc17').then(function (c) {
     cloud = c;
     c.onUser(function (u) {
       user = u; loginUi();
