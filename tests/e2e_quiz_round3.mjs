@@ -373,10 +373,11 @@ if (want('B12-06')) {
       const m = window.VR.moveAliases(window.VR.normalize({ v: 2, units: { [sub]: a, [main]: b } }));
       const first = Object.assign({}, m.units[main]);
       m.units[sub] = a; const again = window.VR.moveAliases(m).units[main]; // 雲端還留著舊 key 的同一份
-      return { sub, main, first, again, keys: Object.keys(m.units) };
+      return { sub, main, first, again, keys: Object.keys(m.units).sort(), left: m.units[sub] };
     });
     assert(r.first.weak === true && r.first.wrong === 5, '第一次：' + JSON.stringify(r.first));
-    assert(r.again.wrong === 5 && r.keys.join() === r.main, '再出現：' + JSON.stringify(r.again));
+    // 小部位那筆不刪、留一筆歸零的紀錄（b14 F8：跟著上雲，別台才不會再加一次；tests/e2e_round4_app.mjs [F8]）
+    assert(r.again.wrong === 5 && r.keys.join() === [r.sub, r.main].sort().join() && r.left.wrong === 0 && r.left.weak === false && !r.left.fsrs, '再出現：' + JSON.stringify([r.again, r.keys, r.left]));
     return `${r.sub} → ${r.main}：弱點 ${r.first.weak}、錯 3＋2＝${r.first.wrong}；再出現後仍 ${r.again.wrong}`;
   });
   await check('[B12-06] 純改名（舊名不是現在的構造）：同一個構造，取較新的那份、不相加', async () => {

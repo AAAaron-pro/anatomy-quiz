@@ -326,19 +326,109 @@ t('b7 N1 時鐘快一天時答錯並上雲，修好時鐘後清除：雲端那�
     }
   });
 }
-t('B12-04 首頁考試計畫的文字照實際狀態講：明天考還沒學完要今天學完、全學過不說「一輪」、剩 2 天說「今天」、沒有到期不說「0 項」', () => {
-  const src = require('node:fs').readFileSync(new URL('../shared/hub.js', import.meta.url), 'utf8');
-  const i = src.indexOf('  function planHtml(u) {'), j = src.indexOf('\n  }\n', i);
-  const planHtml = new Function('M', 'lsGet', 'exams', src.slice(i, j + 4) + '; return planHtml;');
-  const at = Date.now(), ymd = (d) => { const x = new Date(at + d * DAY); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const planHtmlSrc = () => { const src = require('node:fs').readFileSync(new URL('../shared/hub.js', import.meta.url), 'utf8'); const i = src.indexOf('  function planHtml(u) {'), j = src.indexOf('\n  }\n', i); return new Function('M', 'lsGet', 'exams', src.slice(i, j + 4) + '; return planHtml;'); };
+const ymdAt = (at, d) => { const x = new Date(at + d * DAY); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const dkey = (at) => { const x = new Date(at); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); };
+t('B12-04 首頁考試計畫的文字照實際狀態講：明天考還沒學完要今天學完、全學過不說「一輪」、剩 2 天說「今天」、沒有到期不說「0 個」', () => {
+  const at = Date.now();
   const st = (n, due) => { const units = {}; for (let i = 0; i < n; i++) units['u' + i] = { fsrs: f(at - DAY, i < due ? at - 1000 : at + 5 * DAY) }; return { units }; };
-  const html = (n, due, d) => planHtml(M, () => st(n, due), { x: ymd(d) })({ id: 'x', ls: 'k', total: 291 });
+  const html = (n, due, d) => planHtmlSrc()(M, (k) => (k === 'k' ? st(n, due) : null), { x: ymdAt(at, d) })({ id: 'x', ls: 'k', total: 291 });
   let h = html(0, 0, 1);
-  assert.match(h, /明天就考：今天把還沒學的 <b>291<\/b> 個學完（約 218 分）。/); assert.doesNotMatch(h, /不學新的|0<\/b> 項/); assert.match(h, /時間不夠/);
+  assert.match(h, /明天就考：今天把還沒學的 <b>291<\/b> 個學完（約 218 分鐘）。/); assert.doesNotMatch(h, /不學新的|0<\/b> [項個]/); assert.match(h, /時間不夠/);
   assert.match(html(291, 0, 1), /明天就考：全部都學過了，今天沒有到期的複習。<\/div>$/);
-  assert.match(html(291, 5, 1), /明天就考：把到期的 <b>5<\/b> 項複習完（約 1 分）。/);
-  h = html(0, 0, 2); assert.match(h, /還有 <b>2<\/b> 天。今天新學 <b>291<\/b>，考前最後一天只複習/); assert.doesNotMatch(h, /前 1 天每天/);
-  h = html(291, 3, 10); assert.match(h, /全部都學過了，每天複習到期的就好/); assert.doesNotMatch(h, /全部學過一輪/);
-  h = html(100, 3, 10); assert.match(h, /前 <b>?9<\/?b>? 天每天新學|前 9 天每天新學/); assert.match(h, /全部學過一輪/);
+  assert.match(html(291, 5, 1), /明天就考：把到期的 <b>5<\/b> 個複習完（約 1 分鐘）。/);
+  h = html(0, 0, 2); assert.match(h, /還有 <b>2<\/b> 天。還沒學的要在今天學完，考前最後一天只複習、不學新的。今天還要新學 <b>291<\/b> 個（約 218 分鐘）。/); assert.doesNotMatch(h, /前 1 天|全部學過一輪/);
+  h = html(291, 3, 10); assert.match(h, /全部都學過了，每天複習到期的就好。今天還要複習到期的 <b>3<\/b> 個（約 1 分鐘）。<\/div>$/); assert.doesNotMatch(h, /全部學過一輪|單元頁的複習會照這個量排/);
+  h = html(100, 3, 10); assert.match(h, /還沒學的平均分到前 9 天，每天新學約 <b>22<\/b> 個，考前最後一天只複習、不學新的。今天還要新學 <b>22<\/b> 個、複習到期的 <b>3<\/b> 個（約 17 分鐘）。單元頁的複習會照這個量排。/); assert.match(h, /全部學過一輪/);
+});
+t('b16／b17 F17 計畫文字：0 的量不講、量詞「個」時間「分鐘」、剩餘量比天數少不說「前 N 天每天新學 1」、警語不叫人「提早開始」', () => {
+  const at = Date.now();
+  const st = (n, due) => { const units = {}; for (let i = 0; i < n; i++) units['u' + i] = { fsrs: f(at - DAY, i < due ? at - 1000 : at + 5 * DAY) }; return { units }; };
+  const html = (n, due, d, total = 145) => planHtmlSrc()(M, (k) => (k === 'k' ? st(n, due) : null), { x: ymdAt(at, d) })({ id: 'x', ls: 'k', total });
+  let h = html(0, 0, 200); // 145 個、200 天後考：每天 1 個、145 天學完（原本說「前 199 天每天新學 1」）
+  assert.match(h, /還有 <b>200<\/b> 天。每天新學 <b>1<\/b> 個，約 145 天學完，考前最後一天只複習、不學新的。今天還要新學 <b>1<\/b> 個（約 1 分鐘）。/); assert.doesNotMatch(h, /前 199 天/);
+  h = html(145, 0, 30); assert.match(h, /全部都學過了，每天複習到期的就好。今天沒有到期的複習。<\/div>$/); assert.doesNotMatch(h, /<b>0<\/b>|約 0 分/);
+  h = html(0, 0, 3, 365); assert.match(h, /今天還剩的量超過 90 分鐘/); assert.doesNotMatch(h, /提早開始/);
+  for (const [n, due, d, total] of [[0, 0, 1, 291], [291, 5, 1, 291], [0, 0, 2, 291], [100, 3, 10, 291], [0, 0, 200, 145], [145, 0, 30, 145], [0, 0, 3, 192], [10, 10, 0, 50]]) {
+    const x = html(n, due, d, total).replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(x, /[0-9] ?[項張卡]|到期的卡|[0-9] 分[^鐘]|約 0 |新學約? ?[0-9]+(?![0-9]| 個)/, x);
+  }
+  // 非法日期當成沒填，不說「已經過了」
+  for (const bad of ['2026-02-30', '2026-13-01', 'abc', '20261-01-01', '2026-1-5', 12345, {}, null]) {
+    assert.equal(M.plan({ total: 10, learned: 0 }, bad, at), null, String(bad));
+    const x = planHtmlSrc()(M, () => null, { x: bad })({ id: 'x', ls: 'k', total: 10 });
+    assert.match(x, /沒填也沒關係/); assert.doesNotMatch(x, /已經過了/);
+  }
+  assert.equal(M.plan({ total: 10, learned: 0 }, '2020-01-01', at).past, true, '真的過去的日期照舊');
+});
+t('b15 N15-05／b16 N6 今天把配額學完之後：不再同列顯示「還沒學的 N 個」；配額不變、todo 與分鐘數是剩下的（b15 PLAN-intro）', () => {
+  const day = new Date(); day.setHours(9, 0, 0, 0); const at = +day, key = dkey(at);
+  const mk = (n, today) => { const units = {}; for (let i = 0; i < n; i++) units['u' + i] = { fsrs: f(i < today ? at - 1000 : at - 3 * DAY, at + 5 * DAY) }; return { units, prefs: { introduced: today ? { [key]: today } : {} } }; };
+  // 288 個、明天考、今天開始前學了 278：配額 10
+  let p = M.planToday(mk(278, 0), 288, ymdAt(at, 1), at);
+  assert.deepEqual([p.newPerDay, p.unlearned, p.todo, p.minutes], [10, 10, 10, 8]);
+  p = M.planToday(mk(288, 10), 288, ymdAt(at, 1), at); // 今天把 10 個學完之後
+  assert.deepEqual([p.newPerDay, p.unlearned, p.todo, p.minutes], [10, 0, 0, 0], '配額仍是 10（單元頁照它排），但還沒學的是 0');
+  const real = Date.now; Date.now = () => at;
+  try {
+    const h = planHtmlSrc()(M, (k) => (k === 'k' ? mk(288, 10) : null), { x: ymdAt(at, 1) })({ id: 'x', ls: 'k', total: 288 });
+    assert.match(h, /明天就考：全部都學過了，今天沒有到期的複習。<\/div>$/); assert.doesNotMatch(h, /還沒學的|時間不夠/);
+    // 後天考、192 個今天全學完：不再叫人學 192 個，也不出「超過 90 分鐘」
+    const h2 = planHtmlSrc()(M, (k) => (k === 'k' ? mk(192, 192) : null), { x: ymdAt(at, 2) })({ id: 'x', ls: 'k', total: 192 });
+    assert.match(h2, /全部都學過了/); assert.doesNotMatch(h2, /新學|90 分鐘|時間不夠/);
+    // 30 天後考、今天的配額學了一半：講剩下的；學完：「今天的量做完了」
+    const q = M.planToday(mk(100, 0), 300, ymdAt(at, 30), at).newPerDay; // 7
+    let h3 = planHtmlSrc()(M, (k) => (k === 'k' ? mk(103, 3) : null), { x: ymdAt(at, 30) })({ id: 'x', ls: 'k', total: 300 });
+    assert.match(h3, new RegExp('每天新學約 <b>' + q + '</b> 個.*今天還要新學 <b>' + (q - 3) + '</b> 個'));
+    h3 = planHtmlSrc()(M, (k) => (k === 'k' ? mk(100 + q, q) : null), { x: ymdAt(at, 30) })({ id: 'x', ls: 'k', total: 300 });
+    assert.match(h3, /今天的量做完了。/); assert.doesNotMatch(h3, /今天還要/);
+  } finally { Date.now = real; }
+  // 今天已新學的要從「今天開始前的已學數」扣掉：40 個、今天學了 30 個（其中 30 個是今天新學的）、4 天後考 → 配額 ceil(40/3)=14，不是 ceil(10/3)=4
+  p = M.planToday(mk(30, 30), 40, ymdAt(at, 4), at);
+  assert.deepEqual([p.newPerDay, p.todo, p.unlearned], [14, 0, 10]);
+});
+t('b15 N15-03 已學數只算排得進複習的構造：測驗答對過、圖上沒有框的不算已學也不算到期；「全部都學過了」只在真的學完時出現', () => {
+  const at = Date.now(), units = {};
+  for (let i = 0; i < 287; i++) units['u' + i] = { fsrs: f(at - DAY, at + 5 * DAY) }; // 288 個有框的學了 287 個
+  units['lentiform-nucleus'] = { fsrs: f(at - 3 * DAY, at - 1000) }; // 沒有框、測驗答對留下的紀錄（而且到期了）
+  const st = { units }, keys = Array.from({ length: 288 }, (_, i) => 'u' + i), u = { id: 'neuro', ls: 'k', total: 288, noFrame: ['lentiform-nucleus', 'x', 'y'] };
+  let s = M.summarize(st, 288, at); assert.equal(s.learned, 288, '只知道總數時分不出來（舊呼叫法）');
+  s = M.summarize(st, { keys }, at); assert.deepEqual([s.learned, s.total, s.due], [287, 288, 0], '單元頁：照 VR.rvUnits 的清單');
+  s = M.summarize(st, M.scope(u, null), at); assert.deepEqual([s.learned, s.total, s.due], [287, 288, 0], '首頁：照 units.js 的 noFrame');
+  assert.ok(s.last >= at - DAY, '上次練習時間照舊');
+  assert.equal(M.planToday(st, { keys }, ymdAt(at, 10), at).newPerDay, 1); assert.equal(M.planToday(st, M.scope(u, null), ymdAt(at, 10), at).newPerDay, 1);
+  const h = planHtmlSrc()(M, (k) => (k === 'k' ? st : null), { neuro: ymdAt(at, 10) })(u);
+  assert.match(h, /還沒學的今天就能學完，考前最後一天只複習、不學新的。今天還要新學 <b>1<\/b> 個/); assert.doesNotMatch(h, /全部都學過了/);
+  // 首頁與單元頁用的都是 units.js／rvUnits 的範圍，不是 u.total 這個數字
+  const src = (x) => require('node:fs').readFileSync(new URL('../shared/' + x, import.meta.url), 'utf8');
+  assert.match(src('hub.js'), /M\.planToday\(lsGet\(u\.ls\), M\.scope\(u, lsGet\('hub_fix_' \+ u\.id\)\)/); assert.match(src('plan.js'), /planToday\(VR\.Store\.mem, \{ keys: /);
+});
+t('b15 N15-04 管理員校正幫沒有框的構造補了框：首頁分母算回來、它沒學就不說「全部都學過了」；壞掉的校正快取不丟例外', () => {
+  const at = Date.now(), units = {};
+  for (let i = 0; i < 288; i++) units['u' + i] = { fsrs: f(at - DAY, at + 5 * DAY) };
+  const u = { id: 'neuro', ls: 'k', total: 288, noFrame: ['a', 'b', 'c'] }, fix = { 'fig|v1': [{ u: 'u1', box: [1, 1, 5, 5] }, { u: 'b', box: [2, 2, 5, 5] }] };
+  assert.deepEqual(M.scope(u, null), { total: 288, skip: ['a', 'b', 'c'] });
+  assert.deepEqual(M.scope(u, fix), { total: 289, skip: ['a', 'c'] });
+  let s = M.summarize({ units }, M.scope(u, fix), at); assert.deepEqual([s.learned, s.total], [288, 289]);
+  const html = (st) => planHtmlSrc()(M, (k) => (k === 'k' ? st : k === 'hub_fix_neuro' ? fix : null), { neuro: ymdAt(at, 10) })(u);
+  assert.doesNotMatch(html({ units }), /全部都學過了/); assert.match(html({ units }), /今天還要新學 <b>1<\/b> 個/);
+  units.b = { fsrs: f(at - DAY, at + 5 * DAY) }; s = M.summarize({ units }, M.scope(u, fix), at);
+  assert.deepEqual([s.learned, s.total], [289, 289]); assert.match(html({ units }), /全部都學過了/);
+  for (const bad of ['x', 7, [], { k: 'x' }, { k: [null, 1, 'b', { u: {} }] }, { __proto__: null }]) assert.deepEqual(M.scope(u, bad), { total: 288, skip: ['a', 'b', 'c'] });
+  assert.deepEqual(M.scope({ total: 5 }, fix), { total: 5, skip: [] }); assert.deepEqual(M.scope(null, null), { total: 0, skip: [] });
+  assert.equal(M.summarize({ units: { __proto__: { fsrs: f(at, at) } } }, M.scope({ total: 5, noFrame: ['__proto__'] }, null), at).learned, 0);
+});
+t('b15 PLAN-cap 已學數不超過總數（本機有資料裡已經沒有的舊構造紀錄時）；needDays＝照每天的配額幾天學完', () => {
+  const at = Date.now(), units = {};
+  for (let i = 0; i < 12; i++) units['u' + i] = { fsrs: f(at - DAY, at + 5 * DAY) };
+  const s = M.summarize({ units }, 10, at); assert.deepEqual([s.learned, s.total], [10, 10]);
+  assert.equal(M.summarize({ units }, M.scope({ total: 10 }, null), at).learned, 10);
+  assert.equal(M.summarize({ units }, 0, at).learned, 12, '不知道總數（0）時照實際數');
+  const today = Date.parse('2026-11-29T00:00:00');
+  assert.equal(M.plan({ total: 145, learned: 0 }, ymdAt(today, 200), today).needDays, 145); // 每天 1 個
+  for (const [n, L] of [[10, 9], [10, 4], [5, 4], [192, 29], [9, 9]]) { // 還沒學的不比天數少：每天重算配額，學到最後一個學習日
+    let left = n, d = 0; while (left > 0) { left -= Math.ceil(left / (L - d)); d++; }
+    assert.equal(d, L, `${n} 個 ${L} 天實際要 ${d} 天`); assert.equal(M.plan({ total: n, learned: 0 }, ymdAt(today, L + 1), today).needDays, L);
+  }
 });
 console.log(`\n${n} passed`);

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com/js/api.js https://apis.google.com/_/scs/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://anatomy-quiz-7cb36.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>NTUVM 獸醫解剖學習台</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,16 +31,16 @@
 *{box-sizing:border-box}
 html,body{overflow:hidden;overscroll-behavior:none} /* 12-08 使用者：拿掉滑動換層，只能點導覽（首頁／森林／考試排程）或點第一頁進森林；程式捲動照常 */
 body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
-button,input{font:inherit;color:inherit;touch-action:manipulation}
+button,input{font:inherit;color:inherit}
+a,button,input{touch-action:manipulation}
 button{cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--tint);outline-offset:4px}
 .num{font-variant-numeric:tabular-nums}
-.snap{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always} /* 觸控快速滑也只前進一頁 */
+.snap{height:100vh;height:100dvh} /* 每層一格高度：只用來撐出可捲動的長度（換層是程式捲動到第 n 格） */
 
 #stage{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #splash{position:absolute;inset:0;width:100%;height:100%;display:block}
-#glow{display:none} /* 12-08 照 R2 拿掉背景的色光暈 */
 .el{position:absolute;left:50%;top:50%;will-change:transform,opacity;pointer-events:auto}
 .el[hidden]{display:none}
 
@@ -57,6 +58,12 @@ a{color:inherit}
 .chip b{font-variant-numeric:tabular-nums}
 .chip.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 .down{margin-top:26px;font-size:13px;color:var(--muted);letter-spacing:.14em}
+@media (max-width:480px),(max-height:560px){ /* 手機：下方區塊縮一點，位置留給 NTUVM 與底部的頁面導覽（按鈕仍 ≥44px） */
+  .hello h1{font-size:20px;margin:.2em 0 .5em}
+  .chips{gap:8px}
+  .chip{min-height:44px;padding:0 14px;font-size:14px}
+  .down{margin-top:10px;letter-spacing:.06em}
+}
 
 .bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;background:var(--c);border-radius:4px}
@@ -100,6 +107,7 @@ a{color:inherit}
 
 /* ===== 線條森林（shared/forest.js） ===== */
 #forest{position:fixed;inset:0;overflow:hidden;overflow:clip;will-change:transform,opacity;opacity:0;pointer-events:none;transform-origin:50% 60%;--tf:var(--ground)}
+#forest[inert] *{pointer-events:none!important} /* 森林不是目前這一層：裡面寫了 pointer-events:auto 的單元也不能點（forest.js view） */
 #forest .sky{position:absolute;inset:0;transition:opacity 5s}
 #forest .sky.day{background:linear-gradient(to bottom,color-mix(in srgb,#f6d58a 26%,var(--ground)),var(--ground) 25%)} /* 12-08 天空到地平線（約 24%） */
 #forest .sky.night{background:linear-gradient(to bottom,#0f1d36,#1d2c3a 22%,#1d292b 26%,#18221f);opacity:0}
@@ -108,10 +116,9 @@ a{color:inherit}
 #forest.is-night .stars{opacity:1}
 #forest .stars i{position:absolute;width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:#fff7d6} /* 不加光暈、只閃透明度：量過 60 顆一起縮放＋光暈會讓換頁掉幀 */
 #forest.is-night .stars i{animation:twinkle var(--t,3s) ease-in-out infinite}
-/* 效能：瀏覽器每一格都要替每個在跑的動畫重算樣式，量過是卡頓主因；只讓三分之一的星星閃、遠景樹不搖、藏著的圖示不浮動 */
+/* 效能：瀏覽器每一格都要替每個在跑的動畫重算樣式，量過是卡頓主因；只讓三分之一的星星閃、遠景樹不搖 */
 #forest.is-night .stars i.s{animation:none;opacity:.55}
 #forest .b0 .sway svg,#forest.gust .b0 .sway svg{animation:none}
-#forest .spot:not(.open) .ico .float,#forest .spot:not(.open) .ico .shadow{animation:none}
 @media (pointer:coarse),(max-width:1024px){ /* 平板：再少一點，前景樹只在起風時搖、蝴蝶不拍翅 */
   #forest .b1 .sway svg,#forest .bfly svg,#forest .runner svg{animation:none}
   #forest .ff.f2{display:none}
@@ -124,7 +131,7 @@ a{color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 #forest .world{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
 #forest .scene{position:absolute;top:0;bottom:0;left:50%;width:calc(var(--fw,1vw) * 100);margin-left:calc(var(--fw,1vw) * -50)}
-#forest.portrait .spot{left:var(--px)!important;bottom:var(--py)!important}
+#forest.portrait .spot{left:calc(50% + var(--vx,0px))!important} /* 直向：位置由 forest.js fit() 算（從場景位置往畫面裡推，不被左右邊切掉） */
 #forest .band{position:absolute;inset:0;transition:translate .8s cubic-bezier(.2,.8,.2,1)}
 #forest svg .F>*,#forest svg .Ff,#forest svg .F2{fill:var(--tf);transition:fill 5s}
 #forest .band{pointer-events:none}
@@ -209,22 +216,13 @@ a{color:inherit}
 #forest .bfly{width:calc(var(--fw) * 1.2);animation:bfly 9s ease-in-out var(--del) infinite}
 #forest .bfly svg{color:#d98aa8;animation:flap .22s ease-in-out infinite alternate}
 @keyframes bfly{0%,100%{transform:translate(0,0)}25%{transform:translate(4vw,-6vh)}50%{transform:translate(-2vw,-10vh)}75%{transform:translate(-5vw,-3vh)}}
-/* 藏起來的單元：靠近露一點、點下去各自用不同方式整個出現 */
-#forest .spot{z-index:1;position:absolute;width:var(--w);min-width:110px;max-width:230px;transform:translateX(-50%);pointer-events:auto}
+/* 單元：一直站在森林裡的地標；一進頁面各自用不同方式出現一次 */
+#forest .spot{z-index:1;position:absolute;width:var(--w);min-width:min(110px,30vw,22vh);max-width:230px;transform:translateX(-50%);pointer-events:auto}
 #forest .spot .hide-btn{position:absolute;left:-15%;right:-15%;bottom:-10%;top:-10%;min-height:88px;border:0;background:none;cursor:pointer;border-radius:50%}
 #forest .spot.open .hide-btn{display:none}
 #forest .spot .win{position:relative;width:100%;aspect-ratio:1;overflow:hidden;pointer-events:none;border-radius:0 0 40% 40%}
 #forest .spot.open .win{overflow:visible;pointer-events:auto}
 #forest .ico{transition:transform 1s cubic-bezier(.2,1.3,.4,1),opacity .6s,color .4s;opacity:0}
-#forest .how-pop .ico,#forest .how-grow .ico{transform:translateY(100%)}
-#forest .how-drop .ico{transform:translateY(-100%) rotate(-12deg)}
-#forest .how-gallop .ico{transform:translateX(-110%)}
-#forest .how-draw .ico{opacity:0}
-#forest .spot.near .ico{opacity:.85}
-#forest .how-pop.near .ico,#forest .how-grow.near .ico{transform:translateY(72%)}
-#forest .how-drop.near .ico{transform:translateY(-70%) rotate(-8deg)}
-#forest .how-gallop.near .ico{transform:translateX(-72%)}
-#forest .how-draw.near .ico{opacity:.5}
 #forest .spot.open .ico{opacity:1;transform:none}
 #forest .how-grow.open .ico{animation:grow 1.2s cubic-bezier(.2,1.2,.4,1)}
 @keyframes grow{from{transform:translateY(50%) scale(.2,.05)}60%{transform:scale(1.06,1.1)}to{transform:none}}
@@ -235,15 +233,20 @@ a{color:inherit}
 #forest .how-gallop.open .ico{animation:gallop 1.1s cubic-bezier(.2,.9,.3,1)}
 @keyframes gallop{from{transform:translateX(-110%)}20%,40%,60%{translate:0 -6%}30%,50%,70%{translate:0 0}to{transform:none}}
 #forest .how-draw .ico svg:last-child *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease-in-out}
-#forest .how-draw.near .ico svg:last-child *{stroke-dashoffset:.65}
 #forest .how-draw.open .ico svg:last-child *{stroke-dashoffset:0}
 #forest .spot.instant .ico{animation:none!important;transition:none!important}
 #forest .spot.nope .ico{animation:nope .5s}
-#forest .spot.away .ico{transition:transform .8s cubic-bezier(.6,0,.8,.4),opacity .8s}
 @keyframes nope{25%{translate:-4% 0}75%{translate:4% 0}}
 #forest .spot .ico-cap{text-shadow:0 0 12px var(--ground),0 0 6px var(--ground),0 0 3px var(--ground);position:absolute;left:-20%;right:-20%;top:100%;display:grid;justify-items:center;gap:2px;opacity:0;transform:translateY(-6px);transition:opacity .5s .4s,transform .5s .4s;pointer-events:none}
 #forest .spot.open .ico-cap{opacity:1;transform:none}
 #forest .spot .ico-cap i{white-space:nowrap}
+/* 直向：副標拆成兩行（拉丁名／進度），不被畫面左右邊切掉（b17 F13b） */
+#forest.portrait .spot .ico-cap i{font-size:min(14px,3.6vw);text-align:center}
+#forest.portrait .spot .ico-cap i span{display:block}
+#forest.portrait .spot .ico-cap i .sep{display:none}
+/* 頁面導覽在底部時（≤900px）：最下面的單元連同名稱留在導覽上方；畫面很矮（手機橫放）只留名稱 */
+@media (max-width:900px){#forest .spot{bottom:max(var(--py),136px)!important}}
+@media (max-width:900px) and (max-height:560px){#forest .spot{bottom:max(var(--py),100px)!important}#forest .spot .ico-cap i{display:none}}
 #forest .band:has(.fx){z-index:3} /* 聚焦的單元在後排時，整排拉到最前面，字不會被前景動物蓋住 */
 /* 夜晚：不打金光，各單元用自己的顏色柔柔地發螢光（白天才是金色聚光燈） */
 #forest .ico svg .in{stroke:var(--tf);transition:stroke 5s} /* 管狀線稿的內襯跟著天色，夜裡才不會變成白色粗管 */
@@ -253,7 +256,6 @@ a{color:inherit}
 
 #forest.is-night .ico:hover:not(:disabled) .shadow{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent)}
 #forest.is-night .spot .ico-cap{color:#e8eef0;text-shadow:0 0 12px #142033,0 0 6px #142033,0 0 3px #142033}#forest.is-night .spot .ico-cap i{color:#b9c7cc}
-#forest.is-night .spot:not(.open)::after{color:var(--c)}
 /* 上鎖：灰色、鎖鍊纏住、靠近不打光不發亮 */
 #forest .spot.locked .ico{cursor:not-allowed}
 #forest .spot.locked .ico .beam{display:none}
@@ -270,32 +272,21 @@ a{color:inherit}
 /* 對話泡泡：永遠一行（nowrap，文字都很短），帶一個小尾巴指向藏身處 */
 #forest .hint-txt{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);white-space:nowrap;font-size:13.5px;line-height:1.3;padding:6px 12px;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 6px 18px -8px rgba(0,0,0,.35);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;z-index:2}
 #forest .hint-txt::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--paper);border-bottom:0}
-#forest .spot.tip:not(.open) .hint-txt,#forest .spot.near:not(.open):not(.locked) .hint-txt,#forest .spot.fx.open .hint-txt,#forest .spot.say .hint-txt{opacity:1;transform:translate(-50%,0)}
-#forest .how-drop:not(.fx):not(.say) .hint-txt{bottom:auto;top:calc(100% + 10px)}
-#forest .how-drop:not(.fx):not(.say) .hint-txt::after{top:auto;bottom:100%;border:7px solid transparent;border-bottom-color:var(--paper);border-top:0}
+#forest .spot.fx.open .hint-txt,#forest .spot.say .hint-txt{opacity:1;transform:translate(-50%,0)}
 #forest.is-night .hint-txt{background:#1b2a3c;color:#e8eef0;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 6px 18px -8px #000}
-#forest.is-night .hint-txt::after{border-top-color:#1b2a3c}#forest.is-night .how-drop:not(.fx):not(.say) .hint-txt::after{border-top-color:transparent;border-bottom-color:#1b2a3c}
+#forest.is-night .hint-txt::after{border-top-color:#1b2a3c}
 /* 一進森林的一行導引 */
 #forest .f-guide{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);white-space:nowrap;padding:8px 16px;border-radius:8px;background:var(--paper);color:var(--ink);font-size:14px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4);opacity:0;transition:opacity .6s,transform .6s;pointer-events:none;z-index:3}
 #forest .f-guide.on{opacity:1;transform:translate(-50%,0)}
 #forest.is-night .f-guide{background:#1b2a3c;color:#e8eef0}
 #forest.focused .orb{opacity:0!important} /* 聚焦放大時日月不跟著放大，先藏起來免得疊在動物上 */
 .in-forest.sky-night .hud#brand,.in-forest.sky-night #depth,.in-forest.sky-night .ib,.sky-night #forest .f-menu-btn,.sky-night #forest .f-reset{background:rgba(22,34,52,.78);color:#e8eef0;border-color:rgba(232,238,240,.22)}
+.in-forest.sky-night :focus-visible{outline-color:#e8eef0} /* 夜空上焦點框用亮色 */
 .in-forest.sky-night #depth button{color:#b9c7cc}.in-forest.sky-night #depth button[aria-current="true"]{color:#fff}
 #forest .spot.soon.open .ico{opacity:.55}
-/* 沒被發現的藏身處偶爾閃一下，提示這裡有東西 */
-#forest .spot:not(.open)::after{content:"✦";position:absolute;left:62%;bottom:30%;font-size:18px;color:#e6b437;opacity:0;animation:glint 1.5s ease-in-out infinite;animation-delay:var(--gd,0s);pointer-events:none} /* 像星光一樣每 1.5 秒閃一次 */
-#forest .spot.locked:not(.open)::after{color:var(--lock);animation-name:glint-dim} /* 上鎖的只暗暗地閃 */
-@keyframes glint-dim{0%,100%{opacity:.08;transform:scale(.6)}50%{opacity:.4;transform:scale(.9)}}
-#forest .how-drop:not(.open)::after{bottom:auto;top:30%}
-#forest.guiding .spot:not(.locked):not(.open)::after{font-size:24px} /* 導引句提到 ✦ 時放大一點 */
-@keyframes glint{0%,100%{opacity:.12;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
-/* 提示事件：樹冠搖、花開、狗挖、藤蔓亮、馬蹄 */
-#forest .spot.near:not(.open)::before{content:"";position:absolute;left:10%;right:10%;bottom:-2%;height:14%;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);animation:ping 1.2s ease-out infinite}
-@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
 /* 平板選單 */
 #forest .f-menu-btn{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:48px;padding:0 18px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--paper) 95%,transparent);font-weight:600;z-index:3}
-#forest .f-menu{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(300px,80vw);display:grid;gap:4px;padding:12px;border-radius:18px;background:var(--paper);box-shadow:0 20px 50px -20px rgba(0,0,0,.4);z-index:3}
+#forest .f-menu{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(300px,80vw);display:grid;gap:8px;padding:12px;border-radius:18px;background:var(--paper);box-shadow:0 20px 50px -20px rgba(0,0,0,.4);z-index:3}
 #forest .f-menu[hidden]{display:none}
 #forest .f-menu-h{font:700 15px var(--f-display);padding:2px 6px 6px}
 #forest .f-menu button{min-height:48px;display:flex;align-items:center;gap:10px;border:0;border-radius:12px;background:none;padding:0 10px;text-align:left}
@@ -305,9 +296,9 @@ a{color:inherit}
 #forest .f-reset{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:48px;padding:0 18px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--paper) 85%,transparent);z-index:3}
 #forest .f-reset[hidden]{display:none}
 @media (max-width:560px){#forest .f-reset{bottom:calc(68px + env(safe-area-inset-bottom,0px))}} /* 手機寬度：讓開右下的頁面導覽 */
-@media (prefers-reduced-motion:reduce){#forest *,#forest *::before,#forest *::after{animation:none!important}#forest .spot:not(.open)::after{opacity:.8}#forest .spot.locked:not(.open)::after{opacity:.3}} /* 不動也要看得到導引說的 ✦ */
+@media (prefers-reduced-motion:reduce){#forest *,#forest *::before,#forest *::after{animation:none!important}}
 
-.sched{width:min(720px,92vw);max-height:84dvh;overflow:auto;padding:24px 26px;border-radius:24px;background:color-mix(in srgb,var(--paper) 96%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.sched{width:min(720px,92vw);max-height:84dvh;max-height:min(84dvh,calc(100dvh - 140px));overflow:auto;padding:24px 26px;border-radius:24px;background:color-mix(in srgb,var(--paper) 96%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .sched h2{font:700 28px/1.2 var(--f-display);margin:0 0 4px}
 .sched .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
 .srow{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -323,11 +314,14 @@ a{color:inherit}
 #tools{top:calc(10px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:center}
 .ib{min-width:44px;min-height:44px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--ground) 90%,transparent);padding:0 14px;display:inline-flex;align-items:center;gap:8px}
 a.ib{text-decoration:none;font-size:14px}
-@media (max-width:640px){#notesLink span+span{display:none}}
+@media (max-width:520px){ /* 手機：左上的站名和右上的工具列放不下同一排，留工具列（第一頁有 NTUVM，分頁標題也有站名）；登入鈕的名字太長就截短 */
+  #brand{display:none}
+  #loginTxt{max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 .ib img{width:26px;height:26px;border-radius:50%}
 .ib .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .ib .dot.on{background:var(--ok)}
-#depth{right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:2px;justify-items:end;transition:opacity .5s;padding:6px 8px;border-radius:16px;background:color-mix(in srgb,var(--ground) 72%,transparent);} /* 樹林會長到右邊，導覽墊一層霧面才讀得到 */
+#depth{right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:8px;justify-items:end;transition:opacity .5s;padding:6px 8px;border-radius:16px;background:color-mix(in srgb,var(--ground) 72%,transparent);} /* 樹林會長到右邊，導覽墊一層霧面才讀得到 */
 #depth button{min-height:44px;border:0;background:none;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;padding:0 0 0 10px}
 #depth button i{width:18px;height:2px;background:currentColor;transition:width .35s,background .35s}
 #depth button[aria-current="true"]{color:var(--ink);font-weight:600}
@@ -343,7 +337,7 @@ a.ib{text-decoration:none;font-size:14px}
 #curtain.on{opacity:1}
 
 @media (max-width:900px){
-  #depth{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;grid-auto-flow:column;gap:0}
+  #depth{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;grid-auto-flow:column}
   #depth{padding:2px 4px}
   #depth button{padding:0 12px;min-width:44px;justify-content:center;font-size:14px} /* 平板也顯示頁名，不只三條線 */
   #depth button i{display:none}
@@ -353,8 +347,8 @@ a.ib{text-decoration:none;font-size:14px}
 </style>
 </head>
 <body>
-<div id="forest" aria-label="單元森林"></div>
-<div id="stage"><canvas id="splash" aria-hidden="true"></canvas><div id="glow"></div></div>
+<div id="forest" aria-label="單元森林" inert></div>
+<div id="stage"><canvas id="splash" aria-hidden="true"></canvas></div>
 <div class="hud" id="brand">獸醫解剖學習台</div>
 <div class="hud" id="tools">
   <a class="ib" id="notesLink" href="notes/" data-testid="hub-notes-link"><span>筆記</span></a>

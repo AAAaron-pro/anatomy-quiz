@@ -339,11 +339,11 @@ table.spx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;f
 .qmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
 .opts{display:grid;gap:8px}
 .opt{min-height:48px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
-.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--ink)}
 .opt .k{font:12px var(--f-mono);color:var(--muted);min-width:1.4em;padding-top:2px}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
 .opt.wrong{border-color:var(--carmine);background:color-mix(in srgb,var(--carmine) 9%,var(--panel))}
-.opt:disabled{cursor:default;color:inherit}
+.opt:disabled,.opt[aria-disabled="true"]{cursor:default;color:inherit} /* 看圖指認作答後用 aria-disabled：裡面的「中文」還要能點（b16 N8） */
 .verdict{font:600 15px var(--f-body)}
 .verdict.ok{color:var(--ok)} .verdict.no{color:var(--carmine)}
 .explain{background:var(--soft);border-radius:10px;padding:12px 14px}
@@ -354,7 +354,7 @@ img.enc-ph{background:color-mix(in srgb,currentColor 8%,transparent)} /* 加密�
 .qimg img.enc-ph{width:min(720px,86vw);aspect-ratio:var(--ar)} /* .qimg 是縮到內容寬的 inline-block，百分比會算成 0，要用視窗寬 */
 .qimg svg{position:absolute;inset:0;width:100%;height:100%}
 .field{font:inherit;min-height:48px;width:100%;border:1px solid var(--muted);border-radius:10px;background:var(--panel);padding:10px 12px}
-textarea.field{min-height:120px;resize:vertical}
+textarea.field{min-height:120px;resize:vertical;touch-action:manipulation} /* 問答題作答框、貼上紀錄：不雙擊放大（b16 D10 殘留；上面的 button,input,select 沒含 textarea） */
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--panel);font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .btn.ghost{background:none;color:var(--ink);border-color:var(--line);font-weight:400}
 .btn:disabled{opacity:.45;cursor:default}
@@ -437,6 +437,8 @@ dialog::backdrop{background:var(--dim)}
 @media (max-width:1180px){.cols{grid-template-columns:228px minmax(0,1fr) 360px}.search input{width:160px}
   /* 1024–1180：頂列放不下時先縮（分頁間距、標題可截斷），還不夠就換行，不能把設定鈕擠出畫面（B1-10） */
   .top{flex-wrap:wrap;gap:4px 8px}nav.pages a{padding:0 8px}.brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}}
+/* 1181–1260：標題最長、分頁最多的單元（肌肉，整列要 1222px）在這段會讓設定鈕單獨掉到第二列最左（b16 N2）：沿用上面那組縮法（分頁間距、搜尋框），整列才放得下 */
+@media (min-width:1181px) and (max-width:1260px){nav.pages a{padding:0 8px}.search input{width:160px}}
 @media (max-width:1023px){
   body{overflow:auto}
   .app{height:auto;min-height:100dvh}
@@ -611,6 +613,7 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .zhv:not(.on):hover::after{border-style:solid}
 i.zhv:not(.on){display:flex!important}
 @media (pointer:coarse){.zhv:not(.on)::after{padding:9px 10px}.zhv:not(.on)::before{inset:-8px -12px -5px -12px}} /* 觸控：標籤本身加高，命中區 31＋13＝44px（B1-11），仍不跨到下一列 */
+@media (pointer:coarse){.zhv.zhs{display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}.zhv.zhs:not(.on){margin-top:0}} /* 主內容區單獨出現的（app.js zhv 的 solo）：元素本身就有 44px 高（b16 N1）；清單列裡的隨列高 */
 /* 選中列是深底：遮住時本體字色是 transparent，::after 不能 inherit，要直接給淺色 */
 .row[aria-current="true"] .zhv:not(.on)::after{color:var(--panel);border-color:currentColor}
 .row[aria-current="true"] .zhv:focus-visible{outline-color:var(--panel)} /* 焦點框不能和選中列的單元色底一樣（遮住時本體字色是 transparent，不能用 currentColor） */

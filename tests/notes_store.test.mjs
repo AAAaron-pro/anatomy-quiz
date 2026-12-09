@@ -235,7 +235,9 @@ await t('D4 同一張構造卡兩台各建一次（一邊有內文、一邊空�
   const a = load(); const id = a.N.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', tags: ['這台'] });
   const R = { mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', tags: ['別台'], text: '別台寫的', ink: JSON.stringify(INK), updatedAt: a.N.get(id).updatedAt - 5000 };
   eq(a.N.plan(a.N.items(), { [id]: R }).push, [id]);
+  a.events.length = 0;
   assert.equal(await a.N.keepRemote(id, R), '');
+  assert.ok(a.events.some(e => e.type === 'hubnotes-change' && e.detail.id === id), '接過雲端內文後要通知（開著的編輯器、卡片牆才會換上；b15 TAGS-adoptNoEmit）');
   const d = await a.N.toDoc(id);
   assert.equal(d.text, '別台寫的'); assert.equal(d.ink, R.ink); eq(d.tags, ['這台', '別台']); assert.equal(a.N.list().length, 1, '沒有多出副本卡');
   // 這台有內文（沒同步過），雲端那張較新但空白 → 留這台的內文，推上去
@@ -386,5 +388,35 @@ await t('K-N26 復原後 updatedAt 比墓碑新（同步時才會蓋過雲端上
   const a = load(); const id = a.N.add({ en: 'R' }); await a.N.putBody(id, { text: 'x', ink: null });
   await a.N.remove(id); const tomb = a.N.items()[id].updatedAt;
   a.N.restore(id); assert.ok(a.N.get(id).updatedAt > tomb);
+});
+await t('b15 T7 過了保留期限的墓碑：開頁面瞬間（purge 還沒做完）不列在最近刪除、也不能復原（內文正在被清掉）', async () => {
+  const a = load(); const id = a.N.add({ en: 'Old' }); await a.N.putBody(id, { text: '過期的', ink: null }); await a.N.remove(id);
+  const o = JSON.parse(a.store.hub_notes_v1); o.items[id].delAt -= 25 * 3600e3; a.store.hub_notes_v1 = JSON.stringify(o);
+  const b = load(undefined, { store: a.store, ctl: a.ctl });
+  eq(b.N.trash(), []); assert.equal(b.N.restore(id), false); assert.equal(b.N.get(id), null);
+});
+await t('b16 N4 匯入筆記備份：與雲端合併同一套（新的贏、這台改過的留衝突副本）；刪掉的卡補回來；接過來的卡待同步', async () => {
+  const a = load(); const T = Date.now();
+  const doc = (en, text, at) => ({ mod: 'bone', key: en.toLowerCase(), en, zh: '', tags: ['備份'], createdAt: at, updatedAt: at, text, ink: JSON.stringify(INK) });
+  // 這台：atlas 較新（不動）、axis 較舊且有沒同步的修改（留副本）、femur 刪掉了（補回來）、tibia 沒有（新增）
+  const atlas = a.N.add({ mod: 'bone', key: 'atlas', en: 'Atlas' }); await a.N.putBody(atlas, { text: '這台較新', ink: null });
+  const axis = a.N.add({ mod: 'bone', key: 'axis', en: 'Axis' }); await a.N.putBody(axis, { text: '這台舊的', ink: null });
+  const femur = a.N.add({ mod: 'bone', key: 'femur', en: 'Femur' }); await a.N.putBody(femur, { text: '刪掉前', ink: null }); a.N.markClean(femur, a.N.get(femur).updatedAt);
+  await a.N.remove(femur); const tomb = a.N.items()[femur]; delete tomb.was; delete tomb.delAt; // 已經過了最近刪除的期限
+  const r = await a.N.importCards([[atlas, doc('Atlas', '備份的', T - 9e5)], [axis, doc('Axis', '備份較新', a.N.get(axis).updatedAt + 1)],
+    [femur, doc('Femur', '備份的股骨', T - 9e5)], ['bone~tibia', doc('Tibia', '新的一張', T - 9e5)]]);
+  eq([r.ok, r.n, r.kept.length, r.old], [true, 3, 1, 1]);
+  assert.equal((await a.N.getBody(atlas)).text, '這台較新');
+  assert.equal((await a.N.getBody(axis)).text, '備份較新'); assert.equal((await a.N.getBody(r.kept[0])).text, '這台舊的', '這台被換掉的那份另存副本');
+  assert.equal((await a.N.getBody(femur)).text, '備份的股骨'); assert.ok(a.N.get(femur).updatedAt > tomb.updatedAt, '比這台的刪除新，同步時不會又被刪掉');
+  assert.equal((await a.N.getBody('bone~tibia')).ink.s.length, 1);
+  for (const id of [axis, femur, 'bone~tibia']) { assert.equal(a.N.get(id).dirty, true, id + ' 待同步'); assert.equal(a.N.get(id).sv, undefined); }
+  assert.ok(a.events.some(e => e.type === 'hubnotes-change' && !e.detail.remote && e.detail.ids && e.detail.ids.indexOf('bone~tibia') >= 0), '本機修改的通知（會排同步）');
+  // 還在最近刪除、刪除前那版比備份新：不動，留給最近刪除
+  const x = a.N.add({ mod: 'bone', key: 'ulna', en: 'Ulna' }); await a.N.putBody(x, { text: '刪掉前較新', ink: null }); await a.N.remove(x);
+  eq((await a.N.importCards([[x, doc('Ulna', '備份舊的', T - 9e5)]])).old, 1); eq(a.N.trash().map(c => c.id), [x]);
+  // 還在最近刪除、備份比較新：用備份，刪除前那版（內容不同）留成副本，不靜靜丟掉
+  const r2 = await a.N.importCards([[x, doc('Ulna', '備份新的', Date.now() + 5000)]]);
+  eq([r2.n, r2.kept.length], [1, 1]); assert.equal((await a.N.getBody(x)).text, '備份新的'); assert.equal((await a.N.getBody(r2.kept[0])).text, '刪掉前較新');
 });
 console.log(n + ' passed');

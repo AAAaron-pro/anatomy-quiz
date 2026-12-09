@@ -1,7 +1,7 @@
-/* 首頁的線條森林：NTUVM 後面整片會動的森林（風吹樹、日夜、太陽月亮、動物追逐），五個單元藏在裡面。
-   滑鼠靠近藏身處 → 跑提示動態、圖標露一點；點下去 → 每個單元用自己的方式整個出現；再點圖標進單元。
-   平板沒有滑鼠：左下角「單元」選單，點了鏡頭聚焦過去、跑一次提示、圖標出現。
-   介面：HubForest.mount(units, enter)、.view(k)（0＝看不到，1＝完全進入森林）、.open(id, instant) */
+/* 首頁的線條森林：NTUVM 後面整片會動的森林（風吹樹、日夜、太陽月亮、動物追逐），五個單元是站在裡面的地標（圖示＋名稱），點一下就進入。
+   左下角「單元」選單：點了鏡頭聚焦到那個單元。手機平板可以兩指縮放、拖曳；動物會對游標／手指有反應。
+   森林不是目前這一層（k ≤ 0.9：停在首頁、考試排程，或換層途中）時整片設成 inert：不能點、不能用鍵盤聚焦。
+   介面：HubForest.mount(units, enter)、.view(k)（0＝看不到，1＝完全進入森林）、.open(id, instant)、.find(id) */
 (function () {
   'use strict';
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,7 +116,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function depth(y) { return Math.max(0, Math.min(1, (y - HZ) / (100 - HZ))); }
   function persp(y) { return 0.3 + 0.7 * Math.pow(depth(y), 1.15); }
   function bandOf(y) { var v = depth(y); return v < 0.34 ? 0 : v < 0.67 ? 1 : 2; }
-  // 單元：放在不同區域，一直看得到；y＝圖示底部的位置；px＝直向平板的 x（場景左右會裁掉，往內收才看得到）
+  // 單元：放在不同區域，一直看得到；y＝圖示底部的位置；px＝直向時的 x（場景左右會裁掉，往內收才看得到；再放不下由 fit() 往畫面裡推）
   var SPOTS = {
     avian: { x: 16, px: 27, y: 46, w: 6.5, how: 'drop' },
     muscle: { x: 44, y: 40, w: 6, how: 'gallop' },
@@ -223,11 +223,11 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       Object.keys(SPOTS).forEach(function (id) {
         var s = SPOTS[id], u = units[id]; if (s.band !== b || !u) return;
         var lk = locked(id);
-        h += '<div class="spot open near how-' + s.how + (u.ready ? '' : ' soon') + (lk ? ' locked' : '') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--py:' + (s.py == null ? s.y : s.py) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + (lk ? 'var(--lock)' : col(id)) + ';--gd:-' + ((s.x % 15) / 10).toFixed(1) + 's">' +
+        h += '<div class="spot open how-' + s.how + (u.ready ? '' : ' soon') + (lk ? ' locked' : '') + '" data-spot="' + id + '" style="left:' + s.x + '%;bottom:' + s.y + '%;--px:' + (s.px == null ? s.x : s.px) + '%;--py:' + (s.py == null ? s.y : s.py) + '%;--w:calc(var(--fw) * ' + s.w + ');--c:' + (lk ? 'var(--lock)' : col(id)) + ';--gd:-' + ((s.x % 15) / 10).toFixed(1) + 's">' +
           '<button type="button" class="hide-btn" data-spot-open="' + id + '" aria-label="' + (lk ? u.name + '：' + lockTxt(id) : '找找看：' + u.name) + '"></button>' +
           '<div class="win"><button type="button" class="ico" data-enter="' + id + '"' + (u.ready && !lk ? '' : ' aria-disabled="true"') + ' aria-label="' + (lk ? u.name + '（' + lockTxt(id) + '）' : '進入' + u.name) + '">' +
           '<span class="beam"></span><span class="shadow"></span><span class="tilt"><span class="float">' + icon(id, s.how === 'draw') + '</span></span>' + (lk ? CHAIN : '') + '</button></div>' +
-          '<div class="ico-cap"><b>' + u.name + '</b><i>' + (lk ? (u.ready ? '校正中' : '講義待補') : u.latin + (u.ready ? ' · 已學 ' + u.sum.learned + '/' + u.sum.total : ' · 講義待補')) + '</i></div>' +
+          '<div class="ico-cap"><b>' + u.name + '</b><i>' + (lk ? (u.ready ? '校正中' : '講義待補') : '<span>' + u.latin + '</span><span class="sep"> · </span><span>' + (u.ready ? '已學 ' + u.sum.learned + '/' + u.sum.total : '講義待補') + '</span>') + '</i></div>' + // 直向時拉丁名與進度各一行（index.html .portrait）
           (lk ? '' : '<i class="ff"></i><i class="ff f2"></i>') + // 夜裡繞著藏身處飛的螢火蟲（上鎖的沒有）
           '<div class="hint-txt">' + (lk ? lockTxt(id) : s.hint[0]) + '</div></div>';
       });
@@ -241,7 +241,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       list.map(function (u) { var lk = locked(u.id); return '<button type="button" data-find="' + u.id + '"' + (lk ? ' aria-disabled="true" class="lk"' : '') + ' style="--c:' + (lk ? 'var(--lock)' : col(u.id)) + '"><i></i><span>' + u.name + '</span><small>' + (lk ? (u.ready ? '🔒 校正中' : '🔒 講義待補') : u.ready ? u.sum.learned + '/' + u.sum.total : '講義待補') + '</small></button>'; }).join('') +
       '</nav><button type="button" class="f-reset" hidden>縮回全景</button><div class="f-guide" role="status"></div>';
     root.innerHTML = h;
-    world = root.querySelector('.world'); focused = null; centers = null; bands = [].slice.call(root.querySelectorAll('.band'));
+    world = root.querySelector('.world'); focused = null; bands = [].slice.call(root.querySelectorAll('.band'));
     fit();
     if (!bound) { bound = true; bind(); cycle(); }
     root.classList.toggle('is-day', RM || !root.classList.contains('is-night'));
@@ -297,14 +297,12 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function center(sp) { var r = sp.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   function open(id, instant) {
     var sp = spotEl(id); if (!sp) return;
-    if (instant) { sp.classList.add('instant'); setTimeout(function () { sp.classList.remove('instant'); }, 60); }
-    show(id, 6000);
+    if (instant) { sp.classList.add('instant'); setTimeout(function () { sp.classList.remove('instant'); }, 60); } // 單元本來就一直站在森林裡（mount 時就是 open）；從單元頁回來時只是不要再播一次進場動畫
   }
   function setFocus(id) {
-    if (focused && focused !== id) { var ps = spotEl(focused); ps.classList.remove('fx'); ps.querySelector('.hint-txt').textContent = SPOTS[focused].hint[0]; hideNow(focused); } // 縮回：上一個聚焦的單元也躲回去
+    if (focused && focused !== id) { var ps = spotEl(focused); ps.classList.remove('fx'); ps.querySelector('.hint-txt').textContent = SPOTS[focused].hint[0]; } // 換一個聚焦：上一個的泡泡收起來
     focused = id;
     var sp = id && spotEl(id);
-    centers = null;
     if (!sp) { setZ(1, 0, 0, true); root.classList.remove('focused'); return; }
     // 先在沒有縮放的狀態量位置（關掉過渡，否則量到的是動畫中途），再把藏身處拉到畫面中間偏下、放大
     world.style.transition = 'none'; world.style.transform = '';
@@ -318,7 +316,7 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
   function sayLocked(id) {
     var sp = spotEl(id); if (!sp) return;
     root.querySelectorAll('.spot.say').forEach(function (o) { if (o !== sp) o.classList.toggle('say', false); }); // 一次只留一個泡泡
-    show(id, 3000); sp.classList.add('say', 'nope');
+    sp.classList.add('say', 'nope');
     clearTimeout(sp._say); sp._say = setTimeout(function () { sp.classList.remove('say', 'nope'); }, 2800);
   }
   function find(id) {
@@ -327,10 +325,8 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     setMenu(false); setFocus(id);
     var sp = spotEl(id);
     sp.querySelector('.hint-txt').textContent = u.ready ? '再點一下圖示就進入' : '講義待補，還不能進入';
-    setTimeout(function () { if (focused === id) sp.classList.add('near'); }, RM ? 0 : 700);
-    centers = null;
-    // 聚焦 → 提示事件 → 圖標出現；聚焦期間不自己躲回去，按「縮回全景」才收
-    setTimeout(function () { if (focused === id) { show(id, 0); sp.classList.add('fx'); } }, RM ? 0 : 1700);
+    // 鏡頭到了才冒出「再點一下圖示就進入」的泡泡；按「縮回全景」才收
+    setTimeout(function () { if (focused === id) sp.classList.add('fx'); }, RM ? 0 : 1700);
   }
   // 鏡頭縮放（12-08 使用者：手機平板要能兩指縮放、拖曳找單元）：world 以左上角為原點 translate＋scale
   var Z = { k: 1, x: 0, y: 0 };
@@ -349,15 +345,15 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
     root.querySelector('.f-reset').hidden = Z.k === 1 && !Z.x;
   }
   function bindPinch() {
-    var t0 = null, moved = false, lastTap = 0;
+    var t0 = null, moved = false, lastTap = 0, tapAt = [0, 0];
     function pts(e) { return [].slice.call(e.touches).map(function (t) { return [t.clientX, t.clientY]; }); }
     function mid(p) { return [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]; }
     function dist(p) { return Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); }
     root.addEventListener('touchstart', function (e) {
       if (view < 0.9 || e.target.closest('.f-menu,.f-menu-btn,.f-reset')) { t0 = null; return; }
       var p = pts(e); moved = false;
-      if (p.length === 2) { if (focused) { var ps = spotEl(focused); focused = null; root.classList.remove('focused'); if (ps) { ps.classList.remove('fx'); hideNow(ps.dataset.spot); } } t0 = { two: true, d: dist(p), m: mid(p), k: Z.k, x: Z.x, y: Z.y }; world.style.willChange = 'transform'; } // 縮放中當成一張圖層移動，放開再重畫清楚
-      else if (p.length === 1) t0 = { two: false, p: p[0], x: Z.x, y: Z.y, free: Z.k > 1 }; // 沒放大時：橫向滑才算拖森林，直向滑照常換頁
+      if (p.length === 2) { if (focused) { var ps = spotEl(focused); focused = null; root.classList.remove('focused'); if (ps) ps.classList.remove('fx'); } t0 = { two: true, d: dist(p), m: mid(p), k: Z.k, x: Z.x, y: Z.y }; world.style.willChange = 'transform'; } // 縮放中當成一張圖層移動，放開再重畫清楚
+      else if (p.length === 1) t0 = { two: false, p: p[0], x: Z.x, y: Z.y, free: Z.k > 1 }; // 沒放大時：橫向滑才算拖森林，直向滑不做事
       else t0 = null;
     }, { passive: true });
     root.addEventListener('touchmove', function (e) {
@@ -379,97 +375,80 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       if (e.touches.length) { var p = pts(e); t0 = p.length === 1 && Z.k > 1 ? { two: false, p: p[0], x: Z.x, y: Z.y, free: true } : null; return; } // 放開一指：剩下那指接著拖
       t0 = null; world.style.willChange = '';
       if (moved) { root._dragT = Date.now(); return; }
-      var now = Date.now(); // 點兩下：放大到那一點／縮回全景
-      if (now - lastTap < 300 && !e.target.closest('.spot,.f-menu,.f-menu-btn,.f-reset')) { var c = e.changedTouches[0]; if (Z.k > 1) setZ(1, 0, 0, true); else setZ(2, c.clientX - (c.clientX - Z.x) * 2, c.clientY - (c.clientY - Z.y) * 2, true); lastTap = 0; e.preventDefault(); return; }
-      lastTap = now;
+      var now = Date.now(), c = e.changedTouches[0]; // 點兩下：放大到那一點／縮回全景。兩下要點在同一個地方（40px 內），連點兩隻不同的動物不算（b17 F14）
+      if (now - lastTap < 300 && Math.hypot(c.clientX - tapAt[0], c.clientY - tapAt[1]) < 40 && !e.target.closest('.spot,.f-menu,.f-menu-btn,.f-reset')) { if (Z.k > 1) setZ(1, 0, 0, true); else setZ(2, c.clientX - (c.clientX - Z.x) * 2, c.clientY - (c.clientY - Z.y) * 2, true); lastTap = 0; e.preventDefault(); return; }
+      lastTap = now; tapAt = [c.clientX, c.clientY];
     });
+    // 手勢被系統打斷（來電、系統手勢、觸控點消失）：收尾方式同放開，但不當成點擊或點兩下（b17 F10）
+    root.addEventListener('touchcancel', function () { t0 = null; lastTap = 0; world.style.willChange = ''; if (moved) root._dragT = Date.now(); });
     root.addEventListener('click', function (e) { if (root._dragT && Date.now() - root._dragT < 350) { e.stopPropagation(); e.preventDefault(); } }, true); // 拖曳、縮放後放開不算點擊
     document.addEventListener('gesturestart', function (e) { if (view >= 0.9) e.preventDefault(); }); // iPad Safari：森林裡兩指交給森林，不放大整頁
   }
   // 森林的寬度單位：橫向就是 1vw；直向平板讓場景比畫面寬一點（左右裁掉），才不會上半部空空的
-  function fit() { root.style.setProperty('--fw', (Math.max(innerWidth, innerHeight * 1.25) / 100).toFixed(2) + 'px'); root.classList.toggle('portrait', innerWidth < innerHeight); }
+  function fit() {
+    var W = innerWidth, H = innerHeight, fw = Math.max(W, H * 1.25) / 100, portrait = W < H;
+    root.style.setProperty('--fw', fw.toFixed(2) + 'px'); root.classList.toggle('portrait', portrait);
+    if (!portrait) return;
+    // 直向（b17 F13b）：場景比畫面寬，單元照場景位置放會被左右邊切掉。每個單元從場景位置往畫面裡推到「圖示和名稱都完整看得到」；
+    // 上排三個（禽類、肌肉、神經）推進來後會擠在一起，中間的肌肉再往右讓開。直向平板本來就放得下，位置不變
+    var at = {}, iw = function (id) { return Math.max(Math.min(110, W * 0.3, H * 0.22), Math.min(230, fw * SPOTS[id].w)); }; // 同 index.html .spot 的 width／min-width／max-width
+    Object.keys(SPOTS).forEach(function (id) { var s = SPOTS[id], lim = W / 2 - iw(id) * 0.56 - 4; at[id] = Math.max(-lim, Math.min(lim, ((s.px == null ? s.x : s.px) - 50) * fw)); });
+    at.muscle = Math.min(Math.max(at.muscle, at.avian + (iw('avian') + iw('muscle')) / 2 + 4), at.neuro - (iw('neuro') + iw('muscle')) / 2 - 4);
+    Object.keys(at).forEach(function (id) { var sp = spotEl(id); if (sp) sp.style.setProperty('--vx', at[id].toFixed(1) + 'px'); });
+  }
   function setMenu(on) { var m = root.querySelector('.f-menu'), b = root.querySelector('.f-menu-btn'); m.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
 
-  // 點擊／選單叫出來的：一段時間後鑽回去；滑鼠停在圖標上就先不躲，離開一秒後才躲
-  var timers = {}, cool = {}, hovered = {};
-  function show(id, ms) {
-    var sp = spotEl(id); if (!sp) return;
-    clearTimeout(timers[id]);
-    sp.classList.add('near'); requestAnimationFrame(function () { sp.classList.add('open'); });
-    if (!locked(id)) sp.querySelector('.ico').tabIndex = 0;
-    if (ms) timers[id] = setTimeout(function () { hide(id); }, ms);
-  }
-  // 12-08 使用者：單元不再藏起來，一直站在森林裡、寫著名稱 → 不躲回去
-  function hideNow(id) { return; var sp = spotEl(id); if (!sp) return; sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1; setTimeout(function () { sp.classList.remove('away'); }, 900); }
-  function hide(id) {
-    return; var sp = spotEl(id); if (!sp) return;
-    // 觸控點完 :hover 會黏著，不能當成「還停在上面」
-    if ((matchMedia('(hover: hover)').matches && sp.matches(':hover')) || sp.contains(document.activeElement)) { timers[id] = setTimeout(function () { hide(id); }, 1000); return; }
-    sp.classList.remove('open', 'near'); sp.classList.add('away'); sp.querySelector('.ico').tabIndex = -1;
-    cool[id] = Date.now();
-    setTimeout(function () { sp.classList.remove('away'); }, 900);
-  }
-  var centers = null, pend = null;
-  function measure() { centers = {}; root.querySelectorAll('.spot').forEach(function (sp) { centers[sp.dataset.spot] = center(sp); }); }
+  var pend = null;
   function onMove() {
     var e = pend; pend = null; if (!e) return;
+    poke(e.clientX, e.clientY, 50); // 先量動物位置、再寫樣式：先寫再量會逼瀏覽器在同一格多算一次樣式（b17 F16）
     var mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
     root.querySelectorAll('.spot.open').forEach(function (sp) { sp.style.setProperty('--mx', mx.toFixed(3)); sp.style.setProperty('--my', my.toFixed(3)); });
     bands.forEach(function (b, i) { var k = (i + 1) * 0.25; b.style.translate = (-mx * k) + 'vw ' + (-my * k * 0.5) + 'vh'; });
-    poke(e.clientX, e.clientY, 50);
   }
-  // 動物對游標／手指的反應：靠近就轉頭看你，太近就跳、躲、游開（位置量一次存起來，縮放或改大小才重量；跑動的動物每次現量）
-  var crit = [], critDirty = true;
+  // 動物對游標／手指的反應：靠近就轉頭看你，太近就跳、躲、游開。位置量一次存起來，縮放或改大小才重量；
+  // 跑動的動物每 1/4 秒量一次（最快的一秒跑約 7% 畫面寬，1/4 秒的誤差比反應半徑小得多），而且一律「全部量完再寫樣式」
+  var crit = [], critDirty = true, runT = 0;
+  function critAt(o) { var r = o.el.getBoundingClientRect(); o.c = [r.left + r.width / 2, r.top + r.height * (o.run ? 0.5 : 0.6)]; o.w = r.width; }
   function critMeasure() {
     crit = [].map.call(root.querySelectorAll('.critter'), function (el) { return { el: el, run: el.classList.contains('runner'), t: 0 }; });
-    crit.forEach(function (o) { if (!o.run) { var r = o.el.getBoundingClientRect(); o.c = [r.left + r.width / 2, r.top + r.height * 0.6]; o.w = r.width; } });
-    critDirty = false;
+    crit.forEach(critAt); critDirty = false; runT = Date.now();
   }
   function poke(x, y, rad) {
-    if (critDirty) critMeasure();
     var now = Date.now();
+    if (critDirty) critMeasure();
+    else if (now - runT > 250) { runT = now; crit.forEach(function (o) { if (o.run) critAt(o); }); }
     crit.forEach(function (o) {
       var c = o.c;
-      if (o.run) { var r = o.el.getBoundingClientRect(); c = [r.left + r.width / 2, r.top + r.height / 2]; o.w = r.width; }
       var d = Math.hypot(x - c[0], y - c[1]), R = rad + o.w * 0.45;
       if (!o.run && d < R * 2.4) { var f = x < c[0] ? '-1' : '1'; if (o.el.style.getPropertyValue('--face') !== f) o.el.style.setProperty('--face', f); }
       if (d < R && !(o.t > now)) {
         o.t = now + 2400;
         if (o.el.classList.contains('r-swim')) o.el.style.setProperty('--away', x < c[0] ? '1' : '-1');
-        o.el.classList.remove('react'); void o.el.offsetWidth; o.el.classList.add('react');
+        if (o.el.classList.contains('react')) { o.el.classList.remove('react'); void o.el.offsetWidth; } // 還在上一次的動作裡（剛重量過位置）才需要強制重算來重播；平常 1.7 秒就收掉了，2.4 秒內不會再觸發
+        o.el.classList.add('react');
         setTimeout(function () { o.el.classList.remove('react'); }, 1700);
       }
     });
   }
   var bands = [], lastPtr = 'mouse';
-  // 提示泡泡：每幾秒輪到一個還藏著的單元，冒一句一行的小提示（同一處兩句輪流）
-  var tipN = 0, guided = false;
-  function tip() {
-    return; // 12-08：單元一直看得到，不再輪流冒提示
-    var ids = Object.keys(SPOTS).filter(function (id) { var sp = spotEl(id); return sp && !sp.classList.contains('open') && !locked(id); });
-    if (!ids.length) return;
-    var id = ids[tipN % ids.length], sp = spotEl(id), hs = SPOTS[id].hint;
-    sp.querySelector('.hint-txt').textContent = hs[Math.floor(tipN / Object.keys(SPOTS).length) % hs.length];
-    tipN++;
-    sp.classList.add('tip'); setTimeout(function () { sp.classList.remove('tip'); }, 3200);
-  }
+  var guided = false;
   // 第一次走進森林：上方一行導引，告訴使用者怎麼找單元
   function guide() {
     if (guided) return; guided = true;
     var g = root.querySelector('.f-guide');
     g.textContent = matchMedia('(hover: hover)').matches ? '點單元進入；動物會注意到你的游標' : (innerWidth < innerHeight * 1.25 ? '點單元進入；左右滑看整片森林，兩指放大' : '點單元進入；兩指放大逛逛森林，點動物看看');
-    g.classList.add('on'); root.classList.add('guiding'); setTimeout(function () { g.classList.remove('on'); root.classList.remove('guiding'); }, 6000);
-    setTimeout(function () { tip(); setInterval(tip, 4800); }, 1200); // 泡泡一次只冒一個
+    g.classList.add('on'); setTimeout(function () { g.classList.remove('on'); }, 6000);
   }
   function bind() {
     addEventListener('pointerdown', function (e) { lastPtr = e.pointerType || 'mouse'; if (view >= 0.9 && lastPtr !== 'mouse') poke(e.clientX, e.clientY, 80); }, true);
-    document.documentElement.addEventListener('pointerleave', function () { Object.keys(hovered).forEach(function (id) { if (hovered[id]) { hovered[id] = false; hideNow(id); } }); });
     addEventListener('pointermove', function (e) { // 綁在 window：滑鼠移到導覽列或視窗外時也知道它離開了
       if (e.pointerType === 'touch' || view < 0.9) return; // 觸控沒有「靠近」，改用選單或直接點
       if (!pend) requestAnimationFrame(onMove); pend = e; // 一個畫格只處理一次
     });
     root.addEventListener('click', function (e) {
       var t = e.target, x;
+      if (view <= 0.9) return; // 森林不是目前這一層：什麼都不做（inert 已經擋掉點擊與鍵盤，這裡是給不支援 inert 的舊瀏覽器）
       if ((x = t.closest('.f-menu-btn'))) { setMenu(root.querySelector('.f-menu').hidden); return; }
       if ((x = t.closest('[data-find]'))) { find(x.dataset.find); return; }
       if (t.closest('.f-reset')) { setFocus(null); return; }
@@ -481,12 +460,12 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
         onEnter(x.dataset.enter); return;
       }
       if ((x = t.closest('[data-spot-open]')) && lastPtr === 'touch') { find(x.dataset.spotOpen); return; } // 平板：點了先聚焦、冒出來，不直接進
-      if ((x = t.closest('[data-spot-open]'))) { var sid = x.dataset.spotOpen; show(sid, 6000); if (e.detail === 0) requestAnimationFrame(function () { spotEl(sid).querySelector('.ico').focus({ preventScroll: true }); }); return; } // 鍵盤按下去：焦點移到冒出來的圖標
+      if ((x = t.closest('[data-spot-open]'))) { var sid = x.dataset.spotOpen; if (e.detail === 0) requestAnimationFrame(function () { spotEl(sid).querySelector('.ico').focus({ preventScroll: true }); }); return; } // 鍵盤按下去：焦點移到冒出來的圖標
       if (!t.closest('.f-menu')) setMenu(false);
       if (focused && !t.closest('.spot')) setFocus(null);
     });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setFocus(null); } });
-    addEventListener('resize', function () { fit(); centers = null; critDirty = true; if (focused) setFocus(focused); else if (Z.k > 1) setZ(1, 0, 0, false); });
+    addEventListener('resize', function () { fit(); critDirty = true; if (focused) setFocus(focused); else if (Z.k > 1) setZ(1, 0, 0, false); });
     bindPinch();
   }
 
@@ -500,6 +479,8 @@ log: `<g class="F"><path d="M30 140h130v30H30z"/><ellipse cx="160" cy="155" rx="
       document.documentElement.classList.toggle('in-forest', k > 0.5); // 只當背景（進度頁）或還沒進森林時，動畫全部暫停
       if (k < 0.9 && was >= 0.9 && (focused || Z.k > 1)) setFocus(null); // 只在「離開」森林時取消聚焦；鏡頭還在進場途中就按選單不能被取消
       if (k > 0.95) guide();
+      // 森林是目前這一層才能操作。只設 #forest 的 pointer-events 不夠：.spot 自己寫了 pointer-events:auto，看不到森林時單元照樣吃點擊、也 Tab 得到（b17 F9、F7）
+      if (root.hasAttribute('inert') !== (k <= 0.9)) root.toggleAttribute('inert', k <= 0.9);
       root.style.pointerEvents = k > 0.9 ? 'auto' : 'none';
       root.style.transform = 'scale(' + (1 + (1 - Math.min(1, k)) * 0.18).toFixed(4) + ')'; // 從 NTUVM 穿過來時，森林由遠而近
     }

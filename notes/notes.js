@@ -118,18 +118,24 @@ document.addEventListener('click', e => {
   if (t.closest('[data-reset]')) { F.q = ''; F.mod = ''; F.tag = ''; F.tiers = ['key', 'note', 'base']; $('q').value = ''; render(); return; }
   if ((el = t.closest('[data-restore]'))) { restoreCard(el.dataset.restore); return; }
   if (t.closest('[data-export]')) { exportAll(); return; }
+  if (t.closest('[data-import]')) { picker.click(); return; }
+  if (t.closest('[data-trash-more]')) { trashAll = !trashAll; render(); return; }
 });
 
 // ---------- 備份（匯出）與最近刪除 ----------
-// 筆記只有這台裝置與雲端兩份，雲端誤刪就救不回來：可以整包下載成 JSON（含手寫）自己留一份（b8 B8-09；匯入這輪不做）。
-// 刪掉的卡一天內內文還留著（notes-store.js TRASH_MS）：toast 的「復原」只停 8 秒，這裡一直列到真的清掉為止（b10 #11）
+// 筆記只有這台裝置與雲端兩份，雲端誤刪就救不回來：可以整包下載成 JSON（含手寫）自己留一份（b8 B8-09），也能匯入回來（b16 N4）。
+// 刪掉的卡一天內內文還留著（notes-store.js TRASH_MS）：toast 的「復原」只停 8 秒，這裡一直列到真的清掉為止（b10 #11）；
+// 只列最近 3 張，其餘收在「還有 n 張」（b16 N3：刪很多張時不可以把卡片牆推到看不到）
 const tools = document.createElement('div');
 tools.className = 'chips'; tools.id = 'tools'; tools.setAttribute('role', 'group'); tools.setAttribute('aria-label', '備份與復原');
 document.querySelector('.filters').appendChild(tools);
+let trashAll = false;
 function renderTools(n) {
-  const tr = N.trash();
+  const tr = N.trash(), more = trashAll ? 0 : Math.max(0, tr.length - 3);
   tools.innerHTML = (n ? '<button type="button" class="chip" data-export data-testid="notes-export">匯出全部筆記</button>' : '') +
-    (tr.length ? '<span class="lbl" title="刪除的卡一天內可以復原">最近刪除</span>' + tr.map(x => '<button type="button" class="chip" data-restore="' + esc(x.id) + '" aria-label="復原 ' + esc(x.en || x.zh || '卡片') + '" data-testid="notes-restore">↺ ' + esc(x.en || x.zh || '（未命名）') + '</button>').join('') : '');
+    '<button type="button" class="chip" data-import data-testid="notes-import">匯入備份</button>' +
+    (tr.length ? '<span class="lbl">最近刪除（一天內可以復原）</span>' + tr.slice(0, tr.length - more).map(x => '<button type="button" class="chip" data-restore="' + esc(x.id) + '" aria-label="復原 ' + esc(x.en || x.zh || '卡片') + '" data-testid="notes-restore">↺ ' + esc(x.en || x.zh || '（未命名）') + '</button>').join('') +
+      (tr.length > 3 ? '<button type="button" class="chip" data-trash-more aria-expanded="' + trashAll + '" data-testid="notes-trash-more">' + (more ? '還有 ' + more + ' 張' : '收起') + '</button>' : '') : '');
 }
 function restoreCard(id) {
   const x = N.trash().find(c => c.id === id), name = (x && (x.en || x.zh)) || '卡片';
@@ -143,7 +149,7 @@ async function exportAll() {
     for (const m of N.list()) {
       const b = await N.getBody(m.id);
       if (b.failed) bad++;
-      cards.push({ id: m.id, mod: m.mod || '', key: m.key || '', en: m.en || '', zh: m.zh || '', tags: m.tags || [], createdAt: m.createdAt, updatedAt: m.updatedAt, text: b.failed ? null : b.text, ink: b.failed ? null : b.ink });
+      cards.push({ id: m.id, mod: m.mod || '', key: m.key || '', en: m.en || '', zh: m.zh || '', href: m.href || '', tags: m.tags || [], createdAt: m.createdAt, updatedAt: m.updatedAt, text: b.failed ? null : b.text, ink: b.failed ? null : b.ink });
     }
     const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const a = document.createElement('a');
@@ -153,6 +159,30 @@ async function exportAll() {
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     toast(bad ? '已匯出 ' + cards.length + ' 張；其中 ' + bad + ' 張讀不到內容（這台裝置的筆記資料庫打不開），檔案裡只有名稱與標籤' : '已匯出 ' + cards.length + ' 張筆記（含手寫）');
   } finally { exporting = false; }
+}
+// 匯入：只收「匯出全部筆記」的格式；id 要和匯出時一樣（構造卡＝單元~構造、自訂卡＝c~…），不可以含 /（雲端文件路徑）或碰到物件原型的名字
+const IMPORT_MAX = 30 * 1024 * 1024;
+const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
+picker.addEventListener('change', () => { const f = picker.files[0]; picker.value = ''; importFile(f); });
+document.body.appendChild(picker);
+const okCard = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id.length <= 300 && !c.id.includes('/') && typeof c.mod === 'string' && typeof c.key === 'string' &&
+  (c.key ? c.mod && c.id === c.mod + '~' + c.key : /^c~[\w-]{1,80}$/.test(c.id)) && typeof c.text === 'string' && +c.updatedAt > 0;
+async function importFile(f) {
+  if (!f) return;
+  if (f.size > IMPORT_MAX) { toast('檔案超過 30 MB，不是筆記備份，沒有匯入'); return; }
+  let j = null; try { j = JSON.parse(await f.text()); } catch (e) {}
+  if (!j || j.kind !== 'ntuvm-notes' || j.v !== 1 || !Array.isArray(j.cards)) { toast('這不是筆記備份檔（要用「匯出全部筆記」存下來的 .json），沒有匯入'); return; }
+  const docs = [], seen = new Set(); let bad = 0; // text 是 null＝匯出時讀不到內容：不可以拿空白蓋掉這台的
+  for (const c of j.cards) {
+    if (!okCard(c) || seen.has(c.id)) { bad++; continue; }
+    seen.add(c.id);
+    docs.push([c.id, { mod: c.mod, key: c.key, en: c.en, zh: c.zh, href: c.href, tags: c.tags, createdAt: +c.createdAt || +c.updatedAt, updatedAt: +c.updatedAt, text: c.text, ink: c.ink && typeof c.ink === 'object' ? JSON.stringify(c.ink) : '' }]);
+  }
+  const r = await N.importCards(docs);
+  render();
+  toast([r.ok ? '已匯入 ' + r.n + ' 張筆記' : '有些筆記寫不進這台裝置（儲存空間滿了？），已匯入 ' + r.n + ' 張',
+    r.kept.length ? r.kept.length + ' 張這台也改過，原本的另存成「衝突副本」卡' : '', r.old ? r.old + ' 張這台已經是一樣或更新的版本，沒有動' : '',
+    bad ? bad + ' 張格式不對或讀不到內容，略過' : ''].filter(Boolean).join('；'));
 }
 $('q').addEventListener('input', e => { F.q = e.target.value; render(); });
 addEventListener('hubnotes-change', e => {

@@ -42,13 +42,14 @@ const SDK = {
       }
     }`
 };
-const db = {}, ver = {}, log = [], reqs = [], ctl = { fail: 0, delaySet: 0, delayGet: 0 };
+const db = {}, ver = {}, log = [], reqs = [], ctl = { fail: 0, delaySet: 0, delayGet: 0, failList: 0 };
 const stamp = (x) => x && typeof x === 'object' ? (x.__ts ? Date.now() : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, stamp(v)]))) : x;
 async function fsOp(q) {
   const rec = { dev: q.dev, op: q.op, path: q.path }; log.push(rec);
   if (q.op === 'set' && ctl.delaySet) await sleep(ctl.delaySet);
   if (q.op === 'get' && ctl.delayGet && /progress/.test(q.path)) await sleep(ctl.delayGet);
   if (ctl.fail > 0) { ctl.fail--; rec.res = 'unavailable'; return { error: 'unavailable' }; }
+  if (q.op === 'list' && /^corrections\//.test(q.path) && ctl.failList > 0) { ctl.failList--; rec.res = 'unavailable'; return { error: 'unavailable' }; } // 只讓「讀全部校正」失敗（管理員重傳校正前的那次讀取）
   if (!/^corrections\//.test(q.path) && !(q.op === 'get' && q.path === 'admins/' + q.uid) && (!q.uid || !q.path.startsWith('users/' + q.uid))) { rec.res = 'denied'; return { error: 'permission-denied' }; } // 只能讀寫自己的（和查自己是不是管理員）
   if (q.op === 'get') return { exists: q.path in db, data: db[q.path], ver: ver[q.path] || 0 };
   if (q.op === 'list') return { docs: Object.keys(db).filter((p) => p.startsWith(q.path + '/')).map((p) => ({ id: p.split('/').pop(), data: db[p] })) };
@@ -260,26 +261,57 @@ try {
     const sets = log.slice(n).filter((o) => o.dev === 'D11' && o.op === 'set' && /progress/.test(o.path));
     assert(!merged && sets.length === 0, JSON.stringify({ merged, sets })); await q.close();
   });
-  await check('B8-03 管理員離線存的校正：雲端之後被別台改過（較新）就不重傳蓋掉，改用雲端的並提示；雲端較舊才重傳', async () => {
+  // b8 B8-03＋b15 N15-02（X1 時鐘慢、X2 時鐘快、X3 雲端沒有 updatedAt）：重傳離線校正不看時鐘，看雲端那份是不是還是「這台改之前看到的那一版」
+  const ASK = 'window.__ans=[];window.__asks=[];window.confirm=function(m){window.__asks.push(m);return !!window.__ans.shift();};';
+  const fixDev = async (dev, clock, user) => {
     db['admins/UID_C'] = { at: 1 };
-    const q = await device('D12'); await open(q, 'repro', null); await sleep(500);
-    const info = await q.evalFn(() => { const D = window.VR_DATA; for (const f of Object.keys(D.figs)) for (const v of D.figs[f].views) if (v.marks.length) return { key: f + '|' + v.id, u: v.marks[0].u }; return null; });
+    const q = await device(dev, 1280, 800, false, ASK + (clock ? `Date.now=(function(n){return function(){return n()+(${clock});};})(Date.now);` : ''));
+    await open(q, 'repro', user); await sleep(600);
+    const info = await q.evalFn((i) => { const D = window.VR_DATA; let n = 0; for (const f of Object.keys(D.figs)) for (const v of D.figs[f].views) if (v.marks.length && n++ === i) return { key: f + '|' + v.id, u: v.marks[0].u, name: (D.figs[f].short || D.figs[f].title) + '：' + v.label }; return null; }, +dev.slice(1) % 5);
     const at = 'corrections/repro/views/' + info.key.replace(/[\/|]/g, '~'), mk = (x) => [{ u: info.u, box: [x, x, 5, 5] }];
-    const shown = () => q.evalFn((k) => { const [f, v] = k.split('|'); return window.VR_DATA.figs[f].views.find((x) => x.id === v).marks.map((m) => m.box[0]); }, info.key);
-    await q.evalFn((k, m) => window.HubFix.save(k, m), info.key, mk(10)); await sleep(300); // 這台沒登入（離線）時存：留在 pending
-    db[at] = { key: info.key, marks: JSON.stringify(mk(50)), by: 'other', updatedAt: Date.now() + 1000 }; // 別台之後存了較新的
-    await toasts(q);
-    await q.evalFn((u) => window.__fbAuth.set(u), C); await sleep(1500);
-    assert(JSON.parse(db[at].marks)[0].box[0] === 50, '雲端較新的校正被蓋掉：' + db[at].marks);
-    const pend = await q.evalFn(() => window.HubFix.pending().length), box = await shown();
-    assert(pend === 0 && box.join() === '50', JSON.stringify({ pend, box }));
-    assert((await toasts(q)).some((x) => /比這台離線時存的新/.test(x)), '要提示管理員');
-    await q.evalFn(() => window.__fbAuth.set(null)); await sleep(300);
-    db[at].updatedAt = Date.now() - 60000;
-    await q.evalFn((k, m) => window.HubFix.save(k, m), info.key, mk(20)); await sleep(300);
-    await q.evalFn((u) => window.__fbAuth.set(u), C); await sleep(1500);
-    assert(JSON.parse(db[at].marks)[0].box[0] === 20 && (await q.evalFn(() => window.HubFix.pending().length)) === 0, '雲端較舊時要重傳：' + db[at].marks);
-    await q.close();
+    return { q, info, at, mk, cloudBox: () => (db[at] ? JSON.parse(db[at].marks)[0].box[0] : null), other: (x, extra) => { db[at] = Object.assign({ key: info.key, marks: JSON.stringify(mk(x)), by: 'other' }, extra); },
+      save: async (x) => { await q.evalFn((k, m) => window.HubFix.save(k, m), info.key, x === null ? null : mk(x)); await sleep(300); },
+      login: async (ans) => { await toasts(q); await q.evalFn((a) => { window.__ans = a; window.__asks = []; }, ans || []); await q.evalFn((u) => window.__fbAuth.set(u), C); await sleep(1500); return { asks: await q.evalFn(() => window.__asks), ts: await toasts(q), pend: await q.evalFn(() => window.HubFix.pending().length), box: await q.evalFn((k) => { const [f, v] = k.split('|'); return window.VR_DATA.figs[f].views.find((x) => x.id === v).marks[0].box[0]; }, info.key) }; },
+      logout: async () => { await q.evalFn(() => window.__fbAuth.set(null)); await sleep(300); } };
+  };
+  await check('B8-03 X1 時鐘慢 3 分鐘的管理員：線上存 v1、離線再改 v2，登入後 v2 要傳上去（不可被當成「別台較新」丟掉），不用問', async () => {
+    const d = await fixDev('D12', -180000, C);
+    await d.save(11); await sleep(500); assert(d.cloudBox() === 11, '線上存 v1 沒到雲端：' + d.cloudBox());
+    await d.logout(); await d.save(33);
+    const r = await d.login();
+    assert(d.cloudBox() === 33 && r.pend === 0 && r.box === 33 && !r.asks.length, JSON.stringify({ cloud: d.cloudBox(), r }));
+    await d.q.close();
+  });
+  await check('B8-03 X2/X3 時鐘快 3 分鐘、雲端那份沒有 updatedAt：別台改過就不蓋、也不丟這台的，問管理員；三種選擇都照做，提示不列內部 key', async () => {
+    const d = await fixDev('D13', 180000, null), n0 = () => log.filter((o) => o.path === d.at && o.op !== 'get').length;
+    await d.save(12); d.other(52, { updatedAt: Date.now() + 60000 }); // 別台 1 分鐘後存的（這台時鐘快 3 分鐘：比時間會以為這台較新）
+    let w = n0(), r = await d.login([false, false]); // 兩個都取消＝先留著
+    assert(d.cloudBox() === 52 && n0() === w, '別台的校正被蓋掉：' + d.cloudBox());
+    assert(r.pend === 1 && r.box === 12, '這台離線存的要留著（pending、畫面）：' + JSON.stringify(r));
+    assert(r.asks.length === 2 && r.asks.every((x) => x.includes(d.info.name)) && /改用雲端/.test(r.asks[0]) && /蓋過雲端/.test(r.asks[1]), '要問管理員，並講出是哪張圖：' + JSON.stringify(r.asks));
+    assert(r.ts.some((x) => /別台也改過的校正 1 筆.*兩邊都留著 1 筆/.test(x)), '要提示：' + JSON.stringify(r.ts));
+    assert(!r.asks.concat(r.ts).some((x) => x.includes(d.info.key) || x.includes(d.info.key.split('|')[0])), '提示不可列內部 key：' + JSON.stringify(r.asks.concat(r.ts)));
+    await d.logout(); r = await d.login([true]); // 改用雲端的
+    assert(d.cloudBox() === 52 && r.pend === 0 && r.box === 52 && r.asks.length === 1 && r.ts.some((x) => /改用雲端的 1 筆/.test(x)), '選雲端：' + JSON.stringify({ cloud: d.cloudBox(), r }));
+    await d.logout(); await d.save(13); d.other(53); // X3：別台那份沒有 updatedAt
+    r = await d.login([false, true]); // 用這台的蓋過雲端
+    assert(d.cloudBox() === 13 && r.pend === 0 && r.box === 13 && r.ts.some((x) => /用這台的蓋過雲端 1 筆/.test(x)), '選這台：' + JSON.stringify({ cloud: d.cloudBox(), r }));
+    await d.logout(); await d.save(14); delete db[d.at]; // 別台把這張圖還原了（雲端那份刪掉）：也算別台改過
+    r = await d.login([false, false]);
+    assert(!(d.at in db) && r.pend === 1 && r.asks.length === 2, '別台還原後不可以直接傳回去：' + JSON.stringify({ has: d.at in db, r }));
+    await d.q.close();
+  });
+  await check('B8-03 雲端沒被別台動過才直接重傳；讀不到雲端這次不傳（b15 B803-noRemote）；雲端已經是這一份就不再寫', async () => {
+    const d = await fixDev('D14', 0, C), sets = () => log.filter((o) => o.path === d.at && o.op !== 'get').length;
+    await d.save(21); await sleep(500); await d.logout(); await d.save(22);
+    ctl.failList = 1; let n = sets(), r = await d.login();
+    assert(ctl.failList === 0 && d.cloudBox() === 21 && sets() === n && r.pend === 1 && !r.asks.length, '讀不到雲端時不可以傳：' + JSON.stringify({ cloud: d.cloudBox(), sets: sets() - n, r }));
+    await d.logout(); r = await d.login();
+    assert(d.cloudBox() === 22 && r.pend === 0 && !r.asks.length && !r.ts.some((x) => /別台/.test(x)), '雲端沒人動過要重傳、不用問：' + JSON.stringify({ cloud: d.cloudBox(), r }));
+    await d.logout(); await d.save(23); d.other(23); n = sets(); // 上次其實有傳到（或別台存了一模一樣的）
+    r = await d.login();
+    assert(r.pend === 0 && sets() === n && !r.asks.length, '雲端已經是這一份：' + JSON.stringify({ sets: sets() - n, r }));
+    await d.q.close();
   });
 } finally { await br.close(); server.closeAllConnections && server.closeAllConnections(); server.close(); }
 for (const r of results) console.log(r.join('  '));

@@ -104,12 +104,11 @@ export async function touchUser() {
 
 // ---- 管理員校正標籤位置：corrections/{module}/views/{view id}，所有人可讀、只有 admins/{uid} 存在的帳號能寫 ----
 const fixId = key => key.replace(/[\/|]/g, '~');
-// at（可省略）：傳一個物件進來，填上每張圖雲端那份的寫入時間（毫秒）；管理員重傳離線時存的校正前比對誰比較新（sync.js）
-export async function getCorrections(module, at) {
+export async function getCorrections(module) {
   const f = await load(); if (!f) return null;
   const snap = await f.fs.getDocs(f.fs.collection(f.D, 'corrections', module, 'views'));
   const out = {};
-  snap.forEach(d => { const x = d.data(); try { if (x.key && x.marks) { out[x.key] = JSON.parse(x.marks); if (at) at[x.key] = x.updatedAt && typeof x.updatedAt.toMillis === 'function' ? x.updatedAt.toMillis() : +x.updatedAt || 0; } } catch (e) { /* 壞掉的那張略過 */ } });
+  snap.forEach(d => { const x = d.data(); try { if (x.key && x.marks) out[x.key] = JSON.parse(x.marks); } catch (e) { /* 壞掉的那張略過 */ } });
   return out;
 }
 export async function putCorrection(module, key, marks) {

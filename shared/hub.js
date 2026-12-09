@@ -14,15 +14,19 @@
   // ---------- 本機資料 ----------
   function lsGet(k) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  var exams = lsGet('hub_unit_exams_v1') || {};
+  // 考試日期：只收「單元 id → 真的存在的 YYYY-MM-DD」。本機存壞了（不是物件、亂寫的日期）就當成沒填，並把修好的寫回去（b17 F2、F3）
+  function validDate(s) { if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false; var d = new Date(s + 'T00:00:00'); return !isNaN(d) && iso(d) === s; }
+  function cleanExams(raw) { var out = {}; if (raw && typeof raw === 'object' && !Array.isArray(raw)) Object.keys(raw).forEach(function (k) { if (validDate(raw[k])) out[k] = raw[k]; }); return out; }
+  var rawExams = lsGet('hub_unit_exams_v1'), exams = cleanExams(rawExams);
   var saveExams = function () { lsSet('hub_unit_exams_v1', exams); };
+  if (rawExams != null && JSON.stringify(rawExams) !== JSON.stringify(exams)) saveExams();
   function lastVisited() { return lsGet('hub_last_unit') || ''; }
 
   var UNITS = (window.HUB_UNITS || []).map(function (u) {
-    var s = u.ready ? M.summarize(lsGet(u.ls), u.total, Date.now()) : null;
+    var s = u.ready ? M.summarize(lsGet(u.ls), M.scope(u, lsGet('hub_fix_' + u.id)), Date.now()) : null; // 範圍同 planHtml：圖上沒有框的構造不算已學／到期（merge.js scope）
     return Object.assign({}, u, { sum: s });
   });
-  function refreshSums() { UNITS.forEach(function (u) { if (u.ready) u.sum = M.summarize(lsGet(u.ls), u.total, Date.now()); }); }
+  function refreshSums() { UNITS.forEach(function (u) { if (u.ready) u.sum = M.summarize(lsGet(u.ls), M.scope(u, lsGet('hub_fix_' + u.id)), Date.now()); }); }
 
   function ago(t) {
     if (!t) return '還沒開始';
@@ -30,38 +34,37 @@
     return d <= 0 ? '今天' : d === 1 ? '昨天' : d + ' 天前';
   }
   function planHtml(u) {
-    var p = M.planToday(lsGet(u.ls), u.total, exams[u.id], Date.now()); // 和單元頁（shared/plan.js）同一個算法
-    if (!p) return '<div class="plan none">沒填也沒關係，就照記憶曲線每天複習到期的項目。</div>';
-    if (p.today) return '<div class="plan">今天就考：先把到期的卡與錯題過一遍，不再學新的。</div>';
+    var p = M.planToday(lsGet(u.ls), M.scope(u, lsGet('hub_fix_' + u.id)), exams[u.id], Date.now()); // 和單元頁（shared/plan.js）同一個算法、同一個範圍（排得進複習的構造）
+    if (!p) return '<div class="plan none">沒填也沒關係，就照記憶曲線每天複習到期的構造。</div>';
+    if (p.today) return '<div class="plan">今天就考：先把到期的和錯題過一遍，不再學新的。</div>';
     if (p.past) return '<div class="plan none">這個日期已經過了，可以清除或改新的日期。</div>';
-    var short = !p.feasible ? '<div class="warn">今天的量約 ' + p.minutes + ' 分鐘，時間不夠，照這個進度考前可能學不完；建議縮小範圍或延後日期。</div>' : '';
-    // 明天就考：還沒學完就今天學完（merge.js plan，b12 B12-04）；文字照實際有的量講，不說「不學新的」也不說「0 項」
-    if (p.days === 1) return '<div class="plan">明天就考：' + ([p.newPerDay ? '今天把還沒學的 <b>' + p.newPerDay + '</b> 個學完' : '', p.due ? '把到期的 <b>' + p.due + '</b> 項複習完' : ''].filter(Boolean).join('，再') || '全部都學過了，今天沒有到期的複習') + (p.minutes ? '（約 ' + p.minutes + ' 分）' : '') + '。</div>' + short;
-    return '<div class="plan">還有 <b>' + p.days + '</b> 天。' + (p.newPerDay ? (p.learnDays === 1 ? '今天' : '前 ' + p.learnDays + ' 天每天') + '新學 <b>' + p.newPerDay + '</b>，考前最後一天只複習、不學新的' : '全部都學過了，每天複習到期的就好') +
-      '；今天到期 <b>' + p.due + '</b> 項（今天約 ' + p.minutes + ' 分）。單元頁的複習會照這個量排。</div>' +
-      (short || (p.minutes > 90 ? '<div class="warn">今天的量超過 90 分鐘，之後到期的複習還會變多，可能要提早開始。</div>' : p.newPerDay ? '<div class="plan none">每天照這個量做完，考前最後一天之前可以全部學過一輪。</div>' : ''));
+    // 數字都是此刻的（merge.js plan）：unlearned＝還沒學的、todo＝今天還要新學的、due＝到期的、minutes＝今天還剩幾分鐘；是 0 的不講。量詞一律「個」、時間一律「分鐘」（b15 N15-05、b16 N6、b17 F17）
+    var mins = p.minutes ? '（約 ' + p.minutes + ' 分鐘）' : '', more = p.unlearned && p.learnDays > 1;
+    var short = !p.feasible ? '<div class="warn">今天還剩的量約 ' + p.minutes + ' 分鐘，時間不夠，照這個進度考前可能學不完；建議縮小範圍或延後日期。</div>' : '';
+    // 明天就考：還沒學完就今天學完（merge.js plan，b12 B12-04）
+    if (p.days === 1) return '<div class="plan">明天就考：' + ([p.unlearned ? '今天把還沒學的 <b>' + p.unlearned + '</b> 個學完' : '', p.due ? '把到期的 <b>' + p.due + '</b> 個複習完' : ''].filter(Boolean).join('，再') || '全部都學過了，今天沒有到期的複習') + mins + '。</div>' + short;
+    var pace = !p.unlearned ? '全部都學過了，每天複習到期的就好' : (!more ? '還沒學的要在今天學完' : p.needDays < 2 ? '還沒學的今天就能學完' : p.needDays < p.learnDays ? '每天新學 <b>' + p.newPerDay + '</b> 個，約 ' + p.needDays + ' 天學完' : '還沒學的平均分到前 ' + p.learnDays + ' 天，每天新學約 <b>' + p.newPerDay + '</b> 個') + '，考前最後一天只複習、不學新的';
+    var left = [p.todo ? '新學 <b>' + p.todo + '</b> 個' : '', p.due ? '複習到期的 <b>' + p.due + '</b> 個' : ''].filter(Boolean).join('、');
+    return '<div class="plan">還有 <b>' + p.days + '</b> 天。' + pace + '。' + (left ? '今天還要' + left + mins : p.unlearned ? '今天的量做完了' : '今天沒有到期的複習') + '。' + (more ? '單元頁的複習會照這個量排。' : '') + '</div>' +
+      (short || (p.minutes > 90 ? '<div class="warn">今天還剩的量超過 90 分鐘，之後每天還會加上到期的複習；一次做不完就分幾段做。</div>' : more ? '<div class="plan none">每天照這個量做完，考前最後一天之前可以全部學過一輪。</div>' : ''));
   }
 
   function examOut(u) { return (exams[u.id] ? '<button type="button" class="clear" data-clear="' + u.id + '">清除考試日期</button>' : '') + planHtml(u); }
 
   // ---------- 場景 ----------
-  var SP = 1400, P = 900, els = [], layers = [], stage = $('stage'), hero = [];
-  function add(L, html, cls, dz, fx, fy, nx, ny, opt) {
-    opt = opt || {};
-    var el = document.createElement(opt.tag || 'div');
+  var SP = 1400, P = 900, els = [], layers = [], stage = $('stage'), hero = [], hello = null;
+  function add(L, html, cls, dz, fx, fy, nx, ny, far) {
+    var el = document.createElement('div');
     el.className = 'el ' + (cls || ''); el.innerHTML = html;
-    if (opt.attrs) Object.keys(opt.attrs).forEach(function (k) { el.setAttribute(k, opt.attrs[k]); });
-    if (opt.style) el.style.cssText += opt.style;
     stage.appendChild(el);
-    var o = { el: el, z: L * SP + dz, fx: fx, fy: fy, nx: nx == null ? fx : nx, ny: ny == null ? fy : ny, rot: opt.rot || 0, far: !!opt.far };
+    var o = { el: el, z: L * SP + dz, fx: fx, fy: fy, nx: nx == null ? fx : nx, ny: ny == null ? fy : ny, far: !!far };
     el.style.zIndex = String(20000 - Math.round(o.z));
     els.push(o); return o;
   }
 
   var SY = 1.22; // 使用者：字上下拉長一點
   var JFONT = '700 {px}px Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif';
-  // 色系：薄荷 → 青綠 → 藍紫 → 粉，照整串 NTUVM 的位置取色，字母之間接得起來
-  var PAL = [[0, [185, 246, 236]], [0.35, [92, 201, 189]], [0.65, [159, 176, 242]], [1, [245, 184, 203]]];
+  // 色系：青綠 → 藍紫 → 桃紅，照整串 NTUVM 的位置取色，字母之間接得起來
   var DEEP = [[0, [0, 138, 120]], [0.35, [0, 100, 98]], [0.65, [44, 50, 176]], [1, [178, 30, 98]]]; // 飽和的深色：邊緣、厚度用（該重的地方要重）
   function palAt(P, t) { t = Math.max(0, Math.min(1, t)); for (var i = 1; i < P.length; i++) if (t <= P[i][0]) { var a = P[i - 1], b = P[i], k = (t - a[0]) / (b[0] - a[0]); return a[1].map(function (v, j) { return Math.round(v + (b[1][j] - v) * k); }); } return P[P.length - 1][1]; }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
@@ -79,8 +82,7 @@
   }
   // 折射：像水底光紋的斜向交錯光網（兩組不同斜率、粗細不一、帶一點起伏）＋一道斜過的彩虹光帶＋幾團強亮光。
   // 全部照整串 NTUVM 的座標畫，字母之間接得起來；呼叫端再用字形遮罩裁掉外面
-  function caustics(r, W, H, bx, by, px, tw, offsetX, spanW, top, bottom, seed) {
-    var R = (function (q) { return function () { q = q * 16807 % 2147483647; return (q - 1) / 2147483646; }; })(seed);
+  function caustics(r, W, H, bx, by, px, tw, offsetX, spanW, top, bottom) {
     var s0 = offsetX - bx, s1 = s0 + W; // 這張圖在整串座標裡的範圍
     [[0.75, px * 0.62, 0], [-1.05, px * 0.8, 1.7]].forEach(function (fam) {
       var m = fam[0], gap = fam[1];
@@ -124,9 +126,7 @@
     // 側面的折射光紋與底部光穿出來的亮點（只留在厚度裡、以濾色疊上）
     var sc = document.createElement('canvas'); sc.width = dc.width; sc.height = dc.height;
     var sx2 = sc.getContext('2d'); sx2.scale(dpr, dpr * SY); sx2.lineCap = 'round';
-    caustics(sx2, W, H, bx + dx, by + dy, px, tw, offsetX, spanW, by - px * 0.72 + dy * 0.3, by + dy, Math.round(offsetX) + 29);
-    var R = (function (seed) { return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; })(Math.round(offsetX) + 11);
-    // 12-08 照 R2 拿掉底部亮點
+    caustics(sx2, W, H, bx + dx, by + dy, px, tw, offsetX, spanW, by - px * 0.72 + dy * 0.3, by + dy);
     sx2.setTransform(1, 0, 0, 1, 0, 0); sx2.globalCompositeOperation = 'destination-in'; sx2.drawImage(dm, 0, 0);
     d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'screen'; d.globalAlpha = 0.85; d.drawImage(sc, 0, 0); d.restore();
     d.globalCompositeOperation = 'destination-out'; d.globalAlpha = 0.8; d.fillText(text, bx, by); d.globalAlpha = 1; // 正面後面挖空：中間透得到背景，厚度只在側面看到
@@ -141,7 +141,7 @@
     // 裡面流動的折射光紋：幾條大起伏、斜斜的亮帶（照整串字的座標畫，字母之間接得起來），用這個字母的色系、以濾色疊上去
     var rc = document.createElement('canvas'); rc.width = off.width; rc.height = off.height;
     var r = rc.getContext('2d'); r.scale(dpr, dpr * SY); r.lineCap = 'round';
-    caustics(r, W, H, bx, by, px, tw, offsetX, spanW, by - px * 0.74, by + px * 0.02, Math.round(offsetX) + 5);
+    caustics(r, W, H, bx, by, px, tw, offsetX, spanW, by - px * 0.74, by + px * 0.02);
     r.globalCompositeOperation = 'destination-in'; r.shadowBlur = 0; r.fillStyle = '#000'; r.font = font; r.fillText(text, bx, by); // 只留字裡面的部分
     o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.9; o.drawImage(rc, 0, 0, W, H); o.restore();
     o.globalCompositeOperation = 'source-atop';
@@ -202,30 +202,43 @@
     c.save(); c.translate(0, ey); c.scale(1, 0.55); c.translate(0, -ey); c.fillStyle = fade; c.fillRect(0, 0, W, H * 2); c.restore();
     c.globalCompositeOperation = 'source-over';
   }
-  var heroDrawn = false;
+  // 第一頁的排版（b17 F11、F15）。位置每次都重算（便宜），果凍字只有字級、字型、像素比變了才重畫（貴：每個字母幾十張暫存畫布）。
+  // 下方「想做什麼」區塊的底邊不超過底部的頁面導覽；果凍字放在右上工具列與這個區塊之間，放不下就縮小；
+  // 窄螢幕排兩行（NTU／VM）或一行，取字比較大的那種（手機橫放、放大 200% 時一行比較大）
+  var FONT = '700 100px Fredoka', FONT_WAIT = 1200, T0 = performance.now(), heroKey = '', splashKey = '';
   function layoutHero() {
-    drawSplash();
-    heroDrawn = false;
-    if (!hero.length || !innerWidth || !innerHeight) return; // 背景分頁或隱藏時視窗可能是 0×0，等 resize 再畫
-    heroDrawn = true;
-    var W = innerWidth, H = innerHeight, narrow = W < 900, gap = narrow ? 0 : W * 0.06;
+    var W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (!hero.length || !hello || !W || !H) return; // 背景分頁或隱藏時視窗可能是 0×0，等 resize 再排
+    var sk = W + 'x' + H + '@' + dpr; if (sk !== splashKey) { splashKey = sk; drawSplash(); }
+    var narrow = W < 900, s0 = P / (P + hello.z), was = hello.el.hidden; hello.el.hidden = false;
+    var hh = hello.el.offsetHeight * s0 * (narrow ? 1 : Math.min(1, W / 1280, H / 820)); hello.el.hidden = was;
+    var nav = $('depth').getBoundingClientRect(), floor = nav.width > nav.height ? nav.top - 8 : H - 12; // ≤900px 時頁面導覽是底部一排
+    var yc = Math.min(H / 2 + (narrow ? 0.345 : 0.36) * H * s0, floor - hh / 2); // 原本的位置；會壓到導覽或超出畫面就往上收
+    hello.nx = hello.fx = 0; hello.ny = hello.fy = (yc - H / 2) / (H * s0);
+    var ceil = $('tools').getBoundingClientRect().bottom + 6, room = Math.max(0, yc - hh / 2 - 8 - ceil);
     var m = document.createElement('canvas').getContext('2d'); m.font = JFONT.replace('{px}', 100);
     var wd = ['NTU', 'VM'].map(function (w) { return m.measureText(w).width / 100; }), wN = wd[0], wV = wd[1];
-    var px = narrow ? Math.min(W * 0.7 / wN, H * 0.25) : Math.min((W * 0.76 - gap) / (wN + wV), H * 0.5); // 使用者：小一點
-    var spanW = (wN + wV) * px + gap;
+    // 字看得到的範圍（從字身中線算）：上 0.5、下 0.73 個字級（含厚度與晃動）；兩行時第二行再往下 1.15 個字級
+    var UP = 0.5, DN = 0.73, L2 = 1.15, GAP = 0.06;
+    var pxLine = Math.min(W * (0.76 - GAP) / (wN + wV), H * 0.5, room / (UP + DN)), pxStack = Math.min(W * 0.7 / wN, H * 0.25, room / (UP + DN + L2));
+    var stack = narrow && pxStack > pxLine, px = Math.max(12, Math.round(stack ? pxStack : pxLine)), gap = stack ? 0 : W * GAP, spanW = (wN + wV) * px + gap;
+    var fontOk = !document.fonts || document.fonts.check(FONT), key = [px, Math.round(spanW), stack, dpr, fontOk].join();
+    if (!fontOk && performance.now() - T0 < FONT_WAIT) { dirty = true; return; } // 字型還在下載：等它到了再畫，不要先用替代字型畫一遍又重畫（最晚等 FONT_WAIT）
+    var redraw = key !== heroKey; heroKey = key;
+    var gc = Math.max(ceil + UP * px, Math.min(H * (stack ? 0.31 : 0.42), yc - hh / 2 - 8 - (DN + (stack ? L2 : 0)) * px)); // 字身中線：原本的位置，放不下就往上
     // 每個字母一張 canvas（被點到時才能各自彈開）；表面漸層照整串 NTUVM 的位置接起來
     hero.forEach(function (h) {
       var pre = m.measureText(h.word.slice(0, h.k)).width / 100 * px, gx = (h.wi ? wN * px + gap : 0) + pre;
-      var r = drawJelly(h.cv, h.t, px, gx, spanW), lift = r.cy / H;
-      if (narrow) { h.o.nx = (-wd[h.wi] * px / 2 + pre - r.bx + r.w / 2) / W; h.o.ny = -0.19 + lift + (h.wi ? px * 1.15 / H : 0); /* 字拉長了，兩行間距跟著拉開 */ }
-      else { h.o.fx = (-spanW / 2 + gx - r.bx + r.w / 2) / W; h.o.fy = -0.08 + lift; }
+      if (redraw) h.r = drawJelly(h.cv, h.t, px, gx, spanW);
+      var r = h.r, x = ((stack ? -wd[h.wi] * px / 2 + pre : -spanW / 2 + gx) - r.bx + r.w / 2) / W;
+      h.o.nx = h.o.fx = x; h.o.ny = h.o.fy = (gc - H / 2 + r.cy) / H + (stack && h.wi ? px * L2 / H : 0);
     });
     dirty = true;
   }
 
 
   function build() {
-    els.forEach(function (o) { o.el.remove(); }); els = []; layers = []; hero = [];
+    els.forEach(function (o) { o.el.remove(); }); els = []; layers = []; hero = []; heroKey = ''; // 字母的 canvas 是新的，要重畫
     var live = UNITS.filter(function (u) { return u.ready && !isLocked(u.id); }); // 首頁的快捷按鈕不能指向上鎖的單元
     var totalDue = live.reduce(function (s, u) { return s + u.sum.due; }, 0);
     var mostDue = live.slice().sort(function (a, b) { return b.sum.due - a.sum.due; })[0];
@@ -233,29 +246,27 @@
       live.slice().sort(function (a, b) { return b.sum.last - a.sum.last; })[0];
     var started = lastU && lastU.sum.last;
 
-    layers.push({ name: '首頁', tint: '#0a6a6a' });
-    hero = [];
+    layers.push({ name: '首頁', tint: 'var(--u-repro)' }); // 層的主色跟著深淺色主題走（深色用亮的那組，焦點框才夠清楚，b17 F8）
     ['NTU', 'VM'].forEach(function (w, wi) {
       w.split('').forEach(function (t, k) {
         var n = hero.length; // 每個字母自己的晃動節奏，看起來比較軟Q
-        var o = add(0, '<div class="wob" style="animation-delay:-' + (n * 1.13).toFixed(2) + 's;animation-duration:' + (5.2 + (n % 3) * 0.7).toFixed(1) + 's"><canvas' + (n ? ' aria-hidden="true"' : ' role="img" aria-label="NTU VM"') + '></canvas></div>', 'jwrap', 0, 0, 0, 0, 0, { far: true });
+        var o = add(0, '<div class="wob" style="animation-delay:-' + (n * 1.13).toFixed(2) + 's;animation-duration:' + (5.2 + (n % 3) * 0.7).toFixed(1) + 's"><canvas' + (n ? ' aria-hidden="true"' : ' role="img" aria-label="NTU VM"') + '></canvas></div>', 'jwrap', 0, 0, 0, 0, 0, true);
         o.jelly = true; o.noRef = true; o.hx = o.hy = o.hr = o.hs = o.vx = o.vy = o.vr = o.vs = 0;
         hero.push({ o: o, cv: o.el.querySelector('canvas'), t: t, word: w, wi: wi, k: k });
       });
     });
-    layoutHero();
     var chips = '';
     if (lastU) chips += '<button type="button" class="chip pri" data-go="' + lastU.id + '" data-open="home" style="--c:' + col(lastU.id) + '"><i></i>' + (started ? '繼續上次：' : '從這裡開始：') + esc(lastU.name) + '</button>';
-    if (mostDue && totalDue) chips += '<button type="button" class="chip" data-go="' + mostDue.id + '" data-open="review" style="--c:' + col(mostDue.id) + '"><i></i>今天到期 <b>' + totalDue + '</b> 張，從' + esc(mostDue.name) + '開始</button>';
+    if (mostDue && totalDue) chips += '<button type="button" class="chip" data-go="' + mostDue.id + '" data-open="review" style="--c:' + col(mostDue.id) + '"><i></i>今天到期 <b>' + totalDue + '</b> 個，從' + esc(mostDue.name) + '開始</button>';
     if (live[0]) chips += '<button type="button" class="chip" data-go="' + live[0].id + '" data-focus="1"><i></i>幫某個單元設定考試日期</button>';
     if (foreign && user) chips += '<button type="button" class="chip" data-wipe="1"><i style="background:var(--bad)"></i>這台裝置上是別人的紀錄：清除並改用 ' + esc(user.displayName || '我的帳號') + '</button>';
-    add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">點一下畫面，走進森林找單元</div>',
+    hello = add(0, '<h1>想做什麼？點一下就開始</h1><div class="chips">' + chips + '</div><div class="down">點一下畫面，走進森林找單元</div>',
       'hello', -40, 0, 0.36, 0, 0.345);
 
-    layers.push({ name: '森林', tint: '#4d6b1f' }); // 單元藏在森林裡（shared/forest.js），這一層只有森林本身
+    layers.push({ name: '森林', tint: 'var(--u-avian)' }); // 單元藏在森林裡（shared/forest.js），這一層只有森林本身
     // 最後一層：各單元進度與選填的考試日期（填了就算出到 100% 的每日計畫）
     var LS = 2;
-    layers.push({ name: '考試排程', tint: '#0a6a6a' });
+    layers.push({ name: '考試排程', tint: 'var(--u-repro)' });
     add(LS, '<h2>進度與考試日期</h2><p class="sub">考試日期選填；填了就照「考前全部掌握」幫你算每天的量，單元裡的複習會照這個排。</p>' +
       UNITS.map(function (u) {
         var s = u.sum, c = col(u.id);
@@ -269,14 +280,19 @@
       'sched', 0, 0, 0, 0, 0);
     $('snaps').innerHTML = layers.map(function () { return '<div class="snap"></div>'; }).join('');
     $('depth').innerHTML = layers.map(function (l, i) { return '<button type="button" data-l="' + i + '" aria-label="' + esc(l.name) + '" title="' + esc(l.name) + '"><span>' + esc(l.name) + '</span><i></i></button>'; }).join('');
-    active = -1; dirty = true;
+    active = -1; layoutHero();
   }
 
   // ---------- 鏡頭：只沿 z；只動 transform／opacity，沒動就整格跳過 ----------
-  var camZ = 0, override = null, active = -1, lastZ = NaN, dirty = true;
+  // goal＝現在該停在哪一層；navTo＝導覽正在前往的層（到了就執行 navThen）。視窗大小變了照 goal 把捲動位置對回去（b17 F6）
+  var camZ = 0, override = null, active = -1, lastZ = NaN, dirty = true, goal = 0, navTo = null, navThen = null;
+  // 視窗大小與捲動位置：事件來時記下，frame() 不每格去讀。森林的動畫每格都讓樣式變髒，這時讀 scrollY／innerWidth 會逼瀏覽器先算一次樣式，
+  // 之後森林跟著游標寫樣式又要再算一次（b17 F16：每格兩次）。scroll／resize 事件在同一格的 requestAnimationFrame 之前送到，不會晚一格
+  var vw = innerWidth, vh = innerHeight, sy = scrollY;
+  addEventListener('scroll', function () { sy = scrollY; }, { passive: true });
   function frame() {
-    var narrow = innerWidth < 900;
-    var tgt = override != null ? override : scrollY / Math.max(1, innerHeight) * SP;
+    var narrow = vw < 900;
+    var tgt = override != null ? override : sy / Math.max(1, vh) * SP;
     camZ += (tgt - camZ) * (RM ? 1 : 0.14);
     if (Math.abs(tgt - camZ) < 0.5) camZ = tgt;
     if (springing) springStep();
@@ -285,20 +301,21 @@
     // 滑過 NTUVM 一半後森林慢慢清楚；到了最後一層（進度與考試日期）森林退到後面變淡
     if (window.HubForest) HubForest.view(Math.max(0, Math.min(1, (camZ - SP * 0.45) / (SP * 0.5))) * (1 - 0.7 * Math.max(0, Math.min(1, (camZ - SP * 1.25) / (SP * 0.5)))));
     // 直向平板／手機不縮小，保證按鈕與輸入框在作答距離時仍 ≥ 44px
-    var W = innerWidth, H = innerHeight, ref = narrow ? 1 : Math.min(1, W / 1280, H / 820);
+    var W = vw, H = vh, ref = narrow ? 1 : Math.min(1, W / 1280, H / 820);
     for (var i = 0; i < els.length; i++) {
-      var o = els[i], d = o.z - camZ, show = d > -P * 0.85 && d < SP * 2.2;
-      if (o.shown !== show) { o.el.hidden = !show; o.shown = show; }
-      if (!show) continue;
-      var s = P / (P + d), fx = narrow ? o.nx : o.fx, rot = o.rot;
+      var o = els[i], d = o.z - camZ;
       var op = d < 0 ? Math.max(0, 1 + d / (P * (o.jelly ? 0.75 : 0.45)))
         : Math.max(0, Math.min(1, o.far ? 1 - (d - SP * 0.6) / (SP * 1.1) : 1 - (d - SP * 0.2) / (SP * 0.5)));
+      var show = op > 0 && d > -P * 0.85 && d < SP * 2.2; // 完全透明的也拿掉（display:none）：看不到的東西不能被 Tab 到（b17 F7）
+      if (o.shown !== show) { o.el.hidden = !show; o.shown = show; }
+      if (!show) continue;
+      var s = P / (P + d), fx = narrow ? o.nx : o.fx;
       var x = fx * W * s, y = (narrow ? o.ny : o.fy) * H * s;
-      o.el.style.transform = 'translate3d(-50%,-50%,0) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s * (o.noRef ? 1 : ref)).toFixed(4) + ') rotate(' + rot.toFixed(2) + 'deg)' +
+      o.el.style.transform = 'translate3d(-50%,-50%,0) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s * (o.noRef ? 1 : ref)).toFixed(4) + ')' +
         (o.jelly && (o.hx || o.hy || o.hr || o.hs) ? ' translate(' + o.hx.toFixed(1) + 'px,' + o.hy.toFixed(1) + 'px) rotate(' + o.hr.toFixed(1) + 'deg) scale(' + (1 + o.hs).toFixed(3) + ',' + (1 - o.hs).toFixed(3) + ')' : '');
       o.el.style.opacity = op.toFixed(3);
       var pe = Math.abs(d) < SP * 0.45 && op > 0.5 ? 'auto' : 'none';
-      if (o.pe !== pe) { o.el.style.pointerEvents = pe; o.pe = pe; }
+      if (o.pe !== pe) { o.el.style.pointerEvents = pe; o.el.inert = pe === 'none'; o.pe = pe; } // 還在淡入淡出、不是目前這一層的內容：不能點，也不能用鍵盤聚焦
     }
     var a = Math.max(0, Math.min(layers.length - 1, Math.round(camZ / SP)));
     if (a !== active) {
@@ -307,17 +324,12 @@
     }
     $('brand').style.opacity = camZ < SP * 0.4 ? 0 : 1; // 頁面導覽一直看得到：現在只能靠它（或點第一頁）換層
     $('splash').style.opacity = Math.max(0, 1 - camZ / (SP * 0.55)).toFixed(3); // 潑漆只屬於第一頁，往森林走就淡掉
-    
+    if (override == null && camZ === tgt) { // 鏡頭停好了（放在最後：這一層的內容這時已經可以操作）
+      if (navTo == null) goal = Math.round(camZ / SP); // 不是導覽造成的（重新整理、上一頁回來時瀏覽器還原捲動位置）：照實際位置認定
+      else if (Math.abs(camZ - navTo * SP) < SP * 0.02) { navTo = null; var then = navThen; navThen = null; if (then) then(); }
+    }
     requestAnimationFrame(frame);
   }
-  // 分頁式：滾輪或鍵盤一次只跳一頁（NTUVM → 森林 → 進度），不讓視角自由滑動
-  // 觸控板的慣性會在一次滑動後連續送很多個 wheel：鎖到跳頁動畫結束、而且 wheel 停了 200ms 才再收下一次
-  var pageLock = 0, panelLock = 0, lastT = -1e9, lastD = 0;
-  function page(dir) {
-    var cur = Math.round(scrollY / innerHeight), to = Math.max(0, Math.min(layers.length - 1, cur + dir));
-    if (to !== cur) jump(to);
-  }
-  // 用事件自己的時間戳：主執行緒卡住時（森林第一次繪製）Date.now() 照走，會誤以為 wheel 已經停了
   // 12-08 使用者：拿掉滾輪／滑動換層。滾輪只留給考試排程面板自己捲，其他一律不動頁面
   addEventListener('wheel', function (e) {
     if (e.ctrlKey) return; // 觸控板縮放不攔
@@ -326,13 +338,9 @@
     e.preventDefault();
   }, { passive: false });
   addEventListener('touchmove', function (e) { if (!(e.target.closest && e.target.closest('.sched,.f-menu'))) e.preventDefault(); }, { passive: false }); // iOS 不一定理 overflow:hidden，觸控滑動也擋掉（森林自己的縮放拖曳照常）
-  addEventListener('keydown', function (e) {
-    if (autoNav) return;
-    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest && e.target.closest('input,textarea,select,[contenteditable],.sched,.f-menu')) return; // 進度面板裡的方向鍵留給面板自己捲
-    // 12-08：方向鍵、PageUp/Down、Home/End 不再換層
-  });
+  // 方向鍵、PageUp/Down、Home/End 不換層：html 設了 overflow:hidden，瀏覽器本來就不會用鍵盤捲動，不需要另外攔
   // ---------- 第一頁點一下：點擊處水面漣漪 → 字母像被打到的果凍彈開 → 視角慢慢滑到森林 ----------
-  var springing = false, springT = 0, autoNav = false;
+  var springing = false, springT = 0, autoNav = false, glideId = 0;
   function springStep() { // 彈簧：位移往回拉、速度阻尼；壓扁用比較硬的彈簧，抖得快一點
     var now = performance.now(), dt = Math.min(0.033, (now - springT) / 1000), live = false; springT = now;
     hero.forEach(function (h) {
@@ -356,12 +364,13 @@
     document.body.appendChild(r); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 1800);
   }
   function glide(to) { // 約 1.7 秒慢慢滑過去，結束時把捲動位置對上
-    var from = camZ, t0 = performance.now(), D = 1700;
-    autoNav = true;
+    var from = camZ, t0 = performance.now(), D = 1700, id = ++glideId;
+    autoNav = true; goal = to;
     (function step(t) {
+      if (id !== glideId) return; // 滑到一半按了頁面導覽：交給導覽
       var k = Math.min(1, (t - t0) / D), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       override = from + (to * SP - from) * e; dirty = true;
-      if (k < 1) requestAnimationFrame(step); else { scrollTo(0, to * innerHeight); override = null; autoNav = false; }
+      if (k < 1) requestAnimationFrame(step); else { scrollTo(0, to * vh); sy = scrollY; override = null; autoNav = false; } // sy 當場更新：這一格的 frame() 就要用
     })(t0);
   }
   document.addEventListener('click', function (e) {
@@ -369,11 +378,16 @@
     if (getSelection && !getSelection().isCollapsed) return; // 拖曳選字放開不算點擊
     if (e.target.closest && e.target.closest('button,a,input,select,label,.hud,#forest,dialog,.sched')) return; // 按鈕照常做自己的事
     if (RM) { jump(1); return; }
-    autoNav = true; // 連點、延遲期間的滾輪都擋掉
+    autoNav = true; // 連點擋掉
     ripple(e.clientX, e.clientY); hit(e.clientX, e.clientY);
-    setTimeout(function () { glide(1); }, 420);
+    var id = ++glideId; setTimeout(function () { if (id === glideId) glide(1); }, 420);
   });
-  function jump(i, then) { scrollTo({ top: i * innerHeight, behavior: RM ? 'auto' : 'smooth' }); if (then) setTimeout(then, RM ? 0 : 900); }
+  // 換層（頁面導覽、首頁的快捷鈕）。第一頁點擊的滑行或 #l<n> 的定格還在的話先取消，以這次為準（b17 F1、F5）；then 等鏡頭到了那一層才執行
+  function jump(i, then) {
+    glideId++; override = null; autoNav = false;
+    goal = navTo = i; navThen = then || null; dirty = true;
+    scrollTo({ top: i * vh, behavior: RM ? 'auto' : 'smooth' });
+  }
   var idx = function (id) { return UNITS.findIndex(function (u) { return u.id === id; }) + 1; };
 
   addEventListener('pointermove', function (e) {
@@ -382,8 +396,8 @@
     var rx = 6 - (e.clientY / innerHeight - 0.5) * 12, ry = (e.clientX / innerWidth - 0.5) * 16;
     document.querySelectorAll('.jwrap canvas').forEach(function (j) { j.style.setProperty('--rx', rx + 'deg'); j.style.setProperty('--ry', ry + 'deg'); });
   });
-  // 只有寬度變了、或高度差很多（不是 iPad／iPhone 網址列收合那一點）才重畫果凍字與潑漆
-  var rt, lastW = innerWidth, lastH = innerHeight; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140 || !heroDrawn) { lastW = innerWidth; lastH = innerHeight; layoutHero(); } dirty = true; }, 150); });
+  // 視窗大小變了（旋轉、拖視窗、縮放）：捲動位置馬上對回目前這一層，才不會停在兩層中間（b17 F6）；第一頁的排版等停手再重排
+  var rt; addEventListener('resize', function () { vw = innerWidth; vh = innerHeight; if (override == null) scrollTo(0, goal * vh); sy = scrollY; dirty = true; clearTimeout(rt); rt = setTimeout(layoutHero, 150); });
 
   // ---------- 進入單元：鏡頭推進標本片，單元色布幕蓋上後換頁 ----------
   function isLocked(id) { return !!(window.hubLocked && window.hubLocked(id)); }
@@ -417,9 +431,11 @@
   function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
 
   // ---------- 雲端（Google 登入、進度與考試日期同步） ----------
-  var cloud = null, user = null, foreign = false, confirmWipe = 0;
+  // cloudSt：wait＝SDK 還在載、on＝可用、off＝連不到（離線、被擋、載太久）。連不到要明講，網路恢復後可以重試（b17 F4）
+  var cloud = null, cloudSt = 'wait', cloudTry = 0, user = null, foreign = false, confirmWipe = 0;
+  var OFFLINE = '目前連不到雲端服務，進度只存在這台裝置；網路恢復後按右上角重試';
   function setExam(id, date) {
-    if (date) exams[id] = date; else delete exams[id];
+    if (validDate(date)) exams[id] = date; else { date = ''; delete exams[id]; }
     saveExams();
     // 只更新這張卡的計畫文字，不重建場景：鍵盤逐位輸入日期時焦點才不會消失
     var u = UNITS.filter(function (x) { return x.id === id; })[0], out = $('x-' + id), inp = $('d-' + id);
@@ -437,10 +453,11 @@
   function rebuildKeepScroll() { refreshSums(); build(); if (window.HubForest) HubForest.mount(UNITS, function (id) { enter(id, 'home'); }); }
   function loginUi() {
     $('loginDot').className = 'dot' + (user ? ' on' : '');
-    $('loginTxt').textContent = !user ? '以 Google 登入' : (user.displayName || '已登入') + '（登出）';
+    $('loginTxt').textContent = cloudSt === 'off' ? '連不到雲端・重試' : !user ? '以 Google 登入' : (user.displayName || '已登入') + '（登出）';
   }
   $('login').onclick = function () {
-    if (!cloud || !cloud.isReady()) { toast('雲端服務載入中，請一秒後再按一次'); return; }
+    if (cloudSt === 'off') { toast('重新連線雲端服務…'); connect(); return; }
+    if (cloudSt === 'wait') { toast('雲端服務載入中，請稍候再按一次'); return; }
     (user ? cloud.signOut() : cloud.signIn()).catch(function (e) { toast('登入沒有完成：' + (e && e.message ? e.message : '請再試一次')); });
   };
   async function pullAll() {
@@ -456,29 +473,44 @@
         if (!user || user.uid !== me) return; // 途中換帳號就停
         var r = await cloud.getProgress(u.id, me);
         if (!r) continue;
-        if (r.examDate === null) { if (exams[u.id]) cloud.putExamDate(u.id, exams[u.id]); } // 雲端沒有欄位：把本機的補上去
-        else if (r.examDate !== (exams[u.id] || '')) { if (r.examDate) exams[u.id] = r.examDate; else delete exams[u.id]; changed = true; }
+        var ed = r.examDate === '' || validDate(r.examDate) ? r.examDate : null; // 雲端的日期不是合法日期：當成沒有這個欄位
+        if (ed === null) { if (exams[u.id]) cloud.putExamDate(u.id, exams[u.id]); } // 雲端沒有欄位：把本機的補上去
+        else if (ed !== (exams[u.id] || '')) { if (ed) exams[u.id] = ed; else delete exams[u.id]; changed = true; }
         var merged = M.mergeState(lsGet(u.ls), r.state, Math.max(Date.now(), r.at || 0)); // 「現在」不早於雲端上次寫入的時間（shared/merge.js 規則 2）
         if (merged.changed) { merged.state.savedAt = Date.now(); lsSet(u.ls, merged.state); changed = true; }
       } catch (e) { toast('雲端讀取失敗（' + (e.code || e.message) + '），先用本機紀錄'); break; }
     }
     if (changed) { saveExams(); rebuildKeepScroll(); toast('已同步雲端的學習紀錄'); }
   }
-  import('./cloud.js?v=9b16fc17').then(function (c) {
-    cloud = c;
-    c.onUser(function (u) {
-      user = u; loginUi();
-      var re = c.takeRedirectError(); if (re) toast('Google 登入沒有完成（' + (re.code || re.message) + '），請改用電腦或再試一次');
-      if (u) { c.touchUser(); pullAll(); }
-    });
-  }).catch(function () { $('loginTxt').textContent = '離線模式'; });
+  function cloudOff(n) { if (n !== cloudTry) return; cloudSt = 'off'; loginUi(); toast(OFFLINE); }
+  function connect() {
+    var n = ++cloudTry, late = setTimeout(function () { if (cloudSt === 'wait') cloudOff(n); }, 8000); // 載太久也算連不到；之後真的載到了照樣會接上
+    cloudSt = 'wait';
+    // 重試時網址多帶一個參數：瀏覽器把它當成新的模組重新執行一次（原本那份已經記住「SDK 載入失敗」，不會自己再試）
+    import('./cloud.js?v=9b16fc17' + (n > 1 ? '&retry=' + n : '')).then(function (c) {
+      c.onUser(function (u) {
+        if (n !== cloudTry) return; // 已經重試了，舊的那次不算
+        clearTimeout(late);
+        if (!c.isReady()) { cloudOff(n); return; }
+        if (cloudSt !== 'on' && n > 1) toast('已連上雲端服務');
+        cloud = c; cloudSt = 'on'; user = u; loginUi();
+        var re = c.takeRedirectError(); if (re) toast('Google 登入沒有完成（' + (re.code || re.message) + '），請改用電腦或再試一次');
+        if (u) { c.touchUser(); pullAll(); }
+      });
+    }).catch(function () { clearTimeout(late); cloudOff(n); });
+  }
+  connect();
+  addEventListener('online', function () { if (cloudSt === 'off') connect(); });
 
   build();
   if (window.HubForest) HubForest.mount(UNITS, function (id) { enter(id, 'home'); });
-  if (document.fonts) document.fonts.load('700 100px Fredoka').then(layoutHero, layoutHero);
+  if (document.fonts && !document.fonts.check(FONT)) { document.fonts.load(FONT).then(layoutHero, layoutHero); setTimeout(layoutHero, FONT_WAIT + 30); } // 字型還沒好：到了（或等不到）才畫果凍字，只畫一次
   var mh = /^#l(\d(?:\.\d+)?)$/.exec(location.hash), mu = /^#unit-(\w+)$/.exec(location.hash);
-  if (mh) { override = +mh[1] * SP; camZ = override; }
-  else if (mu && idx(mu[1]) > 0 && !isLocked(mu[1])) { camZ = SP; scrollTo(0, innerHeight); if (window.HubForest) HubForest.open(mu[1], true); history.replaceState(null, '', location.pathname); } // 從單元回來：停在森林，那個單元已經是打開的
+  if (mh) { // #l<n>：直接開在第 n 層。整數層照一般捲動位置處理；小數（停在兩層中間，截圖用）定格到按頁面導覽為止
+    var lz = Math.min(layers.length - 1, +mh[1]); camZ = lz * SP; goal = Math.round(lz);
+    if (lz % 1) override = camZ; else { scrollTo(0, lz * vh); sy = scrollY; }
+  }
+  else if (mu && idx(mu[1]) > 0 && !isLocked(mu[1])) { camZ = SP; goal = 1; scrollTo(0, vh); sy = scrollY; if (window.HubForest) HubForest.open(mu[1], true); history.replaceState(null, '', location.pathname); } // 從單元回來：停在森林，那個單元已經是打開的
   else if (!RM && !scrollY) camZ = -SP * 0.6;
   requestAnimationFrame(frame);
 })();

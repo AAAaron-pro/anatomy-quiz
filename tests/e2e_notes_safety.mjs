@@ -270,6 +270,54 @@ try {
   assert.deepEqual(jsErrors(m), []);
   await m.close();
   ok('手機：同步鈕有短字、刪除提示上的「復原」≥44px 且點得到');
+  // ---------- 單元頁的臨時筆記：上限提示（b10 #2、b15 QN-noTips／QN-noLimOnOpen）、附加到筆記卡也要講（b15 N15-01）、看得到筆記同步的問題（b10 #2 後半） ----------
+  const qp = await br.newPage(); await qp.setViewport(1366, 900);
+  await qp.goto(U + '/repro/#unit/testis', { timeoutMs: 60000 }); await qp.waitFor(`!!(window.VR && VR.Store && VR.Store.ready && document.querySelector('.notes-link'))`, 30000); await sleep(800);
+  await qp.evalJs(`(() => { window.__t = []; const t0 = VR.toast; VR.toast = (m, ms) => { window.__t.push(m); return t0(m, ms); }; })()`);
+  const qToasts = () => qp.evalJs(`window.__t.splice(0)`), qSaved = () => qp.evalJs(`document.querySelector('.qn-saved').textContent`);
+  const setText = (v) => qp.evalFn((v) => { const t = document.querySelector('.qn-text'); t.value = v; t.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+  await qp.evalJs(`document.querySelector('.notes-link').click()`); await qp.waitFor(`document.querySelector('.qn-cur b') && /Testis/.test(document.querySelector('.qn-cur b').textContent) && !document.querySelector('.qn-text').readOnly`, 8000); await sleep(600);
+  await setText('字'.repeat(85000)); await qp.waitFor(`/已用雲端上限的 85%/.test(document.querySelector('.qn-saved').textContent)`, 8000);
+  let tt = await qToasts(); assert.equal(tt.filter((x) => /已用雲端上限的 85%/.test(x)).length, 1, '快到上限提醒一次：' + JSON.stringify(tt).slice(0, 200));
+  await setText('字'.repeat(100500)); await qp.waitFor(`/不會同步到雲端/.test(document.querySelector('.qn-saved').textContent)`, 8000);
+  tt = await qToasts(); assert.equal(tt.filter((x) => /打字超過 10 萬字，這張卡不會同步到雲端/.test(x)).length, 1, '超過上限要跳提示：' + JSON.stringify(tt).slice(0, 200));
+  await setText('字'.repeat(100501)); await sleep(1500);
+  assert.equal((await qToasts()).filter((x) => /不會同步到雲端/.test(x)).length, 0, '同一級只提醒一次');
+  await qp.evalJs(`document.querySelector('.qn-x').click()`); await qp.waitFor(`document.querySelector('.qn').hidden`, 8000);
+  await qp.evalJs(`document.querySelector('.notes-link').click()`); await qp.waitFor(`/不會同步到雲端/.test(document.querySelector('.qn-saved').textContent)`, 8000);
+  ok('b10 #2 臨時筆記：快到／超過雲端上限各提醒一次，重新打開這張卡狀態列就講');
+  // 刷題草稿「加到筆記卡」：加完之後超過上限 → 提示要講是哪張、為什麼；換題自動收進隨手記也一樣
+  await qp.evalJs(`(async () => { const N = HubNotes, m = N.get('${T}'); await N.putBody('${T}', { text: 'y'.repeat(99950), ink: null }, { base: m.bv });
+    const sid = N.add({ id: 'c~quick-repro', mod: 'repro', en: 'Quick notes', zh: '隨手記', tags: ['臨時'] }); await N.putBody('c~quick-repro', { text: 'z'.repeat(99990), ink: null }, { base: N.get('c~quick-repro').bv });
+    window.__qq = { id: 'qA', stem: 'Which structure?', units: ['testis'], mentions: [], answered: true }; VR.quizQ = () => window.__qq; dispatchEvent(new CustomEvent('vr-quizq', { detail: { id: 'qA' } })); })()`);
+  await qp.waitFor(`!document.querySelector('.qn-to').hidden && /加到 1 張筆記卡/.test(document.querySelector('.qn-send').textContent)`, 8000); await sleep(300); await qToasts();
+  await setText('my long note '.repeat(10)); await sleep(1100);
+  await qp.evalJs(`document.querySelector('.qn-send').click()`); await qp.waitFor(`window.__t.some((x) => /已加到 1 張筆記卡/.test(x))`, 8000);
+  tt = await qToasts();
+  assert.ok(tt.some((x) => /已加到 1 張筆記卡；Testis：打字超過 10 萬字，這張卡不會同步到雲端/.test(x)), '附加後超過上限要講：' + JSON.stringify(tt));
+  assert.match(await qp.evalJs(`document.querySelector('.qn-done').textContent`), /Testis：打字超過 10 萬字/, '面板上也留著');
+  assert.ok((await body(qp, T)).text.length > 100000, '內容有加進去（本機照存）');
+  await setText('second question note'); await sleep(1100);
+  await qp.evalJs(`(() => { window.__qq = { id: 'qB', stem: 'Next?', units: [], mentions: [], answered: false }; dispatchEvent(new CustomEvent('vr-quizq', { detail: { id: 'qB' } })); })()`);
+  await qp.waitFor(`window.__t.some((x) => /已收進「隨手記」/.test(x))`, 8000);
+  tt = await qToasts();
+  assert.ok(tt.some((x) => /已收進「隨手記」；隨手記：打字超過 10 萬字，這張卡不會同步到雲端/.test(x)), '自動收進隨手記後超過上限也要講：' + JSON.stringify(tt));
+  ok('b15 N15-01 刷題草稿加到筆記卡／換題收進隨手記：加完超過雲端上限會講是哪張、為什麼');
+  // 筆記同步的問題在單元頁也看得到：有卡太大 → 面板上那一行＋提示；同步失敗 → 換成失敗的說法；恢復後那一行消失
+  const syncLine = () => qp.evalJs(`(() => { const e = document.querySelector('.qn-sync'); return e.hidden ? '' : e.textContent; })()`);
+  assert.equal(await syncLine(), '', '沒登入時不顯示');
+  await qp.evalJs(`__cloud.setUser({ uid: 'u1' })`);
+  await qp.waitFor(`!document.querySelector('.qn-sync').hidden && /有筆記卡太大/.test(document.querySelector('.qn-sync').textContent)`, 15000);
+  assert.match(await syncLine(), /有筆記卡太大，雲端存不下（.*「Testis」打字超過 10 萬字/);
+  assert.ok((await qToasts()).some((x) => /有筆記卡太大，雲端存不下/.test(x)), '面板開著時跳一次提示');
+  await qp.evalJs(`__cloud.failPut = true; HubNotes.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); HubNotes.putBody('repro~ovary', { text: '小卡', ink: null })`);
+  await qp.waitFor(`/筆記同步失敗，會自動重試/.test(document.querySelector('.qn-sync').textContent)`, 20000);
+  assert.ok((await qToasts()).some((x) => /筆記同步失敗/.test(x)), '同步失敗要提示');
+  await qp.evalJs(`(async () => { __cloud.failPut = false; const N = HubNotes; for (const id of ['${T}', 'c~quick-repro']) await N.putBody(id, { text: '改短了', ink: null }, { base: N.get(id).bv }); dispatchEvent(new Event('online')); })()`);
+  await qp.waitFor(`document.querySelector('.qn-sync').hidden && __cloud.remote['repro~ovary'] && __cloud.remote['${T}'].text === '改短了'`, 25000);
+  assert.deepEqual(jsErrors(qp), []);
+  ok('b10 #2 後半 單元頁的臨時筆記看得到筆記同步的問題：有卡太大、同步失敗各講一次，恢復後消失');
+  await qp.close();
   console.log(n + ' passed');
 } finally {
   await br.close(); await srv.close();

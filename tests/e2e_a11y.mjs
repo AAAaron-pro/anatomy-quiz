@@ -63,17 +63,19 @@ try {
   }
 
   const p = await br.newPage(); await p.setViewport(1280, 800);
-  await check('[repro] 「中文」遮罩：可 Tab、Enter／空白鍵切換、aria-pressed 同步、不觸發外層列（b13 D1）', async () => {
+  await check('[repro] 「中文」遮罩：目錄列裡的不佔 Tab 停點但可聚焦，Enter／空白鍵切換、遮住時 aria-hidden、不觸發外層列；主內容那一顆是可 Tab 的按鈕（b13 D1、b16 N5／N7）', async () => {
     await p.goto(srv.baseUrl + '/repro/#unit', { timeoutMs: 60000 }); await sleep(1800);
     const h0 = await ev(p, () => location.hash);
     const s0 = await ev(p, () => { const z = document.querySelector('#rail .row .zhv'); z.focus(); return { ti: z.tabIndex, role: z.getAttribute('role'), lang: z.lang, focused: document.activeElement === z, k: z.dataset.zk }; });
-    assert(s0.ti === 0 && s0.role === 'button' && s0.lang === 'zh-Hant-TW' && s0.focused, JSON.stringify(s0));
+    assert(s0.ti === -1 && s0.role === null && s0.lang === 'zh-Hant-TW' && s0.focused, JSON.stringify(s0));
+    const m0 = await ev(p, () => { const z = document.querySelector('.unit-head .zhv'); return { ti: z.tabIndex, role: z.getAttribute('role'), label: z.getAttribute('aria-label'), ap: z.getAttribute('aria-pressed') }; });
+    assert(m0.ti === 0 && m0.role === 'button' && m0.label === '顯示中文' && m0.ap === 'false', '主內容：' + JSON.stringify(m0));
     await p.pressKey('Enter'); await sleep(300);
-    const s1 = await ev(p, (k) => { const z = document.querySelector('#rail .row .zhv[data-zk="' + k + '"]'); return { on: z.classList.contains('on'), ap: z.getAttribute('aria-pressed'), hash: location.hash }; }, s0.k);
+    const s1 = await ev(p, (k) => { const z = document.querySelector('#rail .row .zhv[data-zk="' + k + '"]'); return { on: z.classList.contains('on'), ap: String(z.getAttribute('aria-hidden') !== 'true'), hash: location.hash }; }, s0.k);
     assert(s1.on && s1.ap === 'true' && s1.hash === h0, '按 Enter 後 ' + JSON.stringify(s1) + ' 原 hash ' + h0);
     await ev(p, (k) => document.querySelector('#rail .row .zhv[data-zk="' + k + '"]').focus(), s0.k);
     await p.pressKey(' '); await sleep(300);
-    const s2 = await ev(p, (k) => { const z = document.querySelector('#rail .row .zhv[data-zk="' + k + '"]'); return { on: z.classList.contains('on'), ap: z.getAttribute('aria-pressed'), hash: location.hash }; }, s0.k);
+    const s2 = await ev(p, (k) => { const z = document.querySelector('#rail .row .zhv[data-zk="' + k + '"]'); return { on: z.classList.contains('on'), ap: String(z.getAttribute('aria-hidden') !== 'true'), hash: location.hash }; }, s0.k);
     assert(!s2.on && s2.ap === 'false' && s2.hash === h0, '按空白鍵後 ' + JSON.stringify(s2));
   });
   await check('[repro] 目錄的標示等級不只靠顏色：醒目／重要單字／一般的色塊形狀不同（b13 D14）', async () => {
@@ -83,7 +85,9 @@ try {
   await check('[repro] 英文內容標 lang="en"：目錄英文名、題幹、選項、詳解（b13 D3）', async () => {
     const r = await ev(p, () => document.querySelectorAll('#rail .row .nm>[lang="en"]').length);
     assert(r > 10, '目錄英文名 lang=en 只有 ' + r);
-    await go(p, '#quiz', 1200); await click(p, '.opt'); await sleep(600);
+    await go(p, '#quiz', 1200);
+    for (let i = 0; i < 12 && !(await ev(p, () => !!document.querySelector('.opt'))); i++) { await click(p, '[data-qnav="1"]'); await sleep(500); } // 題目隨機：找一題選擇題（填空、問答沒有 .opt）
+    await click(p, '.opt'); await sleep(600);
     const q = await ev(p, () => ({ stem: document.querySelector('.qstem')?.lang, opts: [...document.querySelectorAll('.opt>span:not(.k)')].filter((s) => s.lang === 'en').length, ex: !!document.querySelector('.explain [lang="en"]') }));
     assert(q.stem === 'en' && q.opts >= 2 && q.ex, JSON.stringify(q));
   });

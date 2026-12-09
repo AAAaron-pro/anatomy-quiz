@@ -203,46 +203,71 @@
     return Math.pow(1 + t / (9 * f.stability), -1);
   }
 
-  // 首頁卡片用的摘要：已學、已掌握（回想率 ≥ 90%）、今天到期、上次練習時間
-  function summarize(state, total, now) {
+  function set(a) { var o = Object.create(null); (Array.isArray(a) ? a : []).forEach(function (k) { o[k] = 1; }); return o; }
+  // 首頁卡片與考試計畫用的摘要：已學、已掌握（回想率 ≥ 90%）、今天到期、上次練習時間。
+  // 已學、到期和分母都只算「排得進複習的構造」（可學而且圖上有框，runtime/app.js rvUnits）：測驗答對過但圖上沒有框的構造不算已學，
+  // 否則還有構造沒學就顯示「全部都學過了」（b15 N15-03）。scope 可以是：
+  //   { keys: [...] }＝單元頁，確切的清單（VR.rvUnits()）；{ total, skip: [...] }＝首頁，見下面的 scope()；數字＝只知道總數（已學數夾在總數以內）
+  function summarize(state, scope, now) {
     now = now || Date.now();
+    var sc = obj(scope) || { total: scope }, only = Array.isArray(sc.keys) ? set(sc.keys) : null, skip = set(sc.skip), total = only ? sc.keys.length : num(sc.total);
     var units = obj(state && state.units) || {}, learned = 0, mastered = 0, due = 0, last = 0;
     Object.keys(units).forEach(function (k) {
       var f = obj(units[k]) && obj(units[k].fsrs); if (!f) return;
+      last = Math.max(last, +f.lastReview || 0);
+      if (only ? !only[k] : skip[k]) return;
       learned++;
       if (recall(f, now) >= 0.9) mastered++;
       if (+f.due <= now) due++;
-      last = Math.max(last, +f.lastReview || 0);
     });
     learned = Math.min(learned, total || learned);
-    return { learned: learned, mastered: Math.min(mastered, learned), due: due, last: last, total: total || 0 };
+    return { learned: learned, mastered: Math.min(mastered, learned), due: due, last: last, total: total };
+  }
+  // 首頁的範圍（首頁沒有 data.js）：u＝shared/units.js 的一筆，total＝排得進複習的構造數、noFrame＝可學但圖上沒有框的構造，
+  // 都是組裝時用 scripts/unit_merge.py 同一套規則算的。fix＝這台快取的管理員校正（localStorage hub_fix_<id>：{ 圖: marks }）：
+  // 校正幫沒有框的構造補了框，單元頁就排得進複習，首頁也算回來（b15 N15-04）
+  // shortcut: 校正把某個構造唯一的框拿掉時首頁看不出來（要有 data.js 才知道原本的框），那時首頁的分母會比單元頁多
+  function scope(u, fix) {
+    var nf = (obj(u) && Array.isArray(u.noFrame) && u.noFrame) || [], f = obj(fix) || {}, has = set();
+    Object.keys(f).forEach(function (key) { if (Array.isArray(f[key])) f[key].forEach(function (m) { if (obj(m)) has[m.u] = 1; }); });
+    var skip = nf.filter(function (k) { return !has[k]; });
+    return { total: num(obj(u) && u.total) + nf.length - skip.length, skip: skip };
   }
 
   // 有考試日期時的複習計畫：未學的平均分到「考前最後一天」之前學完；考前最後一天只複習、不學新的。
   // 緩衝固定 1 天：緩衝天數若跟著剩下幾天變（例如剩 14 天以上留 3 天），每天重算時緩衝永遠排在明天之後，考前一天還在學新（b3 B3-08）。
   // 已經是考前最後一天（明天就考）卻還沒學完：今天就要把剩下的學完，不能叫人不學（b12 B12-04）；照計畫走的話這天本來就沒有剩下的。
   // 複習量用今天實際到期的數（summarize 的 due），不再用「已學×6%」估計：實際到期數是那個估計的 2–3 倍（B3-16）
+  // sum.learned＝今天開始前的已學數（算每天的配額 newPerDay，今天學了幾個配額不變）；sum.unlearned＝此刻還沒學的、sum.intro＝今天已經新學的（都可省略）。
+  // 回傳的 unlearned＝此刻還沒學的、todo＝今天還要新學幾個、minutes＝今天還剩的量（分鐘）；needDays＝每天照當天的配額學，幾天學完
+  // （還沒學的比可以學的天數少時每天 1 個、不用學到最後一天，b17 F17：145 個、200 天後考不可以說「前 199 天每天新學 1」）。
+  // 畫面上「還沒學的 N 個」「今天約幾分鐘」要用這幾個，不可以拿配額當成還沒學的（b15 N15-05、b16 N6）
   function plan(sum, examDate, today) {
-    if (!examDate) return null;
-    var days = Math.round((Date.parse(examDate + 'T00:00:00') - today) / DAY);
+    // 只認 YYYY-MM-DD 而且真的有這一天：2026-02-30 會被 Date.parse 當成 3 月 2 日、亂填的字串是 NaN，都當成沒填（不顯示「已經過了」）
+    var t = typeof examDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(examDate) ? new Date(examDate + 'T00:00:00') : null;
+    if (!t || isNaN(t) || t.getDate() !== +examDate.slice(8)) return null;
+    var days = Math.round((+t - today) / DAY);
     if (days === 0) return { today: true, days: 0 };
     if (!(days >= 1)) return { past: true, days: days };
     var buffer = days > 1 ? 1 : 0, learnDays = days - buffer;
     var newLeft = Math.max(0, sum.total - sum.learned), newPerDay = learnDays > 0 ? Math.ceil(newLeft / learnDays) : 0;
-    var due = Math.max(0, +sum.due || 0), minutes = Math.round((newPerDay * 45 + due * 12) / 60);
-    return { days: days, buffer: buffer, learnDays: learnDays, newPerDay: newPerDay, due: due, minutes: minutes, feasible: minutes <= 180 };
+    var unlearned = sum.unlearned == null ? newLeft : Math.max(0, +sum.unlearned || 0), todo = Math.min(unlearned, Math.max(0, newPerDay - num(sum.intro)));
+    var due = Math.max(0, +sum.due || 0), minutes = Math.round((todo * 45 + due * 12) / 60);
+    return { days: days, buffer: buffer, learnDays: learnDays, newPerDay: newPerDay, needDays: Math.min(newLeft, learnDays), unlearned: unlearned, todo: todo, due: due, minutes: minutes, feasible: minutes <= 180 };
   }
   // 與 runtime today()、prefs.introduced 的鍵同格式（月日不補零）
   function dayKey(t) { var d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   // 首頁（shared/hub.js）與單元頁（shared/plan.js）共用的「今天的考試計畫」（B3-09：兩邊同一天要算出同一個每日新學量）。
-  // 已學數用今天開始前的：今天學了幾個，今天的配額不會跟著變少
-  function planToday(state, total, examDate, now) {
-    var sum = summarize(state, total, now), p = obj(state) && obj(state.prefs), intro = p && obj(p.introduced);
+  // 配額用今天開始前的已學數算：今天學了幾個，今天的配額不會跟著變少。scope 見 summarize
+  function planToday(state, scope, examDate, now) {
+    var sum = summarize(state, scope, now), p = obj(state) && obj(state.prefs), intro = p && obj(p.introduced);
     var today = new Date(now); today.setHours(0, 0, 0, 0);
-    sum.learned = Math.max(0, sum.learned - (intro ? num(intro[dayKey(now)]) : 0));
+    sum.unlearned = sum.total - sum.learned;
+    sum.intro = Math.min(sum.learned, intro ? num(intro[dayKey(now)]) : 0);
+    sum.learned -= sum.intro;
     return plan(sum, examDate, +today);
   }
 
-  var api = { SESS_MAX: SESS_MAX, TOL: TOL, mergeUnit: mergeUnit, mergeState: mergeState, clearQuiz: clearQuiz, clearNow: clearNow, recall: recall, summarize: summarize, plan: plan, planToday: planToday };
+  var api = { SESS_MAX: SESS_MAX, TOL: TOL, mergeUnit: mergeUnit, mergeState: mergeState, clearQuiz: clearQuiz, clearNow: clearNow, recall: recall, summarize: summarize, scope: scope, plan: plan, planToday: planToday };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else g.HubMerge = api;
 })(this);

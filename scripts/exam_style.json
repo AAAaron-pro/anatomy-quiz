@@ -10679,6 +10679,14 @@
    "av_2021_q15": {
     "explain": "The usual blood collection sites in birds are the brachial (wing) vein under the wing, the external jugular vein (small birds; the handout says left, textbooks usually the right) and the medial metatarsal vein (medium-sized and large birds); the cranial vena cava (the \"Superior vena cava\" of option B) lies inside the thoracic cavity and is not used as a blood collection site.",
     "explainZh": "禽類常用採血部位是翼下的臂靜脈（brachial／wing vein）、頸外靜脈（external jugular vein，小型鳥；講義寫左側，教科書多用右側）與內側蹠靜脈（medial metatarsal vein，中大型鳥）；前腔靜脈位於胸腔內，不作為採血部位。"
+   },
+   "av_2021_q25": {
+    "explain": "Handout p.71: the upper eyelid closes only during sleep; the lower eyelid is thinner and more mobile; blinking is performed by the third eyelid (nictitating membrane) sweeping across the eyeball. C is the handout's key point. D is debatable: the handout does show small feathers at the lid margins, but true bristle feathers (eyelashes) are described mainly in species such as ostriches and hornbills.",
+    "explainZh": "講義 p.71：上眼瞼只在睡眠時閉合；下眼瞼較薄、較靈活；眨眼是靠第三眼瞼（瞬膜）掃過眼球。C 是講義的重點。D 有爭議：講義圖確實標出眼瞼緣有小羽毛，但真正的剛毛羽（睫毛）主要記載於鴕鳥、犀鳥等鳥種。"
+   },
+   "av_fn_lower-eyelid": {
+    "explain": "Lower eyelid: thinner and more mobile; moves upward to close the eye during sleep (blinking itself is the sweep of the nictitating membrane).  Exam point: Handout p.71: lower eyelid thinner, more mobile; blinking by the nictitating membrane; upper eyelid closes only during sleep (2021 Q25)",
+    "explainZh": "下眼瞼：較薄、較靈活，睡眠閉眼時向上運動覆蓋角膜（眨眼主要靠瞬膜）。　考點：講義 p.71：下眼瞼較薄、較靈活；眨眼靠瞬膜，上眼瞼只在睡眠時閉合（2021 Q25）"
    }
   },
   "fnfix": {
@@ -15594,6 +15602,12 @@
      "Spiral organ"
     ]
    }
+  },
+  "explainFix": {
+   "q_ne_s12f": {
+    "explain": "Together they form the vestibular complex (vestibular apparatus), the organ of equilibrium.",
+    "explainZh": "橢圓囊、球囊與半規管合稱前庭器（vestibular apparatus），是平衡的器官。"
+   }
   }
  },
  "muscle": {
@@ -15722,12 +15736,15 @@
    },
    "q_mu_h17c": {
     "from": "f3eae51e6c60",
-    "q": "Which parts of the facial nerve cross the masseter to the lips?",
+    "q": "Which facial nerve branches cross the masseter to the lips?",
     "opts": [
-     "Cervical branch",
-     "Auriculopalpebral nerve",
-     "Caudal auricular nerve",
+     "Cervical and caudal auricular branches",
+     "Auriculopalpebral and zygomatic branches",
+     "Internal and caudal auricular branches",
      "Dorsal and ventral buccal branches"
+    ],
+    "also": [
+     "0f0ca59bda0c"
     ]
    },
    "q_mu_h19b": {

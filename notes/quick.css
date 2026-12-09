@@ -5,6 +5,8 @@
 .qn-head{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--teal) 0 4px,transparent 4px)}
 .qn-head strong{font:700 15px var(--f-display)}
 .qn-saved{font-size:12px;color:var(--muted);margin-right:auto}
+.qn-sync{margin:0;padding:8px 16px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--carmine)}
+.qn-sync[hidden]{display:none}
 .qn-full{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--teal);text-decoration:none;font-size:13.5px;white-space:nowrap}
 .qn-full:hover{background:var(--soft)}
 .qn-x{min-width:44px;min-height:44px;border:0;border-radius:8px;background:none;color:inherit}

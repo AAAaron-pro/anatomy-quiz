@@ -34,6 +34,7 @@ whenReady().then(VR => {
   panel.innerHTML =
     '<div class="qn-head"><strong>臨時筆記</strong><span class="qn-saved" aria-live="polite"></span>' +
       '<a class="qn-full" href="../notes/">完整筆記區 ↗</a><button type="button" class="qn-x" aria-label="關閉臨時筆記">✕</button></div>' +
+    '<p class="qn-sync" role="status" hidden data-testid="quick-notes-sync"></p>' +
     '<div class="qn-scroll">' +
       '<div class="qn-cur"></div>' +
       '<div class="qn-to" hidden data-testid="quiz-note-to"><div class="qn-lh">加到這些單元的筆記卡</div><div class="qn-chips"></div><p class="qn-hint"></p>' +
@@ -75,14 +76,15 @@ whenReady().then(VR => {
     if (off + hb > 5950) return { ink: a, over: true }; // 手寫板最長 6000
     return { ink: { w: a.w || 1000, h: Math.min(6000, Math.max(+a.h || 700, off + hb + 120)), s: a.s.concat(b.s.map(x => Object.assign({}, x, { p: x.p.map((v, i) => i % 3 === 1 ? v + off : v) }))) } };
   }
-  // 附加到一張卡：題目當標頭，接在原本內容後面。回傳 { ok, over }；原本的內容讀不到或寫不進去就是 ok:false（不可以拿讀不到的空白去蓋）
+  // 附加到一張卡：題目當標頭，接在原本內容後面。回傳 { ok, over, tips }；原本的內容讀不到或寫不進去就是 ok:false（不可以拿讀不到的空白去蓋）。
+  // 和編輯器一樣走 N.save：加完之後這張卡快到／超過雲端上限也要講（tips），不可以只說「已加到」（b15 N15-01）
   async function appendTo(id, meta, d) {
     if (!N.get(id)) N.add(meta);
     const m0 = N.get(id); if (!m0) return { ok: false };
     const b = await N.getBody(id); if (b.failed) return { ok: false };
     const add = '▸ ' + d.stem + (String(d.text || '').trim() ? '\n' + String(d.text).trim() : ''), m = mergeInk(b.ink, d.ink);
-    const r = await N.putBody(id, { text: b.text.trim() ? b.text.replace(/\s+$/, '') + '\n\n' + add : add, ink: m.ink }, { base: m0.bv });
-    return { ok: r.code === 'ok' || r.code === 'stashed', over: !!m.over };
+    const r = await N.save(id, { text: b.text.trim() ? b.text.replace(/\s+$/, '') + '\n\n' + add : add, ink: m.ink }, false, { base: m0.bv, warned: 0 });
+    return { ok: r.ok, over: !!m.over, tips: r.ok ? r.tips : [] }; // 沒存成的說法由呼叫端講（草稿留著）
   }
   // 這題的單元（常是正解）作答後才帶入；作答後留下的選取，之後又遇到同一題還沒作答時不可以先露出來（舊草稿沒有 ans 欄位，一律當成作答後留下的）
   function syncSel(qq) {
@@ -95,7 +97,8 @@ whenReady().then(VR => {
     D = { mod: MOD, qid: qq.id, stem: qq.stem, text: '', ink: null, sel: qq.units.slice(), touched: false, ans: !!qq.answered }; doneHtml = '';
     saveDraft(); // 先換掉再收舊的，兩個事件同時進來也不會收兩次
     if (!filled(old) || old.mod !== MOD) return;
-    if ((await appendTo(SCRATCH, scratch().meta, old)).ok) VR.toast('上一題沒加到單元的筆記，已收進「隨手記」');
+    const r = await appendTo(SCRATCH, scratch().meta, old);
+    if (r.ok) VR.toast(['上一題沒加到單元的筆記，已收進「隨手記」'].concat(r.tips.map(x => '隨手記：' + x)).join('；'), r.tips.length ? 5000 : 0);
     else { D.text = '▸ ' + old.stem + '\n' + String(old.text || '').trim(); D.ink = old.ink; saveDraft(); VR.toast('上一題的筆記存不進「隨手記」，先留在這一題的草稿裡'); } // 存不進去就不可以丟掉
   }
   function paintTo() {
@@ -119,25 +122,26 @@ whenReady().then(VR => {
     D.text = T.value; D.ink = ink ? ink.get() : null;
     if (!D.sel.length) { VR.toast('先選要加到哪個單元'); return; }
     if (!filled(D)) { VR.toast('還沒寫內容'); T.focus(); return; }
-    const done = [], over = [], bad = [];
+    const done = [], over = [], bad = [], tips = [];
     for (const k of D.sel.slice()) {
       const m = unitMeta(k); if (!m) continue;
       const id = N.idFor(MOD, k), r = await appendTo(id, m, D);
       if (!r.ok) { bad.push(k); continue; }
       if (r.over) over.push(m.en);
+      r.tips.forEach(x => tips.push(m.en + '：' + x));
       done.push([id, m.en]);
     }
-    doneHtml = done.length ? '已加到：' + done.map(x => '<button type="button" class="qn-link" data-qn="' + esc(x[0]) + '">' + esc(x[1]) + '</button>').join('、') + (over.length ? '（' + esc(over.join('、')) + ' 的手寫板滿了，只加了文字）' : '') : '';
+    doneHtml = done.length ? '已加到：' + done.map(x => '<button type="button" class="qn-link" data-qn="' + esc(x[0]) + '">' + esc(x[1]) + '</button>').join('、') + (over.length ? '（' + esc(over.join('、')) + ' 的手寫板滿了，只加了文字）' : '') + tips.map(x => '<br>' + esc(x)).join('') : '';
     if (bad.length) { // 有卡片存不進去：草稿留著、只剩沒加成的單元，再按一次不會重複加到已經加好的
       D.sel = bad; D.touched = true; saveDraft();
       setSaved('有 ' + bad.length + ' 張沒加成，草稿還在');
-      VR.toast('有 ' + bad.length + ' 張筆記卡存不進這台裝置（儲存空間滿了？），草稿還留著');
+      VR.toast(['有 ' + bad.length + ' 張筆記卡存不進這台裝置（儲存空間滿了？），草稿還留著'].concat(tips).join('；'), tips.length ? 5000 : 0);
       paintMeta(); return;
     }
     D.text = ''; D.ink = null; delete D.bak; saveDraft();
     loading = true; T.value = ''; if (ink) ink.load(null); loading = false; savedGen = gen;
     setSaved('已加到筆記卡');
-    VR.toast('已加到 ' + done.length + ' 張筆記卡');
+    VR.toast(['已加到 ' + done.length + ' 張筆記卡'].concat(tips).join('；'), tips.length ? 5000 : 0);
     paintMeta();
   }
 
@@ -271,6 +275,18 @@ whenReady().then(VR => {
     if (d.remote && !cur.draft && (d.ids || []).indexOf(cur.id) >= 0 && !unsaved() && !loading && (N.get(cur.id) || {}).bv !== ES.base) load(cur);
   });
   addEventListener('hubnotes-conflict', e => VR.toast(e.detail.text));
+  // 筆記同步出問題（shared/notes-sync.js 的 hubnotes-sync）：單元頁沒有筆記區那顆同步鈕，在這裡的面板上講；面板開著時再跳一次提示（b10 #2 後半）
+  const SYNC = { err: '筆記同步失敗，會自動重試；內容仍存在這台裝置', rules: '雲端還沒開放筆記同步，筆記先存在這台裝置', other: '這台裝置的筆記屬於另一個帳號，沒有同步；到完整筆記區看怎麼處理', big: '有筆記卡太大，雲端存不下' };
+  let syncSaid = '';
+  function showSync(d) {
+    if (d.state === 'busy') return; // 重試中：原本那一行先留著，等結果出來
+    const el = $('.qn-sync', panel), t = SYNC[d.state] ? SYNC[d.state] + ((d.state === 'err' || d.state === 'big') && d.error ? '（' + d.error + '）' : '') : '';
+    el.textContent = t; el.hidden = !t;
+    if (t && t !== syncSaid && !panel.hidden) VR.toast(t, 5000);
+    syncSaid = panel.hidden ? '' : t; // 面板關著時先不算講過：打開面板看得到那一行
+  }
+  addEventListener('hubnotes-sync', e => showSync(e.detail));
+  import('./notes-sync.js?v=32d6f1a8').then(m => showSync(m.syncState())).catch(() => {}); // 這支晚載入時補上目前的狀態（和 sync.js 載的是同一份模組）
   addEventListener('hubnotes-store', e => { if (!e.detail.ok) { if (!panel.hidden) setSaved(FULL); VR.toast(e.detail.why === 'corrupt' ? '這台裝置的卡片清單讀不出來，現在寫的不會存；請到筆記區看說明' : FULL + '，卡片清單寫不進去'); } });
   // 離開頁面或分頁被切走：還沒存的立刻落地
   const leave = () => { if (unsaved()) flush(true); };

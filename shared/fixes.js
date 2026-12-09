@@ -8,7 +8,8 @@
 
   function read() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
   function write(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
-  // 還沒成功寫到雲端的校正：{ 圖: 存的時間 }。雲端版本不會蓋掉它們，下次以管理員登入時重傳（雲端那份比這個時間新就不傳，見 sync.js）
+  // 還沒成功寫到雲端的校正：{ 圖: { base: 我改之前這台看到的雲端版本（marks 或 null） } }。雲端版本不會蓋掉它們；下次以管理員登入時重傳前，
+  // 雲端那份要和 base 一樣才傳，不一樣＝別台改過，交給管理員選（sync.js pushFixes）。不比時間：這台的時鐘快或慢都不影響（b15 N15-02）
   function pending() { try { return JSON.parse(localStorage.getItem(LSP) || '{}') || {}; } catch (e) { return {}; } }
   function setPending(p) { try { localStorage.setItem(LSP, JSON.stringify(p)); } catch (e) {} }
   // 合併掉的舊單元（scripts/unit_merge.json）：管理員校正存的框若還寫舊 key，轉到合併後的單元，不讓框消失
@@ -67,8 +68,8 @@
     markTier: markTier,
     orig: function (key) { return JSON.parse(JSON.stringify(ORIG[key] || [])); },
     has: function (key) { return !!read()[key]; },
-    // at＝存的時間（舊版只記 1：不知道是什麼時候存的，當成 0，雲端有任何一版就不蓋）
-    pending: function () { var c = read(), p = pending(); return Object.keys(p).map(function (k) { return { key: k, marks: c[k] || null, at: +p[k] > 1 ? +p[k] : 0 }; }); },
+    // base＝改之前看到的雲端版本（JSON 字串，沒有校正是 'null'）；舊版只記 1 或存的時間，不知道當時雲端是哪一版：base 是 undefined
+    pending: function () { var c = read(), p = pending(); return Object.keys(p).map(function (k) { var b = p[k]; return { key: k, marks: c[k] || null, base: b && typeof b === 'object' ? JSON.stringify(b.base || null) : undefined }; }); },
     done: function (key) { var p = pending(); delete p[key]; setPending(p); },
     // 雲端版本：{key: marks}；和快取不同就套用並回傳 true
     replaceAll: function (remote) {
@@ -83,10 +84,11 @@
     },
     // 管理員存檔：先更新本機，再交給 sync.js 寫雲端（marks 為 null＝刪除這張圖的校正）
     save: function (key, marks) {
-      var c = read();
+      var c = read(), p = pending();
+      if (!p[key]) p[key] = { base: c[key] || null }; // 已經在等上傳的：base 維持第一次改之前的那一版
       if (marks) c[key] = marks.filter(valid); else delete c[key];
       write(c); applyOne(key, marks ? c[key] : null); retier();
-      var p = pending(); p[key] = Date.now(); setPending(p);
+      setPending(p);
       window.dispatchEvent(new CustomEvent('hubfix-save', { detail: { key: key, marks: marks ? c[key] : null } }));
     }
   };

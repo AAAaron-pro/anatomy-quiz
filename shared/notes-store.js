@@ -13,7 +13,9 @@
   var LIMIT = { text: 100000, ink: 890000, doc: 1000000 };
   // 刪掉的卡，內文多留一天：筆記區的「最近刪除」可以復原（b10 #11）。
   // shortcut: 只在開頁面時清（purge），所以實際保留的是「一天後第一次開頁面」為止；要精準到期再加計時器
+  // shortcut（b15 T6）：delAt 用這台的時鐘；刪除時時鐘慢、之後校時，會提早清掉（沒有可信的時間來源，這裡不處理）
   var TRASH_MS = 864e5;
+  function expired(m) { return Date.now() - (m.delAt || 0) > TRASH_MS; }
   var FAIL = {};
 
   function note(type, detail) { try { dispatchEvent(new CustomEvent(type, { detail: detail })); } catch (e) {} }
@@ -152,7 +154,7 @@
     });
   }
   function purge() { // 過了復原期限的墓碑：真的刪掉內文
-    var ids = Object.keys(idx.items).filter(function (id) { var m = idx.items[id]; return m.deleted && m.was && Date.now() - (m.delAt || 0) > TRASH_MS; });
+    var ids = Object.keys(idx.items).filter(function (id) { var m = idx.items[id]; return m.deleted && m.was && expired(m); });
     if (!ids.length) return;
     tx('readwrite', function (st) { ids.forEach(function (id) { st.delete(id); }); }).then(function (r) {
       if (r === FAIL) return;
@@ -245,7 +247,7 @@
       return Promise.resolve(ok);
     },
     restore: function (id) {
-      var t = idx.items[id]; if (!t || !t.deleted || !t.was) return false;
+      var t = idx.items[id]; if (!t || !t.deleted || !t.was || expired(t)) return false; // 過期的：purge 可能正在清內文（b15 T7）
       var m = t.was; m.updatedAt = now(t.updatedAt); m.dirty = true;
       idx.items[id] = m;
       var ok = write(); emit(id);
@@ -316,9 +318,32 @@
     },
     // 還能復原的刪除（內文還沒清掉），最近刪的在前：筆記區的「最近刪除」
     trash: function () {
-      return Object.keys(idx.items).filter(function (id) { var m = idx.items[id]; return m.deleted && m.was; })
+      return Object.keys(idx.items).filter(function (id) { var m = idx.items[id]; return m.deleted && m.was && !expired(m); })
         .map(function (id) { var m = idx.items[id]; return { id: id, en: m.was.en || '', zh: m.was.zh || '', delAt: m.delAt || 0 }; })
         .sort(function (a, b) { return b.delAt - a.delAt; });
+    },
+    // 匯入筆記備份（notes.js 先檢查格式、大小與 id）：與雲端合併同一套——比 updatedAt，新的贏；這台的卡有沒同步的修改、內容又不一樣，
+    // 被換掉的那份先另存「衝突副本」（keepLocal）。這台刪掉的卡用備份補回來（還在最近刪除、刪除前那版比備份新的，不動）。
+    // 接過來的卡記成待同步，之後照常推上雲端。docs：[[id, 雲端格式的文件], …]；回傳 { ok, n: 接過來幾張, kept: 副本卡 ids, old: 這台較新沒動的張數 }
+    importCards: function (docs) {
+      var pull = [], kept = [], old = 0;
+      return docs.reduce(function (p, x) {
+        return p.then(function () {
+          var id = x[0], d = x[1], m = idx.items[id], lt = !m ? -1 : !m.deleted ? m.updatedAt : m.was && !expired(m) ? m.was.updatedAt : -1;
+          if (+d.updatedAt <= lt) { old++; return; }
+          if (m && m.deleted && m.was && !expired(m)) N.restore(id); // 先復原：刪除前那版若和備份不一樣，keepLocal 會留成副本
+          return N.keepLocal(id, d).then(function (k) {
+            if (k.act !== 'pull') { old++; return; } // push＝備份那份沒有內文，留這台的；skip＝這台的內文讀不到，先不動
+            if (k.id) kept.push(k.id);
+            var cur = idx.items[id]; // 這台那張（墓碑、剛復原的）不比備份舊：時間往後推，同步時才不會又被雲端的刪除蓋掉
+            pull.push([id, Object.assign({}, d, { updatedAt: cur && cur.updatedAt >= +d.updatedAt ? now(cur.updatedAt) : +d.updatedAt })]);
+          });
+        });
+      }, Promise.resolve()).then(function () { return N.applyRemoteAll(pull); }).then(function (ok) {
+        var ids = pull.map(function (x) { var m = idx.items[x[0]]; if (!m || m.sv !== x[1].updatedAt || m.dirty) return ''; m.dirty = true; delete m.sv; return x[0]; }).filter(Boolean);
+        if (ids.length) { write(); emit(ids); }
+        return { ok: ok, n: ids.length, kept: kept, old: old };
+      });
     },
 
     // ---- 同步用 ----
