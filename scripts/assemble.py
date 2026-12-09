@@ -46,6 +46,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GQI4JTq8ZMs5AlAguyCN+Yyplxh8SKAhYuQq1ReKxV0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>{title}</title>
 <script>try {{ var th = JSON.parse(localStorage.getItem('hub_theme') || 'null'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); }} catch (e) {{}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
@@ -266,10 +267,6 @@ def align_tiers(uid: str, d: dict) -> list:
     if changed:
         print(f"[{uid}] 分級照框色校正 {len(changed)} 個：", ", ".join(f"{k} {a}→{b}" for k, a, b in changed))
     return changed
-
-
-def study_total(d: dict) -> int:
-    return sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
 
 
 def apply_en(uid: str, d: dict) -> None:
@@ -538,7 +535,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
         quiz_link += '\n      <a href="#spot" data-p="spot">看圖指認</a>'
     sp_link = "" if meta.get("noSp") else '      <a href="#sp" data-p="sp">跨物種</a>'  # 肌肉、神經沒有跨物種表，改用單元裡的整理表與對照表
     (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link, sp_link=sp_link), encoding="utf-8")
-    total = study_total(d)
+    total = unit_merge.study_total(d)  # 首頁進度分母＝排得進複習的構造數（和 unit_merge.sync_total 同一支）
     print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
     return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "title": meta["title"]}
 

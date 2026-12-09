@@ -15,13 +15,14 @@ let n = 0; const ok = name => { n++; console.log('PASS', name); };
 const jsErrors = p => p.getTelemetry().exceptions.map(e => String(e.text || e.message || JSON.stringify(e)));
 
 // 站台的影子：每個項目都是連回 repo 的符號連結，只有 shared/cloud.js 換成假的
-const STUB = `const S = window.__cloud = { user: null, remote: {}, puts: [], lists: 0, failPut: false, listeners: new Set() };
+const STUB = `const S = window.__cloud = { user: null, remote: {}, puts: [], tries: [], lists: 0, failPut: false, listeners: new Set() };
 S.setUser = u => { S.user = u; S.listeners.forEach(f => f(u)); };
 export function onUser(fn) { S.listeners.add(fn); Promise.resolve().then(() => fn(S.user)); return () => S.listeners.delete(fn); }
 export async function signIn() { S.setUser({ uid: 'u1' }); }
 export async function signOut() { S.setUser(null); }
 export async function listNotes(uid) { if (!S.user || S.user.uid !== uid) return null; S.lists++; return JSON.parse(JSON.stringify(S.remote)); }
 export async function putNote(id, d, uid) {
+  S.tries.push([id, d.text ? d.text.length : 0]); // 每一次嘗試（含會被拒收的）
   if (!S.user || S.user.uid !== uid) return false;
   if (S.failPut) throw Object.assign(new Error('offline'), { code: 'unavailable' });
   if (d.text && d.text.length >= 100000 || d.ink && d.ink.length >= 900000) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); // 同 firestore.rules
@@ -225,11 +226,26 @@ try {
   await p.evalJs(`__cloud.failPut = false`);
   await p.waitFor(`document.getElementById('sync').dataset.s === 'ok' && __cloud.remote['${T}'].tags.includes('重試')`, 20000); // 沒有人按，8 秒後自己重試
   ok('I2 同步失敗後不用按就會自己重試');
+  // b9 Y06：網路恢復（online 事件）就馬上重試，不用等 8 秒的重試計時
+  await p.evalJs(`__cloud.failPut = true; HubNotes.update('${T}', { tags: ['重試', '上線'] })`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'err'`, 15000);
+  await p.evalJs(`__cloud.failPut = false; dispatchEvent(new Event('online'))`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'ok' && __cloud.remote['${T}'].tags.includes('上線')`, 3000);
+  ok('Y06 網路恢復（online）後 1 秒內補同步');
+  // b9 Y05：雲端較新的卡寫不進這台（applyRemoteAll 失敗）要報錯，不可以當成同步好了
+  await p.evalJs(`(() => { const d = __cloud.remote['${T}']; d.text = 'Y05 雲端較新'; d.updatedAt = HubNotes.items()['${T}'].updatedAt + 1000; window.__ara = HubNotes.applyRemoteAll; HubNotes.applyRemoteAll = async () => false; document.getElementById('sync').click(); })()`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'err'`, 8000);
+  assert.match(await p.evalJs(`document.getElementById('sync').title`), /雲端的筆記寫不進這台裝置/);
+  await p.evalJs(`HubNotes.applyRemoteAll = window.__ara; document.getElementById('sync').click()`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'ok'`, 8000);
+  assert.equal((await body(p, T)).text, 'Y05 雲端較新');
+  ok('Y05 雲端的卡寫不進這台：狀態是「同步失敗」並說原因，修好後補拉');
   await p.evalJs(`(async () => { await HubNotes.putBody('${T}', { text: '字'.repeat(100001), ink: null }); const o = HubNotes.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); await HubNotes.putBody(o, { text: '後面的小卡', ink: null }); })()`);
   await p.waitFor(`document.getElementById('sync').dataset.s === 'big'`, 15000);
   assert.equal(await p.evalJs(`document.getElementById('syncTxt').textContent`), '有卡片太大，雲端存不下');
   assert.match(await p.evalJs(`document.getElementById('sync').title`), /「Testis」打字超過 10 萬字/);
   assert.equal(await p.evalJs(`__cloud.remote['repro~ovary'].text`), '後面的小卡', '太大的卡不擋其他卡');
+  assert.equal(await p.evalJs(`__cloud.tries.some(x => x[0] === '${T}' && x[1] > 100000)`), false, 'b9 Y02：超過上限的卡先擋下，不送出去讓雲端拒收');
   await openCard(p, T);
   assert.match(await saved(p), /打字超過 10 萬字，這張卡不會同步到雲端（仍存在這台裝置）/, '編輯器裡也講');
   await p.evalJs(`(() => { const t = document.getElementById('edText'); t.value = '字'.repeat(85000); t.dispatchEvent(new Event('input')); })()`);

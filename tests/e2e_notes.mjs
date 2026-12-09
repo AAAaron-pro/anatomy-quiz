@@ -81,6 +81,33 @@ try {
   assert.deepEqual(await p.evalJs(`HubNotes.getBody('bone~acromion').then(b => [b.text, b.ink && b.ink.s.length])`), ['肩胛棘末端', 2]);
   assert.deepEqual(await p.evalJs(`HubNotes.get('bone~acromion').tags`), ['考前']);
   ok('刪除後按「復原」：卡片、標籤、打字、手寫都回來');
+  // b10 #11：toast 的「復原」只停 8 秒；之後還能在上方「最近刪除」復原（一天內）
+  await p.evalJs(`document.querySelector('.card[data-id="bone~acromion"] .card-open').click()`); await sleep(800);
+  await p.evalJs(`document.getElementById('edDel').click()`); await sleep(600);
+  await p.evalJs(`document.getElementById('edDel').click()`); await sleep(400);
+  await p.evalJs(`document.getElementById('toast').classList.remove('on')`); // 等同 8 秒後提示消失
+  assert.equal(await p.evalJs(`document.querySelector('[data-testid="notes-restore"]').getBoundingClientRect().height >= 44`), true, '最近刪除的按鈕看得到、至少 44px');
+  await p.evalJs(`document.querySelector('[data-testid="notes-restore"]').click()`); await sleep(400);
+  assert.equal(await p.evalJs(`HubNotes.list().length`), 2);
+  assert.deepEqual(await p.evalJs(`HubNotes.getBody('bone~acromion').then(b => [b.text, b.ink && b.ink.s.length])`), ['肩胛棘末端', 2]);
+  assert.equal(await p.evalJs(`document.querySelectorAll('[data-testid="notes-restore"]').length`), 0, '復原後就不再列');
+  ok('提示消失後還能從「最近刪除」復原');
+  // b8 B8-09：匯出全部筆記（JSON，含手寫）
+  const ex = await p.evalFn(async () => {
+    let got = null, blob = null; const orig = HTMLAnchorElement.prototype.click, mk = URL.createObjectURL;
+    URL.createObjectURL = (b) => { blob = b; return mk.call(URL, b); };
+    HTMLAnchorElement.prototype.click = function () { got = { name: this.download }; };
+    document.querySelector('[data-testid="notes-export"]').click();
+    for (let i = 0; i < 50 && !got; i++) await new Promise(r => setTimeout(r, 100));
+    HTMLAnchorElement.prototype.click = orig; URL.createObjectURL = mk;
+    const j = JSON.parse(await blob.text());
+    const c = j.cards.find(x => x.id === 'bone~acromion');
+    return { name: got.name, kind: j.kind, n: j.cards.length, text: c.text, ink: c.ink && c.ink.s.length, tags: c.tags, toast: document.getElementById('toast').textContent };
+  });
+  assert.match(ex.name, /^筆記備份-\d{4}-\d\d-\d\d\.json$/);
+  assert.deepEqual([ex.kind, ex.n, ex.text, ex.ink, ex.tags], ['ntuvm-notes', 2, '肩胛棘末端', 2, ['考前']]);
+  assert.match(ex.toast, /已匯出 2 張筆記（含手寫）/);
+  ok('匯出全部筆記：下載 JSON，內含打字、手寫與標籤');
   assert.deepEqual(jsErrors(p), []);
   await p.close();
 

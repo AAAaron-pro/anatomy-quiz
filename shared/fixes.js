@@ -8,14 +8,16 @@
 
   function read() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
   function write(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
-  // 還沒成功寫到雲端的校正：雲端版本不會蓋掉它們，下次以管理員登入時重傳
+  // 還沒成功寫到雲端的校正：{ 圖: 存的時間 }。雲端版本不會蓋掉它們，下次以管理員登入時重傳（雲端那份比這個時間新就不傳，見 sync.js）
   function pending() { try { return JSON.parse(localStorage.getItem(LSP) || '{}') || {}; } catch (e) { return {}; } }
   function setPending(p) { try { localStorage.setItem(LSP, JSON.stringify(p)); } catch (e) {} }
   // 合併掉的舊單元（scripts/unit_merge.json）：管理員校正存的框若還寫舊 key，轉到合併後的單元，不讓框消失
   var ALIAS = (D.legacy || {}).unitAlias || {};
-  function realias(m) { if (m && !D.units[m.u] && D.units[ALIAS[m.u]]) m.u = ALIAS[m.u]; return m; }
+  // 單元 key 只認資料裡真的有的：__proto__、constructor、toString 這類原型上的名字不算（b8 B8-04）
+  function own(o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); }
+  function realias(m) { if (m && !own(D.units, m.u) && own(ALIAS, m.u) && own(D.units, ALIAS[m.u])) m.u = ALIAS[m.u]; return m; }
   function valid(m) {
-    if (!(m && D.units[m.u] && Array.isArray(m.box) && m.box.length === 4 && m.box.every(isFinite) && (!m.at || (m.at.length === 2 && m.at.every(isFinite))))) return false;
+    if (!(m && own(D.units, m.u) && Array.isArray(m.box) && m.box.length === 4 && m.box.every(isFinite) && (!m.at || (m.at.length === 2 && m.at.every(isFinite))))) return false;
     // 範圍（百分比）：框與指向點夾回圖內。方向鍵推出圖外、拉大超過 100% 後存過的校正，套用時也回到圖上，不會找不到（b3 B3-12）
     var b = m.box, c = function (v, lo, hi) { return Math.min(hi, Math.max(lo, +v)); };
     b[2] = c(b[2], 0.5, 100); b[3] = c(b[3], 0.5, 100); b[0] = c(b[0], 0, 100 - b[2]); b[1] = c(b[1], 0, 100 - b[3]);
@@ -47,7 +49,8 @@
 
   // 套用一張圖的校正（null＝還原原始資料）；新出現在這張圖的單元也補進 apps，單元頁和複習才找得到這張圖
   function applyOne(key, marks) {
-    var v = VIEWS[key]; if (!v) return;
+    if (!own(VIEWS, key)) return; // 雲端或快取裡的圖 key 也只認資料裡有的（__proto__ 不會拿到 Object.prototype）
+    var v = VIEWS[key];
     v.marks = (marks || ORIG[key]).map(function (m) { return m && realias(JSON.parse(JSON.stringify(m))); }).filter(valid).map(function (m) { var c = m; if (c.t && !RANK.hasOwnProperty(c.t)) delete c.t; return c; }); // 分級值不認得就當沒設，不丟掉整個框
     var fid = key.split('|')[0];
     v.marks.forEach(function (m) {
@@ -64,7 +67,8 @@
     markTier: markTier,
     orig: function (key) { return JSON.parse(JSON.stringify(ORIG[key] || [])); },
     has: function (key) { return !!read()[key]; },
-    pending: function () { var c = read(); return Object.keys(pending()).map(function (k) { return { key: k, marks: c[k] || null }; }); },
+    // at＝存的時間（舊版只記 1：不知道是什麼時候存的，當成 0，雲端有任何一版就不蓋）
+    pending: function () { var c = read(), p = pending(); return Object.keys(p).map(function (k) { return { key: k, marks: c[k] || null, at: +p[k] > 1 ? +p[k] : 0 }; }); },
     done: function (key) { var p = pending(); delete p[key]; setPending(p); },
     // 雲端版本：{key: marks}；和快取不同就套用並回傳 true
     replaceAll: function (remote) {
@@ -82,7 +86,7 @@
       var c = read();
       if (marks) c[key] = marks.filter(valid); else delete c[key];
       write(c); applyOne(key, marks ? c[key] : null); retier();
-      var p = pending(); p[key] = 1; setPending(p);
+      var p = pending(); p[key] = Date.now(); setPending(p);
       window.dispatchEvent(new CustomEvent('hubfix-save', { detail: { key: key, marks: marks ? c[key] : null } }));
     }
   };

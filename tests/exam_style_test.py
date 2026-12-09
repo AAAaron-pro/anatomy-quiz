@@ -4,7 +4,7 @@
 - 題幹夠短（考古題式）：單選題幹 ≤ 110 字元、選項 ≤ 70 字元；填空、簡答題幹 ≤ 140 字元
 - 選項字串、填空答案不得出現在題幹；單選 4 個不重複選項
 - 新題 units 存在、sa 有 keyConcepts、沒有簡體字
-- fnfix（功能→構造題）：正解位置不變；題幹不能和正解共用「其他選項都沒有」的 6 字母字段（b6 D13 字根洩題，算法同 redteam leak2.js）
+- fnfix（功能→構造題）：正解位置不變；短版、新題、fnfix 的單選題幹都不能和正解共用「其他選項都沒有」的 6 字母字段（b6 D13／leak2 字根洩題，算法同 redteam leak2.js）；fnfix 也照上面的題幹長度與選項不入題幹
 """
 import copy
 import json
@@ -50,16 +50,16 @@ for uid, m in conf.items():
     if again["stale"] or [q["id"] for q in d["quiz"]] != [q["id"] for q in copy.deepcopy(d)["quiz"]]:
         e("-", "重複套用結果不同")
     before = {q["id"]: q for q in d0["quiz"]}
-    touched = set(m.get("short") or {}) | {q["id"] for q in m.get("add") or []}
+    touched = set(m.get("short") or {}) | {q["id"] for q in m.get("add") or []} | set(m.get("fnfix") or {})  # fnfix 也要短題幹、選項不出現在題幹（b6 舊 fnfix 7 題）
     for q in d["quiz"]:
         if q["id"] in (m.get("fnfix") or {}):
             old = before.get(q["id"])
             if old and (len(old["opts"]) != len(q["opts"]) or old["ans"] != q["ans"]):
                 e(q["id"], "fnfix 選項數或正解位置變了")
-            if leak(q):
-                e(q["id"], f"題幹含只有正解才有的字根 {leak(q)[:3]}")
         if q["id"] not in touched:
             continue
+        if q["type"] == "mc" and not isinstance(q["ans"], list) and leak(q):  # b6 leak2：短版、新題、fnfix 都不能洩題
+            e(q["id"], f"題幹含只有正解才有的字根 {leak(q)[:3]}")
         old = before.get(q["id"])
         if old and old.get("opts") is not None and (len(old["opts"]) != len(q["opts"]) or old["ans"] != q["ans"]):
             e(q["id"], "選項數或正解位置變了")

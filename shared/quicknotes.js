@@ -46,8 +46,8 @@ whenReady().then(VR => {
   document.body.appendChild(panel);
   const T = $('.qn-text', panel);
 
-  // gen／savedGen：改了幾次、存到第幾次（不相等＝還有沒存的）；base＝載入時的內文版本，存檔時交給 putBody 比對有沒有被別的分頁／裝置改過
-  let cur = null, pinned = false, ink = null, saveT = 0, loading = false, gen = 0, savedGen = 0, base;
+  // gen／savedGen：改了幾次、存到第幾次（不相等＝還有沒存的）；ES＝這次載入的編輯器狀態（N.save 的 ed：內文版本、已提醒過的上限等級）
+  let cur = null, pinned = false, ink = null, saveT = 0, loading = false, gen = 0, savedGen = 0, ES = { base: undefined, warned: 0 };
   const unsaved = () => gen !== savedGen;
   const setSaved = t => { $('.qn-saved', panel).textContent = t; };
   const FULL = '沒存到：這台裝置的儲存空間滿了';
@@ -159,7 +159,7 @@ whenReady().then(VR => {
   async function load(t) {
     await settle();
     if (t.draft) { const qq = quizQ(); if (qq) await prepDraft(qq); else t = scratch(); }
-    cur = t; loading = true; gen = savedGen = 0; base = (N.get(t.id) || {}).bv; T.readOnly = false;
+    cur = t; loading = true; gen = savedGen = 0; ES = { base: (N.get(t.id) || {}).bv, warned: 0 }; T.readOnly = false;
     T.placeholder = t.draft ? '這題想記的重點…寫完在上面選單元，按「加到筆記卡」' : '打字記下來…（iPad 可以直接用 Apple Pencil 在框裡寫）';
     $('.qn-q', panel).value = ''; $('.qn-res', panel).innerHTML = '';
     paintMeta();
@@ -168,7 +168,8 @@ whenReady().then(VR => {
     if (cur !== t) return;
     if (b.failed) { T.value = ''; T.readOnly = true; ink.load(null); setSaved('讀不到這張卡的內容（筆記資料庫打不開），先不要寫，重新整理再試'); return; } // loading 維持 true：不會把空白存回去
     T.value = b.text; ink.load(b.ink, b.bak); loading = false;
-    setSaved('');
+    const lim = t.draft ? '' : N.limitNote(b); // 同筆記區：打開就講快到／超過雲端上限
+    setSaved(lim); ES.warned = !lim ? 0 : /不會同步到雲端/.test(lim) ? 2 : 1;
   }
   async function settle() { for (let i = 0; i < 3 && unsaved() && !loading; i++) await flush(); } // 存檔途中又打的字也要存完才換卡／關閉；真的存不進去就不無限重試
   function dirty() { if (loading) return; gen++; setSaved('編輯中…'); clearTimeout(saveT); saveT = setTimeout(flush, 700); }
@@ -188,15 +189,13 @@ whenReady().then(VR => {
     }
     if (!N.get(t.id)) {
       if (!text.trim() && !data) { savedGen = g; return; } // 還沒寫任何東西就不建卡
-      N.add(t.meta); base = undefined;
+      N.add(t.meta); ES.base = undefined;
     }
-    const r = await N.putBody(t.id, { text, ink: data, bak }, leaving === true ? { leaving: true, base } : { base });
+    const r = await N.save(t.id, { text, ink: data, bak }, leaving === true, ES); // 和筆記區共用：超過雲端上限也會講（b10 #2）
     if (cur !== t) return;
-    if (r.code !== 'gone') base = r.bv; // 同 notes.js：清單沒寫成內文也可能已經換版
-    if (r.code === 'ok' || r.code === 'stashed') savedGen = Math.max(savedGen, g);
-    if (r.copy) VR.toast('這張卡剛才在別的分頁或裝置也改過：那一版另存成「衝突副本」卡');
-    if (!unsaved() || r.code !== 'ok') setSaved(N.SAVED[r.code] || N.SAVED.fail);
-    if (r.code !== 'ok' && r.code !== 'stashed' && leaving !== true) VR.toast(N.SAVED[r.code] || N.SAVED.fail);
+    if (r.ok) savedGen = Math.max(savedGen, g);
+    if (r.tips.length) VR.toast(r.tips.join('；'), 4000);
+    if (!unsaved() || r.code !== 'ok') setSaved(r.saved);
     paintMeta();
   }
   T.addEventListener('input', dirty);
@@ -269,7 +268,7 @@ whenReady().then(VR => {
     if (panel.hidden || !cur) return;
     paintMeta();
     // 別的分頁或雲端改了正開著的這張卡：沒有還沒存的修改才換成新內容（有的話，存檔時 putBody 會把那一版另存副本）
-    if (d.remote && !cur.draft && (d.ids || []).indexOf(cur.id) >= 0 && !unsaved() && !loading && (N.get(cur.id) || {}).bv !== base) load(cur);
+    if (d.remote && !cur.draft && (d.ids || []).indexOf(cur.id) >= 0 && !unsaved() && !loading && (N.get(cur.id) || {}).bv !== ES.base) load(cur);
   });
   addEventListener('hubnotes-conflict', e => VR.toast(e.detail.text));
   addEventListener('hubnotes-store', e => { if (!e.detail.ok) { if (!panel.hidden) setSaved(FULL); VR.toast(e.detail.why === 'corrupt' ? '這台裝置的卡片清單讀不出來，現在寫的不會存；請到筆記區看說明' : FULL + '，卡片清單寫不進去'); } });

@@ -11,7 +11,9 @@
   var META_KEYS = ['mod', 'key', 'en', 'zh', 'href', 'tags', 'createdAt', 'updatedAt', 'deleted', 'hasText', 'hasInk'];
   // 雲端一張卡的上限（firestore.rules：text < 100000 字、ink < 900000 字元；Firestore 一份文件 1 MiB）
   var LIMIT = { text: 100000, ink: 890000, doc: 1000000 };
-  var TRASH_MS = 10 * 60000; // 刪掉的卡，內文多留 10 分鐘（復原用）
+  // 刪掉的卡，內文多留一天：筆記區的「最近刪除」可以復原（b10 #11）。
+  // shortcut: 只在開頁面時清（purge），所以實際保留的是「一天後第一次開頁面」為止；要精準到期再加計時器
+  var TRASH_MS = 864e5;
   var FAIL = {};
 
   function note(type, detail) { try { dispatchEvent(new CustomEvent(type, { detail: detail })); } catch (e) {} }
@@ -21,6 +23,7 @@
   }
   function str(v, n) { return (typeof v === 'string' ? v : v == null ? '' : String(v)).slice(0, n); }
   // 同一毫秒連改兩次也要比上一版新。這台的時鐘比上一版慢時（別台時鐘快）往後跳一小段亂數：兩台各自離線改同一張卡才不會剛好得到同一個時間、被當成同一版
+  // shortcut: 亂數只有 1000 種，兩台剛好跳到同一個值（約 1/1000）仍會被當成同一版；真的撞到再改成 updatedAt＋裝置 id 一起比
   function now(prev) { var t = Date.now(); return prev && t <= prev ? prev + 1 + Math.floor(Math.random() * 1000) : t; }
   function ver() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   var lastTick = 0;
@@ -44,7 +47,8 @@
     if (!m.deleted) { m.en = str(m.en, 200); m.zh = str(m.zh, 200); m.href = str(m.href, 300); m.tags = cleanTags(m.tags); }
     return 2;
   }
-  // 讀不出來或型別不對的原字串先留一份（最多 3 份），之後寫入才不會把救得回來的東西蓋掉；留不住就先不准寫入
+  // 讀不出來或型別不對的原字串先留一份，之後寫入才不會把救得回來的東西蓋掉；留不住就先不准寫入
+  // shortcut: 最多留 3 份（舊的先丟），清單連續壞掉 4 次以上最早那份會不見；要全留得改存 IndexedDB
   function keepRaw(raw) {
     try {
       var ks = Object.keys(localStorage).filter(function (k) { return k.indexOf(LS + '_corrupt_') === 0; }).sort();
@@ -82,7 +86,7 @@
     idx = read();
     Object.keys(Object.assign({}, old, idx.items)).forEach(function (id) {
       var a = old[id], b = idx.items[id];
-      if (!a || !b || a.updatedAt !== b.updatedAt || !a.deleted !== !b.deleted || a.tier !== b.tier || a.bv !== b.bv) ids.push(id);
+      if (!a || !b || a.updatedAt !== b.updatedAt || !a.deleted !== !b.deleted || a.tier !== b.tier || a.bv !== b.bv || String(a.tags) !== String(b.tags)) ids.push(id); // 標籤：同步時合起來的標籤不改 updatedAt
     });
     if (ids.length) emit(ids, true);
   });
@@ -179,11 +183,13 @@
   }
   function parseInk(s) { try { return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   var unsaved = false; // markClean 改了清單還沒寫
-  function utf8(s) { var n = 0; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); n += c < 128 ? 1 : c < 2048 ? 2 : 3; } return n; }
+  // 打字與手寫用掉雲端上限的比例（≥1＝這張卡雲端收不下）；inkLen＝手寫 JSON 字串長度
+  // shortcut: 其他欄位（名稱、標籤、時間）一律估 4000 位元組；欄位變多或變長時要改成真的算整份文件
+  function usage(text, inkLen) { return { text: text.length / LIMIT.text, ink: inkLen / LIMIT.ink, doc: (utf8(text) + inkLen + 4000) / LIMIT.doc }; }
+  function utf8(s) { return new TextEncoder().encode(s).length; } // Firestore 文件大小算的是 UTF-8 位元組（emoji 4 個，不是 6 個）
 
   var N = {
     idFor: idFor,
-    LIMIT: LIMIT,
     health: function () { return { ok: health.ok, corrupt: health.corrupt }; },
     list: function () {
       return Object.keys(idx.items).map(function (id) { return Object.assign({ id: id }, idx.items[id]); }).filter(live)
@@ -281,20 +287,38 @@
     },
     // putBody 的結果 → 編輯器的狀態文字（筆記區與臨時筆記共用，兩邊講的才會一樣）
     SAVED: { ok: '已存在這台裝置', stashed: '已暫存在這台裝置（筆記資料庫寫不進去，下次開啟會再補寫）', list: '沒存到：這台裝置的儲存空間滿了', fail: '沒存到：這台裝置存不下（儲存空間不足？）', gone: '沒存到：這張卡已經被刪除了' },
-    // 打字與手寫用掉雲端上限的比例（≥1＝這張卡雲端收不下）；inkLen＝手寫 JSON 字串長度
-    usage: function (text, inkLen) { return { text: text.length / LIMIT.text, ink: inkLen / LIMIT.ink, doc: (utf8(text) + inkLen + 4000) / LIMIT.doc }; },
     // 雲端收不下的原因（收得下回空字串）；同步前先擋，不把注定被拒絕的卡送出去
     tooBig: function (text, inkLen) {
-      var u = N.usage(text, inkLen);
+      var u = usage(text, inkLen);
       return u.text >= 1 ? '打字超過 ' + LIMIT.text / 10000 + ' 萬字' : u.ink >= 1 ? '手寫太多' : u.doc >= 1 ? '打字加手寫太大' : '';
     },
     // 給編輯器的提示文字：快到上限就先講，超過就說明這張卡不會同步
     limitNote: function (body) {
-      var text = str(body.text), inkLen = body.ink ? JSON.stringify(body.ink).length : 0, u = N.usage(text, inkLen), big = N.tooBig(text, inkLen), pc = function (x) { return Math.round(x * 100) + '%'; };
+      var text = str(body.text), inkLen = body.ink ? JSON.stringify(body.ink).length : 0, u = usage(text, inkLen), big = N.tooBig(text, inkLen), pc = function (x) { return Math.round(x * 100) + '%'; };
       if (big) return big + '，這張卡不會同步到雲端（仍存在這台裝置）' + (u.text >= 1 ? '' : '；可以另開一張卡接著寫');
       if (u.text >= 0.8) return '打字已用雲端上限的 ' + pc(u.text) + '（' + LIMIT.text / 10000 + ' 萬字，超過就不會同步）';
       if (u.ink >= 0.8 || u.doc >= 0.8) return '手寫已用雲端上限的 ' + pc(Math.max(u.ink, u.doc)) + '（超過就不會同步，可以另開一張卡）';
       return '';
+    },
+    // 編輯器存檔（筆記區與臨時筆記共用：兩邊的狀態文字、上限提醒、衝突提示才會一樣，b10 #2、#5）。
+    // ed＝這個編輯器（這次打開的這張卡）的狀態 { base, warned }，會被更新：base＝內文版本（交給 putBody 比對有沒有被別的分頁／裝置改過）、warned＝已提醒過的上限等級。
+    // 回傳 { code, ok（內文存住了）, saved（狀態列文字）, tips（要跳出來的提示） }
+    save: function (id, body, leaving, ed) {
+      return N.putBody(id, body, leaving ? { leaving: true, base: ed.base } : { base: ed.base }).then(function (r) {
+        if (r.code !== 'gone') ed.base = r.bv; // 清單沒寫成（list）內文也可能已經換版：一律跟上，下次存檔才不會把自己上一版當成別人改的
+        var ok = r.code === 'ok' || r.code === 'stashed', lim = r.code === 'ok' ? N.limitNote(body) : '', lv = !lim ? 0 : /不會同步到雲端/.test(lim) ? 2 : 1, tips = [];
+        if (r.copy) tips.push('這張卡剛才在別的分頁或裝置也改過：那一版另存成「衝突副本」卡，這裡存的是你現在寫的');
+        if (lv > (ed.warned || 0)) tips.push(lim); // 快到上限、超過上限各提醒一次
+        ed.warned = lv;
+        if (!ok && !leaving) tips.push(N.SAVED[r.code] || N.SAVED.fail);
+        return { code: r.code, ok: ok, saved: (N.SAVED[r.code] || N.SAVED.fail) + (lim ? '・' + lim : ''), tips: tips };
+      });
+    },
+    // 還能復原的刪除（內文還沒清掉），最近刪的在前：筆記區的「最近刪除」
+    trash: function () {
+      return Object.keys(idx.items).filter(function (id) { var m = idx.items[id]; return m.deleted && m.was; })
+        .map(function (id) { var m = idx.items[id]; return { id: id, en: m.was.en || '', zh: m.was.zh || '', delAt: m.delAt || 0 }; })
+        .sort(function (a, b) { return b.delAt - a.delAt; });
     },
 
     // ---- 同步用 ----
@@ -348,7 +372,7 @@
         // 推上去不會少任何東西，不留副本、不提示「兩邊都改過」（b7 N3）；標籤合起來
         if (m.sv == null && !m.isNew && b.text.indexOf(rb.text) >= 0 && inkHas(b.ink, rb.ink)) {
           var cur = idx.items[id], tg = live(cur) && cleanTags((cur.tags || []).concat(rm.tags)); // 等內文時清單可能被別的分頁換過：重新拿
-          if (tg && tg.length !== (cur.tags || []).length) { cur.tags = tg; write(); }
+          if (tg && tg.length !== (cur.tags || []).length) { cur.tags = tg; write(); emit(id, true); } // 卡片牆要換上合起來的標籤（b10 #4）
           return '';
         }
         if (b.text.trim() || b.ink) return copy();
@@ -396,7 +420,6 @@
       }
       return step();
     },
-    applyRemote: function (id, d) { return N.applyRemoteAll([[id, d]]); },
     // 本機 → 雲端文件；內文讀不到就回 null（不可以把空白推上去蓋掉雲端）
     toDoc: function (id) {
       var m = idx.items[id]; if (!m) return Promise.resolve(null);

@@ -40,7 +40,7 @@ window.HUB_UNITS = [
   "ls": "VetNeuro3_v1",
   "db": "VetNeuro3_DB_v1",
   "lsV1": "VetNeuro3_none",
-  "total": 291,
+  "total": 288,
   "title": "獸醫神經解剖圖譜"
  },
  {
@@ -51,7 +51,7 @@ window.HUB_UNITS = [
   "ls": "VetMuscle_v1",
   "db": "VetMuscle_DB_v1",
   "lsV1": "VetMuscle_none",
-  "total": 148,
+  "total": 145,
   "title": "獸醫肌肉與關節解剖圖譜"
  }
 ];

@@ -1,6 +1,6 @@
 // 單元頁雲端同步 E2E（shared/sync.js＋cloud.js）。Firebase 換成本機的假模組（記憶體裡的假 Firestore，transaction 用版本號做樂觀鎖），
 // 所以驗的是同步流程本身；真實 Firestore／Google 登入這裡測不到。sync.js 的 20 秒延遲縮成 1 秒。
-// 用法：CHROME_PATH=… node tests/e2e_sync.mjs
+// 用法：CHROME_PATH=… node tests/e2e_sync.mjs（ONLY=K-S09,S08 只跑名稱開頭符合的幾條）
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,13 +42,14 @@ const SDK = {
       }
     }`
 };
-const db = {}, ver = {}, log = [], reqs = [], ctl = { fail: 0, delaySet: 0 };
+const db = {}, ver = {}, log = [], reqs = [], ctl = { fail: 0, delaySet: 0, delayGet: 0 };
 const stamp = (x) => x && typeof x === 'object' ? (x.__ts ? Date.now() : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, stamp(v)]))) : x;
 async function fsOp(q) {
   const rec = { dev: q.dev, op: q.op, path: q.path }; log.push(rec);
   if (q.op === 'set' && ctl.delaySet) await sleep(ctl.delaySet);
+  if (q.op === 'get' && ctl.delayGet && /progress/.test(q.path)) await sleep(ctl.delayGet);
   if (ctl.fail > 0) { ctl.fail--; rec.res = 'unavailable'; return { error: 'unavailable' }; }
-  if (!/^corrections\//.test(q.path) && (!q.uid || !q.path.startsWith('users/' + q.uid))) { rec.res = 'denied'; return { error: 'permission-denied' }; } // 只能讀寫自己的
+  if (!/^corrections\//.test(q.path) && !(q.op === 'get' && q.path === 'admins/' + q.uid) && (!q.uid || !q.path.startsWith('users/' + q.uid))) { rec.res = 'denied'; return { error: 'permission-denied' }; } // 只能讀寫自己的（和查自己是不是管理員）
   if (q.op === 'get') return { exists: q.path in db, data: db[q.path], ver: ver[q.path] || 0 };
   if (q.op === 'list') return { docs: Object.keys(db).filter((p) => p.startsWith(q.path + '/')).map((p) => ({ id: p.split('/').pop(), data: db[p] })) };
   if (q.op === 'set') {
@@ -77,12 +78,12 @@ const base = 'http://127.0.0.1:' + server.address().port;
 const br = await launchChrome();
 
 const results = []; let failures = 0;
-async function check(name, fn) { try { await fn(); results.push(['PASS', name]); } catch (e) { failures++; results.push(['FAIL', name, String(e.message || e)]); } }
+async function check(name, fn) { if (process.env.ONLY && !process.env.ONLY.split(',').some((x) => name.startsWith(x))) return; try { await fn(); results.push(['PASS', name]); } catch (e) { failures++; results.push(['FAIL', name, String(e.message || e)]); } } // ONLY=K-S09,B8-03 只跑這幾條
 const assert = (ok, msg) => { if (!ok) throw new Error(msg); };
-const A = { uid: 'UID_A', displayName: '甲' }, B = { uid: 'UID_B', displayName: '乙' };
+const A = { uid: 'UID_A', displayName: '甲' }, B = { uid: 'UID_B', displayName: '乙' }, C = { uid: 'UID_C', displayName: '丙（管理員）' };
 const PRE = (dev) => `window.__dev=${JSON.stringify(dev)};window.__toasts=[];window.__timers=0;(function(){var st=window.setTimeout;window.setTimeout=function(fn,ms){window.__timers++;var a=[].slice.call(arguments,2);return st.apply(window,[fn,ms>=4000?ms/20:ms].concat(a));};` +
   `new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1&&n.classList&&n.classList.contains('toast'))window.__toasts.push(n.textContent);});});}).observe(document,{subtree:true,childList:true});})();`;
-async function device(dev, w = 1280, h = 800, touch = false) { const p = await br.newPage(); await p.setViewport(w, h, { mobile: w < 500, hasTouch: touch }); await p.send('Page.addScriptToEvaluateOnNewDocument', { source: PRE(dev) }); return p; }
+async function device(dev, w = 1280, h = 800, touch = false, extra = '') { const p = await br.newPage(); await p.setViewport(w, h, { mobile: w < 500, hasTouch: touch }); await p.send('Page.addScriptToEvaluateOnNewDocument', { source: PRE(dev) + extra }); return p; }
 async function open(p, unit, user, hash = '') {
   if (user !== undefined) { await p.goto(base + '/__blank', { timeoutMs: 60000 }); await p.evalFn((u) => { if (u) localStorage.setItem('__fb_user', JSON.stringify(u)); else localStorage.removeItem('__fb_user'); }, user); }
   await p.goto(base + '/' + unit + '/' + hash, { timeoutMs: 60000 });
@@ -202,6 +203,84 @@ try {
     await q.close();
   });
   await p.close();
+
+  // ---- b9 變異測試補的斷言（K-S09、S11、CL2、S05、S10；S08、S12：原本這些變異改了也沒有測試會失敗）＋ b8 B8-03 ----
+  const k = await device('D9'); await open(k, 'repro', A); await sleep(800);
+  const kk = await k.evalFn(() => window.VR.STUDY_UNITS.slice(10, 14));
+  const putUnit = (k, t) => { const c = cloud('UID_A', 'repro'); c.units[k] = { fsrs: { lastReview: t, due: t + 3 * 864e5, stability: 5, difficulty: 5, reps: 1, lapses: 0 }, wrong: 0, streak: 0, weak: false }; const d = db['users/UID_A/progress/repro']; d.state = JSON.stringify(c); d.updatedAt = Date.now(); ver['users/UID_A/progress/repro']++; };
+  await check('K-S09 同步失敗後沒有任何新作答：也要自己重試成功', async () => {
+    assert((await state(k)).txt === '已同步', '起始狀態 ' + (await state(k)).txt);
+    ctl.fail = 1; await review(k, kk[1]); await sleep(1600);
+    const e = await state(k); assert(e.txt === '同步失敗', '應先失敗，實際 ' + e.txt);
+    await sleep(4500); const s = await state(k);
+    assert(s.txt === '已同步' && cloud('UID_A', 'repro').units[kk[1]], '沒有自動重試：' + s.txt);
+  });
+  await check('K-S11 重新開頁面、雲端和本機一樣：只讀不寫', async () => {
+    await sleep(1500); const n = log.length;
+    await k.reload({ timeoutMs: 60000 }); await k.waitFor(() => !!(window.VR && window.VR.Store && window.VR.Store.ready), 30000); await sleep(2000);
+    assert((await state(k)).txt === '已同步', '狀態 ' + (await state(k)).txt);
+    const ops = prog(n); assert(ops.some((o) => o.op === 'get') && !ops.some((o) => o.op === 'set'), JSON.stringify(ops));
+  });
+  await check('K-CL2 改了每日新單元：雲端那份帶 npdTs', async () => {
+    const t = await k.evalFn(() => { const m = window.VR.Store.mem; m.prefs.newPerDay = 30; m.prefs.npdTs = Date.now(); window.VR.Store.save(); return m.prefs.npdTs; });
+    await hide(k); await sleep(1500);
+    const c = cloud('UID_A', 'repro'); assert(c.prefs && c.prefs.npdTs === t, JSON.stringify(c.prefs));
+  });
+  await k.close();
+  await check('K-S05 雲端紀錄的值型別對但內容壞（qwrong.n 非數字、it 裡 null／constructor）：合併後經 normalize 丟掉', async () => {
+    const q = await device('D5b'); const now = Date.now();
+    const c = cloud('UID_A', 'repro'); c.qwrong = Object.assign({}, c.qwrong, { q4: { n: 'abc', ts: now } }); c.sessions = [{ id: 's1', k: 'quiz', m: 'drill', sc: '', t0: now - 10, t1: now, n: 2, ok: 0, it: [null, { q: 'constructor' }] }];
+    db['users/UID_A/progress/repro'].state = JSON.stringify(c); ver['users/UID_A/progress/repro']++;
+    await open(q, 'repro', A); await sleep(800);
+    const m = await q.evalFn(() => { const m = window.VR.Store.mem; return { q4: 'q4' in m.qwrong, it: m.sessions.map((s) => s.it.length) }; });
+    assert(!m.q4 && m.it.join() === '0', JSON.stringify(m)); await q.close();
+  });
+  await check('K-S10 舊歸屬是甲、但整台裝置沒有任何學習紀錄：乙登入直接歸給乙並同步', async () => {
+    const q = await device('D7');
+    await q.goto(base + '/__blank', { timeoutMs: 60000 }); await q.evalFn((u) => { localStorage.setItem('__fb_user', JSON.stringify(u)); localStorage.setItem('hub_owner_uid', JSON.stringify('UID_A')); }, B);
+    await q.goto(base + '/avian/', { timeoutMs: 60000 }); await q.waitFor(() => !!(window.VR && window.VR.Store && window.VR.Store.ready), 30000); await sleep(1500);
+    const s = await state(q), o = await q.evalFn(() => JSON.parse(localStorage.getItem('hub_owner_uid')));
+    assert(s.txt === '已同步' && o === 'UID_B', JSON.stringify([s.txt, o])); await q.close();
+  });
+  await check('S08 這台時鐘慢 10 分鐘：別台剛寫的正常紀錄不被當成未來的時間（合併的「現在」取雲端寫入時間）', async () => {
+    const t = Date.now() - 1000; putUnit(kk[3], t);
+    const q = await device('D10', 1280, 800, false, 'Date.now=(function(n){return function(){return n()-600000;};})(Date.now);');
+    await open(q, 'repro', A); await sleep(800);
+    const lr = await q.evalFn((k) => { const u = window.VR.Store.mem.units[k]; return u && u.fsrs ? u.fsrs.lastReview : null; }, kk[3]);
+    assert(lr === t, '別台的複習時間被改成這台的「現在」：' + lr + ' vs ' + t); await q.close();
+  });
+  await check('S12 同步途中換帳號（transaction 讀雲端時切到乙）：甲的雲端紀錄不併進來、也不寫', async () => {
+    const q = await device('D11'); await open(q, 'repro', A); await sleep(800);
+    await review(q, kk[0]); await hide(q); await sleep(1500);
+    putUnit(kk[2], Date.now() - 2000);
+    ctl.delayGet = 1500; const n = log.length;
+    await review(q, kk[1]); await hide(q); await sleep(300);
+    await q.evalFn((u) => window.__fbAuth.set(u), B); await sleep(3000); ctl.delayGet = 0;
+    const merged = await q.evalFn((k) => !!window.VR.Store.mem.units[k], kk[2]);
+    const sets = log.slice(n).filter((o) => o.dev === 'D11' && o.op === 'set' && /progress/.test(o.path));
+    assert(!merged && sets.length === 0, JSON.stringify({ merged, sets })); await q.close();
+  });
+  await check('B8-03 管理員離線存的校正：雲端之後被別台改過（較新）就不重傳蓋掉，改用雲端的並提示；雲端較舊才重傳', async () => {
+    db['admins/UID_C'] = { at: 1 };
+    const q = await device('D12'); await open(q, 'repro', null); await sleep(500);
+    const info = await q.evalFn(() => { const D = window.VR_DATA; for (const f of Object.keys(D.figs)) for (const v of D.figs[f].views) if (v.marks.length) return { key: f + '|' + v.id, u: v.marks[0].u }; return null; });
+    const at = 'corrections/repro/views/' + info.key.replace(/[\/|]/g, '~'), mk = (x) => [{ u: info.u, box: [x, x, 5, 5] }];
+    const shown = () => q.evalFn((k) => { const [f, v] = k.split('|'); return window.VR_DATA.figs[f].views.find((x) => x.id === v).marks.map((m) => m.box[0]); }, info.key);
+    await q.evalFn((k, m) => window.HubFix.save(k, m), info.key, mk(10)); await sleep(300); // 這台沒登入（離線）時存：留在 pending
+    db[at] = { key: info.key, marks: JSON.stringify(mk(50)), by: 'other', updatedAt: Date.now() + 1000 }; // 別台之後存了較新的
+    await toasts(q);
+    await q.evalFn((u) => window.__fbAuth.set(u), C); await sleep(1500);
+    assert(JSON.parse(db[at].marks)[0].box[0] === 50, '雲端較新的校正被蓋掉：' + db[at].marks);
+    const pend = await q.evalFn(() => window.HubFix.pending().length), box = await shown();
+    assert(pend === 0 && box.join() === '50', JSON.stringify({ pend, box }));
+    assert((await toasts(q)).some((x) => /比這台離線時存的新/.test(x)), '要提示管理員');
+    await q.evalFn(() => window.__fbAuth.set(null)); await sleep(300);
+    db[at].updatedAt = Date.now() - 60000;
+    await q.evalFn((k, m) => window.HubFix.save(k, m), info.key, mk(20)); await sleep(300);
+    await q.evalFn((u) => window.__fbAuth.set(u), C); await sleep(1500);
+    assert(JSON.parse(db[at].marks)[0].box[0] === 20 && (await q.evalFn(() => window.HubFix.pending().length)) === 0, '雲端較舊時要重傳：' + db[at].marks);
+    await q.close();
+  });
 } finally { await br.close(); server.closeAllConnections && server.closeAllConnections(); server.close(); }
 for (const r of results) console.log(r.join('  '));
 console.log(`\n${results.length - failures}/${results.length} 通過`);

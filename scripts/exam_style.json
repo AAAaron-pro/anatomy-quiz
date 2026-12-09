@@ -1,5 +1,5 @@
 {
- "_說明": "考古題風格層（2026-12-02）：AI 題改成考古題式短題幹短選項、依「泰慶生殖家禽-考古整理」補題並標考古構造、補充投影片 Vulvo-Vaginal Sphincter。由 scripts/exam_style.py 套用，格式檢查在 tests/exam_style_test.py。 2026-12-09（對抗式檢查 b6 D18）：英文詳解裡的「考古整理」改 past-exam summary；q_ai_cl_* 12 題詳解寫出舊講義卡片代號（c_*）與其他題號（q_*）的地方用 explainFix 刪掉（題號那句是出題時的備註「比較：既有題…」，對學生沒意義）。 2026-12-09（b6 D13）：禽類 fnfix 26 題題幹含只有正解才有的字根（例 Eyelid…→Upper eyelid），改寫題幹並換成同區域、真會混淆的干擾項（例 頸總動脈三分支互為干擾、上下眼瞼與第三眼瞼）；also 記前一版套用後的指紋，可直接套到已組好的 data.js。",
+ "_說明": "考古題風格層（2026-12-02）：AI 題改成考古題式短題幹短選項、依「泰慶生殖家禽-考古整理」補題並標考古構造、補充投影片 Vulvo-Vaginal Sphincter。由 scripts/exam_style.py 套用，格式檢查在 tests/exam_style_test.py。 2026-12-09（對抗式檢查 b6 D18）：英文詳解裡的「考古整理」改 past-exam summary；q_ai_cl_* 12 題詳解寫出舊講義卡片代號（c_*）與其他題號（q_*）的地方用 explainFix 刪掉（題號那句是出題時的備註「比較：既有題…」，對學生沒意義）。 2026-12-09（b6 D13）：禽類 fnfix 26 題題幹含只有正解才有的字根（例 Eyelid…→Upper eyelid），改寫題幹並換成同區域、真會混淆的干擾項（例 頸總動脈三分支互為干擾、上下眼瞼與第三眼瞼）；also 記前一版套用後的指紋，可直接套到已組好的 data.js。 2026-12-09 第 3 輪（b6 leak2 生殖 11 題、禽類 7 題舊 fnfix）：repro short 9 題改題幹或選項（also 記前一版短版指紋）、add 2 題（q_x3_vperineal 干擾項換成內陰部動脈其他分支、q_x3_crem_fn 干擾項換成肉膜起皺），正解位置不變、題幹不再和正解共用其他選項沒有的字段；avian fnfix 7 題題幹改短、選項字不出現在題幹。",
  "repro": {
   "short": {
    "q_cloze_bursa": {
@@ -234,12 +234,15 @@
    },
    "q_ai_sow_cervix_mc": {
     "from": "872132b07ddc",
-    "q": "What is the main function of the sow's interdigitating cervical prominences?",
+    "q": "Main role of the interdigitating pads in the sow's cervix?",
     "opts": [
      "Let only motile sperm pass",
-     "Lock the boar's glans for intracervical ejaculation",
+     "Lock the boar's corkscrew glans",
      "Store semen in a fornix",
      "Stop backflow into the vestibule"
+    ],
+    "also": [
+     "e9e7504915bd"
     ]
    },
    "q_ai_sow_cervix_cloze": {
@@ -276,12 +279,15 @@
    },
    "q_ai_gen_vagina_epithelium_mc": {
     "from": "ffb79d3eb532",
-    "q": "Where is the epithelial boundary between the cranial and caudal vagina of the cow?",
+    "q": "In the cow, where is the epithelial border between cranial and caudal vagina?",
     "opts": [
-     "External os of cervix",
+     "External os of cervix (cranial vagina)",
      "Vestibulovaginal sphincter / urethral orifice",
      "Opening of Gartner's duct",
      "Opening of the greater vestibular gland"
+    ],
+    "also": [
+     "e6f39f59f43c"
     ]
    },
    "q_ai_gen_vagina_epithelium_sa": {
@@ -370,12 +376,15 @@
    },
    "q_ai_stallion_penis_mc": {
     "from": "3ebdbbc9dfa1",
-    "q": "Which compares the urethral region of the stallion and ram correctly?",
+    "q": "Stallion vs. ram: which is correct about the glans tip?",
     "opts": [
      "Ram also has a glans fossa and sinus",
      "Ram has no glans fossa; free urethral process",
      "Both have a vascular penis",
      "Stallion's sinus is at the process tip"
+    ],
+    "also": [
+     "4e2d72eef3e5"
     ]
    },
    "q_ai_ram_tract_sigmoid_mc": {
@@ -758,10 +767,13 @@
     "from": "ca32376a80fa",
     "q": "Which is true of the penile dorsal groove?",
     "opts": [
-     "Dorsal midline groove of the tunica albuginea",
+     "Shallow midline dip in the tunica albuginea",
      "Holds the urethra",
      "Holds the retractor penis",
      "Notch between the crura"
+    ],
+    "also": [
+     "f67a92eba6d6"
     ]
    },
    "q_ai_cl_043": {
@@ -1229,12 +1241,15 @@
    },
    "q_ai_cl_098": {
     "from": "38f15e68c814",
-    "q": "Pararectal fossa vs. ischiorectal fossa?",
+    "q": "Which is true of the pararectal vs. ischiorectal fossa?",
     "opts": [
-     "Both peritoneal",
-     "Pararectal peritoneal; ischiorectal fat, perineal hernia",
-     "The reverse",
-     "Same space"
+     "Both lie in the peritoneal cavity",
+     "Pararectal is peritoneal; ischiorectal is fat-filled",
+     "Ischiorectal is peritoneal; pararectal is fat-filled",
+     "They are one continuous space"
+    ],
+    "also": [
+     "aecf0dc8b2d9"
     ]
    },
    "q_ai_cl_099": {
@@ -1338,9 +1353,12 @@
     "q": "Which is true of the external anal sphincter?",
     "opts": [
      "Smooth, involuntary",
-     "Striated, voluntary; inner smooth sphincter",
+     "Striated and voluntary",
      "Smooth, to caudal vertebrae",
      "Part of the pelvic diaphragm"
+    ],
+    "also": [
+     "17cebff10c8f"
     ]
    },
    "q_ai_cl_122": {
@@ -1668,12 +1686,13 @@
     "q": "Where is the vestibulovaginal sphincter?",
     "opts": [
      "At the vulvar cleft",
-     "Vagina–vestibule junction, just cranial to the urethral opening",
+     "Just cranial to the external urethral orifice",
      "Cervix–fornix junction",
      "Mid-vestibule"
     ],
     "also": [
-     "6b12e6c24f34"
+     "6b12e6c24f34",
+     "507971687912"
     ]
    },
    "q_ai_cl_158": {
@@ -1749,10 +1768,13 @@
     "from": "9c2f88c7b5ba",
     "q": "How is the vaginal fornix formed?",
     "opts": [
-     "Cervix projects into the vagina",
+     "Cervix protrudes into its lumen",
      "Fold from sphincter contraction",
      "Recess behind the last cervical ring",
      "Peritoneal pouch"
+    ],
+    "also": [
+     "6e1d1e37687d"
     ]
    },
    "q_ai_cl_167": {
@@ -2024,9 +2046,12 @@
     "q": "What is the vestibular bulb?",
     "opts": [
      "Erectile tissue medial to constrictor vestibuli",
-     "Fat pad",
-     "Row of small glands",
+     "Fat pad lateral to constrictor vestibuli",
+     "Row of minor vestibular glands",
      "Sphincter at vaginal ostium"
+    ],
+    "also": [
+     "135807b86a0e"
     ]
    },
    "q_ai_cl_194": {
@@ -4146,7 +4171,7 @@
    {
     "id": "q_x3_vperineal",
     "type": "mc",
-    "q": "Which branch of the internal pudendal supplies the perineal skin and scrotum?",
+    "q": "Which internal pudendal branch supplies the caudal scrotum?",
     "badges": [
      "important"
     ],
@@ -4162,8 +4187,8 @@
     "opts": [
      "Ventral perineal a.",
      "Artery of the penis",
-     "Testicular a.",
-     "Caudal gluteal a."
+     "Urethral a.",
+     "Prostatic a."
     ],
     "ans": 0
    },
@@ -4215,7 +4240,7 @@
    {
     "id": "q_x3_crem_fn",
     "type": "mc",
-    "q": "The cremaster helps testis temperature by:",
+    "q": "How does the cremaster help regulate scrotal temperature?",
     "badges": [
      "important"
     ],
@@ -4223,8 +4248,8 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Contraction draws the testis toward the inguinal ring (warmer).",
-    "explainZh": "收縮把睪丸拉向腹股溝環（較溫暖）。",
+    "explain": "Contraction draws the testis toward the inguinal ring (warmer); wrinkling the scrotal skin is the tunica dartos.",
+    "explainZh": "收縮把睪丸拉向腹股溝環（較溫暖）；讓陰囊皮膚起皺的是肉膜（tunica dartos）。",
     "units": [
      "cremaster-muscle"
     ],
@@ -4232,7 +4257,7 @@
      "Pulling the testis toward the body",
      "Secreting sweat",
      "Cooling arterial blood",
-     "Making testosterone"
+     "Wrinkling the scrotal skin"
     ],
     "ans": 0
    },
@@ -10915,7 +10940,7 @@
      "Snood",
      "Wattle"
     ],
-    "q": "Which structure is this: “Paired fleshy skin flaps hanging below the lower beak; sexual signal and heat loss.”?"
+    "q": "Paired fleshy skin flaps hanging below the lower beak?"
    },
    "av_fn_rhamphotheca": {
     "from": "ea7cbb6d18dc",
@@ -11550,7 +11575,7 @@
      "Feather",
      "Uropygial gland"
     ],
-    "q": "Organ that forms the body's outer barrier and grows feathers?"
+    "q": "Thin, dry, nearly avascular body covering of birds?"
    },
    "av_fn_groin": {
     "from": "b74e24d58f96",
@@ -12321,7 +12346,7 @@
      "Pneumatic bone",
      "Trachea"
     ],
-    "q": "Bellows that move air through the lungs?"
+    "q": "Thin-walled bellows driving one-way airflow in birds?"
    },
    "av_fn_syrinx": {
     "from": "8e1b8cec54ba",
@@ -12331,7 +12356,7 @@
      "Trachea",
      "Glottis"
     ],
-    "q": "Vocal organ at the tracheal bifurcation?"
+    "q": "Bird's vocal organ, where the windpipe divides into the bronchi?"
    },
    "av_fn_cervical-air-sac": {
     "from": "27c7a5bfd3b1",
@@ -12457,7 +12482,7 @@
      "Perirenal diverticulum",
      "Vertebral diverticulum"
     ],
-    "q": "Which structure is this: “Diverticulum of the interclavicular air sac lying inside the thorax, around the heart and sternum.”?"
+    "q": "Interclavicular air sac extension around the heart and sternum?"
    },
    "av_fn_thoracic-vertebra": {
     "from": "eb8cd675805f",
@@ -12749,7 +12774,7 @@
      "Left atrium",
      "Right ventricle"
     ],
-    "q": "Chamber receiving blood from the pulmonary veins?"
+    "q": "Chamber receiving oxygenated blood back from the lungs?"
    },
    "av_fn_ascending-aorta": {
     "from": "534e53a42dca",
@@ -13241,7 +13266,7 @@
      "Harderian gland",
      "Sclera"
     ],
-    "q": "Which structure is this: “The upper, lower and third ones together protect the eyeball, spread tears and keep the cornea transparent.”?"
+    "q": "Set of upper, lower and third folds that cover the avian eye?"
    },
    "av_fn_upper-eyelid": {
     "from": "4d26318343a5",
@@ -15484,5 +15509,267 @@
    "n4",
    "sa1"
   ]
+ },
+ "neuro": {
+  "textOnly": true,
+  "_說明": "題庫來源在 repo 外（../神經/v3、../肌肉/v1）；只改題目文字去掉洩題（b6 leak2、a_content2 第 3 輪），正解位置不變。",
+  "short": {
+   "q_ne_c5a": {
+    "from": "8552a64db392",
+    "q": "Which fiber type links the two cerebral hemispheres?",
+    "opts": [
+     "Commissural fibers",
+     "Projection fibers",
+     "Climbing fibers",
+     "Association fibers"
+    ]
+   },
+   "q_ne_c10b": {
+    "from": "422d24671083",
+    "q": "Which midbrain region surrounds the channel joining the 3rd and 4th ventricles?",
+    "opts": [
+     "Red nucleus",
+     "Periaqueductal gray matter",
+     "Substantia nigra",
+     "Oculomotor nucleus"
+    ]
+   },
+   "q_ne_c13a": {
+    "from": "e0e961bcfc31",
+    "q": "The pyramidal tract consists of the corticospinal tract and the:",
+    "opts": [
+     "Corticonuclear (corticobulbar) tract",
+     "Corticopontine tract",
+     "Corticorubral tract",
+     "Rubrospinal tract"
+    ]
+   },
+   "q_ne_x3": {
+    "from": "749d357c99cf",
+    "q": "Which opening connects the lateral ventricle with the third ventricle?",
+    "opts": [
+     "Lateral aperture of the 4th ventricle",
+     "Mesencephalic aqueduct",
+     "Interventricular foramen",
+     "Central canal"
+    ]
+   },
+   "q_ne_s4d": {
+    "from": "a4d4dfc35688",
+    "q": "Which sensors detect stretch of hollow organs and vessel walls?",
+    "opts": [
+     "Proprioceptors",
+     "Tactile corpuscles",
+     "Baroreceptors",
+     "Muscle spindles"
+    ]
+   },
+   "q_ne_s7a": {
+    "from": "ffad676fa827",
+    "q": "Which proprioceptor signals muscle tension rather than length?",
+    "opts": [
+     "Golgi tendon organ",
+     "Joint capsule receptor",
+     "Ruffini corpuscle",
+     "Muscle spindle"
+    ]
+   },
+   "q_ne_s12f": {
+    "from": "16e161c23d82",
+    "q": "The utricle, saccule and semicircular ducts together form the:",
+    "opts": [
+     "Tympanic cavity",
+     "Bony cochlea",
+     "Spiral organ",
+     "Vestibular complex"
+    ]
+   },
+   "q_ne_y7": {
+    "from": "2b53a232f72f",
+    "q": "The receptor ridge at the dilated end of each semicircular duct is the:",
+    "opts": [
+     "Crista ampullaris",
+     "Macula",
+     "Otolith membrane",
+     "Spiral organ"
+    ]
+   }
+  }
+ },
+ "muscle": {
+  "textOnly": true,
+  "_說明": "題庫來源在 repo 外（../神經/v3、../肌肉/v1）；只改題目文字去掉洩題（b6 leak2、a_content2 第 3 輪），正解位置不變。",
+  "short": {
+   "q_mu_g1c": {
+    "from": "9649af607a0d",
+    "q": "Which layer of the joint capsule produces joint fluid?",
+    "opts": [
+     "Periosteum",
+     "Synovial membrane",
+     "Fibrous layer",
+     "Articular cartilage"
+    ]
+   },
+   "q_mu_g9b": {
+    "from": "4e65aef82be6",
+    "q": "Which skin muscle covers the lateral thorax and abdomen?",
+    "opts": [
+     "Sphincter colli superficialis",
+     "Platysma",
+     "Cutaneus trunci",
+     "Frontalis"
+    ]
+   },
+   "q_mu_g11c": {
+    "from": "ccfa3746b96e",
+    "q": "Which ligament bridges the acetabular notch?",
+    "opts": [
+     "Acetabular lip (labrum)",
+     "Ligament of the femoral head",
+     "Accessory femoral ligament",
+     "Transverse acetabular ligament"
+    ]
+   },
+   "q_mu_t2b": {
+    "from": "ff358e6480e3",
+    "q": "Which muscle forms the dorsal border of the jugular groove?",
+    "opts": [
+     "Sternocephalicus",
+     "Omotransversarius",
+     "Brachiocephalicus",
+     "Sternohyoideus"
+    ]
+   },
+   "q_mu_t17c": {
+    "from": "808054c19338",
+    "q": "Where does the external jugular vein run in the neck?",
+    "opts": [
+     "Deep to the trachea",
+     "Inside the carotid sheath",
+     "Between brachiocephalicus and sternocephalicus",
+     "Between the longus colli muscles"
+    ]
+   },
+   "q_mu_t8e": {
+    "from": "c48bdf4d425f",
+    "q": "The sternothyroideus inserts on which structure?",
+    "opts": [
+     "Thyroid gland",
+     "Basihyoid bone",
+     "Cricoid cartilage",
+     "Thyroid cartilage"
+    ]
+   },
+   "q_mu_t10c": {
+    "from": "c9fd9f645959",
+    "q": "Which part of the brachiocephalicus lies cranial to the clavicular intersection?",
+    "opts": [
+     "sternocephalicus",
+     "cleidocephalicus",
+     "omotransversarius",
+     "cleidobrachialis"
+    ]
+   },
+   "q_mu_t18d": {
+    "from": "d81177f2f69b",
+    "q": "The serratus ventralis inserts on which part of the scapula?",
+    "opts": [
+     "Dorsal part of the costal surface",
+     "Spine",
+     "Subscapular fossa",
+     "Dorsal border (scapular cartilage)"
+    ]
+   },
+   "q_mu_x4t": {
+    "from": "ed20c65a98f5",
+    "q": "Which muscle runs from the lumbar transverse processes to the last rib?",
+    "opts": [
+     "Scalenus",
+     "Rectus thoracis",
+     "Levatores costarum",
+     "Retractor costae"
+    ]
+   },
+   "q_mu_h8d": {
+    "from": "e8e7fbfe4a5b",
+    "q": "The common carotid artery divides into which two arteries?",
+    "opts": [
+     "External carotid and vertebral",
+     "Internal carotid and basilar",
+     "Maxillary and lingual",
+     "Internal and external carotid"
+    ]
+   },
+   "q_mu_h11a": {
+    "from": "54f2ac6a7864",
+    "q": "Which nerve supplies the mimetic muscles?",
+    "opts": [
+     "Accessory nerve (XI)",
+     "Mandibular nerve (V3)",
+     "Facial nerve (VII)",
+     "Hypoglossal nerve (XII)"
+    ]
+   },
+   "q_mu_h11d": {
+    "from": "61150add6b61",
+    "q": "Which nerves supply the pharyngeal constrictors?",
+    "opts": [
+     "Facial and hypoglossal",
+     "Facial and trigeminal",
+     "Glossopharyngeal and hypoglossal",
+     "Glossopharyngeal and vagus"
+    ]
+   },
+   "q_mu_h17c": {
+    "from": "f3eae51e6c60",
+    "q": "Which parts of the facial nerve cross the masseter to the lips?",
+    "opts": [
+     "Cervical branch",
+     "Auriculopalpebral nerve",
+     "Caudal auricular nerve",
+     "Dorsal and ventral buccal branches"
+    ]
+   },
+   "q_mu_h19b": {
+    "from": "d5b15e118890",
+    "q": "Which nerve is motor to the intrinsic and extrinsic tongue muscles?",
+    "opts": [
+     "Lingual nerve",
+     "Hypoglossal nerve",
+     "Facial nerve",
+     "Glossopharyngeal nerve"
+    ]
+   },
+   "q_mu_h19c": {
+    "from": "5f22382b855e",
+    "q": "Which muscle is supplied by the glossopharyngeal nerve alone?",
+    "opts": [
+     "Hyopharyngeus",
+     "Stylopharyngeus",
+     "Thyropharyngeus",
+     "Genioglossus"
+    ]
+   },
+   "q_mu_x5h": {
+    "from": "d3ca63f101f9",
+    "q": "Which salivary gland lies in the floor of the orbit, deep to the cheekbone?",
+    "opts": [
+     "Zygomatic gland",
+     "Parotid gland",
+     "Lacrimal gland",
+     "Mandibular gland"
+    ]
+   }
+  },
+  "explainFix": {
+   "q_mu_h19c": {
+    "explain": "The stylopharyngeus (caudal) is the only pharyngeal muscle supplied by the glossopharyngeal nerve (IX) alone; the constrictors get the pharyngeal plexus (IX + X) and the genioglossus gets XII.",
+    "explainZh": "莖咽肌（尾側）是唯一只由舌咽神經（IX）支配的咽肌；咽縮肌由咽神經叢（IX＋X）支配，頦舌肌由舌下神經（XII）支配。"
+   },
+   "q_mu_t17c": {
+    "explain": "It runs superficially in the jugular groove, between the brachiocephalicus (dorsal) and sternocephalicus (ventral).",
+    "explainZh": "外頸靜脈淺淺地走在頸靜脈溝裡，背側是臂頭肌、腹側是胸骨頭肌。"
+   }
+  }
  }
 }

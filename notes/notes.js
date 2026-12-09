@@ -57,9 +57,9 @@ function match(m) {
 let fresh = null;
 const els = new Map(); // id → { el, sig }：卡片節點留著重用，搜尋／篩選／關閉編輯器只增減有變的節點，不整面重建
 function cardEl(m) {
-  const sig = m.updatedAt + '|' + (m.tier || '') + '|' + (m.tierLabel || '');
+  const sig = cardHtml(m); // 簽名＝卡片 HTML 本身：卡上顯示的任何欄位變了都會重建（同步合起來的標籤、接過來的內文不改 updatedAt，b10 #4）
   let c = els.get(m.id);
-  if (!c || c.sig !== sig) { const t = document.createElement('template'); t.innerHTML = cardHtml(m); c = { el: t.content.firstChild, sig }; els.set(m.id, c); }
+  if (!c || c.sig !== sig) { const t = document.createElement('template'); t.innerHTML = sig; c = { el: t.content.firstChild, sig }; els.set(m.id, c); }
   return c.el;
 }
 function render() {
@@ -77,6 +77,7 @@ function render() {
   $('tierf').innerHTML = TIERS.some(t => tiers[t[0]]) ? '<span class="lbl">標示</span>' + TIERS.filter(t => tiers[t[0]]).map(t => '<button type="button" class="chip tier-chip t-' + t[0] + '" data-tier="' + t[0] + '" aria-pressed="' + (F.tiers.indexOf(t[0]) >= 0) + '"><span class="sw"></span>' + t[1] + '<i>' + tiers[t[0]] + '</i></button>').join('') : '';
   $('tagf').innerHTML = tags.length ? '<span class="lbl">標籤</span>' + tags.slice(0, 16).map(t => '<button type="button" class="chip" data-tag="' + esc(t[0]) + '" aria-pressed="' + (F.tag === t[0]) + '">#' + esc(t[0]) + '<i>' + t[1] + '</i></button>').join('') : '';
   saveF();
+  renderTools(all.length);
 
   if (!all.length) {
     els.clear();
@@ -115,7 +116,44 @@ document.addEventListener('click', e => {
   if ((el = t.closest('[data-open]'))) { openEditor(el.dataset.open); return; }
   if (t.closest('[data-add]') || t.closest('#addBtn')) { openPicker(); return; }
   if (t.closest('[data-reset]')) { F.q = ''; F.mod = ''; F.tag = ''; F.tiers = ['key', 'note', 'base']; $('q').value = ''; render(); return; }
+  if ((el = t.closest('[data-restore]'))) { restoreCard(el.dataset.restore); return; }
+  if (t.closest('[data-export]')) { exportAll(); return; }
 });
+
+// ---------- 備份（匯出）與最近刪除 ----------
+// 筆記只有這台裝置與雲端兩份，雲端誤刪就救不回來：可以整包下載成 JSON（含手寫）自己留一份（b8 B8-09；匯入這輪不做）。
+// 刪掉的卡一天內內文還留著（notes-store.js TRASH_MS）：toast 的「復原」只停 8 秒，這裡一直列到真的清掉為止（b10 #11）
+const tools = document.createElement('div');
+tools.className = 'chips'; tools.id = 'tools'; tools.setAttribute('role', 'group'); tools.setAttribute('aria-label', '備份與復原');
+document.querySelector('.filters').appendChild(tools);
+function renderTools(n) {
+  const tr = N.trash();
+  tools.innerHTML = (n ? '<button type="button" class="chip" data-export data-testid="notes-export">匯出全部筆記</button>' : '') +
+    (tr.length ? '<span class="lbl" title="刪除的卡一天內可以復原">最近刪除</span>' + tr.map(x => '<button type="button" class="chip" data-restore="' + esc(x.id) + '" aria-label="復原 ' + esc(x.en || x.zh || '卡片') + '" data-testid="notes-restore">↺ ' + esc(x.en || x.zh || '（未命名）') + '</button>').join('') : '');
+}
+function restoreCard(id) {
+  const x = N.trash().find(c => c.id === id), name = (x && (x.en || x.zh)) || '卡片';
+  if (N.restore(id)) { fresh = id; render(); toast('已復原：' + name); } else toast('復原不了：這張卡已經重新建立或超過期限');
+}
+let exporting = false;
+async function exportAll() {
+  if (exporting) return; exporting = true;
+  try {
+    const cards = []; let bad = 0;
+    for (const m of N.list()) {
+      const b = await N.getBody(m.id);
+      if (b.failed) bad++;
+      cards.push({ id: m.id, mod: m.mod || '', key: m.key || '', en: m.en || '', zh: m.zh || '', tags: m.tags || [], createdAt: m.createdAt, updatedAt: m.updatedAt, text: b.failed ? null : b.text, ink: b.failed ? null : b.ink });
+    }
+    const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ kind: 'ntuvm-notes', v: 1, exportedAt: d.toISOString(), cards })], { type: 'application/json' }));
+    a.download = '筆記備份-' + day + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast(bad ? '已匯出 ' + cards.length + ' 張；其中 ' + bad + ' 張讀不到內容（這台裝置的筆記資料庫打不開），檔案裡只有名稱與標籤' : '已匯出 ' + cards.length + ' 張筆記（含手寫）');
+  } finally { exporting = false; }
+}
 $('q').addEventListener('input', e => { F.q = e.target.value; render(); });
 addEventListener('hubnotes-change', e => {
   const d = e.detail || {};
@@ -228,26 +266,20 @@ $('pick').addEventListener('click', async e => {
 });
 
 // ---------- 編輯卡片 ----------
-// gen／savedGen：改了幾次、存到第幾次（不相等＝還有沒存的）；base＝載入時的內文版本，存檔時交給 putBody 比對有沒有被別的分頁／裝置改過
-let edId = null, ink = null, saveT = 0, nameT = 0, delArm = 0, armAt = 0, loading = false, gen = 0, savedGen = 0, base, warned = 0, giveUp = false;
+// gen／savedGen：改了幾次、存到第幾次（不相等＝還有沒存的）；ES＝這次打開的編輯器狀態（N.save 的 ed：內文版本、已提醒過的上限等級）
+let edId = null, ink = null, saveT = 0, nameT = 0, delArm = 0, armAt = 0, loading = false, gen = 0, savedGen = 0, ES = { base: undefined, warned: 0 }, giveUp = false;
 const unsaved = () => gen !== savedGen;
 function setSaved(t) { $('edSaved').textContent = t; }
 function scheduleSave() { if (loading) return; gen++; setSaved('編輯中…'); clearTimeout(saveT); saveT = setTimeout(flush, 700); }
-const SAVED = N.SAVED;
 async function flush(leaving) {
   clearTimeout(saveT); saveT = 0;
   if (!edId || loading || !unsaved()) return;
   const id = edId, g = gen, body = { text: $('edText').value, ink: ink.get(), bak: ink.cleared() };
-  const r = await N.putBody(id, body, leaving === true ? { leaving: true, base } : { base });
+  const r = await N.save(id, body, leaving === true, ES); // 和臨時筆記共用（shared/notes-store.js）
   if (edId !== id) return;
-  if (r.code !== 'gone') base = r.bv; // 清單沒寫成（list）內文也可能已經換版：一律跟上，下次存檔才不會把自己上一版當成別人改的
-  if (r.code === 'ok' || r.code === 'stashed') { savedGen = Math.max(savedGen, g); giveUp = false; }
-  if (r.copy) toast('這張卡剛才在別的分頁或裝置也改過：那一版另存成「衝突副本」卡，這裡存的是你現在寫的');
-  const lim = r.code === 'ok' ? N.limitNote(body) : '', lv = !lim ? 0 : /不會同步到雲端/.test(lim) ? 2 : 1;
-  if (lv > warned) toast(lim); // 快到上限、超過上限各提醒一次
-  warned = lv;
-  if (!unsaved() || r.code !== 'ok') setSaved((SAVED[r.code] || SAVED.fail) + (lim ? '・' + lim : ''));
-  if (r.code !== 'ok' && r.code !== 'stashed' && !leaving) toast(SAVED[r.code] || SAVED.fail);
+  if (r.ok) { savedGen = Math.max(savedGen, g); giveUp = false; }
+  if (r.tips.length) toast(r.tips.join('；'));
+  if (!unsaved() || r.code !== 'ok') setSaved(r.saved);
 }
 function renderTags() {
   const m = N.get(edId); if (!m) return;
@@ -276,7 +308,7 @@ function flushNames() { // 名稱：停手 600ms、離開欄位、關閉或離�
 async function openEditor(id, focusName) {
   const m = N.get(id); if (!m) return;
   if (edId && edId !== id) { commitTag(); flushNames(); await flush(); }
-  edId = id; loading = true; gen = savedGen = 0; warned = 0; base = m.bv; giveUp = false;
+  edId = id; loading = true; gen = savedGen = 0; ES = { base: m.bv, warned: 0 }; giveUp = false;
   const go = hrefOf(m), locked = m.mod && isLocked(m.mod);
   $('ed').style.setProperty('--uc', uc(m.mod));
   $('edEn').value = m.en || ''; $('edZh').value = m.zh || ''; $('edTagIn').value = '';
@@ -292,7 +324,7 @@ async function openEditor(id, focusName) {
   $('edText').value = b.text; ink.load(b.ink, b.bak);
   $('edBody').scrollTop = 0;
   loading = false;
-  const lim = N.limitNote(b); if (lim) { setSaved(lim); warned = /不會同步到雲端/.test(lim) ? 2 : 1; }
+  const lim = N.limitNote(b); if (lim) { setSaved(lim); ES.warned = /不會同步到雲端/.test(lim) ? 2 : 1; }
   try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (e) {}
   if (focusName) $('edEn').focus();
 }
@@ -301,10 +333,10 @@ async function reloadEditor() { // 別的分頁或裝置改了這張卡：沒有
   if (!m) { edId = null; closeEditor(); toast('這張卡在別的分頁或裝置被刪除了'); return; }
   if (!nameT) { $('edEn').value = m.en || ''; $('edZh').value = m.zh || ''; }
   renderTags();
-  if (m.bv === base || unsaved() || loading) return; // 內文沒變（只是改名、標籤、標示等級）就不動打字框與手寫板
+  if (m.bv === ES.base || unsaved() || loading) return; // 內文沒變（只是改名、標籤、標示等級）就不動打字框與手寫板
   const b = await N.getBody(id);
   if (edId !== id || unsaved() || b.failed) return;
-  loading = true; $('edText').value = b.text; ink.load(b.ink, b.bak); loading = false; base = m.bv;
+  loading = true; $('edText').value = b.text; ink.load(b.ink, b.bak); loading = false; ES.base = m.bv;
   setSaved('已換成別的分頁或裝置剛存的內容');
 }
 const isBlank = m => !m.mod && !m.key && !String(m.en).trim() && !String(m.zh).trim() && !(m.tags || []).length && !m.hasText && !m.hasInk;
@@ -350,7 +382,7 @@ $('edDel').addEventListener('click', async e => {
   edId = null; $('ed').close();
   await N.remove(id);
   render();
-  toast('已刪除：' + name, ['復原', () => { if (N.restore(id)) { fresh = id; render(); toast('已復原：' + name); } else toast('復原不了：這張卡已經重新建立或超過期限'); }]);
+  toast('已刪除：' + name + '（一天內可以在上方「最近刪除」復原）', ['復原', () => restoreCard(id)]);
 });
 // 離開頁面或分頁被切走：還沒存的名稱與內文立刻落地（內文先同步寫進暫存，IndexedDB 來不及也不會丟）
 function leave() { if (edId) commitTag(); flushNames(); if (edId && unsaved()) flush(true); }

@@ -22,6 +22,7 @@
   'use strict';
   var DAY = 864e5, SESS_MAX = 60;
   var TOL = 120000; // 容忍的時鐘誤差（2 分鐘）：自動對時的裝置誤差不到 1 秒
+  // shortcut: 時鐘快超過 2 分鐘的裝置，它寫的紀錄會被當成「未來」讓給別台（規則 2）；真的常遇到再改成每筆紀錄帶伺服器時間
 
   function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : null; }
   function num(x) { return +x || 0; }
@@ -219,13 +220,14 @@
 
   // 有考試日期時的複習計畫：未學的平均分到「考前最後一天」之前學完；考前最後一天只複習、不學新的。
   // 緩衝固定 1 天：緩衝天數若跟著剩下幾天變（例如剩 14 天以上留 3 天），每天重算時緩衝永遠排在明天之後，考前一天還在學新（b3 B3-08）。
+  // 已經是考前最後一天（明天就考）卻還沒學完：今天就要把剩下的學完，不能叫人不學（b12 B12-04）；照計畫走的話這天本來就沒有剩下的。
   // 複習量用今天實際到期的數（summarize 的 due），不再用「已學×6%」估計：實際到期數是那個估計的 2–3 倍（B3-16）
   function plan(sum, examDate, today) {
     if (!examDate) return null;
     var days = Math.round((Date.parse(examDate + 'T00:00:00') - today) / DAY);
     if (days === 0) return { today: true, days: 0 };
     if (!(days >= 1)) return { past: true, days: days };
-    var buffer = 1, learnDays = days - buffer;
+    var buffer = days > 1 ? 1 : 0, learnDays = days - buffer;
     var newLeft = Math.max(0, sum.total - sum.learned), newPerDay = learnDays > 0 ? Math.ceil(newLeft / learnDays) : 0;
     var due = Math.max(0, +sum.due || 0), minutes = Math.round((newPerDay * 45 + due * 12) / 60);
     return { days: days, buffer: buffer, learnDays: learnDays, newPerDay: newPerDay, due: due, minutes: minutes, feasible: minutes <= 180 };

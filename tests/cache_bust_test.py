@@ -2,7 +2,8 @@
 - HTML 的 src／href、JS 裡的 import（靜態、動態）與動態插入的 css／data.js 都帶 ?v=
 - 最底層的檔案一改，一路往上（引用它的 JS → HTML）的版本號都跟著變
 - 同一個模組在每個地方的網址一樣；重跑一次沒有變動；import 有循環會中止
-- 真的網站：跑完之後 shared／notes／runtime 沒有任何不帶版本號的本站 import
+- 真的網站：從各頁實際載入的 JS 一路追 import，找出會被瀏覽器載入的資料夾（不拿 cache_bust.JS_DIRS 當範圍：它漏了資料夾時這裡才抓得到，b9 C04）；
+  這些資料夾都要在 JS_DIRS 裡，跑完之後沒有任何不帶版本號的本站 import
 """
 import re
 import shutil
@@ -70,10 +71,27 @@ with tempfile.TemporaryDirectory() as t:
     except SystemExit:
         pass
 
+# 真的網站會載入哪些 JS：各頁的 <script src> 加上 JS 之間的 import（含動態 import）
+SRC_RE = re.compile(r'<script[^>]*\bsrc="((?!https?:|//)[^"?#]+\.js)')
+seen, todo = set(), []
+for rel in cache_bust.PAGES:
+    if (ROOT / rel).is_file():
+        todo += [((ROOT / rel).parent / m.group(1)).resolve() for m in SRC_RE.finditer((ROOT / rel).read_text(encoding="utf-8"))]
+while todo:
+    f = todo.pop()
+    if f in seen or not f.is_file():
+        continue
+    seen.add(f)
+    todo += [(f.parent / m.group(2)).resolve() for m in cache_bust.JS_REF.finditer(f.read_text(encoding="utf-8")) if m.group(2).endswith(".js")]
+LOADED = sorted({str(f.parent.relative_to(ROOT)) for f in seen if f.name != "data.js"})
+check({"shared", "notes", "runtime"} <= set(LOADED), f"追得到的 JS 資料夾太少（{LOADED}），這支測試的追蹤壞了")
+missing = [d for d in LOADED if d not in cache_bust.JS_DIRS]
+check(not missing, f"scripts/cache_bust.py 的 JS_DIRS 少了 {missing}：這些資料夾的 JS 會被頁面載入，裡面的 import 不會加版本號")
+
 # 真的網站（複製到暫存資料夾再跑）
 with tempfile.TemporaryDirectory() as t:
     r = Path(t)
-    for d in cache_bust.JS_DIRS:
+    for d in sorted(set(LOADED) | set(cache_bust.JS_DIRS)):
         shutil.copytree(ROOT / d, r / d)
     for rel in cache_bust.PAGES + [str(p.relative_to(ROOT)) for p in ROOT.glob("*/data.js")]:
         if (ROOT / rel).is_file():
@@ -82,7 +100,7 @@ with tempfile.TemporaryDirectory() as t:
     cache_bust.apply(r)
     check(cache_bust.apply(r) == 0, "真的網站：重跑一次不該有變動")
     imp = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*)(['"`])([^'"`]+)\1""")
-    for d in cache_bust.JS_DIRS:
+    for d in LOADED:
         for p in sorted((r / d).glob("*.js")):
             s = p.read_text(encoding="utf-8")
             for m in imp.finditer(s):

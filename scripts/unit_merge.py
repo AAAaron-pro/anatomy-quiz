@@ -116,6 +116,14 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         assert U[p].get("content"), f"[{uid}] unit_merge absorb：主單元 {p} 沒有內容"
         cu, pc = U[c], U[p]["content"]
         parts = pc.setdefault("parts", [])
+        for k, u in U.items():  # 改指主單元（b12 B12-07）或來源把它列在別的單元 parts：從別處搬過來，介紹跟著走
+            op = (u.get("content") or {}).get("parts")
+            if k == p or not op or not any(x[0] == c for x in op):
+                continue
+            moved = next(x for x in op if x[0] == c)
+            u["content"]["parts"] = [x for x in op if x[0] != c]
+            if not any(x[0] == c for x in parts):
+                parts.append(moved)
         cc = cu.pop("content", None)
         if cc:  # 只帶介紹第一段（位置與構成）；子部位自己的「考點」多是推論，不搬，避免把沒根據的句子升格
             old = next((x for x in parts if x[0] == c), None)
@@ -147,10 +155,22 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     return st
 
 
+def study_total(d: dict) -> int:
+    """首頁進度與考試計畫的分母＝排得進複習的構造數：可學（有內容、不是 generic、不是背景構造 ref；runtime/app.js 的 STUDY_UNITS）
+    而且圖上有它的框（app.js 的 rvUnits／bestMark：複習卡要指著圖上的框，沒有框的構造排不進複習，b12 B12-03）。
+    assemble.py 組裝時也用這一支；tests/units_total_test.py 檢查兩邊一致。
+    shortcut: 管理員校正在網頁上新增或拿掉的框不算（只看 data.js），校正讓某個構造有沒有框改變時首頁分母會差幾個；要精準得在首頁讀校正"""
+    views = {(f, v["id"]): v for f, fig in d.get("figs", {}).items() for v in fig.get("views", [])}
+
+    def framed(k, u):
+        return any(m.get("u") == k for a in u.get("apps") or [] for m in views.get((a.get("fig"), a.get("view")), {}).get("marks", []))
+
+    return sum(1 for k, u in d["units"].items() if u.get("content") and not u.get("generic") and u.get("tier") != "ref" and framed(k, u))
+
+
 def sync_total(uid: str, d: dict) -> None:
-    """直接改寫 data.js 的腳本（這支、exam_style.py、quiz_units.py）寫完後呼叫：可學單元數變了，首頁進度分母（shared/units.js 的 total）跟著改。
-    算法同 runtime/app.js 的 STUDY_UNITS 與 assemble.py 的 study_total；tests/units_total_test.py 檢查兩邊一致。"""
-    total = sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
+    """直接改寫 data.js 的腳本（這支、exam_style.py、quiz_units.py）寫完後呼叫：排得進複習的構造數變了，首頁進度分母（shared/units.js 的 total）跟著改。"""
+    total = study_total(d)
     p = ROOT / "shared" / "units.js"
     reg = json.loads(p.read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))
     for u in reg:

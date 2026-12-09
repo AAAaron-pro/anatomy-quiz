@@ -172,23 +172,24 @@ if (want('D-03')) {
     const before = await ev(p, () => [...document.querySelectorAll('.opts .opt')].map((b) => [b.querySelector('.k').textContent, +b.dataset.opt]));
     assert(before.map((x) => x[0]).join('') === 'ABCDE', '代號：' + JSON.stringify(before));
     await p.pressKey('5'); await sleep(120);
-    const r = await ev(p, (id) => { const q = window.VR_DATA.quiz.find((x) => x.id === id), bs = [...document.querySelectorAll('.opts .opt')]; return { v: document.querySelector('.verdict').textContent, rightAt: bs.findIndex((b) => +b.dataset.opt === q.ans), fifth: +bs[4].dataset.opt, ans: q.ans, att: window.VR.Store.mem.attempts.slice(-1)[0] }; }, q5);
+    const r = await ev(p, (id) => { const q = window.VR_DATA.quiz.find((x) => x.id === id), bs = [...document.querySelectorAll('.opts .opt')]; return { v: document.querySelector('.verdict').textContent, rightAt: bs.findIndex((b) => +b.dataset.opt === q.ans), fifth: +bs[4].dataset.opt, ans: q.ans, picked: bs.findIndex((b) => b.classList.contains('wrong')), n: window.VR.Store.mem.sessions.reduce((a, x) => a + x.n, 0) }; }, q5);
     assert(!/undefined/.test(r.v), r.v);
     assert(r.v.replace(/^.*正解：\s*/, '') === 'ABCDE'[r.rightAt], `判定「${r.v}」，正解在第 ${r.rightAt + 1} 個`);
-    assert(r.att && r.att.qid === q5 && r.att.ok === (r.fifth === r.ans), '按 5 應該選到顯示的第 5 個：' + JSON.stringify(r));
+    assert(r.n === 1 && (r.fifth === r.ans ? r.picked < 0 && r.rightAt === 4 : r.picked === 4), '按 5 應該選到顯示的第 5 個：' + JSON.stringify(r)); // 作答流水已不寫（b10 #3）：看畫面上標成選錯的是第幾個
     return `${q5}：按 5 → ${r.v}`;
   });
   await check('[D-03／b6-D3][neuro] 是非題（2 選項）：數字鍵 3、4、9 不作答、不記錯；2 選到第 2 個', async () => {
     const tf = await ev(p, () => (window.VR_DATA.quiz.find((q) => q.type === 'mc' && q.opts.length === 2) || {}).id); assert(tf, '題庫裡沒有是非題');
     await gotoQ(tf);
-    const a0 = await ev(p, () => ({ att: window.VR.Store.mem.attempts.length, order: [...document.querySelectorAll('.opts .opt')].map((b) => +b.dataset.opt) }));
+    const nAns = 'window.VR.Store.mem.sessions.reduce((a, x) => a + x.n, 0)';
+    const a0 = await ev(p, (nAns) => ({ att: eval(nAns), order: [...document.querySelectorAll('.opts .opt')].map((b) => +b.dataset.opt) }), nAns);
     assert(a0.order.join() === '0,1', '是非題不洗：' + a0.order);
     for (const k of ['3', '4', '9']) { await p.pressKey(k); await sleep(80); }
-    const a1 = await ev(p, (id) => ({ att: window.VR.Store.mem.attempts.length, v: !!document.querySelector('.verdict'), n: window.VR.Store.mem.qwrong[id].n }), tf);
+    const a1 = await ev(p, (id, nAns) => ({ att: eval(nAns), v: !!document.querySelector('.verdict'), n: window.VR.Store.mem.qwrong[id].n }), tf, nAns);
     assert(a1.att === a0.att && !a1.v && a1.n === 1, '按 3／4／9 不該作答：' + JSON.stringify(a1));
     await p.pressKey('2'); await sleep(120);
-    const a2 = await ev(p, () => ({ att: window.VR.Store.mem.attempts.length, pick: window.VR.Store.mem.attempts.slice(-1)[0], v: document.querySelector('.verdict').textContent, ans: window.VR_DATA.quiz.find((x) => x.id === window.VR.quizQ().id).ans }));
-    assert(a2.att === a0.att + 1 && /正解：[AB]$/.test(a2.v) && a2.pick.ok === (a2.ans === 1), JSON.stringify(a2));
+    const a2 = await ev(p, (nAns) => ({ att: eval(nAns), wrongAt: [...document.querySelectorAll('.opts .opt')].findIndex((b) => b.classList.contains('wrong')), v: document.querySelector('.verdict').textContent, ans: window.VR_DATA.quiz.find((x) => x.id === window.VR.quizQ().id).ans }), nAns);
+    assert(a2.att === a0.att + 1 && /正解：[AB]$/.test(a2.v) && (a2.ans === 1 ? a2.wrongAt < 0 : a2.wrongAt === 1), JSON.stringify(a2));
     return `${tf}：3／4／9 無反應，2 → ${a2.v}`;
   });
   await check('[neuro] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
@@ -308,19 +309,19 @@ if (want('D-10')) {
   const A = await open('repro', 'quiz');
   const tab2 = async () => { const t = await br.client.send('Target.createTarget', { url: 'about:blank', browserContextId: A.browserContextId }); const a = await br.client.send('Target.attachToTarget', { targetId: t.targetId, flatten: true }); const s = new PageSession(br, br.client, A.browserContextId, t.targetId, a.sessionId); await s.init(); return s; };
   const wrong = async (p, n, skip) => { const out = []; for (let i = 0; i < 60 && out.length < n; i++) { const id = await ev(p, (skip) => { const cur = window.VR.quizQ(), q = cur && window.VR_DATA.quiz.find((x) => x.id === cur.id); if (!q || q.type !== 'mc' || skip.indexOf(q.id) >= 0) return null; const acc = q.accept && q.accept.length ? q.accept : [q.ans]; document.querySelector('[data-opt="' + q.opts.map((_, k) => k).find((k) => acc.indexOf(k) < 0) + '"]').click(); return q.id; }, skip.concat(out)); if (id) out.push(id); await click(p, '[data-qnav="1"]'); await sleep(40); } return out; };
-  const mem = (p) => ev(p, () => { const m = window.VR.Store.mem; return { att: m.attempts.length, ss: m.sessions.length, qw: Object.keys(m.qwrong).filter((k) => m.qwrong[k].n > 0), weak: Object.keys(m.units).filter((k) => m.units[k].weak).length }; });
-  const disk = (p) => ev(p, () => { const l = JSON.parse(localStorage.getItem('VetRepro_v2') || 'null'); return l ? l.attempts.length : 0; });
+  const mem = (p) => ev(p, () => { const m = window.VR.Store.mem; return { ss: m.sessions.length, qw: Object.keys(m.qwrong).filter((k) => m.qwrong[k].n > 0), weak: Object.keys(m.units).filter((k) => m.units[k].weak).length }; });
+  const disk = (p) => ev(p, () => { const l = JSON.parse(localStorage.getItem('VetRepro_v2') || 'null'); return l ? Object.keys(l.qwrong).filter((k) => l.qwrong[k].n > 0).length : 0; }); // 磁碟上的錯題數（作答流水已不寫，b10 #3）
   await check('[D-10][repro] 兩個分頁各自作答（B 較早開、沒重新整理）：後存的不蓋掉先存的，重新整理後兩邊的錯題都在', async () => {
     const B = await tab2(); await B.setViewport(1280, 900); await B.goto(srv.baseUrl + '/repro/index.html#quiz', { timeoutMs: 60000 }); await ready(B);
     const a = await wrong(A, 3, []); await sleep(300); const d1 = await disk(A);
     const b = await wrong(B, 2, a); await sleep(300); const d2 = await disk(B);
     const a2 = await wrong(A, 1, a.concat(b)); await sleep(300); const d3 = await disk(A);
     assert(a.length === 3 && b.length === 2 && a2.length === 1, '作答數不對');
-    assert(d1 === 3 && d2 === 5 && d3 === 6, `磁碟上的作答筆數應為 3 → 5 → 6，實際 ${d1} → ${d2} → ${d3}`);
+    assert(d1 === 3 && d2 === 5 && d3 === 6, `磁碟上的錯題數應為 3 → 5 → 6，實際 ${d1} → ${d2} → ${d3}`);
     await B.reload({ timeoutMs: 60000 }); await ready(B); await A.reload({ timeoutMs: 60000 }); await ready(A);
     const all = a.concat(b, a2), mA = await mem(A), mB = await mem(B);
-    for (const [n, m] of [['A', mA], ['B', mB]]) { const lost = all.filter((id) => m.qw.indexOf(id) < 0); assert(!lost.length && m.att === 6 && m.ss === 2, `${n} 分頁重新整理後少了 ${lost.length} 題：${JSON.stringify(m)}`); }
-    return `磁碟作答筆數 3 → 5 → 6；重新整理後兩邊都是 attempts=6、sessions=2、錯題 6`;
+    for (const [n, m] of [['A', mA], ['B', mB]]) { const lost = all.filter((id) => m.qw.indexOf(id) < 0); assert(!lost.length && m.qw.length === 6 && m.ss === 2, `${n} 分頁重新整理後少了 ${lost.length} 題：${JSON.stringify(m)}`); }
+    return `磁碟錯題數 3 → 5 → 6；重新整理後兩邊都是 sessions=2、錯題 6`;
   });
   await check('[D-10][repro] 無例外', async () => { const e = errs(A); assert(!e.length, e.slice(0, 3).join(' | ')); });
   await A.close();

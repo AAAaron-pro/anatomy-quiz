@@ -1,5 +1,5 @@
 {
- "_說明": "單元合併層（2026-12-03，使用者：同一構造不要用別名多開一個單元；開口／部位單元的跨物種列跟主構造重複的不要再列一次）。merge＝舊 key→新 key（主名依講義，別名放在新單元 en 的括號裡、填空都算對；內容在 exam_style.json units.{新 key}）；spSee＝拿掉跨物種列、改顯示「見主構造」＋一句補充。由 scripts/unit_merge.py 套用。 2026-12-09 加 neuro、muscle absorb：重建版講義來源已把這些小部位寫進主單元 content.parts（自己沒有 content），這裡只補 partOf 接線，圖上點小部位開主單元並捲到「部位細節」那一列（對抗式檢查 b6 D2）；清單＝沒有 content、不是 ref/generic、且恰被一個主單元 parts 列出的單元。",
+ "_說明": "單元合併層（2026-12-03，使用者：同一構造不要用別名多開一個單元；開口／部位單元的跨物種列跟主構造重複的不要再列一次）。merge＝舊 key→新 key（主名依講義，別名放在新單元 en 的括號裡、填空都算對；內容在 exam_style.json units.{新 key}）；spSee＝拿掉跨物種列、改顯示「見主構造」＋一句補充。由 scripts/unit_merge.py 套用。 2026-12-09 加 neuro、muscle absorb：重建版講義來源已把這些小部位寫進主單元 content.parts（自己沒有 content），這裡只補 partOf 接線，圖上點小部位開主單元並捲到「部位細節」那一列（對抗式檢查 b6 D2）；清單＝沒有 content、不是 ref/generic、且恰被一個主單元 parts 列出的單元。 2026-12-09 第 3 輪（b12 B12-07）：abducent-nucleus 改併 abducent-nerve（外旋神經核是 CN VI 的起始核，原本誤掛顏面神經核）、arbor-vitae 改併 cerebellum（小腦活樹＝小腦髓質，是小腦白質不是皮質；本單元沒有「小腦白質」主單元，white-matter 講的是中樞白質通論且不在 c072 圖上），unit_merge.py 會把 parts 那一列從舊主單元搬過來。",
  "repro": {
   "merge": {
    "mesonephric-duct-remnant": "gartner-s-duct",
@@ -350,13 +350,13 @@
    "crus-cerebri": [
     "interpeduncular-nucleus"
    ],
-   "cerebellar-cortex": [
+   "cerebellum": [
     "arbor-vitae"
    ],
    "granule-cell": [
     "parallel-fiber"
    ],
-   "facial-nucleus": [
+   "abducent-nerve": [
     "abducent-nucleus"
    ],
    "nucleus-gracilis": [

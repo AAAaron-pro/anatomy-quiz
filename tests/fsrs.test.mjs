@@ -1,5 +1,6 @@
 // runtime/app.js 的 fsrs() 數學回歸測試（紅隊 b3：B3-06 評分不單調、B3-07 R=1 灌分、B3-15 成長太慢）
-// 從 app.js 原樣抽出 fsrs()（不載入整個 App），對照公開的 FSRS v4 記得後穩定度公式與預設權重：
+// 從 app.js 原樣抽出 fsrs()（不載入整個 App）。app 是簡化版 FSRS（B12-09）：只有回想率曲線與「記得後的穩定度」是 FSRS v4，
+// 難度更新、新卡初始穩定度、忘了後的穩定度、上下限是沿用 v1 的自訂數字（第 6 段鎖住，改了要一併改 app.js 的說明）。對照的 v4 公式與預設權重：
 //   S' = S·(1 + e^w8·(11−D)·S^−w9·(e^{w10·(1−R)}−1)·{困難 w15｜記得 1｜很熟 w16})，R = (1 + t/(9S))^−1
 //   w8..w10 = 1.49, 0.14, 0.94；w15 = 0.29；w16 = 2.61
 // 用法：node tests/fsrs.test.mjs
@@ -53,7 +54,7 @@ const v4 = (S, D, r, g) => S * (1 + Math.exp(1.49) * (11 - D) * Math.pow(S, -0.1
     const p = { reps: 3, difficulty: D0, stability: S, lastReview: T0 - S * DAY }, o = fsrs(p, g, T0);
     const want = Math.min(365, v4(S, o.difficulty, R(S, S), g)); maxErr = Math.max(maxErr, Math.abs(o.stability - want) / want);
   }
-  check('準時複習的新穩定度＝FSRS v4 公式（相對誤差 <1%）', maxErr < 0.01, '最大誤差 ' + (maxErr * 100).toFixed(2) + '%');
+  check('準時複習「記得後的穩定度」＝FSRS v4 公式（D 代 app 自訂難度更新後的值；相對誤差 <1%）', maxErr < 0.01, '最大誤差 ' + (maxErr * 100).toFixed(2) + '%');
   check('R(t=S) = 0.9', Math.abs(fsrs({ reps: 1, difficulty: 5, stability: 7, lastReview: T0 - 7 * DAY }, 3, T0).retrievability - 0.9) < 0.006);
 }
 // 4. 收斂速度：新卡記得後，每次準時「記得」：到 30 天、365 天要幾次（FSRS v4 預設約第 3、第 5 次；舊公式第 12、第 21 次）
@@ -74,6 +75,15 @@ const v4 = (S, D, r, g) => S * (1 + Math.exp(1.49) * (11 - D) * Math.pow(S, -0.1
   let p = { reps: 3, difficulty: 5, stability: 20, lastReview: T0 - 20 * DAY }; for (let i = 0; i < 30; i++) p = fsrs(p, 1, T0 + i);
   check('連按 30 次忘了：S≥0.2、D≤10', p.stability >= 0.2 && p.difficulty <= 10, `S=${p.stability} D=${p.difficulty}`);
   check('lastReview 是字串時不出 NaN', Number.isFinite(fsrs({ reps: 3, difficulty: 5, stability: 3, lastReview: '2026-12-01T00:00:00Z' }, 3, T0).due));
+}
+// 6. 不是 v4 的部分（自訂、沿用 v1）：鎖住現值，app.js 的說明才不會又和程式對不上
+{
+  const n = [1, 2, 3, 4].map((g) => fsrs(null, g, T0));
+  check('新卡初始穩定度（自訂，非 v4 的 0.4／0.6／2.4／5.8）＝0.25／0.6／1.5／4', n.map((x) => x.stability).join('/') === '0.25/0.6/1.5/4', n.map((x) => x.stability).join('/'));
+  const d = fsrs({ reps: 2, difficulty: 5, stability: 10, lastReview: T0 - 10 * DAY }, 4, T0).difficulty;
+  check('難度更新（自訂，非 v4 的均值回歸）：D=5 評很熟 → 4.45', d === 4.45, 'D=' + d);
+  const l = fsrs({ reps: 2, difficulty: 5, stability: 100, lastReview: T0 - 100 * DAY }, 1, T0).stability;
+  check('忘了後的穩定度（自訂，非 v4 的 w11 公式）：S=100 → 0.35·100^0.4', l === Math.round(0.35 * Math.pow(100, 0.4) * 100) / 100, 'S=' + l);
 }
 console.log(`\nfsrs: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

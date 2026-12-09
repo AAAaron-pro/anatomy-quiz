@@ -56,12 +56,11 @@ function schedule(VR, save, ms) { clearTimeout(timer); timer = setTimeout(() => 
 // 正在輸入框裡打字（填空題、搜尋、筆記）時不整頁重畫：重畫會清掉打到一半的字、捲回頂端。紀錄已經換進 Store.mem，
 // App 下一次自己重畫（作答、換頁）就會用到；和別的分頁存檔時一樣（runtime/app.js 的 storage 事件）先只更新頂列徽章
 function typing() { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || a.isContentEditable || (a.tagName === 'INPUT' && !/^(button|checkbox|radio|range|file|submit|reset|color)$/.test(a.type))); }
-function render(VR) { if (!typing()) VR.render(); else if (VR.navBadges) VR.navBadges(); }
+function render(VR) { if (!typing()) VR.render(); else VR.navBadges(); }
 
 // 把合併結果換進本機：先補齊結構、丟掉壞值（runtime/app.js 的 VR.normalize），再把別台還用舊單元名的紀錄搬到新名字
 function adopt(VR, state, save) {
-  if (VR.normalize) state = VR.normalize(state);
-  VR.Store.mem = VR.moveAliases ? VR.moveAliases(state) : state;
+  VR.Store.mem = VR.moveAliases(VR.normalize(state));
   save(); render(VR);
 }
 
@@ -107,6 +106,24 @@ async function pullFixes(VR) {
   try { const r = await C.getCorrections(MOD); if (r && window.HubFix.replaceAll(r)) { render(VR); VR.toast && VR.toast('標籤位置已更新為最新校正'); } } catch (e) { /* 離線或規則未套用：沿用快取 */ }
 }
 
+// 管理員離線時存的校正（HubFix.pending）：以管理員登入後重傳。雲端那份在這台存了之後又被別台改過（updatedAt 較新）就不蓋掉，
+// 改用雲端的版本並提示（b8 B8-03：原本無條件整份 setDoc，別台較新的校正被舊的蓋掉）。讀不到雲端就不知道誰比較新：這次先不傳
+// shortcut: 比的是這台的時鐘（存的時間）與雲端的伺服器時間，這台時鐘差很多時會判錯；別台刪掉的校正沒有時間可比，照舊會被重傳回去
+async function pushFixes(VR) {
+  const list = window.HubFix.pending(); if (!list.length) return;
+  const at = {}; let remote = null;
+  try { remote = await C.getCorrections(MOD, at); } catch (e) { /* 離線：下次再傳 */ }
+  if (!remote) return;
+  const lost = [];
+  for (const x of list) {
+    if ((at[x.key] || 0) > x.at) { window.HubFix.done(x.key); lost.push(x.key); continue; }
+    try { await C.putCorrection(MOD, x.key, x.marks); window.HubFix.done(x.key); if (x.marks) remote[x.key] = x.marks; else delete remote[x.key]; } catch (e) { /* 下次再傳 */ }
+  }
+  if (!lost.length) return;
+  if (window.HubFix.replaceAll(remote)) render(VR);
+  VR.toast('有 ' + lost.length + ' 張圖的校正在別台裝置改過，比這台離線時存的新：這台的沒有上傳，已換成雲端的版本（' + lost.join('、') + '）', 6000);
+}
+
 function start(VR) {
   pullFixes(VR);
   addEventListener('hubfix-save', async e => {
@@ -129,7 +146,7 @@ function start(VR) {
     uid = null; sent = null; failed = false;
     const adm = !!(user && await C.isAdmin()); // 管理員才看得到圖譜的「校正」模式；真正的寫入權限由 firestore.rules 把關
     if (!!window.HUB_ADMIN !== adm) { window.HUB_ADMIN = adm; render(VR); }
-    if (adm && window.HubFix) for (const x of window.HubFix.pending()) { try { await C.putCorrection(MOD, x.key, x.marks); window.HubFix.done(x.key); } catch (e) { /* 下次再傳 */ } }
+    if (adm && window.HubFix) await pushFixes(VR);
     if (!user) { setBadge('local'); return; }
     const o = owner();
     // 整台裝置（全部單元）都沒有學習紀錄時，直接歸給目前帳號（換帳號不會被舊的歸屬鎖住）

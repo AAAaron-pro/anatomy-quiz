@@ -34,10 +34,12 @@
     if (!p) return '<div class="plan none">沒填也沒關係，就照記憶曲線每天複習到期的項目。</div>';
     if (p.today) return '<div class="plan">今天就考：先把到期的卡與錯題過一遍，不再學新的。</div>';
     if (p.past) return '<div class="plan none">這個日期已經過了，可以清除或改新的日期。</div>';
-    if (!p.learnDays) return '<div class="plan">明天就考：今天不學新的，把到期的 <b>' + p.due + '</b> 項複習完（約 ' + p.minutes + ' 分）。</div>';
-    return '<div class="plan">還有 <b>' + p.days + '</b> 天。' + (p.newPerDay ? '前 ' + p.learnDays + ' 天每天新學 <b>' + p.newPerDay + '</b>，考前最後一天只複習、不學新的' : '全部都學過了，每天複習到期的就好') +
+    var short = !p.feasible ? '<div class="warn">今天的量約 ' + p.minutes + ' 分鐘，時間不夠，照這個進度考前可能學不完；建議縮小範圍或延後日期。</div>' : '';
+    // 明天就考：還沒學完就今天學完（merge.js plan，b12 B12-04）；文字照實際有的量講，不說「不學新的」也不說「0 項」
+    if (p.days === 1) return '<div class="plan">明天就考：' + ([p.newPerDay ? '今天把還沒學的 <b>' + p.newPerDay + '</b> 個學完' : '', p.due ? '把到期的 <b>' + p.due + '</b> 項複習完' : ''].filter(Boolean).join('，再') || '全部都學過了，今天沒有到期的複習') + (p.minutes ? '（約 ' + p.minutes + ' 分）' : '') + '。</div>' + short;
+    return '<div class="plan">還有 <b>' + p.days + '</b> 天。' + (p.newPerDay ? (p.learnDays === 1 ? '今天' : '前 ' + p.learnDays + ' 天每天') + '新學 <b>' + p.newPerDay + '</b>，考前最後一天只複習、不學新的' : '全部都學過了，每天複習到期的就好') +
       '；今天到期 <b>' + p.due + '</b> 項（今天約 ' + p.minutes + ' 分）。單元頁的複習會照這個量排。</div>' +
-      (!p.feasible ? '<div class="warn">今天的量約 ' + p.minutes + ' 分鐘，時間不夠，照這個進度考前可能學不完；建議縮小範圍或延後日期。</div>' : p.minutes > 90 ? '<div class="warn">今天的量超過 90 分鐘，之後到期的複習還會變多，可能要提早開始。</div>' : '<div class="plan none">每天照這個量做完，考前最後一天之前可以全部學過一輪。</div>');
+      (short || (p.minutes > 90 ? '<div class="warn">今天的量超過 90 分鐘，之後到期的複習還會變多，可能要提早開始。</div>' : p.newPerDay ? '<div class="plan none">每天照這個量做完，考前最後一天之前可以全部學過一輪。</div>' : ''));
   }
 
   function examOut(u) { return (exams[u.id] ? '<button type="button" class="clear" data-clear="' + u.id + '">清除考試日期</button>' : '') + planHtml(u); }

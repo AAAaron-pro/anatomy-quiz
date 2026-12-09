@@ -113,12 +113,37 @@ def link_rel(d: dict) -> int:
     return n
 
 
+def _short(uid: str, d: dict, m: dict, st: dict) -> None:
+    """套 short（短題幹／換干擾項）與 explainFix。"""
+    short = m.get("short") or {}
+    for q in d["quiz"]:
+        e = short.get(q["id"])
+        if not e:
+            continue
+        if q["q"] == e["q"] and q.get("opts") == e.get("opts", q.get("opts")):
+            st["short"] += 1  # 已套過
+            continue
+        if sig(q) != e["from"] and sig(q) not in (e.get("also") or []):  # also＝之前短版的指紋（短版再改寫時用）
+            st["stale"].append(q["id"])
+            continue
+        if "opts" in e:
+            assert q.get("opts") and len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] exam_style：{q['id']} 選項數不對或重複"
+            q["opts"] = e["opts"]
+        q["q"] = e["q"]
+        st["short"] += 1
+    for q in d["quiz"]:  # 詳解補充（使用者看不懂的選項等），例：2021 Q19 的 Gut
+        q.update((m.get("explainFix") or {}).get(q["id"]) or {})
+
+
 def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     """回傳統計 {short, stale, add, units, exam, pts}；資料不合規就 AssertionError。"""
     full = (json.loads(SRC.read_text(encoding="utf-8")) if SRC.exists() else {}) if conf is None else conf
     m = full.get(uid) or {}
     st = {"short": 0, "stale": [], "add": 0, "units": 0, "exam": 0, "pts": 0}
     if not m:
+        return st
+    if m.get("textOnly"):  # 神經、肌肉：題庫來源在 repo 外、沒有 _ptsFix，只改題目文字；不跑考古重點對應與 link_rel（否則全部題目會被改成延伸題、加 q.rel）
+        _short(uid, d, m, st)
         return st
     U = d["units"]
     for k, op in (m.get("units") or {}).items():
@@ -152,24 +177,7 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
             elif u.get("tierKey") and u.get("exam"):
                 u["tier"] = "key"
                 u.pop("tierKey")
-    short = m.get("short") or {}
-    for q in d["quiz"]:
-        e = short.get(q["id"])
-        if not e:
-            continue
-        if q["q"] == e["q"] and q.get("opts") == e.get("opts", q.get("opts")):
-            st["short"] += 1  # 已套過
-            continue
-        if sig(q) != e["from"] and sig(q) not in (e.get("also") or []):  # also＝之前短版的指紋（短版再改寫時用）
-            st["stale"].append(q["id"])
-            continue
-        if "opts" in e:
-            assert q.get("opts") and len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] exam_style：{q['id']} 選項數不對或重複"
-            q["opts"] = e["opts"]
-        q["q"] = e["q"]
-        st["short"] += 1
-    for q in d["quiz"]:  # 詳解補充（使用者看不懂的選項等），例：2021 Q19 的 Gut
-        q.update((m.get("explainFix") or {}).get(q["id"]) or {})
+    _short(uid, d, m, st)
     for q in d["quiz"]:  # 功能→構造題的選項與題幹（干擾項改成真的會混淆的構造）；原題改過就不套
         e = (m.get("fnfix") or {}).get(q["id"])
         if not e or (q["opts"] == e["opts"] and q["q"] == e.get("q", q["q"])):

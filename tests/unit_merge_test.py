@@ -48,5 +48,24 @@ for uid, m in conf.items():
     unit_merge.apply(uid, d2, conf)  # 內含「不得再指到舊 key」的檢查
     if d2 != d:
         errs.append(f"[{uid}] 再套一次結果不同（data.js 不是最新，請跑 python scripts/unit_merge.py）")
+
+# b12 B12-07：外旋神經核歸外旋神經、小腦活樹（小腦白質）歸小腦；舊主單元的「部位細節」不能還留著它們
+s = (ROOT / "neuro" / "data.js").read_text(encoding="utf-8")
+U = json.loads(s[s.index("{"): s.rindex("}") + 1])["units"]
+for c, p, wrong in (("abducent-nucleus", "abducent-nerve", "facial-nucleus"), ("arbor-vitae", "cerebellum", "cerebellar-cortex")):
+    if U[c].get("partOf") != p:
+        errs.append(f"[neuro] {c} 應併入 {p}，實際 {U[c].get('partOf')}")
+    holders = [k for k, u in U.items() if any(x[0] == c for x in (u.get("content") or {}).get("parts") or [])]
+    if holders != [p]:
+        errs.append(f"[neuro] {c} 應只列在 {p} 的部位細節，實際 {holders}")
+    if any(x[0] == c for x in U[wrong]["content"].get("parts") or []):
+        errs.append(f"[neuro] {wrong} 還列著 {c}")
+
+# 改指主單元：子部位已併進 A、設定改成 B，再套一次要把 parts 那列（含介紹）搬到 B
+fx = {"units": {"a": {"content": {"intro": ["A"], "parts": [["c", "C intro"]]}}, "b": {"content": {"intro": ["B"]}},
+                "c": {"partOf": "a"}}, "figs": {}, "quiz": []}
+unit_merge.apply("fx", fx, {"fx": {"absorb": {"b": ["c"]}}})
+if fx["units"]["c"]["partOf"] != "b" or fx["units"]["b"]["content"]["parts"] != [["c", "C intro"]] or fx["units"]["a"]["content"]["parts"]:
+    errs.append(f"改指主單元沒有搬 parts：{fx['units']}")
 print("\n".join(errs) or "OK")
 sys.exit(1 if errs else 0)

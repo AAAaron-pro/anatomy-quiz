@@ -65,10 +65,12 @@ t('考試計畫：沒填日期回傳 null，過期日期標記 past', () => {
   assert.equal(M.plan({ total: 10, learned: 0 }, '', today), null);
   assert.equal(M.plan({ total: 10, learned: 0 }, '2026-11-01', today).past, true);
 });
-t('考試計畫：明天就考＝今天不學新的；學新＋緩衝不超過剩下天數', () => {
+t('考試計畫：明天就考還沒學完＝今天把剩下的學完（B12-04）；學完了就只複習；學新＋緩衝等於剩下天數', () => {
   const today = Date.parse('2026-11-29T00:00:00');
   const p = M.plan({ total: 50, learned: 10 }, '2026-11-30', today);
-  assert.deepEqual([p.learnDays, p.buffer, p.newPerDay], [0, 1, 0]);
+  assert.deepEqual([p.learnDays, p.buffer, p.newPerDay], [1, 0, 40]);
+  assert.equal(M.plan({ total: 50, learned: 50 }, '2026-11-30', today).newPerDay, 0);
+  assert.deepEqual([M.plan({ total: 50, learned: 10 }, '2026-12-01', today).learnDays, M.plan({ total: 50, learned: 10 }, '2026-12-01', today).newPerDay], [1, 40], '後天考：今天學完、明天只複習');
   const ymd = (t) => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   for (let d = 1; d <= 30; d++) { const q = M.plan({ total: 50, learned: 10 }, ymd(today + d * DAY), today); assert.equal(q.learnDays + q.buffer, q.days, 'd=' + d); }
 });
@@ -294,5 +296,49 @@ t('b7 N1 時鐘快一天時答錯並上雲，修好時鐘後清除：雲端那�
   // 沒有清除過：未來時間的紀錄照規則 2 留下、時間改成現在
   const keep = M.mergeState({ units: {} }, wrong(), now).state;
   assert.deepEqual([keep.qwrong.q1.ts, keep.units.u1.weak, keep.sessions.length], [now, true, 1]);
+});
+// ---- b9 變異測試補的斷言（K-M02、M19、M23、M24：原本這些變異改了也沒有測試會失敗） ----
+{
+  const HOUR = 36e5;
+  t('K-M02 時間戳恰好等於 now+TOL 也算未來：輸給正常時間', () => {
+    const a = { units: { u: { wrong: 3, wTs: now + M.TOL } } }, b = { units: { u: { wrong: 1, wTs: now - HOUR } } };
+    assert.equal(M.mergeState(a, b, now).state.units.u.wrong, 1);
+  });
+  t('K-M19 每日新單元：未來的 npdTs 輸給正常時間的 npdTs', () => {
+    const ok = { units: {}, prefs: { newPerDay: 50, npdTs: now - HOUR } }, fut = { units: {}, prefs: { newPerDay: 30, npdTs: now + DAY } };
+    assert.equal(M.mergeState(ok, fut, now).state.prefs.newPerDay, 50);
+    assert.equal(M.mergeState(fut, ok, now).state.prefs.newPerDay, 50);
+  });
+  t('K-M24 本機沒有紀錄：採用雲端時也套規則 2（修未來時間）與規則 3（清除前的丟掉），且不回傳同一個物件', () => {
+    // b9 原版斷言「未來時間的錯題改成現在」：第 2 輪 b7 N1 之後，有有效清除時間時未來時間的刷題紀錄一律算清除前（規則 2），改用複習排程驗規則 2
+    const remote = { qz: now - DAY, qwrong: { old: { n: 2, ts: now - 2 * DAY }, keep: { n: 1, ts: now - HOUR }, fut: { n: 1, ts: now + DAY } }, units: { u: { fsrs: f(now + DAY, now + 3 * DAY) } }, sessions: [] };
+    const r = M.mergeState(null, remote, now);
+    assert.equal(r.changed, true);
+    assert.deepEqual(Object.keys(r.state.qwrong), ['keep'], '清除前（含時間在未來的）錯題要丟掉');
+    assert.deepEqual([r.state.units.u.fsrs.lastReview, r.state.units.u.fsrs.due], [now, now + 2 * DAY], '未來的複習時間改成現在，到期日跟著平移');
+    assert.notEqual(r.state, remote, '不可直接沿用雲端物件');
+  });
+  t('K-M23 JSON 帶 __proto__ 鍵的紀錄：合併結果的 units／qwrong 原型不被換掉', () => {
+    const a = JSON.parse('{"units":{},"qwrong":{"q1":{"n":1,"ts":1}}}'), b = JSON.parse('{"units":{"__proto__":{"wrong":9,"wTs":5}},"qwrong":{"__proto__":{"n":7,"ts":9}}}');
+    for (const s of [M.mergeState(a, b, now).state, M.mergeState(b, a, now).state]) {
+      assert.equal(Object.getPrototypeOf(s.qwrong), Object.prototype); assert.equal(Object.getPrototypeOf(s.units), Object.prototype);
+      assert.equal(s.qwrong.n, undefined); assert.equal(s.units.wrong, undefined);
+    }
+  });
+}
+t('B12-04 首頁考試計畫的文字照實際狀態講：明天考還沒學完要今天學完、全學過不說「一輪」、剩 2 天說「今天」、沒有到期不說「0 項」', () => {
+  const src = require('node:fs').readFileSync(new URL('../shared/hub.js', import.meta.url), 'utf8');
+  const i = src.indexOf('  function planHtml(u) {'), j = src.indexOf('\n  }\n', i);
+  const planHtml = new Function('M', 'lsGet', 'exams', src.slice(i, j + 4) + '; return planHtml;');
+  const at = Date.now(), ymd = (d) => { const x = new Date(at + d * DAY); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  const st = (n, due) => { const units = {}; for (let i = 0; i < n; i++) units['u' + i] = { fsrs: f(at - DAY, i < due ? at - 1000 : at + 5 * DAY) }; return { units }; };
+  const html = (n, due, d) => planHtml(M, () => st(n, due), { x: ymd(d) })({ id: 'x', ls: 'k', total: 291 });
+  let h = html(0, 0, 1);
+  assert.match(h, /明天就考：今天把還沒學的 <b>291<\/b> 個學完（約 218 分）。/); assert.doesNotMatch(h, /不學新的|0<\/b> 項/); assert.match(h, /時間不夠/);
+  assert.match(html(291, 0, 1), /明天就考：全部都學過了，今天沒有到期的複習。<\/div>$/);
+  assert.match(html(291, 5, 1), /明天就考：把到期的 <b>5<\/b> 項複習完（約 1 分）。/);
+  h = html(0, 0, 2); assert.match(h, /還有 <b>2<\/b> 天。今天新學 <b>291<\/b>，考前最後一天只複習/); assert.doesNotMatch(h, /前 1 天每天/);
+  h = html(291, 3, 10); assert.match(h, /全部都學過了，每天複習到期的就好/); assert.doesNotMatch(h, /全部學過一輪/);
+  h = html(100, 3, 10); assert.match(h, /前 <b>?9<\/?b>? 天每天新學|前 9 天每天新學/); assert.match(h, /全部學過一輪/);
 });
 console.log(`\n${n} passed`);

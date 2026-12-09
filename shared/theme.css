@@ -17,9 +17,8 @@
 :root[data-unit="neuro"][data-theme="dark"]{--teal:#a3a6ea}
 :root[data-unit="muscle"][data-theme="dark"]{--teal:#f2677c}
 
-/* 和首頁同一個質感：單元色的柔光背景、浮起的面板、圓角與分頁選取用單元色 */
+/* 浮起的面板、圓角與分頁選取用單元色。背景是實色（12-09 拿掉單元色柔光漸層：R2 無意義漸層，b13 D17） */
 :root{--r:16px;--f-display:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
-body{background:radial-gradient(70% 60% at 60% 35%,color-mix(in srgb,var(--teal) 11%,transparent),transparent 70%) fixed,var(--ground)}
 .panel{border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(16,24,23,.05),0 18px 40px -28px rgba(16,24,23,.35)}
 nav.pages a{border-radius:8px}
 nav.pages a[aria-current="page"]{color:#fff;background:var(--teal);box-shadow:none}
@@ -64,7 +63,7 @@ h1,h2,h3,.brand{font-family:var(--f-display)}
 .tb-top{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .tb-groups{margin-left:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tb-groups button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.tb-groups .mono{font-size:11.5px;opacity:.65}
+.tb-groups .mono{font-size:11.5px}
 .tb-pager{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;color:var(--muted)}
 .btn.tb-step{min-width:44px;width:44px;min-height:44px;padding:0 0 3px;justify-content:center;font-size:22px;line-height:1}
 .btn.tb-step:disabled{opacity:.35}

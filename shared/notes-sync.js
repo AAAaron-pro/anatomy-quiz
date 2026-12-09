@@ -13,7 +13,7 @@ let uid = null, busy = false, again = false, timer = null, retryT = null, fails 
 let stuck = {};
 const waiting = () => { const it = N.items(); return Object.keys(it).some(id => it[id].dirty && stuck[id] !== it[id].updatedAt); };
 
-// 畫面要的是看得懂的原因：有 message 就用 message（例如哪張卡太大），沒有才退回錯誤代碼
+// 畫面要的是看得懂的原因：有 message 就用 message（例如哪張卡太大），沒有才退回錯誤碼
 const errText = err => err ? (err.show && err.message) || err.code || err.message || '' : '';
 function set(s, err) {
   state = s; lastErr = err || null;
