@@ -208,10 +208,11 @@ if (want('B3-04') || want('B3-05')) {
         const now = Date.now();
         const m = window.VR.normalize({ v: 2, units: { zz_old_name: { wrong: 2, streak: 0, weak: true, wTs: now, seen: now - 5000 }, [main]: { wrong: 0, streak: 1, weak: false, wTs: now - 9000, seen: now - 1000 } } });
         const out = window.VR.moveAliases(m); delete D.legacy.unitAlias.zz_old_name;
-        return { sub, main, keys: Object.keys(out.units), u: out.units[main], moved: out.aliasMoved, seenWant: now - 5000 };
+        return { sub, main, keys: Object.keys(out.units), u: out.units[main], left: out.units[sub], moved: out.aliasMoved, seenWant: now - 5000 };
       });
       if (r.skip) return '這個單元沒有小部位，略過';
-      assert(r.keys.length === 1 && r.keys[0] === r.main, '搬完剩下 ' + r.keys.join(','));
+      // 小部位那筆留一筆歸零的紀錄（b14 F8：錯次相加要跨裝置只做一次），舊名 zz_old_name 不留
+      assert(r.keys.sort().join() === [r.main, r.sub].sort().join() && r.left && !r.left.weak && !(+r.left.wrong > 0) && !r.left.fsrs, '搬完剩下 ' + r.keys.join(',') + ' ' + JSON.stringify(r.left));
       assert(r.u.weak === true && r.u.seen === r.seenWant, '合併結果：' + JSON.stringify(r.u));
       assert(r.moved && r.moved.zz_old_name && r.moved[r.sub] === r.main, 'aliasMoved：' + JSON.stringify(r.moved));
       return r.sub + ' → ' + r.main;

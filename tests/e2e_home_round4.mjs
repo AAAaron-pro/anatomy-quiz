@@ -344,13 +344,14 @@ await check('SCOPE', '圖上沒有框的構造（neuro lentiform-nucleus）不�
   const p = await open(1440, 900, { wait: 500 });
   await p.evalJs(`localStorage.clear();localStorage.setItem('VetNeuro3_v1', JSON.stringify({units:{${f("'lentiform-nucleus'")},${f("'cerebellum'")}},savedAt:Date.now()}))`);
   await p.reload({ timeoutMs: 60000 }); await sleep(1500);
+  const T = await p.evalJs(`HUB_UNITS.filter(function(u){return u.id==='neuro'})[0].total`); // 神經資料改版時 total 會變，不寫死
   let r = await p.evalJs(card);
-  assert(/已學 1 \/ 288/.test(r.facts) && /今天到期 1/.test(r.facts), '沒有框的構造被算成已學／到期：' + JSON.stringify(r));
+  assert(new RegExp('已學 1 / ' + T + '(?!\\d)').test(r.facts) && /今天到期 1/.test(r.facts), '沒有框的構造被算成已學／到期：' + JSON.stringify(r));
   assert(/今天到期 1 個，從/.test(r.chip), '快捷鈕量詞：' + JSON.stringify(r.chip));
   await p.evalJs(`localStorage.setItem('hub_fix_neuro', JSON.stringify({'n1.png':[{u:'lentiform-nucleus',x:1,y:1,w:2,h:2}]}))`);
   await p.reload({ timeoutMs: 60000 }); await sleep(1500);
   r = await p.evalJs(card);
-  assert(/已學 2 \/ 289/.test(r.facts) && /今天到期 2/.test(r.facts), '補框後沒有算回來：' + JSON.stringify(r));
+  assert(new RegExp('已學 2 / ' + (T + 1) + '(?!\\d)').test(r.facts) && /今天到期 2/.test(r.facts), '補框後沒有算回來：' + JSON.stringify(r));
   await p.evalJs('localStorage.clear()'); await p.close();
 });
 
