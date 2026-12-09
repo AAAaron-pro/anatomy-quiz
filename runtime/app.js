@@ -1513,7 +1513,7 @@
   function loadNames() { // 回傳 Promise<有沒有載到>
     if (window.VR_NAMES) return Promise.resolve(true);
     return NAMES_P || (NAMES_P = new Promise(function (done) {
-      var s = document.createElement('script'); s.id = 'vrNames'; s.src = '../runtime/names.js?v=00828040';
+      var s = document.createElement('script'); s.id = 'vrNames'; s.src = '../runtime/names.js?v=90b918df';
       s.onload = function () { SPOT_NAMES = null; done(!!window.VR_NAMES); };
       s.onerror = function () { document.head.removeChild(s); NAMES_P = null; done(false); };
       document.head.appendChild(s);
@@ -2418,7 +2418,7 @@
   }
   function wipeDevice() {
     Store.ready = false; // 這個分頁之後不再存檔，記憶體裡的紀錄不會寫回去
-    var units = window.HUB_UNITS ? Promise.resolve() : new Promise(function (ok) { var s = document.createElement('script'); s.src = '../shared/units.js?v=9ee53a6a'; s.onload = s.onerror = ok; document.head.appendChild(s); });
+    var units = window.HUB_UNITS ? Promise.resolve() : new Promise(function (ok) { var s = document.createElement('script'); s.src = '../shared/units.js?v=f149c4aa'; s.onload = s.onerror = ok; document.head.appendChild(s); });
     return notesQuiet().then(function () { return units; }).then(function () {
       var both = function (k) { k = String(k).replace(/^Preview_/, ''); return [k, 'Preview_' + k]; };
       var dbs = both(DB_NAME).concat(both('HubNotes_DB_v1')), now = String(Date.now()), rm = function (k) { try { localStorage.removeItem(k); } catch (e) {} };

@@ -17,7 +17,7 @@ whenReady().then(VR => {
   if (!N || !MOD || !VR.unitInfo) return;
   const link = $('.notes-link'); if (!link) return;
   const css = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(h, import.meta.url).href; document.head.appendChild(l); };
-  css('../notes/ink.css?v=1bd86f6a'); css('../notes/quick.css?v=efaa90f9');
+  css('../notes/ink.css?v=1bd86f6a'); css('../notes/quick.css?v=c36e2b08');
   const unitName = (document.title || '').replace(/^獸醫|解剖圖譜$/g, '') || MOD;
   const SCRATCH = 'c~quick-' + MOD, DRAFT = 'draft~' + MOD, DKEY = PFX + 'hub_qdraft_' + MOD;
 
@@ -286,7 +286,7 @@ whenReady().then(VR => {
     syncSaid = panel.hidden ? '' : t; // 面板關著時先不算講過：打開面板看得到那一行
   }
   addEventListener('hubnotes-sync', e => showSync(e.detail));
-  import('./notes-sync.js?v=32d6f1a8').then(m => showSync(m.syncState())).catch(() => {}); // 這支晚載入時補上目前的狀態（和 sync.js 載的是同一份模組）
+  import('./notes-sync.js?v=97a5247f').then(m => showSync(m.syncState())).catch(() => {}); // 這支晚載入時補上目前的狀態（和 sync.js 載的是同一份模組）
   addEventListener('hubnotes-store', e => { if (!e.detail.ok) { if (!panel.hidden) setSaved(FULL); VR.toast(e.detail.why === 'corrupt' ? '這台裝置的卡片清單讀不出來，現在寫的不會存；請到筆記區看說明' : FULL + '，卡片清單寫不進去'); } });
   // 離開頁面或分頁被切走：還沒存的立刻落地
   const leave = () => { if (unsaved()) flush(true); };
