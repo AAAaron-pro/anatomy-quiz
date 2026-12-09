@@ -137,8 +137,13 @@ try {
   const evil = JSON.stringify({ kind: 'ntuvm-notes', v: 1, cards: [
     { id: '__proto__', mod: '', key: '', text: 'x', updatedAt: 9e12 }, { id: 'constructor', mod: '', key: '', text: 'x', updatedAt: 9e12 },
     { id: 'bone~a/b', mod: 'bone', key: 'a/b', text: 'x', updatedAt: 9e12 }, { id: 'repro~femur', mod: 'bone', key: 'femur', text: 'x', updatedAt: 9e12 },
-    { id: 'c~ok1', mod: '', key: '', en: 'Imported', text: '匯入的', updatedAt: 1e12, polluted: 1 }, JSON.parse(await p.evalJs('window.__bad')).cards.find(x => x.id === 'bone~acromion')] }).replace('"polluted":1', '"__proto__":{"polluted":1}');
-  assert.match(await imp(evil), /已匯入 1 張筆記.*5 張格式不對或讀不到內容，略過/);
+    { id: 'c~ok1', mod: '', key: '', en: 'Imported', text: '匯入的', updatedAt: 1e12, polluted: 1 }, JSON.parse(await p.evalJs('window.__bad')).cards.find(x => x.id === 'bone~acromion'),
+    // b19 IMP-noDupCheck：同一個 id 第二張（就算比較新）略過；NEW-I2：Firestore 保留 id（__…__）、id 超過 160 字；I6：時間是 Infinity（1e309）、晚於現在＋1 天、createdAt 壞掉
+    { id: 'c~ok1', mod: '', key: '', en: 'Dup', text: '重複的', updatedAt: 1.5e12 }, { id: '__a~b__', mod: '__a', key: 'b__', text: 'x', updatedAt: 1e12 },
+    { id: 'repro~' + 'k'.repeat(155), mod: 'repro', key: 'k'.repeat(155), text: 'x', updatedAt: 1e12 }, { id: 'c~inf', mod: '', key: '', text: 'x', updatedAt: 'INF' },
+    { id: 'c~far', mod: '', key: '', text: 'x', updatedAt: Date.now() + 2 * 864e5 }, { id: 'c~cinf', mod: '', key: '', text: 'x', updatedAt: 1e12, createdAt: 'INF' }] })
+    .replace('"polluted":1', '"__proto__":{"polluted":1}').replace(/"INF"/g, '1e309');
+  assert.match(await imp(evil), /已匯入 1 張筆記.*11 張格式不對或讀不到內容，略過/);
   assert.deepEqual(await p.evalJs(`[({}).polluted === undefined, Object.keys(HubNotes.items()).filter(k => !k.includes('~')), HubNotes.get('c~ok1').en]`), [true, [], 'Imported']);
   assert.equal(await p.evalJs(`HubNotes.getBody('bone~acromion').then(b => b.text)`), '肩胛棘末端', '讀不到內文的那張沒有拿空白蓋掉');
   // 這張刪掉、過了最近刪除的期限（等同雲端誤刪），用備份救回來
@@ -152,14 +157,24 @@ try {
   assert.equal(await p.evalJs(`!!document.querySelector('.card[data-id="bone~acromion"]')`), true, '卡片牆上看得到');
   ok('匯入筆記備份：格式／大小／id 檢查、不拿空白蓋掉、刪掉的卡救回來並待同步（b16 N4）');
   // b16 N3：刪很多張時「最近刪除」只列 3 張＋「還有 n 張」，保留一天的說明直接看得到
-  await p.evalJs(`(async () => { for (let i = 0; i < 30; i++) await HubNotes.remove(HubNotes.add({ mod: 'repro', key: 'k' + i, en: 'Structure ' + i })); })()`); await sleep(300);
+  // b19 TRASH-cap4：剛好 3 張全列、沒有「還有」鈕；剛好 4 張時第 4 張收起來，一定要有「還有 1 張」可以展開
+  const trashUi = () => p.evalJs(`[document.querySelectorAll('#tools [data-restore]').length, (document.querySelector('[data-testid="notes-trash-more"]') || {}).textContent || null]`);
+  assert.equal(await p.evalJs(`HubNotes.trash().length`), 0);
+  await p.evalJs(`(async () => { for (let i = 0; i < 3; i++) await HubNotes.remove(HubNotes.add({ mod: 'repro', key: 't' + i, en: 'Trash ' + i })); })()`); await sleep(300);
+  assert.deepEqual(await trashUi(), [3, null]);
+  await p.evalJs(`HubNotes.remove(HubNotes.add({ mod: 'repro', key: 't3', en: 'Trash 3' }))`); await sleep(300);
+  assert.deepEqual(await trashUi(), [3, '還有 1 張']);
+  await p.evalJs(`document.querySelector('[data-testid="notes-trash-more"]').click()`); await sleep(200);
+  assert.deepEqual(await trashUi(), [4, '收起']);
+  await p.evalJs(`document.querySelector('[data-testid="notes-trash-more"]').click()`); await sleep(200);
+  await p.evalJs(`(async () => { for (let i = 0; i < 26; i++) await HubNotes.remove(HubNotes.add({ mod: 'repro', key: 'k' + i, en: 'Structure ' + i })); })()`); await sleep(300);
   const tr = await p.evalJs(`(() => { const T = document.getElementById('tools'), m = document.querySelector('[data-testid="notes-trash-more"]'); return [T.querySelectorAll('[data-restore]').length, m.textContent, m.getAttribute('aria-expanded'), T.querySelector('.lbl').textContent, m.getBoundingClientRect().height >= 44]; })()`);
   assert.deepEqual(tr, [3, '還有 27 張', 'false', '最近刪除（一天內可以復原）', true]);
   await p.evalJs(`document.querySelector('[data-testid="notes-trash-more"]').click()`); await sleep(200);
   assert.deepEqual(await p.evalJs(`[document.querySelectorAll('#tools [data-restore]').length, document.querySelector('[data-testid="notes-trash-more"]').textContent]`), [30, '收起']);
   await p.evalJs(`document.querySelector('[data-testid="notes-trash-more"]').click()`); await sleep(200);
   assert.equal(await p.evalJs(`document.querySelectorAll('#tools [data-restore]').length`), 3);
-  ok('最近刪除只列 3 張、其餘收起來，一天內可復原的說明看得到（b16 N3）');
+  ok('最近刪除只列 3 張、其餘收起來（剛好 3／4 張的邊界也對），一天內可復原的說明看得到（b16 N3、b19 TRASH-cap4）');
   assert.deepEqual(jsErrors(p), []);
   await p.close();
 

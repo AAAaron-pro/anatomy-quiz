@@ -2,15 +2,16 @@
    兩邊都改過同一張卡（本機有還沒同步的修改、雲端那份也被別台改過）時不靜靜蓋掉：會被換掉的那一邊另存成「衝突副本」卡，並用 hubnotes-conflict 事件提示。
    本機改了就延遲幾秒再同步；分頁切走時立刻送；失敗後自己重試（間隔逐次拉長，網路恢復或回到分頁時馬上再試）。
    本機筆記屬於另一個帳號時不合併、不上傳（同 sync.js）。
-   狀態用 hubnotes-sync 事件廣播：local（未登入）、busy、ok、err、rules（雲端規則還沒開放筆記）、other（屬於別的帳號）、big（有卡片超過雲端上限，其他卡照常同步）。 */
+   狀態用 hubnotes-sync 事件廣播：local（未登入）、busy、ok、err、rules（雲端規則還沒開放筆記）、other（屬於別的帳號）、big（有卡片超過雲端上限或被雲端拒收，其他卡照常同步）。 */
 import { onUser, listNotes, putNote } from './cloud.js?v=ad99d5f4';
 
 const N = window.HubNotes;
 const QUIET = 4000, RETRY = 8000, RETRY_MAX = 300000;
 let uid = null, busy = false, again = false, timer = null, retryT = null, fails = 0, state = 'local', lastErr = null;
-// 太大或被雲端拒收的卡 → 當時的 updatedAt。這些卡會一直是「待同步」，但同一版再送也一樣送不上去：
+// 太大或被雲端拒收（或寫入時這張卡本身出錯）的卡 → 當時的 updatedAt。這些卡會一直是「待同步」，但同一版再送也一樣送不上去：
 // 切走分頁、恢復連線時不為了它們整包重抓雲端筆記（b7 N6）；卡片再被改過（updatedAt 變了）才算有新的東西要送
 let stuck = {};
+const TRANSIENT = /^(unavailable|deadline-exceeded|cancelled|aborted|resource-exhausted|internal|unauthenticated|unknown)$/;
 const waiting = () => { const it = N.items(); return Object.keys(it).some(id => it[id].dirty && stuck[id] !== it[id].updatedAt); };
 
 // 畫面要的是看得懂的原因：有 message 就用 message（例如哪張卡太大），沒有才退回錯誤碼
@@ -52,7 +53,11 @@ export async function syncNotes() {
       const name = '「' + (d.en || d.zh || '未命名') + '」', why = d.deleted ? '' : N.tooBig(d.text, d.ink.length);
       if (why) { stuck[id] = d.updatedAt; big.push(name + why); continue; } // 超過雲端上限：這張留在本機，其他卡照常同步
       try { await putNote(id, d, me); }
-      catch (e) { if (e && e.code === 'permission-denied') { stuck[id] = d.updatedAt; big.push(name + '被雲端拒收'); continue; } throw e; } // 清單讀得到＝規則已開放，這是這張卡不合規則
+      catch (e) { // 清單讀得到＝規則已開放：這張卡本身被拒收（不合規則、id 或欄位不合 Firestore 限制）就留在本機，其他卡照常同步（b19 NEW-I2）；
+        // 網路類的暫時錯誤（或沒有錯誤碼）才中止這一輪、稍後整輪重試
+        if (!e || !e.code || TRANSIENT.test(e.code)) throw e;
+        stuck[id] = d.updatedAt; big.push(name + (e.code === 'permission-denied' ? '被雲端拒收' : '寫不上雲端（' + e.code + '）')); continue;
+      }
       N.markClean(id, d.updatedAt);
       if (++n % 25 === 0) N.commit();
     }

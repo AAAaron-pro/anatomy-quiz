@@ -55,12 +55,28 @@ t('B8-03／b15 N15-02 離線存的校正記下「改之前看到的雲端版本�
   assert.equal(fresh.H.pending()[0].base, 'null', '原本沒有校正：base 是 null');
   for (const old of ['1', '1796790121273']) {
     const o = device({ hub_fix_repro: '{"f|v":[{"u":"a","box":[1,1,5,5]}]}', hub_fix_pending_repro: '{"f|v":' + old + '}' });
-    assert.equal(o.H.pending()[0].base, undefined);
+    assert.equal(o.H.pending()[0].base, undefined); assert.equal(o.H.pending()[0].old, true);
     o.H.save('f|v', [{ u: 'a', box: [30, 30, 5, 5] }]);
-    assert.equal(o.H.pending()[0].base, undefined, '舊版 pending 再改一次：仍然不知道雲端是哪一版，不可以把自己的舊版當 base');
+    // b19 NEW-S3：舊版 pending 再改一次就升級成物件；base＝這台自己留著的那份（雲端剛好是它才會直接傳，不會丟別台的），old 讓提示照實說
+    assert.deepEqual(JSON.parse(o.store.hub_fix_pending_repro), { 'f|v': { base: [{ u: 'a', box: [1, 1, 5, 5] }], old: 1 } });
+    assert.equal(o.H.pending()[0].base, '[{"u":"a","box":[1,1,5,5]}]'); assert.equal(o.H.pending()[0].old, true);
+    o.H.save('f|v', [{ u: 'a', box: [31, 31, 5, 5] }]);
+    assert.equal(o.H.pending()[0].base, '[{"u":"a","box":[1,1,5,5]}]', '升級後再改：base 不變');
   }
+  assert.equal(fresh.H.pending()[0].old, false, '新版 pending 不是舊版留下的');
   // 雲端的版本不會蓋掉還沒傳上去的
   assert.equal(fresh.H.replaceAll({ 'f|v': [{ u: 'a', box: [50, 50, 5, 5] }] }), false);
   assert.equal(fresh.marks()[0].box[0], 10);
+});
+t('b19 NEW-S1 done(key, 傳上去的那份)：傳的期間又存了新的就留著等下一次傳，base＝剛傳上去的那份；沒有新的才清掉', () => {
+  const d = device();
+  const v1 = [{ u: 'a', box: [10, 10, 5, 5] }], v2 = [{ u: 'a', box: [20, 20, 5, 5] }];
+  d.H.save('f|v', v1); d.H.save('f|v', v2); // v1 正在傳的時候又存了 v2
+  d.H.done('f|v', v1);
+  assert.equal(d.H.pending().length, 1, 'v2 還沒傳，不可以清掉');
+  assert.equal(d.H.pending()[0].base, JSON.stringify(v1)); assert.deepEqual(JSON.parse(JSON.stringify(d.H.pending()[0].marks)), v2);
+  d.H.done('f|v', v2); assert.equal(d.H.pending().length, 0);
+  d.H.save('f|v', null); d.H.done('f|v', null); assert.equal(d.H.pending().length, 0, '還原（null）傳上去也清掉');
+  d.H.save('f|v', v1); d.H.done('f|v'); assert.equal(d.H.pending().length, 0, '改用雲端的（不給 sent）：直接清掉');
 });
 console.log(`\n${n} passed`);

@@ -288,7 +288,7 @@
   var camZ = 0, override = null, active = -1, lastZ = NaN, dirty = true, goal = 0, navTo = null, navThen = null;
   // 視窗大小與捲動位置：事件來時記下，frame() 不每格去讀。森林的動畫每格都讓樣式變髒，這時讀 scrollY／innerWidth 會逼瀏覽器先算一次樣式，
   // 之後森林跟著游標寫樣式又要再算一次（b17 F16：每格兩次）。scroll／resize 事件在同一格的 requestAnimationFrame 之前送到，不會晚一格
-  var vw = innerWidth, vh = innerHeight, sy = scrollY;
+  var vw = innerWidth, vh = innerHeight, sy = scrollY, lastRef = NaN;
   addEventListener('scroll', function () { sy = scrollY; }, { passive: true });
   function frame() {
     var narrow = vw < 900;
@@ -302,6 +302,7 @@
     if (window.HubForest) HubForest.view(Math.max(0, Math.min(1, (camZ - SP * 0.45) / (SP * 0.5))) * (1 - 0.7 * Math.max(0, Math.min(1, (camZ - SP * 1.25) / (SP * 0.5)))));
     // 直向平板／手機不縮小，保證按鈕與輸入框在作答距離時仍 ≥ 44px
     var W = vw, H = vh, ref = narrow ? 1 : Math.min(1, W / 1280, H / 820);
+    if (ref !== lastRef) { lastRef = ref; document.documentElement.style.setProperty('--ref', ref.toFixed(4)); } // 觸控時按鈕與輸入框的最小高度除以它，縮完仍 ≥44px（index.html --tr；b20 N1）
     for (var i = 0; i < els.length; i++) {
       var o = els[i], d = o.z - camZ;
       var op = d < 0 ? Math.max(0, 1 + d / (P * (o.jelly ? 0.75 : 0.45)))
@@ -501,6 +502,8 @@
   }
   connect();
   addEventListener('online', function () { if (cloudSt === 'off') connect(); });
+  // 單元頁「清除這台裝置上的紀錄」（runtime/app.js wipeDevice 寫 hub_wiped_at）：重新載入，記憶體裡的考試日期才不會在下次改日期時整份寫回（b18 F6）
+  addEventListener('storage', function (e) { if (e.key && e.key.replace(/^Preview_/, '') === 'hub_wiped_at' && e.newValue) location.reload(); });
 
   build();
   if (window.HubForest) HubForest.mount(UNITS, function (id) { enter(id, 'home'); });

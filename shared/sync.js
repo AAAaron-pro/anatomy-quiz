@@ -106,40 +106,51 @@ async function pullFixes(VR) {
   try { const r = await C.getCorrections(MOD); if (r && window.HubFix.replaceAll(r)) { render(VR); VR.toast && VR.toast('標籤位置已更新為最新校正'); } } catch (e) { /* 離線或規則未套用：沿用快取 */ }
 }
 
-// 管理員離線時存的校正（HubFix.pending）：以管理員登入後重傳。不比時間（這台的時鐘快或慢都會判錯，b15 N15-02），比內容：
+// 管理員存的校正（HubFix.pending）：存檔當下（hubfix-save）和以管理員登入後都經過 pushFixes 才寫雲端。不比時間（這台的時鐘快或慢都會判錯，b15 N15-02），比內容：
 // 雲端那份和「這台改之前看到的那一版」（pending 的 base）一樣＝沒有別台動過，可以傳；不一樣＝別台改過或還原了，兩邊都留著，問管理員用哪一版。
-// 讀不到雲端就不知道別台有沒有改過：這次先不傳。
-// shortcut: 讀雲端到寫回之間不是 transaction，這幾百毫秒內別台剛好存檔仍會被蓋掉；校正只有管理員能寫，要做到滴水不漏得把 putCorrection 改成 transaction
+// 線上存檔也一樣要比：分頁開著的期間（pullFixes 只在開頁跑一次）別台可能已經改過同一張圖（b19 NEW-S1、S4）。讀不到雲端就不知道別台有沒有改過：這次先不傳。
+// shortcut: 每次傳之前都重讀雲端，但讀和寫之間不是 transaction：這一次讀到寫的幾百毫秒內別台剛好也存同一張圖，仍會被蓋掉；校正只有管理員能寫，要做到滴水不漏得把 putCorrection 改成 transaction
 function viewName(key) {
   const p = key.split('|'), f = window.VR_DATA.figs[p[0]], v = f && f.views.find(x => x.id === p[1]);
   return v ? (f.short || f.title) + '：' + v.label : '已經不在資料裡的圖';
 }
-async function pushFixes(VR) {
-  const list = window.HubFix.pending(); if (!list.length) return;
+// only＝只處理這一張圖（存檔當下）；回傳 { sent: 這次寫上去（或雲端已經是這一份）的 key, offline: 讀不到雲端, fail: 寫入失敗的錯誤 }
+async function pushFixes(VR, only) {
+  const list = window.HubFix.pending().filter(x => !only || x.key === only), res = { sent: [], offline: false, fail: null }; if (!list.length) return res;
   let remote = null;
   try { remote = await C.getCorrections(MOD); } catch (e) { /* 離線：下次再傳 */ }
-  if (!remote) return;
-  const J = x => JSON.stringify(x || null), n = { mine: 0, cloud: 0, keep: 0 };
-  const put = async x => { try { await C.putCorrection(MOD, x.key, x.marks); window.HubFix.done(x.key); if (x.marks) remote[x.key] = x.marks; else delete remote[x.key]; return true; } catch (e) { return false; /* 下次再傳 */ } };
+  if (!remote) { res.offline = true; return res; }
+  const J = x => JSON.stringify(x || null), n = { mine: 0, cloud: 0, keep: 0, old: 0 };
+  const put = async x => { try { await C.putCorrection(MOD, x.key, x.marks); window.HubFix.done(x.key, x.marks); if (x.marks) remote[x.key] = x.marks; else delete remote[x.key]; res.sent.push(x.key); return true; } catch (e) { res.fail = e; return false; /* 下次再傳 */ } };
   for (const x of list) {
     const cloud = J(remote[x.key]);
-    if (cloud === J(x.marks)) { window.HubFix.done(x.key); continue; } // 雲端已經是這一份（上次其實有傳到，只是沒收到回應）
+    if (cloud === J(x.marks)) { window.HubFix.done(x.key, x.marks); res.sent.push(x.key); continue; } // 雲端已經是這一份（上次其實有傳到，只是沒收到回應）
     if (cloud === x.base) { await put(x); continue; }
     const name = '「' + viewName(x.key) + '」';
+    if (x.old) n.old++;
+    const why = x.old ? '這台有舊版留下、沒上傳的校正，不知道當時雲端是哪一版，現在雲端的和它不同。' : '這台改的還沒上傳，但別台裝置在這台改之前也改過（或還原了）同一張圖。';
     // 先問不會動到雲端的那個選項：雲端那份是所有人看到的版本
-    if (confirm(name + '的標籤校正：這台離線時存的還沒上傳，但別台裝置也改過（或還原了）同一張圖。\n\n要改用雲端（別台）的版本嗎？這台離線時改的會丟掉。\n按「取消」先不動，接著會問要不要用這台的版本蓋過雲端。')) { window.HubFix.done(x.key); n.cloud++; }
-    else if (confirm(name + '：那要用這台的版本蓋過雲端嗎？別台改的會被取代。\n\n按「取消」兩邊都先留著：這台繼續顯示自己的版本、不上傳，下次開這個單元再問。')) { if (await put(x)) n.mine++; else n.keep++; }
+    if (confirm(name + '的標籤校正：' + why + '\n\n要改用雲端的版本嗎？這台改的會丟掉。\n按「取消」先不動，接著會問要不要用這台的版本蓋過雲端。')) { window.HubFix.done(x.key); n.cloud++; }
+    else if (confirm(name + '：那要用這台的版本蓋過雲端嗎？雲端那份會被取代。\n\n按「取消」兩邊都先留著：這台繼續顯示自己的版本、不上傳，下次存這張圖或開這個單元時再問。')) { if (await put(x)) n.mine++; else n.keep++; }
     else n.keep++;
   }
   if (n.cloud && window.HubFix.replaceAll(remote)) render(VR);
-  if (n.mine + n.cloud + n.keep) VR.toast('別台也改過的校正 ' + (n.mine + n.cloud + n.keep) + ' 筆：' + [n.mine && '用這台的蓋過雲端 ' + n.mine + ' 筆', n.cloud && '改用雲端的 ' + n.cloud + ' 筆', n.keep && '還沒上傳、兩邊都留著 ' + n.keep + ' 筆'].filter(Boolean).join('，'), 6000);
+  if (n.mine + n.cloud + n.keep) VR.toast((n.old === n.mine + n.cloud + n.keep ? '舊版留下、沒上傳的校正 ' : '別台也改過的校正 ') + (n.mine + n.cloud + n.keep) + ' 筆：' + [n.mine && '用這台的蓋過雲端 ' + n.mine + ' 筆', n.cloud && '改用雲端的 ' + n.cloud + ' 筆', n.keep && '還沒上傳、兩邊都留著 ' + n.keep + ' 筆'].filter(Boolean).join('，'), 6000);
+  return res;
 }
+// 一次只跑一輪：連續存檔或登入重傳同時發生時，後一輪要等前一輪寫完、重讀雲端後再比
+let fixQ = Promise.resolve();
+function queueFixes(VR, only) { const r = fixQ.then(() => pushFixes(VR, only)); fixQ = r.catch(() => {}); return r; }
 
 function start(VR) {
   pullFixes(VR);
   addEventListener('hubfix-save', async e => {
-    try { await C.putCorrection(MOD, e.detail.key, e.detail.marks); window.HubFix.done(e.detail.key); VR.toast('校正已存到雲端'); }
-    catch (err) { VR.toast('雲端存檔失敗（' + (err.code || err.message) + '），校正只存在這台裝置'); }
+    const key = e.detail.key, tail = '，校正先存在這台裝置，下次以管理員登入時再上傳';
+    if (!window.HUB_ADMIN) { VR.toast('還沒以管理員登入' + tail); return; }
+    const r = await queueFixes(VR, key);
+    if (r.sent.includes(key)) VR.toast('校正已存到雲端');
+    else if (r.offline) VR.toast('讀不到雲端' + tail);
+    else if (r.fail) VR.toast('雲端存檔失敗（' + (r.fail.code || r.fail.message) + '）' + tail);
   });
   const save = VR.Store.save.bind(VR.Store);
   VR.Store.save = function () {
@@ -157,7 +168,7 @@ function start(VR) {
     uid = null; sent = null; failed = false;
     const adm = !!(user && await C.isAdmin()); // 管理員才看得到圖譜的「校正」模式；真正的寫入權限由 firestore.rules 把關
     if (!!window.HUB_ADMIN !== adm) { window.HUB_ADMIN = adm; render(VR); }
-    if (adm && window.HubFix) await pushFixes(VR);
+    if (adm && window.HubFix) await queueFixes(VR);
     if (!user) { setBadge('local'); return; }
     const o = owner();
     // 整台裝置（全部單元）都沒有學習紀錄時，直接歸給目前帳號（換帳號不會被舊的歸屬鎖住）

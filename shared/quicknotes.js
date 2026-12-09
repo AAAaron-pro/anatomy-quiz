@@ -276,7 +276,7 @@ whenReady().then(VR => {
   });
   addEventListener('hubnotes-conflict', e => VR.toast(e.detail.text));
   // 筆記同步出問題（shared/notes-sync.js 的 hubnotes-sync）：單元頁沒有筆記區那顆同步鈕，在這裡的面板上講；面板開著時再跳一次提示（b10 #2 後半）
-  const SYNC = { err: '筆記同步失敗，會自動重試；內容仍存在這台裝置', rules: '雲端還沒開放筆記同步，筆記先存在這台裝置', other: '這台裝置的筆記屬於另一個帳號，沒有同步；到完整筆記區看怎麼處理', big: '有筆記卡太大，雲端存不下' };
+  const SYNC = { err: '筆記同步失敗，會自動重試；內容仍存在這台裝置', rules: '雲端還沒開放筆記同步，筆記先存在這台裝置', other: '這台裝置的筆記屬於另一個帳號，沒有同步；到完整筆記區看怎麼處理', big: '有筆記卡存不上雲端（太大或被拒收）' };
   let syncSaid = '';
   function showSync(d) {
     if (d.state === 'busy') return; // 重試中：原本那一行先留著，等結果出來

@@ -25,6 +25,7 @@ export async function putNote(id, d, uid) {
   S.tries.push([id, d.text ? d.text.length : 0]); // 每一次嘗試（含會被拒收的）
   if (!S.user || S.user.uid !== uid) return false;
   if (S.failPut) throw Object.assign(new Error('offline'), { code: 'unavailable' });
+  if (/^__.*__$/.test(id)) throw Object.assign(new Error('reserved id'), { code: 'invalid-argument' }); // 同 Firestore：文件 id 不可以是 __…__
   if (d.text && d.text.length >= 100000 || d.ink && d.ink.length >= 900000) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); // 同 firestore.rules
   S.puts.push(id); S.remote[id] = JSON.parse(JSON.stringify(d)); return true;
 }
@@ -242,7 +243,7 @@ try {
   ok('Y05 雲端的卡寫不進這台：狀態是「同步失敗」並說原因，修好後補拉');
   await p.evalJs(`(async () => { await HubNotes.putBody('${T}', { text: '字'.repeat(100001), ink: null }); const o = HubNotes.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); await HubNotes.putBody(o, { text: '後面的小卡', ink: null }); })()`);
   await p.waitFor(`document.getElementById('sync').dataset.s === 'big'`, 15000);
-  assert.equal(await p.evalJs(`document.getElementById('syncTxt').textContent`), '有卡片太大，雲端存不下');
+  assert.equal(await p.evalJs(`document.getElementById('syncTxt').textContent`), '有卡片存不上雲端（太大或被拒收）');
   assert.match(await p.evalJs(`document.getElementById('sync').title`), /「Testis」打字超過 10 萬字/);
   assert.equal(await p.evalJs(`__cloud.remote['repro~ovary'].text`), '後面的小卡', '太大的卡不擋其他卡');
   assert.equal(await p.evalJs(`__cloud.tries.some(x => x[0] === '${T}' && x[1] > 100000)`), false, 'b9 Y02：超過上限的卡先擋下，不送出去讓雲端拒收');
@@ -254,6 +255,16 @@ try {
   await p.waitFor(`document.getElementById('sync').dataset.s === 'ok' && __cloud.remote['${T}'].text.length === 85000`, 20000);
   assert.deepEqual(jsErrors(p), []);
   ok('I3 超過雲端上限：同步狀態與編輯器都講得出是哪張、為什麼；快到上限先提醒；其他卡照常同步');
+  // b19 NEW-I2：一張卡寫不上雲端（不是權限、也不是網路，例如舊資料留下 Firestore 保留的 __…__ id）：記下這張、其他卡照常同步，狀態說是哪張
+  await p.evalJs(`(async () => { const r = HubNotes.add({ mod: '__r', key: 'x__', en: 'Reserved' }); await HubNotes.putBody(r, { text: '保留 id', ink: null }); const o = HubNotes.add({ mod: 'repro', key: 'uterus', en: 'Uterus', zh: '子宮' }); await HubNotes.putBody(o, { text: '後面的正常卡', ink: null }); })()`);
+  await p.waitFor(`document.getElementById('sync').dataset.s === 'big' && !!__cloud.remote['repro~uterus']`, 15000);
+  assert.equal(await p.evalJs(`__cloud.remote['repro~uterus'].text`), '後面的正常卡', '寫不上的那張不可以擋住後面的卡');
+  assert.match(await p.evalJs(`document.getElementById('sync').title`), /「Reserved」寫不上雲端（invalid-argument）/);
+  const tries = await p.evalJs(`__cloud.tries.filter(x => x[0] === '__r~x__').length`);
+  await p.evalJs(`dispatchEvent(new Event('online'))`); await sleep(1500);
+  assert.equal(await p.evalJs(`__cloud.tries.filter(x => x[0] === '__r~x__').length`), tries, '同一版不重送（stuck）');
+  assert.deepEqual(jsErrors(p), []);
+  ok('NEW-I2 單張卡寫入失敗（非權限、非網路）：記成 stuck、其他卡照常同步，狀態說是哪張卡');
   await p.close();
 
   // ---------- 手機：同步狀態看得到字、提示上的「復原」按得到 ----------
@@ -284,6 +295,7 @@ try {
   await setText('字'.repeat(100501)); await sleep(1500);
   assert.equal((await qToasts()).filter((x) => /不會同步到雲端/.test(x)).length, 0, '同一級只提醒一次');
   await qp.evalJs(`document.querySelector('.qn-x').click()`); await qp.waitFor(`document.querySelector('.qn').hidden`, 8000);
+  await qp.evalJs(`document.querySelector('.qn-saved').textContent = ''`); // b19 QN-noLimOnOpen：清掉上一次留下的字，才驗得到「打開時」有重新講
   await qp.evalJs(`document.querySelector('.notes-link').click()`); await qp.waitFor(`/不會同步到雲端/.test(document.querySelector('.qn-saved').textContent)`, 8000);
   ok('b10 #2 臨時筆記：快到／超過雲端上限各提醒一次，重新打開這張卡狀態列就講');
   // 刷題草稿「加到筆記卡」：加完之後超過上限 → 提示要講是哪張、為什麼；換題自動收進隨手記也一樣
@@ -303,21 +315,40 @@ try {
   tt = await qToasts();
   assert.ok(tt.some((x) => /已收進「隨手記」；隨手記：打字超過 10 萬字，這張卡不會同步到雲端/.test(x)), '自動收進隨手記後超過上限也要講：' + JSON.stringify(tt));
   ok('b15 N15-01 刷題草稿加到筆記卡／換題收進隨手記：加完超過雲端上限會講是哪張、為什麼');
-  // 筆記同步的問題在單元頁也看得到：有卡太大 → 面板上那一行＋提示；同步失敗 → 換成失敗的說法；恢復後那一行消失
+  // 筆記同步的問題在單元頁也看得到：有卡存不上雲端 → 面板上那一行＋提示；同步失敗 → 換成失敗的說法；恢復後那一行消失
   const syncLine = () => qp.evalJs(`(() => { const e = document.querySelector('.qn-sync'); return e.hidden ? '' : e.textContent; })()`);
   assert.equal(await syncLine(), '', '沒登入時不顯示');
   await qp.evalJs(`__cloud.setUser({ uid: 'u1' })`);
-  await qp.waitFor(`!document.querySelector('.qn-sync').hidden && /有筆記卡太大/.test(document.querySelector('.qn-sync').textContent)`, 15000);
-  assert.match(await syncLine(), /有筆記卡太大，雲端存不下（.*「Testis」打字超過 10 萬字/);
-  assert.ok((await qToasts()).some((x) => /有筆記卡太大，雲端存不下/.test(x)), '面板開著時跳一次提示');
+  await qp.waitFor(`!document.querySelector('.qn-sync').hidden && /有筆記卡存不上雲端/.test(document.querySelector('.qn-sync').textContent)`, 15000);
+  assert.match(await syncLine(), /有筆記卡存不上雲端（太大或被拒收）（.*「Testis」打字超過 10 萬字/);
+  assert.ok((await qToasts()).some((x) => /有筆記卡存不上雲端/.test(x)), '面板開著時跳一次提示');
   await qp.evalJs(`__cloud.failPut = true; HubNotes.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); HubNotes.putBody('repro~ovary', { text: '小卡', ink: null })`);
   await qp.waitFor(`/筆記同步失敗，會自動重試/.test(document.querySelector('.qn-sync').textContent)`, 20000);
   assert.ok((await qToasts()).some((x) => /筆記同步失敗/.test(x)), '同步失敗要提示');
+  // b19 QN-busyClears：自動重試中（busy）那一行不先清掉、重試又失敗也不再跳一次提示
+  await qp.evalJs(`(() => { window.__qs = []; window.__qhid = 0; addEventListener('hubnotes-sync', e => __qs.push(e.detail.state)); new MutationObserver(() => { if (document.querySelector('.qn-sync').hidden) __qhid++; }).observe(document.querySelector('.qn-sync'), { attributes: true, childList: true, characterData: true, subtree: true }); dispatchEvent(new Event('online')); })()`);
+  await qp.waitFor(`__qs.join() === 'busy,err'`, 8000); await sleep(300);
+  assert.equal(await qp.evalJs(`__qhid`), 0, '重試中不可以把那一行清掉');
+  assert.equal((await qToasts()).filter((x) => /筆記同步失敗/.test(x)).length, 0, '重試又失敗不再跳提示');
   await qp.evalJs(`(async () => { __cloud.failPut = false; const N = HubNotes; for (const id of ['${T}', 'c~quick-repro']) await N.putBody(id, { text: '改短了', ink: null }, { base: N.get(id).bv }); dispatchEvent(new Event('online')); })()`);
   await qp.waitFor(`document.querySelector('.qn-sync').hidden && __cloud.remote['repro~ovary'] && __cloud.remote['${T}'].text === '改短了'`, 25000);
   assert.deepEqual(jsErrors(qp), []);
   ok('b10 #2 後半 單元頁的臨時筆記看得到筆記同步的問題：有卡太大、同步失敗各講一次，恢復後消失');
   await qp.close();
+  // b19 QN-noLateState：臨時筆記（quicknotes.js）比筆記同步晚載入時，要補抓目前的同步狀態（載入前就失敗了也看得到那一行）
+  const lp = await br.newPage(); await lp.setViewport(1366, 900);
+  const held = []; const offHold = br.client.onSession(lp.sessionId, (mth, prm) => { if (mth === 'Fetch.requestPaused') held.push(prm.requestId); });
+  await lp.send('Fetch.enable', { patterns: [{ urlPattern: '*quicknotes.js*' }] });
+  await lp.goto(U + '/repro/#unit/testis', { timeoutMs: 60000 }); await lp.waitFor(`!!(window.VR && VR.Store && VR.Store.ready && window.__cloud && window.HubNotes)`, 30000);
+  await lp.evalJs(`(async () => { window.__qs = []; addEventListener('hubnotes-sync', e => __qs.push(e.detail.state)); __cloud.failPut = true; const id = HubNotes.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); await HubNotes.putBody(id, { text: '晚載入', ink: null }); __cloud.setUser({ uid: 'u1' }); })()`);
+  await lp.waitFor(`__qs.includes('err')`, 15000);
+  assert.equal(held.length, 1, 'quicknotes.js 要被攔住：' + held.length); assert.equal(await lp.evalJs(`!!document.querySelector('.qn-sync')`), false, '還沒載入');
+  for (const requestId of held) await lp.send('Fetch.continueRequest', { requestId });
+  await lp.send('Fetch.disable'); offHold();
+  await lp.waitFor(`!!document.querySelector('.qn-sync') && !document.querySelector('.qn-sync').hidden && /筆記同步失敗/.test(document.querySelector('.qn-sync').textContent)`, 2500); // 要在 8 秒後的自動重試（會再發一次狀態）之前就看得到
+  assert.deepEqual(jsErrors(lp), []);
+  await lp.close();
+  ok('b19 QN-noLateState 臨時筆記晚載入：補上載入前就已經是「同步失敗」的那一行');
   console.log(n + ' passed');
 } finally {
   await br.close(); await srv.close();

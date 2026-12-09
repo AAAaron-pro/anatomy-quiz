@@ -165,8 +165,10 @@ const IMPORT_MAX = 30 * 1024 * 1024;
 const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
 picker.addEventListener('change', () => { const f = picker.files[0]; picker.value = ''; importFile(f); });
 document.body.appendChild(picker);
-const okCard = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id.length <= 300 && !c.id.includes('/') && typeof c.mod === 'string' && typeof c.key === 'string' &&
-  (c.key ? c.mod && c.id === c.mod + '~' + c.key : /^c~[\w-]{1,80}$/.test(c.id)) && typeof c.text === 'string' && +c.updatedAt > 0;
+// id 也是雲端的文件 id：≤160 字、不可以是 Firestore 保留的 __…__（b19 NEW-I2）。時間要是有限的數字、不晚於現在＋1 天（1e309 會變 Infinity，b19 I6）
+const okTime = (t, now) => Number.isFinite(t) && t > 0 && t <= now + 864e5;
+const okCard = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id.length <= 160 && !c.id.includes('/') && !/^__.*__$/.test(c.id) && typeof c.mod === 'string' && typeof c.key === 'string' &&
+  (c.key ? c.mod && c.id === c.mod + '~' + c.key : /^c~[\w-]{1,80}$/.test(c.id)) && typeof c.text === 'string' && okTime(+c.updatedAt, Date.now()) && (!c.createdAt || okTime(+c.createdAt, Date.now()));
 async function importFile(f) {
   if (!f) return;
   if (f.size > IMPORT_MAX) { toast('檔案超過 30 MB，不是筆記備份，沒有匯入'); return; }
@@ -207,7 +209,7 @@ const SYNC = {
   err: ['同步失敗，會自動重試', '同步失敗', '網路恢復後會自己再試，也可以按這裡馬上重試'],
   rules: ['雲端還沒開放筆記，先存在這台裝置', '雲端未開', 'Firestore 規則還沒加上筆記集合，發布後就會同步'],
   other: ['這台裝置的筆記屬於另一個帳號，沒有同步', '帳號不同', '這台裝置上的筆記是用另一個 Google 帳號同步的，目前登入的帳號不會讀寫它們。要繼續同步：到首頁按顯示你名字的那顆登入鈕登出，再用原本的帳號登入。'],
-  big: ['有卡片太大，雲端存不下', '有卡太大', '']
+  big: ['有卡片存不上雲端（太大或被拒收）', '有卡未上雲', '']
 };
 let syncMore = '';
 function showSync(s, err) {

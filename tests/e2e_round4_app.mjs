@@ -5,7 +5,10 @@
 //   F9 填圖卷換圖／換出題方式只問一次   F6／F7 清除這台裝置上的紀錄清乾淨、筆記模組不寫回
 //   F3 0.4 秒防連點涵蓋鍵盤、Enter 長按不連跳   F1 names.js 載入失敗重試、沒載到先等、逾時註明
 //   N5／N7／N8／N1 「中文」遮罩的讀屏名稱、Tab 停點、作答後仍可翻開、觸控高度   D10 textarea touch-action   N2 肌肉頂列
-//   N15-06 window.VR.rvUnits
+//   N15-06 window.VR.rvUnits（校正補框後重算）
+//   b18（第 5 輪）：F4 兩邊 sessSince 不同、legacyV1 留本機；F5 這個版本沒有的構造不匯入；F8 歸零紀錄 merged 標記（時鐘快）；
+//   F6 首頁分頁跟著重新載入；F7 關面板／攔 pagehide 各自必要；F2 隱藏期間睡掉的時間；B18 段＝新1 j/k 不過防連點、新2 填圖卷等名單、
+//   K-M15、K-M19、M14、M30；PLAN＝b19 APP-todoTextNpd；B20＝問答題標籤
 // 用法：node tests/e2e_round4_app.mjs   （只跑一段：ONLY=F4,F8 node tests/e2e_round4_app.mjs）
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,6 +74,22 @@ if (want('F4')) {
     const n = await ev(p, () => { const S = window.VR.Store, q = window.VR_DATA.quiz[0].id; const disk = JSON.parse(JSON.stringify(S.mem)); disk.attempts = [{ qid: q, ts: 1690000000000, ok: 1 }, { qid: q, ts: 1690000005000, ok: 0 }]; S.mem.attempts = []; S.mem.qz = 1695000000000; localStorage.setItem('VetRepro_v2', JSON.stringify(disk)); S.save(); return S.mem.attempts.length; });
     assert(n === 0, '清除後又出現 ' + n + ' 筆');
   });
+  // b18 F4：兩台裝置的 sessSince 不同（各自哪天開始有測驗紀錄）。本機在 [檔案 sessSince, 本機 sessSince) 之間的較早練習不可被丟；
+  // 兩邊都有 legacyV1／migrated 時留本機那份（本機舊版原始資料不可被別台的換掉）
+  for (const [name, memSS] of [['本機 sessSince 較晚', 1750e9], ['本機還沒有 sessSince', 0]]) {
+    await check(`[F4] 登入匯入合併、檔案 sessSince 較早（${name}）：本機 3 筆較早練習都還在＋檔案 1 筆；legacyV1／migrated 留本機的`, async () => {
+      const q = await ev(p, (memSS) => { const S = window.VR.Store, q = window.VR_DATA.quiz.slice(0, 5).map((x) => x.id); S.mem.units = {}; S.mem.qz = 0; S.mem.sessions = [];
+        S.mem.attempts = [{ qid: q[0], ts: 1745e9, ok: 0 }, { qid: q[1], ts: 1746e9, ok: 1 }, { qid: q[2], ts: 1747e9, ok: 0 }]; S.mem.sessSince = memSS;
+        S.mem.legacyV1 = { from: 'LOCAL' }; S.mem.migrated = { cards: 111, concepts: 1, units: 1 }; S.u(window.VR.STUDY_UNITS[0]).seen = 1700000000000; S.save(); return q; }, memSS);
+      const k1 = await ev(p, () => window.VR.STUDY_UNITS[1]);
+      const r = await paste(p, JSON.stringify({ unit: 'repro', v: 2, units: { [k1]: { seen: 1700000001000 } }, sessSince: 1740e9, attempts: [{ qid: q[3], ts: 1730e9, ok: 1 }, { qid: q[4], ts: 1748e9, ok: 0 }], legacyV1: { from: 'FILE' }, migrated: { cards: 7, concepts: 1, units: 1 } }), 'ok');
+      assert(/合併/.test(r.ok), r.ok); await click(p, '#importOk'); await sleep(400);
+      const a = await ev(p, () => { const m = window.VR.Store.mem, d = JSON.parse(localStorage.getItem('VetRepro_v2')); return { att: m.attempts.map((x) => x.ts / 1e9), disk: d.attempts.length, legacy: (m.legacyV1 || {}).from, mig: (m.migrated || {}).cards }; });
+      assert(JSON.stringify(a.att) === '[1730,1745,1746,1747]' && a.disk === 4, '較早的練習：' + JSON.stringify(a));
+      assert(a.legacy === 'LOCAL' && a.mig === 111, 'legacyV1／migrated 被檔案的換掉：' + JSON.stringify(a));
+      return JSON.stringify(a);
+    });
+  }
   await check('[F4] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
   await p.close();
 }
@@ -120,6 +139,19 @@ if (want('F5')) {
     await click(p, '#importOk'); await sleep(600);
     const s = await ev(p, () => { const m = window.VR.Store.mem; return { att: m.attempts.length, last: m.attempts[m.attempts.length - 1].ts, legacy: !!m.legacyV1, ls: (localStorage.getItem('VetRepro_v2') || '').length }; });
     assert(s.att === 5000 && s.last === 1600000000000 + 19999 * 1000 && !s.legacy && s.ls > 1000 && s.ls < 600000, JSON.stringify(s));
+    return JSON.stringify(s);
+  });
+  // b18 F5：構造數沒有上限，標了單元的 20 萬個（這個版本沒有的）構造檔整包收、每次存檔都寫。b18 新3：確認列的構造數不算小部位的歸零紀錄
+  await check('[F5] 檔案帶 20 萬個這個版本沒有的構造（＋2 個真的、1 筆小部位歸零紀錄）→ 確認列講「不匯入」、構造數 2；匯入後記憶體與 localStorage 都沒有那些鍵', async () => {
+    const k = await ev(p, () => { const U = window.VR_DATA.units; return { a: window.VR.STUDY_UNITS[0], b: window.VR.STUDY_UNITS[1], sub: Object.keys(U).find((x) => U[x].partOf && U[U[x].partOf].content) }; });
+    const units = { [k.a]: { seen: 1700000000000 }, [k.b]: { wrong: 1, streak: 0, weak: true, wTs: 1700000000000 }, [k.sub]: { wrong: 0, streak: 0, weak: false, wTs: 1700000000000, merged: 1 } };
+    for (let i = 0; i < 200000; i++) units['zz-fake-' + i] = { seen: 1700000000000 };
+    const r = await paste(p, JSON.stringify({ v: 2, unit: 'repro', units }), 'local');
+    assert(/200000 個構造這個版本沒有，不匯入/.test(r.box), '確認列沒講：' + r.box.slice(0, 160));
+    assert(/檔案有 2 個構造的紀錄/.test(r.box), '構造數應是 2（不含 20 萬個沒有的、不含歸零紀錄）：' + r.box.slice(0, 200));
+    await click(p, '#importOk'); await sleep(600);
+    const s = await ev(p, () => ({ n: Object.keys(window.VR.Store.mem.units).length, fake: Object.keys(window.VR.Store.mem.units).filter((x) => /^zz-fake/.test(x)).length, ls: (localStorage.getItem('VetRepro_v2') || '').length }));
+    assert(s.fake === 0 && s.n <= 3 && s.ls < 20000, JSON.stringify(s));
     return JSON.stringify(s);
   });
   await check('[F5] legacyV1 不是物件（字串）不收；小的物件照收', async () => {
@@ -176,6 +208,29 @@ if (want('F8')) {
     });
     assert(r.join() === '6,6', JSON.stringify(r));
   });
+  // b18 F8：第一台（搬的那台）時鐘快 5 分鐘／1 小時，歸零紀錄的 wTs 在別台是「未來」（shared/merge.js 規則 2）。
+  // 別台先開首頁（只合併）再開單元頁也不可再加一次：歸零紀錄帶 merged 標記，合併一律贏，不比時間
+  for (const off of [5 * 60000, 60 * 60000]) {
+    await check(`[F8] 第一台時鐘快 ${off / 60000} 分鐘：其他兩台先開首頁再開單元頁，主單元仍是 5（不是 7）；歸零紀錄帶 merged 標記`, async () => {
+      const r = await ev(p, (off) => {
+        const U = window.VR_DATA.units, M = window.HubMerge, VR = window.VR, sub = Object.keys(U).find((k) => U[k].partOf && U[U[k].partOf] && U[U[k].partOf].content), main = U[sub].partOf;
+        const realNow = Date.now, t = realNow() - 864e5, at = (o, fn) => { Date.now = () => realNow() + o; try { return fn(); } finally { Date.now = realNow; } };
+        const stale = () => ({ v: 2, units: { [main]: { wrong: 3, streak: 0, weak: true, wTs: t - 5e6 }, [sub]: { wrong: 2, streak: 0, weak: true, wTs: t, fsrs: VR.fsrs(null, 3, t), seen: t } }, qwrong: {}, sessions: [], prefs: {} });
+        const slim = (m) => JSON.parse(JSON.stringify({ v: 2, units: m.units, qwrong: m.qwrong, qz: m.qz || 0, sessions: m.sessions, prefs: m.prefs }));
+        let cloud = null; const out = [];
+        [off, 0, 0].forEach((o) => at(o, () => {
+          let local = stale();
+          if (cloud) local = M.mergeState(local, cloud).state; // 首頁 pullAll
+          local = VR.moveAliases(VR.normalize(local));
+          if (cloud) local = VR.moveAliases(VR.normalize(M.mergeState(local, cloud).state));
+          cloud = slim(local); out.push(local.units[main].wrong);
+        }));
+        return { out, left: cloud.units[sub] };
+      }, off);
+      assert(r.out.join() === '5,5,5' && r.left.merged === 1 && r.left.wrong === 0, JSON.stringify(r));
+      return r.out.join('、');
+    });
+  }
   await p.close();
 }
 
@@ -233,6 +288,48 @@ if (want('F6')) {
     const r = await left(p), bad = r.ls.filter((k) => /hub_notes|hub_qdraft/.test(k)), dbs = r.dbs.filter((d) => /HubNotes/.test(d));
     assert(before.notes === 1 && !bad.length && !dbs.length && r.notes === 0, JSON.stringify({ before: before.notes, ls: r.ls, dbs: r.dbs, notes: r.notes }));
     return '清除前 1 張卡 → 清除後 localStorage ' + r.ls.join(',') + '；筆記 ' + r.notes + ' 張';
+  });
+  // b18 F7：上面那條只靠 notesQuiet 最多 2 秒的等待就會過（關面板、攔 pagehide 各自拿掉都還過）。這兩條各自缺一個就會寫回：
+  //   [慢] 裝置忙（筆記 0.7 秒的自動存檔被延到 2.6 秒）＋重新載入慢（網路慢，舊頁面多活 3 秒）：不先關面板（存完才關、取消自動存檔），
+  //        等 2 秒後清掉，延後的自動存檔在舊頁面還活著時把卡片寫回
+  //   [關不掉] 關面板超過 2 秒（等到逾時就照清），還沒存的字留在面板：重新載入時的 pagehide 沒攔，筆記模組離開前的 flush 寫回
+  for (const [name, delay, swallow] of [['慢', 2600, false], ['關不掉', 10000, true]]) {
+    await check(`[F7][${name}] 臨時筆記還有沒存的字時清除：重新載入後卡片清單、暫存、筆記資料庫都沒有被寫回`, async () => {
+      const q = await open('repro', 'home');
+      try {
+        await ev(q, () => document.querySelector('.notes-link').click()); await sleep(600);
+        await ev(q, () => document.querySelector('.qn-text').focus()); await q.send('Input.insertText', { text: 'first saved note' }); await sleep(1500);
+        await ev(q, (delay, swallow) => {
+          const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, ms === 700 ? delay : ms, ...a);
+          if (swallow) document.querySelector('.qn').addEventListener('click', (e) => { if (e.target.closest('.qn-x')) e.stopPropagation(); }, true);
+        }, delay, swallow);
+        await ev(q, () => document.querySelector('.qn-text').focus()); await q.send('Input.insertText', { text: ' UNSAVED-TAIL' }); await sleep(100);
+        await q.send('Fetch.enable', { patterns: [{ urlPattern: '*/repro/index.html*', requestStage: 'Request' }] });
+        const off = q.client.onSession(q.sessionId, (m, a) => { if (m === 'Fetch.requestPaused') setTimeout(() => q.send('Fetch.continueRequest', { requestId: a.requestId }).catch(() => {}), 3000); });
+        await ev(q, () => { window.confirm = () => true; const d = document.querySelector('#settings'); if (!d.open) document.querySelector('#setBtn').click(); document.querySelector('#wipeBtn').click(); });
+        await sleep(6500); off(); await q.send('Fetch.disable').catch(() => {}); await ready(q); await sleep(600);
+        const r = await left(q), bad = r.ls.filter((k) => /hub_notes|hub_qdraft/.test(k)), dbs = r.dbs.filter((d) => /HubNotes/.test(d));
+        assert(!bad.length && !dbs.length && r.notes === 0, JSON.stringify({ ls: r.ls, dbs: r.dbs, notes: r.notes }));
+        return 'localStorage ' + r.ls.join(',') + '；筆記 ' + r.notes + ' 張';
+      } finally { await q.close(); }
+    });
+  }
+  // b18 F6：首頁分頁開著時在單元頁清除。首頁記憶體裡還有考試日期，之後在首頁改任一單元的日期會把整份（含已刪的）寫回
+  await check('[F6] 首頁分頁開著時在單元頁清除：首頁跟著重新載入，之後在首頁改鳥類日期不會把骨骼、生殖的舊日期寫回', async () => {
+    const t = await br.client.send('Target.createTarget', { url: 'about:blank', browserContextId: p.browserContextId }), at = await br.client.send('Target.attachToTarget', { targetId: t.targetId, flatten: true });
+    const H = new PageSession(br, br.client, p.browserContextId, t.targetId, at.sessionId); await H.init(); await H.setViewport(1280, 900);
+    try {
+      await H.goto(srv.baseUrl + '/index.html', { timeoutMs: 60000 });
+      const setDate = (id, d) => ev(H, (id, d) => { const i = document.getElementById('d-' + id); if (!i) return false; i.value = d; i.dispatchEvent(new Event('change', { bubbles: true })); return true; }, id, d);
+      let ok = false; for (let i = 0; i < 40 && !ok; i++) { await sleep(250); ok = await setDate('bone', '2027-01-10').catch(() => false); }
+      await setDate('repro', '2027-01-20'); await ev(H, () => { window.__before = 1; });
+      await wipe(p);
+      let reloaded = false; for (let i = 0; i < 40 && !reloaded; i++) { await sleep(250); reloaded = await ev(H, () => !window.__before && !!document.getElementById('d-avian')).catch(() => false); }
+      await setDate('avian', '2027-02-01');
+      const ex = await ev(H, () => localStorage.getItem('hub_unit_exams_v1'));
+      assert(reloaded && ex === '{"avian":"2027-02-01"}', JSON.stringify({ reloaded, ex }));
+      return ex;
+    } finally { await H.close(); }
   });
   await check('[F6/F7] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
   await p.close();
@@ -448,6 +545,35 @@ if (want('ZH')) {
   });
 }
 
+// ---------- b20 README (b)：問答題的題型標籤和範圍鈕同名（不是「簡答題」） ----------
+if (want('B20')) {
+  await check('[b20] 範圍選「問答題」：範圍選項與題目上的題型標籤都叫「問答題」，沒有「簡答題」', async () => {
+    const p = await open('repro', 'quiz');
+    try {
+      await p.selectOption('#qScope', 'sa'); await sleep(300);
+      const r = await ev(p, () => ({ opt: [...document.querySelectorAll('#qScope option')].map((o) => o.textContent).filter((t) => /答題/.test(t)), meta: (document.querySelector('.qmeta') || {}).textContent || '', work: document.querySelector('#work').textContent }));
+      assert(r.opt.some((t) => /^問答題/.test(t)) && /問答題/.test(r.meta) && !/簡答題/.test(r.work), JSON.stringify({ opt: r.opt, meta: r.meta }));
+      return r.meta;
+    } finally { await p.close(); }
+  });
+}
+
+// ---------- b19 APP-todoTextNpd（b19/killers/plan_todo_head.mjs 併入）：單元頁「今天還要新學 N 個」的 N＝今天還剩的（todo），不是當天配額 ----------
+if (want('PLAN')) {
+  await check('[b19 todo] 有考試日期、今天在複習頁學了 5 個之後：單元頁標頭「今天還要新學 N 個」與「今日新單元」都是還剩的 todo（< 配額 newPerDay）', async () => {
+    const p = await open('muscle', 'home', 'desktop', async (p) => { await ev(p, () => { const d = new Date(Date.now() + 3 * 864e5), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); localStorage.setItem('hub_unit_exams_v1', JSON.stringify({ muscle: ymd })); }); });
+    try {
+      await nav(p, 'review'); await sleep(300);
+      for (let i = 0; i < 5; i++) { await click(p, '[data-flip]'); await sleep(60); await click(p, '[data-rate="3"]'); await sleep(100); }
+      const r = await ev(p, () => ({ pl: window.HUB_PLAN(), head: document.querySelector('.work-head .muted').textContent, fresh: document.querySelectorAll('.work-head .stat')[1].textContent }));
+      assert(r.pl && r.pl.todo > 0 && r.pl.todo < r.pl.newPerDay, '計畫：' + JSON.stringify(r.pl));
+      assert(new RegExp('今天還要新學 ' + r.pl.todo + ' 個').test(r.head), `標頭「${r.head}」應是還剩的 ${r.pl.todo}（配額 ${r.pl.newPerDay}）`);
+      assert(r.fresh === r.pl.todo + '今日新單元', r.fresh);
+      return r.head;
+    } finally { await p.close(); }
+  });
+}
+
 // ---------- b15 N15-06：window.VR.rvUnits（shared/plan.js 用同一份「排得進複習」規則） ----------
 if (want('RV')) {
   await check('[N15-06] window.VR.rvUnits() 匯出排得進複習的構造 key：等於「可學而且圖上有自己的框」，神經有排不進來的（比 STUDY_UNITS 少）', async () => {
@@ -464,6 +590,168 @@ if (want('RV')) {
       return `${r.got}／可學 ${r.study}`;
     } finally { await p.close(); }
   });
+  // b19 觀察：RVU 快取在拉到補框校正（shared/fixes.js 套用、sync.js replaceAll）後不重算 → 單元頁計畫分母、複習清單少算補了框的構造
+  await check('[N15-06] 雲端校正替沒有框的構造補了框之後：VR.rvUnits() 重算、包含它（不沿用舊快取）', async () => {
+    const p = await open('neuro', 'home');
+    try {
+      const r = await ev(p, () => {
+        const VR = window.VR, D = window.VR_DATA, before = VR.rvUnits().slice(), k = VR.STUDY_UNITS.find((x) => before.indexOf(x) < 0);
+        if (!k || !window.HubFix) return { k, fix: !!window.HubFix };
+        const f = Object.keys(D.figs)[0], v = D.figs[f].views[0], key = f + '|' + v.id;
+        const changed = window.HubFix.replaceAll({ [key]: v.marks.concat([{ u: k, box: [1, 1, 6, 4] }]) });
+        const after = VR.rvUnits();
+        window.HubFix.replaceAll({}); // 還原
+        return { k, changed, before: before.length, after: after.length, has: after.indexOf(k) >= 0, back: VR.rvUnits().indexOf(k) >= 0 };
+      });
+      assert(r.k && r.changed && r.has && r.after === r.before + 1 && !r.back, JSON.stringify(r));
+      return `${r.k}：${r.before} → ${r.after}，還原後不含`;
+    } finally { await p.close(); }
+  });
+}
+
+// ---------- b18 F2：時鐘往回之後裝置睡著（分頁隱藏到再顯示）：睡掉的時間照算 ----------
+if (want('F2')) {
+  const p = await open('repro', 'quiz');
+  await ev(p, () => { const real = Date.now.bind(Date); window.__off = 0; Date.now = () => real() + window.__off; });
+  // 睡眠＝分頁隱藏期間牆上時鐘照走、performance.now 停住：用 __off 加上睡掉的時間模擬
+  const vis = (st) => ev(p, (st) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => st }); document.dispatchEvent(new Event('visibilitychange')); }, st);
+  const state = () => ev(p, () => ({ left: (document.querySelector('#tleft') || {}).textContent || null, done: !!document.querySelector('.tscore') }));
+  const secs = (t) => { const m = /^(\d+):(\d\d)$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : NaN; };
+  const start = async () => { await click(p, '[data-tmode="t10"]'); await sleep(150); await click(p, '[data-tstart]'); await sleep(300); };
+  await start();
+  await check('[F2] 隱藏 1.5 秒再顯示（沒睡著）：倒數照實際經過，不多扣', async () => {
+    await vis('hidden'); await sleep(1500); await vis('visible'); await sleep(1100);
+    const s = await state(); assert(!s.done && secs(s.left) >= 595 && secs(s.left) <= 598, JSON.stringify(s)); return s.left;
+  });
+  await check('[F2] 時鐘往回 1 小時後睡 11 分鐘（分頁隱藏→顯示）：10 分鐘測驗時間到交卷', async () => {
+    await ev(p, () => { window.__off = -3600e3; }); await sleep(1200);
+    const s1 = await state(); assert(!s1.done && secs(s1.left) >= 590, '往回後：' + JSON.stringify(s1));
+    await vis('hidden'); await ev(p, () => { window.__off = -3600e3 + 11 * 60e3; }); await vis('visible'); await sleep(1600);
+    const s2 = await state(); assert(s2.done, '睡醒後：' + JSON.stringify(s2)); return `往回後 ${s1.left} → 睡醒交卷`;
+  });
+  await check('[F2][N-02] 往回 1 小時、隱藏再顯示（沒睡著）、再撥回正確時間：不會自動交卷', async () => {
+    await ev(p, () => { window.__off = 0; }); await click(p, '[data-tmode="t10"]'); await sleep(150); await click(p, '[data-tstart]'); await sleep(300);
+    await ev(p, () => { window.__off = -3600e3; }); await sleep(800); await vis('hidden'); await sleep(500); await vis('visible'); await sleep(500);
+    await ev(p, () => { window.__off = 0; }); await sleep(1600);
+    const s = await state(); assert(!s.done && secs(s.left) >= 590, JSON.stringify(s)); return s.left;
+  });
+  await check('[F2] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
+  await p.close();
+}
+
+// ---------- b18 新1、新2、新4（b18/killers/b18_killers.mjs 併入＋M14、M30）：防連點只擋作答鍵、等名單時的回饋與同一場檢查 ----------
+if (want('B18')) {
+  const key = async (p, k, { repeat = false, up = true } = {}) => { const code = /^[0-9]$/.test(k) ? 'Digit' + k : k.length === 1 ? 'Key' + k.toUpperCase() : k, vk = k === 'Enter' ? 13 : k.toUpperCase().charCodeAt(0); const b = { key: k, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }; await p.send('Input.dispatchKeyEvent', { ...b, type: 'rawKeyDown', autoRepeat: repeat }); await p.send('Input.dispatchKeyEvent', { ...b, type: 'char', text: k.length === 1 ? k : '\r', autoRepeat: repeat }); if (up) await p.send('Input.dispatchKeyEvent', { ...b, type: 'keyUp' }); };
+  const keyUp = (p, k) => p.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code: k === 'Enter' ? 'Enter' : 'Key' + k.toUpperCase(), windowsVirtualKeyCode: k === 'Enter' ? 13 : k.toUpperCase().charCodeAt(0) });
+  const blur = (p) => ev(p, () => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+  // names.js 先擋住（Fetch 暫停），回傳放行的函式
+  const holdNames = async (p) => { let held = null; await p.send('Fetch.enable', { patterns: [{ urlPattern: '*runtime/names.js*' }] }); const off = p.client.onSession(p.sessionId, (m, a) => { if (m === 'Fetch.requestPaused') held = a.requestId; }); return { held: () => !!held, go: async () => { off(); if (held) await p.send('Fetch.continueRequest', { requestId: held }); await p.send('Fetch.disable').catch(() => {}); } }; };
+  {
+    const p = await open('repro', 'quiz');
+    await check('[新1] 非計時刷題：按住 j（1 下＋6 次自動重複）連翻 7 題；按住 k 翻回去（翻題不是作答，不過防連點）', async () => {
+      await blur(p); const qi = () => ev(p, () => { const q = window.VR.quizQ(); return q && q.id; });
+      const ids = [await qi()]; await key(p, 'j', { up: false }); ids.push(await qi());
+      for (let i = 0; i < 6; i++) { await key(p, 'j', { repeat: true, up: false }); await sleep(40); ids.push(await qi()); }
+      await keyUp(p, 'j'); const fwd = new Set(ids).size - 1;
+      await key(p, 'k', { up: false }); for (let i = 0; i < 2; i++) { await key(p, 'k', { repeat: true, up: false }); await sleep(40); } await keyUp(p, 'k');
+      const back = await qi();
+      assert(fwd === 7 && back === ids[4], JSON.stringify({ fwd, back, want: ids[4] }));
+      return `j 連翻 ${fwd} 題、k 翻回 3 題`;
+    });
+    await check('[新1] 數字鍵仍過防連點：按住 1（自動重複）只答 1 題', async () => {
+      const toMc = async () => { for (let i = 0; i < 60; i++) { const t = await ev(p, () => { const q = window.VR.quizQ(); return !!(q && !q.answered && document.querySelector('.opts [data-opt]')); }); if (t) return; await blur(p); await key(p, 'j'); await sleep(60); } throw new Error('找不到沒答過的選擇題'); };
+      await toMc(); await blur(p); const n0 = await ev(p, () => window.VR.Store.mem.sessions.reduce((a, s) => a + s.n, 0));
+      await key(p, '1', { up: false }); for (let i = 0; i < 6; i++) { await key(p, '1', { repeat: true, up: false }); await sleep(40); } await keyUp(p, '1');
+      const n1 = await ev(p, () => window.VR.Store.mem.sessions.reduce((a, s) => a + s.n, 0));
+      assert(n1 - n0 === 1, `作答數 ${n0} → ${n1}`);
+    });
+    // M14：填空題輸入框的 Enter 也要過防連點（按住不放的自動重複不算作答）
+    await check('[M14] 填空題：輸入框裡自動重複的 Enter 不送出；放開再按一次才送出', async () => {
+      for (let i = 0; i < 80; i++) { const t = await ev(p, () => { const q = window.VR.quizQ(); return !!(q && !q.answered && document.querySelector('#clozeIn')); }); if (t) break; await blur(p); await key(p, 'j'); await sleep(60); }
+      const ok = await ev(p, () => { const i = document.querySelector('#clozeIn'); if (!i || i.readOnly) return false; i.value = 'zzzz wrong'; i.focus(); return true; });
+      assert(ok, '找不到沒答過的填空題');
+      for (let i = 0; i < 5; i++) { await key(p, 'Enter', { repeat: true, up: false }); await sleep(40); } await keyUp(p, 'Enter'); await sleep(150);
+      const mid = await ev(p, () => !!document.querySelector('.verdict'));
+      await ev(p, () => document.querySelector('#clozeIn').focus()); await key(p, 'Enter'); await sleep(200);
+      const end = await ev(p, () => !!document.querySelector('.verdict'));
+      assert(!mid && end, JSON.stringify({ 自動重複後已作答: mid, 再按一次後已作答: end }));
+    });
+    await check('[新1][M14] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
+    await p.close();
+  }
+  // b18 K-M15：非計時指認填空，差兩個字母（很接近、給一次重試）後按住 Enter：自動重複不能把同一個答案再送一次而判錯
+  {
+    const p = await open('bone', 'spot');
+    await check('[K-M15] 指認填空「很接近」後按住 Enter：仍是「很接近」、沒有被自動重複判錯', async () => {
+      await p.selectOption('#spType', 'fill'); await sleep(300);
+      const k = await ev(p, () => { const U = window.VR_DATA.units, k = Object.keys(U).find((k) => U[k].content && U[k].tier !== 'ref' && U[k].en.toLowerCase() === 'ilium'); window.VR.Store.mem.units = {}; if (k) window.VR.Store.mem.units[k] = { weak: true, wrong: 1, streak: 0 }; return k; });
+      assert(k, '找不到 ilium');
+      await p.selectOption('#spGrp', 'all'); await sleep(60); await p.selectOption('#spGrp', 'weak'); await sleep(200);
+      await ev(p, () => { const i = document.getElementById('spIn'); i.value = 'ilixy'; i.focus(); });
+      await key(p, 'Enter', { up: false }); await sleep(150);
+      const mid = await ev(p, () => ({ v: (document.querySelector('.verdict') || {}).textContent || '', close: /很接近/.test(document.querySelector('#work').textContent), focus: document.activeElement && document.activeElement.id }));
+      for (let i = 0; i < 5; i++) { await key(p, 'Enter', { repeat: true, up: false }); await sleep(40); } await keyUp(p, 'Enter'); await sleep(200);
+      const end = await ev(p, () => ({ v: (document.querySelector('.verdict') || {}).textContent || '', close: /很接近/.test(document.querySelector('#work').textContent) }));
+      assert(mid.close && !mid.v && mid.focus === 'spIn' && !end.v && end.close, JSON.stringify({ mid, end }));
+    });
+    await p.close();
+  }
+  // b18 K-M19＋新2：名單沒到時填圖卷有容錯格 → 先等（交卷鈕停用、標「比對中」，再按不會怎樣），到了才出成績、不註明；用時不含等名單的 2.5 秒
+  {
+    const p = await open('bone', 'home'); const N = await holdNames(p);
+    await check('[新2][K-M19] 填圖卷容錯格等名單：交卷鈕停用並標「比對中」、到了才出成績且不註明、用時不算等待', async () => {
+      await nav(p, 'spot'); await ev(p, () => { const s = document.querySelector('#spScope'); s.value = 'paper'; s.dispatchEvent(new Event('change', { bubbles: true })); }); await sleep(300);
+      await click(p, '[data-pp-submit]'); await sleep(200); // 白卷交一次，看正解
+      const li = await ev(p, () => [...document.querySelectorAll('.pp-list li')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
+      await click(p, '[data-pp-again]'); await sleep(200);
+      const i = li.findIndex((n) => /[A-Za-z]{6,} [A-Za-z]{4,}/.test(n) && !/[()]/.test(n)), nm = (li[i].match(/[A-Z][A-Za-z ]+[a-z]/g) || []).sort((a, b) => b.length - a.length)[0];
+      await ev(p, (n, t) => { document.querySelector('[data-pp="' + n + '"]').value = t; }, i + 1, nm.slice(0, -1) + (nm.slice(-1) === 'x' ? 'z' : 'x'));
+      const btn = () => ev(p, () => { const b = document.querySelector('[data-pp-submit]'); return { score: !!document.querySelector('.pp-score'), dis: b ? b.disabled : null, txt: b ? b.textContent : '' }; });
+      await click(p, '[data-pp-submit]'); await sleep(300); const w1 = await btn();
+      await ev(p, () => document.querySelector('[data-pp-submit]').click()); await sleep(100); const w2 = await btn();
+      await sleep(2100); await N.go();
+      let s = null; for (let k = 0; k < 60 && !s; k++) { s = await ev(p, () => document.querySelector('.pp-score') ? { note: !!document.querySelector('.names-off'), t: (document.querySelector('.pp-score').textContent.match(/用時 (\d+):(\d+)/) || []).slice(1).map(Number) } : null); if (!s) await sleep(100); }
+      assert(N.held() && !w1.score && w1.dis === true && /比對中/.test(w1.txt) && !w2.score && w2.dis === true, '等待中：' + JSON.stringify({ w1, w2 }));
+      assert(s && !s.note && s.t[0] * 60 + s.t[1] <= 1, '成績：' + JSON.stringify(s));
+      return JSON.stringify({ w1, s });
+    });
+    await check('[新2] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
+    await p.close();
+  }
+  // M30：計時指認填空，容錯答案等名單時交卷了 → 名單到了之後不可以再把那一題記進已經結束的測驗
+  {
+    const p = await open('repro', 'home'); const N = await holdNames(p);
+    await check('[M30] 計時指認等名單期間交卷：名單到了不再作答（測驗紀錄的作答數、成績不變）', async () => {
+      await nav(p, 'spot'); await p.selectOption('#spType', 'fill'); await sleep(200);
+      await click(p, '[data-tmode="t10"]'); await sleep(150); await click(p, '[data-tstart]'); await sleep(600);
+      // 目前這題：圖上被標成深色的那一格 → 對回資料裡的標籤（框四周加了固定留白）
+      const cur = () => ev(p, () => {
+        const r = [...document.querySelectorAll('#spov rect')].find((e) => e.getAttribute('fill') === '#17201f'); if (!r) return null;
+        const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((a) => +r.getAttribute(a)), D = window.VR_DATA;
+        const hit = new Set();
+        for (const f in D.figs) for (const v of D.figs[f].views) for (const m of v.marks) { const px = (w - m.box[2]) / 2, py = (h - m.box[3]) / 2; if (px >= 0 && Math.abs(m.box[0] - px - x) < 1e-6 && Math.abs(m.box[1] - py - y) < 1e-6) hit.add(D.units[m.u].en); }
+        return hit.size === 1 ? [...hit][0] : null; // 別張圖剛好有同一個框的：認不出來，換下一題
+      });
+      // 打錯最後一個字母送出：容錯命中、名單還沒到 → 送出鈕停用等名單。認錯題（直接判了、換下一題）就再試下一題
+      let waiting = false, s0 = 0;
+      for (let i = 0; i < 12 && !waiting; i++) {
+        const nm = await cur();
+        await ev(p, (t) => { document.querySelector('#spIn').value = t; }, nm && /^[A-Za-z ]{8,}$/.test(nm) ? nm.slice(0, -1) + (nm.slice(-1) === 'x' ? 'z' : 'x') : 'qqqq');
+        s0 = await ev(p, () => window.VR.Store.mem.sessions.reduce((a, x) => a + x.n, 0));
+        await click(p, '[data-sp-send]'); await sleep(200);
+        waiting = await ev(p, () => { const b = document.querySelector('[data-sp-send]'); return !!(b && b.disabled); });
+        if (!waiting) await sleep(400);
+      }
+      await click(p, '[data-tfinish]'); await sleep(300);
+      const fin = await ev(p, () => ({ n: window.VR.Store.mem.sessions.reduce((a, x) => a + x.n, 0), score: (document.querySelector('.tscore') || {}).textContent || '' }));
+      await N.go(); await sleep(1200);
+      const after = await ev(p, () => ({ n: window.VR.Store.mem.sessions.reduce((a, x) => a + x.n, 0), score: (document.querySelector('.tscore') || {}).textContent || '' }));
+      assert(N.held() && waiting && fin.score && after.n === fin.n && after.n === s0 && after.score === fin.score, JSON.stringify({ held: N.held(), waiting, s0, fin, after }));
+      return `作答數 ${s0} → 交卷 ${fin.n} → 名單到了 ${after.n}`;
+    });
+    await check('[M30] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
+    await p.close();
+  }
 }
 
 await br.close(); srv.close();

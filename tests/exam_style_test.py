@@ -90,6 +90,11 @@ for uid, m in conf.items():
     n = len(m.get("short") or {})
     lens = sorted(len(q["q"]) for q in d["quiz"] if q["id"] in (m.get("short") or {}))
     print(f"[{uid}] 短版 {n} 題（題幹中位數 {lens[len(lens) // 2] if lens else 0} 字元）、新題 {len(m.get('add') or [])}、單元更新 {len(m.get('units') or {})}、考古構造 {len(m.get('exam') or [])}")
+# b20 N7：詳解中文用和單元中文名一樣的詞（saccule＝球狀囊、semicircular ducts＝半規導管；半規管是骨性的）
+_s = (ROOT / "neuro" / "data.js").read_text(encoding="utf-8")
+_q = next((q for q in json.loads(_s[_s.index("{"): _s.rindex("}") + 1])["quiz"] if q["id"] == "q_ne_s12f"), None)
+if not _q or _q.get("explainZh") != "橢圓囊、球狀囊與半規導管合稱前庭器（vestibular apparatus），是平衡的器官。":
+    errs.append("[neuro] q_ne_s12f 詳解中文要寫球狀囊、半規導管：" + str(_q and _q.get("explainZh")))
 if errs:
     print(f"FAIL {len(errs)}\n- " + "\n- ".join(errs))
     sys.exit(1)

@@ -431,4 +431,16 @@ t('b15 PLAN-cap 已學數不超過總數（本機有資料裡已經沒有的舊�
     assert.equal(d, L, `${n} 個 ${L} 天實際要 ${d} 天`); assert.equal(M.plan({ total: n, learned: 0 }, ymdAt(today, L + 1), today).needDays, L);
   }
 });
+t('b18 F8 小部位歸零紀錄（merged 標記）一律贏過沒有標記的舊紀錄，不比時間：搬的那台時鐘快（wTs 在未來）也一樣；交換、冪等', () => {
+  const at = Date.now(), zero = { wrong: 0, streak: 0, weak: false, wTs: at + 60 * 60000, merged: 1 }; // 時鐘快 1 小時的那台留下的
+  const old = { wrong: 2, streak: 0, weak: true, wTs: at - DAY, fsrs: f(at - DAY, at + DAY), seen: at - 2 * DAY };
+  for (const [x, y] of [[zero, old], [old, zero]]) {
+    const u = M.mergeUnit(clone(x), clone(y), at + M.TOL); assert.deepEqual(u, zero, '舊紀錄（錯 2、排程、看過）不可贏或混進歸零紀錄');
+    const r = M.mergeState({ units: { s: clone(x) } }, { units: { s: clone(y) } }, at).state.units.s;
+    assert.equal(r.merged, 1); assert.equal(r.wrong, 0); assert.ok(!r.fsrs && !r.seen, JSON.stringify(r));
+  }
+  assert.deepEqual(M.mergeUnit(clone(zero), clone(zero)), zero, '兩邊都有標記：照一般規則（冪等）');
+  const c = M.mergeState({ units: { s: clone(zero) } }, {}, at).state; M.clearQuiz(c, at + 2 * 60 * 60000, Infinity);
+  assert.equal(c.units.s.merged, 1, '清除刷題紀錄後標記還在');
+});
 console.log(`\n${n} passed`);

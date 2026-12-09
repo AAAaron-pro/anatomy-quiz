@@ -56,9 +56,12 @@
   // 看過（seen）任一台看過就算、保留最早的時間。A 裝置剛答錯、B 裝置較晚複習同一單元時，弱點不會被 B 蓋掉
   var QUIZ_UNIT_KEYS = ['wrong', 'streak', 'weak', 'src', 'lastOkSession', 'wTs'];
   function part(u, quiz) { var o = {}; keys(u).forEach(function (k) { if (k !== 'seen' && (QUIZ_UNIT_KEYS.indexOf(k) >= 0) === quiz) o[k] = u[k]; }); return o; }
+  // merged＝小部位併進主單元後留下的歸零紀錄（runtime/app.js moveAliases）：一律贏過沒有標記的舊紀錄，不比時間。
+  // 用 wTs 比的話，搬的那台時鐘快時歸零紀錄被別台當成未來而輸掉，舊紀錄又被加進主單元一次（b18 F8）
   function mergeUnit(a, b, cap) {
     a = obj(a); b = obj(b);
     if (!a || !b) return a || b;
+    if (!a.merged !== !b.merged) return a.merged ? a : b;
     if (!cap) cap = Date.now() + TOL;
     var ra = part(a, false), rb = part(b, false), la = T(lastOf(ra), cap), lb = T(lastOf(rb), cap);
     var out = Object.assign(la !== lb ? (la > lb ? ra : rb) : byJson(ra, rb), lww(part(a, true), part(b, true), 'wTs', 'wrong', cap));

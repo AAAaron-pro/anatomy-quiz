@@ -1,6 +1,6 @@
 // CSP 白名單收到路徑／主機層級（b15）：整個 www.gstatic.com、整個 apis.google.com、*.googleapis.com 萬用都會被拿來繞過 script-src／connect-src
 // （gstatic 上的舊版 Angular、apis.google.com 的 JSONP callback、任何人開的 <專案>.googleapis.com）。
-// 靜態：六個頁面＋首頁＋assemble.py 樣板的 CSP 都沒有這三種寫法，單元頁與樣板一字不差；瀏覽器：三個繞過網址都觸發 CSP 違規（不是只有網路錯誤）。
+// 靜態：六個頁面＋首頁＋assemble.py 樣板的 CSP 都沒有這三種寫法、也沒有 unsafe-inline／unsafe-eval／data: 等整類來源，object-src none（b19 #10），單元頁與樣板一字不差；瀏覽器：三個繞過網址都觸發 CSP 違規（不是只有網路錯誤）。
 // 用法：node tests/e2e_csp.mjs（本機 Chrome；其他路徑用 CHROME_PATH）
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +14,7 @@ const csp = f => (fs.readFileSync(path.join(ROOT, f), 'utf8').match(/<meta http-
 let n = 0; const ok = (name) => { n++; console.log('PASS', name); };
 
 const tpl = csp('scripts/assemble.py');
-for (const f of PAGES) {
+for (const f of PAGES.concat('scripts/assemble.py')) {
   const c = csp(f); assert.ok(c, f + ' 沒有 CSP');
   const dir = Object.fromEntries(c.split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
   for (const k of ['script-src', 'connect-src']) {
@@ -23,9 +23,14 @@ for (const f of PAGES) {
       assert.ok(!/\*/.test(src), `${f} ${k} 萬用字元：${src}`);
     }
   }
+  // b19 #10（killers/csp_strict.mjs）：也不能加 'unsafe-inline'／'unsafe-eval'／data:／https: 這類整類來源；object-src 一定是 'none'、base-uri 'self'
+  for (const k of ['script-src', 'default-src', 'connect-src']) for (const src of dir[k] || [])
+    assert.ok(!/^('unsafe-inline'|'unsafe-eval'|'unsafe-hashes'|'wasm-unsafe-eval'|'strict-dynamic'|data:|blob:|https:|http:|\*)$/.test(src), `${f} ${k} 放寬：${src}`);
+  assert.deepEqual(dir['object-src'], ["'none'"], f + ' object-src 要是 none');
+  assert.deepEqual(dir['base-uri'], ["'self'"], f + ' base-uri 要是 self');
   if (f !== 'index.html' && f !== 'notes/index.html') assert.equal(c, tpl, f + ' 與 scripts/assemble.py 樣板不同（重新組裝會蓋掉）');
 }
-ok('七個頁面＋組裝樣板：script-src／connect-src 沒有整個 gstatic／apis.google.com、沒有萬用字元；單元頁與樣板一致');
+ok('七個頁面＋組裝樣板：script-src／connect-src 沒有整個 gstatic／apis.google.com、沒有萬用字元、沒有 unsafe-inline／unsafe-eval／data:／https:；object-src none、base-uri self；單元頁與樣板一致');
 
 const srv = await startStaticServer(ROOT), br = await launchChrome();
 try {

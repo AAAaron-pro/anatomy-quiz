@@ -143,6 +143,8 @@
     m.savedAt = +o.savedAt || 0;
     return m;
   }
+  // 小部位（partOf）沒有可搬的東西：併過留下的歸零紀錄（moveAliases）或本來就是空的。不算一個構造的紀錄（匯入確認列的構造數也不算，b18 新3）
+  function merged0(k, a) { return !!(U[k] && U[k].partOf && a && !a.fsrs && !a.seen && !a.weak && !(+a.wrong > 0)); }
   // 內容改版時被合併或改名的單元，把學習紀錄搬到新名字（舊名留在 aliasMoved 以便追查）；讀檔、匯入、雲端合併後都跑一次
   function moveAliases(mem) {
     var alias = (D.legacy || {}).unitAlias || {}, now = Date.now();
@@ -153,7 +155,7 @@
         var to = !U[k] ? alias[k] : U[k].partOf; // partOf：併進主單元的小部位（scripts/unit_merge.json absorb），紀錄也搬過去
         if (to && U[to] && (!U[k] || U[to].content)) {
           var a = mem.units[k], b = mem.units[to], again = has(mem.aliasMoved || {}, k);
-          if (U[k] && !a.fsrs && !a.seen && !a.weak && !(+a.wrong > 0)) return; // 已併過留下的歸零紀錄（見下）或本來就是空的：沒有東西可搬
+          if (merged0(k, a)) { if (again && !a.merged) a.merged = 1; return; } // 已併過留下的歸零紀錄（見下；這台併過、舊版留下沒標記的補上）或本來就是空的：沒有東西可搬
           // 兩邊都有紀錄：逐欄合併（同雲端合併 shared/merge.js mergeUnit：刷題狀態取較新、排程取較近一次複習、看過取最早），不整筆丟掉一邊
           var m = b ? window.HubMerge.mergeUnit(b, a) : a;
           // 小部位第一次併進主單元（B12-06）：兩個是不同構造，弱點任一邊是就算、錯幾次相加；純改名（同一個構造）照上面取較新。
@@ -162,9 +164,10 @@
           mem.units[to] = m;
           (mem.aliasMoved = mem.aliasMoved || {})[k] = to;
           // 相加要跨裝置只做一次（b14 F8）：aliasMoved 只在這台裝置，別台不知道「已經加過」。所以小部位那筆不刪，改留一筆歸零的紀錄
-          //（錯 0、非弱點、wTs＝現在）跟著進度上雲：別台還留著的舊紀錄（wTs 較早）合併時輸給它（shared/merge.js 取 wTs 較新），
-          // 那台再跑到這裡就沒有東西可加。純改名是「取較新」，本來就冪等，照舊刪掉舊名
-          if (U[k]) mem.units[k] = { wrong: 0, streak: 0, weak: false, wTs: now }; else delete mem.units[k];
+          //（錯 0、非弱點、merged 標記）跟著進度上雲：別台還留著的舊紀錄合併時一律輸給它（shared/merge.js mergeUnit 看 merged，不比時間：
+          // b18 F8 搬的這台時鐘快時 wTs 會被別台當成未來而輸掉），那台再跑到這裡就沒有東西可加。wTs 留給還沒更新的舊版比時間用。
+          // 純改名是「取較新」，本來就冪等，照舊刪掉舊名
+          if (U[k]) mem.units[k] = { wrong: 0, streak: 0, weak: false, wTs: now, merged: 1 }; else delete mem.units[k];
           moved = true;
         }
       });
@@ -173,11 +176,13 @@
   }
   // 別的分頁（或首頁的雲端合併）、匯入檔、晚到的 IndexedDB 那份紀錄併進 mem（shared/merge.js mergeState 只合併會上雲的欄位，以 mem 為底）
   // 只存在這台裝置的欄位（b14 F4／F4b）mergeState 不管，這裡兩邊都要保住，否則「合併」會把 disk 那邊的丟掉：
-  //   attempts（錯題本「較早的練習」）依 題號＋時間 去重聯集（清除刷題紀錄 qz 之前的照樣丟；normalize 只留 sessSince 之前的）；legacyV1、migrated 取有的那份
+  //   attempts（錯題本「較早的練習」）依 題號＋時間 去重聯集（清除刷題紀錄 qz 之前的照樣丟；normalize 只留 sessSince 之前的）；legacyV1、migrated 兩邊都有時留 mem 那份
+  //   sessSince：兩邊的 attempts 已各自用自己的 sessSince 濾過，合併後取較晚的（0＝那邊還沒有測驗紀錄、全部都是較早的練習，當成無限大），
+  //   最後的 normalize 才不會用較早的那個把另一邊的較早練習丟掉（b18 F4：兩台裝置更新時間不同）
   function mergeDisk(mem, disk) {
     disk = normalize(disk);
     var out = window.HubMerge.mergeState(mem, disk).state, seen = {}, qz = +out.qz || 0;
-    out.sessSince = Math.min(mem.sessSince || Infinity, disk.sessSince || Infinity); if (!isFinite(out.sessSince)) out.sessSince = 0;
+    out.sessSince = +mem.sessSince > 0 && +disk.sessSince > 0 ? Math.max(+mem.sessSince, +disk.sessSince) : 0;
     out.attempts = (Array.isArray(out.attempts) ? out.attempts : []).concat(disk.attempts).filter(function (a) { var id = a && a.qid + '|' + a.ts; if (!a || seen[id] || !(+a.ts >= qz)) return false; return (seen[id] = true); });
     if (!out.legacyV1 && disk.legacyV1) out.legacyV1 = disk.legacyV1;
     if (!out.migrated && disk.migrated) out.migrated = disk.migrated;
@@ -425,7 +430,13 @@
     return best ? { m: best.m, v: bv } : null;
   }
   var RVU = null; // 排得進複習的構造＝可學而且圖上有框（神經、肌肉各有 3 個只有文字的構造排不進來；b6 D9 複習進度的分母只算這些）
-  function rvUnits() { return RVU || (RVU = STUDY_UNITS.filter(bestMark)); }
+  // 校正套用（shared/fixes.js applyOne：本機存檔、sync.js 拉到雲端的新版）會把那張圖的 marks 換成新陣列：任何一張換過就重算（b19：補了框的構造原本要重新整理才算進來）
+  var RVM = null, VKEYS = Object.keys(VIEW);
+  function rvUnits() {
+    var cur = VKEYS.map(function (k) { return VIEW[k].marks; });
+    if (!RVU || cur.some(function (m, i) { return m !== RVM[i]; })) { RVU = STUDY_UNITS.filter(bestMark); RVM = cur; }
+    return RVU;
+  }
   var NS = 'http://www.w3.org/2000/svg';
   function svgEl(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); return e; }
   function tierCls(k) { return 't-' + U[k].tier; }
@@ -1117,7 +1128,7 @@
     if (!q) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>這個範圍沒有題目</strong>換一個範圍試試。</div></div></div><div class="work-foot"></div>'; notifyQ(); return; }
     var a = Q.answered[q.id]; QQ = q;
     var img = q.fig && q.view && VIEW[q.fig + '|' + q.view] && q.showImage !== false;
-    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + ((q.pts || []).length ? '<span class="tag past">考古重點</span>' : '') + '<span>' + { mc: '選擇題', cloze: '填空題', sa: '簡答題', matching: '配合題', essay: '申論題' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">不只一個正解</span>' : '') + '</div>';
+    var meta = '<div class="qmeta">' + (q.examRef ? '<span class="tag past">' + esc(q.examRef) + '</span>' : '') + ((q.pts || []).length ? '<span class="tag past">考古重點</span>' : '') + '<span>' + { mc: '選擇題', cloze: '填空題', sa: '問答題', matching: '配合題', essay: '申論題' }[q.type] + '</span>' + ((q.accept || []).length > 1 ? '<span class="tag mix">不只一個正解</span>' : '') + '</div>';
     var body = '<div class="qgrid' + (img ? '' : ' noimg') + '"><div style="display:grid;gap:14px">' + meta + '<p class="qstem" lang="en">' + esc(q.q) + '</p>' + quizInput(q, a) + (a ? quizFeedback(q, a) : '') + '</div>' +
       (img ? qimgHtml(VIEW[q.fig + '|' + q.view], q.target && VIEW[q.fig + '|' + q.view].marks.filter(function (m) { return m.u === q.target; })[0], 'qov', '題目圖片') : '') + '</div>';
     w.innerHTML = head + '<div class="work-body">' + body + '</div><div class="work-foot"><button class="btn ghost" data-qnav="-1">上一題 <kbd>K</kbd></button><button class="btn" data-qnav="1">' + (a ? '下一題' : '跳過') + ' <kbd>Enter</kbd></button></div>';
@@ -1315,10 +1326,20 @@
   // 設計取捨（b14 F2，不改行為）：
   //   (1) 測驗中系統時間往前跳（手動改、對時）和「裝置睡著、牆上時鐘照走」從頁面裡看是同一件事（差距變大），分不出來 → 一律算時間過了；
   //       往前改 1 小時會立刻時間到交卷。寧可這樣，也不讓「睡一覺回來繼續考」變成可行。
-  //   (2) 系統時間往回調之後，在追回原本的差距之前又睡著：睡掉的那段不計（差距沒超過看過的最大值）。若改成「差距每次變大都累加」，
-  //       往回調再撥回原時間就會被當成過了很久而自動交卷（N-02 擋下的舊行為）。兩個都少見，選不會誤交卷的這邊
-  var TN = -Infinity; // 看過的最大「牆上時鐘 − performance.now()」
+  //   (2) 系統時間往回調之後，在追回原本的差距之前又睡著：只看差距的最大值時睡掉的那段不計。若改成「差距每次變大都累加」，
+  //       往回調再撥回原時間就會被當成過了很久而自動交卷（N-02 擋下的舊行為）。
+  //       補（b18 F2）：睡眠通常伴隨分頁隱藏（iPad 鎖屏、闔上筆電）。隱藏到再顯示之間牆上時鐘比 performance.now 多走的部分＝睡掉的時間，
+  //       接在隱藏那一刻的差距上補進去（TN 至少是「隱藏時的 TN＋睡掉的」），往回調過也照算。這段期間往前改時間一樣分不出來，同 (1)。
+  //       沒有隱藏就睡著（少見）維持原狀；撥回原時間沒有隱藏、顯示，不會走到這裡（N-02 照舊）
+  var TN = -Infinity, TH = null; // TN＝看過的最大「牆上時鐘 − performance.now()」；TH＝分頁隱藏那一刻
   function tnow() { var p = performance.now(); TN = Math.max(TN, Date.now() - p); return p + TN; }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { tnow(); TH = { w: Date.now(), p: performance.now(), tn: TN }; return; }
+    if (!TH) return;
+    var slept = (Date.now() - TH.w) - (performance.now() - TH.p); // 1 秒以內當成誤差
+    if (slept > 1000) TN = Math.max(TN, TH.tn + slept);
+    TH = null;
+  });
   function timed() { return testRunning() && !!TMIN[T.mode]; }
   function fmtLeft(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   // 測驗結果寫回單元 FSRS：答錯＝重來；答對只在到期或還沒學過時記「良好」（未到期答對不動排程）；同樣結果 10 分鐘內不重複記
@@ -1460,7 +1481,7 @@
     w.innerHTML = head + '<div class="work-body"><div class="qgrid paper">' + qimgHtml(v, null, 'spov', '填圖卷圖片') + '<div class="pp-side">' + score + '<ol class="pp-list">' + rows + '</ol></div></div></div>' +
       '<div class="work-foot">' + (P.done
         ? '<button class="btn" data-pp-again="1">再做一次</button> <button class="btn ghost" data-pp-peek="1">' + (P.peek ? '顯示題號' : '顯示原圖標籤') + '</button> <button class="btn ghost" data-sp-next="1">下一張圖</button>'
-        : '<span class="muted mono" id="ppFilled">' + filled + ' / ' + list.length + '</span> <button class="btn" data-pp-submit="1">交卷</button>') + '</div>';
+        : '<span class="muted mono" id="ppFilled">' + filled + ' / ' + list.length + '</span> <button class="btn" data-pp-submit="1"' + (P.wait ? ' disabled>比對中…' : '>交卷') + '</button>') + '</div>';
     paperDraw(null);
   }
   function paperDraw(focusU) {
@@ -1483,11 +1504,13 @@
     if (waited !== true && empty && !confirm('還有 ' + empty + ' 格沒填，空白會算答錯。確定交卷？')) return;
     var local = false, res = SP.list.map(function (it, i) { var ok = spotCheck(P.ans[i + 1] || '', it.u) === 0; local = local || spotCheck.local; return { ok: ok }; });
     if (local && waited !== true) { // 有容錯命中的格子、別單元的名單還沒載到：等它（同 spotAnswer），載到或逾時再改一次
-      P.wait = true; namesReady().then(function () { P.wait = false; if (R.page === 'spot' && SP.paper === P && !P.done) paperSubmit(true); });
+      // 等待中交卷鈕停用並標「比對中」（b18 新2：原本沒有任何回饋、再按被靜默忽略）；用時算到按交卷那一刻，不含等名單的時間
+      var sb = $('[data-pp-submit]'); if (sb) { sb.disabled = true; sb.textContent = '比對中…'; }
+      P.wait = true; P.subAt = Date.now(); namesReady().then(function () { P.wait = false; if (R.page === 'spot' && SP.paper === P && !P.done) paperSubmit(true); });
       return;
     }
     P.res = res; if (local) P.local = 1;
-    P.done = true; P.sec = Math.round((Date.now() - P.t0) / 1000);
+    P.done = true; P.sec = Math.round((((waited === true && P.subAt) || Date.now()) - P.t0) / 1000);
     // 一次交卷＝一筆自己的紀錄（不併進刷單題那一筆）：錯題本才分得出每一次幾分、那次寫了什麼
     var pv = VIEW[SP.view], c = sessNew({ k: 'spot', m: 'fill', sc: pv ? figEn(FIGS[pv.fig]) + '｜' + vEn(pv) : '', tot: SP.list.length });
     c.t0 = Math.min(c.t0, P.t0); c.done = 1;
@@ -2228,14 +2251,15 @@
       else if ((key === 'r' || key === 'R') && mode === 'cover') { revealed = {}; drawPlate(); }
     } else if (R.page === 'quiz') {
       var q = Q.list[Q.i];
-      if (!q || testPanel('quiz') != null || keyGuard(e)) return; // 開始畫面／成績頁不接作答鍵；長按與計時作答後 0.4 秒內的鍵不算
+      if (!q || testPanel('quiz') != null) return; // 開始畫面／成績頁不接作答鍵
+      if (key === 'j' || key === 'k') { qStep(key === 'j' ? 1 : -1); return; } // 翻題不是作答：按住連翻照常（b18 新1），不過 keyGuard
+      if (keyGuard(e)) return; // 作答鍵（數字、自評、Enter）：長按與計時作答後 0.4 秒內的鍵不算
       var a = Q.answered[q.id];
       if (/^[1-9]$/.test(key) && q.type === 'mc' && !a) { if (+key <= q.opts.length) answerQuiz('mc', qord(q)[+key - 1]); } // 數字鍵＝顯示位置；超出這題選項數的鍵不作答（是非題只有 1、2）
       else if (a && a.ok == null && a.marks && /^[1-9]$/.test(key)) kpToggle(+key - 1);
       else if (a && a.ok == null && a.marks && key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) selfConfirm();
       else if ((key === '1' || key === '2') && a && a.ok == null && !a.marks) selfGrade(key === '1');
-      else if ((key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) || key === 'j') qStep(1);
-      else if (key === 'k') qStep(-1);
+      else if (key === 'Enter' && !(e.target.closest && e.target.closest('button,a,select'))) qStep(1);
     } else if (R.page === 'spot') {
       if (testPanel('spot') != null || SP.scope === 'paper' || keyGuard(e)) return; // 填圖卷沒有單題快捷鍵
       var sit = SP.list[SP.i];
@@ -2374,7 +2398,8 @@
     }
     if (e.target.closest('#importOk')) {
       var mg = pendingImport.merge; // 照確認列上寫的做（b10 #1：載入檔案時算一次，之後同步狀態變了也不改）
-      if (mg) Store.mem = mergeDisk(pendingImport.m, Store.mem); else { Store.mem = pendingImport.m; Store.replace = Store.replaced = true; }
+      // 合併以本機為底：只在這台的欄位（legacyV1、migrated、上次的圖）兩邊都有時留本機的（b18 F4）
+      if (mg) Store.mem = mergeDisk(Store.mem, pendingImport.m); else { Store.mem = pendingImport.m; Store.replace = Store.replaced = true; }
       pendingImport = null; Store.save(); toast(mg ? '已匯入，並和目前的紀錄合併' : '已匯入學習紀錄'); $('#settings').close(); render(); return;
     }
     if (e.target.closest('#importCancel')) { pendingImport = null; $('#importConfirm').hidden = true; return; }
@@ -2408,12 +2433,16 @@
   // 正式版與預覽版同一個網域（預覽版的鍵多一個 Preview_ 前綴，scripts/pages_prep.sh），兩邊一起清。雲端不動，登出在首頁
   var WIPE_TEXT = '要清除這台裝置上的紀錄嗎？\n\n會刪掉（正式版與預覽版都清）：\n・全部單元的學習進度（複習排程、看過、錯題、測驗紀錄）\n・全部筆記卡（含手寫、還沒加到單元的草稿）\n・各單元的考試日期\n・手寫筆設定、「繼續上次」的位置、登入帳號的記號、還沒上傳的標記校正\n只保留：主題（淺色／深色）設定。\n不會動：雲端的紀錄與其他裝置。\n\n沒有登入、或還沒同步上去的紀錄（考試日期只存在這台裝置）會永久消失。';
   // 筆記模組還有沒存的字時，它 0.7 秒後的自動存檔或離開頁面時的 flush 會把剛清掉的卡片寫回來（b14 F7）。
-  // 先把臨時筆記面板關掉（shared/quicknotes.js close：存完才關），等它關好就沒有東西可寫回；之後離開頁面的事件也不再傳給任何模組
+  // 先把臨時筆記面板關掉（shared/quicknotes.js close：存完才關），等它關好就沒有東西可寫回；之後離開頁面的事件也不再傳給任何模組。
+  // 攔截要在這裡（app.js 一載入）就註冊：pagehide 的目標是 window 本身，同一個目標上的監聽照註冊先後執行（capture 不會先跑），
+  // 清除時才加的話排在筆記模組的 flush 後面、攔不到（b18 F7：關面板超過 2 秒時，還沒存的字在重新載入時被寫回）
+  var quiet = false;
+  ['pagehide', 'visibilitychange'].forEach(function (ev) { addEventListener(ev, function (e) { if (quiet) e.stopImmediatePropagation(); }, true); });
   function notesQuiet() {
     var pn = $('.qn'), x = pn && !pn.hidden && $('.qn-x', pn);
     if (x) x.click();
     return new Promise(function (ok) {
-      var n = 0, t = setInterval(function () { if (!x || pn.hidden || ++n > 40) { clearInterval(t); ['pagehide', 'visibilitychange'].forEach(function (ev) { addEventListener(ev, function (e) { e.stopImmediatePropagation(); }, true); }); ok(); } }, 50);
+      var n = 0, t = setInterval(function () { if (!x || pn.hidden || ++n > 40) { clearInterval(t); quiet = true; ok(); } }, 50);
     });
   }
   function wipeDevice() {
@@ -2430,6 +2459,7 @@
         if (u.db) dbs = dbs.concat(both(u.db));
         if (u.ls) both(u.ls).forEach(function (k) { try { localStorage.setItem(k + '_replaced', now); rm(k + '_replaced'); } catch (e) {} }); // 開著那個單元的其他分頁重新載入，不把記憶體裡的舊紀錄存回來
       });
+      try { localStorage.setItem('hub_wiped_at', now); rm('hub_wiped_at'); } catch (e) {} // 開著的首頁分頁也重新載入（shared/hub.js），之後改考試日期才不會把記憶體裡已刪的日期寫回（b18 F6）
       return Promise.all(dbs.map(function (n) { return new Promise(function (ok) { var r = indexedDB.deleteDatabase(n); r.onsuccess = r.onerror = r.onblocked = ok; }); }));
     });
   }
@@ -2461,11 +2491,16 @@
         var cut = normalize.cut; // 超過大小上限被裁掉的部分（moveAliases 不會再跑 normalize）
         var chk = importCheck(obj, m);
         if (chk.why) { toast('沒有匯入：' + chk.why); return; }
+        // 這個版本沒有的構造（不在 U，舊名也搬不到現有構造）不匯入（b18 F5：標了單元、灌 20 萬個構造的檔不可整包收、每次存檔都寫）
+        var unk = Object.keys(m.units).filter(function (k) { return !has(U, k); });
+        if (unk.length) { unk.forEach(function (k) { delete m.units[k]; }); (cut = cut || {}).unk = unk.length; }
         pendingImport = { m: m, merge: cloudOn() };
-        var box = $('#importConfirm'), n = Object.keys(m.units).length;
-        var cur = Object.keys(Store.mem.units).length;
+        // 構造數不算小部位的歸零紀錄（b18 新3：那是「已併進主單元」的標記，不是一個構造的紀錄）
+        var real = function (us) { return Object.keys(us).filter(function (k) { return !merged0(k, us[k]); }).length; };
+        var box = $('#importConfirm'), n = real(m.units);
+        var cur = real(Store.mem.units);
         var warn = chk.unsure ? '<strong style="font-size:13px">無法確認單元：這份備份沒有單元標記，裡面也沒有這個單元現有的題號或圖，只有構造名稱或改版前的舊題號（構造名稱別的單元也可能有）。確定是「' + esc(META.title || '這個單元') + '」的備份再按「仍要' + (pendingImport.merge ? '合併' : '取代') + '」。</strong>' : '';
-        if (cut) warn += '<strong style="font-size:13px">檔案太大的部分不會匯入：' + [cut.att ? '「較早的練習」有 ' + cut.att + ' 筆，只留最近 ' + ATT_MAX + ' 筆' : '', cut.legacy ? '舊版原始資料超過大小上限，不保留' : ''].filter(Boolean).join('；') + '。</strong>';
+        if (cut) warn += '<strong style="font-size:13px">這些不會匯入：' + [cut.att ? '「較早的練習」有 ' + cut.att + ' 筆，只留最近 ' + ATT_MAX + ' 筆' : '', cut.legacy ? '舊版原始資料超過大小上限，不保留' : '', cut.unk ? cut.unk + ' 個構造這個版本沒有，不匯入' : ''].filter(Boolean).join('；') + '。</strong>';
         box.innerHTML = warn + (pendingImport.merge
           ? '<span style="font-size:13px">檔案有 ' + n + ' 個構造的紀錄（目前 ' + cur + ' 個）。你已登入雲端同步，匯入的紀錄會和目前（含雲端）的紀錄合併，不會取代：兩邊都有的構造各取較新的。</span><button class="btn" id="importOk">' + (chk.unsure ? '仍要合併' : '確認合併') + '</button>'
           : '<span style="font-size:13px">檔案有 ' + n + ' 個構造的紀錄，會取代這台裝置目前的紀錄（目前 ' + cur + ' 個）。建議先匯出備份。之後登入時，雲端的紀錄仍會併進來。</span><button class="btn" id="importOk">' + (chk.unsure ? '仍要取代' : '確認取代') + '</button>') + '<button class="btn ghost" id="importCancel">取消</button>';

@@ -68,9 +68,15 @@
     markTier: markTier,
     orig: function (key) { return JSON.parse(JSON.stringify(ORIG[key] || [])); },
     has: function (key) { return !!read()[key]; },
-    // base＝改之前看到的雲端版本（JSON 字串，沒有校正是 'null'）；舊版只記 1 或存的時間，不知道當時雲端是哪一版：base 是 undefined
-    pending: function () { var c = read(), p = pending(); return Object.keys(p).map(function (k) { var b = p[k]; return { key: k, marks: c[k] || null, base: b && typeof b === 'object' ? JSON.stringify(b.base || null) : undefined }; }); },
-    done: function (key) { var p = pending(); delete p[key]; setPending(p); },
+    // base＝改之前看到的雲端版本（JSON 字串，沒有校正是 'null'）；舊版只記 1 或存的時間，不知道當時雲端是哪一版：base 是 undefined。
+    // old＝舊版留下、還沒上傳的（sync.js 問管理員時照實說，不說成「別台改過」）
+    pending: function () { var c = read(), p = pending(); return Object.keys(p).map(function (k) { var b = p[k], o = !!b && typeof b === 'object'; return { key: k, marks: c[k] || null, base: o ? JSON.stringify(b.base || null) : undefined, old: !o || !!b.old }; }); },
+    // 傳上去了（sent＝傳上去的那份；改用雲端的不給）：傳的期間又存了新的，就留著等下一次傳，base 換成剛傳上去的那份
+    done: function (key, sent) {
+      var p = pending();
+      if (sent !== undefined && JSON.stringify(read()[key] || null) !== JSON.stringify(sent || null)) p[key] = { base: sent || null }; else delete p[key];
+      setPending(p);
+    },
     // 雲端版本：{key: marks}；和快取不同就套用並回傳 true
     replaceAll: function (remote) {
       var cur = read(), pend = pending(), next = {}, changed = false;
@@ -85,7 +91,9 @@
     // 管理員存檔：先更新本機，再交給 sync.js 寫雲端（marks 為 null＝刪除這張圖的校正）
     save: function (key, marks) {
       var c = read(), p = pending();
-      if (!p[key]) p[key] = { base: c[key] || null }; // 已經在等上傳的：base 維持第一次改之前的那一版
+      // 已經在等上傳的：base 維持第一次改之前的那一版。舊版的 pending（1 或時間，不是物件）升級成物件：不知道當時雲端是哪一版，
+      // base 用這台自己留著的那份——雲端剛好是它＝那份其實傳上去過，蓋過不會丟別人的；不是它就照樣問（old 讓提示照實說是舊版留下的）
+      if (!p[key] || typeof p[key] !== 'object') p[key] = p[key] ? { base: c[key] || null, old: 1 } : { base: c[key] || null };
       if (marks) c[key] = marks.filter(valid); else delete c[key];
       write(c); applyOne(key, marks ? c[key] : null); retier();
       setPending(p);

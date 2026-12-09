@@ -313,6 +313,42 @@ try {
     assert(r.pend === 0 && sets() === n && !r.asks.length, '雲端已經是這一份：' + JSON.stringify({ sets: sets() - n, r }));
     await d.q.close();
   });
+  await check('b19 NEW-S1/S4 線上存檔也比 base：分頁開著期間別台改過同一張圖就不蓋、要問；選「兩邊都留著」後同分頁再存仍要問；連續存兩次後面那次也要傳上去', async () => {
+    const d = await fixDev('D15', 0, C), q = d.q, asks = () => q.evalFn(() => window.__asks.splice(0)), ans = (a) => q.evalFn((a) => { window.__ans = a; }, a);
+    await toasts(q); await d.save(11); await sleep(500);
+    let a = await asks(), ts = await toasts(q);
+    assert(d.cloudBox() === 11 && !a.length && ts.includes('校正已存到雲端'), '沒人動過要直接存：' + JSON.stringify({ cloud: d.cloudBox(), a, ts }));
+    d.other(52); // 這個分頁開著的期間，別台存了同一張圖
+    await ans([false, false]); await d.save(12); await sleep(500);
+    a = await asks(); ts = await toasts(q);
+    assert(d.cloudBox() === 52, 'S1 別台的校正被線上存檔直接蓋掉：' + d.cloudBox());
+    assert(a.length === 2 && a.every((x) => x.includes(d.info.name)) && /改用雲端/.test(a[0]) && /蓋過雲端/.test(a[1]) && ts.some((x) => /兩邊都留著 1 筆/.test(x)) && !ts.includes('校正已存到雲端'), '要問、不可以說存到雲端了：' + JSON.stringify({ a, ts }));
+    await ans([false, false]); await d.save(13); await sleep(500);
+    a = await asks();
+    assert(d.cloudBox() === 52 && a.length === 2 && (await q.evalFn(() => window.HubFix.pending().length)) === 1, 'S4 選「兩邊都留著」後同分頁再存：不可以不問就蓋：' + JSON.stringify({ cloud: d.cloudBox(), a }));
+    await ans([false, true]); await d.save(14); await sleep(500);
+    assert(d.cloudBox() === 14 && (await asks()).length === 2 && (await q.evalFn(() => window.HubFix.pending().length)) === 0, '選這台的要蓋過：' + d.cloudBox());
+    ctl.delaySet = 800; await toasts(q); // 第一次還在寫雲端時又存了一次
+    await d.save(15); await d.save(16); await sleep(3000); ctl.delaySet = 0;
+    a = await asks(); ts = await toasts(q);
+    assert(d.cloudBox() === 16 && !a.length && (await q.evalFn(() => window.HubFix.pending().length)) === 0, '連續存兩次：後面那次要傳上去、不用問：' + JSON.stringify({ cloud: d.cloudBox(), a, ts }));
+    await d.logout(); await toasts(q); await d.save(17); ts = await toasts(q);
+    assert(d.cloudBox() === 16 && ts.some((x) => /還沒以管理員登入/.test(x)), '沒登入：只存在這台並說明：' + JSON.stringify(ts));
+    assert(!errs(q).length, errs(q).join('\n'));
+    await q.close();
+  });
+  await check('b19 NEW-S3 舊版 pending（只記 1、沒有 base）：提示照實說是舊版留下的，不說成別台改過；再存一次升級成 { base }', async () => {
+    const d = await fixDev('D16', 0, null), q = d.q;
+    await q.evalFn((k, m) => { localStorage.setItem('hub_fix_repro', JSON.stringify({ [k]: m })); localStorage.setItem('hub_fix_pending_repro', JSON.stringify({ [k]: 1 })); }, d.info.key, d.mk(41));
+    d.other(42);
+    await open(q, 'repro');
+    const r = await d.login([false, false]);
+    assert(d.cloudBox() === 42 && r.asks.length === 2 && /舊版留下、沒上傳的校正/.test(r.asks[0]) && !/別台裝置/.test(r.asks[0]) && r.ts.some((x) => /舊版留下、沒上傳的校正 1 筆/.test(x)) && !r.ts.some((x) => /別台/.test(x)), JSON.stringify(r));
+    await d.logout(); await d.save(43);
+    const pend = await q.evalFn(() => JSON.parse(localStorage.getItem('hub_fix_pending_repro')));
+    assert(JSON.stringify(Object.values(pend)) === JSON.stringify([{ base: d.mk(41), old: 1 }]), '再存要升級成 { base }：' + JSON.stringify(pend));
+    await q.close();
+  });
 } finally { await br.close(); server.closeAllConnections && server.closeAllConnections(); server.close(); }
 for (const r of results) console.log(r.join('  '));
 console.log(`\n${results.length - failures}/${results.length} 通過`);

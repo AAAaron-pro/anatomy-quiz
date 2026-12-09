@@ -179,7 +179,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
   const t = await page(820, 1180, true);
   await check('[ipad] 點藏身處先聚焦、不進入；「縮回全景」收回；聚焦後再點圖標才進入', async () => {
     await t.goto(srv.baseUrl + '/'); await sleep(1200); await ev(t, () => scrollTo(0, innerHeight)); await sleep(1800);
-    const b = await ev(t, () => { const r = document.querySelector('[data-spot="bone"] .hide-btn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const b = await ev(t, () => { const r = document.querySelector('[data-spot="bone"] .ico').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await t.clickPoint(b[0], b[1], { useTouch: true }); await sleep(2600);
     let s = await ev(t, () => ({ href: location.pathname, focused: document.getElementById('forest').classList.contains('focused'), open: document.querySelector('[data-spot="bone"]').classList.contains('open'), reset: !document.querySelector('#forest .f-reset').hidden }));
     assert(s.href === '/' && s.focused && s.open && s.reset, '聚焦狀態不對：' + JSON.stringify(s));
@@ -257,9 +257,9 @@ lockTests: {
       assert(/校正中|講義待補/.test(say), '沒有說校正中：' + say);
       await mouse(700, 120); await sleep(600);
     }
-    await ev(p, (id) => document.querySelector('[data-spot="' + id + '"] .hide-btn').focus(), LOCKED_PAGES[1] || LOCKED_PAGES[0]); await p.pressKey('Enter'); await sleep(500); await p.pressKey('Enter'); await sleep(900);
+    await ev(p, (id) => document.querySelector('[data-spot="' + id + '"] .ico').focus(), LOCKED_PAGES[1] || LOCKED_PAGES[0]); await p.pressKey('Enter'); await sleep(500); await p.pressKey('Enter'); await sleep(900);
     assert(await ev(p, () => location.pathname) === '/', '鍵盤 Enter 進去了');
-    assert(await ev(p, () => document.activeElement.classList.contains('hide-btn') || !document.activeElement.closest('.ico')), '焦點跑到上鎖圖示上');
+    assert(await ev(p, () => !document.activeElement.closest('.ico')), '焦點跑到上鎖圖示上');
     await ev(p, (id) => { document.querySelector('#forest .f-menu-btn').click(); document.querySelector('#forest [data-find="' + id + '"]').click(); }, LOCKED_PAGES[0]); await sleep(2200);
     assert(!(await ev(p, () => document.getElementById('forest').classList.contains('focused'))), '選單點上鎖單元還是聚焦了');
     assert(await ev(p, () => location.pathname) === '/', '選單進去了');
@@ -271,7 +271,7 @@ lockTests: {
   const t = await lockPage(820, 1180, true);
   await check('[鎖定] 平板：點上鎖藏身處兩次、點圖示都不聚焦不進入，只冒「校正中」', async () => {
     await t.goto(srv.baseUrl + '/'); await sleep(1000); await ev(t, () => scrollTo(0, innerHeight)); await sleep(2000);
-    const b = await ev(t, () => { const r = document.querySelector('[data-spot="avian"] .hide-btn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const b = await ev(t, () => { const r = document.querySelector('[data-spot="avian"] .ico').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await t.clickPoint(b[0], b[1], { useTouch: true }); await sleep(900);
     const c = await ev(t, () => { const r = document.querySelector('[data-spot="avian"] .ico').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await t.clickPoint(c[0], c[1], { useTouch: true }); await sleep(400); await t.clickPoint(c[0], c[1], { useTouch: true }); await sleep(1500);

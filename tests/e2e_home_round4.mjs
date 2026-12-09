@@ -207,11 +207,12 @@ const FOREST = `(function(){${GEO}var out=[],f=document.getElementById('forest')
   spots.forEach(function(s){s.parts.forEach(function(q){if(!IN(q[1]))out.push(s.id+' '+q[0]+'被畫面切掉 '+S(q[1]));hud.forEach(function(h){if(X(q[1],R(h[1])))out.push(s.id+' '+q[0]+'疊到'+h[0]+' '+S(q[1])+' vs '+S(R(h[1])))})});
     var ic=s.parts[0][1];if(ic[2]-ic[0]<44||ic[3]-ic[1]<44)out.push(s.id+' 圖示小於 44px')});
   for(var i=0;i<spots.length;i++)for(var j=i+1;j<spots.length;j++){if(X(spots[i].parts[0][1],spots[j].parts[0][1]))out.push(spots[i].id+' 和 '+spots[j].id+' 的圖示重疊');
+    var a=spots[i].parts[0][1],c=spots[j].parts[0][1],gp=Math.max(Math.max(a[0],c[0])-Math.min(a[2],c[2]),Math.max(a[1],c[1])-Math.min(a[3],c[3]));if(gp<7.5)out.push(spots[i].id+'↔'+spots[j].id+' 圖示間距 '+gp.toFixed(1)+'px < 8'); // b20 N2
     spots[i].parts.slice(1).forEach(function(a){spots[j].parts.slice(1).forEach(function(c){if(X(a[1],c[1]))out.push(spots[i].id+' 和 '+spots[j].id+' 的文字重疊')})})}
   return {subs:spots.filter(function(s){return s.sub}).map(function(s){return s.id}),problems:out}})()`;
 const GAPS = `(function(){${GEO}var out=[];[['#depth button','頁面導覽'],['#forest .f-menu button','單元選單']].forEach(function(q){var b=[...document.querySelectorAll(q[0])].filter(shown).map(R);for(var i=1;i<b.length;i++){var g=Math.max(b[i][0]-b[i-1][2],b[i][1]-b[i-1][3]);if(g<7.5)out.push(q[1]+'按鈕間距 '+g.toFixed(1)+'px')}});
   [...document.querySelectorAll('a,button,input')].filter(shown).forEach(function(e){if(getComputedStyle(e).touchAction!=='manipulation')out.push((e.id||e.className||e.tagName)+' touch-action:'+getComputedStyle(e).touchAction)});return out})()`;
-for (const [label, w, h, mob] of [['320x480', 320, 480, true], ['360x640', 360, 640, true], ['390x844', 390, 844, true], ['844x390 手機橫放', 844, 390, true], ['820x1180 iPad 直', 820, 1180, true], ['720x450（桌機放大 200%）', 720, 450, false], ['1180x820 iPad 橫', 1180, 820, true], ['1440x900', 1440, 900, false]]) {
+for (const [label, w, h, mob] of [['320x480', 320, 480, true], ['360x640', 360, 640, true], ['390x844', 390, 844, true], ['844x390 手機橫放', 844, 390, true], ['820x1180 iPad 直', 820, 1180, true], ['720x450（桌機放大 200%）', 720, 450, false], ['1180x820 iPad 橫', 1180, 820, true], ['1024x1366 iPad Pro 12.9 直', 1024, 1366, true], ['1024x768 iPad 橫', 1024, 768, true], ['1440x900', 1440, 900, false]]) { // 1024 寬：b20 N4
   await check('F11', `[${label}] 首頁：快捷鈕、提示、果凍字互不重疊，不被導覽蓋住、不超出畫面`, async () => {
     const p = await open(w, h, { mob, wait: 300 });
     await p.evalJs(SEED); await p.reload({ timeoutMs: 60000 }); await sleep(2800);
@@ -363,6 +364,138 @@ await check('DEAD', '死碼已拿掉：forest.js 的 hide/tip/measure、hub.js �
   for (const w of ['var PAL', 'function page(', 'pageLock', 'panelLock', 'lastT', 'lastD', 'Math.round(offsetX) + 11']) assert(!hub.includes(w), 'hub.js 還有 ' + w);
   assert(!/addEventListener\('keydown'/.test(hub), 'hub.js 還有 keydown 監聽'); const bld = hub.slice(hub.indexOf('function build()'), hub.indexOf("layers.push({ name: '首頁'")); assert(bld && (bld.match(/hero = \[\]/g) || []).length === 1, 'build() 裡的 hero = [] 不只一處');
   for (const w of ['glow', 'scroll-snap', ':not(.open)', '.near', '.tip', 'glint', 'ping', 'guiding', '.away']) assert(!html.includes(w), 'index.html 還有 ' + w);
+  // b20：藏身按鈕（spot 一律 open，永遠 display:none）、[data-spot-open] 分支、內嵌 --px／--gd、hint[1]、神經 how-draw 的 transition（從不播）
+  for (const w of ['hide-btn', 'data-spot-open', 'spotOpen', 'lastPtr', '--px:', '--gd', 'hint[']) assert(!forest.includes(w), 'forest.js 還有 ' + w);
+  for (const w of ['hide-btn', 'transition:stroke-dashoffset']) assert(!html.includes(w), 'index.html 還有 ' + w);
+});
+
+// ---------- b20 第 5 輪 ----------
+// N1：寬 ≥900 時首頁與考試排程整層乘 ref 縮小；觸控時按鈕、日期欄、清除、舊版連結縮完仍 ≥44px
+const TOUCH44 = `(function(){return [...document.querySelectorAll('.el:not([hidden]) .chip,.el:not([hidden]) .exam input,.el:not([hidden]) .exam .clear,.el:not([hidden]) .ghost')].filter(function(e){return e.getClientRects().length&&+e.closest('.el').style.opacity>0.9}).map(function(e){var r=e.getBoundingClientRect();return {t:(e.id||e.innerText||'').replace(/\\s+/g,'').slice(0,8),w:+r.width.toFixed(1),h:+r.height.toFixed(1)}})})()`;
+// 鏡頭停好（該層 opacity 1、transform 連兩次一樣）才量：機器忙的時候鏡頭還在滑，量到的是縮放途中的大小
+async function settled(p, sel) {
+  let last = '';
+  for (let i = 0; i < 40; i++) {
+    const t = await p.evalJs(`(function(){var e=document.querySelector(${JSON.stringify(sel)}),o=e&&e.closest('.el');return o&&o.style.opacity==='1'?o.style.transform:''})()`);
+    if (t && t === last) break; last = t; await sleep(250);
+  }
+  return p.evalJs(TOUCH44);
+}
+for (const [label, w, h] of [['iPad 橫 1180x820', 1180, 820], ['iPad Pro 12.9 直 1024x1366', 1024, 1366], ['iPad 橫 1024x768', 1024, 768], ['iPad mini 橫 1133x744', 1133, 744]]) {
+  await check('N1', `[${label}] 觸控：首頁快捷鈕、考試排程日期欄／清除／舊版連結縮小後仍 ≥44px`, async () => {
+    const p = await open(w, h, { mob: true, wait: 300 });
+    await p.evalJs(SEED + `;localStorage.setItem('hub_unit_exams_v1','{"bone":"2031-01-20"}')`); await p.reload({ timeoutMs: 60000 }); await sleep(2800);
+    const home = await settled(p, '.chip');
+    await nav(p, 3, 1500);
+    const sched = await settled(p, '#d-bone'), all = home.concat(sched);
+    assert(home.length >= 3 && sched.some((e) => e.t === 'd-bone') && sched.some((e) => /清除/.test(e.t)) && sched.some((e) => /舊版/.test(e.t)), '沒量到該量的元素：' + JSON.stringify(all));
+    const small = all.filter((e) => e.w < 44 || e.h < 44);
+    assert(!small.length, '小於 44px：' + JSON.stringify(small));
+    await p.close();
+  });
+}
+// N3：單元選單用鍵盤選單元，選單收起來後焦點落在那個單元的圖示上（不是 body）
+await check('N3', '鍵盤：單元選單選單元按 Enter，焦點移到該單元圖示；上鎖的單元也一樣', async () => {
+  for (const [url, id] of [['/', 'bone'], ['/?lock=1', 'neuro']]) {
+    const p = await open(1440, 900, { url }); await nav(p, 2, 3500);
+    await p.evalJs("document.querySelector('#forest .f-menu-btn').focus()"); await p.pressKey('Enter'); await sleep(300);
+    await p.evalJs(`document.querySelector('#forest [data-find=${id}]').focus()`); await p.pressKey('Enter'); await sleep(600);
+    const a = await p.evalJs("(function(){var e=document.activeElement;return {tag:e.tagName,enter:e.dataset&&e.dataset.enter||'',menu:document.getElementById('fMenu').hidden}})()");
+    assert(a.menu && a.enter === id, url + ' 選 ' + id + ' 後焦點：' + JSON.stringify(a));
+    await p.pressKey('Tab'); await sleep(100);
+    assert((await p.evalJs("!!document.activeElement.closest('#forest .spot,#forest .f-menu-btn,#depth,#tools,#login')")), url + ' 下一個 Tab 沒有從森林接著走');
+    await p.close();
+  }
+});
+// N5：重新 mount（hub.js rebuildKeepScroll：登入後雲端同步有變動）後動物照常反應、放大狀態不殘留
+const REMOUNT = `HubForest.mount(HUB_UNITS.map(function(u){return Object.assign({},u,{sum:{learned:0,total:u.total||1,due:0,mastered:0,last:0}})}),function(){});0`;
+await check('N5', '森林重新 mount 後：游標掃過動物照樣反應；放大中重 mount 後縮放狀態歸零，下一次兩指不會跳回原本的倍率', async () => {
+  const p = await open(1440, 900); await nav(p, 2, 4000);
+  const sweep = async () => { // 游標掃過畫面中段一排，數有幾隻在反應
+    for (let i = 0; i <= 36; i++) { await p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 40 + i * 38, y: 520 + 120 * Math.sin(i / 3) }); await sleep(25); }
+    await sleep(80); return p.evalJs("document.querySelectorAll('#forest .critter.react').length");
+  };
+  const n0 = await sweep(); assert(n0 > 0, '前提不成立：重新 mount 前動物就沒有反應'); // 先掃一次：動物位置已經量好、存起來了
+  await sleep(2600); await p.evalJs(REMOUNT); await sleep(500);
+  const n = await sweep();
+  assert(n > 0, '重新 mount 後動物沒有反應（' + n + ' 隻；mount 前 ' + n0 + ' 隻）');
+  await p.close();
+  const q = await open(1180, 820, { mob: true }); await nav(q, 2, 4000);
+  await touch(q, 'touchStart', [[500, 400], [600, 400]]); for (let i = 1; i <= 10; i++) { await touch(q, 'touchMove', [[500 - i * 15, 400], [600 + i * 15, 400]]); await sleep(16); } await touch(q, 'touchEnd', []); await sleep(400);
+  const Z = "({t:document.querySelector('#forest .world').style.transform,zoomed:document.getElementById('forest').classList.contains('zoomed'),reset:!document.querySelector('#forest .f-reset').hidden})";
+  assert(/scale\(3/.test((await q.evalJs(Z)).t), '前提不成立：兩指沒有放大');
+  await q.evalJs(REMOUNT); await sleep(400);
+  const z1 = await q.evalJs(Z);
+  assert(!z1.zoomed && !z1.reset && z1.t === '', '重 mount 後縮放狀態殘留：' + JSON.stringify(z1));
+  await touch(q, 'touchStart', [[500, 400], [600, 400]]); await touch(q, 'touchMove', [[499, 400], [601, 400]]); await touch(q, 'touchEnd', []); await sleep(300);
+  const z2 = await q.evalJs(Z);
+  assert(!/scale\((2|3)/.test(z2.t), '幾乎沒動的兩指跳回舊倍率：' + z2.t);
+  await q.close();
+});
+// DEAD（b20）：神經的「畫出來」進場動畫真的會播（原本用 transition，spot 一建立就是 .open，從來不播）
+await check('DEAD', '進森林時五個單元的進場動畫都會播，神經是線條畫出來（draw）', async () => {
+  const p = await open(1440, 900); await nav(p, 2, 1500);
+  const names = await p.evalJs("[...new Set(document.getAnimations().filter(function(a){var t=a.effect&&a.effect.target;return t&&t.closest&&t.closest('#forest .spot')&&a.playState==='running'}).map(function(a){return a.effect.target.closest('.spot').dataset.spot+':'+a.animationName}))]");
+  for (const k of ['neuro:draw', 'repro:grow', 'avian:flutter', 'muscle:gallop']) assert(names.includes(k), '沒有播 ' + k + '：' + names.join(','));
+  await p.close();
+});
+
+// ---------- N6（b20 變異 M10、M19、M20 存活：補測試） ----------
+const SDK_OUT = { ...STUB };
+const SDK_IN = {
+  'firebase-app.js': STUB['firebase-app.js'],
+  'firebase-auth.js': 'export function getAuth(){return {}}\nexport function onAuthStateChanged(a,cb){setTimeout(function(){cb({uid:"U1",displayName:"甲"})},0)}\nexport async function getRedirectResult(){return null}\nexport class GoogleAuthProvider{}\nexport async function signInWithPopup(){}\nexport async function signInWithRedirect(){}\nexport async function signOut(){}',
+  'firebase-firestore.js': 'export function getFirestore(){return {}}\nexport function doc(D){return {path:[].slice.call(arguments,1).join("/")}}\nexport function serverTimestamp(){return 0}\nexport async function getDoc(r){var d=(window.__cloud||{})[r.path];return {exists:function(){return !!d},data:function(){return d}}}\nexport async function setDoc(r,data){(window.__puts=window.__puts||[]).push([r.path,data.examDate])}'
+};
+// 替身 SDK：hold＝請求先卡住不回（存進 q.__held），之後 release() 才用 body 回應
+async function fakeSdk(q, sdk, hold = false) {
+  q.__held = [];
+  await q.send('Fetch.enable', { patterns: [{ urlPattern: 'https://www.gstatic.com/firebasejs/*' }] });
+  const reply = (ev) => q.send('Fetch.fulfillRequest', { requestId: ev.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/javascript' }, { name: 'Access-Control-Allow-Origin', value: '*' }], body: Buffer.from(sdk[ev.request.url.split('/').pop().split('?')[0]] || '').toString('base64') }).catch(() => {});
+  q.client.onSession(q.sessionId, (method, ev) => { if (method === 'Fetch.requestPaused') { if (hold) q.__held.push(ev); else reply(ev); } });
+  q.release = () => { hold = false; q.__held.splice(0).forEach(reply); };
+}
+await check('N6', 'SDK 請求卡住不回應：載入中按登入說「載入中」；8 秒後明講連不到；之後終於載到了自動接上', async () => {
+  const LOGIN = "({txt:document.getElementById('loginTxt').textContent,toast:document.getElementById('toast').textContent})";
+  const p = await open(1440, 900, { wait: 3000, before: (q) => fakeSdk(q, SDK_OUT, true) });
+  await p.evalJs("document.getElementById('login').click()"); await sleep(300);
+  let s = await p.evalJs(LOGIN);
+  assert(p.__held.length > 0 && /載入中/.test(s.toast) && !/連不到/.test(s.txt), '卡住 3 秒時：' + JSON.stringify(s) + ' 卡住的請求 ' + p.__held.length);
+  await sleep(6200); s = await p.evalJs(LOGIN);
+  assert(/連不到雲端/.test(s.txt) && /目前連不到雲端服務/.test(s.toast), '卡住超過 8 秒還沒明講連不到：' + JSON.stringify(s));
+  p.release(); await sleep(1500); s = await p.evalJs(LOGIN);
+  assert(s.txt === '以 Google 登入', '晚到的 SDK 沒有接上：' + JSON.stringify(s));
+  assert(!p.getTelemetry().exceptions.length, '例外：' + JSON.stringify(p.getTelemetry().exceptions).slice(0, 200));
+  await p.close();
+});
+await check('N6', '?at= 夜晚的森林：焦點框改亮色，對夜空每一段底色對比 ≥ 3:1（淺色、深色主題）', async () => {
+  for (const theme of ['light', 'dark']) {
+    const p = await open(1440, 900, { url: '/?at=2026-12-09T23:00:00%2B08:00', before: (q) => q.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('hub_theme','"${theme}"')` }) });
+    await nav(p, 2, 3500);
+    const r = await p.evalJs(`(function(){var lum=function(c){var m=c.match(/[\\d.]+/g).map(Number),f=function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(m[0])+0.7152*f(m[1])+0.0722*f(m[2])};
+      var sky=getComputedStyle(document.querySelector('#forest .sky.night')).backgroundImage.match(/rgb\\([^)]*\\)/g),out=[];
+      [document.querySelector('#forest .ico[data-enter=bone]'),document.querySelector('#forest .f-menu-btn'),document.querySelector('#depth button')].forEach(function(e){e.focus();var oc=getComputedStyle(e).outlineColor,o=lum(oc);
+        sky.forEach(function(b){var g=lum(b),k=(Math.max(o,g)+0.05)/(Math.min(o,g)+0.05);if(k<3)out.push((e.dataset.enter||e.className||e.innerText).slice(0,10)+' '+oc+' 對 '+b+' '+k.toFixed(2))})});
+      return {night:document.getElementById('forest').classList.contains('is-night'),fv:document.activeElement.matches(':focus-visible'),stops:sky.length,out:out}})()`);
+    assert(r.night && r.fv && r.stops >= 4, theme + ' 前提不成立：' + JSON.stringify(r));
+    assert(!r.out.length, theme + ' 焦點框對比不足：' + r.out.join('；'));
+    await p.close();
+  }
+});
+await check('N6', '雲端回傳壞的考試日期（2 月 30 日、注入字串）：不覆蓋本機、把本機的補回雲端；合法的日期照常同步', async () => {
+  const cloud = { 'users/U1/progress/bone': { examDate: '2026-02-30' }, 'users/U1/progress/repro': { examDate: '"><img src=x onerror=window.__x=1>' }, 'users/U1/progress/avian': { examDate: '2031-05-06' } };
+  const p = await open(1440, 900, { wait: 3000, before: async (q) => {
+    await q.send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__cloud=${JSON.stringify(cloud)};if(!sessionStorage.getItem('seeded')){sessionStorage.setItem('seeded','1');localStorage.setItem('hub_owner_uid','"U1"');localStorage.setItem('hub_unit_exams_v1','{"bone":"2031-01-20","repro":"2031-02-02"}')}` });
+    await fakeSdk(q, SDK_IN);
+  } });
+  const r = await p.evalJs("({ls:JSON.parse(localStorage.getItem('hub_unit_exams_v1')),bone:document.getElementById('d-bone').value,repro:document.getElementById('d-repro').value,avian:document.getElementById('d-avian').value,puts:(window.__puts||[]).filter(function(x){return /progress/.test(x[0])}),xss:!!window.__x,login:document.getElementById('loginTxt').textContent})");
+  assert(/甲/.test(r.login), '前提不成立：替身帳號沒有登入：' + JSON.stringify(r));
+  assert(r.ls.bone === '2031-01-20' && r.ls.repro === '2031-02-02' && r.bone === '2031-01-20' && r.repro === '2031-02-02' && !r.xss, '壞日期蓋掉了本機：' + JSON.stringify(r));
+  assert(r.ls.avian === '2031-05-06' && r.avian === '2031-05-06', '合法的雲端日期沒有同步下來：' + JSON.stringify(r));
+  const put = Object.fromEntries(r.puts.map((x) => [x[0].split('/').pop(), x[1]]));
+  assert(put.bone === '2031-01-20' && put.repro === '2031-02-02', '沒有把本機的日期補回雲端：' + JSON.stringify(r.puts));
+  assert(!p.getTelemetry().exceptions.length, '例外：' + JSON.stringify(p.getTelemetry().exceptions).slice(0, 200));
+  await p.close();
 });
 
 await br.close(); srv.close();
