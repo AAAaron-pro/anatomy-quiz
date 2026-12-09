@@ -82,6 +82,9 @@ def pad(v, img) -> int:
             if vband and o[0] >= r[2]: lim[2] = min(lim[2], (o[0] + r[2]) / 2 * sx)
             if hband and o[3] <= r[1]: lim[1] = max(lim[1], (o[3] + r[1]) / 2 * sy)
             if hband and o[1] >= r[3]: lim[3] = min(lim[3], (o[1] + r[3]) / 2 * sy)
+            # 兩框已經上下重疊（多行標籤的框蓋到下一個標籤）：重疊那一邊不再長，不然會吃進鄰框的字（神經 p.21 ventricle＋Epiphysis）
+            if hband and r[1] < o[1] < r[3]: lim[3] = min(lim[3], r[3] * sy)
+            if hband and r[1] < o[3] < r[3]: lim[1] = max(lim[1], r[1] * sy)
         lim = [max(0, int(lim[0])), max(0, int(lim[1])), min(W - 1, int(lim[2])), min(H - 1, int(lim[3]))]
         g = int(lh)
         ring = np.concatenate([img[max(0, Y0 - g):Y0, max(0, X0 - g):X1 + g].ravel(), img[Y1:Y1 + g, max(0, X0 - g):X1 + g].ravel(),

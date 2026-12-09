@@ -12,7 +12,7 @@
 <div class="app">
   <header class="top">
     <a class="hub-link" href="../#unit-neuro" aria-label="回到首頁">NTU<b>VM</b></a>
-    <button class="icon-btn" id="railBtn" aria-label="開啟目錄"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="icon-btn" id="railBtn" aria-label="開啟目錄">☰</button>
     <a class="brand" href="#home">獸醫神經解剖圖譜</a>
     <nav class="pages" aria-label="頁面">
       <a href="#home" data-p="home">總覽</a>
@@ -30,9 +30,9 @@
       <input id="q" type="search" placeholder="搜尋構造（英／中）" autocomplete="off" aria-label="搜尋構造">
       <ul id="qlist" hidden></ul>
     </div>
-    <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></a>
+    <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區">✎</a>
     <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
-    <button class="icon-btn" id="setBtn" aria-label="設定與備份"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
+    <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
   </header>
   <div class="page" id="main">
     <aside class="panel rail" id="rail" aria-label="目錄"></aside>
@@ -44,7 +44,7 @@
 <dialog id="zoom" class="zoom" aria-label="放大檢視"><div class="zbar"><button class="icon-btn" data-z="out" aria-label="縮小">−</button><button class="icon-btn" data-z="in" aria-label="放大">＋</button><button class="btn ghost" data-z="fit">重設</button><span class="zhint kbd-only">滾輪縮放、拖曳移動、雙擊放大，Esc 關閉</span><form method="dialog"><button class="icon-btn" aria-label="關閉">✕</button></form></div><div id="zoomStage" class="zstage"><div id="zoomBox" class="qimg"></div></div></dialog>
 <dialog id="settings"></dialog>
 <noscript>這個學習系統需要啟用 JavaScript。</noscript>
-<script src="data.js?v=49a25b7e"></script>
+<script src="data.js?v=8066b5a0"></script>
 <script src="../shared/fixes.js?v=236894de"></script>
 <script src="../runtime/migrate.js?v=7124ee1e"></script>
 <script src="../shared/merge.js?v=49e40b00"></script>

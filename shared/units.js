@@ -40,7 +40,7 @@ window.HUB_UNITS = [
   "ls": "VetNeuro3_v1",
   "db": "VetNeuro3_DB_v1",
   "lsV1": "VetNeuro3_none",
-  "total": 291,
+  "total": 519,
   "title": "獸醫神經解剖圖譜"
  },
  {
