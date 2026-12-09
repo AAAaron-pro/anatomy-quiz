@@ -184,7 +184,7 @@ function start(VR) {
 if (!(window.hubLocked && UNIT && window.hubLocked(UNIT))) {
   const warn = e => console.warn('模組載入失敗（離線？）：', e && e.message);
   import('./imgcrypt.js?v=afefc279').catch(warn);   // 公開網站上的講義圖是加密檔，登入後在瀏覽器解密
-  import('./notes-sync.js?v=97a5247f').catch(warn); // 筆記區：在單元頁加的筆記卡也同步到雲端
-  import('./quicknotes.js?v=746e27a0').catch(warn); // 頂列 ✎：臨時筆記區（蓋在單字介紹上），再按一下到完整筆記區
+  import('./notes-sync.js?v=efe9254b').catch(warn); // 筆記區：在單元頁加的筆記卡也同步到雲端
+  import('./quicknotes.js?v=bc1a28ec').catch(warn); // 頂列 ✎：臨時筆記區（蓋在單字介紹上），再按一下到完整筆記區
   if (MOD) Promise.all([import('./cloud.js?v=ad99d5f4'), import('./units.js?v=f149c4aa'), whenReady()]).then(r => { C = r[0]; start(r[2]); }).catch(warn);
 }
