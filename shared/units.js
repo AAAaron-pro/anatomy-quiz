@@ -43,11 +43,10 @@ window.HUB_UNITS = [
   "ls": "VetNeuro3_v1",
   "db": "VetNeuro3_DB_v1",
   "lsV1": "VetNeuro3_none",
-  "total": 288,
+  "total": 517,
   "noFrame": [
-   "dorsal-motor-nucleus-vagus",
-   "lentiform-nucleus",
-   "pelvic-splanchnic-nerves"
+   "accessory-nucleus",
+   "lentiform-nucleus"
   ],
   "title": "獸醫神經解剖圖譜"
  },
