@@ -19,7 +19,7 @@ errs = []
 src = (ROOT / "shared" / "units.js").read_text(encoding="utf-8")
 reg = json.loads(src.split("=", 1)[1].rstrip().rstrip(";"))
 app = (ROOT / "runtime" / "app.js").read_text(encoding="utf-8")
-if "return U[k].content && !U[k].generic && U[k].tier !== 'ref'; });" not in app or "(RVU = STUDY_UNITS.filter(bestMark))" not in app or "if (m.u !== k) return;" not in app:
+if "return U[k].content && !U[k].generic && U[k].tier !== 'ref'; });" not in app or "RVU = STUDY_UNITS.filter(bestMark)" not in app or "if (m.u !== k) return;" not in app:
     errs.append("runtime/app.js 的 STUDY_UNITS／rvUnits／bestMark 算法改了：這支測試、scripts/unit_merge.py study_total、shared/plan.js rvCount 要跟著改")
 asm = (ROOT / "scripts" / "assemble.py").read_text(encoding="utf-8")
 if "def study_total" in asm or "unit_merge.study_total(d)" not in asm or "unit_merge.no_frame(d)" not in asm:
