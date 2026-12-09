@@ -83,7 +83,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad', 820,
       assert(on2 !== s.on, '點關鍵點沒有切換');
       await click(p, '[data-self-done]'); await sleep(200);
       const v = await ev(p, () => ({ verdict: (document.querySelector('.kp-wrap .verdict') || {}).textContent || '', dis: document.querySelectorAll('[data-kp]:disabled').length }));
-      assert(/Self-check: \d+ \/ \d+/.test(v.verdict), '確認後沒有結果：' + v.verdict);
+      assert(/自評：\d+ \/ \d+/.test(v.verdict), '確認後沒有結果：' + v.verdict);
       assert(v.dis === s.kp, '確認後關鍵點還能改');
       if (SHOTS) await p.captureScreenshot(path.join(shotDir, `sa_${label}.png`));
     });

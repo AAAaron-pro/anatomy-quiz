@@ -1,5 +1,5 @@
 {
- "_說明": "考古題風格層（2026-12-02）：AI 題改成考古題式短題幹短選項、依「泰慶生殖家禽-考古整理」補題並標考古構造、補充投影片 Vulvo-Vaginal Sphincter。由 scripts/exam_style.py 套用，格式檢查在 tests/exam_style_test.py。",
+ "_說明": "考古題風格層（2026-12-02）：AI 題改成考古題式短題幹短選項、依「泰慶生殖家禽-考古整理」補題並標考古構造、補充投影片 Vulvo-Vaginal Sphincter。由 scripts/exam_style.py 套用，格式檢查在 tests/exam_style_test.py。 2026-12-09（對抗式檢查 b6 D18）：英文詳解裡的「考古整理」改 past-exam summary；q_ai_cl_* 12 題詳解寫出舊講義卡片代號（c_*）與其他題號（q_*）的地方用 explainFix 刪掉（題號那句是出題時的備註「比較：既有題…」，對學生沒意義）。 2026-12-09（b6 D13）：禽類 fnfix 26 題題幹含只有正解才有的字根（例 Eyelid…→Upper eyelid），改寫題幹並換成同區域、真會混淆的干擾項（例 頸總動脈三分支互為干擾、上下眼瞼與第三眼瞼）；also 記前一版套用後的指紋，可直接套到已組好的 data.js。",
  "repro": {
   "short": {
    "q_cloze_bursa": {
@@ -2867,7 +2867,7 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Usually 5 pairs (range 4–6). The 考古整理 lists 4–5; most texts give 5.",
+    "explain": "Usually 5 pairs (range 4–6). The past-exam summary lists 4–5; most texts give 5.",
     "explainZh": "母犬通常 5 對（4–6 對）。整理寫 4–5，教科書多寫 5 對。",
     "units": [
      "mammary-gland",
@@ -2966,7 +2966,7 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Usually 7 pairs (range 5–8), each teat with two teat canals. The 考古整理 says 10–12 pairs, which matches neither the texts nor the handout; use about 7 pairs.",
+    "explain": "Usually 7 pairs (range 5–8), each teat with two teat canals. The past-exam summary says 10–12 pairs, which matches neither the texts nor the handout; use about 7 pairs.",
     "explainZh": "豬通常 7 對（5–8 對），每個乳頭 2 條乳頭管。整理寫 10–12 對，與教科書不符，以約 7 對為準。",
     "units": [
      "mammary-gland",
@@ -3492,7 +3492,7 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Testis → epididymis → ductus deferens → (accessory glands open) → urethra in the penis. The 考古整理 order places the glands before the deferent duct; follow the literature.",
+    "explain": "Testis → epididymis → ductus deferens → (accessory glands open) → urethra in the penis. The past-exam summary order places the glands before the deferent duct; follow the literature.",
     "explainZh": "睪丸 → 副睪 → 輸精管 →（副性腺開口）→ 陰莖內尿道。整理把腺體排在輸精管前，以文獻為準。",
     "units": [
      "epididymis",
@@ -5641,7 +5641,7 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Surgical removal of both testes; hormone therapy (hCG/GnRH or testosterone per the 考古整理) is only tried before puberty, and the trait is heritable.",
+    "explain": "Surgical removal of both testes; hormone therapy (hCG/GnRH or testosterone per the past-exam summary) is only tried before puberty, and the trait is heritable.",
     "explainZh": "兩側睪丸都手術摘除；荷爾蒙治療（整理寫 testosterone）只在青春期前嘗試，而且這個性狀會遺傳。",
     "units": [
      "testis"
@@ -7732,6 +7732,54 @@
    "q_ai_cl_085": {
     "explain": "Correct answer: D. The leader line of Urethral on the left side of p.71 points down and to the right to a small artery on the caudal part of the pelvic urethra, cranial to the bulb of penis (where the Artery of bulb label points); p.72 labels it together with its accompanying vein as Urethral artery and vein, likewise positioned near the ischial arch. The leader line of Urethral branch at the bottom of the figure points upward to a vessel beside the caudal side of the prostate. (A) Neither is cranial to the bladder or in the distal part of the body of the penis. (B) The two leader lines point to vessels at different positions. (C) It swaps the positions of the two. Source: Male p.71, p.72.",
     "explainZh": "正解 D。p.71 左側 Urethral 的引線往右下指到陰莖球（Artery of bulb 標籤所指處）頭側、骨盆部尿道後段的一條小動脈，p.72 把它和伴行靜脈標為 Urethral artery and vein，位置同在坐骨弓附近。圖下方 Urethral branch 的引線往上指到前列腺（Prostate）尾側旁的血管。(A) 兩者都不在膀胱頭側或陰莖體遠段。(B) 兩條引線指的是不同位置的血管。(C) 把兩者位置對調了。出處：Male p.71、p.72。"
+   },
+   "q_ai_cl_041": {
+    "explain": "Answer: (C) corpus spongiosum (Corpus spongiosum penis). In the longitudinal schematic on Male p.42, the corpus spongiosum begins at the root of the penis beside the ischial arch (Ischium), runs cranially along the ventral side of the penile shaft enclosing the urethra, and at the distal end expands into the glans penis, which caps the end of the penile shaft; in the figure the glans and the corpus spongiosum are drawn with the same stippled pattern as continuous tissue. The legend of the longitudinally sectioned specimen on Male p.46 states it more directly: No. 5 corpus spongiosum penis (continued as corpus spongiosum glandis, the erectile tissue of the glans), that is, the erectile tissue of the glans (corpus spongiosum glandis) is a continuation of the corpus spongiosum. This mass of erectile tissue of the stallion's glans engorges during copulation, enlarging the glans into a mushroom shape (the mushroom glans), which presses against the external os of the cervix for intrauterine ejaculation. The same principle is seen in the male dog: the erectile tissue of the glans (bulbus glandis and pars longa glandis) communicates with the corpus spongiosum, and Male p.78 labels Anastomosis of bulbus glandis and corpus spongiosum penis. Other options: (A) the corpus cavernosum (Corpus cavernosum penis) is the main erectile tissue on the dorsal side of the penile shaft, enclosed by a thick tunica albuginea, and is responsible for the overall rigidity of the penis; its distal end is capped by the glans, and it does not itself form the glans; (B) the crus of penis (Crus penis) is the left or right initial segment by which the corpus cavernosum attaches to the ischial arch at the root, lying most proximally; (D) the tunica albuginea of the penis (Tunica albuginea) is the dense connective tissue sheath enclosing the cavernous body and is not itself erectile tissue (in the legend on p.46, No. 6 corpus cavernosum penis is the main erectile tissue of the penis, while the glans is continued separately from No. 5). Source: Male p.42, p.46, p.78; Dyce, Sack & Wensing, chapter on the male genital organs (the glans is formed by continuation and expansion of the corpus spongiosum); König & Liebich.",
+    "explainZh": "答案：(C) 尿道海綿體（Corpus spongiosum penis）。Male p.42 縱向模式圖中，尿道海綿體從坐骨弓（Ischium）旁的陰莖根部開始，沿陰莖體腹側包著尿道一路往前，到遠端擴大成龜頭（Glans penis），罩在陰莖體的末端；圖上龜頭與尿道海綿體用同一種點狀花紋畫成連續的組織。Male p.46 縱切標本的圖說寫得更直接：5 號 corpus spongiosum penis（continued as corpus spongiosum glandis, the erectile tissue of the glans），也就是龜頭的勃起組織（龜頭海綿體）是尿道海綿體的延續。公馬龜頭這團勃起組織在交配時充血，使龜頭膨大成蘑菇狀（mushroom glans），貼住子宮頸外口做子宮內射精。同一原則也見於公犬：龜頭（龜頭球與龜頭長部）的勃起組織與尿道海綿體相通，Male p.78 就標出 Anastomosis of bulbus glandis and corpus spongiosum penis。其他選項：(A) 陰莖海綿體（Corpus cavernosum penis）是陰莖體背側、外包厚白膜的主要勃起組織，負責陰莖整體的硬度，它的遠端被龜頭罩住，本身不形成龜頭；(B) 陰莖腳（Crus penis）是陰莖海綿體在根部附著坐骨弓的左右起始段，位在最近端；(D) 陰莖白膜（Tunica albuginea）是包住海綿體的緻密結締組織鞘，本身不是勃起組織（p.46 圖說 6 號 corpus cavernosum penis 是 main erectile tissue of the penis，龜頭則另由 5 號延續而來）。出處：Male p.42、p.46、p.78；Dyce, Sack & Wensing 雄性生殖器章（龜頭由尿道海綿體延續擴大而成）；König & Liebich。"
+   },
+   "q_ai_cl_043": {
+    "explain": "Answer: (B). In the embryo the gubernaculum extends from the caudal pole of the gonad to the inguinal region. In the female the gubernaculum attaches to the paramesonephric duct at the tip of the uterine horn (the junction of uterine tube and uterus) and is thereby divided into a cranial and a caudal part: the cranial part becomes the proper ligament of the ovary (ovarian ligament; Female p.35: Proper lig., ovary to the termination of oviduct), and the caudal part becomes the round ligament of the uterus (same page, Round ligament: extending caudally from the termination of oviduct toward the inguinal region; the original text on Female p.34 notes that it is a remnant of the embryonic gubernaculum). The two ligaments meet end to end at the tip of the uterine horn, and together they correspond to the remnants of the gubernaculum in the male (proper ligament of the testis, ligament of tail of epididymis, scrotal ligament). Other options: the suspensory ligament of the ovary (Suspensory lig., ovary to diaphragm) is derived from the cranial gonadal ligament, not from the gubernaculum, so (A) and (D) are each half wrong; the mesovarium, mesometrium and mesosalpinx together are called the broad ligament, which is the peritoneal fold that suspends the ovary and genital tract from the lateral pelvic wall, and is not the gubernaculum either (C). Source: Female p.34, p.35; the round ligament of the uterus is a remnant of the embryonic gubernaculum; Dyce, Sack & Wensing, chapter on the female genital organs (the proper ligament of the ovary and the round ligament of the uterus together correspond to the gubernaculum of the male); McGeady et al., Veterinary Embryology.",
+    "explainZh": "答案：(B)。胚胎時引帶由生殖腺尾極延伸到腹股溝區。母畜的引帶在子宮角尖端（輸卵管與子宮交界處）附著在中腎旁管上，被分成前後兩段：頭側段成為卵巢固有韌帶（Female p.35：Proper lig.，ovary to the termination of oviduct），尾側段成為子宮圓韌帶（同頁 Round ligament：從 the termination of oviduct 往尾側伸向腹股溝區；Female p.34 原文註明它是 a remnant of the embryonic gubernaculum）。兩條韌帶在子宮角尖端前後相接，合起來相當於公畜的引帶殘留（睪丸固有韌帶、副睪尾韌帶、陰囊韌帶）。其他選項：卵巢懸韌帶（Suspensory lig.，ovary to diaphragm）由頭側生殖腺韌帶（cranial gonadal ligament）而來，不是引帶，所以 (A)、(D) 各錯一半；卵巢繫膜、子宮繫膜與輸卵管繫膜合稱闊韌帶，是把卵巢與生殖道懸吊在骨盆側壁的腹膜褶，也不是引帶 (C)。出處：Female p.34、p.35；子宮圓韌帶為胚胎引帶殘跡；Dyce, Sack & Wensing 雌性生殖器章（卵巢固有韌帶與子宮圓韌帶合起來相當於雄性的引帶）；McGeady 等 Veterinary Embryology。"
+   },
+   "q_ai_cl_044": {
+    "explain": "⚡ Quick answer: normal = head of epididymis cranial, tail of epididymis (with its ligament) caudal; 180° = head and tail reversed, detectable by palpation; 360° = one full turn back to the original position, not detected by palpating the orientation of the epididymis, so torsion cannot be ruled out on this basis.\n\nFull explanation: (1) The long axis of the stallion's testis is nearly horizontal. In figure A on Male p.22 (Anatomy of normal testis), the head of the epididymis (Head of epididymis) is at the cranial end of the testis, the epididymis runs caudally along the dorsal border of the testis, the tail of the epididymis (Tail of epididymis) is at the caudal end, and the Elongated ligament of the tail of epididymis extends caudally from the tail of the epididymis; between the testis and the tail of the epididymis there is also a short proper ligament of the testis (Proper ligament). So on palpation the caudal end of the testis is identified by the position of the tail of the epididymis (and its ligament). (2) Figure B: in 180° torsion the tail of the epididymis is turned to the cranial side and the head of the epididymis to the caudal side; figure C: in 360° torsion the spermatic cord is twisted one full turn, but the head and tail of the epididymis both return to their normal positions. (3) If scrotal palpation finds the tail of the epididymis on the cranial side, a 180° torsion can be diagnosed; but a normal orientation of the epididymis does not mean that there is no torsion: a 360° torsion still strangulates the vessels within the spermatic cord, so it must be combined with examinations such as swelling and pain of the spermatic cord and ultrasonographic blood flow. Supplement: clinically, 180° torsion is quite common in healthy stallions, is mostly asymptomatic and does not affect fertility; 360° torsion commonly shows acute scrotal pain and swelling (Merck Veterinary Manual, chapter on breeding soundness examination of the stallion; AAEP Proceedings 2015, vol. 61). An excessively long ligament of tail of epididymis or proper ligament of the testis, or an excessively long mesorchium, is thought to predispose the stallion's spermatic cord to torsion (AAEP Proceedings 2015); the anatomical study of Pozor et al. (Equine Vet J 2016;48(4):490–495) found an excessively long proper ligament of the testis in 95% of cryptorchid testes and 34% of scrotal testes. Source: Male p.21–22 (note below the figure on p.22: Veterinary Research Communications 46(1):1–11); the stallion is prone to 180° or 360° torsion of the spermatic cord.",
+    "explainZh": "⚡ 精簡版：正常＝副睪頭在頭側、副睪尾（連同韌帶）在尾側；180°＝頭尾對調，觸診摸得出來；360°＝轉一整圈回到原位，摸副睪方位抓不到，不能據此排除扭轉。\n\n完整解析：(1) 公馬睪丸長軸接近水平。Male p.22 圖 A（Anatomy of normal testis）中，副睪頭（Head of epididymis）在睪丸頭側端，副睪沿睪丸背緣往後，副睪尾（Tail of epididymis）在尾側端，再由副睪尾往尾側延伸出 Elongated ligament of the tail of epididymis；睪丸與副睪尾之間另有一小段睪丸固有韌帶（Proper ligament）。所以觸診時以副睪尾（及其韌帶）的位置辨認睪丸的尾端。(2) 圖 B：180° 扭轉時，副睪尾轉到頭側、副睪頭轉到尾側；圖 C：360° 扭轉時，精索絞了一整圈，但副睪頭、尾都回到正常位置。(3) 陰囊觸診若摸到副睪尾在頭側，可以判斷有 180° 扭轉；但副睪方位正常並不代表沒有扭轉，360° 扭轉照樣會絞住精索內的血管，要再配合精索腫脹、疼痛與超音波血流等檢查。補充：臨床上 180° 扭轉在健康公馬相當常見，多半沒有症狀、不影響生育力；360° 扭轉則常見急性陰囊疼痛與腫脹（Merck Veterinary Manual 公馬繁殖健康檢查章；AAEP Proceedings 2015, vol. 61）。副睪尾韌帶或睪丸固有韌帶過長、睪丸繫膜過長，被認為使公馬精索容易扭轉（AAEP Proceedings 2015）；Pozor 等（Equine Vet J 2016;48(4):490–495）的解剖研究發現，95% 隱睪與 34% 陰囊內睪丸有睪丸固有韌帶過長的情形。出處：Male p.21–22（p.22 圖下註 Veterinary Research Communications 46(1):1–11）；公馬易發生 180° 或 360° 精索扭轉。"
+   },
+   "q_ai_cl_045": {
+    "explain": "Answer: Fossa glandis (the figures on handout Male p.42 and p.43 write Glans fossa / fossa glandis, and glans fossa is also accepted; clinical documents also often call it the urethral fossa, for example the CEM sampling instructions of the Cornell University Animal Health Diagnostic Center write fossa glandis (also called urethral fossa), and the CEM chapter of the WOAH Terrestrial Manual also uses urethral fossa, so it is accepted as well). The center of the free surface of the stallion's glans penis is hollowed into a deep fossa; the urethral process projects from the center of the floor of the fossa and is completely hidden within it (Male p.46, label 1 urethral process, 4 glans fossa); the dorsal side of the fossa extends further into a blind pouch, which is the urethral sinus (Urethral sinus, p.46 label 3). Desquamated epithelium, sebum and secretions accumulate in the glans fossa and the urethral sinus and dry and harden into a smegma bean, which when large may compress the urethral process and interfere with urination, so when the stallion's prepuce is washed the glans fossa and the urethral sinus must be cleaned as well. Comparison: the urethral process of the ram is long and slender and projects freely beyond the glans, and there is no such fossa (Male p.45). Easily confused: the urethral sinus is the blind pouch dorsal to the glans fossa, not the glans fossa itself; the preputial ring is the opening of the inner layer of prepuce and has nothing to do with the glans. Source: Male p.42, p.43, p.45, p.46; Dyce, Sack & Wensing, chapter on the genital organs of the horse (fossa glandis, sinus urethralis).",
+    "explainZh": "答案：Fossa glandis（龜頭窩；講義 Male p.42、p.43 圖上寫作 Glans fossa／fossa glandis，寫 glans fossa 也算對；臨床文件也常稱 urethral fossa，例如 Cornell 大學動物健康診斷中心的 CEM 採樣說明寫 fossa glandis（also called urethral fossa），WOAH 陸生動物手冊 CEM 章也用 urethral fossa，所以也收）。公馬龜頭（Glans penis）的游離面中央凹成一個深窩，尿道突（Urethral process）由窩底中央突出、完全藏在窩內（Male p.46 標號 1 尿道突、4 龜頭窩）；窩的背側再延伸出一個盲囊，就是尿道竇（Urethral sinus，p.46 標號 3）。脫落上皮、皮脂與分泌物會在龜頭窩與尿道竇內堆積、乾硬成馬豆，體積大時可能壓迫尿道突、影響排尿，所以清洗公馬包皮時要連龜頭窩與尿道竇一起清。比較：公羊的尿道突細長、游離伸出龜頭外，沒有這種窩（Male p.45）。易混淆：尿道竇是龜頭窩背側的盲囊，不是龜頭窩本身；包皮環（Preputial ring）是包皮內層的開口，和龜頭無關。出處：Male p.42、p.43、p.45、p.46；Dyce, Sack & Wensing 馬的生殖器章（fossa glandis、sinus urethralis）。"
+   },
+   "q_ai_cl_049": {
+    "explain": "Answer: (A). The stallion's penis is of the vascular cavernous type (musculocavernous type, Musculocavernous type; the type names follow Dyce; note beside the cross-section on handout Male p.42: Contain large amount cavernous tissue), with many cavernous spaces and no sigmoid flexure; erection depends on massive engorgement with blood, and both length and thickness increase greatly (length and thickness roughly double). When flaccid the whole penis is withdrawn into the prepuce, so the prepuce is made as two folds, outer and inner (flaccid longitudinal section on Male p.43: the opening of the outer layer is the preputial orifice and the opening of the inner layer is the preputial ring); during erection the two layers unfold in sequence (erect figure on p.43) and, like a telescopic sleeve, provide additional covering, so that the penis can lengthen without being restrained by the prepuce. The handout labels Double fold of prepuce only in the stallion (Male p.39, p.43); textbooks also state that this kind of prepuce with one additional internal fold (preputial fold, plica preputialis) is peculiar to the horse (Dyce). The other options are each features of other male animals: (B) a sigmoid flexure that straightens on relaxation of the retractor penis muscle is the mode of lengthening of the fibroelastic penis (bull, ram, boar), and the stallion has no sigmoid flexure; (C) a dorsal blind pouch of the prepuce that collects urine and desquamated epithelium and produces pheromones is the preputial diverticulum of the boar; (D) the copulatory tie is caused by engorgement and enlargement of the bulbus glandis of the male dog (Male p.58) and has nothing to do with the prepuce. Source: Male p.39, p.42, p.43, p.58; Dyce, Sack & Wensing, chapter on the genital organs of the horse.",
+    "explainZh": "答案：(A)。公馬陰莖屬血管海綿體型（肌海綿體型，Musculocavernous type；分型名稱依 Dyce，講義 Male p.42 橫切面旁註 Contain large amount cavernous tissue），海綿腔多、沒有乙狀彎曲，勃起靠大量充血，長度與粗度都大幅增加（長度和粗度約倍增）。弛緩時整條陰莖縮在包皮內，所以包皮做成外、內兩層摺疊（Male p.43 弛緩縱切圖：外層開口為包皮口、內層開口為包皮環）；勃起時兩層依序展開（p.43 勃起圖），像伸縮套管一樣提供額外的被覆，陰莖才能伸長而不被包皮牽制。講義只在公馬（Male p.39、p.43）標出 Double fold of prepuce；教科書也指出這種多一層內褶（包皮褶 plica preputialis）的包皮是馬特有（Dyce）。其他選項分別是別種公畜的特徵：(B) 乙狀彎曲加上陰莖縮肌放鬆伸直，是纖維彈性型陰莖（公牛、公羊、公豬）的延長方式，公馬沒有乙狀彎曲；(C) 包皮背側的盲囊收集尿液與脫落上皮、產生費洛蒙，是公豬的包皮憩室（Preputial diverticulum）；(D) 交配鎖結是公犬龜頭球（Bulbus glandis）充血膨大造成的（Male p.58），與包皮無關。出處：Male p.39、p.42、p.43、p.58；Dyce, Sack & Wensing 馬的生殖器章。"
+   },
+   "q_ai_cl_050": {
+    "explain": "Answer: Uterus masculinus (handout Male p.41 labels it Müllerian duct remains male uterus, and male uterus is also accepted). In the embryo both sexes have both the mesonephric duct (Wolffian duct) and the paramesonephric duct (Müllerian duct). In the male the mesonephric duct develops into the duct of the epididymis, the ductus deferens and the seminal vesicle; the paramesonephric ducts mostly regress, but the caudal part may persist as a small blind tube in the genital fold between the left and right ductus deferentes (ampullae), which is the uterus masculinus. It corresponds to the uterus and cranial part of the vagina of the female, which are formed by fusion of the caudal parts of the left and right paramesonephric ducts; it ends blindly and takes no part in the transport of semen: the ductus deferens opens on the colliculus seminalis on the dorsal wall of the initial segment of the pelvic urethra (labeled Orifice of deferent duct in the ventral view on Male p.41). Easily confused: what persists in the female is the remnant of the mesonephric duct, that is, Gartner's duct, which is exactly the reciprocal remnant of the uterus masculinus between the two sexes. In addition, the prostatic utricle of human anatomy is also a remnant of the paramesonephric ducts, but it is a small pit opening on the colliculus seminalis of the urethra, located inside the urethra; this question asks about the blind tube within the genital fold, lying between the two ampullae, and the answer prostatic utricle is not accepted. Source: Male p.41; University of Minnesota large animal anatomy teaching material (the paramesonephric duct remnant, uterus masculinus, can be seen in the genital fold); a remnant of the paramesonephric ducts often persists between the two ductus deferentes; Dyce, Sack & Wensing, chapter on the genital organs of the horse (the uterus masculinus lies in the genital fold between the ductus deferentes); McGeady et al., Veterinary Embryology.",
+    "explainZh": "答案：Uterus masculinus（雄性子宮；講義 Male p.41 標為 Müllerian duct remains male uterus，寫 male uterus 也算對）。胚胎時兩性都同時有中腎管（Wolffian duct）與中腎旁管（Müllerian duct）。雄性的中腎管發育成副睪管、輸精管與儲精囊；中腎旁管大多退化，但尾段可殘留成位於左右輸精管（壺腹）之間生殖褶內的小盲管，就是雄性子宮。它相當於雌性由左右中腎旁管尾段融合而成的子宮與陰道前部，是盲端，不參與精液輸送：輸精管開口在骨盆部尿道起始段背壁的精阜（Male p.41 腹側觀標 Orifice of deferent duct）。易混淆：雌性留下的是中腎管殘跡，也就是 Gartner 氏管（Gartner's duct），與雄性子宮剛好是兩性互換的殘留。另外，人體解剖的前列腺小囊（prostatic utricle）也是中腎旁管殘跡，但它是開在尿道精阜上的小凹，位置在尿道內；本題問的是生殖褶內、夾在兩條壺腹之間的那條盲管，答 prostatic utricle 不算對。出處：Male p.41；明尼蘇達大學大動物解剖教材（生殖褶內可見中腎旁管殘跡 uterus masculinus）；兩側輸精管之間常留有中腎旁管殘跡；Dyce, Sack & Wensing 馬的生殖器章（uterus masculinus 位於輸精管之間的生殖褶）；McGeady 等 Veterinary Embryology。"
+   },
+   "q_ai_cl_111": {
+    "explain": "Correct answer: C. Evans & de Lahunta, Guide to the Dissection of the Dog, 8th ed., book page p.191: the prepuce has a smooth inner layer and a haired outer layer, which meet at the preputial orifice; at the deepest part of the preputial cavity, the fornix of the prepuce, the inner layer reflects onto the glans and becomes the skin of the glans. During erection the fornix disappears, because the outer layer of the prepuce lies tightly against the body of the penis. The 'bottom of the prepuce' on handout p.57 (813A, flaccid state) and the Fornix of prepuce in the upper figure of p.76 are both drawn at the most caudal part of the preputial cavity, beside the bulbus glandis; this is a deep recess that exists only in the flaccid state. A is wrong: the bulbus glandis enlarges after the penis has protruded, by which time the fornix no longer exists, so it does not deepen to accommodate the bulbus glandis. B is wrong: the Guide states clearly that the fornix disappears during erection; it does not persist as a fixed circular groove. D is wrong: the preputial orifice is the opening where the inner and outer layers meet, at the cranial end of the prepuce; the fornix is at the most caudal part, so the two are opposite ends of the prepuce and the fornix does not become the preputial orifice. Although the explanation of this question restates that point, the item tested is different. Source: Male p.57 (813A), p.76; Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.191.",
+    "explainZh": "正解 C。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.191：包皮有平滑的內層與有毛的外層，兩層在包皮口相接；在包皮腔最深處，也就是包皮穹窿，內層折返到龜頭上，成為龜頭的皮膚。勃起時穹窿就消失了，因為包皮外層緊貼在陰莖體上。講義 p.57 813A（弛緩狀態）的「包皮底部」與 p.76 上圖的 Fornix of prepuce，都畫在包皮腔最尾側、龜頭球旁邊，那是弛緩時才有的深凹。A 錯：龜頭球膨大是在陰莖伸出之後，穹窿這時已經不存在，不會加深去容納龜頭球。B 錯：Guide 明寫勃起時穹窿消失，不會留下一道固定的環狀溝。D 錯：包皮口是內、外兩層相接的開口，位置在包皮的頭側端；穹窿在最尾側，兩者是包皮的兩端，穹窿不會變成包皮口。出處：Male p.57（813A）、p.76；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.191。"
+   },
+   "q_ai_cl_115": {
+    "explain": "Correct answer: A. Evans & de Lahunta, Guide to the Dissection of the Dog, 8th ed., book page p.186: the deep artery of the penis arises near the artery of the bulb of the penis and, at the level of the ischial arch and lateral to the bulb of the penis, enters the corpus cavernosum through the crus of the penis; p.193: each crus of the penis consists of corpus cavernosum and is supplied by the deep artery of the penis. The accompanying deep vein of the penis also leaves here. The two leader lines of Deep vein and artery of penis on handout p.75 point to the vessels at the root of the penis that pass to the crura of the penis on either side. B is wrong: the bulb of the penis is served by another set of vessels on the same figure, the Vein and artery of bulbus penis (Guide p.186, p.193: the bulb of the penis is supplied by the artery of the bulb). C is wrong: the bulbus glandis is at the distal end of the penis and is supplied by branches of the dorsal artery (Guide p.186). D is wrong: the corpus spongiosum that surrounds the urethra along the body of the penis is supplied mainly by the distal continuation of the artery of the bulb (Guide p.186). This question tests only where the vessels enter and leave and belongs to next academic year's angiology; the position of the deep artery of the penis on the cut surface is shown on p.77. Source: Male p.75, p.77; Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186, p.193.",
+    "explainZh": "正解 A。Evans & de Lahunta《Guide to the Dissection of the Dog》8th ed. 書頁 p.186：陰莖深動脈在陰莖球動脈附近分出，在坐骨弓高度、陰莖球的外側，由陰莖腳進入陰莖海綿體；p.193：每一條陰莖腳都由陰莖海綿體構成，由陰莖深動脈供應。伴行的陰莖深靜脈也從這裡離開。講義 p.75 的 Deep vein and artery of penis 兩條引線就指在陰莖根部、往兩側的陰莖腳去的血管。B 錯：陰莖球由同圖另一組 Vein and artery of bulbus penis 進出（Guide p.186、p.193：陰莖球由球動脈供應）。C 錯：龜頭球在陰莖遠端，由背動脈的分支供應（Guide p.186）。D 錯：沿陰莖體包住尿道的尿道海綿體，主要由球動脈往遠側延續供應（Guide p.186）。本題只考血管進出的位置，屬下學年脈管學範圍；陰莖深動脈在切斷面上的位置見 p.77。出處：Male p.75、p.77；Evans & de Lahunta, Guide to the Dissection of the Dog 8th ed. p.186、p.193。"
+   },
+   "q_ai_cl_134": {
+    "explain": "Correct answer: D. Handout p.34: the Proper/ovarian ligament connects the ovary and the termination of oviduct, that is, the ovary and the end of the uterine tube (where the uterine tube joins the uterine horn); the figure of the queen on p.35 also says Proper lig.: ovary to the termination of oviduct. Textbooks usually describe it as running 'from the uterine end of the ovary to the cranial end of the uterine horn', which refers to the same place. A is wrong: the structure attached to the lateral walls of the pelvis (abdomen) on either side is the broad ligament, which handout p.34 describes as extending from the lateral pelvic wall and enclosing the ovary, uterine tube and uterus. B is wrong: the structure attached to the diaphragm is the suspensory ligament of the ovary (suspensory ligament), for which handout p.34 gives ovary and diaphragm. C is wrong: the structure running from the termination of the uterine tube to the fundus of the vaginal process is the round ligament, which handout p.34 describes as a remnant of the embryonic gubernaculum. Source: Female p.10, p.34, p.35.",
+    "explainZh": "正解 D。講義 p.34：Proper/ovarian ligament 連接 ovary and the termination of oviduct，也就是卵巢與輸卵管末端（輸卵管接上子宮角的地方）；p.35 母貓圖也寫 Proper lig.: ovary to the termination of oviduct。教科書通常寫成「卵巢的子宮端連到子宮角頭端」，指的是同一個位置。A 錯：連到兩側骨盆（腹腔）側壁的是子宮闊韌帶（broad ligament），講義 p.34 說它從骨盆側壁延伸、包住卵巢、輸卵管與子宮。B 錯：連到橫膈的是卵巢懸韌帶（suspensory ligament），講義 p.34 寫 ovary and diaphragm。C 錯：從輸卵管末端連到腹膜鞘突底部的是子宮圓韌帶（round ligament），講義 p.34 說它是胚胎引帶的殘留。出處：Female p.10、p.34、p.35。"
+   },
+   "q_ai_cl_137": {
+    "explain": "Correct answer: A. This space is the antrum. As the follicle grows, many small fluid-filled spaces first appear between the granulosa cells and then gradually fuse into one large cavity containing follicular fluid (secreted by the granulosa cells, plus plasma components that seep from the capillaries of the theca); the oocyte is pushed to one side and sits on a mass of granulosa cells. On ultrasound the antrum is an anechoic black round area, and its diameter is commonly used to judge follicle size. B is wrong: there is no such large vacuole in the cytoplasm of the oocyte; on the figure the oocyte is just a small round cell at one side of the follicle. C is wrong: the narrow gap between the plasma membrane of the oocyte and the surrounding glycoprotein layer is the perivitelline space, which is very narrow and does not occupy most of the volume of the follicle. D is wrong: what forms when the follicle collapses after ovulation and blood accumulates in the cavity is the corpus hemorrhagicum (handout p.9), a structure that appears after ovulation, not the space within the preovulatory follicle. Source: Female p.9, p.10; Dellmann's Textbook of Veterinary Histology (chapter on the ovary).",
+    "explainZh": "正解 A。這個空間是濾泡腔（antrum）。濾泡長大時，顆粒細胞之間先出現許多小液腔，再逐漸融合成一個大腔，腔內是濾泡液（由顆粒細胞分泌，加上從濾泡膜微血管滲出的血漿成分）；卵母細胞被擠到一側，坐在一團顆粒細胞上。超音波上，濾泡腔是無回聲的黑色圓區，常用它的直徑判斷濾泡大小。B 錯：卵母細胞細胞質內沒有這種大液泡；圖上卵母細胞只是濾泡一側的一顆小圓細胞。C 錯：卵母細胞細胞膜與外圍醣蛋白層之間的狹窄空隙是卵周隙（perivitelline space），非常窄，不會佔濾泡大部分體積。D 錯：排卵後濾泡塌陷、腔內積血形成的是出血體（corpus hemorrhagicum，講義 p.9），那是排卵之後的構造，不是排卵前濾泡裡的空間。出處：Female p.9、p.10；Dellmann's Textbook of Veterinary Histology（卵巢章）。"
+   },
+   "q_ai_cl_202": {
+    "explain": "Correct answer: B. The preovulatory vesicular (Graafian) follicle is largest in the mare, about 4–5 cm in diameter, and usually only 1 ovulates at a time; in the cow it is about 1.5–2 cm and ovulation is also single; in the sow more than ten follicles mature at the same time, each less than about 1 cm, so the ovary looks like a bunch of grapes. Follicle size depends mainly on the amount of follicular fluid in the antrum, so the diameter of the anechoic black round area seen on ultrasound is the basis for judging follicular maturity and the time of ovulation (ovulation is near at about 1.5 cm in the cow and about 3.5 cm or more in the mare). A is wrong: the sow is a polyovulatory animal and its individual follicles are in fact the smallest, so the whole ranking is reversed. C is wrong: the follicle of the mare is much larger than that of the cow, and it is the mare that has the largest among domestic animals. D is wrong: the three differ severalfold and are not about the same size. Source: Female p.10; Hafez & Hafez, Reproduction in Farm Animals 7th ed. (table of ovarian characteristics by species); Senger, Pathways to Pregnancy and Parturition (chapter on the follicular phase).",
+    "explainZh": "正解 B。排卵前的囊狀（格拉夫氏）濾泡：母馬最大，直徑約 4–5 cm，一次通常只排 1 個；母牛約 1.5–2 cm，也是單排卵；母豬一次有十多個濾泡同時成熟，每個不到約 1 cm，所以卵巢外觀像一串葡萄。濾泡大小主要取決於濾泡腔裡的濾泡液量，所以超音波上看到的無回聲黑色圓區直徑，就是判斷濾泡成熟度與排卵時機的依據（母牛約 1.5 cm、母馬約 3.5 cm 以上就接近排卵）。A 錯：母豬是多排卵動物，單個濾泡反而最小，排序整個顛倒。C 錯：母馬的濾泡比母牛大得多，母馬才是家畜中最大的。D 錯：三者差距達數倍，不是差不多大。出處：Female p.10；Hafez & Hafez, Reproduction in Farm Animals 7th ed.（各物種卵巢特徵表）；Senger, Pathways to Pregnancy and Parturition（濾泡期章）。"
+   },
+   "q_ai_cl_204": {
+    "explain": "Correct answer: A. The passage at the bottom of handout p.38 states: occasionally (rarely) it becomes pathologically enlarged and fluid-filled, and may even cause difficult urination (stranguria); Its physiological importance is unknown; its main significance for the clinical veterinarian is that it may obstruct the catheter during catheterization (the obstruction it can pose during catheterization of the urethra); it occurs in domestic ruminants, pigs and camelids, and is absent in horses. The photograph on p.39 demonstrates that a probe entering from the vestibule slips easily into the blind sac ventral to the urethra rather than into the urethra. B is wrong: pigs have it and horses do not, so the species are exactly reversed; nor does the handout say that it stores urine temporarily. C is wrong: not all domestic animals have it; the handout only says that it occasionally enlarges and causes difficult urination, and does not say that it is related to dystocia or that it secretes lubricating fluid. D is wrong: ruminants have it and horses do not; it is an obstacle to catheterization, not a landmark for finding the urethral orifice (it is in catheterization of the bitch that the urethral tubercle is used as the landmark). Sources: Female p.38, p.39.",
+    "explainZh": "正解 A。講義 p.38 頁底說明：它偶爾（rarely）會病理性擴大、積液，甚至造成排尿困難（stranguria）；Its physiological importance is unknown（生理重要性不明）；對臨床獸醫師的主要意義是導尿時可能擋住導管（the obstruction it can pose during catheterization of the urethra）；分布在 domestic ruminants, pigs and camelids，absent in horses。p.39 照片示範探針從前庭進去，容易滑進尿道腹側的盲囊而不是尿道。B 錯：豬有、馬沒有，物種剛好說反；講義也沒有說它暫存尿液。C 錯：不是所有家畜都有；講義只說它偶爾擴大造成排尿困難，沒有說和難產有關，也沒有說它分泌潤滑液。D 錯：反芻類有、馬沒有；它是導尿的障礙，不是找尿道外口的指標（母犬導尿才以尿道結節為指標）。出處：Female p.38、p.39。"
    }
   },
   "keyNeedsExam": true
@@ -9077,7 +9125,7 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Per the 考古整理: folds in both esophagus and crop.",
+    "explain": "Per the past-exam summary: folds in both esophagus and crop.",
     "explainZh": "整理：食道和嗉囊內都有皺褶。",
     "units": [
      "crop",
@@ -9410,7 +9458,7 @@
     "fig": null,
     "view": null,
     "showImage": false,
-    "explain": "Occipital venous sinus (listed in the 考古整理).",
+    "explain": "Occipital venous sinus (listed in the past-exam summary).",
     "explainZh": "枕靜脈竇（整理有列）。",
     "units": [
      "occipital-venous-sinus"
@@ -10139,7 +10187,7 @@
     "view": null,
     "showImage": false,
     "explain": "Bursa of Fabricius; T cells mature in the thymus.",
-    "explainZh": "法氏囊；T 細胞在胸腺成熟。",
+    "explainZh": "華氏囊（腔上囊）；T 細胞在胸腺成熟。",
     "units": [
      "cloacal-bursa"
     ],
@@ -11037,7 +11085,10 @@
      "Taste bud",
      "Glottis"
     ],
-    "q": "Backward-pointing papillae at the oropharynx that aid swallowing?"
+    "q": "Caudally inclined papillae at the entrance to the esophagus?",
+    "also": [
+     "bf8ccc200f52"
+    ]
    },
    "av_fn_anterior-mandibular-region": {
     "from": "3068509f5406",
@@ -11073,11 +11124,14 @@
     "from": "f8fedebca1d8",
     "opts": [
      "Root of tongue",
-     "Lingual papilla",
-     "Pharyngeal papilla",
-     "Glottis"
+     "Body of tongue",
+     "Apex of tongue",
+     "Lingual papilla"
     ],
-    "q": "Muscular base of the tongue that pushes food to the pharynx?"
+    "q": "Part of the tongue lying just rostral to the laryngeal mound?",
+    "also": [
+     "74b43b9f2d1a"
+    ]
    },
    "av_fn_lingual-papilla": {
     "from": "a408f31df93c",
@@ -11187,7 +11241,10 @@
      "Filoplume",
      "Flight feather"
     ],
-    "q": "Feathers forming the wing and tail flight surfaces?"
+    "q": "Large wing and tail feathers that provide lift, thrust and steering?",
+    "also": [
+     "f5b0755947ce"
+    ]
    },
    "av_fn_afterfeather": {
     "from": "6ac3ae89a1b7",
@@ -11404,10 +11461,13 @@
     "opts": [
      "Calamus",
      "Rachis",
-     "Dermal papilla",
+     "Feather pulp",
      "Feather sheath"
     ],
-    "q": "Keratin tube enclosing a growing feather?"
+    "q": "Keratin tube enclosing a growing feather?",
+    "also": [
+     "eef3973a9a02"
+    ]
    },
    "av_fn_axial-artery": {
     "from": "bb701d49a63e",
@@ -11467,7 +11527,10 @@
      "Calamus",
      "Dermal papilla"
     ],
-    "q": "Dermal projection at the base of the feather follicle?"
+    "q": "Connective-tissue projection at the follicle base that nourishes the growing feather?",
+    "also": [
+     "6ad65d6a65cd"
+    ]
    },
    "av_fn_epidermal-cell": {
     "from": "90d5f4601a43",
@@ -11622,12 +11685,15 @@
    "av_fn_ascending-duodenum": {
     "from": "961c46874f45",
     "opts": [
+     "Descending duodenum",
      "Jejunum",
-     "Ileum",
-     "Caecum",
+     "Supraduodenal loop",
      "Ascending duodenum"
     ],
-    "q": "Returning limb of the duodenal loop?"
+    "q": "Returning limb of the duodenal loop, where the bile and pancreatic ducts open?",
+    "also": [
+     "ba7c4f97483d"
+    ]
    },
    "av_fn_pancreas": {
     "from": "8adf7dfea8ab",
@@ -12064,10 +12130,13 @@
     "opts": [
      "Bile duct",
      "Pancreatic duct",
-     "Ureter",
-     "Thoracic duct"
+     "Hepatoenteric duct",
+     "Hepatocystic duct"
     ],
-    "q": "Duct carrying pancreatic juice to the duodenum?"
+    "q": "Duct carrying digestive enzymes and bicarbonate to the end of the duodenal loop?",
+    "also": [
+     "f9a235203dbd"
+    ]
    },
    "av_fn_jejunum": {
     "from": "3b0868be32c0",
@@ -12147,7 +12216,10 @@
      "Thymus",
      "Spleen"
     ],
-    "q": "Gut immune tissue inducing IgA?"
+    "q": "Gut immune aggregates (GALT) that induce IgA?",
+    "also": [
+     "6c1ccf3ba640"
+    ]
    },
    "av_fn_dorsal-proctodeal-gland": {
     "from": "87773da847b1",
@@ -12157,7 +12229,10 @@
      "Dorsal proctodeal gland",
      "Harderian gland"
     ],
-    "q": "Mucous gland in the proctodeum?"
+    "q": "Mucous gland on the dorsal wall of the last cloacal chamber?",
+    "also": [
+     "345a19d5b00f"
+    ]
    },
    "av_fn_ureteric-orifice": {
     "from": "9de243cd1255",
@@ -12167,7 +12242,10 @@
      "Vaginal opening",
      "Vent"
     ],
-    "q": "Opening of the ureter into the urodeum?"
+    "q": "Paired openings on the dorsal urodeal wall that discharge urine?",
+    "also": [
+     "c330aff7c742"
+    ]
    },
    "av_fn_circular-muscle": {
     "from": "519daa7ac989",
@@ -12217,7 +12295,10 @@
      "Uroproctodeal fold",
      "Furrowed dorsal part"
     ],
-    "q": "Fold between urodeum and proctodeum?"
+    "q": "Fold separating the middle and last chambers of the cloaca?",
+    "also": [
+     "359c1a6d106a"
+    ]
    },
    "av_fn_oviduct-bursa": {
     "from": "b019cfbb5317",
@@ -12227,7 +12308,10 @@
      "Oviduct bursa",
      "Cloacal bursa"
     ],
-    "q": "Opening of the left oviduct into the urodeum?"
+    "q": "Opening of the hen's left reproductive tract into the urodeum?",
+    "also": [
+     "45a76889d96f"
+    ]
    },
    "av_fn_air-sac": {
     "from": "027bfc8621a6",
@@ -12257,7 +12341,10 @@
      "Cervical air sac",
      "Abdominal air sac"
     ],
-    "q": "Which structure is this: “Most cranial air sac; its diverticula pneumatize the cervical and thoracic vertebrae.”?"
+    "q": "Most cranial air sac; its diverticula pneumatize the vertebrae of the neck and thorax?",
+    "also": [
+     "8918ceeae1a4"
+    ]
    },
    "av_fn_pneumatic-bone": {
     "from": "581abe693f34",
@@ -12357,7 +12444,10 @@
      "Perirenal diverticulum",
      "Intrathoracic diverticulum"
     ],
-    "q": "Cervical air sac extension into the vertebrae?"
+    "q": "Cervical air sac extension into the spinal column?",
+    "also": [
+     "e9650dd41747"
+    ]
    },
    "av_fn_intrathoracic-diverticulum": {
     "from": "fdef0d5bfae4",
@@ -12375,9 +12465,12 @@
      "Synsacrum",
      "Thoracic vertebra",
      "Cervical vertebra",
-     "Sternum"
+     "Caudal vertebra"
     ],
-    "q": "Bones of the thoracic spine bearing ribs?"
+    "q": "Vertebrae whose ribs reach the sternum; several fuse into the notarium?",
+    "also": [
+     "0e279e738f3c"
+    ]
    },
    "av_fn_rib-cage": {
     "from": "04fedef9572b",
@@ -12403,11 +12496,14 @@
     "from": "3a9d9722b08d",
     "opts": [
      "Ductus deferens",
+     "Renal part of ureter",
      "Oviduct",
-     "Caudal renal vein",
      "Pelvic part of ureter"
     ],
-    "q": "Caudal stretch of the ureter to the urodeum?"
+    "q": "Segment of the ureter from the caudal end of the kidney to the urodeum?",
+    "also": [
+     "a82d9334bd41"
+    ]
    },
    "av_fn_pleuroperitoneal-cavity": {
     "from": "cca107454e1b",
@@ -12424,10 +12520,13 @@
     "opts": [
      "Thyroid gland",
      "Parathyroid gland",
-     "Kidney",
+     "Ultimobranchial body",
      "Adrenal gland"
     ],
-    "q": "Endocrine gland making corticosterone and adrenaline?"
+    "q": "Endocrine gland near the cranial pole of the kidney, secreting corticosterone?",
+    "also": [
+     "eaacf9b2716c"
+    ]
    },
    "av_fn_epididymis": {
     "from": "494e7ca65b78",
@@ -12615,9 +12714,12 @@
      "Post-ovulatory follicle",
      "Stigma",
      "Corpus luteum",
-     "Mature ovum"
+     "Atretic follicle"
     ],
-    "q": "Empty follicle sac left after ovulation?"
+    "q": "Collapsed, empty sac left on the ovary after the ovum is released?",
+    "also": [
+     "7328cde0dd3f"
+    ]
    },
    "av_fn_sperm-storage-tubule": {
     "from": "a05ed25f1bca",
@@ -12757,7 +12859,10 @@
      "Middle renal artery",
      "Renal vein"
     ],
-    "q": "Artery to the middle kidney division?"
+    "q": "Artery supplying the central division of the kidney?",
+    "also": [
+     "2752d7454a8c"
+    ]
    },
    "av_fn_pulmonary-artery": {
     "from": "7e05e87021e4",
@@ -13014,20 +13119,26 @@
     "opts": [
      "Vertebral vein",
      "Jugular anastomosis",
-     "Anterior vena cava",
+     "Jugular vein",
      "Occipital venous sinus"
     ],
-    "q": "Venous sinus at the back of the skull?"
+    "q": "Dural sinus at the back of the skull, used for research blood sampling?",
+    "also": [
+     "29ca61970d49"
+    ]
    },
    "av_fn_disseminated-lymphoid-tissue": {
     "from": "95ffd5bdf88a",
     "opts": [
      "Disseminated lymphoid tissue",
      "Bone marrow",
-     "Lymph node",
-     "Thyroid gland"
+     "Thymus",
+     "Cloacal bursa"
     ],
-    "q": "Scattered lymphoid tissue replacing lymph nodes in birds?"
+    "q": "Unencapsulated, scattered immune aggregates that replace lymph nodes in chickens?",
+    "also": [
+     "fe4aa9f67d0e"
+    ]
    },
    "av_fn_peripheral-lymphoid-tissue": {
     "from": "dd8557310b5d",
@@ -13037,7 +13148,10 @@
      "Cloacal bursa",
      "Bone marrow"
     ],
-    "q": "Where mature lymphocytes meet antigen?"
+    "q": "Where do mature B and T cells settle and meet antigen?",
+    "also": [
+     "3f1d4b276e5d"
+    ]
    },
    "av_fn_lymph-node": {
     "from": "9b91ac6b09c7",
@@ -13133,11 +13247,14 @@
     "from": "4d26318343a5",
     "opts": [
      "Upper eyelid",
-     "Harderian gland",
-     "Conjunctiva",
-     "Scleral ossicle"
+     "Lower eyelid",
+     "Nictitating membrane",
+     "Harderian gland"
     ],
-    "q": "Eyelid that closes mainly during sleep?"
+    "q": "Thicker, less mobile eyelid that closes only during sleep?",
+    "also": [
+     "71b4682104dd"
+    ]
    },
    "av_fn_lower-eyelid": {
     "from": "01fdbf59ec21",
@@ -13212,32 +13329,41 @@
    "av_fn_ascending-esophageal-artery": {
     "from": "351200437591",
     "opts": [
-     "Common carotid artery",
+     "Inferior thyroid artery",
      "Ascending esophageal artery",
-     "Vertebral artery",
-     "Jugular vein"
+     "Esophagotracheobranchial artery",
+     "Carotid body artery"
     ],
-    "q": "Artery running up along the cervical esophagus?"
+    "q": "Common carotid branch running cranially along the esophagus?",
+    "also": [
+     "797edc2ae995"
+    ]
    },
    "av_fn_inferior-thyroid-artery": {
     "from": "751617b23cd7",
     "opts": [
-     "Common carotid artery",
-     "Vertebral artery",
-     "Jugular vein",
+     "Ascending esophageal artery",
+     "Esophagotracheobranchial artery",
+     "Carotid body artery",
      "Inferior thyroid artery"
     ],
-    "q": "Artery to the thyroid gland?"
+    "q": "Carotid branch between trachea and esophagus, supplying the endocrine glands at the thoracic inlet?",
+    "also": [
+     "134adbc8a520"
+    ]
    },
    "av_fn_esophagotracheobranchial-artery": {
     "from": "05610390a3a5",
     "opts": [
      "Esophagotracheobranchial artery",
-     "Common carotid artery",
-     "Vertebral artery",
+     "Ascending esophageal artery",
+     "Inferior thyroid artery",
      "Subclavian artery"
     ],
-    "q": "Artery to esophagus, trachea and bronchi?"
+    "q": "Artery from the common carotid supplying the gullet, windpipe and main airways?",
+    "also": [
+     "aa88d0cf37a9"
+    ]
    }
   },
   "units": {

@@ -58,13 +58,13 @@ for (const id of UNITS) {
     await check(`${tag} 單元頁：整理表取代跨物種比較`, async () => {
       await nav(p, base, 'unit/' + withFacts.key); await sleep(900);
       const s = await ev(p, () => ({ h2: [...document.querySelectorAll('#work h2')].map((h) => h.textContent.trim()), rows: [...document.querySelectorAll('#work table.facts tr')].map((r) => r.textContent.trim()), text: document.querySelector('#work').innerText, over: document.documentElement.scrollWidth > innerWidth + 1, iw: innerWidth }));
-      assert(!s.h2.includes('跨物種比較') && !/跨物種表/.test(s.text), '單元頁還有跨物種：' + s.h2);
+      assert(!s.h2.includes('跨物種') && !/跨物種表/.test(s.text), '單元頁還有跨物種：' + s.h2);
       assert(s.h2.includes(D.meta.factsTitle), '單元頁沒有「' + D.meta.factsTitle + '」：' + s.h2);
       assert(s.rows.length === withFacts.content.facts.length, '整理表列數不對：' + s.rows.length);
       assert(!/undefined|\[object/.test(s.text), '單元頁出現 undefined');
       assert(!s.over, '單元頁橫向溢出');
       assert(s.iw <= w + 1, '版面比螢幕寬（頂列或內容撐開）：' + s.iw + ' > ' + w);
-      if (!(withFacts.content.inter || []).length) assert(!s.h2.includes('生理交互作用'), '沒有交互作用資料卻留了空的區塊');
+      if (!(withFacts.content.inter || []).length) assert(!s.h2.includes('交互作用'), '沒有交互作用資料卻留了空的區塊');
       await shot(p, `${id}_${label}_unit`);
     });
     await check(`${tag} #sp 轉到對照表、對照表畫得出來`, async () => {

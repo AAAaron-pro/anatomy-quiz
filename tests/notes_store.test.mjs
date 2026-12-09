@@ -260,4 +260,43 @@ await t('I3 雲端上限：快到先提醒，超過講清楚不會同步', () =>
   assert.equal(N.tooBig('字'.repeat(99999), 0), ''); assert.equal(N.tooBig('字'.repeat(100000), 0), '打字超過 10 萬字');
   assert.equal(N.tooBig('', 890000), '手寫太多'); assert.equal(N.tooBig('字'.repeat(90000), 800000), '打字加手寫太大', '各自沒超過但合起來超過一份文件');
 });
+await t('b7 N4 同一台的兩個分頁同時同步同一個衝突：兩邊算出同一個副本 id，只有一張副本、沒有孤兒內文', async () => {
+  const a = load(); const id = a.N.add({ mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢' }); await a.N.putBody(id, { text: '這台離線寫的', ink: null });
+  const b = load(undefined, { store: a.store, ctl: a.ctl }); // 同一台裝置（共用 localStorage 與 IndexedDB）的另一個分頁
+  const R = { mod: 'repro', key: 'ovary', en: 'Ovary', zh: '卵巢', tags: [], text: '別台寫的', ink: '', updatedAt: Date.now() + 60000 };
+  const [ka, kb] = await Promise.all([a.N.keepLocal(id, R), b.N.keepLocal(id, R)]);
+  assert.equal(ka.act, 'pull'); assert.equal(ka.id, kb.id);
+  const ids = Object.keys(JSON.parse(a.store.hub_notes_v1).items).filter(k => /^c~conflict-/.test(k));
+  eq(ids, [ka.id]); eq([...a.ctl.data.keys()].filter(k => /^c~conflict-/.test(k)), [ka.id]);
+  assert.equal((await b.N.getBody(ka.id)).text, '這台離線寫的');
+  // 反方向（keepRemote）也一樣：同一份雲端內容只留一張
+  const c = load(); const id2 = c.N.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸' }); await c.N.putBody(id2, { text: '上次同步的', ink: null });
+  c.N.markClean(id2, c.N.get(id2).updatedAt); await c.N.putBody(id2, { text: '這台又改了', ink: null });
+  const R2 = { mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', text: '別台在這之間寫的', ink: '', updatedAt: c.N.get(id2).sv + 1 };
+  const r1 = await c.N.keepRemote(id2, R2), r2 = await c.N.keepRemote(id2, R2);
+  assert.match(r1, /^c~conflict-/); assert.equal(r1, r2); assert.equal(c.N.list().filter(m => /^c~conflict-/.test(m.id)).length, 1);
+});
+await t('b7 N5 雲端版本寫不進這台（applyRemoteAll 失敗）後重試：副本不會每次多一張；使用者刪掉副本後也不再生', async () => {
+  const a = load(); const id = a.N.add({ mod: 'repro', key: 'uterus', en: 'Uterus', zh: '子宮' }); await a.N.putBody(id, { text: '這台離線寫的', ink: null });
+  const R = { mod: 'repro', key: 'uterus', en: 'Uterus', zh: '子宮', tags: [], text: '別台寫的很大一張', ink: '', updatedAt: Date.now() + 60000 };
+  const got = [];
+  for (let i = 0; i < 4; i++) {
+    const k = await a.N.keepLocal(id, R); got.push(k.id);
+    a.ctl.fail = true; assert.equal(await a.N.applyRemoteAll([[id, R]]), false); a.ctl.fail = false;
+  }
+  assert.equal(new Set(got).size, 1); assert.equal(a.N.list().filter(m => /^c~conflict-/.test(m.id)).length, 1);
+  assert.equal((await a.N.getBody(id)).text, '這台離線寫的', '寫不進去時原卡不動');
+  a.N.remove(got[0]);
+  assert.equal((await a.N.keepLocal(id, R)).id, got[0]); assert.equal(a.N.list().filter(m => /^c~conflict-/.test(m.id)).length, 0, '刪掉的副本不會被重建');
+});
+await t('b7 N3 sv 欄位出現前就同步過的卡（沒有 sv）只在這台補了字：推上去不留副本；本機少了雲端的內容才留副本', async () => {
+  const a = load(); const id = a.N.add({ mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', tags: ['這台'] });
+  await a.N.putBody(id, { text: '上星期寫的＋今天補一句', ink: INK });
+  const m = a.N.items()[id]; delete m.isNew; delete m.sv; // 模擬舊版留下的卡：同步過、沒有 sv
+  const R = { mod: 'repro', key: 'testis', en: 'Testis', zh: '睪丸', tags: ['別台'], text: '上星期寫的', ink: JSON.stringify(INK), updatedAt: m.updatedAt - 5000 };
+  assert.equal(await a.N.keepRemote(id, R), ''); assert.equal(a.N.list().length, 1); eq(a.N.get(id).tags, ['這台', '別台']);
+  // 雲端有本機沒有的字：照舊另存副本（不知道是不是別台改的，寧可多留一份）
+  const c = await a.N.keepRemote(id, Object.assign({}, R, { text: '別台寫了不一樣的' }));
+  assert.match(c, /^c~conflict-/); assert.equal((await a.N.getBody(c)).text, '別台寫了不一樣的');
+});
 console.log(n + ' passed');

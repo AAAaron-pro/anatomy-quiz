@@ -1,5 +1,5 @@
 {
- "_說明": "單元合併層（2026-12-03，使用者：同一構造不要用別名多開一個單元；開口／部位單元的跨物種列跟主構造重複的不要再列一次）。merge＝舊 key→新 key（主名依講義，別名放在新單元 en 的括號裡、填空都算對；內容在 exam_style.json units.{新 key}）；spSee＝拿掉跨物種列、改顯示「見主構造」＋一句補充。由 scripts/unit_merge.py 套用。",
+ "_說明": "單元合併層（2026-12-03，使用者：同一構造不要用別名多開一個單元；開口／部位單元的跨物種列跟主構造重複的不要再列一次）。merge＝舊 key→新 key（主名依講義，別名放在新單元 en 的括號裡、填空都算對；內容在 exam_style.json units.{新 key}）；spSee＝拿掉跨物種列、改顯示「見主構造」＋一句補充。由 scripts/unit_merge.py 套用。 2026-12-09 加 neuro、muscle absorb：重建版講義來源已把這些小部位寫進主單元 content.parts（自己沒有 content），這裡只補 partOf 接線，圖上點小部位開主單元並捲到「部位細節」那一列（對抗式檢查 b6 D2）；清單＝沒有 content、不是 ref/generic、且恰被一個主單元 parts 列出的單元。",
  "repro": {
   "merge": {
    "mesonephric-duct-remnant": "gartner-s-duct",
@@ -331,6 +331,112 @@
     "to": "pelvic-sacral-foramina",
     "note": "薦骨背側孔與骨盆面孔成對、數目相同（薦椎數減一）：犬、貓三節薦椎每側兩孔；豬四節每側三孔；牛、馬五節每側四孔；人稱後薦孔，每側四孔。"
    }
+  }
+ },
+ "neuro": {
+  "absorb": {
+   "dura-mater": [
+    "subdural-space"
+   ],
+   "tuber-cinereum": [
+    "infundibulum"
+   ],
+   "thalamus": [
+    "anterior-thalamic-nucleus"
+   ],
+   "caudal-colliculus": [
+    "commissure-caudal-colliculus"
+   ],
+   "crus-cerebri": [
+    "interpeduncular-nucleus"
+   ],
+   "cerebellar-cortex": [
+    "arbor-vitae"
+   ],
+   "granule-cell": [
+    "parallel-fiber"
+   ],
+   "facial-nucleus": [
+    "abducent-nucleus"
+   ],
+   "nucleus-gracilis": [
+    "lateral-cuneate-nucleus"
+   ],
+   "medulla-oblongata": [
+    "nucleus-ambiguus"
+   ],
+   "pia-mater": [
+    "denticulate-ligament"
+   ],
+   "trigeminal-nerve": [
+    "trigeminal-ganglion"
+   ],
+   "ophthalmic-nerve": [
+    "frontal-nerve",
+    "lacrimal-nerve",
+    "nasociliary-nerve"
+   ],
+   "maxillary-nerve": [
+    "zygomatic-nerve",
+    "infraorbital-nerve"
+   ],
+   "mandibular-nerve": [
+    "buccal-nerve",
+    "auriculotemporal-nerve",
+    "inferior-alveolar-nerve"
+   ],
+   "facial-nerve": [
+    "geniculate-ganglion",
+    "auriculopalpebral-nerve",
+    "buccal-branches-vii",
+    "cervical-branch-vii",
+    "caudal-auricular-nerve"
+   ],
+   "vagus-nerve": [
+    "distal-ganglion-vagus",
+    "vagosympathetic-trunk"
+   ],
+   "retina": [
+    "pars-ciliaris-retinae"
+   ]
+  }
+ },
+ "muscle": {
+  "absorb": {
+   "brachiocephalicus": [
+    "clavicular-intersection"
+   ],
+   "hyoid-apparatus": [
+    "stylohyoid-bone",
+    "epihyoid-bone",
+    "thyrohyoid-bone",
+    "ceratohyoid-bone",
+    "basihyoid-bone"
+   ],
+   "external-carotid-artery": [
+    "maxillary-artery",
+    "facial-artery",
+    "lingual-artery",
+    "superficial-temporal-artery",
+    "occipital-artery",
+    "caudal-auricular-artery"
+   ],
+   "linguofacial-vein": [
+    "lingual-vein",
+    "facial-vein"
+   ],
+   "maxillary-nerve": [
+    "infraorbital-nerve",
+    "zygomatic-nerve"
+   ],
+   "ophthalmic-nerve": [
+    "frontal-nerve",
+    "lacrimal-nerve",
+    "nasociliary-nerve"
+   ],
+   "facial-nerve": [
+    "chorda-tympani"
+   ]
   }
  }
 }

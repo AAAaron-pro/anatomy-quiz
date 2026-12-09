@@ -8,6 +8,10 @@ import { onUser, listNotes, putNote } from './cloud.js?v=7d432fba';
 const N = window.HubNotes;
 const QUIET = 4000, RETRY = 8000, RETRY_MAX = 300000;
 let uid = null, busy = false, again = false, timer = null, retryT = null, fails = 0, state = 'local', lastErr = null;
+// 太大或被雲端拒收的卡 → 當時的 updatedAt。這些卡會一直是「待同步」，但同一版再送也一樣送不上去：
+// 切走分頁、恢復連線時不為了它們整包重抓雲端筆記（b7 N6）；卡片再被改過（updatedAt 變了）才算有新的東西要送
+let stuck = {};
+const waiting = () => { const it = N.items(); return Object.keys(it).some(id => it[id].dirty && stuck[id] !== it[id].updatedAt); };
 
 // 畫面要的是看得懂的原因：有 message 就用 message（例如哪張卡太大），沒有才退回錯誤代碼
 const errText = err => err ? (err.show && err.message) || err.code || err.message || '' : '';
@@ -46,9 +50,9 @@ export async function syncNotes() {
       if (remote[id]) { const c = await N.keepRemote(id, remote[id]); if (c === false) { skipped++; continue; } if (c) kept.push(c); }
       const d = await N.toDoc(id); if (!d) { if (N.items()[id]) skipped++; continue; }
       const name = '「' + (d.en || d.zh || '未命名') + '」', why = d.deleted ? '' : N.tooBig(d.text, d.ink.length);
-      if (why) { big.push(name + why); continue; } // 超過雲端上限：這張留在本機，其他卡照常同步
+      if (why) { stuck[id] = d.updatedAt; big.push(name + why); continue; } // 超過雲端上限：這張留在本機，其他卡照常同步
       try { await putNote(id, d, me); }
-      catch (e) { if (e && e.code === 'permission-denied') { big.push(name + '被雲端拒收'); continue; } throw e; } // 清單讀得到＝規則已開放，這是這張卡不合規則
+      catch (e) { if (e && e.code === 'permission-denied') { stuck[id] = d.updatedAt; big.push(name + '被雲端拒收'); continue; } throw e; } // 清單讀得到＝規則已開放，這是這張卡不合規則
       N.markClean(id, d.updatedAt);
       if (++n % 25 === 0) N.commit();
     }
@@ -73,11 +77,11 @@ function retry() { if (uid && (state === 'err' || state === 'rules') && navigato
 
 if (N) {
   addEventListener('hubnotes-change', e => { if (!(e.detail && e.detail.remote) && uid) schedule(QUIET); });
-  addEventListener('online', () => { if (uid && (state === 'err' || N.dirtyCount())) schedule(500); });
+  addEventListener('online', () => { if (uid && (state === 'err' || waiting())) schedule(500); });
   document.addEventListener('visibilitychange', () => {
     if (!uid) return;
-    if (document.visibilityState === 'hidden') { if (N.dirtyCount()) syncNotes(); }
+    if (document.visibilityState === 'hidden') { if (waiting()) syncNotes(); }
     else if (state === 'err') schedule(500);
   });
-  onUser(u => { uid = u ? u.uid : null; fails = 0; clearTimeout(retryT); if (uid) syncNotes(); else set('local'); });
+  onUser(u => { uid = u ? u.uid : null; fails = 0; stuck = {}; clearTimeout(retryT); if (uid) syncNotes(); else set('local'); });
 }

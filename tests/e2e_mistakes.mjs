@@ -55,7 +55,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
     assert(/^依測驗\*$/.test(s.tabs[0]) && /^答錯的題目 \d+$/.test(s.tabs[1]) && /^弱點單元 \d+$/.test(s.tabs[2]), '分頁：' + s.tabs);
     assert(s.sess.length === 2 && s.sess[0].t === '10 分鐘測驗' && s.sess[0].open && !s.sess[1].open, '測驗清單：' + JSON.stringify(s.sess));
     assert(s.sess[0].w === '錯 ' + wrongTest.length, '測驗錯題數（不含未作答）：' + s.sess[0].w);
-    assert(s.sess[1].t === '刷單題' && s.sess[1].w === '錯 ' + wrongDrill.length, '刷單題錯題數：' + JSON.stringify(s.sess[1]));
+    assert(s.sess[1].t === '刷題' && s.sess[1].w === '錯 ' + wrongDrill.length, '刷單題錯題數：' + JSON.stringify(s.sess[1]));
     assert(/^今天 /.test(s.day), '日期分組：' + s.day);
     await ev(p, () => document.querySelectorAll('details.sess')[1].querySelector('summary').click()); await sleep(100);
     await ev(p, () => document.querySelectorAll('details.sess')[1].querySelector('.mz summary').click()); await sleep(150);

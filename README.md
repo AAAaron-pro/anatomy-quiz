@@ -21,8 +21,8 @@
 ## 功能
 
 - 圖譜：講義圖上的標籤可以遮住、點選、放大；鍵盤 J/K 換目錄、←→ 換頁、↑↓ 換構造。
-- 單元頁：介紹、功能、構造之間的關係、跨物種比較、考試重點，每項都標出處。
-- 測驗：選擇、填空、簡答、看圖指認；骨骼另有整張圖由上而下、順時針、逆時針或隨機的指認練習。
+- 單元頁：介紹、功能、構造之間的關係、跨物種比較（神經、肌肉改成整理表）、考試重點。每張講義圖都標出講義頁碼；文字內容只有部分考點與跨物種格在句中註明講義頁或教科書，沒有逐項標出處。
+- 測驗：選擇、填空、簡答（生殖、禽類、神經、肌肉）；看圖指認（骨骼、神經、肌肉，骨骼只有看圖指認、不出文字題），可以隨機出題，或整張圖照由上而下、順時針、逆時針、隨機的順序練。
 - 複習：FSRS 間隔複習，可以填考試日期，系統依日期排每天的新學量。
 - 同步：Google 登入後，進度存在 Firestore `users/{uid}/progress/{單元}`，多台裝置自動合併。
 - 管理員校正：管理員登入後，圖譜多一個「校正」模式，可以拖拉、修改、新增標籤框，存檔後所有人都會看到。
@@ -50,6 +50,8 @@ repo 是公開的，所以生殖、禽類、神經、肌肉的講義圖**不以�
 ```powershell
 python scripts/assemble.py            # 從各單元來源組裝 data.js、index.html、圖片；有金鑰時會順便更新加密檔
 python scripts/assemble.py --only repro
+python scripts/assemble.py --patch      # 來源不在手邊時：只把新的內容修正、英文對照、目錄介紹、台灣用語套到已組好的 data.js
+python scripts/exam_style.py           # 考古題風格層（短題幹、補題、fnfix、explainFix）直接套到已組好的 data.js；unit_merge.py、quiz_units.py 同理
 node tests/merge.test.mjs             # 進度合併
 node tests/notes_store.test.mjs       # 筆記區的本機儲存與同步比對
 node tests/e2e_notes.mjs              # 筆記區瀏覽器測試（桌機＋iPad＋手機）
@@ -72,7 +74,7 @@ bash tests/pages_prep.test.sh         # 部署前處理（上鎖）
 
 肌肉、神經沒有跨物種表：`meta.noSp` 讓單元頁改顯示整理表（肌肉「起止點・支配・作用」、神經「位置・連結・功能」），導覽列拿掉「跨物種」、加上「看圖指認」（`meta.spotToo`）；題庫直接寫英文（`meta.quizEn`）。這類單元的檢查是 `tests/noSp_quiz.test.mjs`（資料合約）與 `tests/e2e_noSp.mjs`（桌機、iPad、手機實測）。
 
-查核修正不改動來源，改寫在 `scripts/content_fixes.json` 和 `scripts/mark_fixes.json`，組裝時才套用；要修正的原文找不到時，組裝會直接失敗。生殖補充題放在 `scripts/quiz_extra/repro/`，每一輪的審查紀錄與單元改動清單見 `UNIT_CHANGES.md`。
+查核修正不改動來源，改寫在 `scripts/content_fixes.json` 和 `scripts/mark_fixes.json`，組裝時才套用；要修正的原文找不到時，組裝會直接失敗（`--patch` 只補套還沒套過的單元修正）。寫檔前 `scripts/zh_terms.py` 把大陸用語、異體字換成台灣用語（盆腔→骨盆腔、去甲腎上腺素→正腎上腺素等），換完還有命中或有簡體字就報錯。生殖補充題放在 `scripts/quiz_extra/repro/`，每一輪的審查紀錄與單元改動清單見 `UNIT_CHANGES.md`。
 
 ## 結構
 

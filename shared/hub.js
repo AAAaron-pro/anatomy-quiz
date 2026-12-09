@@ -30,13 +30,14 @@
     return d <= 0 ? '今天' : d === 1 ? '昨天' : d + ' 天前';
   }
   function planHtml(u) {
-    var p = M.plan(u.sum, exams[u.id], +today);
+    var p = M.planToday(lsGet(u.ls), u.total, exams[u.id], Date.now()); // 和單元頁（shared/plan.js）同一個算法
     if (!p) return '<div class="plan none">沒填也沒關係，就照記憶曲線每天複習到期的項目。</div>';
     if (p.today) return '<div class="plan">今天就考：先把到期的卡與錯題過一遍，不再學新的。</div>';
     if (p.past) return '<div class="plan none">這個日期已經過了，可以清除或改新的日期。</div>';
-    return '<div class="plan">還有 <b>' + p.days + '</b> 天。' + (p.buffer ? '前 ' + p.learnDays + ' 天' : '') + '每天新學 <b>' + p.newPerDay + '</b>、複習約 <b>' + p.reviewPerDay + '</b>（約 ' + p.minutes + ' 分）' +
-      (p.buffer ? '；最後 ' + p.buffer + ' 天每天把 <b>' + p.sweepPerDay + '</b> 項各過一遍（約 ' + p.sweepMin + ' 分）' : '') + '。單元頁的複習會照這個量排。</div>' +
-      (!p.feasible ? '<div class="warn">每天要 ' + p.minutes + ' 分鐘，時間不夠，預估考前學不完；建議縮小範圍或延後日期。</div>' : p.minutes > 90 ? '<div class="warn">每天超過 90 分鐘，可能要提早開始。</div>' : '<div class="plan none">照這個量做完，預估考前可以全部學過一輪。</div>');
+    if (!p.learnDays) return '<div class="plan">明天就考：今天不學新的，把到期的 <b>' + p.due + '</b> 項複習完（約 ' + p.minutes + ' 分）。</div>';
+    return '<div class="plan">還有 <b>' + p.days + '</b> 天。' + (p.newPerDay ? '前 ' + p.learnDays + ' 天每天新學 <b>' + p.newPerDay + '</b>，考前最後一天只複習、不學新的' : '全部都學過了，每天複習到期的就好') +
+      '；今天到期 <b>' + p.due + '</b> 項（今天約 ' + p.minutes + ' 分）。單元頁的複習會照這個量排。</div>' +
+      (!p.feasible ? '<div class="warn">今天的量約 ' + p.minutes + ' 分鐘，時間不夠，照這個進度考前可能學不完；建議縮小範圍或延後日期。</div>' : p.minutes > 90 ? '<div class="warn">今天的量超過 90 分鐘，之後到期的複習還會變多，可能要提早開始。</div>' : '<div class="plan none">每天照這個量做完，考前最後一天之前可以全部學過一輪。</div>');
   }
 
   function examOut(u) { return (exams[u.id] ? '<button type="button" class="clear" data-clear="' + u.id + '">清除考試日期</button>' : '') + planHtml(u); }

@@ -4,10 +4,12 @@
   骨骼  ../骨骼v2/app/data.js        圖片相對於 ../骨骼v2/
   生殖  ../生殖系統/app/data.js      圖片相對於 ../生殖系統/
   禽類  ../禽類解剖/app/data.js      圖片相對於 ../禽類解剖/
-  神經  ../神經/v2/app/data.js       圖片相對於 ../神經/v2/
+  神經  ../神經/v3/app/data.js       圖片相對於 ../神經/v3/
+  肌肉  ../肌肉/v1/app/data.js       圖片相對於 ../肌肉/v1/
 輸出：<unit>/index.html、<unit>/data.js、<unit>/images/**.webp（講義圖不進 git，見 .gitignore）、shared/units.js
 
 用法：python scripts/assemble.py [--only bone,repro]
+      python scripts/assemble.py --patch [--only neuro]   講義來源不在手邊時，只把新的內容修正、英文對照、目錄介紹、台灣用語套到已組好的 data.js
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ import cache_bust
 import exam_style
 import quiz_units
 import unit_merge
+import zh_terms
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT.parent
@@ -44,6 +47,7 @@ TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
+<script>try {{ var th = JSON.parse(localStorage.getItem('hub_theme') || 'null'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); }} catch (e) {{}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="../runtime/app.css">
 <link rel="stylesheet" href="../shared/theme.css">
@@ -113,14 +117,23 @@ def to_webp(src: Path, dst: Path) -> None:
     im.save(dst, "WEBP", quality=82, method=5)
 
 
-def apply_fixes(uid: str, d: dict) -> None:
-    """套用 scripts/content_fixes.json：只在指定單元／題目的 JSON 裡找原文並取代；找不到就報錯。"""
+def apply_fixes(uid: str, d: dict, patch: bool = False) -> int:
+    """套用 scripts/content_fixes.json：只在指定單元／題目的 JSON 裡找原文並取代；找不到就報錯。
+    patch＝直接套到已組好的 data.js（--patch）：舊修正多半已套過或被後面的修正接續改掉，所以只套「原文還在、改成的字還沒出現」的單元修正；
+    題目在組裝時已換成英文（中文改了 en_quiz 的指紋就對不上），題目修正只能完整組裝。回傳這次套了幾筆。"""
     p = ROOT / "scripts" / "content_fixes.json"
     if not p.exists():
-        return
+        return 0
     fixes = json.loads(p.read_text(encoding="utf-8")).get(uid, [])
     quiz = {q["id"]: i for i, q in enumerate(d["quiz"])}
+    n = 0
     for key, find, repl in fixes:
+        if patch:
+            text = json.dumps(d["units"][key], ensure_ascii=False, separators=(",", ":")) if key in d["units"] else ""
+            if find in text and repl not in text:
+                d["units"][key] = json.loads(text.replace(find, repl))
+                n += 1
+            continue
         if key in d["units"]:
             get, put = (lambda k=key: d["units"][k]), (lambda v, k=key: d["units"].__setitem__(k, v))
         elif key in quiz:
@@ -130,6 +143,8 @@ def apply_fixes(uid: str, d: dict) -> None:
         text = json.dumps(get(), ensure_ascii=False, separators=(",", ":"))
         assert find in text, f"[{uid}] 修正層：{key} 裡找不到「{find}」"
         put(json.loads(text.replace(find, repl)))
+        n += 1
+    return n
 
 
 def apply_mark_fixes(uid: str, d: dict) -> None:
@@ -270,19 +285,21 @@ def apply_en(uid: str, d: dict) -> None:
             obj[en_field] = pair[1]
             if len(pair) > 2:  # 第三個值＝查證後改正的中文（例如禽類 p.9「鴻溝」→「後鼻孔裂」），連中文一起換
                 obj[field] = pair[2]
+        elif obj.get(en_field) and (not pair or obj[en_field] == pair[1]):
+            pass  # 已套過（--patch 直接套到組好的檔），或來源自帶英文（神經、肌肉重建版只在這裡補缺的大分類）
         else:
             stale.append(key)
     for sx in d["tree"]:
-        put(sx, "label", m["tree"].get("sex:" + sx["sex"]), "tree sex:" + sx["sex"])
+        put(sx, "label", m.get("tree", {}).get("sex:" + sx["sex"]), "tree sex:" + sx["sex"])
         for br in sx["branches"]:
-            put(br, "label", m["tree"].get(br["id"]), "tree " + br["id"])
+            put(br, "label", m.get("tree", {}).get(br["id"]), "tree " + br["id"])
     for fid, f in d["figs"].items():
-        e = m["figs"].get(fid) or {}
+        e = m.get("figs", {}).get(fid) or {}
         put(f, "title", [e.get("zh"), e.get("en")] if e else None, "fig " + fid)
         if f.get("short") and f["short"] != f["title"]:
             put(f, "short", [e.get("zhShort"), e.get("enShort")] if e.get("enShort") else None, "fig short " + fid, "enShort")
         for v in f["views"]:
-            put(v, "label", m["views"].get(fid + "/" + v["id"]), "view " + fid + "/" + v["id"])
+            put(v, "label", m.get("views", {}).get(fid + "/" + v["id"]), "view " + fid + "/" + v["id"])
     if stale:
         print(f"[{uid}] 英文對照缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_labels.json）：", stale[:8])
 
@@ -427,6 +444,37 @@ def apply_en_quiz(uid: str, d: dict) -> None:
         print(f"[{uid}] 題目英譯缺 {len(stale)} 題（維持中文；中文改過或新題，請更新 scripts/en_quiz.json）：", stale[:8])
 
 
+def final_text(uid: str, d: dict) -> str:
+    """寫檔前最後一步：大陸用語／異體字換成台灣用語（scripts/zh_terms.py），再檢查簡體字與用語表都是 0。"""
+    n = zh_terms.apply(d)
+    if n:
+        print(f"[{uid}] 台灣用語：改了 {n} 個字串")
+    text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    bad = SIMPLIFIED.findall(text)
+    assert not bad, f"[{uid}] 資料含簡體字：{sorted(set(bad))[:10]}"
+    left = zh_terms.find(d)
+    assert not left, f"[{uid}] 資料含大陸用語：{left[:10]}"
+    return text
+
+
+def patch(only) -> None:
+    """--patch：講義來源（repo 外）不在手邊時，把可重複套用、不需重組的覆寫層直接套到已組好的 <unit>/data.js：
+    內容修正（content_fixes.json 裡還沒套的單元修正）、英文對照（en_labels.json）、目錄介紹（tree_intro.json）、台灣用語（zh_terms.py）。
+    其他層（題目修正、框、分級、en_content、en_quiz、quiz_extra 等）要完整組裝。"""
+    for uid, *_ in UNITS:
+        if only and uid not in only:
+            continue
+        p = ROOT / uid / "data.js"
+        d = load_data(p)
+        n = apply_fixes(uid, d, patch=True)
+        if n:
+            print(f"[{uid}] 修正層：補套 {n} 筆")
+        apply_en(uid, d)
+        apply_tree_intro(uid, d)
+        p.write_text("window.VR_DATA = " + final_text(uid, d) + ";\n", encoding="utf-8")
+        print(f"[{uid}] --patch 完成")
+
+
 def build_unit(uid, zh, latin, src: Path, store) -> dict:
     data_p = src / "app" / "data.js"
     if not data_p.exists():
@@ -481,9 +529,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
             rel = Path(img).with_suffix(".webp")
             to_webp(s, out / rel)
             v["img"] = rel.as_posix()
-    text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
-    bad = SIMPLIFIED.findall(text)
-    assert not bad, f"[{uid}] 資料含簡體字：{sorted(set(bad))[:10]}"
+    text = final_text(uid, d)
     assert missing == 0, f"[{uid}] 有 {missing} 張圖片找不到"
     (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
     link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
@@ -501,6 +547,8 @@ def main() -> None:
     only = None
     if "--only" in sys.argv:
         only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
+    if "--patch" in sys.argv:
+        return patch(only)
     reg_p = ROOT / "shared" / "units.js"
     prev = {}
     if reg_p.exists():

@@ -3,7 +3,7 @@
 - legacy.unitAlias 有舊→新（前端靠它搬學習紀錄、轉舊網址與管理員校正）
 - 合併後的單元英文名括號裡有舊名（填空、指認都算對）
 - spSee 的單元沒有自己的 sp、指到的主構造有 sp
-- absorb 的小部位：沒有 content、partOf 指主單元，主單元 content.parts 有它且有介紹；題目／關聯不再指到它，但圖上的框還在
+- absorb 的小部位：沒有 content、partOf 指主單元，主單元 content.parts 有它且有介紹；題目／關聯不再指到它，但圖上的框還在（apps 本來就空的除外）
 - 再套一次結果不變（可重複套用）
 """
 import copy
@@ -42,7 +42,7 @@ for uid, m in conf.items():
         for c in cs:
             if U[c].get("content") or U[c].get("partOf") != p or not parts.get(c):
                 errs.append(f"[{uid}] absorb {c}→{p} 沒套好")
-            if c not in marked:
+            if c not in marked and U[c].get("apps"):  # apps 空＝講義圖上本來就沒標（例：肌肉 鎖骨劃、角舌骨），只靠 partOf 讓網址／索引導到主單元
                 errs.append(f"[{uid}] absorb {c} 圖上的框不見了")
     d2 = copy.deepcopy(d)
     unit_merge.apply(uid, d2, conf)  # 內含「不得再指到舊 key」的檢查

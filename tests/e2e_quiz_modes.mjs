@@ -70,7 +70,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
     await ev(p, () => { const real = window.__now = Date.now; Date.now = () => real.call(Date) + 31 * 60000; });
     await sleep(1600);
     const s = await state(p); await ev(p, () => { Date.now = window.__now; });
-    assert(s.score.endsWith('/ 45') && /not answered/.test(await ev(p, () => document.querySelector('.tscore span').textContent)), '時間到沒交卷：' + JSON.stringify(s));
+    assert(s.score.endsWith('/ 45') && /題未作答/.test(await ev(p, () => document.querySelector('.tscore span').textContent)), '時間到沒交卷：' + JSON.stringify(s));
   });
 
   await check(`[${label}] 生殖：整份考古題依原卷順序、每題即時對錯、最後一題後出成績`, async () => {
@@ -78,7 +78,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
     assert(await ev(p, () => !!document.querySelector('[data-tpaper="2021"][aria-pressed="true"]')), '沒有 2021 卷');
     // 手機不出簡答（和刷題同一個規則，紅隊 D-06）：2021 卷少 4 題，開始畫面要說明
     const nSa = label === 'phone' ? 0 : 4, intro = await ev(p, () => document.querySelector('.tstart').textContent);
-    assert(nSa ? !/left out on a phone/.test(intro) : /4 short-answer or essay questions left out on a phone/.test(intro), '開始畫面：' + intro);
+    assert(nSa ? !/手機上略過/.test(intro) : /手機上略過 4 題簡答／申論/.test(intro), '開始畫面：' + intro);
     await click(p, '[data-tstart]'); await sleep(300);
     const refs = [];
     for (let i = 0; i < 40; i++) {

@@ -6,7 +6,8 @@
   add    新題（考古整理方向、補充投影片）；id 已存在就整題取代，所以可以重複套用。
   drop   [題目 id]：之前加過、後來拿掉的題。
   explainFix {題目 id: {explain, explainZh}}：改寫詳解。
-  fnfix  {題目 id: {from: 指紋, opts, q?}}：功能→構造題換成會混淆的干擾項（答案位置不變），必要時改題幹。
+  fnfix  {題目 id: {from: 指紋, opts, q?, also?}}：功能→構造題換成會混淆的干擾項（答案位置不變），必要時改題幹；
+         題幹不能出現只有正解才有的字根（例 Eyelid…→Upper eyelid，b6 D13；檢查在 tests/exam_style_test.py）。also＝前一版套用後的指紋。
   units  {單元 key: {"set": {頂層欄位}, "content": {要整個換掉的 content 欄位}, "examAdd": [[tag, 中文, 英文]]}}
   exam   [單元 key]：考古整理考過的構造，標「考古題出現過」（複習排序也會優先）。
 另有全域 _summary（考古重點整理拆成的條目）與 _ptsFix {題目 id: [條目 id]}：q.pts 只認 _ptsFix 裡人工確認過的對應，沒寫的題目＝沒有對應。
@@ -26,6 +27,7 @@ import sys
 from pathlib import Path
 
 import unit_merge
+import zh_terms
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "scripts" / "exam_style.json"
@@ -172,7 +174,7 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         e = (m.get("fnfix") or {}).get(q["id"])
         if not e or (q["opts"] == e["opts"] and q["q"] == e.get("q", q["q"])):
             continue
-        if q["opts"] != e["opts"] and sig(q) != e["from"]:  # 選項已換過（只差題幹）就直接改題幹
+        if q["opts"] != e["opts"] and sig(q) != e["from"] and sig(q) not in (e.get("also") or []):  # 選項已換過（只差題幹）就直接改題幹；also＝之前版本套用後的指紋（改寫已套過的題時用）
             st["stale"].append(q["id"])
             continue
         assert len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] exam_style：{q['id']} fnfix 選項不對"
@@ -206,8 +208,10 @@ def main() -> None:
         d = json.loads(s[s.index("{"): s.rindex("}") + 1])
         st = apply(uid, d)
         unit_merge.apply(uid, d)  # 直接套到組好的檔時，把設定裡還寫舊 key 的地方轉到合併後的單元
+        zh_terms.apply(d)  # 設定裡新寫的中文也換成台灣用語（同 assemble.py 最後一步）
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         assert not SIMPLIFIED.search(text), f"[{uid}] 有簡體字"
+        assert not zh_terms.find(d), f"[{uid}] 有大陸用語：{zh_terms.find(d)}"
         p.write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
         unit_merge.sync_total(uid, d)
         core = [q for q in d["quiz"] if not q.get("ext")]

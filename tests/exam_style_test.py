@@ -4,15 +4,35 @@
 - 題幹夠短（考古題式）：單選題幹 ≤ 110 字元、選項 ≤ 70 字元；填空、簡答題幹 ≤ 140 字元
 - 選項字串、填空答案不得出現在題幹；單選 4 個不重複選項
 - 新題 units 存在、sa 有 keyConcepts、沒有簡體字
+- fnfix（功能→構造題）：正解位置不變；題幹不能和正解共用「其他選項都沒有」的 6 字母字段（b6 D13 字根洩題，算法同 redteam leak2.js）
 """
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import exam_style as X  # noqa: E402
+
+STOP = set("which,where,whose,these,those,their,there,about,after,before,between,nerve,muscle,artery,arteries,structure,called,following,found,forms,form,gland,bone,region,cells,other,above,below,usually,mainly,during,within,through,major,minor,first,second,third,layer,fiber,fibers,nucleus,nuclei,tract,ligament,species,animal,animals,birds,avian,system,organ,organs,part,parts,type,types,lateral,medial,dorsal,ventral,cranial,caudal,rostral,external,internal,superficial,right,left,supplies,supply,carries,carry,contains,contain,passes,opening,vein,veins,vessel,vessels,female,male,domestic,common,space,canal,cavity,surface,process,foramen".split(","))
+
+
+def segs(t: str) -> set:
+    """6 字母字段（字根比對用；常見解剖方位詞不算）。"""
+    return {w[i:i + 6] for w in re.findall(r"[a-z]{6,}", t.lower()) if w not in STOP for i in range(len(w) - 5)}
+
+
+def leak(q: dict) -> list:
+    """題幹與正解共用、其他選項都沒有的字段＝不懂也能選。"""
+    stem, ans = segs(re.sub(r"^\[[^\]]*\]\s*", "", q["q"])), q["opts"][q["ans"]]
+    others = set().union(*(segs(o) for i, o in enumerate(q["opts"]) if i != q["ans"]))
+    return sorted(r for r in segs(ans) if r in stem and r not in others)
+
+
+assert leak({"q": "Eyelid that closes mainly during sleep?", "opts": ["Upper eyelid", "Harderian gland", "Conjunctiva", "Scleral ossicle"], "ans": 0}) == ["eyelid"]
+assert leak({"q": "Eyelid that closes mainly during sleep?", "opts": ["Upper eyelid", "Lower eyelid", "Nictitating membrane", "Harderian gland"], "ans": 0}) == []
 
 errs = []
 conf = json.loads(X.SRC.read_text(encoding="utf-8"))
@@ -32,6 +52,12 @@ for uid, m in conf.items():
     before = {q["id"]: q for q in d0["quiz"]}
     touched = set(m.get("short") or {}) | {q["id"] for q in m.get("add") or []}
     for q in d["quiz"]:
+        if q["id"] in (m.get("fnfix") or {}):
+            old = before.get(q["id"])
+            if old and (len(old["opts"]) != len(q["opts"]) or old["ans"] != q["ans"]):
+                e(q["id"], "fnfix 選項數或正解位置變了")
+            if leak(q):
+                e(q["id"], f"題幹含只有正解才有的字根 {leak(q)[:3]}")
         if q["id"] not in touched:
             continue
         old = before.get(q["id"])

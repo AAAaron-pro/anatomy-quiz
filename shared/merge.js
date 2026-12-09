@@ -8,8 +8,14 @@
       - 這種紀錄遇到時間正常的另一份一律讓；沒有另一份才留下，並把時間改成現在（資料留著、時間修好）。
       - 這種清除時間（qz）直接作廢：絕不拿一個「未來的清除」去刪正常的紀錄。
       - 「現在」由呼叫端給：本機時鐘與雲端上次寫入時間（伺服器時間）取較晚的，本機時鐘偏慢時才不會把別台的正常紀錄當成未來。
-      - 有未來時間的紀錄時，交換、冪等、單調、清除不復活仍成立；結合律不保證：被修好的時間＝第一台看到它的時間，
-        之後它和第三台的紀錄誰比較新要看同步先後。最壞＝那一個單元（或那一題）留下時鐘不對那台的那份，不會波及其他紀錄。
+      - 這種刷題紀錄（錯題、測驗、弱點）遇到有效的清除時間（qz）一律算「清除前」丟掉：分不出是清除前還是清除後做的，
+        留著的話，清除掉的紀錄會從雲端那份（時間還沒修好）復活（b7 N1）。代價：時鐘快的那台在別台清除之後才做的刷題紀錄，
+        被時間正常的裝置（或修好時鐘後的自己）合併到時也會丟掉；那台時鐘還快的期間，兩邊會各自寫回自己的版本。
+      - 有未來時間的紀錄時，交換、冪等、吸收、單調仍成立（tests/merge_props.test.mjs future 模式）；結合律不保證：
+        被修好的時間＝第一台看到它的時間，之後它和第三台的紀錄誰比較新要看同步先後。
+      - 清除不復活「不保證」的情況（時間戳本身分不出來，只能靠同步得早）：(a) 時鐘快的時候按清除：那個 qz 在別台是未來、作廢；
+        (b) 時鐘快那台做的紀錄，在清除傳到之前時間已經被修成「現在」，或真實時間已經追過它的時間戳：
+        這時它和清除後才做的紀錄長得一模一樣。最壞＝那幾題（或那幾個單元）清除後又出現，不會波及其他紀錄。
    3. 清除刷題紀錄（qz）：早於 qz 的錯題、測驗、作答流水、弱點一律丟掉。還不知道這次清除的一方（自己的 qz 較小）
       留下來的紀錄，次數是清除前累計的，只算最後那一次。 */
 (function (g) {
@@ -65,23 +71,24 @@
   function okSession(x) { return !!(obj(x) && x.id && Array.isArray(x.it)); }
 
   // 清除刷題紀錄：qz＝清除的時間。早於 qz 的錯題、每次測驗紀錄、作答流水、單元弱點（錯幾次、連對、弱點標記）一律丟掉；
-  // FSRS 複習排程、看過、偏好、筆記不動。qz 會跟著紀錄同步，其他裝置下次合併時也會丟掉自己的舊紀錄，不會再傳回雲端
-  function clearQuiz(s, qz) {
+  // FSRS 複習排程、看過、偏好、筆記不動。qz 會跟著紀錄同步，其他裝置下次合併時也會丟掉自己的舊紀錄，不會再傳回雲端。
+  // cap（mergeState 給）：時間戳 ≥ cap＝未來的時間（規則 2），分不出是不是清除前做的，一律當成清除前
+  function clearQuiz(s, qz, cap) {
     if (!obj(s) || !(qz > 0)) return false;
-    var ch = false, n;
+    var ch = false, n, at = function (t) { return T(t, cap || Infinity); };
     if (num(s.qz) < qz) { s.qz = qz; ch = true; }
     var qw = obj(s.qwrong) || {};
-    keys(qw).forEach(function (id) { if (!obj(qw[id]) || num(qw[id].ts) < qz) { delete qw[id]; ch = true; } });
+    keys(qw).forEach(function (id) { if (!obj(qw[id]) || at(qw[id].ts) < qz) { delete qw[id]; ch = true; } });
     ['sessions', 'attempts'].forEach(function (f) {
       if (!Array.isArray(s[f])) return;
       n = s[f].length;
-      s[f] = s[f].filter(function (x) { return obj(x) && (f === 'sessions' ? act(x) : num(x.ts)) >= qz; });
+      s[f] = s[f].filter(function (x) { return obj(x) && at(f === 'sessions' ? act(x) : x.ts) >= qz; });
       if (s[f].length !== n) ch = true;
     });
     var us = obj(s.units) || {};
     keys(us).forEach(function (k) {
       var u = obj(us[k]);
-      if (!u || num(u.wTs) >= qz) return;
+      if (!u || at(u.wTs) >= qz) return;
       if (num(u.wrong) || num(u.streak) || u.weak || 'src' in u || 'lastOkSession' in u || 'wTs' in u) {
         QUIZ_UNIT_KEYS.forEach(function (x) { delete u[x]; });
         u.wrong = 0; u.streak = 0; u.weak = false; ch = true;
@@ -137,7 +144,7 @@
     var vq = function (s) { var q = num(s.qz); return q > 0 && q <= cap ? q : 0; };
     var ql = vq(out), qr = vq(remote), qz = Math.max(ql, qr);
     if (num(out.qz) !== qz) out.qz = qz;
-    if (qz) { clearQuiz(out, qz); clearQuiz(remote, qz); if (ql < qz) rebase(out); if (qr < qz) rebase(remote); }
+    if (qz) { clearQuiz(out, qz, cap); clearQuiz(remote, qz, cap); if (ql < qz) rebase(out); if (qr < qz) rebase(remote); }
 
     var us = obj(out.units) || {}, ru = obj(remote.units) || {};
     keys(us).forEach(function (k) { if (!obj(us[k])) delete us[k]; });
@@ -210,22 +217,30 @@
     return { learned: learned, mastered: Math.min(mastered, learned), due: due, last: last, total: total || 0 };
   }
 
-  // 有考試日期時的複習計畫：學新期把未學平均分完，考前緩衝天把全部項目各過一遍，目標考前掌握度 100%
+  // 有考試日期時的複習計畫：未學的平均分到「考前最後一天」之前學完；考前最後一天只複習、不學新的。
+  // 緩衝固定 1 天：緩衝天數若跟著剩下幾天變（例如剩 14 天以上留 3 天），每天重算時緩衝永遠排在明天之後，考前一天還在學新（b3 B3-08）。
+  // 複習量用今天實際到期的數（summarize 的 due），不再用「已學×6%」估計：實際到期數是那個估計的 2–3 倍（B3-16）
   function plan(sum, examDate, today) {
     if (!examDate) return null;
     var days = Math.round((Date.parse(examDate + 'T00:00:00') - today) / DAY);
     if (days === 0) return { today: true, days: 0 };
     if (!(days >= 1)) return { past: true, days: days };
-    // 緩衝天（只複習、整單元過一遍）不能吃掉學新的天數：剩 1–2 天就不留緩衝
-    var buffer = days >= 14 ? 3 : days >= 6 ? 2 : days >= 3 ? 1 : 0, learnDays = days - buffer;
-    var newLeft = Math.max(0, sum.total - sum.learned), newPerDay = Math.ceil(newLeft / learnDays);
-    var reviewPerDay = Math.round(sum.learned * 0.06 + newPerDay * 1.5);
-    var sweepPerDay = buffer ? Math.ceil(sum.total / buffer) : 0;
-    var minutes = Math.round((newPerDay * 45 + reviewPerDay * 12) / 60);
-    return { days: days, buffer: buffer, learnDays: learnDays, newPerDay: newPerDay, reviewPerDay: reviewPerDay,
-      sweepPerDay: sweepPerDay, minutes: minutes, sweepMin: Math.round(sweepPerDay * 10 / 60), feasible: minutes <= 180 };
+    var buffer = 1, learnDays = days - buffer;
+    var newLeft = Math.max(0, sum.total - sum.learned), newPerDay = learnDays > 0 ? Math.ceil(newLeft / learnDays) : 0;
+    var due = Math.max(0, +sum.due || 0), minutes = Math.round((newPerDay * 45 + due * 12) / 60);
+    return { days: days, buffer: buffer, learnDays: learnDays, newPerDay: newPerDay, due: due, minutes: minutes, feasible: minutes <= 180 };
+  }
+  // 與 runtime today()、prefs.introduced 的鍵同格式（月日不補零）
+  function dayKey(t) { var d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  // 首頁（shared/hub.js）與單元頁（shared/plan.js）共用的「今天的考試計畫」（B3-09：兩邊同一天要算出同一個每日新學量）。
+  // 已學數用今天開始前的：今天學了幾個，今天的配額不會跟著變少
+  function planToday(state, total, examDate, now) {
+    var sum = summarize(state, total, now), p = obj(state) && obj(state.prefs), intro = p && obj(p.introduced);
+    var today = new Date(now); today.setHours(0, 0, 0, 0);
+    sum.learned = Math.max(0, sum.learned - (intro ? num(intro[dayKey(now)]) : 0));
+    return plan(sum, examDate, +today);
   }
 
-  var api = { SESS_MAX: SESS_MAX, TOL: TOL, mergeUnit: mergeUnit, mergeState: mergeState, clearQuiz: clearQuiz, clearNow: clearNow, recall: recall, summarize: summarize, plan: plan };
+  var api = { SESS_MAX: SESS_MAX, TOL: TOL, mergeUnit: mergeUnit, mergeState: mergeState, clearQuiz: clearQuiz, clearNow: clearNow, recall: recall, summarize: summarize, plan: plan, planToday: planToday };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else g.HubMerge = api;
 })(this);

@@ -52,22 +52,23 @@ t('回想率曲線：剛複習 = 1，越久越低', () => {
   assert.equal(M.recall(f(now, now, 4), now), 1);
   assert.ok(M.recall(f(now - 10 * DAY, now, 4), now) < M.recall(f(now - DAY, now, 4), now));
 });
-t('考試計畫：未學平均分完，考前緩衝天全部過一遍', () => {
+t('考試計畫：未學平均分到考前最後一天之前；複習量是今天實際到期的數（B3-08、B3-16）', () => {
   const today = Date.parse('2026-11-29T00:00:00');
-  const p = M.plan({ total: 300, learned: 100 }, '2026-12-19', today); // 20 天
-  assert.equal(p.days, 20); assert.equal(p.buffer, 3); assert.equal(p.learnDays, 17);
-  assert.equal(p.newPerDay, Math.ceil(200 / 17));
-  assert.equal(p.sweepPerDay, 100);
+  const p = M.plan({ total: 300, learned: 100, due: 40 }, '2026-12-19', today); // 20 天
+  assert.equal(p.days, 20); assert.equal(p.buffer, 1); assert.equal(p.learnDays, 19);
+  assert.equal(p.newPerDay, Math.ceil(200 / 19));
+  assert.equal(p.due, 40); assert.equal(p.minutes, Math.round((p.newPerDay * 45 + 40 * 12) / 60));
+  assert.ok(!('reviewPerDay' in p) && !('sweepPerDay' in p), '不再給估計的複習量與「各過一遍」');
 });
 t('考試計畫：沒填日期回傳 null，過期日期標記 past', () => {
   const today = Date.parse('2026-11-29T00:00:00');
   assert.equal(M.plan({ total: 10, learned: 0 }, '', today), null);
   assert.equal(M.plan({ total: 10, learned: 0 }, '2026-11-01', today).past, true);
 });
-t('考試計畫：只剩 1 天不留緩衝天，學新＋緩衝不超過剩下天數', () => {
+t('考試計畫：明天就考＝今天不學新的；學新＋緩衝不超過剩下天數', () => {
   const today = Date.parse('2026-11-29T00:00:00');
   const p = M.plan({ total: 50, learned: 10 }, '2026-11-30', today);
-  assert.deepEqual([p.learnDays, p.buffer, p.sweepPerDay], [1, 0, 0]); assert.ok(Number.isFinite(p.newPerDay));
+  assert.deepEqual([p.learnDays, p.buffer, p.newPerDay], [0, 1, 0]);
   const ymd = (t) => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   for (let d = 1; d <= 30; d++) { const q = M.plan({ total: 50, learned: 10 }, ymd(today + d * DAY), today); assert.equal(q.learnDays + q.buffer, q.days, 'd=' + d); }
 });
@@ -110,10 +111,28 @@ t('掌握門檻：回想率 0.9 上下', () => {
   const s = M.summarize({ units: { a: { fsrs: f(now - t9 * 0.99, now + DAY, S) } } }, 1, now);
   assert.equal(s.mastered, 1);
 });
-t('緩衝天門檻：14 天留 3 天、13 天留 2 天、6 天留 2 天、5 天留 1 天', () => {
-  const today = Date.parse('2026-11-29T00:00:00');
-  const ymd = (d) => { const x = new Date(today + d * DAY); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
-  assert.deepEqual([14, 13, 6, 5, 3, 2].map((d) => M.plan({ total: 10, learned: 0 }, ymd(d), today).buffer), [3, 2, 2, 1, 1, 0]);
+t('B3-08 每天照當天的計畫學：考前最後一天一定不學新的，而且之前已經全部學完（緩衝不會每天往後退）', () => {
+  const day0 = Date.parse('2026-11-29T00:00:00');
+  const ymd = (t) => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  for (const [total, span] of [[192, 30], [365, 7], [192, 3], [291, 14], [10, 2]]) {
+    const exam = ymd(day0 + span * DAY); let learned = 0; const npd = [];
+    for (let d = 0; d < span; d++) { const p = M.plan({ total, learned }, exam, day0 + d * DAY); npd.push(p.newPerDay); learned = Math.min(total, learned + p.newPerDay); }
+    assert.equal(npd[span - 1], 0, `total=${total} ${span} 天：考前一天新學 ${npd[span - 1]}`);
+    assert.equal(learned, total, `total=${total} ${span} 天：考前只學了 ${learned}`);
+  }
+});
+t('B3-09 首頁與單元頁同一天算出同一個每日新學量：都用 planToday，已學數扣掉今天已新學的', () => {
+  const day = new Date(2026, 10, 29, 9), key = day.getFullYear() + '-' + (day.getMonth() + 1) + '-' + day.getDate();
+  const units = {}; for (let i = 0; i < 30; i++) units['u' + i] = { fsrs: f(+day - (i < 8 ? 0 : 3 * DAY), +day + DAY) };
+  const st = { units, prefs: { introduced: { [key]: 8 } } }; // 今天已新學 8 個（u0–u7）
+  const before = M.plan({ total: 100, learned: 22 }, '2026-12-29', +new Date(2026, 10, 29));
+  const p = M.planToday(st, 100, '2026-12-29', +day + 3 * 36e5);
+  assert.equal(p.newPerDay, before.newPerDay, '今天學完之後配額不變');
+  assert.equal(M.planToday(st, 100, '2026-12-29', +day + 3 * 36e5 + DAY).newPerDay, Math.ceil((100 - 30) / (p.learnDays - 1)), '隔天才用新的已學數');
+  // 兩個呼叫端都用同一個函式（不會再各算各的）
+  const src = (f) => require('node:fs').readFileSync(new URL('../shared/' + f, import.meta.url), 'utf8');
+  assert.match(src('hub.js'), /M\.planToday\(/); assert.match(src('plan.js'), /HubMerge\.planToday\(/);
+  assert.doesNotMatch(src('hub.js'), /M\.plan\(/);
 });
 t('兩台裝置各自做題後輪流合併，雲端同時保有兩邊的紀錄', () => {
   let cloud = null;
@@ -257,5 +276,23 @@ t('B5-18 兩台各 60 次測驗、對方的都比較舊：合併結果和本機�
   // 同一毫秒開始的兩次測驗維持本機原來的先後（不會因為重排而誤報有變動）
   const tie = { units: {}, sessions: [s('z', now), s('a', now)] };
   assert.equal(M.mergeState(tie, clone(tie), now).changed, false);
+});
+t('b7 N1 時鐘快一天時答錯並上雲，修好時鐘後清除：雲端那份（時間還在未來）合併時一起清掉，不會復活', () => {
+  const fast = now + DAY, T2 = now + 10 * 60000;
+  const wrong = () => ({ units: { u1: { wrong: 2, streak: 0, weak: true, wTs: fast, src: '測驗：q1' } }, qwrong: { q1: { n: 2, ts: fast } },
+    sessions: [{ id: 'A-1', k: 'quiz', m: 'drill', t0: fast - 60000, t1: fast, n: 2, ok: 0, it: [{ q: 'q1' }] }] });
+  const cloud = wrong(), mine = wrong();
+  M.clearNow(mine, T2); // 同一台：時鐘修好後按清除（本機那份先修成現在再清）
+  for (const m of [M.mergeState(mine, cloud, T2 + 60000).state, M.mergeState(cloud, mine, T2 + 60000).state]) {
+    assert.deepEqual([Object.keys(m.qwrong).length, m.units.u1.weak, m.units.u1.wrong, m.sessions.length], [0, false, 0, 0]);
+  }
+  // 另一台（時鐘正常）拿到的是已修好時間的那份，之後清除；時鐘快那台再上傳原始那份也不會復活
+  const B = M.mergeState({ units: {} }, wrong(), now + 5 * 60000).state;
+  M.clearNow(B, now + 15 * 60000);
+  const m = M.mergeState(B, wrong(), now + 16 * 60000).state;
+  assert.deepEqual([Object.keys(m.qwrong).length, m.units.u1.weak, m.sessions.length], [0, false, 0]);
+  // 沒有清除過：未來時間的紀錄照規則 2 留下、時間改成現在
+  const keep = M.mergeState({ units: {} }, wrong(), now).state;
+  assert.deepEqual([keep.qwrong.q1.ts, keep.units.u1.weak, keep.sessions.length], [now, true, 1]);
 });
 console.log(`\n${n} passed`);

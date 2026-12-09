@@ -157,8 +157,12 @@
     });
   }
   // 留一份副本卡（衝突時不讓任何一邊的內容不見）；id 含 conflict，帶「衝突副本」標籤
-  function copyCard(m, b) {
-    var id = 'c~conflict-' + ver(), t = Date.now();
+  function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
+  // key（同步時給：[哪一邊, 卡片 id, 那一版的 updatedAt]）：同一份內容只留一張副本。兩個分頁同時同步同一個衝突、
+  // 或拉雲端寫不進這台而重試時，算出的是同一個 id，已經有了（含已被刪掉的）就不再建（b7 N4、N5）
+  function copyCard(m, b, key) {
+    var id = 'c~conflict-' + (key ? key[0] + (+key[2] || 0).toString(36) + fnv(key[1]) : ver()), t = Date.now();
+    if (key && idx.items[id]) return Promise.resolve(id);
     return setBody(id, { text: b.text, ink: b.ink, bak: null }).then(function (ok) {
       if (!ok) return '';
       idx.items[id] = { mod: m.mod || '', key: '', en: m.en || '', zh: str((m.zh || '') + '（衝突副本）', 200), href: m.href || '', tags: cleanTags(['衝突副本'].concat(m.tags || [])),
@@ -167,6 +171,11 @@
       write(); emit(id);
       return id;
     });
+  }
+  function inkHas(a, b) { // 手寫 a 是否包含 b 的每一筆
+    if (!b) return true; if (!a) return false;
+    var have = {}; a.s.forEach(function (x) { have[JSON.stringify(x)] = 1; });
+    return b.s.every(function (x) { return have[JSON.stringify(x)]; });
   }
   function parseInk(s) { try { return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   var unsaved = false; // markClean 改了清單還沒寫
@@ -318,7 +327,7 @@
         var same = (!b.text.trim() || b.text === d.text) && (!b.ink || JSON.stringify(b.ink) === d.ink) && (!m.en || m.en === d.en) && (!m.zh || m.zh === d.zh) &&
           (m.tags || []).every(function (t) { return rtags.indexOf(t) >= 0; });
         if (same) return { act: 'pull' };
-        return copyCard(m, b).then(function (cid) { return cid ? { act: 'pull', id: cid } : { act: 'skip' }; });
+        return copyCard(m, b, ['l', id, m.updatedAt]).then(function (cid) { return cid ? { act: 'pull', id: cid } : { act: 'skip' }; });
       });
     },
     // 反過來：本機這張卡要推上去，但雲端那份在上次同步之後被別台改過（或這張卡從沒同步過、雲端卻已經有同 id 的卡）：
@@ -330,11 +339,18 @@
       var rb = norm({ text: d.text, ink: parseInk(d.ink) });
       if (!rb.text.trim() && !rb.ink) return Promise.resolve('');
       var rm = { mod: str(d.mod, 40), en: str(d.en, 200), zh: str(d.zh, 200), href: str(d.href, 300), tags: cleanTags(d.tags), tier: (m.was || m).tier, tierLabel: (m.was || m).tierLabel };
-      var copy = function () { return copyCard(rm, rb).then(function (cid) { return cid || false; }); };
+      var copy = function () { return copyCard(rm, rb, ['r', id, d.updatedAt]).then(function (cid) { return cid || false; }); };
       if (m.deleted) return copy();
       return getBody(id).then(function (b) {
         if (b.failed) return false;
         if ((!rb.text.trim() || rb.text === b.text) && (!rb.ink || JSON.stringify(rb.ink) === JSON.stringify(b.ink))) return '';
+        // 沒有 sv＝這個欄位出現之前就同步過的卡，不知道上次同步的是哪一版。本機這份已經包含雲端的內文與每一筆手寫（例如只在後面補了字）：
+        // 推上去不會少任何東西，不留副本、不提示「兩邊都改過」（b7 N3）；標籤合起來
+        if (m.sv == null && !m.isNew && b.text.indexOf(rb.text) >= 0 && inkHas(b.ink, rb.ink)) {
+          var cur = idx.items[id], tg = live(cur) && cleanTags((cur.tags || []).concat(rm.tags)); // 等內文時清單可能被別的分頁換過：重新拿
+          if (tg && tg.length !== (cur.tags || []).length) { cur.tags = tg; write(); }
+          return '';
+        }
         if (b.text.trim() || b.ink) return copy();
         // 本機這張還沒有內文（剛在這台建了同一張卡）：把雲端的內文接過來、標籤合起來再推，不必留副本
         return setBody(id, { text: rb.text, ink: rb.ink, bak: null }).then(function (ok) {

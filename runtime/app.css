@@ -24,7 +24,7 @@ button,input,select{font:inherit;color:inherit;touch-action:manipulation}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 kbd{font:11px var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--panel)}
-@media (hover:none) and (pointer:coarse){kbd{display:none}}
+@media (hover:none) and (pointer:coarse){kbd,.kb-only{display:none}}
 /* 深色按鈕裡的快捷鍵提示：半透明，不要一塊白底 */
 .btn:not(.ghost) kbd{background:transparent;color:inherit;opacity:.6;border-color:currentColor}
 [hidden]{display:none!important}
@@ -137,7 +137,7 @@ details.br>summary:hover{background:var(--soft)}
 .ed-sel{display:grid;gap:10px}
 .ed-sel label{display:grid;gap:6px;font-weight:600}
 .ed-row .btn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
-.plate-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#56635f;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px}
+.plate-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#56635f;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px;pointer-events:none} /* 只是提示，點擊要穿過去點到底下的字框（B1-08） */
 @media (prefers-reduced-motion:reduce){.lead.on,.anc-pulse{animation:none;stroke-dashoffset:0}.hl,.spot{transition:none}}
 
 .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
@@ -256,6 +256,7 @@ table.spx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;f
 .spx.compact .gl{width:20px;height:20px;margin:0}
 .spx.compact .gl.d-u{height:4px}
 .spx.compact .spx-common,.spx.compact .spx-ex,.spx.compact th[scope="row"] .zhv{display:none!important}
+.spx:not(.exs) .spx-ex{display:none}
 .spx td.hid{padding:4px 6px}
 .spx-q{width:100%;min-height:44px;border:1.5px dashed var(--teal);border-radius:10px;background:color-mix(in srgb,var(--teal) 6%,transparent);color:var(--teal);font-weight:700}
 .spx-sec th{padding:18px 0 6px;text-align:left;background:var(--soft);border-bottom:1px solid var(--line)}
@@ -367,6 +368,7 @@ textarea.field{min-height:120px;resize:vertical}
 .match label{display:grid;grid-template-columns:8em 1fr auto;gap:10px;align-items:center}
 .match select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px}
 .sp-sel{min-height:36px;max-width:260px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 10px;font-size:12.5px}
+@media (pointer:coarse){.sp-sel,.spx th[scope="row"] a{min-height:44px}} /* iPad 也是手指點（B3-10）：手機的 44px 規則只在 ≤640px 裡 */
 .progress{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;flex:1;min-width:80px;max-width:240px}
 .progress i{display:block;height:100%;background:var(--ink)}
 .rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
@@ -426,7 +428,9 @@ dialog::backdrop{background:var(--dim)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;z-index:90;font-size:14px;max-width:90vw}
 
 /* tablet & phone */
-@media (max-width:1180px){.cols{grid-template-columns:228px minmax(0,1fr) 360px}.search input{width:160px}}
+@media (max-width:1180px){.cols{grid-template-columns:228px minmax(0,1fr) 360px}.search input{width:160px}
+  /* 1024–1180：頂列放不下時先縮（分頁間距、標題可截斷），還不夠就換行，不能把設定鈕擠出畫面（B1-10） */
+  .top{flex-wrap:wrap;gap:4px 8px}nav.pages a{padding:0 8px}.brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:1023px){
   body{overflow:auto}
   .app{height:auto;min-height:100dvh}
@@ -593,11 +597,12 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .xsum-doc li .chip{margin-left:6px;min-height:32px}
 /* 構造中文預設遮住（2026-12-02）：顯示成「中文」小膠囊，點一下才露出；::before 把觸控範圍撐到 44px 以上（往下、左右撐，不蓋到上面的英文名） */
 .zhv{position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.zhv::before{content:'';position:absolute;inset:-6px -12px -16px -12px}
+.zhv::before{content:'';position:absolute;inset:-6px -12px -5px -12px} /* 往下只擴 5px：列與列之間只有 6px（列 padding 4＋間距 2），擴更多會吃到下一列（B1-05） */
 .zhv:not(.on){display:inline-flex!important;align-items:center;width:max-content;font-size:0!important;line-height:0!important;color:transparent!important;vertical-align:middle;margin-top:3px}
 .zhv:not(.on)::after{content:'中文';font:500 11px/1 var(--f-body);font-style:normal;letter-spacing:.1em;color:var(--muted);padding:4px 9px;border:1px dashed var(--muted);border-radius:3px;opacity:.75;transition:opacity .15s}
 .zhv:not(.on):hover::after{opacity:1}
 i.zhv:not(.on){display:flex!important}
+@media (pointer:coarse){.zhv:not(.on)::after{padding:9px 10px}.zhv:not(.on)::before{inset:-8px -12px -5px -12px}} /* 觸控：標籤本身加高，命中區 31＋13＝44px（B1-11），仍不跨到下一列 */
 /* 選中列是深底：遮住時本體字色是 transparent，::after 不能 inherit，要直接給淺色 */
 .row[aria-current="true"] .zhv:not(.on)::after{color:var(--panel);border-color:currentColor;opacity:.9}
 .zhv.on{animation:zhIn .18s ease-out}
@@ -643,6 +648,7 @@ i.zhv:not(.on){display:flex!important}
 .parts li{padding:8px 10px;border-radius:8px;border:1px solid var(--line);scroll-margin:24px}
 .parts li p{margin:4px 0;font-size:14px}
 .parts li a.muted{font-size:13px;display:inline-flex;align-items:center;min-height:32px}
-@media (max-width:640px){.parts li a.muted{min-height:44px;padding:0 4px}}
+@media (max-width:640px),(pointer:coarse){.parts li a.muted{min-height:44px;padding:0 4px}} /* iPad 也是手指點（B1-11） */
+@media (pointer:coarse){.vlinks a{display:inline-flex;align-items:center;min-height:44px}} /* 說明面板「出現在 N 張圖」的圖名連結 */
 .parts li.on{border-color:var(--tc,var(--ink));box-shadow:0 0 0 2px color-mix(in srgb,var(--tc,var(--ink)) 25%,transparent)}
 .part-of a{font-weight:400}

@@ -105,8 +105,8 @@ if (want('D-01')) {
             const letters = acc.map((k) => 'ABCD'[order.indexOf(k)]).sort(); pos[order.indexOf(q.ans)]++; if (order.indexOf(q.ans) !== q.ans) moved++;
             btns[order.indexOf(q.ans)].click(); seen++;
             const v = document.querySelector('.verdict').textContent, ex = document.querySelector('.explain p').textContent;
-            if (!/^Correct/.test(v)) bad.push(q.id + ' 點正解卻判 ' + v);
-            if (v.replace(/^.*Answer:\s*/, '') !== letters.join(', ')) bad.push(q.id + ' 判定寫 ' + v + '，正解按鈕在 ' + letters);
+            if (!/^答對/.test(v)) bad.push(q.id + ' 點正解卻判 ' + v);
+            if (v.replace(/^.*正解：\s*/, '') !== letters.join(', ')) bad.push(q.id + ' 判定寫 ' + v + '，正解按鈕在 ' + letters);
             if (!document.querySelectorAll('.opts .opt')[order.indexOf(q.ans)].classList.contains('right')) bad.push(q.id + ' 正解按鈕沒標 right');
             const m = /(?:[Cc]orrect answer(?: is)?|Answer)\s*:?\s*\(?([A-E])\)?(?![A-Za-z])/.exec(ex); if (m && letters.indexOf(m[1]) < 0) bad.push(q.id + ' 詳解寫 ' + m[0] + '，畫面正解在 ' + letters);
             const zh = /(?:正解|答案)\s*[:：為]?\s*\(?([A-E])\)?/.exec(ex); if (zh && letters.indexOf(zh[1]) < 0) bad.push(q.id + ' 中文詳解寫 ' + zh[0] + '，畫面正解在 ' + letters);
@@ -121,7 +121,7 @@ if (want('D-01')) {
       });
       await check('[D-01][repro] 預設範圍刷 120 題一律點第一個選項：答對率不到 45%（修正前 A 佔 67%）', async () => {
         await nav(p, 'quiz'); await ev(p, () => { const s = document.querySelector('#qScope'); s.value = 'all'; s.dispatchEvent(new Event('change', { bubbles: true })); }); await sleep(200);
-        const r = await ev(p, () => { let n = 0, ok = 0; for (let i = 0; i < 400 && n < 120; i++) { const b = document.querySelector('.opts .opt'); if (b) { b.click(); n++; if (/^Correct/.test(document.querySelector('.verdict').textContent)) ok++; } document.querySelector('[data-qnav="1"]').click(); } return { n, ok }; });
+        const r = await ev(p, () => { let n = 0, ok = 0; for (let i = 0; i < 400 && n < 120; i++) { const b = document.querySelector('.opts .opt'); if (b) { b.click(); n++; if (/^答對/.test(document.querySelector('.verdict').textContent)) ok++; } document.querySelector('[data-qnav="1"]').click(); } return { n, ok }; });
         assert(r.n === 120 && r.ok / r.n < 0.45, JSON.stringify(r));
         return `${r.ok}/${r.n}＝${Math.round(r.ok / r.n * 100)}%`;
       });
@@ -142,7 +142,7 @@ if (want('D-01')) {
         picked.forEach((c) => { const it = rec.find((x) => x.q === c.id); assert(it && it.a === c.orig, `紀錄 ${JSON.stringify(it)} 應存原序號 ${c.orig}（${c.id}）`); });
         // 成績頁回顧：選錯的選項、正解
         const review = await ev(p, () => [...document.querySelectorAll('.tmiss')].map((d) => ({ wrong: (d.querySelector('.opt.wrong span:nth-child(2)') || {}).textContent, right: (d.querySelector('.opt.right span:nth-child(2)') || {}).textContent, v: (d.querySelector('.verdict') || {}).textContent, k: (d.querySelector('.opt.right .k') || {}).textContent })).filter((x) => x.wrong));
-        picked.forEach((c) => assert(review.some((r) => r.wrong === c.text && r.right === c.right && r.v.replace(/^.*Answer:\s*/, '').split(', ').indexOf(r.k) >= 0), `成績頁回顧找不到 ${c.id} 的「${c.text}」：${JSON.stringify(review).slice(0, 300)}`));
+        picked.forEach((c) => assert(review.some((r) => r.wrong === c.text && r.right === c.right && r.v.replace(/^.*正解：\s*/, '').split(', ').indexOf(r.k) >= 0), `成績頁回顧找不到 ${c.id} 的「${c.text}」：${JSON.stringify(review).slice(0, 300)}`));
         // 錯題本「依測驗」展開
         await nav(p, 'mistakes'); await click(p, '[data-mkview="sess"]'); await sleep(150);
         await ev(p, () => { const d = document.querySelector('details.sess'); if (!d.open) d.querySelector('summary').click(); }); await sleep(100);
@@ -174,7 +174,7 @@ if (want('D-03')) {
     await p.pressKey('5'); await sleep(120);
     const r = await ev(p, (id) => { const q = window.VR_DATA.quiz.find((x) => x.id === id), bs = [...document.querySelectorAll('.opts .opt')]; return { v: document.querySelector('.verdict').textContent, rightAt: bs.findIndex((b) => +b.dataset.opt === q.ans), fifth: +bs[4].dataset.opt, ans: q.ans, att: window.VR.Store.mem.attempts.slice(-1)[0] }; }, q5);
     assert(!/undefined/.test(r.v), r.v);
-    assert(r.v.replace(/^.*Answer:\s*/, '') === 'ABCDE'[r.rightAt], `判定「${r.v}」，正解在第 ${r.rightAt + 1} 個`);
+    assert(r.v.replace(/^.*正解：\s*/, '') === 'ABCDE'[r.rightAt], `判定「${r.v}」，正解在第 ${r.rightAt + 1} 個`);
     assert(r.att && r.att.qid === q5 && r.att.ok === (r.fifth === r.ans), '按 5 應該選到顯示的第 5 個：' + JSON.stringify(r));
     return `${q5}：按 5 → ${r.v}`;
   });
@@ -188,7 +188,7 @@ if (want('D-03')) {
     assert(a1.att === a0.att && !a1.v && a1.n === 1, '按 3／4／9 不該作答：' + JSON.stringify(a1));
     await p.pressKey('2'); await sleep(120);
     const a2 = await ev(p, () => ({ att: window.VR.Store.mem.attempts.length, pick: window.VR.Store.mem.attempts.slice(-1)[0], v: document.querySelector('.verdict').textContent, ans: window.VR_DATA.quiz.find((x) => x.id === window.VR.quizQ().id).ans }));
-    assert(a2.att === a0.att + 1 && /Answer: [AB]$/.test(a2.v) && a2.pick.ok === (a2.ans === 1), JSON.stringify(a2));
+    assert(a2.att === a0.att + 1 && /正解：[AB]$/.test(a2.v) && a2.pick.ok === (a2.ans === 1), JSON.stringify(a2));
     return `${tf}：3／4／9 無反應，2 → ${a2.v}`;
   });
   await check('[neuro] 無例外', async () => { const e = errs(p); assert(!e.length, e.slice(0, 3).join(' | ')); });
@@ -209,8 +209,8 @@ if (want('D-07')) {
       for (const [want, other] of PAIRS[unit]) {
         const k = await only(p, want); assert(k, '找不到構造 ' + want);
         const r = await type(p, other); const st = await ev(p, (k) => window.VR.Store.mem.units[k], k);
-        assert(r.v === 'Incorrect' && !r.close && st.streak === 0 && st.weak, `題目 ${want}，填「${other}」→ ${JSON.stringify(r)} ${JSON.stringify(st)}`);
-        out.push(`${want} ← ${other}：Incorrect`);
+        assert(r.v === '答錯' && !r.close && st.streak === 0 && st.weak, `題目 ${want}，填「${other}」→ ${JSON.stringify(r)} ${JSON.stringify(st)}`);
+        out.push(`${want} ← ${other}：答錯`);
       }
       return out.join('；');
     });
@@ -218,7 +218,7 @@ if (want('D-07')) {
       const out = [];
       for (const [want, typed] of [['external acoustic meatus', 'externl acoustic meatus'], ['external acoustic meatus', 'External Acoustic Meatuss'], ['occipital bone', 'ocipital bone'], ['occipital bone', 'the occipital'], ['temporal bone', 'TEMPORAL BONE']]) {
         assert(await only(p, want), '找不到構造 ' + want);
-        const r = await type(p, typed); assert(r.v === 'Correct', `題目 ${want}，填「${typed}」→ ${JSON.stringify(r)}`); out.push(`${typed}：Correct`);
+        const r = await type(p, typed); assert(r.v === '答對', `題目 ${want}，填「${typed}」→ ${JSON.stringify(r)}`); out.push(`${typed}：答對`);
       }
       return out.join('；');
     });

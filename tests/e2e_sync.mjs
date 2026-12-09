@@ -129,6 +129,15 @@ try {
     ctl.fail = 0; await sleep(4000);
     assert((await state(p)).txt === '已同步' && cloud('UID_A', 'repro').units[ks[1]], '恢復後要補傳');
   });
+  await check('b7 N2 雲端內容和本機一樣、只有單元的鍵順序不同（另一台建立單元的先後不同）：重開頁不寫雲端', async () => {
+    const d = db['users/UID_A/progress/repro'], c = JSON.parse(d.state), ks0 = Object.keys(c.units);
+    assert(ks0.length >= 2, '雲端要有 2 個以上的單元才看得出順序：' + ks0.length);
+    c.units = Object.fromEntries(Object.entries(c.units).reverse()); d.state = JSON.stringify(c); ver['users/UID_A/progress/repro']++;
+    const n = log.length;
+    await open(p, 'repro'); await sleep(800);
+    assert(prog(n).some((o) => o.op === 'get') && !prog(n).some((o) => o.op === 'set'), '雲端操作 ' + JSON.stringify(prog(n).map((o) => o.op)));
+    assert((await state(p)).txt === '已同步', '狀態 ' + (await state(p)).txt);
+  });
   await check('B5-01 換帳號：甲在生殖有紀錄，乙先開沒有紀錄的禽類也不能把整台裝置歸給乙', async () => {
     const n = log.length;
     await open(p, 'avian', B);

@@ -59,7 +59,14 @@ const props = [
   ['單調：有效的清除時間取最大、每天已新學數逐日取最大', 2, 'plain ties future', (a, b) => { const m = mg(a, b), ia = a.prefs.introduced, ib = b.prefs.introduced; return (+m.qz || 0) !== Math.max(vqz(a), vqz(b)) || Object.keys({ ...ia, ...ib }).some((d) => m.prefs.introduced[d] !== Math.max(+ia[d] || 0, +ib[d] || 0)); }],
   ['單調：清除之後、時間正常的錯題與弱點不消失、時間不倒退', 2, 'plain ties future', (a, b) => { const m = mg(a, b), qz = Math.max(vqz(a), vqz(b)); const lost = (f, tk) => both(a, b, f).some((k) => { const t = Math.max(sane((a[f][k] || {})[tk]), sane((b[f][k] || {})[tk])); return t >= qz && (+(m[f][k] || {})[tk] || 0) < t; }); return lost('qwrong', 'ts') || lost('units', 'wTs'); }],
   ['清除刷題紀錄後舊資料不復活', 2, 'plain ties future', (a, b) => { const m = mg(a, b), qz = +m.qz || 0; return !!qz && (Object.values(m.qwrong).some((x) => (+x.ts || 0) < qz) || m.sessions.some((x) => (+(x.t1 || x.t0) || 0) < qz) || Object.values(m.units).some((u) => (+u.wTs || 0) < qz && ((+u.wrong || 0) || u.weak || (+u.streak || 0) || 'src' in u))); }],
-  ['測驗紀錄依 id 聯集、最多 SESS_MAX 次', 2, 'plain ties future', (a, b) => { const m = mg(a, b), qz = +m.qz || 0, ids = new Set(m.sessions.map((x) => x.id)); const all = new Set([...a.sessions, ...b.sessions].filter((x) => x.t1 >= qz).map((x) => x.id)); return ids.size !== m.sessions.length || m.sessions.length !== Math.min(all.size, M.SESS_MAX); }],
+  ['測驗紀錄依 id 聯集、最多 SESS_MAX 次', 2, 'plain ties future', (a, b) => { const m = mg(a, b), qz = +m.qz || 0, ids = new Set(m.sessions.map((x) => x.id)); const all = new Set([...a.sessions, ...b.sessions].filter((x) => x.t1 >= qz && !(qz && x.t1 >= CAP)).map((x) => x.id)); /* 未來時間的測驗遇到有效的清除＝清除前（b7 N1） */ return ids.size !== m.sessions.length || m.sessions.length !== Math.min(all.size, M.SESS_MAX); }],
+  ['b7 N1 有效的清除時間遇到未來時間的錯題、測驗、弱點：一律當清除前丟掉，留下的都來自時間正常、不早於清除的那份', 2, 'future', (a, b) => {
+    const m = mg(a, b), qz = Math.max(vqz(a), vqz(b)); if (!qz) return false;
+    const from = (f, k, tk, t) => [a, b].some((x) => { const v = (x[f] || {})[k]; return v && sane(v[tk]) >= qz && +v[tk] === t; });
+    return Object.keys(m.qwrong).some((q) => !from('qwrong', q, 'ts', +m.qwrong[q].ts)) ||
+      Object.keys(m.units).some((k) => { const u = m.units[k]; return (u.weak || +u.wrong) && !from('units', k, 'wTs', +u.wTs); }) ||
+      m.sessions.some((x) => ![...a.sessions, ...b.sessions].some((y) => y.id === x.id && sane(y.t1) >= qz && y.t1 === x.t1));
+  }],
   ['未來的時間：合併後不留未來的時間戳，未來的清除時間不刪任何時間正常的錯題', 2, 'future', (a, b) => { const m = mg(a, b); if ((+m.qz || 0) > CAP || stamps(m).some((t) => t >= CAP)) return true; return !Math.max(vqz(a), vqz(b)) && both(a, b, 'qwrong').some((q) => Math.max(sane((a.qwrong[q] || {}).ts), sane((b.qwrong[q] || {}).ts)) && !m.qwrong[q]); }],
 ];
 

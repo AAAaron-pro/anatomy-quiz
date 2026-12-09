@@ -14,7 +14,14 @@
   // 合併掉的舊單元（scripts/unit_merge.json）：管理員校正存的框若還寫舊 key，轉到合併後的單元，不讓框消失
   var ALIAS = (D.legacy || {}).unitAlias || {};
   function realias(m) { if (m && !D.units[m.u] && D.units[ALIAS[m.u]]) m.u = ALIAS[m.u]; return m; }
-  function valid(m) { return m && D.units[m.u] && Array.isArray(m.box) && m.box.length === 4 && m.box.every(isFinite) && (!m.at || (m.at.length === 2 && m.at.every(isFinite))); }
+  function valid(m) {
+    if (!(m && D.units[m.u] && Array.isArray(m.box) && m.box.length === 4 && m.box.every(isFinite) && (!m.at || (m.at.length === 2 && m.at.every(isFinite))))) return false;
+    // 範圍（百分比）：框與指向點夾回圖內。方向鍵推出圖外、拉大超過 100% 後存過的校正，套用時也回到圖上，不會找不到（b3 B3-12）
+    var b = m.box, c = function (v, lo, hi) { return Math.min(hi, Math.max(lo, +v)); };
+    b[2] = c(b[2], 0.5, 100); b[3] = c(b[3], 0.5, 100); b[0] = c(b[0], 0, 100 - b[2]); b[1] = c(b[1], 0, 100 - b[3]);
+    if (m.at) { m.at[0] = c(m.at[0], 0, 100); m.at[1] = c(m.at[1], 0, 100); }
+    return true;
+  }
 
   // 分級以「單字」為準（使用者 12-02）：同一個單字在每一頁的框都同一級。AI 原判＝資料裡的單元分級（組裝時已照講義紅框校正）；
   // 管理員在任一頁把框改成醒目／重要／一般（m.t，m.tAt＝改的時間），整個單字跟著改，多頁改過時以最後一次為準。

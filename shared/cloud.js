@@ -56,8 +56,11 @@ function slim(mem) {
   const p = mem.prefs || {};
   return { v: 2, units: mem.units || {}, qwrong: mem.qwrong || {}, qz: mem.qz || 0, sessions: mem.sessions || [], prefs: { newPerDay: p.newPerDay, npdTs: p.npdTs, introduced: p.introduced }, savedAt: mem.savedAt || Date.now() };
 }
-// 會上雲的內容（不含每次存檔都會變的 savedAt）。shared/sync.js 用來判斷有沒有東西要傳
-export function fingerprint(mem) { const s = slim(mem); delete s.savedAt; return JSON.stringify(s); }
+// 會上雲的內容（不含每次存檔都會變的 savedAt）。shared/sync.js 用來判斷有沒有東西要傳。
+// 物件的鍵排序後再轉字串：兩台裝置建立單元的先後不同、內容一樣時也要判成一樣，否則每次開頁都重寫雲端（b7 N2）
+const sorted = x => Array.isArray(x) ? x.map(sorted) : x && typeof x === 'object'
+  ? Object.keys(x).sort().reduce((o, k) => { o[k] = sorted(x[k]); return o; }, Object.create(null)) : x; // 無原型：鍵叫 __proto__ 也只是一般的鍵
+export function fingerprint(mem) { const s = slim(mem); delete s.savedAt; return JSON.stringify(sorted(s)); }
 
 const progressDoc = (f, module) => f.fs.doc(f.D, 'users', user.uid, 'progress', module);
 // at＝雲端這份上次寫入的伺服器時間（毫秒）。合併時當作「現在」的下限：這台裝置時鐘偏慢，也不會把別台的正常紀錄當成未來的時間

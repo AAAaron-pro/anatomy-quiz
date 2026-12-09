@@ -1812,5 +1812,37 @@
     "Avian endocrine glands and cervical vessels (p.74)"
    ]
   }
+ },
+ "neuro": {
+  "tree": {
+   "sex:C": [
+    "腦與脊髓",
+    "Brain and spinal cord"
+   ],
+   "sex:N": [
+    "腦神經與自律神經",
+    "Cranial and autonomic nerves"
+   ],
+   "sex:S": [
+    "感覺器官",
+    "Sense organs"
+   ]
+  }
+ },
+ "muscle": {
+  "tree": {
+   "sex:G": [
+    "總論與關節",
+    "General myology and joints"
+   ],
+   "sex:T": [
+    "軀幹與頸部",
+    "Trunk and neck"
+   ],
+   "sex:H": [
+    "頭部",
+    "Head"
+   ]
+  }
  }
 }
