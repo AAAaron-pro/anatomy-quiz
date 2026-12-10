@@ -286,7 +286,7 @@ whenReady().then(VR => {
     syncSaid = panel.hidden ? '' : t; // 面板關著時先不算講過：打開面板看得到那一行
   }
   addEventListener('hubnotes-sync', e => showSync(e.detail));
-  import('./notes-sync.js?v=98dab78b').then(m => showSync(m.syncState())).catch(() => {}); // 這支晚載入時補上目前的狀態（和 sync.js 載的是同一份模組）
+  import('./notes-sync.js?v=5982cd50').then(m => showSync(m.syncState())).catch(() => {}); // 這支晚載入時補上目前的狀態（和 sync.js 載的是同一份模組）
   addEventListener('hubnotes-store', e => { if (!e.detail.ok) { if (!panel.hidden) setSaved(FULL); VR.toast(e.detail.why === 'corrupt' ? '這台裝置的卡片清單讀不出來，現在寫的不會存；請到筆記區看說明' : FULL + '，卡片清單寫不進去'); } });
   // 離開頁面或分頁被切走：還沒存的立刻落地
   const leave = () => { if (unsaved()) flush(true); };

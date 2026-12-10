@@ -5,7 +5,7 @@
    本機改了就延遲幾秒再同步；分頁切走時立刻送；失敗後自己重試（間隔逐次拉長，網路恢復或回到分頁時馬上再試）。
    本機筆記屬於另一個帳號時不合併、不上傳（同 sync.js）。
    狀態用 hubnotes-sync 事件廣播：local（未登入）、busy、ok、err、rules（雲端規則還沒開放筆記）、other（屬於別的帳號）、big（有卡片超過雲端上限或被雲端拒收，其他卡照常同步）。 */
-import { onUser, listNotes, getNote, putNote } from './cloud.js?v=0da537c9';
+import { onUser, listNotes, getNote, putNote } from './cloud.js?v=0a20cb2e';
 
 const N = window.HubNotes;
 const QUIET = 4000, RETRY = 8000, RETRY_MAX = 300000, FULL_MS = 864e5;

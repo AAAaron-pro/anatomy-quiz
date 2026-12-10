@@ -55,8 +55,9 @@ export async function signOut() { const f = await load(); if (f) await f.auth.si
 function slim(mem) {
   // 只同步排程需要的欄位；作答流水與舊版原始資料留在本機，避免文件超過 1 MB。
   // sessions＝每次測驗的摘要＋錯題（最多 60 次、每次最多 100 題），錯題本「依測驗」用，約數十 KB
+  // favs＝收藏圖譜（最多 1000 張，runtime normalize）；舊的雲端紀錄沒有這欄＝{}，指紋和本機的空收藏相同，不會因此重傳
   const p = mem.prefs || {};
-  return { v: 2, units: mem.units || {}, qwrong: mem.qwrong || {}, qz: mem.qz || 0, sessions: mem.sessions || [], prefs: { newPerDay: p.newPerDay, npdTs: p.npdTs, introduced: p.introduced }, savedAt: mem.savedAt || Date.now() };
+  return { v: 2, units: mem.units || {}, qwrong: mem.qwrong || {}, qz: mem.qz || 0, sessions: mem.sessions || [], favs: mem.favs || {}, prefs: { newPerDay: p.newPerDay, npdTs: p.npdTs, introduced: p.introduced }, savedAt: mem.savedAt || Date.now() };
 }
 // 會上雲的內容（不含每次存檔都會變的 savedAt）。shared/sync.js 用來判斷有沒有東西要傳。
 // 物件的鍵排序後再轉字串：兩台裝置建立單元的先後不同、內容一樣時也要判成一樣，否則每次開頁都重寫雲端（b7 N2）

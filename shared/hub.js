@@ -488,7 +488,7 @@
     var n = ++cloudTry, late = setTimeout(function () { if (cloudSt === 'wait') cloudOff(n); }, 8000); // 載太久也算連不到；之後真的載到了照樣會接上
     cloudSt = 'wait';
     // 重試時網址多帶一個參數：瀏覽器把它當成新的模組重新執行一次（原本那份已經記住「SDK 載入失敗」，不會自己再試）
-    import('./cloud.js?v=0da537c9' + (n > 1 ? '&retry=' + n : '')).then(function (c) {
+    import('./cloud.js?v=0a20cb2e' + (n > 1 ? '&retry=' + n : '')).then(function (c) {
       c.onUser(function (u) {
         if (n !== cloudTry) return; // 已經重試了，舊的那次不算
         clearTimeout(late);

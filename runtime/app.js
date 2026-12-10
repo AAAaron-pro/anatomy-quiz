@@ -100,7 +100,7 @@
     var due = t(f.due);
     f.due = due || (f.lastReview && f.stability ? f.lastReview + Math.round(f.stability * 86400000) : 0);
   }
-  var ATT_MAX = 5000, LEGACY_MAX = 1000000;
+  var ATT_MAX = 5000, LEGACY_MAX = 1000000, FAV_MAX = 1000;
   function jsonLen(x) { try { return JSON.stringify(x).length; } catch (e) { return Infinity; } }
   function permOk(o) { return Array.isArray(o) && o.length >= 2 && o.length <= 8 && o.every(function (v, i) { return typeof v === 'number' && v >= 0 && v < o.length && v % 1 === 0 && o.indexOf(v) === i; }); } // 選項順序：0..n-1 各出現一次（LETTERS 最多 8 個代號）
   function normalize(o) {
@@ -134,6 +134,10 @@
     m.sessions.sort(function (a, b) { return a.t0 - b.t0; });
     if (m.sessions.length > SESS_MAX) m.sessions = m.sessions.slice(-SESS_MAX);
     m.qz = +o.qz || 0; // 清除刷題紀錄的時間（shared/merge.js clearNow）
+    // 收藏圖譜：{'圖|視角': {t, on}}，取消收藏留 on:false（跨裝置合併用，shared/merge.js）。壞的略過；超過 FAV_MAX 張只留最近按的
+    var fv = obj(o.favs), fk = Object.keys(fv).filter(function (k) { var v = fv[k]; return key(k) && k.indexOf('|') > 0 && k.length <= 200 && v && typeof v === 'object' && isFinite(+v.t) && +v.t > 0; });
+    if (fk.length > FAV_MAX) fk = fk.sort(function (a, b) { return fv[b].t - fv[a].t; }).slice(0, FAV_MAX);
+    m.favs = {}; fk.forEach(function (k) { m.favs[k] = { t: +fv[k].t, on: !!fv[k].on }; });
     var pr = obj(o.prefs);
     m.prefs = { newPerDay: [10, 20, 30, 50].indexOf(+pr.newPerDay) >= 0 ? +pr.newPerDay : 20, introduced: {}, lastAtlas: typeof pr.lastAtlas === 'string' ? pr.lastAtlas : null };
     Object.keys(obj(pr.introduced)).forEach(function (d) { var v = +pr.introduced[d]; if (key(d) && isFinite(v) && v > 0) m.prefs.introduced[d] = Math.floor(v); }); // 每天新學幾個：只收正的數字（B3-04：字串會讓「今日新單元」變 NaN）
@@ -535,9 +539,9 @@
   var railKey = null;
   function renderRail(extraTabLabel, extraHtml) {
     var rail = $('#rail'), oldBody = $('.rail-body', rail), keepY = oldBody ? oldBody.scrollTop : 0;
-    var key = railTab === 'figs' ? 'figs' : extraTabLabel + (extraTabLabel === RAIL_ON ? '|' + R.fig + '|' + R.view : '');
+    var key = railTab === 'figs' || railTab === 'favs' ? railTab : extraTabLabel + (extraTabLabel === RAIL_ON ? '|' + R.fig + '|' + R.view : ''); // 收藏清單換張圖也是同一份：保留捲動位置，選中的列帶進可見範圍
     var same = key === railKey && !rail.hidden && !!oldBody; railKey = key;
-    rail.innerHTML = '<div class="rail-tabs" role="tablist"><button role="tab" aria-controls="railBody" data-rt="figs" aria-selected="' + (railTab === 'figs') + '">圖版目錄</button><button role="tab" aria-controls="railBody" data-rt="units" aria-selected="' + (railTab === 'units') + '">' + extraTabLabel + '</button></div><div class="rail-body" id="railBody" role="tabpanel">' + (railTab === 'figs' ? railFigs() : extraHtml) + '</div>';
+    rail.innerHTML = '<div class="rail-tabs" role="tablist"><button role="tab" aria-controls="railBody" data-rt="figs" aria-selected="' + (railTab === 'figs') + '">圖版目錄</button><button role="tab" aria-controls="railBody" data-rt="units" aria-selected="' + (railTab === 'units') + '">' + extraTabLabel + '</button><button role="tab" aria-controls="railBody" data-rt="favs" aria-selected="' + (railTab === 'favs') + '">收藏圖譜</button></div><div class="rail-body" id="railBody" role="tabpanel">' + (railTab === 'figs' ? railFigs() : railTab === 'favs' ? railFavs() : extraHtml) + '</div>';
     var body = $('.rail-body', rail), cur = $('.row[aria-current="true"]', body);
     if (same) body.scrollTop = keepY;
     if (!cur) return;
@@ -555,6 +559,37 @@
     else if (cr.bottom > br.bottom) body.scrollTop += cr.bottom - br.bottom + 8;
   }
 
+  // ---------- 收藏圖譜 ----------
+  // Store.mem.favs＝{'圖|視角': {t: 最後一次按的時間, on}}；取消收藏留 on:false（跨裝置合併時較新的取消才贏得過較舊的收藏，shared/merge.js）。
+  // 清單依收藏時間排、先收藏的在上面；資料裡已經沒有的圖留在紀錄裡但不列出
+  function favOn(k) { var f = (Store.mem.favs || {})[k]; return !!(f && f.on); }
+  function favList() { var fv = Store.mem.favs || {}; return Object.keys(fv).filter(function (k) { return fv[k].on && VIEW[k]; }).sort(function (a, b) { return fv[a].t - fv[b].t || (a < b ? -1 : 1); }); }
+  // 出處的短寫：講義頁碼（p.28、C p.4），骨骼沒有頁碼改用 Fig. 5-3，都沒有就不顯示
+  function citeShort(v) { var c = cite(v), m = /(?:^|\s)((?:[A-Z] )?p\.\s*\S+)$/.exec(c) || /Fig\. ?[\w-]+/.exec(c); return m ? m[1] || m[0] : ''; }
+  function railFavs() {
+    var ks = favList();
+    if (!ks.length) return '<p class="muted" style="padding:8px">還沒有收藏的圖。看圖譜時按圖上方的「收藏」，那張圖就會收進這裡。</p>';
+    return '<h3>' + ks.length + ' 張・先收藏的在上面</h3>' + ks.map(function (k) {
+      var v = VIEW[k], f = FIGS[v.fig], en = vEn(v).replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, ''), cs = citeShort(v);
+      return '<a class="row fav-row" href="#atlas/' + v.fig + '/' + v.id + '" aria-current="' + (R.page === 'atlas' && v.fig === R.fig && v.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(v) + '><span class="nm"><span' + lgEn(en) + '>' + esc(en) + '</span><i class="zh">' + esc(f.short || f.title) + '</i></span>' + (cs ? '<span class="cnt">' + esc(cs) + '</span>' : '') + '</a>';
+    }).join('');
+  }
+  function favBtnIn(on) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span>' + (on ? '已收藏' : '收藏') + '</span>'; }
+  function favBtnHtml(on) { return '<button type="button" class="fav-btn" id="favBtn" data-testid="fav-btn" aria-pressed="' + on + '" title="' + (on ? '已收藏，按一下取消' : '收藏這張圖') + '">' + favBtnIn(on) + '</button>'; }
+  function thumbFav(k) { return favOn(k) ? '<b class="fav-mk" aria-hidden="true">★</b><b class="vh">（已收藏）</b>' : ''; }
+  // 按收藏：只改按鈕、縮圖標記和（開著的）收藏清單，不重畫整張圖（翻開的遮字、選中的構造都留著）
+  function favToggle() {
+    var k = R.fig + '|' + R.view; if (!VIEW[k]) return;
+    var fv = Store.mem.favs = Store.mem.favs || {}, p = fv[k], now = Date.now(), on = !favOn(k);
+    fv[k] = { t: p && p.t >= now && p.t < now + 1000 ? p.t + 1 : now, on: on }; // 同一毫秒連按兩次：時間往後推 1，合併時才分得出先後
+    Store.save();
+    on = favOn(k);
+    var b = $('#favBtn'); if (b) { b.setAttribute('aria-pressed', on); b.title = on ? '已收藏，按一下取消' : '收藏這張圖'; b.innerHTML = favBtnIn(on); }
+    var th = $('#stage .thumb[aria-current="true"]'); if (th) { $$('.fav-mk,.vh', th).forEach(function (x) { x.remove(); }); th.insertAdjacentHTML('beforeend', thumbFav(k)); }
+    if (railTab === 'favs') renderRail(RAIL_ON, railViewUnits(atlasView()));
+    toast(on ? '已收藏這張圖' : '已取消收藏');
+  }
+
   // ---------- atlas ----------
   var mode = 'explore', revealed = {};
   function atlasView() { return VIEW[R.fig + '|' + R.view]; }
@@ -570,11 +605,11 @@
     $('#stage').hidden = false; $('#ins').hidden = false; $('#rail').hidden = false; $('#work').hidden = true;
     $('#stage').innerHTML =
       '<div class="stage-head"><h1>' + biHtml(f.en, f.title) + '</h1><span class="cite"' + lgEn(vEn(v)) + '>' + esc(vEn(v)) + (v.en ? '（' + esc(v.label.replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '')) + '）' : '') + ' · ' + esc(cite(v)) + '</span>' +
-      '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button>' + (window.HUB_ADMIN ? '<button data-mode="edit" aria-pressed="' + (mode === 'edit') + '">校正</button>' : '') + '</div></div>' +
+      '<div class="stage-tools">' + favBtnHtml(favOn(R.fig + '|' + R.view)) + '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button>' + (window.HUB_ADMIN ? '<button data-mode="edit" aria-pressed="' + (mode === 'edit') + '">校正</button>' : '') + '</div></div></div>' +
       '<div class="plate-wrap" id="plateWrap"><div class="plate" id="plate"><img id="plateImg" alt="' + esc(f.title + '：' + v.label) + '" draggable="false" ' + isrc(v) + '><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
       (mode === 'cover' ? '<span class="plate-hint">點灰色字框作答後翻開<span class="kb-only">；<kbd>R</kbd> 重新遮住</span></span>' : '') + '</div>' +
       '<div class="strip" data-fig="' + R.fig + '" aria-label="同一主題的其他視角">' + f.views.map(function (x) {
-        return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(x) + '><span lang="en">' + esc(vEn(x)) + '</span>' + vZh(x) + '</a>';
+        return '<a class="thumb" href="#atlas/' + R.fig + '/' + x.id + '" aria-current="' + (x.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(x) + '><span lang="en">' + esc(vEn(x)) + '</span>' + vZh(x) + thumbFav(R.fig + '|' + x.id) + '</a>';
       }).join('') + '</div>';
     if (mode === 'edit') edInit(v); else buildMarkers(v);
     fitPlate();
@@ -749,7 +784,7 @@
     document.body.classList.toggle('has-sel', !!k);
     if (!k) {
       var av = atlasView(), hasAt = !!(av && av.marks.some(function (m) { return m.at; }));
-      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。' + (hasAt ? '<br>有引線的字，點了會畫出它指向的位置。' : '') + '</p><p class="kbd-only"><kbd>J</kbd> <kbd>K</kbd> 上／下一個目錄　<kbd>↑</kbd> <kbd>↓</kbd> 切換構造　<kbd>←</kbd> <kbd>→</kbd> 換頁（到底接下一個目錄）　數字鍵 切換說明分頁</p></div></div>';
+      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。' + (hasAt ? '<br>有引線的字，點了會畫出它指向的位置。' : '') + '</p><p class="kbd-only"><kbd>J</kbd> <kbd>K</kbd> 上／下一個目錄　<kbd>↑</kbd> <kbd>↓</kbd> 切換構造　<kbd>←</kbd> <kbd>→</kbd> 換頁（到底接下一個目錄）　數字鍵 切換說明分頁　<kbd>F</kbd> 收藏這張圖</p></div></div>';
       return;
     }
     var u = U[k], panes = facetPanes(k);
@@ -2158,6 +2193,7 @@
       selectUnit(k === R.unit && mode === 'explore' && !el.classList.contains('at') ? null : k);
       return;
     }
+    if (t.closest('#favBtn')) { favToggle(); return; }
     if ((el = t.closest('[data-ed]'))) { edAction(el.dataset.ed); return; }
     if ((el = t.closest('[data-mode]'))) { if (mode === 'edit' && ED.dirty && el.dataset.mode !== 'edit' && !confirm('有未儲存的校正，確定離開？')) return; if (el.dataset.mode === 'edit') ED.key = null; mode = el.dataset.mode; revealed = {}; if (mode === 'cover') R.unit = null; renderAtlas(); setHashSilently('atlas/' + R.fig + '/' + R.view); return; }
     if ((el = t.closest('#rail [data-unit]'))) { selectUnit(el.dataset.unit); document.body.classList.remove('rail-open'); return; }
@@ -2255,6 +2291,7 @@
       else if (/^[1-5]$/.test(key) && R.unit) { facet = +key - 1; renderInspector(); }
       else if (key === 'Escape') selectUnit(null);
       else if ((key === 'r' || key === 'R') && mode === 'cover') { revealed = {}; drawPlate(); }
+      else if (lk === 'f' && !e.shiftKey && !e.repeat) { e.preventDefault(); favToggle(); } // 按住不放不連續切換
     } else if (R.page === 'quiz') {
       var q = Q.list[Q.i];
       if (!q || testPanel('quiz') != null) return; // 開始畫面／成績頁不接作答鍵

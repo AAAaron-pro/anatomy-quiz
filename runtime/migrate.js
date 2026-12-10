@@ -1,7 +1,7 @@
 /* 舊版（v1）學習紀錄 → v2 單元。純函式，tests/migrate.test.mjs 直接測試。 */
 (function (g) {
   'use strict';
-  function blank() { return { v: 2, units: {}, attempts: [], sessions: [], qwrong: {}, prefs: { newPerDay: 20, introduced: {} }, migrated: null }; }
+  function blank() { return { v: 2, units: {}, attempts: [], sessions: [], qwrong: {}, favs: {}, prefs: { newPerDay: 20, introduced: {} }, migrated: null }; }
   // Pure: old v1 state -> v2 state. Split cards copy their FSRS/weak state onto every unit they now cover.
   function migrateV1(old, legacy, now) {
     var m = blank();

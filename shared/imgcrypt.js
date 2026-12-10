@@ -2,7 +2,7 @@
    用登入後從 Firestore secrets/images 取得的金鑰在瀏覽器解密，換成 blob 網址。本機開發有明文圖就不會觸發。
    金鑰只留在記憶體、不存本機，登出或換帳號就作廢。
    限制：白名單帳號可以從瀏覽器拿到金鑰，而加密檔永遠留在公開的 git 歷史，金鑰外流就收不回來，白名單只能給信任的人。格式見 scripts/encrypt_images.mjs。 */
-import { onUser, getImageKey } from './cloud.js?v=0da537c9';
+import { onUser, getImageKey } from './cloud.js?v=0a20cb2e';
 
 let key = null, why = ''; // why＝目前沒有金鑰的原因（要給使用者看的一句話）；還在讀取時是空字串
 const waiting = new Map(), blobs = new Map(), done = new Map(); // done：已解密好的 blob 網址，給 app.js 重繪時直接用

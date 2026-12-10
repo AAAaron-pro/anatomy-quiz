@@ -3,7 +3,7 @@
 
    合併規則（tests/merge_props.test.mjs 用隨機紀錄逐條驗，tests/merge.test.mjs 是個別情境）：
    1. 每個欄位都是「依自己的時間戳取較新的一份」（排程看 fsrs.lastReview、弱點與錯幾次看 wTs、錯題看 ts、
-      測驗看 t1、每日新單元看 prefs.npdTs），同一毫秒時用內容決定的固定順序 → 合併順序不影響結果（交換、結合、冪等）。
+      測驗看 t1、每日新單元看 prefs.npdTs、收藏圖譜看 favs 每張圖的 t），同一毫秒時用內容決定的固定順序 → 合併順序不影響結果（交換、結合、冪等）。
    2. 不信任未來的時間：時間戳 ≥「現在＋TOL」＝那台裝置當時時鐘不對。
       - 這種紀錄遇到時間正常的另一份一律讓；沒有另一份才留下，並把時間改成現在（資料留著、時間修好）。
       - 這種清除時間（qz）直接作廢：絕不拿一個「未來的清除」去刪正常的紀錄。
@@ -119,6 +119,8 @@
     keys(qw).forEach(function (id) { if (obj(qw[id])) fix(qw[id], 'ts'); });
     ['sessions', 'attempts'].forEach(function (f) { if (Array.isArray(s[f])) s[f].forEach(function (x) { if (obj(x)) { fix(x, 't0'); fix(x, 't1'); fix(x, 'ts'); } }); });
     if (p) fix(p, 'npdTs');
+    var fv = obj(s.favs) || {};
+    keys(fv).forEach(function (k) { if (obj(fv[k])) fix(fv[k], 't'); });
   }
   // 「清除刷題紀錄」按鈕用：這台裝置此刻有的刷題紀錄全部清掉。qz 取 max(現在, 本機最大的時間戳＋1)：
   // 這台時鐘偏慢、或紀錄的時間戳略超前時，雲端與別台的同一批舊紀錄也一定早於 qz，合併後不會復活。回傳寫入的 qz
@@ -175,6 +177,17 @@
       ids = ids.filter(function (id) { return keep[id]; });
     }
     if (ids.length || 'sessions' in out) out.sessions = ids.map(function (id) { return by[id]; });
+
+    // 收藏圖譜（{'圖|視角': {t: 最後一次按的時間, on}}）：逐張取 t 較新的；取消收藏留 on:false，較舊的收藏不會從別台復活。
+    // 同一毫秒：收藏贏，再依內容固定順序。不清除（clearQuiz 不碰）
+    var fl = obj(out.favs) || {}, fr = obj(remote.favs) || {};
+    keys(fl).forEach(function (k) { if (!obj(fl[k])) delete fl[k]; });
+    keys(fr).forEach(function (k) {
+      var a = fl[k], b = obj(fr[k]); if (!b) return;
+      var ta = a ? T(a.t, cap) : -1, tb = T(b.t, cap);
+      fl[k] = !a ? b : ta !== tb ? (ta > tb ? a : b) : !a.on !== !b.on ? (a.on ? a : b) : byJson(a, b);
+    });
+    if (keys(fl).length || 'favs' in out) out.favs = fl;
 
     // 偏好：只有「每日新單元」與「每天已新學幾個」會上雲
     var lp = obj(out.prefs), rp = obj(remote.prefs);

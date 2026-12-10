@@ -26,6 +26,7 @@ function gen(dev, mode) {
     st.units['u' + ri(6)] = u;
   }
   for (let i = ri(5); i > 0; i--) st.qwrong['q' + ri(6)] = { n: ri(4), ts: ts() };
+  if (chance(.7)) { st.favs = {}; for (let i = ri(5); i > 0; i--) st.favs['f' + ri(3) + '|v' + ri(3)] = { t: ts(), on: chance(.6) }; } // 收藏圖譜（取消的留 on:false）；舊紀錄沒有這欄
   const seen = {};
   for (let i = chance(.08) ? 55 + ri(6) : ri(5); i > 0; i--) {
     const t0 = ts(), id = 's' + (chance(.5) ? 'x' + ri(8) : dev + '-' + i);
@@ -39,14 +40,14 @@ function gen(dev, mode) {
 }
 const sortKeys = (x) => Array.isArray(x) ? x.map(sortKeys) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, sortKeys(x[k])])) : x;
 // 只比會上雲的欄位（cloud.js slim）；sessions 依 id 排（同毫秒的先後不算差異）
-const canon = (st) => JSON.stringify(sortKeys({ units: st.units || {}, qwrong: st.qwrong || {}, qz: +st.qz || 0, sessions: [...(st.sessions || [])].sort((a, b) => (a.id < b.id ? -1 : 1)), prefs: st.prefs || {} }));
+const canon = (st) => JSON.stringify(sortKeys({ units: st.units || {}, qwrong: st.qwrong || {}, qz: +st.qz || 0, sessions: [...(st.sessions || [])].sort((a, b) => (a.id < b.id ? -1 : 1)), favs: st.favs || {}, prefs: st.prefs || {} }));
 const mg = (a, b) => M.mergeState(clone(a), clone(b), NOW).state;
 const ch = (a, b) => M.mergeState(clone(a), clone(b), NOW).changed;
 const sane = (t) => { t = +t || 0; return t > 0 && t < CAP ? t : 0; };
 const vqz = (x) => { const q = +x.qz || 0; return q > 0 && q <= CAP ? q : 0; };
 const last = (u) => (u && u.fsrs ? +u.fsrs.lastReview || 0 : 0);
 const both = (a, b, f) => Object.keys({ ...a[f], ...b[f] });
-const stamps = (m) => [...Object.values(m.units).flatMap((u) => [last(u), u.wTs]), ...Object.values(m.qwrong).map((x) => x.ts), ...m.sessions.flatMap((x) => [x.t0, x.t1]), m.prefs.npdTs].map((t) => +t || 0);
+const stamps = (m) => [...Object.values(m.units).flatMap((u) => [last(u), u.wTs]), ...Object.values(m.qwrong).map((x) => x.ts), ...m.sessions.flatMap((x) => [x.t0, x.t1]), ...Object.values(m.favs || {}).map((x) => x.t), m.prefs.npdTs].map((t) => +t || 0);
 
 // [名稱, 幾份紀錄, 哪些模式, 違反時回傳 true]
 const props = [
@@ -83,7 +84,7 @@ for (const mode of ['plain', 'ties', 'future']) {
 
 // 壞值（雲端或本機被寫壞）：不拋例外，合併結果裡的單元、錯題一定是物件、sessions 一定是合格的陣列
 const junk = () => pick([null, undefined, 0, 5, '', 'x', [], [1], {}, { a: 1 }, true, NaN, { n: 'x', ts: 'y' }, { id: 's', it: [] }, { id: 's', it: 'no' }, { fsrs: 5 }, { fsrs: { lastReview: 'z' } }, { wTs: {} }]);
-const dirty = () => { const o = {}; for (const k of ['units', 'qwrong', 'sessions', 'attempts', 'prefs', 'qz', 'savedAt']) if (chance(.8)) o[k] = chance(.4) ? junk() : k === 'sessions' || k === 'attempts' ? [junk(), junk()] : { u1: junk(), q1: junk(), introduced: junk(), newPerDay: junk(), __proto__: null }; return chance(.05) ? junk() : o; };
+const dirty = () => { const o = {}; for (const k of ['units', 'qwrong', 'sessions', 'attempts', 'prefs', 'favs', 'qz', 'savedAt']) if (chance(.8)) o[k] = chance(.4) ? junk() : k === 'sessions' || k === 'attempts' ? [junk(), junk()] : { u1: junk(), q1: junk(), introduced: junk(), newPerDay: junk(), __proto__: null }; return chance(.05) ? junk() : o; };
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 let thrown = 0, polluted = 0;
 for (let i = 0; i < N * 4; i++) {
@@ -93,7 +94,7 @@ for (let i = 0; i < N * 4; i++) {
       if (!isObj(m)) continue; // 兩邊都不是紀錄：原樣交回，交給 App 的 normalize
       M.summarize(m, 10, NOW); M.clearNow(clone(m), NOW);
       if (!isObj(a) || !isObj(b)) continue; // 另一邊不是紀錄＝沒有合併，本機原樣交回
-      if ([m.units, m.qwrong].some((x) => x !== undefined && (!isObj(x) || Object.values(x).some((v) => !isObj(v))))) polluted++;
+      if ([m.units, m.qwrong, m.favs].some((x) => x !== undefined && (!isObj(x) || Object.values(x).some((v) => !isObj(v))))) polluted++;
       if (m.sessions !== undefined && (!Array.isArray(m.sessions) || m.sessions.some((x) => !isObj(x) || !x.id || !Array.isArray(x.it)))) polluted++;
     }
   } catch (e) { if (!thrown++) console.log('拋例外：', e.message, JSON.stringify(a), JSON.stringify(b)); }
