@@ -33,6 +33,10 @@ t('未來的時間戳輸給正常的；只有一份時留下、時間改成現�
   const r = mg(st({ k: fut }), st({}));
   assert.deepEqual(r.state.favs.k, { t: now, on: true }); assert.equal(r.changed, true);
 });
+t('別台時鐘快 30 秒（還在 TOL 內）的收藏：這台取消時往後推 1 毫秒（app.js favToggle），合併後取消贏', () => {
+  const remote = { t: now + 30000, on: true }, local = { t: now + 30000 + 1, on: false };
+  for (const [x, y] of [[local, remote], [remote, local]]) assert.deepEqual(mg(st({ k: x }), st({ k: y }), now).state.favs.k, local);
+});
 t('交換、冪等、吸收', () => {
   const a = st({ x: { t: 5, on: true }, y: { t: 9, on: false }, z: { t: 3, on: true } }), b = st({ x: { t: 6, on: false }, y: { t: 9, on: true }, w: { t: 1, on: true } });
   const ab = mg(a, b).state, ba = mg(b, a).state;

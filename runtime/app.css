@@ -86,8 +86,11 @@ details.br>summary:hover{background:var(--soft)}
 .row .nm{flex:1;min-width:0}
 .row i{display:block;font:italic 12px var(--f-display);color:var(--muted)}
 .row .cnt{font:11px var(--f-mono);color:var(--muted)}
-.fav-row img{flex:none;width:56px;height:42px;object-fit:contain;background:#fff;border-radius:4px} /* 收藏清單的縮圖：固定大小，圖還沒載到（或解密中）時列高不跳 */
-.fav-row .cnt{flex:none;white-space:nowrap}
+.fav-row{align-items:flex-start;padding-top:6px;padding-bottom:6px}
+.fav-th{flex:none;width:56px;display:flex;flex-direction:column;align-items:center;gap:2px} /* 收藏清單左欄：縮圖，頁碼置中在下面（骨骼沒有就只有縮圖） */
+.fav-row img{width:56px;height:42px;object-fit:contain;background:#fff;border-radius:4px} /* 固定大小，圖還沒載到（或解密中）時列高不跳 */
+.fav-th .cnt{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-row .nm>span,.fav-row .nm>i{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fav-row .nm>i{-webkit-line-clamp:2} /* 右欄圖名：英文最多 3 行、中文 2 行，全文在列的 title */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* 只給讀屏念的字 */
 .sw{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
 .t-key{--tc:var(--carmine)} .t-note{--tc:var(--teal)} .t-base{--tc:var(--slate)} .t-ref{--tc:var(--muted)}

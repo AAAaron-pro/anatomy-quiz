@@ -30,13 +30,17 @@ const favState = () => {
     thumbStar: !!document.querySelector('#stage .thumb[aria-current="true"] .fav-mk'), thumbName: (document.querySelector('#stage .thumb[aria-current="true"]') || {}).textContent || '',
   };
 };
+// 英文圖名（去掉頁碼）最長的視角：收藏清單的列高要壓得住
+const longestView = (skip) => { const D = window.VR_DATA, all = []; Object.keys(D.figs).forEach((f) => D.figs[f].views.forEach((v) => all.push([f + '/' + v.id, (v.en || v.label).replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '').length]))); return all.filter((x) => !skip.includes(x[0])).sort((a, b) => b[1] - a[1])[0][0]; };
+// 收藏清單每一列：高度、頁碼（有的話要在列裡面，和 VR_DATA 的出處對得上）、title 有完整圖名
+const favRows = () => [...document.querySelectorAll('#railBody a.fav-row')].map((a) => { const [f, id] = a.getAttribute('href').slice(7).split('/'), v = window.VR_DATA.figs[f].views.find((x) => x.id === id), c = a.querySelector('.cnt'); return { href: a.getAttribute('href'), h: a.getBoundingClientRect().height, cite: v.cite || '', cnt: c ? c.textContent : null, cntIn: !!c && a.contains(c), title: a.title, en: a.querySelector('.nm span').textContent }; });
 const LS = () => { const k = (window.VR_DATA.meta.store || {}).ls || 'VetRepro_v2'; return JSON.parse(localStorage.getItem(k) || 'null'); };
 
 let A, B, C;
 {
   const p = await br.newPage(); await p.setViewport(1440, 900);
   await p.goto(srv.baseUrl + '/repro/#atlas'); await sleep(1500);
-  const tv = await ev(p, treeViews); A = tv[tv.length - 3]; B = tv[1]; C = tv[Math.floor(tv.length / 2)];
+  const tv = await ev(p, treeViews); A = tv[tv.length - 3]; B = tv[1]; C = await ev(p, longestView, [A, B]);
   await check('[desktop] 收藏鈕：按了變「已收藏」、aria-pressed=true，縮圖出現星號；側欄有第三個分頁', async () => {
     await go(p, 'atlas/' + A);
     let s = await ev(p, favState);
@@ -79,6 +83,11 @@ let A, B, C;
     s = await ev(p, favState);
     assert(s.pressed === 'true' && JSON.stringify(s.rows) === JSON.stringify(['#atlas/' + B, '#atlas/' + A, '#atlas/' + C + '*']), 'F 收藏：' + JSON.stringify(s));
     assert(await ev(p, () => /<kbd>F<\/kbd>/.test(document.getElementById('ins').innerHTML)), '鍵盤提示沒有 F');
+    // C 是英文圖名最長的視角：列高 44–110px（英文 3 行、中文 2 行截掉），頁碼在列裡面，全文在 title
+    const rs = await ev(p, favRows);
+    assert(rs.length === 3 && rs.every((r) => r.h >= 44 && r.h <= 110), '列高：' + JSON.stringify(rs.map((r) => [r.href, Math.round(r.h)])));
+    assert(rs.every((r) => (/p\./.test(r.cite) ? r.cntIn && r.cnt && r.cite.includes(r.cnt.replace(/^.* (?=p\.)/, '')) : true) && r.title.startsWith(r.en) && r.title.includes('\n')), '頁碼／title：' + JSON.stringify(rs));
+    assert(rs.filter((r) => r.cntIn).length >= 2, '頁碼沒顯示：' + JSON.stringify(rs));
     if (SHOTS) await p.captureScreenshot(path.join(SHOTS, 'desktop-atlas-favs.png'));
     await p.pressKey('f'); await sleep(300);
     s = await ev(p, favState);
@@ -107,6 +116,21 @@ let A, B, C;
     s = await ev(p, favState);
     assert(s.hash === s.rows.find((r) => r.endsWith('*'))?.slice(0, -1) && /^#atlas\//.test(s.hash) && s.tab === 'favs', '點了之後：' + JSON.stringify(s));
     const e = errs(p); assert(!e.length, e.join(' | '));
+  });
+  await check('[desktop] 別台時鐘快 30 秒留下的收藏：這台按一下，時間要比它新（合併時才不會被蓋回去）；10 分鐘後的未來時間不往後推', async () => {
+    const D = (await ev(p, treeViews))[2], k = D.replace('/', '|');
+    for (const [ahead, far] of [[30000, false], [10 * 60000, true]]) {
+      await go(p, 'atlas/' + D);
+      const seeded = await ev(p, (key, ms) => { const n = (window.VR_DATA.meta.store || {}).ls || 'VetRepro_v2', st = JSON.parse(localStorage.getItem(n) || '{}'), t = Date.now() + ms; st.favs = st.favs || {}; st.favs[key] = { t, on: true }; localStorage.setItem(n, JSON.stringify(st)); return t; }, k, ahead);
+      await p.reload(); await sleep(1500);
+      const pre = await ev(p, favState); assert(pre.pressed === 'true', '種下的收藏沒讀到：' + JSON.stringify(pre));
+      const t0 = Date.now();
+      await p.clickSelector('#favBtn'); await sleep(300);
+      const e2 = (await ev(p, LS)).favs[k];
+      assert(e2 && e2.on === false, `[+${ahead}ms] 沒取消：` + JSON.stringify(e2));
+      if (far) assert(e2.t < seeded && Math.abs(e2.t - t0) < 5000, `[+${ahead}ms] 未來時間應該用現在：t=${e2.t} seeded=${seeded} now≈${t0}`);
+      else assert(e2.t > seeded, `[+${ahead}ms] 時間沒比種下的新：t=${e2.t} seeded=${seeded}`);
+    }
   });
   await p.close();
 }

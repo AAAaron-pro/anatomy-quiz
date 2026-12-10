@@ -570,8 +570,9 @@
     var ks = favList();
     if (!ks.length) return '<p class="muted" style="padding:8px">還沒有收藏的圖。看圖譜時按圖上方的「收藏」，那張圖就會收進這裡。</p>';
     return '<h3>' + ks.length + ' 張・先收藏的在上面</h3>' + ks.map(function (k) {
-      var v = VIEW[k], f = FIGS[v.fig], en = vEn(v).replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, ''), cs = citeShort(v);
-      return '<a class="row fav-row" href="#atlas/' + v.fig + '/' + v.id + '" aria-current="' + (R.page === 'atlas' && v.fig === R.fig && v.id === R.view) + '"><img loading="lazy" alt="" ' + isrc(v) + '><span class="nm"><span' + lgEn(en) + '>' + esc(en) + '</span><i class="zh">' + esc(f.short || f.title) + '</i></span>' + (cs ? '<span class="cnt">' + esc(cs) + '</span>' : '') + '</a>';
+      var v = VIEW[k], f = FIGS[v.fig], en = vEn(v).replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, ''), zh = f.short || f.title, cs = citeShort(v);
+      // 左欄縮圖＋頁碼、右欄圖名占滿剩下的寬：英文最多 3 行、中文 2 行，截掉的滑上去看 title
+      return '<a class="row fav-row" href="#atlas/' + v.fig + '/' + v.id + '" title="' + esc(en + '\n' + zh) + '" aria-current="' + (R.page === 'atlas' && v.fig === R.fig && v.id === R.view) + '"><span class="fav-th"><img loading="lazy" alt="" ' + isrc(v) + '>' + (cs ? '<span class="cnt">' + esc(cs) + '</span>' : '') + '</span><span class="nm"><span' + lgEn(en) + '>' + esc(en) + '</span><i class="zh">' + esc(zh) + '</i></span></a>';
     }).join('');
   }
   function favBtnIn(on) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span>' + (on ? '已收藏' : '收藏') + '</span>'; }
@@ -581,7 +582,9 @@
   function favToggle() {
     var k = R.fig + '|' + R.view; if (!VIEW[k]) return;
     var fv = Store.mem.favs = Store.mem.favs || {}, p = fv[k], now = Date.now(), on = !favOn(k);
-    fv[k] = { t: p && p.t >= now && p.t < now + 1000 ? p.t + 1 : now, on: on }; // 同一毫秒連按兩次：時間往後推 1，合併時才分得出先後
+    // 前一次的時間不比現在舊（同一毫秒連按，或別台時鐘快、但還在合併容忍的 TOL 內）：往後推 1，合併時這次才贏；
+    // ≥ 現在＋TOL 的是未來時間，合併本來就讓它輸，用現在就好
+    fv[k] = { t: p && p.t >= now && p.t < now + window.HubMerge.TOL ? p.t + 1 : now, on: on };
     Store.save();
     on = favOn(k);
     var b = $('#favBtn'); if (b) { b.setAttribute('aria-pressed', on); b.title = on ? '已收藏，按一下取消' : '收藏這張圖'; b.innerHTML = favBtnIn(on); }
