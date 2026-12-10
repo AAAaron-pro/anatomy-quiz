@@ -87,6 +87,10 @@ for uid, m in conf.items():
             e(q["id"], "units 不存在")
         if X.SIMPLIFIED.search(json.dumps(q, ensure_ascii=False)):
             e(q["id"], "有簡體字")
+    for dd, where in ((d, "套用後"), (d0, "data.js")):  # b6 W2：回憶的考古原題（Recalled past exam）權重和有年份的考古卷原題一樣是 3
+        for q in dd["quiz"]:
+            if re.match(r"\d{4} |Recalled past exam", q.get("examRef") or "") and q.get("w") != 3:
+                e(q["id"], f"{where} 考古原題權重 {q.get('w')}，應為 3")
     n = len(m.get("short") or {})
     lens = sorted(len(q["q"]) for q in d["quiz"] if q["id"] in (m.get("short") or {}))
     print(f"[{uid}] 短版 {n} 題（題幹中位數 {lens[len(lens) // 2] if lens else 0} 字元）、新題 {len(m.get('add') or [])}、單元更新 {len(m.get('units') or {})}、考古構造 {len(m.get('exam') or [])}")
@@ -95,6 +99,11 @@ _s = (ROOT / "neuro" / "data.js").read_text(encoding="utf-8")
 _q = next((q for q in json.loads(_s[_s.index("{"): _s.rindex("}") + 1])["quiz"] if q["id"] == "q_ne_s12f"), None)
 if not _q or _q.get("explainZh") != "橢圓囊、球狀囊與半規導管合稱前庭器（vestibular apparatus），是平衡的器官。":
     errs.append("[neuro] q_ne_s12f 詳解中文要寫球狀囊、半規導管：" + str(_q and _q.get("explainZh")))
+# 使用者 12-10 第 5 項：2021 Q25 選項 D（眼瞼緣有剛羽）查 McLelland 禽類圖譜 p.30「The small feathers at the margins of the lids are bristles」→ C、D 都算對
+_s = (ROOT / "avian" / "data.js").read_text(encoding="utf-8")
+_q = next((q for q in json.loads(_s[_s.index("{"): _s.rindex("}") + 1])["quiz"] if q["id"] == "av_2021_q25"), None)
+if not _q or sorted(_q.get("accept") or []) != [2, 3] or _q.get("ans") != 2 or "bristle" not in _q["opts"][3] or "McLelland" not in _q.get("explain", ""):
+    errs.append("[avian] av_2021_q25 要 C、D 都算對（accept [2,3]）並在詳解註明 McLelland 出處：" + str(_q and (_q.get("accept"), _q.get("ans"))))
 if errs:
     print(f"FAIL {len(errs)}\n- " + "\n- ".join(errs))
     sys.exit(1)

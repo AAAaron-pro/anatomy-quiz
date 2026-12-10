@@ -37,7 +37,7 @@ whenReady().then(VR => {
     '<p class="qn-sync" role="status" hidden data-testid="quick-notes-sync"></p>' +
     '<div class="qn-scroll">' +
       '<div class="qn-cur"></div>' +
-      '<div class="qn-to" hidden data-testid="quiz-note-to"><div class="qn-lh">加到這些單元的筆記卡</div><div class="qn-chips"></div><p class="qn-hint"></p>' +
+      '<div class="qn-to" hidden data-testid="quiz-note-to"><div class="qn-lh">加到這些構造的筆記卡</div><div class="qn-chips"></div><p class="qn-hint"></p>' +
         '<input type="search" class="qn-q" placeholder="搜尋其他構造（英文或中文）" aria-label="搜尋要加到的構造" autocomplete="off" enterkeyhint="search"><div class="qn-res"></div>' +
         '<button type="button" class="qn-send" disabled>加到筆記卡</button><p class="qn-done" aria-live="polite"></p></div>' +
       '<textarea class="qn-text" placeholder="打字記下來…（iPad 可以直接用 Apple Pencil 在框裡寫）" aria-label="打字筆記"></textarea>' +
@@ -98,7 +98,7 @@ whenReady().then(VR => {
     saveDraft(); // 先換掉再收舊的，兩個事件同時進來也不會收兩次
     if (!filled(old) || old.mod !== MOD) return;
     const r = await appendTo(SCRATCH, scratch().meta, old);
-    if (r.ok) VR.toast(['上一題沒加到單元的筆記，已收進「隨手記」'].concat(r.tips.map(x => '隨手記：' + x)).join('；'), r.tips.length ? 5000 : 0);
+    if (r.ok) VR.toast(['上一題沒加到構造的筆記，已收進「隨手記」'].concat(r.tips.map(x => '隨手記：' + x)).join('；'), r.tips.length ? 5000 : 0);
     else { D.text = '▸ ' + old.stem + '\n' + String(old.text || '').trim(); D.ink = old.ink; saveDraft(); VR.toast('上一題的筆記存不進「隨手記」，先留在這一題的草稿裡'); } // 存不進去就不可以丟掉
   }
   function paintTo() {
@@ -107,9 +107,9 @@ whenReady().then(VR => {
     const keys = [];
     D.sel.concat(qq.units, qq.mentions).forEach(k => { if (keys.indexOf(k) < 0 && VR.unitInfo(k)) keys.push(k); });
     $('.qn-chips', box).innerHTML = keys.map(k => { const on = D.sel.indexOf(k) >= 0; return '<button type="button" class="qn-chip' + (on ? ' on' : '') + '" data-qk="' + esc(k) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '＋ ') + esc(VR.unitInfo(k).en) + '</button>'; }).join('');
-    $('.qn-hint', box).textContent = qq.answered ? (keys.length ? '點一下選或取消；也可以搜尋其他構造。' : '這題沒有對到單元，請用搜尋加。') : '作答後會帶入這題相關的單元；也可以先搜尋。';
+    $('.qn-hint', box).textContent = qq.answered ? (keys.length ? '點一下選或取消；也可以搜尋其他構造。' : '這題沒有對到構造，請用搜尋加。') : '作答後會帶入這題相關的單元；也可以先搜尋。';
     const n = D.sel.length, send = $('.qn-send', box);
-    send.disabled = !n; send.textContent = n ? '加到 ' + n + ' 張筆記卡' : '先選要加到的單元';
+    send.disabled = !n; send.textContent = n ? '加到 ' + n + ' 張筆記卡' : '先選要加到的構造';
     $('.qn-done', box).innerHTML = doneHtml;
   }
   function paintRes() {
@@ -120,7 +120,7 @@ whenReady().then(VR => {
   async function sendDraft() {
     if (!D || !cur || !cur.draft) return;
     D.text = T.value; D.ink = ink ? ink.get() : null;
-    if (!D.sel.length) { VR.toast('先選要加到哪個單元'); return; }
+    if (!D.sel.length) { VR.toast('先選要加到哪個構造'); return; }
     if (!filled(D)) { VR.toast('還沒寫內容'); T.focus(); return; }
     const done = [], over = [], bad = [], tips = [];
     for (const k of D.sel.slice()) {
@@ -164,7 +164,7 @@ whenReady().then(VR => {
     await settle();
     if (t.draft) { const qq = quizQ(); if (qq) await prepDraft(qq); else t = scratch(); }
     cur = t; loading = true; gen = savedGen = 0; ES = { base: (N.get(t.id) || {}).bv, warned: 0 }; T.readOnly = false;
-    T.placeholder = t.draft ? '這題想記的重點…寫完在上面選單元，按「加到筆記卡」' : '打字記下來…（iPad 可以直接用 Apple Pencil 在框裡寫）';
+    T.placeholder = t.draft ? '這題想記的重點…寫完在上面選構造，按「加到筆記卡」' : '打字記下來…（iPad 可以直接用 Apple Pencil 在框裡寫）';
     $('.qn-q', panel).value = ''; $('.qn-res', panel).innerHTML = '';
     paintMeta();
     if (!ink) { const m = await import('../notes/ink.js?v=2b59527c'); ink = m.createInk($('.qn-ink', panel), { onChange: dirty, onInfo: VR.toast }); }
@@ -286,7 +286,7 @@ whenReady().then(VR => {
     syncSaid = panel.hidden ? '' : t; // 面板關著時先不算講過：打開面板看得到那一行
   }
   addEventListener('hubnotes-sync', e => showSync(e.detail));
-  import('./notes-sync.js?v=efe9254b').then(m => showSync(m.syncState())).catch(() => {}); // 這支晚載入時補上目前的狀態（和 sync.js 載的是同一份模組）
+  import('./notes-sync.js?v=98dab78b').then(m => showSync(m.syncState())).catch(() => {}); // 這支晚載入時補上目前的狀態（和 sync.js 載的是同一份模組）
   addEventListener('hubnotes-store', e => { if (!e.detail.ok) { if (!panel.hidden) setSaved(FULL); VR.toast(e.detail.why === 'corrupt' ? '這台裝置的卡片清單讀不出來，現在寫的不會存；請到筆記區看說明' : FULL + '，卡片清單寫不進去'); } });
   // 離開頁面或分頁被切走：還沒存的立刻落地
   const leave = () => { if (unsaved()) flush(true); };

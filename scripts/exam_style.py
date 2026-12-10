@@ -60,7 +60,8 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
         else:
             q["ext"] = True  # 延伸題
         # 出題權重（使用者 12-03：考古卷與考古重點是考試最重要的，要多出）：考古卷原題 3、對到考古重點 2、其他 1
-        orig = bool(re.match(r"\d{4} ", q.get("examRef") or ""))
+        # 考古卷原題＝examRef 年份開頭，或「Recalled past exam」（學長姐回憶的考古原題，沒有年份；b6 W2，使用者 12-10 決定也算原題）
+        orig = bool(re.match(r"\d{4} |Recalled past exam", q.get("examRef") or ""))
         w = 3 if orig else 2 if pts else 1
         if w > 1:
             q["w"] = w

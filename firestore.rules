@@ -5,29 +5,46 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
 
+    function strMax(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+
+    // 每個單元一份進度：state 是 JSON 字串（上限約 900 KB），examDate 是 YYYY-MM-DD 或空字串。
+    // 欄位只准正式版（main）與這版 shared/cloud.js 實際寫的四個：syncProgress／putProgress 寫 state、savedAt、updatedAt，putExamDate 寫 examDate、updatedAt
+    function progressOk(module) {
+      let d = request.resource.data;
+      return module in ['bone', 'repro', 'avian', 'neuro', 'muscle']
+        && d.keys().hasOnly(['state', 'savedAt', 'updatedAt', 'examDate'])
+        && (!('state' in d) || (d.state is string && d.state.size() < 900000))
+        && (!('savedAt' in d) || d.savedAt is number)
+        && (!('updatedAt' in d) || d.updatedAt is timestamp)
+        && (!('examDate' in d) || (d.examDate is string && d.examDate.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$')));
+    }
+    // 筆記：一張卡一份文件（2026-12-02 新增）。text 是打字內容，ink 是手寫筆畫的 JSON 字串；刪除留墓碑 deleted:true（程式不刪文件，所以不開 delete）。
+    // sAt＝伺服器寫入時間（這版 shared/cloud.js putNote 帶 serverTimestamp()，筆記增量同步用 where('sAt','>',上次)）；正式版舊程式不帶，所以 sAt 可有可無，有就必須是這次寫入的伺服器時間
+    function noteOk(nid) {
+      let d = request.resource.data;
+      return nid.size() <= 160
+        && d.keys().hasOnly(['mod', 'key', 'en', 'zh', 'href', 'tags', 'text', 'ink', 'createdAt', 'updatedAt', 'deleted', 'hasText', 'hasInk', 'sAt'])
+        && d.updatedAt is number
+        && (!('sAt' in d) || d.sAt == request.time)
+        && strMax(d, 'mod', 40) && strMax(d, 'key', 200) && strMax(d, 'en', 200) && strMax(d, 'zh', 200) && strMax(d, 'href', 300)
+        && (!('text' in d) || (d.text is string && d.text.size() < 100000))
+        && (!('ink' in d) || (d.ink is string && d.ink.size() < 900000))
+        && (!('tags' in d) || (d.tags is list && d.tags.size() <= 20));
+    }
+
     match /users/{uid} {
-      allow read, write: if isOwner(uid);
+      // 使用者文件只放登入軌跡：新站 touchUser 寫 displayName、lastLogin（伺服器時間）；舊版骨骼（legacy/bone-v10）另寫 email、lastLogin（毫秒數字）
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'lastLogin'])
+        && strMax(request.resource.data, 'displayName', 200) && strMax(request.resource.data, 'email', 320)
+        && (!('lastLogin' in request.resource.data) || request.resource.data.lastLogin is timestamp || request.resource.data.lastLogin is number);
 
-      // 每個單元一份進度：state 是 JSON 字串（上限約 900 KB），examDate 是 YYYY-MM-DD 或空字串
-      match /progress/{module} {
-        allow read: if isOwner(uid);
-        allow write: if isOwner(uid)
-          && module in ['bone', 'repro', 'avian', 'neuro', 'muscle']
-          && (!('state' in request.resource.data) || (request.resource.data.state is string && request.resource.data.state.size() < 900000))
-          && (!('examDate' in request.resource.data) || request.resource.data.examDate.matches('^(\\d{4}-\\d{2}-\\d{2})?$'));
-      }
-
-      // 筆記區：一張卡一份文件（2026-12-02 新增）。text 是打字內容，ink 是手寫筆畫的 JSON 字串；刪除留墓碑 deleted:true
-      match /notes/{nid} {
-        allow read, delete: if isOwner(uid);
-        allow create, update: if isOwner(uid)
-          && nid.size() <= 160
-          && request.resource.data.keys().hasOnly(['mod', 'key', 'en', 'zh', 'href', 'tags', 'text', 'ink', 'createdAt', 'updatedAt', 'deleted', 'hasText', 'hasInk'])
-          && request.resource.data.updatedAt is number
-          && (!('text' in request.resource.data) || (request.resource.data.text is string && request.resource.data.text.size() < 100000))
-          && (!('ink' in request.resource.data) || (request.resource.data.ink is string && request.resource.data.ink.size() < 900000))
-          && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 20));
-      }
+      match /progress/{module} { allow read: if isOwner(uid); allow create, update: if isOwner(uid) && progressOk(module); }
+      match /notes/{nid} { allow read: if isOwner(uid); allow create, update: if isOwner(uid) && noteOk(nid); }
+      // 預覽版（網址在 /preview/ 底下）自己的雲端路徑（shared/cloud.js col()）：跟正式版分開，驗證完全一樣
+      match /pv_progress/{module} { allow read: if isOwner(uid); allow create, update: if isOwner(uid) && progressOk(module); }
+      match /pv_notes/{nid} { allow read: if isOwner(uid); allow create, update: if isOwner(uid) && noteOk(nid); }
     }
 
     // 管理員名單：只能在 Firebase 控制台手動新增 admins/{uid} 文件；本人可讀，用來顯示「校正」模式
@@ -36,7 +53,8 @@ service cloud.firestore {
 
     // 講義圖白名單：viewers/{uid} 也只能在控制台手動新增。secrets/images.key 是講義圖解密金鑰，只有管理員與白名單讀得到
     match /viewers/{uid} { allow read: if isOwner(uid); allow write: if false; }
-    match /secrets/{id} {
+    // 只開 images 這一份（shared/cloud.js getImageKey）：之後在 secrets 底下加別的文件也不會被白名單讀到
+    match /secrets/images {
       allow read: if isAdmin() || (request.auth != null && exists(/databases/$(database)/documents/viewers/$(request.auth.uid)));
       allow write: if false;
     }
@@ -54,6 +72,9 @@ service cloud.firestore {
 
     // ---- 舊版骨骼 App（legacy/bone-v10）用的集合：題庫匯出備份、確認不再使用後整段刪除 ----
     match /quiz_data/{id} { allow read: if request.auth != null; allow write: if false; }
+    // terms／images：舊版用 collectionGroup('terms'／'images') 讀（terms 會蓋過 quiz_data 同 id 的題目，讀不到就顯示舊題），
+    // collectionGroup 查詢只認 {path=**}，加路徑條件會整個查詢被拒（模擬器實測）。這兩個集合是題庫、不含個人資料，
+    // 而且任何路徑都沒有寫入規則，只有後台能建，所以登入者唯讀可接受。
     match /{path=**}/terms/{id} { allow read: if request.auth != null; }
     match /{path=**}/images/{id} { allow read: if request.auth != null; }
     match /user_progress/{id} {
@@ -61,7 +82,17 @@ service cloud.firestore {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid && id.matches(request.auth.uid + '_.*');
       allow update: if request.auth != null && resource.data.userId == request.auth.uid && request.resource.data.userId == request.auth.uid;
     }
-    match /user_stats/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+    // 舊版的個人統計：只准它實際寫的四個欄位（saveUserStats：maxCombo、currentCombo、dailyStats {date, count}、lastUpdated）
+    match /user_stats/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['maxCombo', 'currentCombo', 'dailyStats', 'lastUpdated'])
+        && (!('maxCombo' in request.resource.data) || request.resource.data.maxCombo is number)
+        && (!('currentCombo' in request.resource.data) || request.resource.data.currentCombo is number)
+        && (!('lastUpdated' in request.resource.data) || request.resource.data.lastUpdated is number)
+        && (!('dailyStats' in request.resource.data) || (request.resource.data.dailyStats is map
+          && request.resource.data.dailyStats.keys().hasOnly(['date', 'count']) && strMax(request.resource.data.dailyStats, 'date', 20)));
+    }
 
     match /{document=**} {
       allow read, write: if false;

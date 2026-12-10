@@ -2,6 +2,7 @@
    卡片清單（小，要能同步讀）放 localStorage；打字內容與手寫筆畫（可能很大）放 IndexedDB。
    卡片 id：構造卡＝"<單元>~<構造 key>"（同一個構造只有一張），自訂卡＝"c~<亂數>"，衝突副本＝"c~conflict-<亂數>"。
    刪除留墓碑（deleted:true），其他裝置同步時才知道要刪。雲端：users/{uid}/notes/{id}，見 shared/notes-sync.js。
+   清單的 cur＝筆記增量同步讀到哪裡 { uid, t: 最晚的雲端 sAt（微秒）, full: 上次整包同步的時間 }（shared/notes-sync.js），跟著清單一起：清掉本機、換帳號就重新整包同步。
    只存本機、不上雲端的欄位：dirty（待同步）、isNew（還沒上過雲端）、sv（上次同步時雲端那份的 updatedAt）、bv（內文版本）、tier／tierLabel、墓碑的 was／delAt（復原用）。
    事件：hubnotes-change { id, ids, remote }（remote＝別的分頁或雲端改的）、hubnotes-store { ok, why }（清單寫不進這台裝置）。 */
 (function () {
@@ -70,6 +71,7 @@
     if (o && typeof o === 'object' && !Array.isArray(o) && o.items && typeof o.items === 'object' && !Array.isArray(o.items)) {
       out.owner = typeof o.owner === 'string' ? o.owner : null;
       Object.keys(o.items).forEach(function (id) { var f = fix(o.items[id]); if (f) out.items[id] = o.items[id]; if (f !== 1) bad = true; });
+      if (!bad && o.cur && typeof o.cur === 'object') out.cur = o.cur; // 清單有修補過（可能少了卡）就不沿用：下次整包同步補回來
     } else bad = true;
     if (bad) { health.corrupt = keepRaw(raw) || 'lost'; note('hubnotes-store', { ok: health.ok, why: 'corrupt' }); }
     return out;
@@ -348,7 +350,9 @@
 
     // ---- 同步用 ----
     owner: function () { return idx.owner || null; },
-    claim: function (uid) { idx.owner = uid; write(); },
+    claim: function (uid) { idx.owner = uid; delete idx.cur; write(); },
+    cursor: function () { return idx.cur || null; },
+    setCursor: function (c) { idx.cur = c; write(); },
     hasLocal: function () { return Object.keys(idx.items).length > 0; },
     dirtyCount: function () { return Object.keys(idx.items).filter(function (id) { return idx.items[id].dirty; }).length; },
     items: function () { return idx.items; },

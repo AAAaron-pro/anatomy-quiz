@@ -15,19 +15,27 @@ let n = 0; const ok = name => { n++; console.log('PASS', name); };
 const jsErrors = p => p.getTelemetry().exceptions.map(e => String(e.text || e.message || JSON.stringify(e)));
 
 // 站台的影子：每個項目都是連回 repo 的符號連結，只有 shared/cloud.js 換成假的
-const STUB = `const S = window.__cloud = { user: null, remote: {}, puts: [], tries: [], lists: 0, failPut: false, listeners: new Set() };
+// inc＝照真的 Firestore 增量查詢（cloud.js listNotes(uid, since) 只回 sAt 比 since 晚的卡）；預設 false＝不管 since 一律整包（舊案例直接改 remote、不蓋 sAt）。
+// putNote 照 cloud.js 蓋上伺服器時間 sAt（整數微秒）；log＝每次 listNotes 的 [since, 回了幾張]、gets＝getNote 查過的 id
+const STUB = `const S = window.__cloud = { user: null, remote: {}, puts: [], tries: [], lists: 0, failPut: false, listeners: new Set(), inc: false, clock: 1.7e15, log: [], gets: [] };
 S.setUser = u => { S.user = u; S.listeners.forEach(f => f(u)); };
 export function onUser(fn) { S.listeners.add(fn); Promise.resolve().then(() => fn(S.user)); return () => S.listeners.delete(fn); }
 export async function signIn() { S.setUser({ uid: 'u1' }); }
 export async function signOut() { S.setUser(null); }
-export async function listNotes(uid) { if (!S.user || S.user.uid !== uid) return null; S.lists++; return JSON.parse(JSON.stringify(S.remote)); }
+export async function listNotes(uid, since) {
+  if (!S.user || S.user.uid !== uid) return null; S.lists++;
+  const all = JSON.parse(JSON.stringify(S.remote));
+  if (S.inc && since != null) for (const k of Object.keys(all)) if (!(all[k].sAt > since)) delete all[k];
+  S.log.push([since == null ? null : since, Object.keys(all).length]); return all;
+}
+export async function getNote(id, uid) { if (!S.user || S.user.uid !== uid) return null; S.gets.push(id); return S.remote[id] ? JSON.parse(JSON.stringify(S.remote[id])) : null; }
 export async function putNote(id, d, uid) {
   S.tries.push([id, d.text ? d.text.length : 0]); // 每一次嘗試（含會被拒收的）
   if (!S.user || S.user.uid !== uid) return false;
   if (S.failPut) throw Object.assign(new Error('offline'), { code: 'unavailable' });
   if (/^__.*__$/.test(id)) throw Object.assign(new Error('reserved id'), { code: 'invalid-argument' }); // 同 Firestore：文件 id 不可以是 __…__
   if (d.text && d.text.length >= 100000 || d.ink && d.ink.length >= 900000) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); // 同 firestore.rules
-  S.puts.push(id); S.remote[id] = JSON.parse(JSON.stringify(d)); return true;
+  S.puts.push(id); S.remote[id] = Object.assign(JSON.parse(JSON.stringify(d)), { sAt: S.clock += 1000 }); return true;
 }
 export function isReady() { return true; } export function takeRedirectError() { return null; }
 export async function getProgress() { return null; } export async function syncProgress() { return null; } export function fingerprint() { return ""; } export async function putExamDate() { return false; }
@@ -349,6 +357,42 @@ try {
   assert.deepEqual(jsErrors(lp), []);
   await lp.close();
   ok('b19 QN-noLateState 臨時筆記晚載入：補上載入前就已經是「同步失敗」的那一行');
+
+  // ---------- b4 E2／b5 B5-17 增量同步：平常只下載上次之後別台寫過的卡；舊程式寫的（沒 sAt）靠每天整包補、推卡前也會看一眼 ----------
+  const ip = await br.newPage(); await ip.setViewport(1366, 900);
+  await ip.goto(U + '/notes/', { timeoutMs: 60000 }); await ip.waitFor(`!!(window.__cloud && window.HubNotes)`, 30000); await sleep(400);
+  const syncOnce = async () => { const k = await ip.evalJs(`__cloud.lists`); await ip.evalJs(`document.getElementById('sync').click()`); await ip.waitFor(`__cloud.lists > ${k} && document.getElementById('sync').dataset.s === 'ok'`, 15000); await sleep(150); return ip.evalJs(`__cloud.log[__cloud.log.length - 1]`); };
+  await ip.evalJs(`(async () => { __cloud.inc = true; const N = HubNotes;
+    for (const [k, en] of [['testis', 'Testis'], ['ovary', 'Ovary']]) { const id = N.add({ mod: 'repro', key: k, en, zh: '' }); await N.putBody(id, { text: en + ' 的筆記', ink: null }); }
+    __cloud.remote['repro~uterus'] = { mod: 'repro', key: 'uterus', en: 'Uterus', zh: '', href: '', tags: [], text: '舊程式寫的（沒 sAt）', ink: '', createdAt: 1, updatedAt: 1000, deleted: false, hasText: true, hasInk: false };
+    __cloud.setUser({ uid: 'u1' }); })()`);
+  await ip.waitFor(`document.getElementById('sync').dataset.s === 'ok' && __cloud.puts.length === 2`, 15000); await sleep(200);
+  assert.deepEqual(await ip.evalJs(`__cloud.log[0]`), [null, 1], '第一次整包');
+  assert.equal(await ip.evalJs(`HubNotes.get('repro~uterus').en`), 'Uterus', '沒 sAt 的舊卡第一次整包就拉下來');
+  const c0 = await ip.evalJs(`HubNotes.cursor()`);
+  assert.equal(c0.uid, 'u1'); assert.equal(c0.t, 0, '第一次讀到的卡都沒有 sAt：從 0 開始');
+  assert.deepEqual(await syncOnce(), [0, 2], '第二次是增量：只讀到上一輪自己推上去的兩張');
+  assert.deepEqual(await syncOnce(), [1.7e15 + 2000, 0], '之後沒有人寫：一張都不下載');
+  await ip.evalJs(`__cloud.remote['repro~ovary'] = Object.assign({}, __cloud.remote['repro~ovary'], { text: '別台（新程式）改的', updatedAt: Date.now() + 5000, sAt: __cloud.clock += 1000 })`);
+  assert.deepEqual(await syncOnce(), [1.7e15 + 2000, 1], '別台新程式寫的：增量讀到那一張');
+  assert.equal((await body(ip, 'repro~ovary')).text, '別台（新程式）改的');
+  await ip.evalJs(`(() => { const d = __cloud.remote['repro~testis']; d.text = '別台（舊程式）改的'; d.updatedAt = Date.now() + 9000; delete d.sAt; })()`);
+  assert.deepEqual(await syncOnce(), [1.7e15 + 3000, 0], '舊程式寫的沒有 sAt：增量查不到');
+  assert.equal((await body(ip, 'repro~testis')).text, 'Testis 的筆記');
+  await ip.evalJs(`HubNotes.setCursor(Object.assign({}, HubNotes.cursor(), { full: Date.now() - 864e5 - 1000 }))`);
+  assert.deepEqual(await syncOnce(), [null, 3], '距上次整包超過一天：整包一次');
+  assert.equal((await body(ip, 'repro~testis')).text, '別台（舊程式）改的', '整包補上舊程式寫的');
+  assert.ok(await ip.evalJs(`Date.now() - HubNotes.cursor().full < 60000`), '整包時間更新');
+  // 這台改了一張、舊程式在別台也改了同一張（沒 sAt，增量看不到）：推之前 getNote 看一眼，雲端那版另存副本，不靜靜蓋掉
+  await ip.evalJs(`(async () => { const d = __cloud.remote['repro~ovary']; d.text = '舊程式又改了'; d.updatedAt = HubNotes.items()['repro~ovary'].updatedAt + 0.5; delete d.sAt;
+    await HubNotes.putBody('repro~ovary', { text: '這台也改了', ink: null }, { base: HubNotes.get('repro~ovary').bv }); })()`);
+  await ip.waitFor(`__cloud.remote['repro~ovary'].text === '這台也改了'`, 15000); await sleep(300);
+  assert.equal(await ip.evalJs(`__cloud.gets.includes('repro~ovary')`), true, '增量模式推卡前要 getNote');
+  const incCopies = await ip.evalJs(`Promise.all(HubNotes.list().filter(m => /^c~conflict-/.test(m.id)).map(m => HubNotes.getBody(m.id).then(b => b.text)))`);
+  assert.deepEqual(incCopies, ['舊程式又改了'], '舊程式改的那版另存成衝突副本：' + JSON.stringify(incCopies));
+  assert.deepEqual(jsErrors(ip), []);
+  await ip.close();
+  ok('b4 E2 增量同步：第二次起只下載 sAt 較晚的卡、沒人寫就 0 張；舊程式寫的（沒 sAt）每天整包補上，推卡前 getNote 比對不靜靜蓋掉');
   console.log(n + ' passed');
 } finally {
   await br.close(); await srv.close();

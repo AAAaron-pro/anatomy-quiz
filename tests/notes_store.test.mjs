@@ -419,4 +419,16 @@ await t('b16 N4 匯入筆記備份：與雲端合併同一套（新的贏、這�
   const r2 = await a.N.importCards([[x, doc('Ulna', '備份新的', Date.now() + 5000)]]);
   eq([r2.n, r2.kept.length], [1, 1]); assert.equal((await a.N.getBody(x)).text, '備份新的'); assert.equal((await a.N.getBody(r2.kept[0])).text, '刪掉前較新');
 });
+await t('增量同步的進度 cur 跟著清單：重開頁面還在；換帳號（claim）、清單壞過被修補就丟掉，下次整包同步（b4 E2）', () => {
+  const a = load(); a.N.add({ mod: 'bone', key: 'acromion', en: 'Acromion', zh: '肩峰' }); a.N.claim('u1');
+  assert.equal(a.N.cursor(), null, '還沒同步過');
+  a.N.setCursor({ uid: 'u1', t: 1733800000000123, full: 1733800000000 });
+  const b = load('/anatomy-quiz/notes/', { store: a.store });
+  eq(b.N.cursor(), { uid: 'u1', t: 1733800000000123, full: 1733800000000 });
+  b.N.claim('u2'); assert.equal(b.N.cursor(), null, '換帳號要重新整包');
+  b.N.setCursor({ uid: 'u2', t: 5, full: 6 });
+  const raw = JSON.parse(b.store.hub_notes_v1); raw.items['bone~acromion'].updatedAt = 'oops'; b.store.hub_notes_v1 = JSON.stringify(raw);
+  assert.equal(load('/anatomy-quiz/notes/', { store: b.store }).N.cursor(), null, '清單被修補過（可能少了卡）：不沿用 cur');
+  assert.equal(load('/anatomy-quiz/notes/').N.cursor(), null, '清掉本機＝沒有 cur');
+});
 console.log(n + ' passed');

@@ -10681,8 +10681,12 @@
     "explainZh": "禽類常用採血部位是翼下的臂靜脈（brachial／wing vein）、頸外靜脈（external jugular vein，小型鳥；講義寫左側，教科書多用右側）與內側蹠靜脈（medial metatarsal vein，中大型鳥）；前腔靜脈位於胸腔內，不作為採血部位。"
    },
    "av_2021_q25": {
-    "explain": "Handout p.71: the upper eyelid closes only during sleep; the lower eyelid is thinner and more mobile; blinking is performed by the third eyelid (nictitating membrane) sweeping across the eyeball. C is the handout's key point. D is debatable: the handout does show small feathers at the lid margins, but true bristle feathers (eyelashes) are described mainly in species such as ostriches and hornbills.",
-    "explainZh": "講義 p.71：上眼瞼只在睡眠時閉合；下眼瞼較薄、較靈活；眨眼是靠第三眼瞼（瞬膜）掃過眼球。C 是講義的重點。D 有爭議：講義圖確實標出眼瞼緣有小羽毛，但真正的剛毛羽（睫毛）主要記載於鴕鳥、犀鳥等鳥種。"
+    "explain": "Both C and D are correct. Handout p.71 (the same chicken photo as McLelland, A Colour Atlas of Avian Anatomy, fig. 60, p.30): the upper eyelid is relatively immobile and closes only during sleep (A wrong: not when the eye is dry); the lower eyelid is much thinner and more movable (B wrong: the opposite); the third eyelid (nictitating membrane) is moved across the eye in blinking (C correct, the handout's key point). For D, the handout caption only says 'small feathers at the margins of the lids', but McLelland's text for the same photo states that these small feathers are bristles, and p.26 lists the so-called 'eye-lashes' among bristle feathers, so D is also correct. If an exam allows only one answer, choose C, the handout's highlighted point.",
+    "explainZh": "C、D 都對。講義 p.71 用的是 McLelland《A Colour Atlas of Avian Anatomy》圖 60（p.30）同一張雞的照片：上眼瞼幾乎不動、只在睡覺時閉合（A 錯，不是眼睛乾才閉）；下眼瞼較薄、較靈活（B 錯，剛好相反）；眨眼靠第三眼瞼（瞬膜）掃過眼球（C 對，講義重點）。D：講義只寫「眼瞼緣的小羽毛」，但 McLelland 同一張圖的說明寫明這些小羽毛就是剛羽（bristles），p.26 也把「睫毛」列為剛羽，所以 D 也對。考試若只能選一個，選講義標出的 C。",
+    "accept": [
+     2,
+     3
+    ]
    },
    "av_fn_lower-eyelid": {
     "explain": "Lower eyelid: thinner and more mobile; moves upward to close the eye during sleep (blinking itself is the sweep of the nictitating membrane).  Exam point: Handout p.71: lower eyelid thinner, more mobile; blinking by the nictitating membrane; upper eyelid closes only during sleep (2021 Q25)",

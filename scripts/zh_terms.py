@@ -33,6 +33,24 @@ RULES = [
     (r"附睪", "副睪"),
     (r"(?<![迴返流送退])回腸(?!道)", "迴腸"),  # 「流回腸道」不是迴腸
     (r"緊致", "緊緻"),
+    # 同一構造在不同單元譯名不同（b6 D15，使用者 12-10 要統一）：先照國家教育研究院樂詞網，樂詞網沒收的照講義多數寫法。
+    # 每組依據見 /home/user/redteam/a_text/PROGRESS.md「D15」；要改回講義寫法就刪掉該條再跑 assemble.py --patch。
+    (r"莖舌骨", "莖突舌骨"),                    # stylohyoid：樂詞網 stylohyoid 莖突舌骨、M. stylohyoideus 莖突舌骨肌
+    (r"(?<!人的)舌骨體", "基舌骨"),            # basihyoid：樂詞網無此條；骨骼講義「基舌骨，對應人的舌骨體」（那句的舌骨體是人的，不換）
+    (r"莖乳突孔", "莖乳孔"),                    # stylomastoid foramen：樂詞網無此條；骨骼講義 27 處寫莖乳孔
+    (r"吻／尾翼孔", "翼前孔／翼後孔"),
+    (r"吻翼孔", "翼前孔"),                      # rostral／caudal alar foramen：樂詞網無此條；骨骼講義「翼前孔＋翼後孔＝翼管」
+    (r"尾翼孔", "翼後孔"),
+    (r"篩骨孔", "篩孔"),                        # ethmoidal foramina：樂詞網無此條；骨骼講義 23 處寫篩孔
+    (r"(?<!側)頭腸繫膜", "頭側腸繫膜"),         # cranial／caudal mesenteric：樂詞網無此條；禽類 45 處寫頭側／尾側（cranial／caudal 一律譯頭側／尾側）
+    (r"(?<!側)尾腸繫膜(?=動脈)", "尾側腸繫膜"),  # 禽類「尾腸繫膜靜脈」＝coccygeomesenteric vein（尾＝尾部），不換
+    (r"卵泡", "濾泡"),                          # follicle：樂詞網 follicle 濾泡、ovarian follicle 卵巢濾泡
+    (r"橫膈膜", "橫膈"),                        # diaphragm：樂詞網 Diaphragm 橫膈；橫膈膜（取第一個）
+    (r"強膜", "鞏膜"),                          # sclera：樂詞網 sclera 鞏膜、scleral ring 鞏膜環
+    (r"鼓索(?!神經)", "鼓索神經"),              # chorda tympani：樂詞網 chorda tympani nerve 鼓索神經
+    (r"眼球縮肌", "眼球後縮肌"),                # retractor bulbi：樂詞網無此條；神經 11 處、肌肉 7 處，取多數
+    (r"上眼瞼提肌|提上眼瞼肌", "提上瞼肌"),     # levator palpebrae superioris：樂詞網 musculus levator palpebrae superioris 提上瞼肌
+    (r"頸總動脈", "總頸動脈"),                  # common carotid artery：樂詞網 Common carotid artery 總頸動脈
 ]
 _RULES = [(re.compile(p), r) for p, r in RULES]
 CHECK = re.compile("|".join(f"(?:{p})" for p, _ in RULES))

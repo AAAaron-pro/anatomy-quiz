@@ -568,7 +568,7 @@ if (want('PLAN')) {
       const r = await ev(p, () => ({ pl: window.HUB_PLAN(), head: document.querySelector('.work-head .muted').textContent, fresh: document.querySelectorAll('.work-head .stat')[1].textContent }));
       assert(r.pl && r.pl.todo > 0 && r.pl.todo < r.pl.newPerDay, '計畫：' + JSON.stringify(r.pl));
       assert(new RegExp('今天還要新學 ' + r.pl.todo + ' 個').test(r.head), `標頭「${r.head}」應是還剩的 ${r.pl.todo}（配額 ${r.pl.newPerDay}）`);
-      assert(r.fresh === r.pl.todo + '今日新單元', r.fresh);
+      assert(r.fresh === r.pl.todo + '今日新構造', r.fresh);
       return r.head;
     } finally { await p.close(); }
   });

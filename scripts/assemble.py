@@ -62,7 +62,7 @@ TEMPLATE = """<!doctype html>
     <nav class="pages" aria-label="頁面">
       <a href="#home" data-p="home">總覽</a>
       <a href="#atlas" data-p="atlas">圖譜</a>
-      <a href="#unit" data-p="unit">單元</a>
+      <a href="#unit" data-p="unit">構造</a>
 {sp_link}
       {quiz_link}
       <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
@@ -80,7 +80,7 @@ TEMPLATE = """<!doctype html>
   <div class="page" id="main">
     <aside class="panel rail" id="rail" aria-label="目錄"></aside>
     <section class="panel stage" id="stage" aria-label="講義圖版"></section>
-    <aside class="panel inspector" id="ins" aria-label="單元內容" aria-live="polite"></aside>
+    <aside class="panel inspector" id="ins" aria-label="構造內容" aria-live="polite"></aside>
     <section class="panel work" id="work" hidden></section>
   </div>
 </div>
@@ -530,7 +530,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     assert missing == 0, f"[{uid}] 有 {missing} 張圖片找不到"
     (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
     link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
-    quiz_link = '<a href="#spot" data-p="spot">測驗</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">測驗</a>'
+    quiz_link = '<a href="#spot" data-p="spot">刷題</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">刷題</a>'  # 和手機分頁、頁面標題同名（b6 D11）
     if meta.get("spotToo"):  # 肌肉：考試有「圖上標號寫名稱」，文字題之外再給看圖指認
         quiz_link += '\n      <a href="#spot" data-p="spot">看圖指認</a>'
     sp_link = "" if meta.get("noSp") else '      <a href="#sp" data-p="sp">跨物種</a>'  # 肌肉、神經沒有跨物種表，改用單元裡的整理表與對照表

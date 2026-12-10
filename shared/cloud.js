@@ -1,6 +1,8 @@
 /* Google 登入與 Firestore 進度存取。資料結構：
    users/{uid}                    → 顯示名稱、最後登入
    users/{uid}/progress/{module}  → { state: <JSON 字串，runtime Store.mem 的精簡版>, savedAt, examDate, updatedAt }
+   users/{uid}/notes/{卡片 id}     → 筆記卡（shared/notes-sync.js）
+   預覽版（網址在 /preview/ 底下）的進度與筆記改放 pv_progress、pv_notes（col()），不會寫到正式版那份（b8 B8-02）。
    連不上 Firebase（離線、被擋）時一律回傳 null，App 照常只用本機紀錄。 */
 const SDK = 'https://www.gstatic.com/firebasejs/10.4.0/';
 const CONFIG = {
@@ -62,7 +64,12 @@ const sorted = x => Array.isArray(x) ? x.map(sorted) : x && typeof x === 'object
   ? Object.keys(x).sort().reduce((o, k) => { o[k] = sorted(x[k]); return o; }, Object.create(null)) : x; // 無原型：鍵叫 __proto__ 也只是一般的鍵
 export function fingerprint(mem) { const s = slim(mem); delete s.savedAt; return JSON.stringify(sorted(s)); }
 
-const progressDoc = (f, module) => f.fs.doc(f.D, 'users', user.uid, 'progress', module);
+// 預覽版與正式版同一個網域、同一個 Firestore：預覽版自己的進度與筆記放另一個集合。users/{uid} 底下的讀寫一律經過 col()／mine()，
+// 只有「預覽版第一次、自己那份還沒有資料」時用 prodRead() 讀一次正式版那份當起點（只讀，絕不寫）
+const PV = typeof location !== 'undefined' && /\/preview\//.test(location.pathname);
+export function col(name) { return (PV ? 'pv_' : '') + name; }
+const mine = (f, name, id) => id == null ? f.fs.collection(f.D, 'users', user.uid, col(name)) : f.fs.doc(f.D, 'users', user.uid, col(name), id);
+const prodRead = (f, name, id) => id == null ? f.fs.collection(f.D, 'users', user.uid, name) : f.fs.doc(f.D, 'users', user.uid, name, id);
 // at＝雲端這份上次寫入的伺服器時間（毫秒）。合併時當作「現在」的下限：這台裝置時鐘偏慢，也不會把別台的正常紀錄當成未來的時間
 function parseProgress(snap) {
   if (!snap.exists()) return null;
@@ -71,9 +78,18 @@ function parseProgress(snap) {
   return { state, examDate: 'examDate' in d ? d.examDate : null, at: t && t.toMillis ? t.toMillis() : +t || 0 };
 }
 
+// 讀這一版自己的那份。預覽版那份還沒有學習紀錄（沒有文件，或只存過考試日期）：改讀正式版那份當起點，考試日期仍以預覽版自己存過的為準
+async function readProgress(f, module, get) {
+  const own = await get(mine(f, 'progress', module)), o = parseProgress(own);
+  if (!PV || (o && 'state' in own.data())) return o;
+  const r = parseProgress(await get(prodRead(f, 'progress', module)));
+  if (r && o && o.examDate !== null) r.examDate = o.examDate;
+  return r || o;
+}
+
 export async function getProgress(module, expectUid) {
   const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return null; // 途中換帳號就不讀
-  return parseProgress(await f.fs.getDoc(progressDoc(f, module)));
+  return readProgress(f, module, ref => f.fs.getDoc(ref));
 }
 
 // 單元頁同步：讀雲端 → merge(雲端那份或 null) 回傳要寫回的紀錄（回傳 null＝雲端已經一樣，不用寫）→ 寫回。
@@ -81,9 +97,9 @@ export async function getProgress(module, expectUid) {
 // 沒登入、連不上或途中換了帳號回傳 false（避免 A 的紀錄寫進 B）；其他失敗丟出例外，由呼叫端稍後重試
 export async function syncProgress(module, expectUid, merge) {
   const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return false;
-  const ref = progressDoc(f, module);
+  const ref = mine(f, 'progress', module);
   await f.fs.runTransaction(f.D, async tx => {
-    const mem = merge(parseProgress(await tx.get(ref)));
+    const mem = merge(await readProgress(f, module, r => tx.get(r)));
     if (!mem) return;
     const s = slim(mem);
     tx.set(ref, { state: JSON.stringify(s), savedAt: s.savedAt, updatedAt: f.fs.serverTimestamp() }, { merge: true });
@@ -93,7 +109,7 @@ export async function syncProgress(module, expectUid, merge) {
 
 export async function putExamDate(module, date) {
   const f = await load(); if (!f || !user) return false;
-  await f.fs.setDoc(f.fs.doc(f.D, 'users', user.uid, 'progress', module), { examDate: date || '', updatedAt: f.fs.serverTimestamp() }, { merge: true });
+  await f.fs.setDoc(mine(f, 'progress', module), { examDate: date || '', updatedAt: f.fs.serverTimestamp() }, { merge: true });
   return true;
 }
 
@@ -131,15 +147,28 @@ export async function getImageKey() {
 }
 
 // ---- 筆記區：users/{uid}/notes/{卡片 id}，一張卡一份文件（手寫筆畫是 JSON 字串，firestore.rules 限 900 KB） ----
-export async function listNotes(expectUid) {
+// 每份寫入都帶 sAt（伺服器寫入時間，firestore.rules 要求等於這次寫入的時間），增量同步只查 sAt 比上次晚的卡（b4 E2／b5 B5-17）。
+// 回傳的文件裡 sAt 換成整數微秒（Firestore 時間精度到微秒；毫秒會讓最後一張每次都被重抓），沒有 sAt＝正式版舊程式寫的
+const micros = t => t && typeof t.seconds === 'number' ? t.seconds * 1e6 + Math.floor((t.nanoseconds || 0) / 1000) : undefined;
+function noteData(d) { const x = d.data(), t = micros(x.sAt); if (t === undefined) delete x.sAt; else x.sAt = t; return x; }
+// since＝上次同步看過的最晚 sAt（微秒）：只拿這之後寫過的卡；null＝整個集合。回傳 { 卡片 id: 文件 }
+export async function listNotes(expectUid, since) {
   const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return null;
-  const snap = await f.fs.getDocs(f.fs.collection(f.D, 'users', user.uid, 'notes'));
-  const out = {};
-  snap.forEach(d => { out[d.id] = d.data(); });
+  const c = mine(f, 'notes'), out = {};
+  const q = since == null ? c : f.fs.query(c, f.fs.where('sAt', '>', new f.fs.Timestamp(Math.floor(since / 1e6), (since % 1e6) * 1000)));
+  (await f.fs.getDocs(q)).forEach(d => { out[d.id] = noteData(d); });
+  // 預覽版第一次（自己那份一張卡都沒有）：拿正式版的卡當起點。拿掉 sAt：增量同步的進度只算預覽版自己那份
+  if (PV && since == null && !Object.keys(out).length) (await f.fs.getDocs(prodRead(f, 'notes'))).forEach(d => { const x = d.data(); delete x.sAt; out[d.id] = x; });
   return out;
+}
+// 單張（增量同步推卡之前確認雲端那份，用來比衝突）：沒有＝null
+export async function getNote(id, expectUid) {
+  const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return null;
+  const s = await f.fs.getDoc(mine(f, 'notes', id));
+  return s.exists() ? noteData(s) : null;
 }
 export async function putNote(id, data, expectUid) {
   const f = await load(); if (!f || !user || (expectUid && user.uid !== expectUid)) return false;
-  await f.fs.setDoc(f.fs.doc(f.D, 'users', user.uid, 'notes', id), data);
+  await f.fs.setDoc(mine(f, 'notes', id), Object.assign({}, data, { sAt: f.fs.serverTimestamp() }));
   return true;
 }

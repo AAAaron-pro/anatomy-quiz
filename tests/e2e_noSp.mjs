@@ -41,7 +41,7 @@ for (const id of UNITS) {
       await nav(p, base, 'home'); await sleep(900);
       const s = await ev(p, () => ({ nav: [...document.querySelectorAll('nav.pages a')].map((a) => a.textContent.trim().replace(/\s+.*/, '')), text: document.body.innerText, locked: !!document.querySelector('.locked,.lock-screen') }));
       assert(!s.nav.includes('跨物種'), '導覽列還有跨物種：' + s.nav);
-      assert(s.nav.includes('測驗') && (!D.tables.length || s.nav.includes('對照表')), '導覽列缺測驗或對照表：' + s.nav);
+      assert(s.nav.includes('刷題') && (!D.tables.length || s.nav.includes('對照表')), '導覽列缺刷題或對照表：' + s.nav);
       if (D.meta.spotToo) assert(s.nav.includes('看圖指認'), '導覽列缺看圖指認：' + s.nav);
       assert(/總覽|今天/.test(s.text), '總覽沒有畫出來');
       assert(!SIMPLIFIED.test(s.text), '畫面有簡體字：' + (s.text.match(SIMPLIFIED) || []).join(''));

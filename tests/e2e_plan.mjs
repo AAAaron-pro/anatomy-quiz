@@ -71,7 +71,7 @@ try {
     return { plan: window.HUB_PLAN(), stat: [...document.querySelectorAll('.work-head .stat')].map((s) => s.textContent), head: document.querySelector('.work-head').textContent };
   }, NO_FRAME[0]);
   assert.deepEqual([r5.plan.newPerDay, r5.plan.todo, r5.plan.unlearned], [1, 0, 0], JSON.stringify(r5.plan));
-  assert.ok(r5.stat.some((s) => new RegExp('^' + (RV + 1) + '/' + (RV + 1)).test(s)) && r5.stat.some((s) => /^0今日新單元/.test(s)), JSON.stringify(r5.stat));
+  assert.ok(r5.stat.some((s) => new RegExp('^' + (RV + 1) + '/' + (RV + 1)).test(s)) && r5.stat.some((s) => /^0今日新構造/.test(s)), JSON.stringify(r5.stat));
   assert.match(r5.head, /距考試 10 天，全部都學過了/); assert.doesNotMatch(r5.head, /新學 \d/);
   ok('今天學完最後 1 個：複習頁說「全部都學過了」，不再叫人今天新學 1 個（b15 N15-05）');
   assert.deepEqual(p.getTelemetry().exceptions, []);

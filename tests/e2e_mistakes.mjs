@@ -52,7 +52,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
       sess: [...document.querySelectorAll('details.sess')].map((d) => ({ t: d.querySelector('.ss-t b').textContent, w: d.querySelector('.ss-w').textContent, open: d.open, rows: d.querySelectorAll('.mz').length })),
       day: (document.querySelector('.mk-day') || {}).textContent || '',
     }));
-    assert(/^依測驗\*$/.test(s.tabs[0]) && /^答錯的題目 \d+$/.test(s.tabs[1]) && /^弱點單元 \d+$/.test(s.tabs[2]), '分頁：' + s.tabs);
+    assert(/^依測驗\*$/.test(s.tabs[0]) && /^答錯的題目 \d+$/.test(s.tabs[1]) && /^弱點構造 \d+$/.test(s.tabs[2]), '分頁：' + s.tabs);
     assert(s.sess.length === 2 && s.sess[0].t === '10 分鐘測驗' && s.sess[0].open && !s.sess[1].open, '測驗清單：' + JSON.stringify(s.sess));
     assert(s.sess[0].w === '錯 ' + wrongTest.length, '測驗錯題數（不含未作答）：' + s.sess[0].w);
     assert(s.sess[1].t === '刷題' && s.sess[1].w === '錯 ' + wrongDrill.length, '刷單題錯題數：' + JSON.stringify(s.sess[1]));
@@ -116,6 +116,51 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['phone', 390
     await nav(p, '#home'); await sleep(100); await nav(p, '#mistakes'); await sleep(300);
     const s = await ev(p, () => [...document.querySelectorAll('details.sess')].map((d) => d.querySelector('.ss-t b').textContent + '|' + d.querySelector('.ss-m').textContent));
     assert(s.length === 3 && /^較早的練習\|.*答對 1\/2/.test(s[2]), JSON.stringify(s) + qid);
+  });
+
+  // 12-10 第 7 項（b11 觀察：錯題本展開時選項代號與作答當時不同）：作答時記下顯示順序 it.o，錯題本與重做照它顯示
+  if (label === 'desktop') await check('[desktop] 錯題本展開與「重做這題」照作答當時的選項順序與代號；壞的 o 被 normalize 丟掉', async () => {
+    const newRound = () => ev(p, () => { const s = document.getElementById('qScope'); s.value = 'all'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+    await nav(p, '#quiz'); await sleep(300); await newRound(); await sleep(150);
+    const got = [];
+    for (let i = 0; i < 60 && got.length < 3; i++) {
+      const r = await ev(p, () => {
+        const cur = window.VR.quizQ(), q = cur && window.VR_DATA.quiz.find((x) => x.id === cur.id);
+        if (!q || q.type !== 'mc' || window.VR.optFixed(q)) return null;
+        return { id: q.id, shown: [...document.querySelectorAll('button.opt')].map((b) => +b.dataset.opt) };
+      });
+      if (r && r.shown.join() !== r.shown.slice().sort().join()) { if ((await answerWrong(p)) === r.id) got.push(r); }
+      await click(p, '[data-qnav="1"]'); await sleep(40);
+    }
+    assert(got.length === 3, '找不到 3 題有洗牌的選擇題：' + got.length);
+    const rec = await ev(p, (ids) => ids.map((id) => { let o = null; window.VR.Store.mem.sessions.forEach((s) => s.it.forEach((x) => { if (x.q === id && x.o) o = x.o; })); return o && o.join(); }), got.map((g) => g.id));
+    assert(rec.every((o, i) => o === got[i].shown.join()), '紀錄的 o 和作答時的順序不同：' + JSON.stringify(rec) + ' 期望 ' + JSON.stringify(got.map((g) => g.shown.join())));
+    await newRound(); await sleep(150); // 換一輪：目前的洗牌表換新，沒有 o 就會重洗
+    await nav(p, '#mistakes'); await sleep(400); await click(p, '[data-mkview="sess"]'); await sleep(150);
+    const shownMz = await ev(p, (ids) => {
+      document.querySelectorAll('details.sess').forEach((d) => { d.open = true; });
+      const out = {};
+      for (const d of document.querySelectorAll('details.mz')) {
+        const [sid, i] = d.dataset.mz.split('~'), s = window.VR.Store.mem.sessions.find((x) => x.id === sid), x = s && s.it[+i];
+        if (!x || ids.indexOf(x.q) < 0 || out[x.q]) continue; // 依測驗是新的在前：同一題在較早的測驗也錯過（各自記了當時的順序），只看最近這次
+        d.open = true; d.dispatchEvent(new Event('toggle'));
+        const q = window.VR_DATA.quiz.find((y) => y.id === x.q), opts = [...d.querySelectorAll('button.opt')];
+        out[x.q] = { ord: opts.map((b) => +b.dataset.opt).join(), keys: opts.map((b) => b.querySelector('.k').textContent).join(''), right: (d.querySelector('.verdict.no').textContent.match(/正解：(\S+)/) || [])[1], ans: q.accept && q.accept.length > 1 ? null : q.ans };
+      }
+      return out;
+    }, got.map((g) => g.id));
+    for (const g of got) {
+      const m = shownMz[g.id];
+      assert(m && m.ord === g.shown.join(), g.id + ' 錯題本順序 ' + (m && m.ord) + '，作答時 ' + g.shown.join());
+      assert(m.keys === 'ABCDEFGH'.slice(0, g.shown.length), '代號：' + m.keys);
+      if (m.ans != null) assert(m.right === 'ABCDEFGH'[g.shown.indexOf(m.ans)], g.id + ' 正解代號 ' + m.right);
+    }
+    await ev(p, (id) => { const d = [...document.querySelectorAll('details.mz')].find((x) => x.open && x.querySelector('[data-redo1="' + id + '"]')); d.querySelector('[data-redo1]').click(); }, got[0].id); await sleep(400);
+    const redo = await ev(p, () => ({ id: (window.VR.quizQ() || {}).id, ord: [...document.querySelectorAll('button.opt')].map((b) => +b.dataset.opt).join() }));
+    assert(redo.id === got[0].id && redo.ord === got[0].shown.join(), '重做這題的順序：' + JSON.stringify(redo) + ' 期望 ' + got[0].shown.join());
+    const n = await ev(p, (id) => window.VR.normalize({ sessions: [{ id: 'x', t0: 1, it: [[0, 0, 1], [1, 0], Array.from({ length: 9 }, (_, i) => i), ['1', '0'], [2, 0, 1], 'abc', [0.5, 1]].map((o) => ({ q: id, o })) }] }).sessions[0].it.map((x) => x.o ? x.o.join() : '-').join('|'), got[0].id);
+    assert(n === '-|1,0|-|-|2,0,1|-|-', 'normalize 對 o 的白名單：' + n);
+    await nav(p, '#mistakes'); await sleep(300);
   });
 
   if (label === 'phone') await check('[phone] 錯題頁沒有橫向溢出，按鈕 ≥ 44px', async () => {
