@@ -1,0 +1,72 @@
+{
+  "paths": [
+    {
+      "id": "p_visual", "title": "Visual pathway", "zh": "視覺路徑", "past": ["s10", "c8"], "cite": ["S041", "S042"],
+      "explain": "Photoreceptors → bipolar cells → ganglion cells; ganglion cell axons leave at the optic disc as the optic nerve, cross partially at the optic chiasm and continue as the optic tract to the thalamic nucleus (lateral geniculate nucleus); projection fibers reach the visual cortex.",
+      "explainZh": "感光細胞→雙極細胞→神經節細胞；神經節細胞軸突從視神經盤離開成為視神經，在視交叉部分交叉後成為視徑，到視丘的外側膝狀核，再由投射纖維到視覺皮質。",
+      "stations": [
+        {"en": "Photoreceptors (rods and cones)", "zh": "視覺感受器", "u": "photoreceptor", "accept": ["photoreceptors", "photoreceptor", "rods and cones"]},
+        {"en": "Bipolar cells", "zh": "雙極細胞", "u": "bipolar-cell", "accept": ["bipolar cell"]},
+        {"en": "Ganglion cells", "zh": "神經節細胞", "u": "ganglion-cell", "accept": ["ganglion cell"]},
+        {"en": "Optic disc", "zh": "視神經盤", "u": "optic-disc", "accept": ["blind spot"]},
+        {"en": "Optic nerve (CN II)", "zh": "視神經", "u": "optic-nerve", "accept": ["optic nerve", "CN II"]},
+        {"en": "Optic chiasm", "zh": "視交叉", "u": "optic-chiasm", "cross": true, "accept": ["optic chiasma", "chiasm"]},
+        {"en": "Optic tract", "zh": "視徑", "u": "optic-tract", "accept": []},
+        {"en": "Lateral geniculate nucleus", "zh": "外側膝狀核", "u": "lateral-geniculate-nucleus", "accept": ["LGN", "thalamic nucleus", "lateral geniculate body"]},
+        {"en": "Visual cortex", "zh": "視覺皮質", "u": "visual-cortex", "accept": ["primary visual cortex"]}
+      ]
+    },
+    {
+      "id": "p_auditory", "title": "Ascending auditory pathway", "zh": "聽覺路徑", "past": ["c8", "c9"], "cite": ["U023"],
+      "explain": "Organ of Corti → cochlear nerve → cochlear nucleus → superior olivary complex → lateral lemniscus → inferior (caudal) colliculus → medial geniculate nucleus → auditory cortex.",
+      "explainZh": "螺旋器→耳蝸神經→耳蝸神經核→上橄欖複合體→外側蹄系→尾側丘（下丘）→內側膝狀核→聽覺皮質。",
+      "stations": [
+        {"en": "Organ of Corti (spiral organ)", "zh": "螺旋器", "u": "spiral-organ", "accept": ["organ of corti", "spiral organ"]},
+        {"en": "Cochlear nerve", "zh": "耳蝸神經", "u": "", "accept": []},
+        {"en": "Cochlear nucleus", "zh": "耳蝸神經核", "u": "cochlear-nuclei", "accept": ["cochlear nuclei"]},
+        {"en": "Superior olivary complex", "zh": "上橄欖複合體", "u": "", "accept": ["superior olivary nucleus"]},
+        {"en": "Lateral lemniscus", "zh": "外側蹄系", "u": "", "accept": []},
+        {"en": "Inferior (caudal) colliculus", "zh": "尾側丘（下丘）", "u": "caudal-colliculus", "accept": ["inferior colliculus", "caudal colliculus"]},
+        {"en": "Medial geniculate nucleus", "zh": "內側膝狀核", "u": "medial-geniculate-nucleus", "accept": ["MGN", "medial geniculate body"]},
+        {"en": "Auditory cortex", "zh": "聽覺皮質", "u": "auditory-cortex", "accept": []}
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "id": "m_eye_muscles", "title": "Extrinsic muscles of the eyeball", "zh": "眼外肌的支配", "left": "Muscle", "right": "Nerve", "past": ["s9"], "cite": ["S031"],
+      "pairs": [
+        {"a": "Dorsal rectus", "zh": "背直肌", "u": "dorsal-rectus", "b": "Oculomotor nerve (CN III)"},
+        {"a": "Medial rectus", "zh": "內直肌", "u": "medial-rectus", "b": "Oculomotor nerve (CN III)"},
+        {"a": "Ventral rectus", "zh": "腹直肌", "u": "ventral-rectus", "b": "Oculomotor nerve (CN III)"},
+        {"a": "Lateral rectus", "zh": "外直肌", "u": "lateral-rectus", "b": "Abducent nerve (CN VI)"},
+        {"a": "Retractor bulbi", "zh": "眼球後縮肌", "u": "retractor-bulbi", "b": "Abducent nerve (CN VI)"},
+        {"a": "Dorsal oblique", "zh": "背斜肌", "u": "dorsal-oblique", "b": "Trochlear nerve (CN IV)"},
+        {"a": "Ventral oblique", "zh": "腹斜肌", "u": "ventral-oblique", "b": "Oculomotor nerve (CN III)"},
+        {"a": "Levator palpebrae superioris", "zh": "提上瞼肌", "u": "levator-palpebrae", "b": "Oculomotor nerve (CN III)"}
+      ],
+      "options": ["Oculomotor nerve (CN III)", "Trochlear nerve (CN IV)", "Abducent nerve (CN VI)"],
+      "explain": "Dorsal oblique = trochlear (IV); lateral rectus and retractor bulbi = abducent (VI); all the others = oculomotor (III).",
+      "explainZh": "背斜肌＝滑車神經（IV）；外直肌與眼球後縮肌＝外旋神經（VI）；其餘都是動眼神經（III）。"
+    }
+  ],
+  "cn": {
+    "title": "The twelve cranial nerves: main function", "zh": "十二對腦神經的種類", "past": [], "cite": ["C093", "C114"],
+    "explain": "Lecture table (p.93): I, II, VIII special sensory; III, IV, VI, XI, XII motor; V, VII, IX, X mixed. Parasympathetic fibers run in III, VII, IX and X (p.114).",
+    "explainZh": "講義表（p.93）：I、II、VIII 特殊感覺；III、IV、VI、XI、XII 運動；V、VII、IX、X 混合。副交感纖維走 III、VII、IX、X（p.114）。",
+    "items": [
+      {"n": "I", "en": "Olfactory nerve", "zh": "嗅神經", "u": "olfactory-nerve", "type": "S", "para": false},
+      {"n": "II", "en": "Optic nerve", "zh": "視神經", "u": "optic-nerve", "type": "S", "para": false},
+      {"n": "III", "en": "Oculomotor nerve", "zh": "動眼神經", "u": "oculomotor-nerve", "type": "M", "para": true},
+      {"n": "IV", "en": "Trochlear nerve", "zh": "滑車神經", "u": "trochlear-nerve", "type": "M", "para": false},
+      {"n": "V", "en": "Trigeminal nerve", "zh": "三叉神經", "u": "trigeminal-nerve", "type": "B", "para": false},
+      {"n": "VI", "en": "Abducent nerve", "zh": "外旋神經", "u": "abducent-nerve", "type": "M", "para": false},
+      {"n": "VII", "en": "Facial nerve", "zh": "顏面神經", "u": "facial-nerve", "type": "B", "para": true},
+      {"n": "VIII", "en": "Vestibulocochlear nerve", "zh": "前庭耳蝸神經", "u": "vestibulocochlear-nerve", "type": "S", "para": false},
+      {"n": "IX", "en": "Glossopharyngeal nerve", "zh": "舌咽神經", "u": "glossopharyngeal-nerve", "type": "B", "para": true},
+      {"n": "X", "en": "Vagus nerve", "zh": "迷走神經", "u": "vagus-nerve", "type": "B", "para": true},
+      {"n": "XI", "en": "Accessory nerve", "zh": "副神經", "u": "accessory-nerve", "type": "M", "para": false},
+      {"n": "XII", "en": "Hypoglossal nerve", "zh": "舌下神經", "u": "hypoglossal-nerve", "type": "M", "para": false}
+    ]
+  }
+}
