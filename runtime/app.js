@@ -596,20 +596,22 @@
 
   // ---------- atlas ----------
   var mode = 'explore', revealed = {};
+  // 講義圖單獨縮放（不縮放整頁）：倍率 1–6，換圖重設；放大版面（藏頂列、目錄、縮圖列）只存本機、不同步
+  var PZ = { s: 1, x: 0, y: 0, pts: {}, pinch: null, d0: null, moved: false }, BIG = lsRaw('vr_atlas_big') === '1';
   function atlasView() { return VIEW[R.fig + '|' + R.view]; }
   var lastViewKey = null;
   function renderAtlas() {
     var v = atlasView(), f = FIGS[R.fig];
     if (mode === 'edit' && !window.HUB_ADMIN) mode = 'explore';
-    if (lastViewKey !== R.fig + '|' + R.view) { revealed = {}; lastViewKey = R.fig + '|' + R.view; }
+    if (lastViewKey !== R.fig + '|' + R.view) { revealed = {}; lastViewKey = R.fig + '|' + R.view; PZ.s = 1; PZ.x = PZ.y = 0; }
     if (!R.unit && railTab === 'units' && !v.marks.length) railTab = 'figs';
     renderRail(RAIL_ON, railViewUnits(v));
     var old = $('#stage .strip'), sameFig = !!old && old.dataset.fig === R.fig, keepX = sameFig ? old.scrollLeft : 0;
-    $('#main').className = 'page cols page-atlas';
+    $('#main').className = 'page cols page-atlas' + (BIG ? ' big' : '');
     $('#stage').hidden = false; $('#ins').hidden = false; $('#rail').hidden = false; $('#work').hidden = true;
     $('#stage').innerHTML =
       '<div class="stage-head"><h1>' + biHtml(f.en, f.title) + '</h1><span class="cite"' + lgEn(vEn(v)) + '>' + esc(vEn(v)) + (v.en ? '（' + esc(v.label.replace(/\s*\((C |L |S\d )?p\.[^)]*\)\s*$/, '')) + '）' : '') + ' · ' + esc(cite(v)) + '</span>' +
-      '<div class="stage-tools">' + favBtnHtml(favOn(R.fig + '|' + R.view)) + '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button>' + (window.HUB_ADMIN ? '<button data-mode="edit" aria-pressed="' + (mode === 'edit') + '">校正</button>' : '') + '</div></div></div>' +
+      '<div class="stage-tools">' + pzTools(f) + favBtnHtml(favOn(R.fig + '|' + R.view)) + '<div class="seg" role="group" aria-label="圖版模式"><button data-mode="explore" aria-pressed="' + (mode === 'explore') + '">探索</button><button data-mode="cover" aria-pressed="' + (mode === 'cover') + '">遮字自測</button>' + (window.HUB_ADMIN ? '<button data-mode="edit" aria-pressed="' + (mode === 'edit') + '">校正</button>' : '') + '</div>' + bigBtnHtml() + '</div></div>' +
       '<div class="plate-wrap" id="plateWrap"><div class="plate" id="plate"><img id="plateImg" alt="' + esc(f.title + '：' + v.label) + '" draggable="false" ' + isrc(v) + '><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
       (mode === 'cover' ? '<span class="plate-hint">點灰色字框作答後翻開<span class="kb-only">；<kbd>R</kbd> 重新遮住</span></span>' : '') + '</div>' +
       '<div class="strip" data-fig="' + R.fig + '" aria-label="同一主題的其他視角">' + f.views.map(function (x) {
@@ -631,13 +633,89 @@
   function fitPlate() {
     var wrap = $('#plateWrap'), plate = $('#plate'), v = atlasView();
     if (!wrap || !plate || !v) return;
+    var narrow = window.innerWidth < 1024 && !BIG; // 放大版面：手機、iPad 也用框的實際高度
+    if (!narrow) wrap.style.height = ''; // 先清掉窄版留下的高度再量（轉向、切換版面）
     var W = wrap.clientWidth, H = wrap.clientHeight;
-    if (window.innerWidth < 1024) H = Math.min(window.innerHeight * 0.62, W * v.h / v.w);
+    if (narrow) H = Math.min(window.innerHeight * 0.62, W * v.h / v.w);
     var ar = v.w / v.h, w = W, h = W / ar;
     if (h > H) { h = H; w = H * ar; }
     plate.style.width = Math.floor(w) + 'px'; plate.style.height = Math.floor(h) + 'px';
-    if (window.innerWidth < 1024) wrap.style.height = Math.ceil(h) + 'px'; else wrap.style.height = '';
+    if (narrow) wrap.style.height = Math.ceil(h) + 'px';
   }
+  var PZI = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  function pzTools(f) { // 放大版面時縮圖列藏起來，標題列補上一張／下一張；校正模式不給縮放
+    var i = f.views.map(function (x) { return x.id; }).indexOf(R.view);
+    return (BIG ? '<button type="button" class="tbtn big-btn" data-railbtn aria-label="開啟目錄">' + PZI('M4 7h16M4 12h16M4 17h16') + '</button><div class="pz-nav" role="group" aria-label="換圖"><button type="button" class="tbtn" data-vstep="-1" aria-label="上一張">' + PZI('M15 5l-7 7 7 7') + '</button><span class="pz-cnt">第 ' + (i + 1) + '／' + f.views.length + ' 張</span><button type="button" class="tbtn" data-vstep="1" aria-label="下一張">' + PZI('M9 5l7 7-7 7') + '</button></div>' : '') +
+      (mode === 'edit' ? '' : '<div class="pz" role="group" aria-label="圖片縮放"><button type="button" class="tbtn" data-pz="out" aria-label="縮小圖片">' + PZI('M20 20l-4.6-4.6M8 11h6M17.5 11a6.5 6.5 0 1 1-13 0a6.5 6.5 0 1 1 13 0') + '</button><button type="button" class="tbtn" data-pz="fit" aria-label="重設縮放"><span class="pz-n">100%</span><span class="pz-r">重設</span></button><button type="button" class="tbtn" data-pz="in" aria-label="放大圖片">' + PZI('M20 20l-4.6-4.6M8 11h6M11 8v6M17.5 11a6.5 6.5 0 1 1-13 0a6.5 6.5 0 1 1 13 0') + '</button></div>');
+  }
+  function bigBtnHtml() { return '<button type="button" class="tbtn big-btn" data-big aria-pressed="' + BIG + '" aria-label="' + (BIG ? '還原版面' : '放大版面') + '">' + PZI(BIG ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5') + '<span>' + (BIG ? '還原版面' : '放大版面') + '</span></button>'; }
+  function bigToggle(on) {
+    BIG = on; try { localStorage.setItem('vr_atlas_big', on ? '1' : '0'); } catch (e) {}
+    var fb = document.activeElement && document.activeElement.closest && document.activeElement.closest('[data-big]');
+    renderAtlas(); if (fb) $('[data-big]').focus();
+  }
+  function pzApply() {
+    var wrap = $('#plateWrap'), pl = $('#plate'); if (!wrap || !pl) return;
+    if (mode === 'edit' || PZ.s <= 1) { PZ.s = 1; PZ.x = PZ.y = 0; }
+    // 平移夾在框內：放大後比框大就要蓋滿框、比框小就整張留在框內；圖可能靠上對齊，用圖原本的中心算
+    var lim = function (v, c, a, A) { var p = a / 2 - c, q = A - a / 2 - c; return Math.max(Math.min(p, q), Math.min(Math.max(p, q), v)); };
+    PZ.x = lim(PZ.x, pl.offsetLeft + pl.offsetWidth / 2, pl.offsetWidth * PZ.s, wrap.clientWidth);
+    PZ.y = lim(PZ.y, pl.offsetTop + pl.offsetHeight / 2, pl.offsetHeight * PZ.s, wrap.clientHeight);
+    pl.style.transform = PZ.s > 1 ? 'translate(' + PZ.x + 'px,' + PZ.y + 'px) scale(' + PZ.s + ')' : '';
+    pl.style.setProperty('--pz', PZ.s);
+    wrap.classList.toggle('zoomed', PZ.s > 1);
+    var g = $('#stage .pz'); if (g) { g.classList.toggle('pz-on', PZ.s > 1); $('.pz-n', g).textContent = Math.round(PZ.s * 100) + '%'; }
+  }
+  function pzTo(s, px, py) { // px, py：相對圖原本中心的座標，縮放時這一點不動
+    s = Math.max(1, Math.min(6, s)); var k = s / PZ.s;
+    PZ.x = px - (px - PZ.x) * k; PZ.y = py - (py - PZ.y) * k; PZ.s = s; pzApply();
+  }
+  function pzPt(x, y) { var pl = $('#plate'), r = $('#plateWrap').getBoundingClientRect(); return [x - r.left - pl.offsetLeft - pl.offsetWidth / 2, y - r.top - pl.offsetTop - pl.offsetHeight / 2]; }
+  function pzBtn(z) {
+    if (z === 'fit') { PZ.s = 1; pzApply(); return; }
+    var r = $('#plateWrap').getBoundingClientRect(), p = pzPt(r.left + r.width / 2, r.top + r.height / 2); // 以框的中心縮放
+    pzTo(PZ.s * (z === 'in' ? 1.5 : 1 / 1.5), p[0], p[1]);
+  }
+  (function () {
+    var st = $('#stage'), on = function (e) { return R.page === 'atlas' && mode !== 'edit' && e.target.closest && e.target.closest('#plateWrap'); };
+    if (!st) return;
+    // 滾輪：≥1024 與放大版面直接縮放；窄版整頁要捲動，只有 Ctrl／⌘ 或已放大時才攔。Ctrl＋滾輪（含觸控板捏合）一律不讓瀏覽器縮放整頁
+    st.addEventListener('wheel', function (e) {
+      if (!on(e) || !(e.ctrlKey || e.metaKey || PZ.s > 1 || window.innerWidth >= 1024 || BIG)) return;
+      e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1), p = pzPt(e.clientX, e.clientY);
+      pzTo(PZ.s * (e.ctrlKey ? Math.pow(1.01, -Math.max(-50, Math.min(50, d))) : Math.pow(1.0015, -d)), p[0], p[1]); // 觸控板捏合的 deltaY 很小，曲線比一般滾輪靈敏
+    }, { passive: false });
+    st.addEventListener('dblclick', function (e) { if (!on(e) || e.target.closest('.mk')) return; var p = pzPt(e.clientX, e.clientY); if (PZ.s > 1) { PZ.s = 1; pzApply(); } else pzTo(2.5, p[0], p[1]); });
+    // 拖曳／捏合：移動超過 6px 才算拖曳，確定是拖曳才 capture（pointerdown 就 capture 的話 click 落不到標籤上）
+    st.addEventListener('pointerdown', function (e) {
+      if (!on(e) || e.button > 0) return;
+      if (!Object.keys(PZ.pts).length) { PZ.moved = false; PZ.d0 = [e.clientX, e.clientY]; }
+      PZ.pts[e.pointerId] = [e.clientX, e.clientY]; PZ.pinch = null;
+    });
+    st.addEventListener('pointermove', function (e) {
+      var prev = PZ.pts[e.pointerId], wrap = $('#plateWrap'); if (!prev || !wrap) return;
+      var ids = Object.keys(PZ.pts);
+      if (ids.length === 1) {
+        if (PZ.s <= 1 && !PZ.moved) return; // 沒放大時單指沒有東西可拖：手指點標籤晃一下仍算點擊
+        if (!PZ.moved && Math.hypot(e.clientX - PZ.d0[0], e.clientY - PZ.d0[1]) < 6) return;
+        if (!PZ.moved) { PZ.moved = true; if (PZ.s > 1) try { wrap.setPointerCapture(e.pointerId); } catch (er) {} }
+        if (PZ.s > 1) { PZ.x += e.clientX - prev[0]; PZ.y += e.clientY - prev[1]; pzApply(); }
+        PZ.pts[e.pointerId] = [e.clientX, e.clientY]; return;
+      }
+      PZ.moved = true; PZ.pts[e.pointerId] = [e.clientX, e.clientY];
+      var a = PZ.pts[ids[0]], b = PZ.pts[ids[1]], dist = Math.hypot(a[0] - b[0], a[1] - b[1]), mid = pzPt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      if (PZ.pinch) { pzTo(PZ.s * dist / PZ.pinch.d, mid[0], mid[1]); PZ.x += mid[0] - PZ.pinch.m[0]; PZ.y += mid[1] - PZ.pinch.m[1]; pzApply(); }
+      PZ.pinch = { d: dist, m: mid };
+    });
+    var up = function (e) { delete PZ.pts[e.pointerId]; PZ.pinch = null; if (e.type === 'pointercancel' && !Object.keys(PZ.pts).length) PZ.moved = false; }; // 被瀏覽器接手捲動：後面不會有 click
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    document.addEventListener('click', function (e) { if (!PZ.moved) return; PZ.moved = false; if (e.detail && e.target.closest && e.target.closest('#plateWrap')) { e.preventDefault(); e.stopPropagation(); } }, true); // e.detail 0＝鍵盤 Enter 點標籤，不擋 // 拖曳、捏合放開後的那一下不算點標籤
+    // Safari（Mac 觸控板）捏合送 gesture 事件：縮放圖片，不縮放整頁；iPad 手指捏合已由 pointer 處理，這裡只擋預設
+    var g0 = 1;
+    st.addEventListener('gesturestart', function (e) { if (!on(e)) return; e.preventDefault(); g0 = PZ.s; });
+    st.addEventListener('gesturechange', function (e) { if (!on(e)) return; e.preventDefault(); if (Object.keys(PZ.pts).length) return; var p = pzPt(e.clientX, e.clientY); pzTo(g0 * e.scale, p[0], p[1]); });
+  })();
   function buildMarkers(v) {
     var plate = $('#plate');
     v.marks.forEach(function (m, i) {
@@ -712,7 +790,7 @@
       }
     });
   }
-  function drawPlate() { var ov = $('#ov'); if (!ov) return; if (mode === 'edit') edDraw(); else drawMarks(ov, atlasView(), R.unit); }
+  function drawPlate() { var ov = $('#ov'); if (!ov) return; if (mode === 'edit') edDraw(); else drawMarks(ov, atlasView(), R.unit); pzApply(); }
   // 滑鼠移到字上時先預覽它指向哪裡（虛線），點下去才正式選取
   function hoverPreview(i) {
     var ov = $('#ov'); if (!ov) return;
@@ -2404,6 +2482,9 @@
       return;
     }
     if (t.closest('#favBtn')) { favToggle(); return; }
+    if ((el = t.closest('[data-pz]'))) { pzBtn(el.dataset.pz); return; }
+    if ((el = t.closest('[data-vstep]'))) { stepView(+el.dataset.vstep); return; }
+    if (t.closest('[data-big]')) { bigToggle(!BIG); return; }
     if ((el = t.closest('[data-ed]'))) { edAction(el.dataset.ed); return; }
     if ((el = t.closest('[data-mode]'))) { if (mode === 'edit' && ED.dirty && el.dataset.mode !== 'edit' && !confirm('有未儲存的校正，確定離開？')) return; if (el.dataset.mode === 'edit') ED.key = null; mode = el.dataset.mode; revealed = {}; if (mode === 'cover') R.unit = null; renderAtlas(); setHashSilently('atlas/' + R.fig + '/' + R.view); return; }
     if ((el = t.closest('#rail [data-unit]'))) { selectUnit(el.dataset.unit); document.body.classList.remove('rail-open'); return; }
@@ -2454,7 +2535,7 @@
     if (t.closest('[data-sp-again]')) { SP.only = null; spotBuild(); renderSpot(); return; }
     if (t.closest('[data-sp-next]')) { var ks = $$('#spView option').map(function (o) { return o.value; }); SP.view = ks[(ks.indexOf(SP.view) + 1) % ks.length]; spotBuild(); renderSpot(); return; }
     if ((el = t.closest('#qimg'))) { openZoom(el); return; }
-    if (t.closest('#railBtn')) { document.body.classList.toggle('rail-open'); return; }
+    if (t.closest('#railBtn,[data-railbtn]')) { document.body.classList.toggle('rail-open'); return; }
     if (document.body.classList.contains('rail-open') && !t.closest('#rail')) document.body.classList.remove('rail-open');
     if (t.closest('#setBtn')) { openSettings(); return; }
   });
@@ -2479,7 +2560,7 @@
     if (e.target.closest && e.target.closest('input,textarea,select')) { if (e.key === 'Enter' && e.target.id === 'clozeIn' && !keyGuard(e)) answerQuiz('cloze'); return; }
     if ($('dialog[open]')) return;
     // 目錄抽屜開著（iPad 直向、手機）：Esc 關抽屜；其他快捷鍵不能動到抽屜後面的圖（B1-12）
-    if (document.body.classList.contains('rail-open')) { if (e.key === 'Escape') { e.preventDefault(); document.body.classList.remove('rail-open'); var rb = $('#railBtn'); if (rb) rb.focus(); } return; }
+    if (document.body.classList.contains('rail-open')) { if (e.key === 'Escape') { e.preventDefault(); document.body.classList.remove('rail-open'); var rb = $('[data-railbtn]') || $('#railBtn'); if (rb) rb.focus(); } return; }
     var key = e.key;
     if (R.page === 'atlas' && mode === 'edit') {
       var em = ED.marks[ED.sel]; if (!em) return;
@@ -2499,7 +2580,8 @@
         selectUnit(order[i < 0 ? (dn > 0 ? 0 : order.length - 1) : (i + dn + order.length) % order.length]);
       }
       else if (/^[1-5]$/.test(key) && R.unit) { facet = +key - 1; renderInspector(); }
-      else if (key === 'Escape') selectUnit(null);
+      else if (key === 'Escape') { if (R.unit) selectUnit(null); else if (BIG) bigToggle(false); } // 有選構造先取消選取，再按一次還原版面
+      else if ((key === '+' || key === '=' || key === '-' || key === '0') && mode !== 'edit') { e.preventDefault(); pzBtn(key === '0' ? 'fit' : key === '-' ? 'out' : 'in'); }
       else if ((key === 'r' || key === 'R') && mode === 'cover') { revealed = {}; drawPlate(); }
       else if (lk === 'f' && !e.shiftKey && !e.repeat) { e.preventDefault(); favToggle(); } // 按住不放不連續切換
     } else if (R.page === 'quiz') {
