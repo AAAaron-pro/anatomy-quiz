@@ -1715,6 +1715,8 @@
     prSync(); var s = PV.st, dirty = s && !s.done && s.ans && (!!s.cross || Object.keys(s.ans).some(function (k) { return String(s.ans[k] || '').trim(); }));
     return !dirty || confirm('路徑填空還沒交卷，換了之後已填的答案會清掉。確定要換？');
   }
+  function prPick(id) { if (id === prGroup().id || !prLeave()) return false; PV.sel[PV.tab] = id; PV.st = null; return true; } // 題組按鈕與選單共用
+  function prTitle(lead, g) { return '<p class="qstem" lang="en">' + lead + esc(g.title) + '</p>' + (g.zh ? '<p class="muted pr-zh">' + esc(g.zh) + '</p>' : ''); }
   function prCleanup() { if (PV.ro) { PV.ro.disconnect(); PV.ro = null; } if (PV.on) { document.removeEventListener('scroll', prLines, true); removeEventListener('resize', prFitLines); PV.on = false; } PV.drag = null; }
   function prFitLines() { prFit(); prLines(); }
   // 右欄（神經）sticky 釘在捲動範圍上緣；右欄比可視高度還高（扣掉手機底部固定的分頁列與作答列）就退回一般捲動，免得下面的選項永遠捲不到
@@ -1733,7 +1735,9 @@
     if (g && (!PV.st || PV.st.key !== PV.tab + '|' + g.id)) PV.st = prState(g);
     var head = '<div class="work-head wh-quiz">' + drillSeg() + '<h1>路徑・支配</h1><div class="tseg pr-tabs" role="group" aria-label="練習種類">' + PR_TABS.map(function (x) { return '<button type="button" data-prtab="' + x[0] + '" aria-pressed="' + (PV.tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
     if (!g) { w.innerHTML = head + '<div class="work-body"><div class="empty"><div><strong>這一類還沒有題目</strong></div></div></div><div class="work-foot"></div>'; return; }
-    var pick = '<div class="pr-groups" role="group" aria-label="題組">' + gs.map(function (x) { return '<button type="button" class="chip" data-prg="' + esc(x.id) + '" aria-pressed="' + (x.id === g.id) + '">' + ((x.past || []).length ? '<span class="tag past">考古</span>' : '') + '<span lang="en">' + esc(x.title) + '</span></button>'; }).join('') + '</div>';
+    var pick = gs.length > 6 // 題組多時按鈕會佔掉手機好幾屏：改用原生選單
+      ? '<select class="field pr-gsel" id="prGsel" aria-label="選擇題組">' + gs.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === g.id ? ' selected' : '') + '>' + ((x.past || []).length ? '考古・' : '') + esc(x.title + (x.zh ? '｜' + x.zh : '')) + '</option>'; }).join('') + '</select>'
+      : '<div class="pr-groups" role="group" aria-label="題組">' + gs.map(function (x) { return '<button type="button" class="chip" data-prg="' + esc(x.id) + '" aria-pressed="' + (x.id === g.id) + '">' + ((x.past || []).length ? '<span class="tag past">考古</span>' : '') + '<span lang="en">' + esc(x.title) + '</span></button>'; }).join('') + '</div>';
     var b = PV.tab === 'order' ? prOrderHtml(g) : PV.tab === 'fill' ? prFillHtml(g) : g.id === '__cn' ? prCnHtml(g) : prMatchHtml(g);
     w.innerHTML = head + '<div class="work-body">' + pick + b[0] + '</div><div class="work-foot">' + b[1] + '</div>';
     var box = $('#prMatch');
@@ -1757,7 +1761,7 @@
         (s.done ? prMark(ok) : '<span class="pr-mv"><button type="button" class="btn ghost" data-prmv="' + pos + ':-1" aria-label="上移：' + esc(st.en) + '"' + (pos ? '' : ' disabled') + '>' + PR_UP + '</button><button type="button" class="btn ghost" data-prmv="' + pos + ':1" aria-label="下移：' + esc(st.en) + '"' + (pos < n - 1 ? '' : ' disabled') + '>' + PR_DN + '</button></span>') + '</li>';
     }).join('');
     var res = s.done ? '<h2 class="pr-h">正確順序</h2><ol class="pr-key">' + g.stations.map(function (st) { return '<li><span lang="en">' + esc(st.en) + '</span> <small class="zh">' + esc(st.zh || '') + '</small>' + (st.cross ? ' ' + PR_CROSS : '') + '</li>'; }).join('') + '</ol>' + prExplain(g) : '';
-    return [(s.done ? prScore(got, n) : '<p class="qstem" lang="en">Put the stations in order: ' + esc(g.title) + '</p>') + '<ol class="pr-list" id="prOrd">' + rows + '</ol>' + res,
+    return [(s.done ? prScore(got, n) : prTitle('Put the stations in order: ', g)) + '<ol class="pr-list" id="prOrd">' + rows + '</ol>' + res,
       s.done ? '<button type="button" class="btn" data-pragain="1">再排一次</button>' : '<button type="button" class="btn" data-prcheck="1">檢查</button><span class="muted">拖曳左邊的把手，或用上移／下移鈕排列</span>'];
   }
   function prFillHtml(g) {
@@ -1773,7 +1777,7 @@
       ? '<p class="pr-xq ' + (s.crossOk ? 'ok' : 'no') + '">' + prMark(s.crossOk) + ' ' + q + '　你選：' + (s.cross ? '第 ' + esc(s.cross) + ' 站' : '（未選）') + (s.crossOk ? '' : '　正解：第 ' + (xi + 1) + ' 站') + '</p>'
       : '<label class="osel pr-xsel"><span>' + q + '</span><select id="prCross"><option value="">選擇</option>' + g.stations.map(function (st, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === s.cross ? ' selected' : '') + '>第 ' + (i + 1) + ' 站</option>'; }).join('') + '</select></label>';
     var filled = g.stations.filter(function (st, i) { return String(s.ans[i] || '').trim(); }).length;
-    return [(s.done ? prScore(got, n + (xi < 0 ? 0 : 1), s.sec) : '<p class="qstem" lang="en">Write the English name of each station: ' + esc(g.title) + '</p>') + '<ol class="pr-flow">' + boxes + '</ol>' + cx + (s.done ? prExplain(g) : ''),
+    return [(s.done ? prScore(got, n + (xi < 0 ? 0 : 1), s.sec) : prTitle('Write the English name of each station: ', g)) + '<ol class="pr-flow">' + boxes + '</ol>' + cx + (s.done ? prExplain(g) : ''),
       s.done ? '<button type="button" class="btn" data-pragain="1">再做一次</button>' : '<span class="muted mono" id="prFilled">' + filled + ' / ' + n + '</span> <button type="button" class="btn" data-prsubmit="1"' + (s.wait ? ' disabled>比對中…' : '>交卷') + '</button>'];
   }
   function prSubmit() {
@@ -1799,7 +1803,7 @@
         '<span class="pr-to">' + (to ? '→ <span lang="en">' + esc(to) + '</span>' : '未連線') + '</span>' + (s.done ? '<span class="pr-res">' + prMark(ok) + (ok ? '' : ' 正解：<b lang="en">' + esc(p.b) + '</b>') + '</span>' : '') + '</button></li>';
     }).join('');
     var right = s.right.map(function (o, j) { return '<li><button type="button" class="pr-item" data-mr="' + j + '"' + (s.done ? ' aria-disabled="true"' : '') + '><span lang="en">' + esc(o) + '</span></button></li>'; }).join('');
-    return [(s.done ? prScore(got, n) : '<p class="qstem" lang="en">' + esc(g.title) + '</p><p class="muted pr-tip">先點左邊一項，再點右邊要接的那一項；再點一次可以改接。右邊一項可以接很多條線。</p>') +
+    return [(s.done ? prScore(got, n) : prTitle('', g) + '<p class="muted pr-tip">先點左邊一項，再點右邊要接的那一項；再點一次可以改接。右邊一項可以接很多條線。</p>') +
       '<div class="pr-match" id="prMatch"><div class="pr-col"><h2 class="pr-h" lang="en">' + esc(g.left || '') + '</h2><ul>' + left + '</ul></div><div class="pr-col"><h2 class="pr-h" lang="en">' + esc(g.right || '') + '</h2><ul>' + right + '</ul></div><svg class="pr-lines" id="prLines" aria-hidden="true"></svg></div>' + (s.done ? prExplain(g) : ''),
       s.done ? '<button type="button" class="btn" data-pragain="1">再做一次</button>' : '<span class="muted mono">' + linked + ' / ' + n + '</span> <button type="button" class="btn" data-prcheck="1"' + (linked < n ? ' disabled' : '') + '>檢查</button>' + (linked < n ? '<span class="muted">全部連好才能檢查</span>' : '')];
   }
@@ -1821,7 +1825,7 @@
         '<span class="pr-fib" role="group" aria-label="' + esc(c.n) + ' 的纖維（可複選）">' + CN_K.map(function (k) { return '<button type="button" class="chip" lang="en" data-cnf="' + i + ':' + k[0] + '" aria-pressed="' + !!f[k[0]] + '"' + (s.done ? ' disabled' : '') + '>' + k[1] + '</button>'; }).join('') + '</span>' +
         (s.done ? '<span class="pr-res">' + prMark(ok) + (ok ? '' : ' 正解：<b lang="en">' + CN_K.filter(function (k) { return c[k[0]]; }).map(function (k) { return k[1]; }).join(' + ') + '</b>') + '</span>' : '') + '</li>';
     }).join('');
-    return [(s.done ? prScore(got, n) : '<p class="qstem" lang="en">' + esc(g.title) + '</p><p class="muted pr-tip">每一對把有的纖維都按起來：Motor／Sensory／Parasympathetic（可複選）</p>') + '<ol class="pr-cns">' + rows + '</ol>' + (s.done ? prExplain(g) : ''),
+    return [(s.done ? prScore(got, n) : prTitle('', g) + '<p class="muted pr-tip">每一對把有的纖維都按起來：Motor／Sensory／Parasympathetic（可複選）</p>') + '<ol class="pr-cns">' + rows + '</ol>' + (s.done ? prExplain(g) : ''),
       s.done ? '<button type="button" class="btn" data-pragain="1">再做一次</button>' : '<span class="muted mono">' + picked + ' / ' + n + '</span> <button type="button" class="btn" data-prcheck="1"' + (picked < n ? ' disabled' : '') + '>檢查</button>' + (picked < n ? '<span class="muted">每一對至少按一個才能檢查</span>' : '')];
   }
   function prMove(a, b) { var o = PV.st.ord; if (PV.st.done || b < 0 || b >= o.length || a === b) return; o.splice(b, 0, o.splice(a, 1)[0]); }
@@ -1836,7 +1840,7 @@
     if (R.page !== 'path' || !e.target.closest) return;
     var t = e.target, el, s = PV.st;
     if ((el = t.closest('[data-prtab]'))) { if (el.dataset.prtab !== PV.tab && prLeave()) { PV.tab = el.dataset.prtab; PV.st = null; prRedraw('[data-prtab="' + PV.tab + '"]'); } return; }
-    if ((el = t.closest('[data-prg]'))) { if (el.dataset.prg !== prGroup().id && prLeave()) { PV.sel[PV.tab] = el.dataset.prg; PV.st = null; prRedraw('[data-prg="' + el.dataset.prg + '"]'); } return; }
+    if ((el = t.closest('[data-prg]'))) { if (prPick(el.dataset.prg)) prRedraw('[data-prg="' + el.dataset.prg + '"]'); return; }
     if ((el = t.closest('[data-prmv]'))) { var mv = el.dataset.prmv.split(':'), to = +mv[0] + +mv[1]; prMove(+mv[0], to); prRedraw('[data-prmv="' + to + ':' + mv[1] + '"]'); return; }
     if (t.closest('[data-prcheck]')) { prCheck(); return; }
     if (t.closest('[data-prsubmit]')) { prSubmit(); return; }
@@ -1847,7 +1851,10 @@
     if ((el = t.closest('[data-cnf]'))) { var c = el.dataset.cnf.split(':'), f = s.fib[c[0]] = s.fib[c[0]] || {}; f[c[1]] = !f[c[1]]; prRedraw('[data-cnf="' + el.dataset.cnf + '"]'); }
   });
   document.addEventListener('input', function (e) { var x = e.target; if (x.dataset && x.dataset.pf != null && PV.st && PV.st.ans) { PV.st.ans[x.dataset.pf] = x.value; var f = $('#prFilled'); if (f) f.textContent = $$('[data-pf]').filter(function (y) { return y.value.trim(); }).length + ' / ' + $$('[data-pf]').length; } });
-  document.addEventListener('change', function (e) { if (e.target.id === 'prCross' && PV.st) PV.st.cross = e.target.value; });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'prCross' && PV.st) PV.st.cross = e.target.value;
+    if (e.target.id === 'prGsel') { if (prPick(e.target.value)) prRedraw('#prGsel'); else e.target.value = prGroup().id; } // 取消就把選單改回原本的題組
+  });
   document.addEventListener('keydown', function (e) { // Enter 跳下一格；最後一格跳到交叉題或交卷鈕（不直接交）
     var x = e.target; if (!(x.dataset && x.dataset.pf != null) || e.key !== 'Enter') return;
     e.preventDefault(); var nx = $('[data-pf="' + (+x.dataset.pf + 1) + '"]') || $('#prCross') || $('[data-prsubmit]'); if (nx) nx.focus();

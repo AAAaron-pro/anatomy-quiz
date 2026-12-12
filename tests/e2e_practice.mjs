@@ -30,7 +30,10 @@ const small = (p) => ev(p, () => [...document.querySelectorAll('#work button, #w
 const overflow = (p) => ev(p, () => document.documentElement.scrollWidth > innerWidth + 1);
 const order = (p) => ev(p, () => [...document.querySelectorAll('#prOrd .pr-t > span[lang="en"]')].map((s) => s.textContent));
 const tab = async (p, t) => { await click(p, `[data-prtab="${t}"]`); await sleep(150); };
-const group = async (p, id) => { await click(p, `[data-prg="${id}"]`); await sleep(150); };
+// 題組 ≤6 個是按鈕、>6 個是選單（#prGsel）：兩種都照使用者操作切換
+const group = async (p, id) => { await ev(p, (g) => { const s = document.querySelector('#prGsel'); if (s) { s.value = g; s.dispatchEvent(new Event('change', { bubbles: true })); } else document.querySelector(`[data-prg="${g}"]`).click(); }, id); await sleep(150); };
+const curGroup = (p) => ev(p, () => { const s = document.querySelector('#prGsel'); return s ? s.value : (document.querySelector('[data-prg][aria-pressed="true"]') || {}).dataset?.prg; });
+const groupList = (p) => ev(p, () => { const s = document.querySelector('#prGsel'); return s ? [...s.options].map((o) => o.value + ':' + o.textContent.startsWith('考古・')) : [...document.querySelectorAll('[data-prg]')].map((b) => b.dataset.prg + ':' + !!b.querySelector('.tag.past')); });
 
 async function drag(p, touch, fromRow, toRow) { // 真的送滑鼠／觸控事件：瀏覽器自己轉成 Pointer Events
   const pt = await ev(p, (a, b) => { const g = document.querySelectorAll('#prOrd [data-grip]')[a]; g.scrollIntoView({ block: 'center' }); const r = g.getBoundingClientRect(), t = document.querySelectorAll('#prOrd > li')[b].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, t.top + t.height * 0.8]; }, fromRow, toRow);
@@ -78,7 +81,7 @@ for (const id of WITH) {
     });
 
     await check(`${tag} 題組：考古排前面並標「考古」`, async () => {
-      const ids = await ev(p, () => [...document.querySelectorAll('[data-prg]')].map((b) => b.dataset.prg + ':' + !!b.querySelector('.tag.past')));
+      const ids = await groupList(p);
       const want = paths.filter((g) => g.past.length).concat(paths.filter((g) => !g.past.length)).map((g) => g.id + ':' + !!g.past.length);
       assert(ids.join() === want.join(), '題組順序或考古標記不對：' + ids + ' ≠ ' + want);
     });
@@ -228,6 +231,69 @@ for (const id of WITH) {
       const want = K.filter(([k]) => it[0][k]).map(([, l]) => l).join(' + ');
       assert(r.no === 1 && r.txt.includes('正解：' + want), '有錯沒標出來或正解不對：' + JSON.stringify(r) + ' 應為 ' + want);
       assert(await ev(p, () => /考點講義 p\.\d+/.test(document.querySelector('.pr-cite')?.textContent || '')) || !P.cn.cite.some((c) => /^T/.test(c)), '考點講義頁碼沒有顯示成「考點講義 p.N」');
+    });
+
+    await check(`${tag} 每一組都點得到、畫得出來：路徑在排序與填空站數完整、交叉題有無正確；配對長選項換行不撐破版面、每項 ≥44px`, async () => {
+      const open = async (t, gid) => { // 題組按鈕或選單要真的點得到（沒被蓋住、在畫面內、≥44px）
+        await tab(p, t);
+        const hit = await ev(p, (id) => { const b = document.querySelector('#prGsel') || document.querySelector(`[data-prg="${id}"]`); b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.right <= innerWidth + 1 && r.height >= 43.5 && !!e && b.contains(e); }, gid);
+        assert(hit, `${t} 題組 ${gid} 的按鈕／選單點不到或太小`);
+        await group(p, gid);
+        assert(await curGroup(p) === gid, `${gid} 沒有切過去`);
+      };
+      for (const g of paths) {
+        await open('order', g.id);
+        assert(await ev(p, () => document.querySelectorAll('#prOrd > li').length) === g.stations.length, `${g.id} 排序站數不對`);
+        assert(!(await overflow(p)), `${g.id} 排序橫向溢出`);
+        await open('fill', g.id);
+        const s = await ev(p, () => ({ n: document.querySelectorAll('[data-pf]').length, opts: document.querySelectorAll('#prCross option').length }));
+        const cross = g.stations.some((x) => x.cross);
+        assert(s.n === g.stations.length && s.opts === (cross ? g.stations.length + 1 : 0), `${g.id} 填空格數或交叉題不對：` + JSON.stringify(s));
+        assert(!(await overflow(p)), `${g.id} 填空橫向溢出`);
+      }
+      for (const g of matches) {
+        await open('match', g.id);
+        const s = await ev(p, () => ({ l: document.querySelectorAll('[data-ml]').length, r: document.querySelectorAll('[data-mr]').length, bad: [...document.querySelectorAll('.pr-item')].filter((b) => { const r = b.getBoundingClientRect(); return r.height < 43.5 || b.scrollWidth > b.clientWidth + 1; }).map((b) => b.textContent.slice(0, 30)) }));
+        assert(s.l === g.pairs.length && s.r === g.options.length, `${g.id} 左右項數不對：` + JSON.stringify(s));
+        assert(!s.bad.length, `${g.id} 有選項太小或文字被截：` + s.bad);
+        assert(!(await overflow(p)), `${g.id} 配對橫向溢出（scrollWidth > innerWidth）`);
+      }
+      if (matches.length) { // 截圖：選項字最長的那一組
+        const lo = matches.reduce((a, g) => (Math.max(...g.options.map((o) => o.length)) > Math.max(...a.options.map((o) => o.length)) ? g : a));
+        await open('match', lo.id);
+        await ev(p, () => { const b = [...document.querySelectorAll('[data-mr]')].sort((x, y) => y.textContent.length - x.textContent.length)[0]; b.scrollIntoView({ block: 'center' }); });
+        await shot(p, `${id}_${label}_path_longest`);
+      }
+    });
+
+    await check(`${tag} 題組選單：超過 6 組用 select（≥44px、考古・英文｜中文），≤6 組用按鈕；切到最後一組與中間一組都畫得出來、題目下有中文名、沒有橫向捲軸`, async () => {
+      for (const [t, gs] of [['order', paths], ['match', matches.concat(P.cn ? [{ id: '__cn', zh: P.cn.zh, title: P.cn.title, past: P.cn.past }] : [])]]) {
+        if (!gs.length) continue;
+        await tab(p, t);
+        const s = await ev(p, () => { const x = document.querySelector('#prGsel'); return { sel: !!x, btn: document.querySelectorAll('[data-prg]').length, h: x ? x.getBoundingClientRect().height : 0, label: x && x.getAttribute('aria-label'), opts: x ? [...x.options].map((o) => o.textContent) : [] }; });
+        if (gs.length > 6) {
+          assert(s.sel && !s.btn && s.h >= 43.5 && s.label === '選擇題組', `${t} 應該是 ≥44px 的選單：` + JSON.stringify(s).slice(0, 200));
+          const g0 = gs.find((g) => (g.past || []).length) || gs[0];
+          assert(s.opts.includes(((g0.past || []).length ? '考古・' : '') + g0.title + (g0.zh ? '｜' + g0.zh : '')), `${t} 選項文字格式不對：` + s.opts.slice(0, 3));
+        } else assert(!s.sel && s.btn === gs.length, `${t} ≤6 組應該是按鈕`);
+        for (const g of [gs[gs.length - 1], gs[Math.floor(gs.length / 2)]]) {
+          await group(p, g.id);
+          const r = await ev(p, () => ({ items: document.querySelectorAll('#prOrd > li, .pr-item, .pr-cn').length, zh: (document.querySelector('.pr-zh') || {}).textContent || '', over: document.documentElement.scrollWidth > innerWidth }));
+          assert(await curGroup(p) === g.id && r.items > 0, `${t} 切到 ${g.id} 沒畫出來`);
+          if (g.zh) assert(r.zh === g.zh, `${g.id} 題目下沒有中文名：` + r.zh);
+          assert(!r.over, `${t} ${g.id} 有橫向捲軸`);
+        }
+      }
+      // 作答中換題組：選單取消要回到原本的題組（與按鈕共用 prPick／prLeave）
+      if (paths.length > 6) {
+        await tab(p, 'fill'); await group(p, paths[0].id);
+        await ev(p, () => { const el = document.querySelector('[data-pf="0"]'); el.value = 'x'; el.dispatchEvent(new Event('input', { bubbles: true })); window.confirm = () => false; });
+        await group(p, paths[1].id);
+        assert(await curGroup(p) === paths[0].id && await ev(p, () => document.querySelector('[data-pf="0"]').value === 'x'), '作答中用選單換題組、取消後沒有留在原本的題組');
+        await ev(p, () => { window.confirm = () => true; });
+        await group(p, paths[1].id);
+      }
+      await tab(p, 'match'); await shot(p, `${id}_${label}_path_select`);
     });
 
     if (touch) await check(`${tag} 觸控：各分頁可點元素 ≥44px、沒有橫向溢出`, async () => {
