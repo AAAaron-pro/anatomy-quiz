@@ -17,17 +17,16 @@
 :root[data-unit="neuro"][data-theme="dark"]{--teal:#a3a6ea}
 :root[data-unit="muscle"][data-theme="dark"]{--teal:#f2677c}
 
-/* 和首頁同一個質感：單元色的柔光背景、浮起的面板、圓角與分頁選取用單元色 */
+/* 浮起的面板、圓角與分頁選取用單元色。背景是實色（12-09 拿掉單元色柔光漸層：R2 無意義漸層，b13 D17） */
 :root{--r:16px;--f-display:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
-body{background:radial-gradient(70% 60% at 60% 35%,color-mix(in srgb,var(--teal) 11%,transparent),transparent 70%) fixed,var(--ground)}
 .panel{border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(16,24,23,.05),0 18px 40px -28px rgba(16,24,23,.35)}
-nav.pages a{border-radius:999px}
+nav.pages a{border-radius:8px}
 nav.pages a[aria-current="page"]{color:#fff;background:var(--teal);box-shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.pages a[aria-current="page"]{color:var(--ground)}}
 :root[data-theme="dark"] nav.pages a[aria-current="page"]{color:var(--ground)}
 .row[aria-current="true"]{background:var(--teal)}
 .thumb[aria-current="true"]{outline-color:var(--teal)}
-.btn{border-radius:999px}
+.btn{border-radius:8px}
 .btn:not(.ghost){background:var(--ink);border-color:var(--ink)}
 h1,h2,h3,.brand{font-family:var(--f-display)}
 
@@ -46,10 +45,43 @@ h1,h2,h3,.brand{font-family:var(--f-display)}
 .hub-link:hover{background:var(--soft)}
 .notes-link{text-decoration:none;color:var(--ink);font-size:18px}
 .search li .s-tier{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--tc)} /* 搜尋結果也看得到標示等級 */
-.sync-dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;margin:0 4px}
+/* 頂列的同步狀態（shared/sync.js）：圓點＋文字，點一下用 toast 說明。實心綠＝已同步、空心綠＝同步中／尚未上傳、紅＝失敗、空心土黃＝紀錄屬於另一個帳號、灰＝未登入 */
+.sync-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;border:0;border-radius:8px;background:none;flex:none;font:inherit;font-size:12.5px;color:var(--muted);white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.sync-btn:hover{background:var(--soft)}
+.sync-dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:2px solid transparent;background:var(--line);flex:none}
 .sync-dot[data-s="ok"]{background:var(--ok)}
+.sync-dot[data-s="ok"][data-w="busy"],.sync-dot[data-s="ok"][data-w="pend"]{background:transparent;border-color:var(--ok)}
 .sync-dot[data-s="err"]{background:var(--carmine)}
+.sync-dot[data-s="other"]{background:transparent;border-color:var(--ochre)}
 @media (hover:none) and (pointer:coarse){.kbd-only{display:none}}
 /* 直向平板／手機：看圖題的圖放在選項上面，被問的框不會被擠到畫面外 */
 @media (max-width:900px){.qgrid .qimg{order:-1}}
 .btn{white-space:nowrap}
+
+/* 對照表分組：上排講義大段分頁＋上一張／下一張，下面每個小分組一列（左邊組名、右邊按鈕） */
+.tb-nav{display:grid;gap:10px}
+.tb-top{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.tb-groups{margin-left:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tb-groups button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tb-groups .mono{font-size:11.5px}
+.tb-pager{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;color:var(--muted)}
+.btn.tb-step{min-width:44px;width:44px;min-height:44px;padding:0 0 3px;justify-content:center;font-size:22px;line-height:1}
+.btn.tb-step:disabled{opacity:.35}
+.tb-subs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.tb-sub-l{font-size:12.5px;font-weight:600;color:var(--teal);white-space:nowrap}
+.tb-sub{display:flex;flex-wrap:wrap;gap:4px}
+.tb-sub .chip{background:var(--panel)}
+.tb-sub .chip[aria-pressed="true"]{background:var(--ink)}
+.tb-title{font:600 16px/1.4 var(--f-display);margin:2px 0 0}
+.tb-pick{display:none}
+/* 手機：大段分頁與分組按鈕收成一個下拉選單＋上一張／下一張，表格不會被擠到第二屏 */
+@media (max-width:640px){
+  .tb-top .tb-groups,.tb-subs{display:none}
+  .tb-pick{display:block;width:100%;min-height:44px;font-size:16px}
+  .tb-nav{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .tb-pick{grid-row:1;grid-column:1}
+  .tb-top{grid-row:1;grid-column:2}
+  .tb-pager{gap:2px}
+  .tb-pager .mono{display:none}
+  .tb-title{grid-column:1/-1;font-size:15px}
+}

@@ -1,6 +1,6 @@
 # 生殖補題：審查者說明（獨立審查，每輪 10 題）
 
-工作目錄：`C:\Users\88697\Downloads\解剖學-20260924T102451Z-1-001\解剖學\骨頭`（git 分支 hub-v1）。你沒有參與出題，請用懷疑的眼光檢查 `scripts/quiz_extra/repro/rNN.json`。
+工作目錄：anatomy-quiz repo 根目錄（git 分支 hub-v1）。你沒有參與出題，請用懷疑的眼光檢查 `scripts/quiz_extra/repro/rNN.json`。
 
 ## 必做
 1. 先載入技能：用 Skill 工具呼叫 `academic-fact-checker`（事實查核，雙層學術白名單、CoVe）與 `code-reviewer`（資料結構與合約）；照它們的方法做。查核來源以講義（`..\生殖系統\src\data\cards.json`、`units.json` 的講義頁碼內容）與學術來源（Dyce、König、Miller、NAV、PubMed、大學獸醫學系網頁）為準，不採內容農場。

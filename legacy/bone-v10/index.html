@@ -6,7 +6,7 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.png">
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- tesseract.js 不在首屏載入：只有管理員編輯器的 OCR 用得到，由 ensureOcrWorker() 動態載入（鎖版本＋SRI） -->
     <style>
         :root, [data-theme="dark"] {
             --bg-base: #0b0f19;
@@ -2234,25 +2234,29 @@
 
 <!-- Firebase SDK -->
 <script type="module">
+    // Firebase SDK 10.4.0 已是固定版本；ES module 的 import 無法加 integrity（只有 <script src>／modulepreload 能加），殘留風險＝gstatic 本身被竄改。
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
     import { getFirestore, collection, collectionGroup, getDocs, doc, getDoc, setDoc, deleteDoc, writeBatch, query, where } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 
     
-    // 🔐 管理員白名單系統 (Admin Whitelist)
-    const ADMIN_EMAIL_WHITELIST = [
-        "pierceh@gmail.com",
-        "b15609014@ntu.edu.tw",
-        "aaronhuang1205@gmail.com"
-    ];
-
+    // 🔐 管理員判斷：跟新站 shared/cloud.js 一樣讀 Firestore admins/{uid}（firestore.rules：本人可讀、不可寫，名單只在 Firebase 控制台加），
+    // 不在公開 repo 放任何 email。登入後非同步查一次，查到之前／查詢失敗一律當一般使用者。
+    let adminUid = null;
     window.checkIsAdmin = checkIsAdmin;
-    window.ADMIN_EMAIL_WHITELIST = ADMIN_EMAIL_WHITELIST;
     function checkIsAdmin(user) {
         const u = user || currentUser || (typeof auth !== 'undefined' && auth.currentUser) || window.currentUser;
-        if (!u || !u.email) return false;
-        const currentEmail = u.email.trim().toLowerCase();
-        return ADMIN_EMAIL_WHITELIST.some(adminEmail => adminEmail.trim().toLowerCase() === currentEmail);
+        return !!(u && u.uid && u.uid === adminUid);
+    }
+    async function refreshAdminFlag(user) {
+        adminUid = null;
+        let ok = false;
+        try { ok = (await getDoc(doc(db, 'admins', user.uid))).exists(); } catch (e) { ok = false; }
+        const cur = auth.currentUser;
+        if (!ok || !cur || cur.uid !== user.uid) return; // 查詢期間已換帳號／登出：不套用
+        adminUid = user.uid;
+        const b = document.getElementById('nav-editor');
+        if (b) b.style.display = 'inline-block';
     }
 
     // 智慧圖檔讀取 (大小寫不拘容錯)
@@ -2630,28 +2634,38 @@
         badge.innerText = text;
     }
 
+    // tesseract.js：鎖確切版本＋SRI（舊站與新站同源，第三方腳本讀得到 localStorage／IndexedDB，不能用浮動版本 @5）。
+    // 殘留：主檔再用 importScripts 在 worker 裡載 worker.min.js（workerPath）與 tesseract.js-core（corePath）、
+    // 再下載語言資料，這些無法加 integrity。workerPath 明確鎖同一版本；corePath 用主檔內建預設，
+    // 那是 worker.min.js 依其 package.json 寫死的 tesseract.js-core 確切版本，隨主檔版本固定。
+    // 換版本時要一起換 TESS_VER 與 TESS_SRI（sha384，算法見 tests/legacy_test.py 開頭說明）。
+    const TESS_VER = '5.1.1';
+    const TESS_BASE = `https://cdn.jsdelivr.net/npm/tesseract.js@${TESS_VER}/dist`;
+    const TESS_SRI = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'; // 由 npm 的 tesseract.js@5.1.1 dist/tesseract.min.js 算出（jsDelivr /npm/ 原樣提供 npm 檔案）
     let tesseractLoad = null;
     async function ensureOcrWorker() {
         if (ocrWorker) return ocrWorker;
         if (ocrInitPromise) return ocrInitPromise;
-        if (!window.Tesseract) {
+        if (!window.Tesseract && TESS_SRI) { // 沒有 SRI 雜湊就不載第三方腳本
             // OCR 僅管理員編輯器使用：用到時才載入，不擋一般使用者首屏
             tesseractLoad ||= new Promise(r => {
                 const s = document.createElement('script');
-                s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                s.src = `${TESS_BASE}/tesseract.min.js`;
+                s.integrity = TESS_SRI;
+                s.crossOrigin = 'anonymous';
                 s.onload = s.onerror = r;
                 document.head.appendChild(s);
             });
             await tesseractLoad;
         }
         if (!window.Tesseract) {
-            setOcrBadge('warn', '⚠️ 離線無 OCR 套件 (請手輸)');
+            setOcrBadge('warn', '⚠️ OCR 套件未載入 (請手輸)');
             return null;
         }
         ocrInitPromise = (async () => {
             try {
                 setOcrBadge('busy', '⏳ 正在啟動 AI 辨識引擎...');
-                const w = await window.Tesseract.createWorker('eng');
+                const w = await window.Tesseract.createWorker('eng', 1, { workerPath: `${TESS_BASE}/worker.min.js` });
                 await w.setParameters({
                     tessedit_pageseg_mode: '6',
                     tessedit_char_whitelist: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'()/,. "
@@ -2857,6 +2871,7 @@
     onAuthStateChanged(auth, async (user) => {
         if (user) {
             currentUser = user;
+            refreshAdminFlag(user); // 不等：一般使用者流程不變，確認是管理員後才顯示編輯器入口
             try { await setDoc(doc(db, 'users', user.uid), { email: user.email, displayName: user.displayName || '未知學生', lastLogin: Date.now() }, { merge: true }); } catch (e) { console.warn('登入軌跡寫入略過:', e); }
             document.getElementById('login-zone').style.display = 'none';
             document.getElementById('setup-zone').style.display = 'block';
@@ -2890,6 +2905,7 @@
             autoLoadBundledImagesIfMissing().catch(e => console.warn('背景快取圖檔略過:', e));
             await cloudFetchPromise;
         } else {
+            adminUid = null;
             document.getElementById('login-zone').style.display = 'block';
             document.getElementById('setup-zone').style.display = 'none';
             document.getElementById('user-info').style.display = 'none';

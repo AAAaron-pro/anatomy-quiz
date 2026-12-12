@@ -17,6 +17,8 @@ import re
 import sys
 from pathlib import Path
 
+import zh_terms
+
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL = re.compile(r"僅|只有|只具|只在|只剩|唯一|小|短|少|薄|細|弱|窄|淺|微|不明顯|不發達|較不|退化|殘|痕跡|缺|不具|不恆定|不一定|有時|偶|部分|局部|不完整|不全|不同|相反|倒置|顛倒|特化|融合|合併|併入|取代|萎縮|消失|簡單|簡化|雛形|原始|多數|大多|推測|非精子屏障|但")
 NEG = re.compile(r"^(?:[^：:]{0,6}[：:])?\s*(?:無|沒有|缺|不具|未見|不存在)")
@@ -53,7 +55,8 @@ def audit(d: dict, species: list[str] | None = None) -> list[tuple]:
 
 def reviewed() -> set:
     p = ROOT / "scripts" / "sp_audit_ok.json"
-    return {(r["u"], r["k"], r["i"], r["g"], r["t"]) for r in json.loads(p.read_text(encoding="utf-8"))["ok"]} if p.exists() else set()
+    # 判讀時的文字先過台灣用語層（zh_terms 換譯名不算文字改過，b6 D15）
+    return {(r["u"], r["k"], r["i"], r["g"], zh_terms.fix_text(r["t"])) for r in json.loads(p.read_text(encoding="utf-8"))["ok"]} if p.exists() else set()
 
 
 def main() -> None:

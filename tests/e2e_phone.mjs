@@ -29,7 +29,7 @@ const layout = () => {
     if (r.width < 43.5 || r.height < 43.5) small.push((el.id || el.className || el.tagName) + ' ' + (el.textContent || '').trim().slice(0, 12) + ` ${r.width.toFixed(0)}x${r.height.toFixed(0)}`);
   }
   for (const el of document.querySelectorAll('#work, #work *, .top, .top *')) {
-    if (el.closest('.wh-opts,.crop,.strip,.spx-wrap,[hidden]')) continue; // 跨物種大表本身就是可橫滑的表格
+    if (el.closest('.wh-opts,.crop,.strip,.spx-wrap,.tb-wrap,[hidden]')) continue; // 跨物種大表、對照表本身就是可橫滑的表格
     const r = el.getBoundingClientRect(); if (r.width && r.right > W + 1) wide.push(el.tagName + '.' + el.className + ' ' + Math.round(r.right));
   }
   return { small, wide: wide.slice(0, 5), W, tabs: getComputedStyle(document.querySelector('.mtabs')).display, nav: getComputedStyle(document.querySelector('nav.pages')).display };
@@ -79,9 +79,14 @@ for (const u of READY) {
     assert(n1 >= 1 && n1 < n0, `搜尋「${first.en.slice(0, 6)}」後 ${n1}（原 ${n0}）`);
     assert(await ev(p, () => document.activeElement.id === 'pkIn'), '打字時搜尋框失去焦點');
     await p.fillInput('#pkIn', ''); await sleep(200);
-    await ev(p, () => document.querySelector('[data-pkf="exam"]').click()); await sleep(300);
-    const n2 = await ev(p, () => [document.querySelectorAll('.pk').length, document.querySelectorAll('.pk .pk-h .flag').length]);
-    assert(n2[0] <= n0 && n2[0] === n2[1], '考古篩選後應全部帶「考」：' + n2);
+    // 沒有考古構造的單元（骨骼）不畫「考古」篩選（紅隊 D-02：永遠是空的篩選不出現）
+    const hasExam = await ev(p, () => window.VR.STUDY_UNITS.some((k) => window.VR_DATA.units[k].exam));
+    assert((await ev(p, () => !!document.querySelector('[data-pkf="exam"]'))) === hasExam, '「考古」篩選鈕應該' + (hasExam ? '有' : '沒有'));
+    if (hasExam) {
+      await ev(p, () => document.querySelector('[data-pkf="exam"]').click()); await sleep(300);
+      const n2 = await ev(p, () => [document.querySelectorAll('.pk').length, document.querySelectorAll('.pk .pk-h .flag').length]);
+      assert(n2[0] >= 1 && n2[0] <= n0 && n2[0] === n2[1], '考古篩選後應全部帶「考」：' + n2);
+    }
     const txt = await ev(p, () => document.body.innerText); assert(!SIMPLIFIED.test(txt), '速查出現簡體字：' + txt.match(SIMPLIFIED));
     await ev(p, () => document.querySelector('[data-pkf="all"]').click());
     await ev(p, () => document.querySelector('.pk .pk-h').click()); await sleep(500);

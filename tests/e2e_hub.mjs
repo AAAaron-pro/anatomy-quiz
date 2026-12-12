@@ -179,7 +179,7 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
   const t = await page(820, 1180, true);
   await check('[ipad] 點藏身處先聚焦、不進入；「縮回全景」收回；聚焦後再點圖標才進入', async () => {
     await t.goto(srv.baseUrl + '/'); await sleep(1200); await ev(t, () => scrollTo(0, innerHeight)); await sleep(1800);
-    const b = await ev(t, () => { const r = document.querySelector('[data-spot="bone"] .hide-btn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const b = await ev(t, () => { const r = document.querySelector('[data-spot="bone"] .ico').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await t.clickPoint(b[0], b[1], { useTouch: true }); await sleep(2600);
     let s = await ev(t, () => ({ href: location.pathname, focused: document.getElementById('forest').classList.contains('focused'), open: document.querySelector('[data-spot="bone"]').classList.contains('open'), reset: !document.querySelector('#forest .f-reset').hidden }));
     assert(s.href === '/' && s.focused && s.open && s.reset, '聚焦狀態不對：' + JSON.stringify(s));
@@ -234,7 +234,8 @@ await p.close();
 // 每個單元頁
 // 上鎖單元（shared/release.js）：模擬正式版，所有進入路徑都要擋下；沒鎖的骨骼照常進得去
 lockTests: {
-  const LOCKED = (fs.readFileSync(path.join(ROOT, 'shared', 'release.js'), 'utf8').match(/var LOCKED = \[([^\]]*)\]/)[1].match(/[a-z0-9_-]+/g)) || []; // 跟著 release.js 走
+  const REL = fs.readFileSync(path.join(ROOT, 'shared', 'release.js'), 'utf8'); // 跟著 release.js 走：模擬的是正式版，LOCKED 與 LOCKED_PROD 都算
+  const LOCKED = ['LOCKED', 'LOCKED_PROD'].flatMap((v) => ((REL.match(new RegExp('var ' + v + ' = \\[([^\\]]*)\\]')) || [])[1] || '').match(/[a-z0-9_-]+/g) || []);
   const LOCKED_PAGES = LOCKED.filter((id) => fs.existsSync(path.join(ROOT, id, 'index.html'))); // 有單元頁的上鎖單元（肌肉還沒有）
   if (!LOCKED_PAGES.length) { console.log('SKIP  release.js 沒有上鎖的單元頁，略過上鎖測試'); break lockTests; }
   const lockPage = async (w, h, touch) => { const p = await page(w, h, touch); await p.send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.HUB_FORCE_LOCK = true;' }); return p; };
@@ -256,9 +257,9 @@ lockTests: {
       assert(/校正中|講義待補/.test(say), '沒有說校正中：' + say);
       await mouse(700, 120); await sleep(600);
     }
-    await ev(p, (id) => document.querySelector('[data-spot="' + id + '"] .hide-btn').focus(), LOCKED_PAGES[1] || LOCKED_PAGES[0]); await p.pressKey('Enter'); await sleep(500); await p.pressKey('Enter'); await sleep(900);
+    await ev(p, (id) => document.querySelector('[data-spot="' + id + '"] .ico').focus(), LOCKED_PAGES[1] || LOCKED_PAGES[0]); await p.pressKey('Enter'); await sleep(500); await p.pressKey('Enter'); await sleep(900);
     assert(await ev(p, () => location.pathname) === '/', '鍵盤 Enter 進去了');
-    assert(await ev(p, () => document.activeElement.classList.contains('hide-btn') || !document.activeElement.closest('.ico')), '焦點跑到上鎖圖示上');
+    assert(await ev(p, () => !document.activeElement.closest('.ico')), '焦點跑到上鎖圖示上');
     await ev(p, (id) => { document.querySelector('#forest .f-menu-btn').click(); document.querySelector('#forest [data-find="' + id + '"]').click(); }, LOCKED_PAGES[0]); await sleep(2200);
     assert(!(await ev(p, () => document.getElementById('forest').classList.contains('focused'))), '選單點上鎖單元還是聚焦了');
     assert(await ev(p, () => location.pathname) === '/', '選單進去了');
@@ -270,7 +271,7 @@ lockTests: {
   const t = await lockPage(820, 1180, true);
   await check('[鎖定] 平板：點上鎖藏身處兩次、點圖示都不聚焦不進入，只冒「校正中」', async () => {
     await t.goto(srv.baseUrl + '/'); await sleep(1000); await ev(t, () => scrollTo(0, innerHeight)); await sleep(2000);
-    const b = await ev(t, () => { const r = document.querySelector('[data-spot="avian"] .hide-btn').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const b = await ev(t, () => { const r = document.querySelector('[data-spot="avian"] .ico').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await t.clickPoint(b[0], b[1], { useTouch: true }); await sleep(900);
     const c = await ev(t, () => { const r = document.querySelector('[data-spot="avian"] .ico').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await t.clickPoint(c[0], c[1], { useTouch: true }); await sleep(400); await t.clickPoint(c[0], c[1], { useTouch: true }); await sleep(1500);
@@ -569,7 +570,7 @@ const KEYF = path.resolve(ROOT, '..', '_private_backups', 'hub_image_key.txt');
 if (fs.existsSync(KEYF)) {
   const KEY = fs.readFileSync(KEYF, 'utf8').trim();
   const stub = 'export function onUser(f){setTimeout(()=>f({uid:"t"}),300);return()=>{}}export async function getImageKey(){return ' + JSON.stringify(KEY) + '}' +
-    ['isReady', 'takeRedirectError', 'signIn', 'signOut', 'getProgress', 'putProgress', 'putExamDate', 'touchUser', 'getCorrections', 'putCorrection', 'isAdmin'].map((n) => 'export async function ' + n + '(){return null}').join('');
+    ['isReady', 'takeRedirectError', 'signIn', 'signOut', 'getProgress', 'syncProgress', 'fingerprint', 'putExamDate', 'touchUser', 'getCorrections', 'putCorrection', 'isAdmin'].map((n) => 'export async function ' + n + '(){return null}').join('');
   const p = await page(1440, 900, false); let plain = 0;
   p.client.onSession(p.sessionId, (m, a) => {
     if (m !== 'Fetch.requestPaused') return;

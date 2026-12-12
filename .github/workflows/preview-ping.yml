@@ -3,6 +3,7 @@ name: preview-ping
 on:
   push:
     branches: [hub-v1]
+permissions: {} # 只印一行字，不需要任何權限（b8 B8-08）
 jobs:
   ping:
     runs-on: ubuntu-latest

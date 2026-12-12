@@ -1,0 +1,2052 @@
+{
+ "paths": [
+  {
+   "id": "p_visual",
+   "title": "Visual pathway",
+   "zh": "視覺路徑",
+   "past": [
+    "s10",
+    "c8"
+   ],
+   "cite": [
+    "S041",
+    "S042",
+    "T002"
+   ],
+   "explain": "Photoreceptors → bipolar cells → ganglion cells; ganglion cell axons leave at the optic disc as the optic nerve, cross partially at the optic chiasm and continue as the optic tract to the thalamic nucleus (lateral geniculate nucleus); projection fibers reach the visual cortex.",
+   "explainZh": "感光細胞→雙極細胞→神經節細胞；神經節細胞軸突從視神經盤離開成為視神經，在視交叉部分交叉後成為視徑，到視丘的外側膝狀核，再由投射纖維到視覺皮質。",
+   "stations": [
+    {
+     "en": "Photoreceptors (rods and cones)",
+     "zh": "視覺感受器",
+     "u": "photoreceptor",
+     "accept": [
+      "photoreceptors",
+      "photoreceptor",
+      "rods and cones"
+     ]
+    },
+    {
+     "en": "Bipolar cells",
+     "zh": "雙極細胞",
+     "u": "bipolar-cell",
+     "accept": [
+      "bipolar cell"
+     ]
+    },
+    {
+     "en": "Ganglion cells",
+     "zh": "神經節細胞",
+     "u": "ganglion-cell",
+     "accept": [
+      "ganglion cell"
+     ]
+    },
+    {
+     "en": "Optic disc",
+     "zh": "視神經盤",
+     "u": "optic-disc",
+     "accept": [
+      "blind spot"
+     ]
+    },
+    {
+     "en": "Optic nerve (CN II)",
+     "zh": "視神經",
+     "u": "optic-nerve",
+     "accept": [
+      "optic nerve",
+      "CN II",
+      "N II"
+     ]
+    },
+    {
+     "en": "Optic chiasm",
+     "zh": "視交叉",
+     "u": "optic-chiasm",
+     "accept": [
+      "optic chiasma",
+      "chiasm"
+     ],
+     "cross": true
+    },
+    {
+     "en": "Optic tract",
+     "zh": "視徑",
+     "u": "optic-tract",
+     "accept": []
+    },
+    {
+     "en": "Lateral geniculate nucleus",
+     "zh": "外側膝狀核",
+     "u": "lateral-geniculate-nucleus",
+     "accept": [
+      "LGN",
+      "thalamic nucleus",
+      "lateral geniculate body"
+     ]
+    },
+    {
+     "en": "Projection fibers",
+     "zh": "投射纖維",
+     "u": "projection-fibers",
+     "accept": [
+      "projection fibres",
+      "projection fiber",
+      "optic radiation"
+     ]
+    },
+    {
+     "en": "Visual cortex",
+     "zh": "視覺皮質",
+     "u": "visual-cortex",
+     "accept": [
+      "primary visual cortex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_auditory",
+   "title": "Ascending auditory pathway",
+   "zh": "聽覺上行路徑",
+   "past": [
+    "c8",
+    "c9",
+    "s13"
+   ],
+   "cite": [
+    "U023",
+    "T003",
+    "T002"
+   ],
+   "explain": "Organ of Corti → cochlear nerve → cochlear nucleus; some axons cross in the trapezoid body before the superior olivary complex; then lateral lemniscus → inferior (caudal) colliculus → medial geniculate nucleus → auditory cortex.",
+   "explainZh": "柯蒂氏器→耳蝸神經→耳蝸神經核；部分軸突在斜方體交叉到對側，再到上橄欖複合體；之後經外側蹄系→下丘（尾側丘）→內側膝狀核→聽覺皮質。",
+   "stations": [
+    {
+     "en": "Organ of Corti",
+     "zh": "柯蒂氏器（螺旋器）",
+     "u": "spiral-organ",
+     "accept": [
+      "spiral organ"
+     ]
+    },
+    {
+     "en": "Cochlear nerve",
+     "zh": "耳蝸神經",
+     "u": "",
+     "accept": [
+      "vestibulocochlear nerve",
+      "CN VIII",
+      "cochlear n"
+     ]
+    },
+    {
+     "en": "Cochlear nucleus",
+     "zh": "耳蝸神經核",
+     "u": "cochlear-nuclei",
+     "accept": [
+      "cochlear nuclei"
+     ]
+    },
+    {
+     "en": "Trapezoid body",
+     "zh": "斜方體",
+     "u": "trapezoid-body",
+     "accept": [
+      "ventral acoustic stria"
+     ],
+     "cross": true
+    },
+    {
+     "en": "Superior olivary complex",
+     "zh": "上橄欖複合體",
+     "u": "",
+     "accept": [
+      "superior olivary nucleus",
+      "superior olive"
+     ]
+    },
+    {
+     "en": "Lateral lemniscus",
+     "zh": "外側蹄系",
+     "u": "",
+     "accept": []
+    },
+    {
+     "en": "Inferior colliculus",
+     "zh": "下丘（尾側丘）",
+     "u": "caudal-colliculus",
+     "accept": [
+      "caudal colliculus"
+     ]
+    },
+    {
+     "en": "Medial geniculate nucleus",
+     "zh": "內側膝狀核",
+     "u": "medial-geniculate-nucleus",
+     "accept": [
+      "MGN",
+      "medial geniculate body",
+      "MGB"
+     ]
+    },
+    {
+     "en": "Auditory cortex",
+     "zh": "聽覺皮質",
+     "u": "auditory-cortex",
+     "accept": [
+      "primary auditory cortex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_sound",
+   "title": "Route of sound waves through the ear",
+   "zh": "聲波在耳朵裡的傳遞路線",
+   "past": [
+    "s12",
+    "s13"
+   ],
+   "cite": [
+    "U009",
+    "U011",
+    "U018"
+   ],
+   "explain": "Sound waves pass along the external acoustic meatus and vibrate the tympanic membrane; the ossicles (malleus → incus → stapes) amplify the pressure; the stapes pushes on the oval window; pressure waves move through the fluid of the scala vestibuli, go through the cochlear duct, vibrate the basilar membrane and deflect the hairs of the inner hair cells.",
+   "explainZh": "聲波經外耳道震動鼓膜；聽小骨（鎚骨→砧骨→鐙骨）放大壓力；鐙骨推動卵圓窗，壓力波在前庭階的液體中傳遞，穿過耳蝸管，震動基底膜，使內毛細胞的毛偏折。",
+   "stations": [
+    {
+     "en": "External acoustic meatus",
+     "zh": "外耳道",
+     "u": "external-acoustic-meatus",
+     "accept": [
+      "ear canal",
+      "external ear canal"
+     ]
+    },
+    {
+     "en": "Tympanic membrane",
+     "zh": "鼓膜",
+     "u": "tympanic-membrane",
+     "accept": [
+      "eardrum"
+     ]
+    },
+    {
+     "en": "Malleus",
+     "zh": "鎚骨",
+     "u": "malleus",
+     "accept": []
+    },
+    {
+     "en": "Incus",
+     "zh": "砧骨",
+     "u": "incus",
+     "accept": []
+    },
+    {
+     "en": "Stapes",
+     "zh": "鐙骨",
+     "u": "stapes",
+     "accept": []
+    },
+    {
+     "en": "Oval window",
+     "zh": "卵圓窗",
+     "u": "oval-window",
+     "accept": [
+      "vestibular window"
+     ]
+    },
+    {
+     "en": "Scala vestibuli",
+     "zh": "前庭階",
+     "u": "",
+     "accept": []
+    },
+    {
+     "en": "Cochlear duct",
+     "zh": "耳蝸管",
+     "u": "",
+     "accept": [
+      "scala media"
+     ]
+    },
+    {
+     "en": "Basilar membrane",
+     "zh": "基底膜",
+     "u": "",
+     "accept": []
+    },
+    {
+     "en": "Inner hair cells",
+     "zh": "內毛細胞",
+     "u": "hair-cell",
+     "accept": [
+      "hair cells",
+      "hair cell",
+      "inner hair cell"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_olfactory",
+   "title": "Olfactory pathway",
+   "zh": "嗅覺路徑",
+   "past": [
+    "s11"
+   ],
+   "cite": [
+    "U003",
+    "U004",
+    "C043",
+    "T004"
+   ],
+   "explain": "Bipolar olfactory neurons in the olfactory epithelium send axons (olfactory nerves) through the cribriform plate into the olfactory bulb, where they synapse with mitral cells in the glomeruli; the axons of the mitral cells form the olfactory tract, which reaches the piriform lobe without a relay in the thalamus.",
+   "explainZh": "嗅上皮的雙極嗅覺神經元，軸突（嗅神經）穿過篩板進入嗅球，在絲球體與僧帽細胞形成突觸；僧帽細胞的軸突組成嗅徑，不經視丘直接到梨狀葉。",
+   "stations": [
+    {
+     "en": "Olfactory neurons (olfactory epithelium)",
+     "zh": "嗅覺神經元（嗅上皮）",
+     "u": "olfactory-receptor-neuron",
+     "accept": [
+      "olfactory neuron",
+      "olfactory receptor neuron",
+      "olfactory epithelium"
+     ]
+    },
+    {
+     "en": "Olfactory nerves (CN I)",
+     "zh": "嗅神經",
+     "u": "olfactory-nerve",
+     "accept": [
+      "olfactory nerve",
+      "CN I",
+      "N I"
+     ]
+    },
+    {
+     "en": "Cribriform plate",
+     "zh": "篩板",
+     "u": "cribriform-plate",
+     "accept": []
+    },
+    {
+     "en": "Olfactory bulb (mitral cells)",
+     "zh": "嗅球（僧帽細胞）",
+     "u": "olfactory-bulb",
+     "accept": [
+      "mitral cells",
+      "mitral cell"
+     ]
+    },
+    {
+     "en": "Olfactory tract",
+     "zh": "嗅徑",
+     "u": "lateral-olfactory-tract",
+     "accept": [
+      "olfactory tracts",
+      "lateral olfactory tract"
+     ]
+    },
+    {
+     "en": "Piriform lobe",
+     "zh": "梨狀葉",
+     "u": "piriform-lobe",
+     "accept": [
+      "olfactory cortex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_gustatory",
+   "title": "Gustatory pathway",
+   "zh": "味覺路徑",
+   "past": [],
+   "cite": [
+    "S020"
+   ],
+   "explain": "Taste buds → facial (VII), glossopharyngeal (IX) and vagus (X) nerves → nucleus solitarius → medial lemniscus → thalamic nucleus → gustatory cortex. General sensation of the tongue travels in the trigeminal nerve (V).",
+   "explainZh": "味蕾→顏面神經（VII）、舌咽神經（IX）、迷走神經（X）→孤束核→內側蹄系→視丘核→味覺皮質。舌頭的一般感覺走三叉神經（V）。",
+   "stations": [
+    {
+     "en": "Taste buds",
+     "zh": "味蕾",
+     "u": "taste-bud",
+     "accept": [
+      "taste bud"
+     ]
+    },
+    {
+     "en": "Facial (VII), glossopharyngeal (IX) and vagus (X) nerves",
+     "zh": "顏面、舌咽、迷走神經",
+     "u": "",
+     "accept": [
+      "VII IX X",
+      "CN VII IX X",
+      "facial glossopharyngeal vagus",
+      "facial, glossopharyngeal and vagus nerves",
+      "facial nerve glossopharyngeal nerve vagus nerve"
+     ]
+    },
+    {
+     "en": "Nucleus solitarius",
+     "zh": "孤束核",
+     "u": "nucleus-solitarius",
+     "accept": [
+      "solitary nucleus",
+      "nucleus of the solitary tract"
+     ]
+    },
+    {
+     "en": "Medial lemniscus",
+     "zh": "內側蹄系",
+     "u": "medial-lemniscus",
+     "accept": []
+    },
+    {
+     "en": "Thalamic nucleus",
+     "zh": "視丘核",
+     "u": "thalamus",
+     "accept": [
+      "thalamus"
+     ]
+    },
+    {
+     "en": "Gustatory cortex",
+     "zh": "味覺皮質",
+     "u": "",
+     "accept": [
+      "primary gustatory cortex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_csf",
+   "title": "Flow of cerebrospinal fluid",
+   "zh": "腦脊髓液的流向",
+   "past": [],
+   "cite": [
+    "C022",
+    "C023",
+    "C101"
+   ],
+   "explain": "Choroid plexus → lateral ventricle → interventricular foramen → third ventricle → mesencephalic (cerebral) aqueduct → fourth ventricle → median and lateral apertures → subarachnoid space → arachnoid villi → dural venous sinus (dorsal sagittal sinus).",
+   "explainZh": "脈絡叢→側腦室→室間孔→第三腦室→中腦導水管→第四腦室→正中孔與外側孔→蜘蛛膜下腔→蜘蛛膜絨毛→硬膜靜脈竇（背側矢狀竇）。",
+   "stations": [
+    {
+     "en": "Choroid plexus",
+     "zh": "脈絡叢",
+     "u": "choroid-plexus",
+     "accept": []
+    },
+    {
+     "en": "Lateral ventricle",
+     "zh": "側腦室",
+     "u": "lateral-ventricle",
+     "accept": [
+      "lateral ventricles"
+     ]
+    },
+    {
+     "en": "Interventricular foramen",
+     "zh": "室間孔",
+     "u": "interventricular-foramen",
+     "accept": [
+      "foramen of Monro"
+     ]
+    },
+    {
+     "en": "Third ventricle",
+     "zh": "第三腦室",
+     "u": "third-ventricle",
+     "accept": []
+    },
+    {
+     "en": "Mesencephalic aqueduct",
+     "zh": "中腦導水管",
+     "u": "mesencephalic-aqueduct",
+     "accept": [
+      "cerebral aqueduct"
+     ]
+    },
+    {
+     "en": "Fourth ventricle",
+     "zh": "第四腦室",
+     "u": "fourth-ventricle",
+     "accept": []
+    },
+    {
+     "en": "Median and lateral apertures",
+     "zh": "正中孔與外側孔",
+     "u": "lateral-aperture",
+     "accept": [
+      "median aperture",
+      "lateral aperture",
+      "lateral apertures",
+      "lateral and median apertures",
+      "foramen of Luschka"
+     ]
+    },
+    {
+     "en": "Subarachnoid space",
+     "zh": "蜘蛛膜下腔",
+     "u": "subarachnoid-space",
+     "accept": []
+    },
+    {
+     "en": "Arachnoid villi",
+     "zh": "蜘蛛膜絨毛",
+     "u": "arachnoid-villus",
+     "accept": [
+      "arachnoid villus",
+      "arachnoid granulations"
+     ]
+    },
+    {
+     "en": "Dural venous sinus",
+     "zh": "硬膜靜脈竇（背側矢狀竇）",
+     "u": "dural-venous-sinus",
+     "accept": [
+      "dorsal sagittal sinus",
+      "venous sinus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_aqueous",
+   "title": "Flow of aqueous humor",
+   "zh": "眼房液的流向",
+   "past": [],
+   "cite": [
+    "S038"
+   ],
+   "explain": "Secreted by the ciliary body epithelium into the posterior chamber → through the pupil → anterior chamber → spaces of the iridocorneal angle (pectinate ligament) → scleral venous sinus → veins.",
+   "explainZh": "睫狀體上皮分泌至後房→經過瞳孔→前房→虹膜角膜交界處的腔室（櫛狀韌帶）→鞏膜靜脈竇→回到靜脈。",
+   "stations": [
+    {
+     "en": "Ciliary body epithelium",
+     "zh": "睫狀體上皮",
+     "u": "ciliary-body",
+     "accept": [
+      "ciliary body",
+      "ciliary epithelium"
+     ]
+    },
+    {
+     "en": "Posterior chamber",
+     "zh": "後房",
+     "u": "",
+     "accept": []
+    },
+    {
+     "en": "Pupil",
+     "zh": "瞳孔",
+     "u": "",
+     "accept": []
+    },
+    {
+     "en": "Anterior chamber",
+     "zh": "前房",
+     "u": "",
+     "accept": []
+    },
+    {
+     "en": "Iridocorneal angle (pectinate ligament)",
+     "zh": "虹膜角膜交界（櫛狀韌帶）",
+     "u": "pectinate-ligament",
+     "accept": [
+      "pectinate ligament",
+      "iridocorneal angle"
+     ]
+    },
+    {
+     "en": "Scleral venous sinus",
+     "zh": "鞏膜靜脈竇",
+     "u": "scleral-venous-sinus",
+     "accept": []
+    },
+    {
+     "en": "Veins",
+     "zh": "靜脈",
+     "u": "",
+     "accept": [
+      "vein",
+      "venous circulation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_spinothalamic",
+   "title": "Spinothalamic pathway (pain and temperature)",
+   "zh": "脊髓視丘路徑（痛覺與溫度覺）",
+   "past": [
+    "s2"
+   ],
+   "cite": [
+    "C121"
+   ],
+   "explain": "Pain receptors (free nerve endings) → primary afferent neuron → dorsolateral fasciculus → marginal nucleus and nucleus proprius → projection neuron, whose axon crosses → spinothalamic tract → thalamus → internal capsule → sensory cortex.",
+   "explainZh": "痛覺受器（游離神經末梢）→初級傳入神經元→背外側束→邊緣核與固有核→投射神經元（軸突交叉到對側）→脊髓視丘徑→視丘→內囊→感覺皮質。",
+   "stations": [
+    {
+     "en": "Pain receptors (free nerve endings)",
+     "zh": "痛覺受器（游離神經末梢）",
+     "u": "free-nerve-ending",
+     "accept": [
+      "pain receptors",
+      "pain receptor",
+      "free nerve endings",
+      "nociceptors",
+      "nociceptor",
+      "receptors"
+     ]
+    },
+    {
+     "en": "Primary afferent neuron",
+     "zh": "初級傳入神經元",
+     "u": "primary-afferent-neuron",
+     "accept": [
+      "primary afferent neurons"
+     ]
+    },
+    {
+     "en": "Dorsolateral fasciculus",
+     "zh": "背外側束",
+     "u": "dorsolateral-fasciculus",
+     "accept": []
+    },
+    {
+     "en": "Marginal nucleus and nucleus proprius",
+     "zh": "邊緣核與固有核",
+     "u": "marginal-nucleus",
+     "accept": [
+      "marginal nucleus",
+      "nucleus proprius",
+      "marginal nucleus & nucleus proprius"
+     ]
+    },
+    {
+     "en": "Projection neuron (axon crossing)",
+     "zh": "投射神經元（軸突交叉）",
+     "u": "projection-neuron",
+     "accept": [
+      "projection neuron",
+      "projection neurons"
+     ],
+     "cross": true
+    },
+    {
+     "en": "Spinothalamic tract",
+     "zh": "脊髓視丘徑",
+     "u": "spinothalamic-tract",
+     "accept": []
+    },
+    {
+     "en": "Thalamus",
+     "zh": "視丘",
+     "u": "thalamus",
+     "accept": []
+    },
+    {
+     "en": "Internal capsule",
+     "zh": "內囊",
+     "u": "internal-capsule",
+     "accept": []
+    },
+    {
+     "en": "Sensory cortex",
+     "zh": "感覺皮質",
+     "u": "somatosensory-cortex",
+     "accept": [
+      "somatosensory cortex",
+      "primary somatosensory cortex",
+      "cerebral cortex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_dcml",
+   "title": "Dorsal column–medial lemniscus pathway (discriminative touch and kinesthesia)",
+   "zh": "背柱－內側蹄系路徑（精細觸覺與運動覺）",
+   "past": [],
+   "cite": [
+    "C122",
+    "C111",
+    "T004"
+   ],
+   "explain": "Receptors → primary afferent neuron → fasciculus gracilis (pelvic limb, lower body) / fasciculus cuneatus (thoracic limb, upper body) → nucleus gracilis / medial cuneate nucleus (2nd neuron) in the medulla → decussation → medial lemniscus → thalamus → sensory cortex.",
+   "explainZh": "受器→初級傳入神經元→薄束（後肢、下半身）／楔束（前肢、上半身）→延腦的薄核／內側楔核（第二級神經元）→交叉到對側→內側蹄系→視丘→感覺皮質。",
+   "stations": [
+    {
+     "en": "Receptors",
+     "zh": "受器",
+     "u": "receptor",
+     "accept": [
+      "receptor",
+      "mechanoreceptors",
+      "proprioceptors"
+     ]
+    },
+    {
+     "en": "Primary afferent neuron",
+     "zh": "初級傳入神經元",
+     "u": "primary-afferent-neuron",
+     "accept": [
+      "primary afferent neurons"
+     ]
+    },
+    {
+     "en": "Fasciculus gracilis / fasciculus cuneatus",
+     "zh": "薄束／楔束",
+     "u": "fasciculus-gracilis",
+     "accept": [
+      "fasciculus gracilis",
+      "fasciculus cuneatus",
+      "dorsal column",
+      "fasciculus gracilis and fasciculus cuneatus"
+     ]
+    },
+    {
+     "en": "Nucleus gracilis / medial cuneate nucleus",
+     "zh": "薄核／內側楔核",
+     "u": "nucleus-gracilis",
+     "accept": [
+      "nucleus gracilis",
+      "medial cuneate nucleus",
+      "nucleus gracilis and medial cuneate nucleus"
+     ]
+    },
+    {
+     "en": "Decussation",
+     "zh": "交叉",
+     "u": "",
+     "accept": [
+      "decussation in the medulla",
+      "sensory decussation"
+     ],
+     "cross": true
+    },
+    {
+     "en": "Medial lemniscus",
+     "zh": "內側蹄系",
+     "u": "medial-lemniscus",
+     "accept": []
+    },
+    {
+     "en": "Thalamus",
+     "zh": "視丘",
+     "u": "thalamus",
+     "accept": []
+    },
+    {
+     "en": "Sensory cortex",
+     "zh": "感覺皮質",
+     "u": "somatosensory-cortex",
+     "accept": [
+      "somatosensory cortex",
+      "primary somatosensory cortex",
+      "cerebral cortex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_corticospinal",
+   "title": "Corticospinal (pyramidal) tract: descending motor pathway",
+   "zh": "皮質脊髓徑（錐體徑）：下行運動路徑",
+   "past": [
+    "c13"
+   ],
+   "cite": [
+    "C080",
+    "C111",
+    "T003",
+    "T004"
+   ],
+   "explain": "Upper motor neuron fibers arise in the motor cortex, run through the internal capsule and the crus cerebri, form the pyramid on the ventral surface of the medulla, cross at the pyramidal decussation and descend as the (contralateral) lateral corticospinal tract; the motor output leaves through the ventral root to the motor end plates.",
+   "explainZh": "上運動神經元的纖維起自運動皮質，經內囊、大腦腳，在延腦腹側形成錐體，於錐體交叉交叉到對側，成為外側皮質脊髓徑下行；運動訊號最後由腹根離開脊髓，到運動終板。",
+   "stations": [
+    {
+     "en": "Motor cortex",
+     "zh": "運動皮質",
+     "u": "motor-cortex",
+     "accept": [
+      "primary motor cortex"
+     ]
+    },
+    {
+     "en": "Internal capsule",
+     "zh": "內囊",
+     "u": "internal-capsule",
+     "accept": []
+    },
+    {
+     "en": "Crus cerebri",
+     "zh": "大腦腳",
+     "u": "crus-cerebri",
+     "accept": [
+      "cerebral crus"
+     ]
+    },
+    {
+     "en": "Pyramid (medulla oblongata)",
+     "zh": "錐體（延腦）",
+     "u": "pyramid",
+     "accept": [
+      "pyramid",
+      "pyramids",
+      "pyramidal tract"
+     ]
+    },
+    {
+     "en": "Pyramidal decussation",
+     "zh": "錐體交叉",
+     "u": "pyramidal-decussation",
+     "accept": [
+      "decussation of the pyramids",
+      "pyramidal tract decussation"
+     ],
+     "cross": true
+    },
+    {
+     "en": "Lateral corticospinal tract",
+     "zh": "外側皮質脊髓徑",
+     "u": "corticospinal-tract",
+     "accept": [
+      "corticospinal tract"
+     ]
+    },
+    {
+     "en": "Ventral root",
+     "zh": "腹根",
+     "u": "ventral-root",
+     "accept": []
+    },
+    {
+     "en": "Motor end plates",
+     "zh": "運動終板",
+     "u": "motor-endplate",
+     "accept": [
+      "motor end plate",
+      "motor endplate",
+      "motor endplates"
+     ]
+    }
+   ]
+  }
+ ],
+ "matches": [
+  {
+   "id": "m_eye_muscles",
+   "title": "Extrinsic muscles of the eyeball",
+   "zh": "眼外肌的支配",
+   "left": "Muscle",
+   "right": "Nerve",
+   "past": [
+    "s9"
+   ],
+   "cite": [
+    "S031"
+   ],
+   "pairs": [
+    {
+     "a": "Dorsal rectus",
+     "zh": "背直肌",
+     "u": "dorsal-rectus",
+     "b": "Oculomotor nerve (CN III)"
+    },
+    {
+     "a": "Medial rectus",
+     "zh": "內直肌",
+     "u": "medial-rectus",
+     "b": "Oculomotor nerve (CN III)"
+    },
+    {
+     "a": "Ventral rectus",
+     "zh": "腹直肌",
+     "u": "ventral-rectus",
+     "b": "Oculomotor nerve (CN III)"
+    },
+    {
+     "a": "Lateral rectus",
+     "zh": "外直肌",
+     "u": "lateral-rectus",
+     "b": "Abducent nerve (CN VI)"
+    },
+    {
+     "a": "Retractor bulbi",
+     "zh": "眼球後縮肌",
+     "u": "retractor-bulbi",
+     "b": "Abducent nerve (CN VI)"
+    },
+    {
+     "a": "Dorsal oblique",
+     "zh": "背斜肌",
+     "u": "dorsal-oblique",
+     "b": "Trochlear nerve (CN IV)"
+    },
+    {
+     "a": "Ventral oblique",
+     "zh": "腹斜肌",
+     "u": "ventral-oblique",
+     "b": "Oculomotor nerve (CN III)"
+    },
+    {
+     "a": "Levator palpebrae superioris",
+     "zh": "提上瞼肌",
+     "u": "levator-palpebrae",
+     "b": "Oculomotor nerve (CN III)"
+    }
+   ],
+   "options": [
+    "Oculomotor nerve (CN III)",
+    "Trochlear nerve (CN IV)",
+    "Abducent nerve (CN VI)"
+   ],
+   "explain": "Dorsal oblique = trochlear (IV); lateral rectus and retractor bulbi = abducent (VI); all the others = oculomotor (III).",
+   "explainZh": "背斜肌＝滑車神經（IV）；外直肌與眼球後縮肌＝外旋神經（VI）；其餘都是動眼神經（III）。"
+  },
+  {
+   "id": "m_head_muscles_1",
+   "title": "Muscles of mastication, middle ear and digastric: trigeminal or facial?",
+   "zh": "咀嚼肌、中耳肌與二腹肌：三叉神經還是顏面神經",
+   "left": "Muscle",
+   "right": "Nerve",
+   "past": [],
+   "cite": [
+    "T005",
+    "T006"
+   ],
+   "options": [
+    "Trigeminal nerve (CN V)",
+    "Facial nerve (CN VII)",
+    "Glossopharyngeal nerve (CN IX)",
+    "Hypoglossal nerve (CN XII)"
+   ],
+   "explain": "Table 15.1: the mandibular nerve (V3) supplies the masticatory muscles, tensor tympani, mylohyoid and the rostral part of the digastric; the facial nerve supplies the stapedius and the caudal part of the digastric.",
+   "explainZh": "依腦神經支配總表：下頜神經（V3）支配咀嚼肌、鼓膜張肌、下頜舌骨肌與二腹肌吻側部；顏面神經支配鐙骨肌與二腹肌尾側部。成對記：鼓膜張肌 V、鐙骨肌 VII；二腹肌前 V、後 VII。",
+   "pairs": [
+    {
+     "a": "Masseter muscle",
+     "zh": "咬肌",
+     "u": "",
+     "b": "Trigeminal nerve (CN V)"
+    },
+    {
+     "a": "Temporal muscle",
+     "zh": "顳肌",
+     "u": "",
+     "b": "Trigeminal nerve (CN V)"
+    },
+    {
+     "a": "Medial and lateral pterygoid muscles",
+     "zh": "內、外翼肌",
+     "u": "",
+     "b": "Trigeminal nerve (CN V)"
+    },
+    {
+     "a": "Tensor tympani muscle",
+     "zh": "鼓膜張肌",
+     "u": "tensor-tympani",
+     "b": "Trigeminal nerve (CN V)"
+    },
+    {
+     "a": "Stapedius muscle",
+     "zh": "鐙骨肌",
+     "u": "stapedius",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Mylohyoid muscle",
+     "zh": "下頜舌骨肌",
+     "u": "",
+     "b": "Trigeminal nerve (CN V)"
+    },
+    {
+     "a": "Rostral part of the digastric muscle",
+     "zh": "二腹肌吻側部",
+     "u": "",
+     "b": "Trigeminal nerve (CN V)"
+    },
+    {
+     "a": "Caudal part of the digastric muscle",
+     "zh": "二腹肌尾側部",
+     "u": "",
+     "b": "Facial nerve (CN VII)"
+    }
+   ]
+  },
+  {
+   "id": "m_head_muscles_2",
+   "title": "Muscles of the face, pharynx, larynx, neck and tongue",
+   "zh": "顏面、咽喉、頸部與舌的肌肉",
+   "left": "Muscle",
+   "right": "Nerve",
+   "past": [],
+   "cite": [
+    "T006"
+   ],
+   "options": [
+    "Trigeminal nerve (CN V)",
+    "Facial nerve (CN VII)",
+    "Glossopharyngeal nerve (CN IX)",
+    "Vagus nerve (CN X)",
+    "Accessory nerve (CN XI)",
+    "Hypoglossal nerve (CN XII)"
+   ],
+   "explain": "Table 15.1: facial muscles and eyelid muscles — VII; caudal stylopharyngeal muscle and pharynx — IX; all laryngeal muscles — X (cricothyroid by the cranial laryngeal branch, the others by the caudal laryngeal nerve); trapezius and sternocephalic — XI; lingual musculature — XII.",
+   "explainZh": "依腦神經支配總表：表情肌與眼瞼肌是 VII；尾側莖突咽肌與咽是 IX；喉肌都是 X（環甲肌走前喉支，其餘走後喉神經）；斜方肌與胸骨頭肌是 XI；舌肌是 XII。",
+   "pairs": [
+    {
+     "a": "Facial muscles (mimic)",
+     "zh": "表情肌",
+     "u": "",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Muscles for the eyelids",
+     "zh": "眼瞼的肌肉",
+     "u": "",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Caudal stylopharyngeal muscle",
+     "zh": "尾側莖突咽肌",
+     "u": "",
+     "b": "Glossopharyngeal nerve (CN IX)"
+    },
+    {
+     "a": "Cricothyroid muscle",
+     "zh": "環甲肌",
+     "u": "",
+     "b": "Vagus nerve (CN X)"
+    },
+    {
+     "a": "All laryngeal muscles apart from the cricothyroid",
+     "zh": "環甲肌以外的喉肌",
+     "u": "",
+     "b": "Vagus nerve (CN X)"
+    },
+    {
+     "a": "Trapezius muscle",
+     "zh": "斜方肌",
+     "u": "",
+     "b": "Accessory nerve (CN XI)"
+    },
+    {
+     "a": "Sternocephalic muscle",
+     "zh": "胸骨頭肌",
+     "u": "",
+     "b": "Accessory nerve (CN XI)"
+    },
+    {
+     "a": "Lingual musculature",
+     "zh": "舌肌",
+     "u": "",
+     "b": "Hypoglossal nerve (CN XII)"
+    }
+   ]
+  },
+  {
+   "id": "m_para_targets",
+   "title": "Parasympathetic targets of the cranial nerves",
+   "zh": "腦神經的副交感支配目標",
+   "left": "Target",
+   "right": "Nerve",
+   "past": [],
+   "cite": [
+    "T005",
+    "T006",
+    "C114"
+   ],
+   "options": [
+    "Oculomotor nerve (CN III)",
+    "Facial nerve (CN VII)",
+    "Glossopharyngeal nerve (CN IX)",
+    "Vagus nerve (CN X)"
+   ],
+   "explain": "III: ciliary muscle and pupillary sphincter. VII (intermediate part): lacrimal gland, sublingual and mandibular glands. IX: parotid and buccal glands. X: organs in the pectoral and abdominal cavities.",
+   "explainZh": "III：睫狀肌與瞳孔括約肌。VII（中間部）：淚腺、舌下腺、下頜腺。IX：腮腺與頰腺。X：胸腔與腹腔的器官。",
+   "pairs": [
+    {
+     "a": "Ciliary muscle",
+     "zh": "睫狀肌",
+     "u": "",
+     "b": "Oculomotor nerve (CN III)"
+    },
+    {
+     "a": "Pupillary sphincter muscle",
+     "zh": "瞳孔括約肌",
+     "u": "sphincter-pupillae",
+     "b": "Oculomotor nerve (CN III)"
+    },
+    {
+     "a": "Lacrimal gland",
+     "zh": "淚腺",
+     "u": "lacrimal-gland",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Sublingual gland",
+     "zh": "舌下腺",
+     "u": "",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Mandibular gland",
+     "zh": "下頜腺",
+     "u": "",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Parotid gland",
+     "zh": "腮腺",
+     "u": "",
+     "b": "Glossopharyngeal nerve (CN IX)"
+    },
+    {
+     "a": "Buccal glands",
+     "zh": "頰腺",
+     "u": "",
+     "b": "Glossopharyngeal nerve (CN IX)"
+    },
+    {
+     "a": "Organs in the pectoral and abdominal cavities",
+     "zh": "胸腔與腹腔的器官",
+     "u": "",
+     "b": "Vagus nerve (CN X)"
+    }
+   ]
+  },
+  {
+   "id": "m_para_nuclei",
+   "title": "Parasympathetic origins and their nerves",
+   "zh": "副交感的起源與所走的神經",
+   "left": "Origin",
+   "right": "Nerve",
+   "past": [],
+   "cite": [
+    "C114"
+   ],
+   "options": [
+    "Oculomotor nerve (CN III)",
+    "Facial nerve (CN VII)",
+    "Glossopharyngeal nerve (CN IX)",
+    "Vagus nerve (CN X)",
+    "Pelvic splanchnic nerves"
+   ],
+   "explain": "Cranial division: Edinger–Westphal nucleus — III; superior salivatory nucleus — VII; inferior salivatory nucleus — IX; dorsal motor nucleus of the vagus — X. Sacral division: S2–S4 spinal cord segments — pelvic splanchnic nerves.",
+   "explainZh": "腦神經分支：動眼神經副交感核（Edinger–Westphal）走 III；上唾液核走 VII；下唾液核走 IX；迷走神經背運動核走 X。薦神經分支：S2–S4 脊髓節段走骨盆內臟神經。",
+   "pairs": [
+    {
+     "a": "Edinger–Westphal nucleus",
+     "zh": "動眼神經副交感核",
+     "u": "edinger-westphal-nucleus",
+     "b": "Oculomotor nerve (CN III)"
+    },
+    {
+     "a": "Superior salivatory nucleus",
+     "zh": "上唾液核",
+     "u": "salivatory-nuclei",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Inferior salivatory nucleus",
+     "zh": "下唾液核",
+     "u": "",
+     "b": "Glossopharyngeal nerve (CN IX)"
+    },
+    {
+     "a": "Dorsal motor nucleus of the vagus",
+     "zh": "迷走神經背運動核",
+     "u": "dorsal-motor-nucleus-vagus",
+     "b": "Vagus nerve (CN X)"
+    },
+    {
+     "a": "S2–S4 spinal cord segments",
+     "zh": "S2–S4 脊髓節段",
+     "u": "pelvic-splanchnic-nerves",
+     "b": "Pelvic splanchnic nerves"
+    }
+   ]
+  },
+  {
+   "id": "m_sensory",
+   "title": "Sensory areas of the head and their nerves",
+   "zh": "頭部的感覺區域與神經",
+   "left": "Sensory area",
+   "right": "Nerve",
+   "past": [],
+   "cite": [
+    "T005",
+    "T006",
+    "S020"
+   ],
+   "options": [
+    "Ophthalmic nerve (CN V1)",
+    "Maxillary nerve (CN V2)",
+    "Mandibular nerve (CN V3)",
+    "Facial nerve (CN VII)",
+    "Glossopharyngeal nerve (CN IX)",
+    "Vagus nerve (CN X)"
+   ],
+   "explain": "Table 15.1: V1 — eyeball and conjunctiva; V2 — upper teeth, nose and upper lip; V3 — lower teeth, lower lip and general sensation of the rostral two-thirds of the tongue (lingual nerve); VII (chorda tympani) — taste of the rostral two-thirds; IX — caudal third of the tongue and carotid body; X — skin inside the pinna.",
+   "explainZh": "依腦神經支配總表：V1 管眼球與結膜；V2 管上排牙、鼻與上唇；V3 管下排牙、下唇與舌前 2/3 的一般感覺（舌神經）；VII（鼓索）管舌前 2/3 的味覺；IX 管舌後 1/3 與頸動脈體；X 管耳廓內側皮膚。",
+   "pairs": [
+    {
+     "a": "Eyeball and conjunctiva",
+     "zh": "眼球與結膜",
+     "u": "",
+     "b": "Ophthalmic nerve (CN V1)"
+    },
+    {
+     "a": "Teeth of the upper jaw, upper lip",
+     "zh": "上排牙、上唇",
+     "u": "",
+     "b": "Maxillary nerve (CN V2)"
+    },
+    {
+     "a": "Teeth in the lower jaw, lower lip",
+     "zh": "下排牙、下唇",
+     "u": "",
+     "b": "Mandibular nerve (CN V3)"
+    },
+    {
+     "a": "Rostral two-thirds of the tongue: general sensation",
+     "zh": "舌前 2/3：一般感覺",
+     "u": "",
+     "b": "Mandibular nerve (CN V3)"
+    },
+    {
+     "a": "Rostral two-thirds of the tongue: taste",
+     "zh": "舌前 2/3：味覺",
+     "u": "",
+     "b": "Facial nerve (CN VII)"
+    },
+    {
+     "a": "Caudal third of the tongue",
+     "zh": "舌後 1/3",
+     "u": "",
+     "b": "Glossopharyngeal nerve (CN IX)"
+    },
+    {
+     "a": "Carotid body",
+     "zh": "頸動脈體",
+     "u": "carotid-body",
+     "b": "Glossopharyngeal nerve (CN IX)"
+    },
+    {
+     "a": "Skin inside of the pinna of the ear",
+     "zh": "耳廓內側皮膚",
+     "u": "",
+     "b": "Vagus nerve (CN X)"
+    }
+   ]
+  },
+  {
+   "id": "m_v3_branches",
+   "title": "Branches of the mandibular nerve (V3)",
+   "zh": "下頜神經（V3）的分支",
+   "left": "Target",
+   "right": "Branch",
+   "past": [],
+   "cite": [
+    "T005"
+   ],
+   "options": [
+    "Masticator nerve",
+    "Medial and lateral pterygoideus nerve",
+    "Buccal nerve",
+    "Auriculotemporal nerve",
+    "Inferior alveolar nerve",
+    "Lingual nerve"
+   ],
+   "explain": "Table 15.1: masticator nerve — masseter and temporal muscles; pterygoideus nerve — pterygoid muscles and tensor tympani; buccal nerve — buccal mucosa; auriculotemporal nerve — skin in the facial region; inferior alveolar nerve — mylohyoid, rostral digastric, lower teeth and lower lip; lingual nerve — rostral two-thirds of the lingual mucosa, and carries chorda tympani fibres to the sublingual and mandibular glands.",
+   "explainZh": "依腦神經支配總表：咀嚼肌神經管咬肌與顳肌；翼肌神經管翼肌與鼓膜張肌；頰神經管頰黏膜；耳顳神經管顏面區皮膚；下齒槽神經管下頜舌骨肌、二腹肌吻側部、下排牙與下唇；舌神經管舌前 2/3 黏膜，並帶著鼓索的纖維到舌下腺與下頜腺。",
+   "pairs": [
+    {
+     "a": "Masseter and temporal muscles",
+     "zh": "咬肌與顳肌",
+     "u": "",
+     "b": "Masticator nerve"
+    },
+    {
+     "a": "Tensor tympani muscle",
+     "zh": "鼓膜張肌",
+     "u": "tensor-tympani",
+     "b": "Medial and lateral pterygoideus nerve"
+    },
+    {
+     "a": "Buccal mucosa",
+     "zh": "頰黏膜",
+     "u": "buccal-nerve",
+     "b": "Buccal nerve"
+    },
+    {
+     "a": "Skin in the facial region",
+     "zh": "顏面區皮膚",
+     "u": "",
+     "b": "Auriculotemporal nerve"
+    },
+    {
+     "a": "Mylohyoid muscle and rostral part of the digastric",
+     "zh": "下頜舌骨肌與二腹肌吻側部",
+     "u": "",
+     "b": "Inferior alveolar nerve"
+    },
+    {
+     "a": "Teeth in the lower jaw, lower lip",
+     "zh": "下排牙、下唇",
+     "u": "",
+     "b": "Inferior alveolar nerve"
+    },
+    {
+     "a": "Rostral two-thirds of the lingual mucosa",
+     "zh": "舌前 2/3 黏膜",
+     "u": "lingual-nerve",
+     "b": "Lingual nerve"
+    },
+    {
+     "a": "Sublingual and mandibular glands (fibres from the chorda tympani)",
+     "zh": "舌下腺與下頜腺（來自鼓索的纖維）",
+     "u": "",
+     "b": "Lingual nerve"
+    }
+   ]
+  },
+  {
+   "id": "m_vii_branches",
+   "title": "Branches of the facial nerve (VII)",
+   "zh": "顏面神經（VII）的分支",
+   "left": "Target",
+   "right": "Branch",
+   "past": [],
+   "cite": [
+    "T006"
+   ],
+   "options": [
+    "Stapedius nerve",
+    "Caudal auricular nerve",
+    "Auriculopalpebral nerve",
+    "Cervical branch",
+    "Digastric branch",
+    "Buccal branches",
+    "Intermediate part (chorda tympani and major petrosal nerve)"
+   ],
+   "explain": "Table 15.1: caudal auricular nerve — muscles and skin of the pinna; auriculopalpebral nerve — muscles for the eyelids; cervical branch — muscles for the skin on the neck; digastric branch — caudal part of the digastric; buccal branches — facial (mimic) muscles; intermediate part — taste from the lingual mucosa and parasympathetic fibres to the lacrimal, sublingual and mandibular glands.",
+   "explainZh": "依腦神經支配總表：後耳神經管耳廓的肌肉與皮膚；耳瞼神經管眼瞼的肌肉；頸支管頸部皮肌；二腹肌支管二腹肌尾側部；頰支管表情肌；中間部負責舌黏膜的味覺，以及到淚腺、舌下腺、下頜腺的副交感纖維。",
+   "pairs": [
+    {
+     "a": "Muscles for the pinna of the ear",
+     "zh": "耳廓的肌肉",
+     "u": "",
+     "b": "Caudal auricular nerve"
+    },
+    {
+     "a": "Skin of the pinna of the ear",
+     "zh": "耳廓的皮膚",
+     "u": "",
+     "b": "Caudal auricular nerve"
+    },
+    {
+     "a": "Muscles for the eyelids",
+     "zh": "眼瞼的肌肉",
+     "u": "",
+     "b": "Auriculopalpebral nerve"
+    },
+    {
+     "a": "Muscles for the skin on the neck",
+     "zh": "頸部皮肌",
+     "u": "",
+     "b": "Cervical branch"
+    },
+    {
+     "a": "Caudal part of the digastric muscle",
+     "zh": "二腹肌尾側部",
+     "u": "",
+     "b": "Digastric branch"
+    },
+    {
+     "a": "Facial muscles (mimic)",
+     "zh": "表情肌",
+     "u": "buccal-branches-vii",
+     "b": "Buccal branches"
+    },
+    {
+     "a": "Lingual mucosa (taste)",
+     "zh": "舌黏膜（味覺）",
+     "u": "chorda-tympani",
+     "b": "Intermediate part (chorda tympani and major petrosal nerve)"
+    },
+    {
+     "a": "Lacrimal, sublingual and mandibular glands",
+     "zh": "淚腺、舌下腺、下頜腺",
+     "u": "",
+     "b": "Intermediate part (chorda tympani and major petrosal nerve)"
+    }
+   ]
+  },
+  {
+   "id": "m_xi_branches",
+   "title": "Branches of the accessory nerve (XI)",
+   "zh": "副神經（XI）的兩個分支",
+   "left": "Muscle",
+   "right": "Branch",
+   "past": [],
+   "cite": [
+    "T006"
+   ],
+   "options": [
+    "Dorsal branch",
+    "Ventral branch"
+   ],
+   "explain": "Table 15.1: dorsal branch — brachiocephalic, trapezius and omotransverse muscles; ventral branch — sternocephalic, cleidomastoid and cleido-occipital muscles.",
+   "explainZh": "依腦神經支配總表：背側支管臂頭肌、斜方肌、肩胛橫突肌；腹側支管胸骨頭肌、鎖乳突肌、鎖枕肌。",
+   "pairs": [
+    {
+     "a": "Brachiocephalic muscle",
+     "zh": "臂頭肌",
+     "u": "",
+     "b": "Dorsal branch"
+    },
+    {
+     "a": "Trapezius muscle",
+     "zh": "斜方肌",
+     "u": "",
+     "b": "Dorsal branch"
+    },
+    {
+     "a": "Omotransverse muscle",
+     "zh": "肩胛橫突肌",
+     "u": "",
+     "b": "Dorsal branch"
+    },
+    {
+     "a": "Sternocephalic muscle",
+     "zh": "胸骨頭肌",
+     "u": "",
+     "b": "Ventral branch"
+    },
+    {
+     "a": "Cleidomastoid muscle",
+     "zh": "鎖乳突肌",
+     "u": "",
+     "b": "Ventral branch"
+    },
+    {
+     "a": "Cleido-occipital muscle",
+     "zh": "鎖枕肌",
+     "u": "",
+     "b": "Ventral branch"
+    }
+   ]
+  },
+  {
+   "id": "f_relay",
+   "title": "Visual and auditory relay stations",
+   "zh": "視覺與聽覺的轉接站",
+   "left": "Structure",
+   "right": "Function",
+   "past": [
+    "c8",
+    "c9"
+   ],
+   "cite": [
+    "T002",
+    "T003",
+    "T004"
+   ],
+   "options": [
+    "Visual system (conscious perception)",
+    "Visual system (reflexes)",
+    "Auditory system (conscious perception)",
+    "Auditory system (reflexes and conscious perception)",
+    "Pupillary light reflex",
+    "Auditory pathway: axons from the cochlear nucleus cross over"
+   ],
+   "explain": "Geniculate nuclei (thalamus) serve conscious perception: lateral = visual, medial = auditory. Colliculi (midbrain) serve reflexes: rostral = visual, caudal = auditory. The pretectal region mediates the pupillary light reflex; in the trapezoid body axons from the cochlear nucleus cross to the other side.",
+   "explainZh": "膝狀核（視丘）管有意識的知覺：外側是視覺、內側是聽覺。丘（中腦）管反射：吻側丘是視覺、尾側丘是聽覺。頂蓋前區負責瞳孔光反射；斜方體是耳蝸神經核軸突交叉到對側的地方。",
+   "pairs": [
+    {
+     "a": "Lateral geniculate nucleus",
+     "zh": "外側膝狀核",
+     "u": "lateral-geniculate-nucleus",
+     "b": "Visual system (conscious perception)"
+    },
+    {
+     "a": "Rostral colliculus",
+     "zh": "吻側丘（上丘）",
+     "u": "rostral-colliculus",
+     "b": "Visual system (reflexes)"
+    },
+    {
+     "a": "Medial geniculate nucleus",
+     "zh": "內側膝狀核",
+     "u": "medial-geniculate-nucleus",
+     "b": "Auditory system (conscious perception)"
+    },
+    {
+     "a": "Caudal colliculus",
+     "zh": "尾側丘（下丘）",
+     "u": "caudal-colliculus",
+     "b": "Auditory system (reflexes and conscious perception)"
+    },
+    {
+     "a": "Pretectal region",
+     "zh": "頂蓋前區",
+     "u": "pretectal-region",
+     "b": "Pupillary light reflex"
+    },
+    {
+     "a": "Trapezoid body",
+     "zh": "斜方體",
+     "u": "trapezoid-body",
+     "b": "Auditory pathway: axons from the cochlear nucleus cross over"
+    }
+   ]
+  },
+  {
+   "id": "f_pathways",
+   "title": "Connecting pathways: cerebellar peduncles, crus cerebri, internal capsule",
+   "zh": "連接通路：三對小腦腳、大腦腳、內囊",
+   "left": "Structure",
+   "right": "Function",
+   "past": [
+    "c12"
+   ],
+   "cite": [
+    "T004"
+   ],
+   "options": [
+    "Pathway from cerebellum to brain stem and cerebrum",
+    "Pathway from cerebrum to cerebellum",
+    "Pathway from spinal cord and medulla to cerebellum",
+    "Pathway from cerebrum to brain stem and spinal cord",
+    "Pathway between cerebrum and brain stem, with thalamocortical projections"
+   ],
+   "explain": "Table 6-1: rostral peduncle = out of the cerebellum (to brain stem and cerebrum); middle peduncle and transverse fibers of the pons = cerebrum to cerebellum; caudal peduncle = spinal cord and medulla into the cerebellum. Crus cerebri and internal capsule carry upper motor neuron fibers from the cerebrum; the internal capsule also carries thalamocortical projections.",
+   "explainZh": "依構造功能對照表：吻側小腦腳是小腦往外（到腦幹與大腦）；中小腦腳與橋腦橫纖維是大腦到小腦；尾側小腦腳是脊髓與延腦進小腦。大腦腳與內囊都走大腦下來的上運動神經元纖維，內囊另外還有視丘皮質投射。",
+   "pairs": [
+    {
+     "a": "Rostral cerebellar peduncle",
+     "zh": "吻側小腦腳（小腦上腳）",
+     "u": "rostral-cerebellar-peduncle",
+     "b": "Pathway from cerebellum to brain stem and cerebrum"
+    },
+    {
+     "a": "Middle cerebellar peduncle",
+     "zh": "中小腦腳（小腦中腳）",
+     "u": "middle-cerebellar-peduncle",
+     "b": "Pathway from cerebrum to cerebellum"
+    },
+    {
+     "a": "Pons: transverse fibers",
+     "zh": "橋腦橫纖維",
+     "u": "",
+     "b": "Pathway from cerebrum to cerebellum"
+    },
+    {
+     "a": "Caudal cerebellar peduncle",
+     "zh": "尾側小腦腳（小腦下腳）",
+     "u": "caudal-cerebellar-peduncle",
+     "b": "Pathway from spinal cord and medulla to cerebellum"
+    },
+    {
+     "a": "Crus cerebri",
+     "zh": "大腦腳",
+     "u": "crus-cerebri",
+     "b": "Pathway from cerebrum to brain stem and spinal cord"
+    },
+    {
+     "a": "Internal capsule",
+     "zh": "內囊",
+     "u": "internal-capsule",
+     "b": "Pathway between cerebrum and brain stem, with thalamocortical projections"
+    }
+   ]
+  },
+  {
+   "id": "f_lobes",
+   "title": "Lobes of the cerebrum",
+   "zh": "大腦各葉的功能",
+   "left": "Structure",
+   "right": "Function",
+   "past": [],
+   "cite": [
+    "T004"
+   ],
+   "options": [
+    "Behavior",
+    "Upper motor neuron; conscious perception of somatic, visceral and proprioceptive sensations",
+    "Behavior, hearing, balance",
+    "Vision",
+    "Olfaction (smell)"
+   ],
+   "explain": "Table 6-1: frontal lobe — behavior; frontoparietal lobe (sensorimotor cortex) — upper motor neuron and conscious perception of sensations; temporal lobe — behavior, hearing, balance; occipital lobe — vision; olfactory bulb, peduncle, tract and piriform lobe — olfaction.",
+   "explainZh": "依構造功能對照表：額葉管行為；額頂葉（感覺運動皮質）是上運動神經元與感覺的意識知覺；顳葉管行為、聽覺、平衡；枕葉管視覺；嗅球、嗅腳、嗅徑與梨狀葉管嗅覺。",
+   "pairs": [
+    {
+     "a": "Frontal lobe",
+     "zh": "額葉",
+     "u": "frontal-lobe",
+     "b": "Behavior"
+    },
+    {
+     "a": "Frontoparietal lobe (sensorimotor cortex)",
+     "zh": "額頂葉（感覺運動皮質）",
+     "u": "",
+     "b": "Upper motor neuron; conscious perception of somatic, visceral and proprioceptive sensations"
+    },
+    {
+     "a": "Temporal lobe",
+     "zh": "顳葉",
+     "u": "temporal-lobe",
+     "b": "Behavior, hearing, balance"
+    },
+    {
+     "a": "Occipital lobe",
+     "zh": "枕葉",
+     "u": "occipital-lobe",
+     "b": "Vision"
+    },
+    {
+     "a": "Piriform lobe",
+     "zh": "梨狀葉",
+     "u": "piriform-lobe",
+     "b": "Olfaction (smell)"
+    }
+   ]
+  },
+  {
+   "id": "f_basal",
+   "title": "Basal ganglia and related nuclei",
+   "zh": "基底核與相關的核",
+   "left": "Structure",
+   "right": "Function",
+   "past": [
+    "c2"
+   ],
+   "cite": [
+    "T001",
+    "T002",
+    "T003"
+   ],
+   "options": [
+    "Primary input to the rest of the basal ganglia",
+    "Procedural and associative learning, inhibitory control of action",
+    "Regulates movements at various stages (preparation and execution)",
+    "Outputs to the thalamus and substantia nigra; movements on the subconscious level",
+    "Conductor for inputs from the cortical regions",
+    "Dark (melanin) dopamine-releasing neurons; their degeneration is the ultimate cause of Parkinson's disease"
+   ],
+   "explain": "Corpus striatum — primary input to the rest of the basal ganglia; caudate — learning and inhibitory control of action; putamen — regulates movements at various stages; globus pallidus — outputs to the thalamus and substantia nigra, subconscious movements; claustrum — conductor for cortical inputs; substantia nigra — dopamine-releasing neurons, Parkinson's disease.",
+   "explainZh": "紋狀體是基底核其他部分的主要輸入；尾核管學習與動作的抑制控制；被殼調節動作的各個階段；蒼白球輸出到視丘與黑質、調節下意識的動作；帶狀核像指揮，統合皮質來的輸入；黑質有釋放多巴胺的神經元，退化造成巴金森氏症。",
+   "pairs": [
+    {
+     "a": "Corpus striatum",
+     "zh": "紋狀體",
+     "u": "corpus-striatum",
+     "b": "Primary input to the rest of the basal ganglia"
+    },
+    {
+     "a": "Caudate nucleus",
+     "zh": "尾核",
+     "u": "caudate-nucleus",
+     "b": "Procedural and associative learning, inhibitory control of action"
+    },
+    {
+     "a": "Putamen",
+     "zh": "被殼",
+     "u": "putamen",
+     "b": "Regulates movements at various stages (preparation and execution)"
+    },
+    {
+     "a": "Globus pallidus",
+     "zh": "蒼白球",
+     "u": "globus-pallidus",
+     "b": "Outputs to the thalamus and substantia nigra; movements on the subconscious level"
+    },
+    {
+     "a": "Claustrum",
+     "zh": "帶狀核",
+     "u": "claustrum",
+     "b": "Conductor for inputs from the cortical regions"
+    },
+    {
+     "a": "Substantia nigra",
+     "zh": "黑質",
+     "u": "substantia-nigra",
+     "b": "Dark (melanin) dopamine-releasing neurons; their degeneration is the ultimate cause of Parkinson's disease"
+    }
+   ]
+  },
+  {
+   "id": "f_limbic",
+   "title": "Limbic system",
+   "zh": "邊緣系統各構造的功能",
+   "left": "Structure",
+   "right": "Function",
+   "past": [
+    "c3",
+    "c4"
+   ],
+   "cite": [
+    "T001",
+    "T002"
+   ],
+   "options": [
+    "Affective center: integration of emotion",
+    "Consolidation of short-term into long-term memory; spatial memory",
+    "Fear and revenge; social functions such as mating",
+    "Center of the higher autonomic nervous system",
+    "Reward, pleasure and addiction",
+    "Recollective memory",
+    "Regulation of monoamines such as dopamine and serotonin",
+    "Major output tract of the hippocampus"
+   ],
+   "explain": "Cingulate gyrus — affective center; hippocampus — short-term to long-term memory, spatial memory; amygdaloid body — fear, revenge, social functions; septal area — center of the higher autonomic nervous system; accumbens nucleus — reward, pleasure, addiction; mammillary bodies — recollective memory; habenular nuclei — regulate monoamines; fornix — major output tract of the hippocampus.",
+   "explainZh": "扣帶迴是情緒、情感的整合中心；海馬把短期記憶固化成長期記憶，也管空間記憶；杏仁體與恐懼、報仇和交配等社交功能有關；中隔區是高等自主神經系統的中樞；伏隔核管報酬、快樂與上癮；乳頭體管回憶性記憶；韁核調節多巴胺、血清素等單胺；穹窿是海馬的主要輸出徑。",
+   "pairs": [
+    {
+     "a": "Cingulate gyrus",
+     "zh": "扣帶迴",
+     "u": "cingulate-gyrus",
+     "b": "Affective center: integration of emotion"
+    },
+    {
+     "a": "Hippocampus",
+     "zh": "海馬",
+     "u": "hippocampus",
+     "b": "Consolidation of short-term into long-term memory; spatial memory"
+    },
+    {
+     "a": "Amygdaloid body",
+     "zh": "杏仁體",
+     "u": "amygdala",
+     "b": "Fear and revenge; social functions such as mating"
+    },
+    {
+     "a": "Septal area",
+     "zh": "中隔區",
+     "u": "septal-area",
+     "b": "Center of the higher autonomic nervous system"
+    },
+    {
+     "a": "Accumbens nucleus",
+     "zh": "伏隔核",
+     "u": "nucleus-accumbens",
+     "b": "Reward, pleasure and addiction"
+    },
+    {
+     "a": "Mammillary bodies",
+     "zh": "乳頭體",
+     "u": "mammillary-body",
+     "b": "Recollective memory"
+    },
+    {
+     "a": "Habenular nuclei",
+     "zh": "韁核",
+     "u": "habenular-nucleus",
+     "b": "Regulation of monoamines such as dopamine and serotonin"
+    },
+    {
+     "a": "Fornix",
+     "zh": "穹窿",
+     "u": "fornix",
+     "b": "Major output tract of the hippocampus"
+    }
+   ]
+  },
+  {
+   "id": "f_brainstem",
+   "title": "Brain stem and cerebellum",
+   "zh": "腦幹與小腦構造的功能",
+   "left": "Structure",
+   "right": "Function",
+   "past": [
+    "c10",
+    "c13"
+   ],
+   "cite": [
+    "T003"
+   ],
+   "options": [
+    "Relay in descending motor pathways that effect limb flexion",
+    "States of consciousness: alertness and sleep",
+    "Primary control center for descending pain modulation",
+    "Body posture and locomotion",
+    "Corticobulbar and corticospinal fibers: control of motor functions",
+    "Olivo-cerebellar system: cerebellar motor learning"
+   ],
+   "explain": "Red nucleus — relay in descending motor pathways that effect limb flexion; reticular formation — alertness and sleep; periaqueductal gray — descending pain modulation; cerebellar vermis — body posture and locomotion; pyramidal tracts — corticobulbar and corticospinal fibers for motor control; inferior olivary nucleus — cerebellar motor learning.",
+   "explainZh": "紅核是下行運動路徑的轉接核，管肢體屈曲；網狀結構管清醒與睡眠；導水管周圍灰質是下行疼痛調控的主要中樞；小腦蚓部管身體姿勢與行走；錐體徑包含皮質延髓徑與皮質脊髓徑，控制運動；下橄欖核屬橄欖小腦系統，管小腦的運動學習。",
+   "pairs": [
+    {
+     "a": "Red nucleus",
+     "zh": "紅核",
+     "u": "red-nucleus",
+     "b": "Relay in descending motor pathways that effect limb flexion"
+    },
+    {
+     "a": "Reticular formation",
+     "zh": "網狀結構",
+     "u": "reticular-formation",
+     "b": "States of consciousness: alertness and sleep"
+    },
+    {
+     "a": "Periaqueductal gray",
+     "zh": "導水管周圍灰質",
+     "u": "periaqueductal-gray",
+     "b": "Primary control center for descending pain modulation"
+    },
+    {
+     "a": "Cerebellar vermis",
+     "zh": "小腦蚓部",
+     "u": "cerebellar-vermis",
+     "b": "Body posture and locomotion"
+    },
+    {
+     "a": "Pyramidal tracts",
+     "zh": "錐體徑",
+     "u": "pyramid",
+     "b": "Corticobulbar and corticospinal fibers: control of motor functions"
+    },
+    {
+     "a": "Inferior olivary nucleus",
+     "zh": "下橄欖核",
+     "u": "olivary-nucleus",
+     "b": "Olivo-cerebellar system: cerebellar motor learning"
+    }
+   ]
+  },
+  {
+   "id": "f_dorsal_column",
+   "title": "Proprioceptive tracts and nuclei",
+   "zh": "本體感覺的束與核",
+   "left": "Structure",
+   "right": "Function",
+   "past": [],
+   "cite": [
+    "T004"
+   ],
+   "options": [
+    "Pelvic limb: conscious pathway of general proprioception",
+    "Thoracic limb: general proprioception",
+    "Conscious perception pathway",
+    "Cerebellar pathway",
+    "Projection pathway of somatic afferent sensation from the head"
+   ],
+   "explain": "Table 6-1: fasciculus gracilis and nucleus gracilis — pelvic limb; fasciculus cuneatus — thoracic limb; medial cuneate nucleus — conscious perception pathway; lateral cuneate nucleus — cerebellar pathway; spinal tract of the trigeminal nerve — somatic afferent sensation from the head.",
+   "explainZh": "依構造功能對照表：薄束與薄核管後肢；楔束管前肢；內側楔核走有意識知覺的路徑；外側楔核走小腦的路徑；三叉神經脊束負責頭部的體感覺。",
+   "pairs": [
+    {
+     "a": "Fasciculus gracilis and nucleus gracilis",
+     "zh": "薄束與薄核",
+     "u": "",
+     "b": "Pelvic limb: conscious pathway of general proprioception"
+    },
+    {
+     "a": "Fasciculus cuneatus",
+     "zh": "楔束",
+     "u": "",
+     "b": "Thoracic limb: general proprioception"
+    },
+    {
+     "a": "Medial cuneate nucleus",
+     "zh": "內側楔核",
+     "u": "medial-cuneate-nucleus",
+     "b": "Conscious perception pathway"
+    },
+    {
+     "a": "Lateral cuneate nucleus",
+     "zh": "外側楔核",
+     "u": "lateral-cuneate-nucleus",
+     "b": "Cerebellar pathway"
+    },
+    {
+     "a": "Spinal tract of trigeminal nerve",
+     "zh": "三叉神經脊束",
+     "u": "spinal-tract-v",
+     "b": "Projection pathway of somatic afferent sensation from the head"
+    }
+   ]
+  },
+  {
+   "id": "f_landmarks",
+   "title": "Hypothalamus, lamina terminalis, tuber cinereum, corpus callosum",
+   "zh": "下視丘、終板、灰結節、胼胝體",
+   "left": "Structure",
+   "right": "Function",
+   "past": [],
+   "cite": [
+    "T001",
+    "T002",
+    "T004"
+   ],
+   "options": [
+    "Regulates the osmotic concentration of the blood",
+    "Contains the arcuate nucleus; between the mammillary bodies and the optic chiasm",
+    "White matter connecting the left and right hemispheres",
+    "Visceral functions, autonomic nervous system, pituitary control"
+   ],
+   "explain": "Lamina terminalis contains the OVLT, which regulates the osmotic concentration of the blood; tuber cinereum contains the arcuate nucleus and lies between the mammillary bodies and the optic chiasm; corpus callosum connects the left and right hemispheres; hypothalamus — visceral functions, autonomic nervous system, pituitary control.",
+   "explainZh": "終板內有終板血管器（OVLT），調節血液的滲透壓；灰結節內有弓狀核，位在乳頭體與視交叉之間；胼胝體是連接左右大腦半球的白質；下視丘管內臟功能、自主神經系統與腦下垂體的控制。",
+   "pairs": [
+    {
+     "a": "Lamina terminalis (OVLT)",
+     "zh": "終板",
+     "u": "lamina-terminalis",
+     "b": "Regulates the osmotic concentration of the blood"
+    },
+    {
+     "a": "Tuber cinereum",
+     "zh": "灰結節",
+     "u": "tuber-cinereum",
+     "b": "Contains the arcuate nucleus; between the mammillary bodies and the optic chiasm"
+    },
+    {
+     "a": "Corpus callosum",
+     "zh": "胼胝體",
+     "u": "corpus-callosum",
+     "b": "White matter connecting the left and right hemispheres"
+    },
+    {
+     "a": "Hypothalamus",
+     "zh": "下視丘",
+     "u": "hypothalamus",
+     "b": "Visceral functions, autonomic nervous system, pituitary control"
+    }
+   ]
+  }
+ ],
+ "cn": {
+  "title": "The twelve cranial nerves: motor, sensory, parasympathetic",
+  "zh": "十二對腦神經：運動／感覺／副交感",
+  "past": [],
+  "cite": [
+   "T005",
+   "T006"
+  ],
+  "explain": "Table 15.1: I, II, VIII sensory only; IV, VI, XI, XII motor only; III motor + parasympathetic; V motor + sensory (the parasympathetic fibres running with its branches come from VII and IX); VII, IX, X motor + sensory + parasympathetic.",
+  "explainZh": "依腦神經支配總表：I、II、VIII 只有感覺；IV、VI、XI、XII 只有運動；III 運動＋副交感；V 運動＋感覺（跟著它分支走的副交感纖維來自 VII 與 IX）；VII、IX、X 三種都有。",
+  "items": [
+   {
+    "n": "I",
+    "en": "Olfactory nerve",
+    "zh": "嗅神經",
+    "u": "olfactory-nerve",
+    "m": false,
+    "s": true,
+    "p": false
+   },
+   {
+    "n": "II",
+    "en": "Optic nerve",
+    "zh": "視神經",
+    "u": "optic-nerve",
+    "m": false,
+    "s": true,
+    "p": false
+   },
+   {
+    "n": "III",
+    "en": "Oculomotor nerve",
+    "zh": "動眼神經",
+    "u": "oculomotor-nerve",
+    "m": true,
+    "s": false,
+    "p": true
+   },
+   {
+    "n": "IV",
+    "en": "Trochlear nerve",
+    "zh": "滑車神經",
+    "u": "trochlear-nerve",
+    "m": true,
+    "s": false,
+    "p": false
+   },
+   {
+    "n": "V",
+    "en": "Trigeminal nerve",
+    "zh": "三叉神經",
+    "u": "trigeminal-nerve",
+    "m": true,
+    "s": true,
+    "p": false
+   },
+   {
+    "n": "VI",
+    "en": "Abducent nerve",
+    "zh": "外旋神經",
+    "u": "abducent-nerve",
+    "m": true,
+    "s": false,
+    "p": false
+   },
+   {
+    "n": "VII",
+    "en": "Facial nerve",
+    "zh": "顏面神經",
+    "u": "facial-nerve",
+    "m": true,
+    "s": true,
+    "p": true
+   },
+   {
+    "n": "VIII",
+    "en": "Vestibulocochlear nerve",
+    "zh": "前庭耳蝸神經",
+    "u": "vestibulocochlear-nerve",
+    "m": false,
+    "s": true,
+    "p": false
+   },
+   {
+    "n": "IX",
+    "en": "Glossopharyngeal nerve",
+    "zh": "舌咽神經",
+    "u": "glossopharyngeal-nerve",
+    "m": true,
+    "s": true,
+    "p": true
+   },
+   {
+    "n": "X",
+    "en": "Vagus nerve",
+    "zh": "迷走神經",
+    "u": "vagus-nerve",
+    "m": true,
+    "s": true,
+    "p": true
+   },
+   {
+    "n": "XI",
+    "en": "Accessory nerve",
+    "zh": "副神經",
+    "u": "accessory-nerve",
+    "m": true,
+    "s": false,
+    "p": false
+   },
+   {
+    "n": "XII",
+    "en": "Hypoglossal nerve",
+    "zh": "舌下神經",
+    "u": "hypoglossal-nerve",
+    "m": true,
+    "s": false,
+    "p": false
+   }
+  ]
+ }
+}

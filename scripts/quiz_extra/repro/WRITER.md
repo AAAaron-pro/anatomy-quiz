@@ -1,6 +1,6 @@
 # 生殖補題：出題者說明（每輪 10 題）
 
-工作目錄：`C:\Users\88697\Downloads\解剖學-20260924T102451Z-1-001\解剖學\骨頭`（git 分支 hub-v1）。
+工作目錄：anatomy-quiz repo 根目錄（git 分支 hub-v1）。
 
 ## 要做的事
 1. 讀 `scripts/quiz_extra/repro/plan.json`，取第 N 輪（rounds[N-1]）的 10 個單元 key。

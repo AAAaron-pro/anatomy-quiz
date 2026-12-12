@@ -6,7 +6,8 @@
   add    新題（考古整理方向、補充投影片）；id 已存在就整題取代，所以可以重複套用。
   drop   [題目 id]：之前加過、後來拿掉的題。
   explainFix {題目 id: {explain, explainZh}}：改寫詳解。
-  fnfix  {題目 id: {from: 指紋, opts, q?}}：功能→構造題換成會混淆的干擾項（答案位置不變），必要時改題幹。
+  fnfix  {題目 id: {from: 指紋, opts, q?, also?}}：功能→構造題換成會混淆的干擾項（答案位置不變），必要時改題幹；
+         題幹不能出現只有正解才有的字根（例 Eyelid…→Upper eyelid，b6 D13；檢查在 tests/exam_style_test.py）。also＝前一版套用後的指紋。
   units  {單元 key: {"set": {頂層欄位}, "content": {要整個換掉的 content 欄位}, "examAdd": [[tag, 中文, 英文]]}}
   exam   [單元 key]：考古整理考過的構造，標「考古題出現過」（複習排序也會優先）。
 另有全域 _summary（考古重點整理拆成的條目）與 _ptsFix {題目 id: [條目 id]}：q.pts 只認 _ptsFix 裡人工確認過的對應，沒寫的題目＝沒有對應。
@@ -26,6 +27,7 @@ import sys
 from pathlib import Path
 
 import unit_merge
+import zh_terms
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "scripts" / "exam_style.json"
@@ -58,7 +60,8 @@ def apply_points(uid: str, d: dict, full: dict) -> int:
         else:
             q["ext"] = True  # 延伸題
         # 出題權重（使用者 12-03：考古卷與考古重點是考試最重要的，要多出）：考古卷原題 3、對到考古重點 2、其他 1
-        orig = bool(re.match(r"\d{4} ", q.get("examRef") or ""))
+        # 考古卷原題＝examRef 年份開頭，或「Recalled past exam」（學長姐回憶的考古原題，沒有年份；b6 W2，使用者 12-10 決定也算原題）
+        orig = bool(re.match(r"\d{4} |Recalled past exam", q.get("examRef") or ""))
         w = 3 if orig else 2 if pts else 1
         if w > 1:
             q["w"] = w
@@ -111,12 +114,37 @@ def link_rel(d: dict) -> int:
     return n
 
 
+def _short(uid: str, d: dict, m: dict, st: dict) -> None:
+    """套 short（短題幹／換干擾項）與 explainFix。"""
+    short = m.get("short") or {}
+    for q in d["quiz"]:
+        e = short.get(q["id"])
+        if not e:
+            continue
+        if q["q"] == e["q"] and q.get("opts") == e.get("opts", q.get("opts")):
+            st["short"] += 1  # 已套過
+            continue
+        if sig(q) != e["from"] and sig(q) not in (e.get("also") or []):  # also＝之前短版的指紋（短版再改寫時用）
+            st["stale"].append(q["id"])
+            continue
+        if "opts" in e:
+            assert q.get("opts") and len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] exam_style：{q['id']} 選項數不對或重複"
+            q["opts"] = e["opts"]
+        q["q"] = e["q"]
+        st["short"] += 1
+    for q in d["quiz"]:  # 詳解補充（使用者看不懂的選項等），例：2021 Q19 的 Gut
+        q.update((m.get("explainFix") or {}).get(q["id"]) or {})
+
+
 def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     """回傳統計 {short, stale, add, units, exam, pts}；資料不合規就 AssertionError。"""
     full = (json.loads(SRC.read_text(encoding="utf-8")) if SRC.exists() else {}) if conf is None else conf
     m = full.get(uid) or {}
     st = {"short": 0, "stale": [], "add": 0, "units": 0, "exam": 0, "pts": 0}
     if not m:
+        return st
+    if m.get("textOnly"):  # 神經、肌肉：題庫來源在 repo 外、沒有 _ptsFix，只改題目文字；不跑考古重點對應與 link_rel（否則全部題目會被改成延伸題、加 q.rel）
+        _short(uid, d, m, st)
         return st
     U = d["units"]
     for k, op in (m.get("units") or {}).items():
@@ -150,29 +178,12 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
             elif u.get("tierKey") and u.get("exam"):
                 u["tier"] = "key"
                 u.pop("tierKey")
-    short = m.get("short") or {}
-    for q in d["quiz"]:
-        e = short.get(q["id"])
-        if not e:
-            continue
-        if q["q"] == e["q"] and q.get("opts") == e.get("opts", q.get("opts")):
-            st["short"] += 1  # 已套過
-            continue
-        if sig(q) != e["from"] and sig(q) not in (e.get("also") or []):  # also＝之前短版的指紋（短版再改寫時用）
-            st["stale"].append(q["id"])
-            continue
-        if "opts" in e:
-            assert q.get("opts") and len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] exam_style：{q['id']} 選項數不對或重複"
-            q["opts"] = e["opts"]
-        q["q"] = e["q"]
-        st["short"] += 1
-    for q in d["quiz"]:  # 詳解補充（使用者看不懂的選項等），例：2021 Q19 的 Gut
-        q.update((m.get("explainFix") or {}).get(q["id"]) or {})
+    _short(uid, d, m, st)
     for q in d["quiz"]:  # 功能→構造題的選項與題幹（干擾項改成真的會混淆的構造）；原題改過就不套
         e = (m.get("fnfix") or {}).get(q["id"])
         if not e or (q["opts"] == e["opts"] and q["q"] == e.get("q", q["q"])):
             continue
-        if q["opts"] != e["opts"] and sig(q) != e["from"]:  # 選項已換過（只差題幹）就直接改題幹
+        if q["opts"] != e["opts"] and sig(q) != e["from"] and sig(q) not in (e.get("also") or []):  # 選項已換過（只差題幹）就直接改題幹；also＝之前版本套用後的指紋（改寫已套過的題時用）
             st["stale"].append(q["id"])
             continue
         assert len(e["opts"]) == len(q["opts"]) == len(set(e["opts"])), f"[{uid}] exam_style：{q['id']} fnfix 選項不對"
@@ -206,9 +217,12 @@ def main() -> None:
         d = json.loads(s[s.index("{"): s.rindex("}") + 1])
         st = apply(uid, d)
         unit_merge.apply(uid, d)  # 直接套到組好的檔時，把設定裡還寫舊 key 的地方轉到合併後的單元
+        zh_terms.apply(d)  # 設定裡新寫的中文也換成台灣用語（同 assemble.py 最後一步）
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         assert not SIMPLIFIED.search(text), f"[{uid}] 有簡體字"
+        assert not zh_terms.find(d), f"[{uid}] 有大陸用語：{zh_terms.find(d)}"
         p.write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
+        unit_merge.sync_total(uid, d)
         core = [q for q in d["quiz"] if not q.get("ext")]
         print(f"[{uid}] 短版 {st['short']}、新題 {st['add']}、單元更新 {st['units']}、新標考古 {st['exam']}、對到考古重點 {st['pts']}/{len(d['quiz'])} 題、沒套 {len(st['stale'])}；"
               f"測驗預設 {len(core)} 題（考古重點 {sum(bool(q.get('pts')) for q in core)}、考古卷原題 {sum(not q.get('pts') for q in core)}），延伸題 {len(d['quiz']) - len(core)}")

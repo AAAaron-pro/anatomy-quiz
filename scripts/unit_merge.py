@@ -116,6 +116,14 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
         assert U[p].get("content"), f"[{uid}] unit_merge absorb：主單元 {p} 沒有內容"
         cu, pc = U[c], U[p]["content"]
         parts = pc.setdefault("parts", [])
+        for k, u in U.items():  # 改指主單元（b12 B12-07）或來源把它列在別的單元 parts：從別處搬過來，介紹跟著走
+            op = (u.get("content") or {}).get("parts")
+            if k == p or not op or not any(x[0] == c for x in op):
+                continue
+            moved = next(x for x in op if x[0] == c)
+            u["content"]["parts"] = [x for x in op if x[0] != c]
+            if not any(x[0] == c for x in parts):
+                parts.append(moved)
         cc = cu.pop("content", None)
         if cc:  # 只帶介紹第一段（位置與構成）；子部位自己的「考點」多是推論，不搬，避免把沒根據的句子升格
             old = next((x for x in parts if x[0] == c), None)
@@ -147,6 +155,41 @@ def apply(uid: str, d: dict, conf: dict | None = None) -> dict:
     return st
 
 
+def _study(d: dict) -> tuple[list, list]:
+    """可學的構造（有內容、不是 generic、不是背景構造 ref；runtime/app.js 的 STUDY_UNITS）分成（圖上有框的、沒有框的）。
+    app.js 的 rvUnits／bestMark：複習卡要指著圖上的框，沒有框的構造排不進複習（b12 B12-03）。"""
+    views = {(f, v["id"]): v for f, fig in d.get("figs", {}).items() for v in fig.get("views", [])}
+
+    def framed(k, u):
+        return any(m.get("u") == k for a in u.get("apps") or [] for m in views.get((a.get("fig"), a.get("view")), {}).get("marks", []))
+
+    study = [(k, u) for k, u in d["units"].items() if u.get("content") and not u.get("generic") and u.get("tier") != "ref"]
+    return [k for k, u in study if framed(k, u)], sorted(k for k, u in study if not framed(k, u))
+
+
+def study_total(d: dict) -> int:
+    """首頁進度與考試計畫的分母＝排得進複習的構造數。assemble.py 組裝時也用這一支；tests/units_total_test.py 檢查兩邊一致。
+    管理員校正在網頁上補的框不在 data.js：首頁用 no_frame 的清單對這台快取的校正把它們算回來（shared/merge.js scope，b15 N15-04）"""
+    return len(_study(d)[0])
+
+
+def no_frame(d: dict) -> list:
+    """可學但圖上沒有框的構造（shared/units.js 的 noFrame）：測驗答對會留下複習紀錄，但排不進複習，首頁不把它們算成已學（b15 N15-03）"""
+    return _study(d)[1]
+
+
+def sync_total(uid: str, d: dict) -> None:
+    """直接改寫 data.js 的腳本（這支、exam_style.py、quiz_units.py）寫完後呼叫：排得進複習的構造變了，首頁進度的範圍（shared/units.js 的 total、noFrame）跟著改。"""
+    total, nf = study_total(d), no_frame(d)
+    p = ROOT / "shared" / "units.js"
+    reg = json.loads(p.read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))
+    for u in reg:
+        if u["id"] == uid and (u.get("total") != total or u.get("noFrame") != nf):
+            print(f"[{uid}] shared/units.js 的 total {u.get('total')} → {total}、noFrame {len(u.get('noFrame') or [])} → {len(nf)} 個（記得跑 python scripts/cache_bust.py）")
+            u["total"], u["noFrame"] = total, nf
+            p.write_text("window.HUB_UNITS = " + json.dumps(reg, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+
+
 def main() -> None:
     conf = json.loads(SRC.read_text(encoding="utf-8"))
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
@@ -158,6 +201,7 @@ def main() -> None:
         d = json.loads(s[s.index("{"): s.rindex("}") + 1])
         st = apply(uid, d, conf)
         p.write_text("window.VR_DATA = " + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+        sync_total(uid, d)
         print(f"[{uid}] 單元合併：本次刪 {st['merged']} 個（設定 {len(conf[uid].get('merge') or {})} 組）、跨物種改指主構造 {st['spSee']} 個、小部位併入主單元 {st['absorbed']} 個")
 
 

@@ -111,6 +111,27 @@ try {
   ok('詳解按鈕、離開刷題頁恢復原本行為');
   await p.close();
 
+  // ---- 免洩題（紅隊 b4 I1）：答過並動過選取的題目，之後還沒作答又遇到，不可以先把這題的單元勾出來 ----
+  const z = await br.newPage(); await z.setViewport(1366, 900);
+  await z.goto(srv.baseUrl + '/repro/#quiz'); await sleep(1500);
+  assert.ok(await findQ(z, STEM));
+  await z.evalJs(`document.querySelector('.notes-link').click()`); await z.waitFor(`!!document.querySelector('.qn-chip')`, 8000);
+  await z.evalJs(`document.querySelector('[data-opt="2"]').click()`); await sleep(400);
+  await z.evalJs(`document.querySelector('.qn-chip[data-qk="corpus-luteum"]').click()`); await sleep(50);
+  await z.evalJs(`document.querySelector('.qn-chip[data-qk="corpus-luteum"]').click()`); await sleep(50); // 動過選取（加了又拿掉），剩下這題的單元
+  assert.deepEqual(await z.evalJs(`[...document.querySelectorAll('.qn-chip.on')].map(b => b.dataset.qk)`), ['ovary']);
+  await z.evalJs(`document.querySelector('.qn-x').click()`); await sleep(300);
+  await z.reload(); await sleep(1500);
+  assert.ok(await findQ(z, STEM)); assert.equal(await z.evalJs(`VR.quizQ().answered`), false, '重新整理後這題還沒作答');
+  await z.evalJs(`document.querySelector('.notes-link').click()`); await z.waitFor(`!!document.querySelector('.qn-chip')`, 8000);
+  const again = await z.evalJs(`[...document.querySelectorAll('.qn-chip')].map(b => (b.classList.contains('on') ? '✓' : '') + b.dataset.qk)`);
+  assert.ok(!again.some(k => /^✓/.test(k)) && !again.includes('ovary'), '作答前不可以露出這題的單元：' + again);
+  await z.evalJs(`document.querySelector('[data-opt="2"]').click()`); await sleep(400);
+  assert.deepEqual(await z.evalJs(`[...document.querySelectorAll('.qn-chip.on')].map(b => b.dataset.qk)`), ['ovary'], '作答後照常帶入');
+  assert.deepEqual(jsErrors(z), []);
+  ok('答過並動過選取的題目，還沒作答又遇到時不洩題');
+  await z.close();
+
   // ---- iPad 直向與手機 ----
   for (const [w, h, name] of [[834, 1194, 'iPad 直向'], [390, 844, '手機']]) {
     const q = await br.newPage(); await q.setViewport(w, h, { mobile: true, hasTouch: true });

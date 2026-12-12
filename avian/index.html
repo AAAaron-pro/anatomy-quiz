@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GQI4JTq8ZMs5AlAguyCN+Yyplxh8SKAhYuQq1ReKxV0=' https://www.gstatic.com/firebasejs/ https://apis.google.com/js/api.js https://apis.google.com/_/scs/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://anatomy-quiz-7cb36.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>獸醫禽類解剖圖譜</title>
+<script>try { var th = JSON.parse(localStorage.getItem('hub_theme') || 'null'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); } catch (e) {}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
-<link rel="stylesheet" href="../runtime/app.css?v=a7b345a3">
-<link rel="stylesheet" href="../shared/theme.css?v=7809c7ee">
+<link rel="stylesheet" href="../runtime/app.css?v=2a50005f">
+<link rel="stylesheet" href="../shared/theme.css?v=e60b9c2b">
 </head>
 <body>
 <div class="app">
   <header class="top">
     <a class="hub-link" href="../#unit-avian" aria-label="回到首頁">NTU<b>VM</b></a>
-    <button class="icon-btn" id="railBtn" aria-label="開啟目錄">☰</button>
+    <button class="icon-btn" id="railBtn" aria-label="開啟目錄"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="brand" href="#home">獸醫禽類解剖圖譜</a>
     <nav class="pages" aria-label="頁面">
       <a href="#home" data-p="home">總覽</a>
       <a href="#atlas" data-p="atlas">圖譜</a>
-      <a href="#unit" data-p="unit">單元</a>
+      <a href="#unit" data-p="unit">構造</a>
       <a href="#sp" data-p="sp">跨物種</a>
-      <a href="#quiz" data-p="quiz">測驗</a>
+      <a href="#quiz" data-p="quiz">刷題</a>
       <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
       <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>
     </nav>
@@ -28,28 +30,28 @@
       <input id="q" type="search" placeholder="搜尋構造（英／中）" autocomplete="off" aria-label="搜尋構造">
       <ul id="qlist" hidden></ul>
     </div>
-    <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區">✎</a>
-    <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
-    <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
+    <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></a>
+    <button type="button" class="sync-btn" id="syncBtn" aria-label="雲端同步：未登入"><span class="sync-dot" id="syncDot" data-s="local" aria-hidden="true"></span><span id="syncTxt">未登入</span></button>
+    <button class="icon-btn" id="setBtn" aria-label="設定與備份"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
   </header>
   <div class="page" id="main">
     <aside class="panel rail" id="rail" aria-label="目錄"></aside>
     <section class="panel stage" id="stage" aria-label="講義圖版"></section>
-    <aside class="panel inspector" id="ins" aria-label="單元內容" aria-live="polite"></aside>
+    <aside class="panel inspector" id="ins" aria-label="構造內容" aria-live="polite"></aside>
     <section class="panel work" id="work" hidden></section>
   </div>
 </div>
 <dialog id="zoom" class="zoom" aria-label="放大檢視"><div class="zbar"><button class="icon-btn" data-z="out" aria-label="縮小">−</button><button class="icon-btn" data-z="in" aria-label="放大">＋</button><button class="btn ghost" data-z="fit">重設</button><span class="zhint kbd-only">滾輪縮放、拖曳移動、雙擊放大，Esc 關閉</span><form method="dialog"><button class="icon-btn" aria-label="關閉">✕</button></form></div><div id="zoomStage" class="zstage"><div id="zoomBox" class="qimg"></div></div></dialog>
 <dialog id="settings"></dialog>
 <noscript>這個學習系統需要啟用 JavaScript。</noscript>
-<script src="data.js?v=e72b9c87"></script>
-<script src="../shared/fixes.js?v=236894de"></script>
-<script src="../runtime/migrate.js?v=7124ee1e"></script>
-<script src="../shared/merge.js?v=49e40b00"></script>
-<script src="../shared/plan.js?v=fb51e04e"></script>
-<script src="../shared/release.js?v=8d550c2f"></script>
-<script src="../shared/notes-store.js?v=ecffbcaa"></script>
-<script src="../runtime/app.js?v=95c86280"></script>
-<script type="module" src="../shared/sync.js?v=bb3062e3"></script>
+<script src="data.js?v=b83ec499"></script>
+<script src="../shared/fixes.js?v=e3817ec4"></script>
+<script src="../runtime/migrate.js?v=484cba61"></script>
+<script src="../shared/merge.js?v=d80b82df"></script>
+<script src="../shared/plan.js?v=fc07b965"></script>
+<script src="../shared/release.js?v=712a313e"></script>
+<script src="../shared/notes-store.js?v=49c35581"></script>
+<script src="../runtime/app.js?v=18436a36"></script>
+<script type="module" src="../shared/sync.js?v=417cb41a"></script>
 </body>
 </html>

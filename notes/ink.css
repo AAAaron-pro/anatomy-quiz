@@ -1,8 +1,8 @@
 /* 手寫板（筆記區與單元頁的臨時筆記共用，notes/ink.js）。顏色沿用頁面的變數；紙永遠是淺色，深色模式下墨水才看得清楚 */
 .ink{display:grid;gap:8px}
 .ink .ink-bar{position:sticky;top:-14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px;margin:0 -8px;border-radius:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.ink .ink-bar .ink-seg{display:flex;gap:2px;padding:2px;border-radius:999px;background:var(--soft)}
-.ink .ink-tb{min-width:44px;min-height:44px;border:0;border-radius:999px;background:none;display:inline-grid;place-items:center;padding:0;color:var(--ink)}
+.ink .ink-bar .ink-seg{display:flex;gap:2px;padding:2px;border-radius:8px;background:var(--soft)}
+.ink .ink-tb{min-width:44px;min-height:44px;border:0;border-radius:8px;background:none;display:inline-grid;place-items:center;padding:0;color:var(--ink)}
 .ink .ink-tb[aria-pressed="true"]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 0 0 1.5px var(--ink)}
 .ink .ink-tb.ink-sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .ink .ink-tb.sz i{border-radius:50%;background:var(--ink)}
@@ -12,7 +12,7 @@
 .ink .ink-paper{position:relative;width:100%;border-radius:10px;overflow:hidden;background:linear-gradient(#0000 31px,#9db3ae55 32px) 0 0/100% 32px,var(--sheet,#fdfdf9);box-shadow:inset 0 0 0 1px #c9d2cf}
 .ink .ink-paper canvas{position:absolute;left:0;top:0;width:100%;display:block}
 .ink .ink-live{cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.ink .ink-grow{justify-self:center;min-height:44px;border:1px dashed var(--line);background:none;border-radius:999px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px}
+.ink .ink-grow{justify-self:center;min-height:44px;border:1px dashed var(--line);background:none;border-radius:8px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px}
 .ink svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ink button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .ink button:disabled{cursor:default;opacity:.4}

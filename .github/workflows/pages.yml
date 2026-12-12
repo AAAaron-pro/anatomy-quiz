@@ -24,16 +24,18 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    # actions 鎖在 commit SHA（標籤可以被移動；b8 B8-08），註解是對應的標籤；checkout 不把 token 留在 _site/.git（部署前也不需要推送）
     steps:
-      - uses: actions/checkout@v4
-        with: { ref: main, path: _site }
-      - uses: actions/checkout@v4
-        with: { ref: hub-v1, path: _site/preview }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4（v4.4.0）
+        with: { ref: main, path: _site, persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4（v4.4.0）
+        with: { ref: hub-v1, path: _site/preview, persist-credentials: false }
       - name: 正式版與預覽版都拿掉上鎖單元的資料檔（scripts/pages_prep.sh，優先用 main 的版本）
         run: |
           p=_site/scripts/pages_prep.sh; [ -f "$p" ] || p=_site/preview/scripts/pages_prep.sh
           cp "$p" "$RUNNER_TEMP/prep.sh" && bash "$RUNNER_TEMP/prep.sh" _site
-      - uses: actions/upload-pages-artifact@v3
+      # 注意（b15 B8-08）：這個 action 內部的 action.yml 寫的是 uses: actions/upload-artifact@v4（浮動標籤），傳遞依賴無法從本 repo 鎖住 SHA；升級時要一併檢查
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3（v3.0.1）
         with: { path: _site }
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4（v4.0.5）

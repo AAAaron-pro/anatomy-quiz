@@ -4,10 +4,12 @@
   骨骼  ../骨骼v2/app/data.js        圖片相對於 ../骨骼v2/
   生殖  ../生殖系統/app/data.js      圖片相對於 ../生殖系統/
   禽類  ../禽類解剖/app/data.js      圖片相對於 ../禽類解剖/
-  神經  ../神經/v2/app/data.js       圖片相對於 ../神經/v2/
+  神經  ../神經/v3/app/data.js       圖片相對於 ../神經/v3/
+  肌肉  ../肌肉/v1/app/data.js       圖片相對於 ../肌肉/v1/
 輸出：<unit>/index.html、<unit>/data.js、<unit>/images/**.webp（講義圖不進 git，見 .gitignore）、shared/units.js
 
 用法：python scripts/assemble.py [--only bone,repro]
+      python scripts/assemble.py --patch [--only neuro]   講義來源不在手邊時，只把新的內容修正、英文對照、目錄介紹、台灣用語套到已組好的 data.js
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ import cache_bust
 import exam_style
 import quiz_units
 import unit_merge
+import zh_terms
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT.parent
@@ -32,8 +35,8 @@ UNITS = [
     ("bone", "骨骼", "Osteologia", SRC / "骨骼v2", None),
     ("repro", "生殖系統", "Organa genitalia", SRC / "生殖系統", {"db": "VetRepro_DB_v1", "ls": "VetRepro_v2", "lsV1": "VetRepro_Fallback_v1", "file": "vet-repro-v2"}),
     ("avian", "禽類", "Anatomia avium", SRC / "禽類解剖", None),
-    ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v2", None),
-    ("muscle", "肌肉", "Myologia", None, None),
+    ("neuro", "神經", "Systema nervosum", SRC / "神經" / "v3", None),
+    ("muscle", "肌肉", "Myologia", SRC / "肌肉" / "v1", None),
 ]
 # 學習內容英文為主、中文為輔（使用者 2026-11-30）：圖版標題英文對照在 scripts/en_labels.json；介面文字維持中文
 SIMPLIFIED = re.compile(r"[体阴输肾产发经类图错题练习医兽动鸟猪猫马鸡与这们说时后会对过还没进开关见问记边复颅]")
@@ -43,7 +46,9 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GQI4JTq8ZMs5AlAguyCN+Yyplxh8SKAhYuQq1ReKxV0=' https://www.gstatic.com/firebasejs/ https://apis.google.com/js/api.js https://apis.google.com/_/scs/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://anatomy-quiz-7cb36.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>{title}</title>
+<script>try {{ var th = JSON.parse(localStorage.getItem('hub_theme') || 'null'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); }} catch (e) {{}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="../runtime/app.css">
 <link rel="stylesheet" href="../shared/theme.css">
@@ -57,8 +62,8 @@ TEMPLATE = """<!doctype html>
     <nav class="pages" aria-label="頁面">
       <a href="#home" data-p="home">總覽</a>
       <a href="#atlas" data-p="atlas">圖譜</a>
-      <a href="#unit" data-p="unit">單元</a>
-      <a href="#sp" data-p="sp">跨物種</a>
+      <a href="#unit" data-p="unit">構造</a>
+{sp_link}
       {quiz_link}
       <a href="#review" data-p="review">複習 <span class="badge soft" id="nb-review" hidden></span></a>
       <a href="#mistakes" data-p="mistakes">錯題 <span class="badge" id="nb-mistakes" hidden></span></a>{tables_link}
@@ -69,13 +74,13 @@ TEMPLATE = """<!doctype html>
       <ul id="qlist" hidden></ul>
     </div>
     <a class="icon-btn notes-link" href="../notes/" aria-label="筆記區" title="筆記區">✎</a>
-    <span class="sync-dot" id="syncDot" data-s="local" title="只存在本機（未登入）" aria-hidden="true"></span>
+    <button type="button" class="sync-btn" id="syncBtn" aria-label="雲端同步：未登入"><span class="sync-dot" id="syncDot" data-s="local" aria-hidden="true"></span><span id="syncTxt">未登入</span></button>
     <button class="icon-btn" id="setBtn" aria-label="設定與備份">⚙</button>
   </header>
   <div class="page" id="main">
     <aside class="panel rail" id="rail" aria-label="目錄"></aside>
     <section class="panel stage" id="stage" aria-label="講義圖版"></section>
-    <aside class="panel inspector" id="ins" aria-label="單元內容" aria-live="polite"></aside>
+    <aside class="panel inspector" id="ins" aria-label="構造內容" aria-live="polite"></aside>
     <section class="panel work" id="work" hidden></section>
   </div>
 </div>
@@ -113,14 +118,23 @@ def to_webp(src: Path, dst: Path) -> None:
     im.save(dst, "WEBP", quality=82, method=5)
 
 
-def apply_fixes(uid: str, d: dict) -> None:
-    """套用 scripts/content_fixes.json：只在指定單元／題目的 JSON 裡找原文並取代；找不到就報錯。"""
+def apply_fixes(uid: str, d: dict, patch: bool = False) -> int:
+    """套用 scripts/content_fixes.json：只在指定單元／題目的 JSON 裡找原文並取代；找不到就報錯。
+    patch＝直接套到已組好的 data.js（--patch）：舊修正多半已套過或被後面的修正接續改掉，所以只套「原文還在、改成的字還沒出現」的單元修正；
+    題目在組裝時已換成英文（中文改了 en_quiz 的指紋就對不上），題目修正只能完整組裝。回傳這次套了幾筆。"""
     p = ROOT / "scripts" / "content_fixes.json"
     if not p.exists():
-        return
+        return 0
     fixes = json.loads(p.read_text(encoding="utf-8")).get(uid, [])
     quiz = {q["id"]: i for i, q in enumerate(d["quiz"])}
+    n = 0
     for key, find, repl in fixes:
+        if patch:
+            text = json.dumps(d["units"][key], ensure_ascii=False, separators=(",", ":")) if key in d["units"] else ""
+            if find in text and repl not in text:
+                d["units"][key] = json.loads(text.replace(find, repl))
+                n += 1
+            continue
         if key in d["units"]:
             get, put = (lambda k=key: d["units"][k]), (lambda v, k=key: d["units"].__setitem__(k, v))
         elif key in quiz:
@@ -130,6 +144,8 @@ def apply_fixes(uid: str, d: dict) -> None:
         text = json.dumps(get(), ensure_ascii=False, separators=(",", ":"))
         assert find in text, f"[{uid}] 修正層：{key} 裡找不到「{find}」"
         put(json.loads(text.replace(find, repl)))
+        n += 1
+    return n
 
 
 def apply_mark_fixes(uid: str, d: dict) -> None:
@@ -253,10 +269,6 @@ def align_tiers(uid: str, d: dict) -> list:
     return changed
 
 
-def study_total(d: dict) -> int:
-    return sum(1 for u in d["units"].values() if u.get("content") and not u.get("generic") and u.get("tier") != "ref")
-
-
 def apply_en(uid: str, d: dict) -> None:
     """把 scripts/en_labels.json 的英文對照寫進目錄（tree）、圖版（fig）與視角（view）的 en 欄位。
     每筆存了翻譯當時的中文；中文已改（來源重組或修正）就不套，印出來提醒重譯，畫面退回只顯示中文。"""
@@ -270,19 +282,21 @@ def apply_en(uid: str, d: dict) -> None:
             obj[en_field] = pair[1]
             if len(pair) > 2:  # 第三個值＝查證後改正的中文（例如禽類 p.9「鴻溝」→「後鼻孔裂」），連中文一起換
                 obj[field] = pair[2]
+        elif obj.get(en_field) and (not pair or obj[en_field] == pair[1]):
+            pass  # 已套過（--patch 直接套到組好的檔），或來源自帶英文（神經、肌肉重建版只在這裡補缺的大分類）
         else:
             stale.append(key)
     for sx in d["tree"]:
-        put(sx, "label", m["tree"].get("sex:" + sx["sex"]), "tree sex:" + sx["sex"])
+        put(sx, "label", m.get("tree", {}).get("sex:" + sx["sex"]), "tree sex:" + sx["sex"])
         for br in sx["branches"]:
-            put(br, "label", m["tree"].get(br["id"]), "tree " + br["id"])
+            put(br, "label", m.get("tree", {}).get(br["id"]), "tree " + br["id"])
     for fid, f in d["figs"].items():
-        e = m["figs"].get(fid) or {}
+        e = m.get("figs", {}).get(fid) or {}
         put(f, "title", [e.get("zh"), e.get("en")] if e else None, "fig " + fid)
         if f.get("short") and f["short"] != f["title"]:
             put(f, "short", [e.get("zhShort"), e.get("enShort")] if e.get("enShort") else None, "fig short " + fid, "enShort")
         for v in f["views"]:
-            put(v, "label", m["views"].get(fid + "/" + v["id"]), "view " + fid + "/" + v["id"])
+            put(v, "label", m.get("views", {}).get(fid + "/" + v["id"]), "view " + fid + "/" + v["id"])
     if stale:
         print(f"[{uid}] 英文對照缺 {len(stale)} 筆（中文已改或新增，請更新 scripts/en_labels.json）：", stale[:8])
 
@@ -307,6 +321,30 @@ def apply_tree_intro(uid: str, d: dict) -> None:
     miss = sorted(set(m) - seen)
     if miss:
         print(f"[{uid}] 目錄介紹有 {len(miss)} 個鍵對不上目前的目錄（請更新 scripts/tree_intro.json）：", miss)
+
+
+def apply_table_groups(uid: str, d: dict) -> None:
+    """scripts/table_groups.json：對照表分兩層（講義大段 → 小分組）並照學習順序排（使用者 2026-12-05：平鋪 30 個按鈕太亂）。
+    每張表寫入 group、sub（必要時 short 短名）；表格 id 與設定要一一對上，否則報錯提醒更新。"""
+    p = ROOT / "scripts" / "table_groups.json"
+    cfg = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    groups = cfg.get(uid)
+    if not groups or not d.get("tables"):
+        return
+    by = {t["id"]: t for t in d["tables"]}
+    short = cfg.get("short", {}).get(uid, {})
+    out = []
+    for g in groups:
+        for s in g["subs"]:
+            for i in s["ids"]:
+                assert i in by, f"[{uid}] table_groups.json：找不到對照表 {i}"
+                t = by.pop(i)
+                t.update({"group": g["name"], "sub": s["name"]})
+                if short.get(i):
+                    t["short"] = short[i]
+                out.append(t)
+    assert not by, f"[{uid}] 對照表沒有分組（請補進 scripts/table_groups.json）：{sorted(by)}"
+    d["tables"] = out
 
 
 def apply_en_content(uid: str, d: dict) -> None:
@@ -403,6 +441,88 @@ def apply_en_quiz(uid: str, d: dict) -> None:
         print(f"[{uid}] 題目英譯缺 {len(stale)} 題（維持中文；中文改過或新題，請更新 scripts/en_quiz.json）：", stale[:8])
 
 
+def check_practice(uid: str, x: dict, units: dict) -> dict:
+    """路徑・支配練習題的合約（runtime 的 #path 頁照這個結構畫）；不合就報錯中止組裝。"""
+    def need(ok, msg):
+        if not ok:
+            raise AssertionError(f"[{uid}] scripts/practice/{uid}.json：{msg}")
+
+    def unit_ok(where, u):
+        need(u == "" or u in units, f"{where} 的 u「{u}」不是這個單元的構造 key（沒有對應就寫 \"\"）")
+
+    paths, matches, cn = x.get("paths") or [], x.get("matches") or [], x.get("cn")
+    ids = [g.get("id") for g in paths + matches]
+    need(all(ids) and len(ids) == len(set(ids)), f"id 缺漏或重複：{ids}")
+    for g in paths:
+        st = g.get("stations") or []
+        need(len(st) >= 4, f"路徑 {g['id']} 少於 4 站")
+        need(sum(1 for s in st if s.get("cross")) <= 1, f"路徑 {g['id']} 有不只一站 cross")
+        for i, s in enumerate(st):
+            need(isinstance(s.get("en"), str) and s["en"].strip(), f"路徑 {g['id']} 第 {i + 1} 站沒有 en")
+            need(isinstance(s.get("accept", []), list), f"路徑 {g['id']} 第 {i + 1} 站的 accept 不是清單")
+            unit_ok(f"路徑 {g['id']} 第 {i + 1} 站", s.get("u", ""))
+    for g in matches:
+        pr, opts = g.get("pairs") or [], g.get("options") or []
+        need(len(pr) >= 3, f"配對 {g['id']} 少於 3 對")
+        need(len(opts) == len(set(opts)), f"配對 {g['id']} 的 options 重複")
+        for p in pr:
+            need(isinstance(p.get("a"), str) and p["a"].strip(), f"配對 {g['id']} 有一對沒有 a")
+            need(p.get("b") in opts, f"配對 {g['id']} 的「{p.get('b')}」不在 options")
+            unit_ok(f"配對 {g['id']}「{p['a']}」", p.get("u", ""))
+        need(len({p["b"] for p in pr}) >= 2, f"配對 {g['id']} 的 b 只有一種")
+    if cn is not None:
+        it = cn.get("items") or []
+        need(len(it) == 12, f"cn.items 要剛好 12 筆，現在 {len(it)}")
+        for c in it:
+            need(all(isinstance(c.get(k), bool) for k in ("m", "s", "p")), f"cn {c.get('n')} 的 m／s／p 都要是 true／false")
+            need(c["m"] or c["s"] or c["p"], f"cn {c.get('n')} 的 m／s／p 至少一個 true")
+            need(isinstance(c.get("en"), str) and c["en"].strip(), f"cn {c.get('n')} 沒有 en")
+            unit_ok(f"cn {c.get('n')}", c.get("u", ""))
+    return x
+
+
+def apply_practice(uid: str, d: dict) -> None:
+    """scripts/practice/<unit>.json（路徑排序／填空、支配配對、十二對腦神經）驗證後整份放進 d["practice"]；沒有這個檔的單元不留 practice。
+    要在 unit_merge 之後（u 對的是最後的構造 key）、final_text 之前（中文一起走台灣用語與簡體字檢查）。"""
+    p = ROOT / "scripts" / "practice" / f"{uid}.json"
+    if not p.exists():
+        d.pop("practice", None)
+        return
+    d["practice"] = check_practice(uid, json.loads(p.read_text(encoding="utf-8")), d["units"])
+
+
+def final_text(uid: str, d: dict) -> str:
+    """寫檔前最後一步：大陸用語／異體字換成台灣用語（scripts/zh_terms.py），再檢查簡體字與用語表都是 0。"""
+    n = zh_terms.apply(d)
+    if n:
+        print(f"[{uid}] 台灣用語：改了 {n} 個字串")
+    text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    bad = SIMPLIFIED.findall(text)
+    assert not bad, f"[{uid}] 資料含簡體字：{sorted(set(bad))[:10]}"
+    left = zh_terms.find(d)
+    assert not left, f"[{uid}] 資料含大陸用語：{left[:10]}"
+    return text
+
+
+def patch(only) -> None:
+    """--patch：講義來源（repo 外）不在手邊時，把可重複套用、不需重組的覆寫層直接套到已組好的 <unit>/data.js：
+    內容修正（content_fixes.json 裡還沒套的單元修正）、英文對照（en_labels.json）、目錄介紹（tree_intro.json）、練習題（practice/<unit>.json）、台灣用語（zh_terms.py）。
+    其他層（題目修正、框、分級、en_content、en_quiz、quiz_extra 等）要完整組裝。"""
+    for uid, *_ in UNITS:
+        if only and uid not in only:
+            continue
+        p = ROOT / uid / "data.js"
+        d = load_data(p)
+        n = apply_fixes(uid, d, patch=True)
+        if n:
+            print(f"[{uid}] 修正層：補套 {n} 筆")
+        apply_en(uid, d)
+        apply_tree_intro(uid, d)
+        apply_practice(uid, d)
+        p.write_text("window.VR_DATA = " + final_text(uid, d) + ";\n", encoding="utf-8")
+        print(f"[{uid}] --patch 完成")
+
+
 def build_unit(uid, zh, latin, src: Path, store) -> dict:
     data_p = src / "app" / "data.js"
     if not data_p.exists():
@@ -425,6 +545,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     apply_en(uid, d)
     apply_en_content(uid, d)
     apply_tree_intro(uid, d)
+    apply_table_groups(uid, d)
     if uid in box_rules.TIDY_UNITS:  # 依管理員校正歸納的框規則（補邊、併重複框）；雲端校正過的圖執行時整張覆蓋，不受影響
         print(f"[{uid}] 標籤框規則：", box_rules.tidy(d, src))
     align_tiers(uid, d)
@@ -436,10 +557,12 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     assert len(ids) == len(set(ids)), f"[{uid}] 題目 id 重複"
     if meta.get("spot"):
         d["quiz"] = []  # 使用者要求：骨骼不要文字題，測驗只留圖上指認（填空／4、6 選 1，隨機或整張圖順逆時針）
-    apply_en_quiz(uid, d)
+    if not meta.get("quizEn"):  # 肌肉、神經重建版的題庫本來就用英文寫（另附中文詳解），不走中翻英對照
+        apply_en_quiz(uid, d)
     quiz_units.apply(uid, d)  # 題目↔構造單元人工校正（原本依配圖取標記，配錯圖就連錯單元）；考古重點對應會用到，要在 exam_style 之前
     exam_style.apply(uid, d)  # 考古題風格：短題幹短選項、考古整理補題、補充投影片（scripts/exam_style.json）
     print(f"[{uid}] 單元合併：", unit_merge.apply(uid, d))  # 別名重複的單元併成一個、開口／部位單元跨物種改指主構造（scripts/unit_merge.json）；要在最後，前面各層還認得舊 key
+    apply_practice(uid, d)
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
     if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
         meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")
@@ -455,23 +578,28 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
             rel = Path(img).with_suffix(".webp")
             to_webp(s, out / rel)
             v["img"] = rel.as_posix()
-    text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
-    bad = SIMPLIFIED.findall(text)
-    assert not bad, f"[{uid}] 資料含簡體字：{sorted(set(bad))[:10]}"
+    text = final_text(uid, d)
     assert missing == 0, f"[{uid}] 有 {missing} 張圖片找不到"
     (out / "data.js").write_text("window.VR_DATA = " + text + ";\n", encoding="utf-8")
     link = '\n      <a href="#tables" data-p="tables">對照表</a>' if d.get("tables") else ""
-    quiz_link = '<a href="#spot" data-p="spot">測驗</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">測驗</a>'
-    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link), encoding="utf-8")
-    total = study_total(d)
+    quiz_link = '<a href="#spot" data-p="spot">刷題</a>' if meta.get("spot") else '<a href="#quiz" data-p="quiz">刷題</a>'  # 和手機分頁、頁面標題同名（b6 D11）
+    if meta.get("spotToo"):  # 肌肉：考試有「圖上標號寫名稱」，文字題之外再給看圖指認
+        quiz_link += '\n      <a href="#spot" data-p="spot">看圖指認</a>'
+    if d.get("practice"):  # 路徑排序／填空、支配配對（scripts/practice/<unit>.json）；--patch 不重寫 index.html，加了練習檔的單元要手動補這一行
+        quiz_link += '\n      <a href="#path" data-p="path">路徑・支配</a>'
+    sp_link = "" if meta.get("noSp") else '      <a href="#sp" data-p="sp">跨物種</a>'  # 肌肉、神經沒有跨物種表，改用單元裡的整理表與對照表
+    (out / "index.html").write_text(TEMPLATE.format(id=uid, title=meta["title"], tables_link=link, quiz_link=quiz_link, sp_link=sp_link), encoding="utf-8")
+    total = unit_merge.study_total(d)  # 首頁進度分母＝排得進複習的構造數（和 unit_merge.sync_total 同一支）
     print(f"[{uid}] 單元 {len(d['units'])}（可學 {total}）、圖版 {sum(len(f['views']) for f in d['figs'].values())}、題目 {len(d['quiz'])}")
-    return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "title": meta["title"]}
+    return {"id": uid, "name": zh, "latin": latin, "ready": True, "ls": meta["store"]["ls"], "db": meta["store"].get("db", ""), "lsV1": meta["store"].get("lsV1", ""), "total": total, "noFrame": unit_merge.no_frame(d), "title": meta["title"]}
 
 
 def main() -> None:
     only = None
     if "--only" in sys.argv:
         only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
+    if "--patch" in sys.argv:
+        return patch(only)
     reg_p = ROOT / "shared" / "units.js"
     prev = {}
     if reg_p.exists():

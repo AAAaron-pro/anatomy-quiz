@@ -1,7 +1,8 @@
 /* 手寫／畫畫板：邏輯座標寬 1000、高度可以加長；存成筆畫向量（整數座標＋壓力 0–100），
-   換螢幕大小只是縮放，位置不會跑掉。Apple Pencil 用壓力變粗細；偵測到觸控筆後手指改成捲動（可切換）。 */
+   換螢幕大小只是縮放，位置不會跑掉。Apple Pencil 用壓力變粗細；偵測到觸控筆後手指改成捲動（可切換）。
+   「手指畫」開著時單指畫、兩指一起拖是捲動。清除後的筆畫留一份（cleared()），關掉再打開也還能復原。 */
 const W = 1000, START_H = 700, STEP = 600, MAX_H = 6000;
-export const COLORS = [['#1d2322', '黑'], ['#b3132b', '紅'], ['#0a6a6a', '青'], ['#2f5aa8', '藍'], ['#c27c00', '黃']];
+const COLORS = [['#1d2322', '黑'], ['#b3132b', '紅'], ['#0a6a6a', '青'], ['#2f5aa8', '藍'], ['#c27c00', '黃']];
 const SIZES = [[3, '細'], [6, '中'], [12, '粗']];
 const PREF = 'hub_ink_prefs';
 
@@ -21,7 +22,8 @@ const ICON = {
 export function createInk(root, opt) {
   opt = opt || {};
   const pref = Object.assign({ tool: 'pen', color: COLORS[0][0], size: 6 }, lsGet());
-  let strokes = [], h = START_H, undo = [], redo = [], cur = null, penDown = false, k = 1, raf = 0, clearArm = 0;
+  let strokes = [], h = START_H, undo = [], redo = [], cur = null, penDown = false, k = 1, raf = 0, clearArm = 0, bak = null, pan = null;
+  const fingers = new Map(); // 紙上的手指（pointerId → 上一次的 y），兩指以上＝捲動
   const fingerOn = () => pref.finger != null ? pref.finger : !pref.penSeen; // 沒碰過觸控筆前，手指也能畫
 
   root.classList.add('ink');
@@ -70,7 +72,31 @@ export function createInk(root, opt) {
     [mc, lc].forEach(c => c.setTransform(dpr * k, 0, 0, dpr * k, 0, 0)); // 之後一律用邏輯座標畫
     redraw();
   }
-  function redraw() { mc.save(); mc.setTransform(1, 0, 0, 1, 0, 0); mc.clearRect(0, 0, main.width, main.height); mc.restore(); strokes.forEach(s => drawStroke(mc, s)); }
+  // 一筆的外框（邏輯座標，含筆寬）：橡皮擦先用它篩掉碰不到的筆畫，重畫也只畫碰得到的
+  const BOX = new WeakMap();
+  function box(s) {
+    let b = BOX.get(s);
+    if (!b) {
+      const p = s.p, pad = s.z * 1.5 + 2; b = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < p.length; i += 3) { if (p[i] < b[0]) b[0] = p[i]; if (p[i] > b[2]) b[2] = p[i]; if (p[i + 1] < b[1]) b[1] = p[i + 1]; if (p[i + 1] > b[3]) b[3] = p[i + 1]; }
+      b[0] -= pad; b[1] -= pad; b[2] += pad; b[3] += pad; BOX.set(s, b);
+    }
+    return b;
+  }
+  const meet = (a, b) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
+  const union = list => list.reduce((u, s) => { const b = box(s); return u ? [Math.min(u[0], b[0]), Math.min(u[1], b[1]), Math.max(u[2], b[2]), Math.max(u[3], b[3])] : b.slice(); }, null);
+  // area（邏輯座標的外框）有給就只重畫那一塊：擦掉或復原一筆不必整張重畫。裁切框對齊到實際像素，邊緣才不會留痕
+  function redraw(area) {
+    const T = mc.getTransform();
+    mc.save(); mc.setTransform(1, 0, 0, 1, 0, 0);
+    if (area) {
+      const x = Math.floor(area[0] * T.a), y = Math.floor(area[1] * T.d), w = Math.ceil(area[2] * T.a) - x, hh = Math.ceil(area[3] * T.d) - y;
+      mc.beginPath(); mc.rect(x, y, w, hh); mc.clip(); mc.clearRect(x, y, w, hh);
+    } else mc.clearRect(0, 0, main.width, main.height);
+    mc.setTransform(T);
+    strokes.forEach(s => { if (!area || meet(box(s), area)) drawStroke(mc, s); });
+    mc.restore();
+  }
   function clearLive() { lc.save(); lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, liveC.width, liveC.height); lc.restore(); }
 
   const wid = (s, pr) => s.z * (0.35 + pr / 100 * 1.1);
@@ -102,8 +128,21 @@ export function createInk(root, opt) {
 
   // ---- 輸入 ----
   function pt(e) { const r = liveC.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / k), Math.round((e.clientY - r.top) / k), e.pointerType === 'pen' && e.pressure > 0 ? Math.round(e.pressure * 100) : 50]; }
+  function scroller() { // 包著手寫板、真的能捲的那一層（筆記區是編輯器內文，臨時筆記是面板）
+    for (let el = root.parentElement; el; el = el.parentElement) { const o = getComputedStyle(el).overflowY; if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight) return el; }
+    return document.scrollingElement;
+  }
+  function drop() { const c = cur; cur = null; penDown = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } clearLive(); return c; }
+  function erased(c) { if (c.erase.length) { undo.push({ t: 'del', items: c.erase }); redo = []; changed(); } }
   function down(e) {
     if (e.pointerType === 'touch' && (penDown || !fingerOn())) return; // 寫字時手掌碰到、或手指設成捲動
+    if (e.pointerType === 'touch') {
+      fingers.set(e.pointerId, e.clientY);
+      if (fingers.size > 1) { // 第二指放下：剛起頭的那一筆不算，改成捲動
+        const c = drop(); if (c && c.erase) erased(c);
+        pan = pan || scroller(); e.preventDefault(); return;
+      }
+    }
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (cur) return;
     if (e.pointerType === 'pen' && !pref.penSeen) {
@@ -119,6 +158,10 @@ export function createInk(root, opt) {
     else { cur = { id: e.pointerId, s: { c: pref.color, z: pref.size, t: pref.tool === 'hl' ? 'h' : 'p', p: q.slice() } }; paint(); }
   }
   function move(e) {
+    if (fingers.has(e.pointerId)) {
+      const y0 = fingers.get(e.pointerId); fingers.set(e.pointerId, e.clientY);
+      if (pan) { pan.scrollTop -= (e.clientY - y0) / fingers.size; e.preventDefault(); return; }
+    }
     if (!cur || e.pointerId !== cur.id) return;
     e.preventDefault();
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
@@ -132,11 +175,10 @@ export function createInk(root, opt) {
     if (!cur.erase && !raf) raf = requestAnimationFrame(paint);
   }
   function up(e) {
+    if (fingers.delete(e.pointerId) && !fingers.size) pan = null;
     if (!cur || e.pointerId !== cur.id) return;
-    const c = cur; cur = null; penDown = false;
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    clearLive();
-    if (c.erase) { if (c.erase.length) { undo.push({ t: 'del', items: c.erase }); redo = []; changed(); } return; }
+    const c = drop();
+    if (c.erase) { erased(c); return; }
     strokes.push(c.s); drawStroke(mc, c.s);
     undo.push({ t: 'add', s: c.s }); redo = []; changed();
   }
@@ -145,6 +187,7 @@ export function createInk(root, opt) {
   // 筆畫橡皮擦：碰到哪一筆就整筆擦掉
   function segDist(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(px - ax - t * dx, py - ay - t * dy); }
   function hit(s, a, b, r) {
+    if (!meet(box(s), [Math.min(a[0], b[0]) - r, Math.min(a[1], b[1]) - r, Math.max(a[0], b[0]) + r, Math.max(a[1], b[1]) + r])) return false;
     const p = s.p, n = p.length / 3, rr = r + (s.t === 'h' ? s.z * 1.3 : s.z / 2);
     for (let i = 0; i < n; i++) {
       const x = p[i * 3], y = p[i * 3 + 1];
@@ -155,25 +198,25 @@ export function createInk(root, opt) {
   }
   function eraseAt(a, b) {
     const r = 6 + pref.size * 1.5;
-    let gone = false;
-    for (let i = strokes.length - 1; i >= 0; i--) if (hit(strokes[i], a, b, r)) { cur.erase.push([i, strokes[i]]); strokes.splice(i, 1); gone = true; }
-    if (gone) redraw();
+    const gone = [];
+    for (let i = strokes.length - 1; i >= 0; i--) if (hit(strokes[i], a, b, r)) { gone.push(strokes[i]); cur.erase.push([i, strokes[i]]); strokes.splice(i, 1); }
+    if (gone.length) redraw(union(gone));
   }
 
   function changed() { syncBar(); if (opt.onChange) opt.onChange(); }
   function doUndo() {
     const a = undo.pop(); if (!a) return;
-    if (a.t === 'add') { const i = strokes.lastIndexOf(a.s); if (i >= 0) strokes.splice(i, 1); }
-    else if (a.t === 'del') a.items.slice().reverse().forEach(x => strokes.splice(x[0], 0, x[1]));
-    else if (a.t === 'clear') strokes = a.strokes.slice();
-    redo.push(a); redraw(); changed();
+    if (a.t === 'add') { const i = strokes.lastIndexOf(a.s); if (i >= 0) strokes.splice(i, 1); redraw(box(a.s)); }
+    else if (a.t === 'del') { a.items.slice().reverse().forEach(x => strokes.splice(x[0], 0, x[1])); redraw(union(a.items.map(x => x[1]))); }
+    else if (a.t === 'clear') { strokes = a.strokes.slice(); if (a.h > h) { h = a.h; size(); } else redraw(); }
+    redo.push(a); changed();
   }
   function doRedo() {
     const a = redo.pop(); if (!a) return;
-    if (a.t === 'add') strokes.push(a.s);
-    else if (a.t === 'del') a.items.forEach(x => { const i = strokes.indexOf(x[1]); if (i >= 0) strokes.splice(i, 1); });
-    else if (a.t === 'clear') strokes = [];
-    undo.push(a); redraw(); changed();
+    if (a.t === 'add') { strokes.push(a.s); drawStroke(mc, a.s); }
+    else if (a.t === 'del') { a.items.forEach(x => { const i = strokes.indexOf(x[1]); if (i >= 0) strokes.splice(i, 1); }); redraw(union(a.items.map(x => x[1]))); }
+    else if (a.t === 'clear') { strokes = []; redraw(); }
+    undo.push(a); changed();
   }
 
   root.addEventListener('click', e => {
@@ -183,10 +226,10 @@ export function createInk(root, opt) {
     else if (b.dataset.size) { pref.size = +b.dataset.size; lsSet(pref); }
     else if (b.dataset.act === 'undo') doUndo();
     else if (b.dataset.act === 'redo') doRedo();
-    else if (b.dataset.act === 'finger') { pref.finger = !fingerOn(); lsSet(pref); if (opt.onInfo) opt.onInfo(pref.finger ? '手指也能畫（要捲動請用兩指，或按紙張外面）' : '手指用來捲動，用觸控筆或滑鼠畫'); }
+    else if (b.dataset.act === 'finger') { pref.finger = !fingerOn(); lsSet(pref); if (opt.onInfo) opt.onInfo(pref.finger ? '手指也能畫（要捲動：兩指一起拖，或拖紙張外面）' : '手指用來捲動，用觸控筆或滑鼠畫'); }
     else if (b.dataset.act === 'clear') {
       if (!clearArm) { clearArm = setTimeout(() => { clearArm = 0; syncBar(); }, 3000); }
-      else { clearTimeout(clearArm); clearArm = 0; undo.push({ t: 'clear', strokes: strokes.slice() }); redo = []; strokes = []; redraw(); changed(); return; }
+      else { clearTimeout(clearArm); clearArm = 0; bak = { w: W, h, s: strokes.slice() }; undo.push({ t: 'clear', strokes: bak.s, h }); redo = []; strokes = []; redraw(); changed(); return; }
     }
     else if (b.classList.contains('ink-grow')) { h = Math.min(MAX_H, h + STEP); size(); changed(); paper.scrollIntoView && b.scrollIntoView({ block: 'nearest' }); return; }
     syncBar();
@@ -195,6 +238,7 @@ export function createInk(root, opt) {
   liveC.addEventListener('pointermove', move);
   liveC.addEventListener('pointerup', up);
   liveC.addEventListener('pointercancel', up);
+  liveC.addEventListener('lostpointercapture', up); // 沒收到 pointerup 就被搶走：收尾，下一筆才畫得出來
   // iPad Safari：手指設成捲動時，Apple Pencil 也會被當成捲動；觸控筆的 touch 事件擋掉預設動作才畫得出來
   const stylus = e => { for (const t of e.changedTouches) if (t.touchType === 'stylus') { e.preventDefault(); return; } };
   liveC.addEventListener('touchstart', stylus, { passive: false });
@@ -202,16 +246,19 @@ export function createInk(root, opt) {
   const ro = new ResizeObserver(() => { if (Math.abs(paper.clientWidth / W - k) > 0.001 || !main.width) size(); });
   ro.observe(paper);
 
+  const clean = ink => ink && Array.isArray(ink.s) ? ink.s.filter(s => s && Array.isArray(s.p) && s.p.length >= 3).map(s => ({ c: String(s.c || '#1d2322'), z: +s.z || 6, t: s.t === 'h' ? 'h' : 'p', p: s.p.map(Number) })) : [];
+  const pack = (list, hh) => ({ w: W, h: hh, s: list.map(s => ({ c: s.c, z: s.z, t: s.t, p: s.p })) });
   return {
-    load(ink) {
-      strokes = ink && Array.isArray(ink.s) ? ink.s.filter(s => s && Array.isArray(s.p) && s.p.length >= 3).map(s => ({ c: String(s.c || '#1d2322'), z: +s.z || 6, t: s.t === 'h' ? 'h' : 'p', p: s.p.map(Number) })) : [];
+    // was＝上次清除前的筆畫（紙是空的才有）：放回復原紀錄，關掉再打開還能按「復原」救回來
+    load(ink, was) {
+      strokes = clean(ink);
       h = Math.max(START_H, Math.min(MAX_H, ink && +ink.h || START_H));
-      undo = []; redo = []; cur = null;
+      const old = strokes.length ? [] : clean(was);
+      bak = old.length ? { w: W, h: Math.max(START_H, Math.min(MAX_H, +was.h || START_H)), s: old } : null;
+      undo = bak ? [{ t: 'clear', strokes: bak.s, h: bak.h }] : []; redo = []; cur = null; pan = null; fingers.clear();
       size(); syncBar();
     },
-    get() { return strokes.length ? { w: W, h, s: strokes.map(s => ({ c: s.c, z: s.z, t: s.t, p: s.p })) } : null; },
-    count() { return strokes.length; },
-    resize: size,
-    destroy() { ro.disconnect(); }
+    get() { return strokes.length ? pack(strokes, h) : null; },
+    cleared() { return !strokes.length && bak ? pack(bak.s, bak.h) : null; }
   };
 }
