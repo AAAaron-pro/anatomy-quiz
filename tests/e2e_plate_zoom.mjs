@@ -166,13 +166,18 @@ const near = (a, b, t = 0.02) => Math.abs(a - b) <= t;
     await p.clickSelector('[data-big]'); await sleep(400);
     let s = await ev(p, S);
     assert(s.big && s.top === 'none' && s.area >= a0 * 1.5, '面積 ' + a0 + '→' + s.area + ' ' + JSON.stringify(s));
-    assert(await ev(p, () => getComputedStyle(document.getElementById('rail')).display === 'none' && getComputedStyle(document.querySelector('#stage .strip')).display === 'none'), '目錄或縮圖列沒藏');
+    assert(await ev(p, () => getComputedStyle(document.getElementById('rail')).visibility === 'hidden' && document.getElementById('rail').getBoundingClientRect().right <= 0 && getComputedStyle(document.querySelector('#stage .strip')).display === 'none'), '目錄或縮圖列沒藏');
     assert(await ev(p, () => document.querySelector('[data-big]').getAttribute('aria-pressed') === 'true' && /還原版面/.test(document.querySelector('[data-big]').textContent) && /^第 1／\d+ 張$/.test(document.querySelector('.pz-cnt').textContent)), '切換鈕或張數');
     await shot(p, '桌機_放大版面');
     const h0 = s.hash; await p.clickSelector('[data-vstep="1"]'); await sleep(500);
     s = await ev(p, S); assert(s.hash !== h0 && s.big && /^第 2／/.test(await ev(p, () => document.querySelector('.pz-cnt').textContent)), '下一張：' + s.hash);
     await p.clickSelector('[data-vstep="-1"]'); await sleep(500);
     assert(/^第 1／/.test(await ev(p, () => document.querySelector('.pz-cnt').textContent)), '上一張');
+    // 放大版面時頂列的目錄鈕被藏了：標題列的目錄鈕打開抽屜，Esc 關閉
+    await p.clickSelector('[data-railbtn]'); await sleep(500);
+    assert(await ev(p, () => { const r = document.getElementById('rail'), b = r.getBoundingClientRect(); return document.body.classList.contains('rail-open') && getComputedStyle(r).visibility === 'visible' && b.left >= 0 && b.width > 200 && document.elementFromPoint(b.left + 40, b.top + 40)?.closest('#rail') != null; }), '目錄抽屜沒打開');
+    await key(p, 'Escape'); await sleep(500);
+    assert(await ev(p, () => !document.body.classList.contains('rail-open') && document.getElementById('main').classList.contains('big')), '目錄抽屜 Esc 沒關或版面被還原');
     await p.reload(); await sleep(1500);
     s = await ev(p, S); assert(s.big && s.top === 'none' && await ev(p, () => localStorage.getItem('vr_atlas_big')) === '1', '重新整理後沒保留：' + JSON.stringify(s));
     const b = await ev(p, blankPt); await wheel(p, b[0], b[1], -300); await sleep(200);
@@ -244,6 +249,10 @@ for (const [tag, W, H] of [['iPad直向', 820, 1180], ['iPad橫向', 1180, 820],
       assert(JSON.stringify(g.r) === JSON.stringify([0, 0, W, H]) && g.strip === 'none' && g.wrapH === '', '版面：' + JSON.stringify(g));
       assert(s.area > s0.area * 1.05, '圖沒有變大：' + s0.area + '→' + s.area);
       await shot(p, tag + '_放大版面');
+      await p.clickSelector('[data-railbtn]', { useTouch: true }); await sleep(500);
+      assert(await ev(p, () => { const b = document.getElementById('rail').getBoundingClientRect(); return document.body.classList.contains('rail-open') && b.left >= 0 && document.elementFromPoint(b.left + 40, b.top + 40)?.closest('#rail') != null; }), '放大版面的目錄抽屜沒打開');
+      await p.clickPoint(W - 20, H / 2, { useTouch: true }); await sleep(500); // 點抽屜外面關閉
+      assert(await ev(p, () => !document.body.classList.contains('rail-open')), '目錄抽屜關不掉');
       const m = await ev(p, markPt); await p.clickPoint(m[0], m[1], { useTouch: true }); await sleep(600);
       const ins = await ev(p, () => { const r = document.getElementById('ins').getBoundingClientRect(), pl = document.getElementById('plate'); return { top: r.top, bottom: r.bottom, z: [getComputedStyle(document.getElementById('ins')).zIndex, getComputedStyle(document.getElementById('stage')).zIndex], sel: document.body.classList.contains('has-sel'), hit: document.elementFromPoint(innerWidth / 2, r.top + 30)?.closest('#ins') != null, plTop: pl.offsetTop }; });
       assert(ins.sel && ins.top < H - 100 && ins.hit && +ins.z[0] > +ins.z[1] && ins.plTop === 0, '說明面板沒滑出或被蓋住：' + JSON.stringify(ins));

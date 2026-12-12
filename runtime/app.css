@@ -168,7 +168,14 @@ details.br>summary:hover{background:var(--soft)}
 :root:has(#main.big) .top,:root:has(#main.big) .mtabs,#main.big .strip{display:none}
 :root:has(#main.big) .app{grid-template-rows:minmax(0,1fr);padding-top:max(10px,env(safe-area-inset-top,0px))}
 #main.big .stage{grid-template-rows:auto minmax(0,1fr)}
-@media (min-width:1024px){#main.big{grid-template-columns:minmax(0,1fr) 380px}#main.big .rail{display:none}}
+@media (min-width:1024px){
+  #main.big{grid-template-columns:minmax(0,1fr) 380px}
+  #main.big .rail{position:fixed;inset:0 auto 0 0;width:320px;z-index:40;border-radius:0 12px 12px 0;transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility 0s .25s} /* 目錄改成抽屜，由標題列的目錄鈕打開；關著時 visibility:hidden，Tab 不會跑進去 */
+  body.rail-open #main.big .rail{transform:none;visibility:visible;transition:transform .25s}
+  body.rail-open:has(#main.big)::after{content:"";position:fixed;inset:0;background:var(--dim);z-index:30}
+}
+@media (min-width:641px){#main.big .stage{grid-template-columns:minmax(0,1fr)}#main.big .stage-head .cite{flex:1 1 200px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} /* 放大版面：出處縮成一行接在標題後面，高度留給圖 */
+@media (prefers-reduced-motion:reduce){#main.big .rail{transition:none}}
 @media (max-width:1023px){
   :root:has(#main.big) body{overflow:hidden}
   #main.big .stage{position:fixed;inset:0;z-index:28;border:0;border-radius:0;align-content:stretch;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))} /* 蓋住頂列與底部分頁，低於說明面板（35）與目錄抽屜（40） */
