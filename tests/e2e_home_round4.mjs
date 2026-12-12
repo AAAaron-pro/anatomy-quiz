@@ -397,7 +397,8 @@ for (const [label, w, h] of [['iPad 橫 1180x820', 1180, 820], ['iPad Pro 12.9 �
 // N3：單元選單用鍵盤選單元，選單收起來後焦點落在那個單元的圖示上（不是 body）
 await check('N3', '鍵盤：單元選單選單元按 Enter，焦點移到該單元圖示；上鎖的單元也一樣', async () => {
   for (const [url, id] of [['/', 'bone'], ['/?lock=1', 'neuro']]) {
-    const p = await open(1440, 900, { url }); await nav(p, 2, 3500);
+    const p = await open(1440, 900, { url, before: url === '/' ? null : (q) => q.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.HUB_FORCE_LOCK = ['neuro'];" }) }); await nav(p, 2, 3500); // 清單已空：本機模擬時指定鎖神經
+    if (url !== '/') assert(await p.evalJs("window.hubLocked('neuro') && document.querySelector('[data-spot=neuro]').classList.contains('locked')"), '神經沒有上鎖，這一項沒驗到上鎖單元');
     await p.evalJs("document.querySelector('#forest .f-menu-btn').focus()"); await p.pressKey('Enter'); await sleep(300);
     await p.evalJs(`document.querySelector('#forest [data-find=${id}]').focus()`); await p.pressKey('Enter'); await sleep(600);
     const a = await p.evalJs("(function(){var e=document.activeElement;return {tag:e.tagName,enter:e.dataset&&e.dataset.enter||'',menu:document.getElementById('fMenu').hidden}})()");
