@@ -47,6 +47,9 @@ const M = () => {
     on: !!(btn && btn.classList.contains('note-on')), text: btn && btn.textContent, title: btn && btn.title, ta: btn && getComputedStyle(btn).touchAction,
     radius: btn && getComputedStyle(btn).borderTopLeftRadius,
     h2Overflow: head ? head.querySelector('h2').scrollWidth - head.querySelector('h2').clientWidth : 0,
+    // 英文名實際文字的每一行外框（手機上 h2 外框橫跨整列、文字繞過浮動按鈕，重疊要看文字本身）
+    h2Text: head ? (() => { const rg = document.createRange(); rg.selectNodeContents(head.querySelector('h2')); return [...rg.getClientRects()].filter((b) => b.width && b.height).map((b) => ({ l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height })); })() : [],
+    h2Lines: head ? (() => { const e = head.querySelector('h2'); return e.getBoundingClientRect().height / (parseFloat(getComputedStyle(e).fontSize) * 1.2); })() : 0,
   };
 };
 const hit = (a, b) => !!(a && b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5);
@@ -57,7 +60,8 @@ function layoutOk(m, tag) {
   assert(m.btn.w >= 44 && m.btn.h >= 44, tag + '：筆記鈕太小 ' + m.btn.w + '×' + m.btn.h);
   assert(m.ta === 'manipulation', tag + '：touch-action ' + m.ta);
   assert(m.radius === '8px', tag + '：圓角 ' + m.radius);
-  for (const n of ['tier', 'h2', 'zh', 'src', 'tabs', 'close']) assert(!hit(m.btn, m[n]), tag + '：筆記鈕和 ' + n + ' 重疊 ' + JSON.stringify({ btn: R(m.btn), [n]: R(m[n]) }));
+  for (const n of ['tier', 'zh', 'src', 'tabs', 'close']) assert(!hit(m.btn, m[n]), tag + '：筆記鈕和 ' + n + ' 重疊 ' + JSON.stringify({ btn: R(m.btn), [n]: R(m[n]) }));
+  for (const t of m.h2Text) assert(!hit(m.btn, t), tag + '：筆記鈕和英文名文字重疊 ' + JSON.stringify({ btn: R(m.btn), h2行: R(t) }));
   if (m.close) {
     assert(m.close.w >= 44 && m.close.h >= 44, tag + '：✕ 太小');
     assert(m.close.l - m.btn.r >= 6, tag + '：筆記鈕和 ✕ 間距 ' + (m.close.l - m.btn.r));
@@ -85,6 +89,7 @@ try {
         const m = await ev(p, M); dims[name] = { 面板: R(m.ins), 標題區: R(m.head), 筆記鈕: R(m.btn), 關閉: R(m.close) };
         await shot(p, '單字卡_' + name);
         layoutOk(m, name);
+        if (name === '手機') assert(m.head.h <= 112.6, name + '：標題區高度 ' + m.head.h + ' 比改動前（浮動按鈕前 112.6px）高');
         assert(!m.on && m.text === '＋ 筆記卡' && m.title === '加入筆記區', name + '：文字或 title ' + m.text + ' / ' + m.title);
         const [x, y] = center(m.btn); await p.clickPoint(x, y, { useTouch: touch }); await sleep(500);
         const m2 = await ev(p, M);
@@ -100,9 +105,14 @@ try {
       await check(name + '：長名稱構造（中文打開）不重疊、不溢出', async () => {
         const k = await ev(p, () => { let best = null, n = 0; for (const [key, u] of Object.entries(window.VR_DATA.units)) { if (!(u.apps || []).length) continue; const en = window.VR.unitInfo(key).en; if (en.length > n) { n = en.length; best = key; } } return best; });
         await open(p, k, false);
+        if (name === '手機') {
+          const m0 = await ev(p, M);
+          assert(m0.h2Lines <= 5.05, name + '：長名稱 ' + k + ' 英文名 ' + m0.h2Lines.toFixed(2) + ' 行 > 5（改動前 9 行）');
+          await shot(p, '單字卡_手機_長名稱');
+        }
         await ev(p, () => { const z = document.querySelector('.ins-head .zhv'); if (z) z.click(); }); await sleep(300);
         const m = await ev(p, M);
-        if (name === '手機') await shot(p, '單字卡_手機_長名稱');
+        if (name === '手機') await shot(p, '單字卡_手機_長名稱_中文翻開');
         layoutOk(m, name + ' 長名稱 ' + k);
         assert(await ev(p, () => document.querySelector('.ins-head .zhv.on') !== null), name + '：中文沒打開');
       });

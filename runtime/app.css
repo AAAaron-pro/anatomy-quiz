@@ -559,6 +559,10 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   :root:has(body.has-sel .page-atlas){scroll-padding-bottom:calc(56dvh + var(--tabh))}
   /* 標題區壓縮：出處在圖版標題已有，手機不重複 */
   .ins-head{padding:8px 10px 6px 16px;gap:1px;column-gap:8px}.ins-head::before{margin-bottom:2px}
+  /* 手機：標題區改成一般排版、按鈕靠右浮動，英文名只有和按鈕同高的那幾行變窄，往下的行用整列寬（長名稱不再被擠成很多行） */
+  .ins-head{display:block}.ins-head::before{display:block;margin:0 auto 2px}
+  .ins-act{float:right;margin:0 0 2px 8px}
+  .ins-head::after{content:"";display:block;clear:both}
   .ins-head h2{font-size:22px}.ins-head .zh{font-size:14px}.ins-head .src{display:none}
   /* 標題與分頁列固定，下方說明＋關聯一起捲動，關聯排在最後（往下滑才看到）。不用 sticky：iOS Safari 在會位移的固定面板裡畫 sticky 會疊字 */
   .ins-body{display:block;overflow-y:auto;overscroll-behavior:contain;min-height:0}
