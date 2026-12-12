@@ -51,22 +51,22 @@
     }
   ],
   "cn": {
-    "title": "The twelve cranial nerves: main function", "zh": "十二對腦神經的種類", "past": [], "cite": ["C093", "C114"],
-    "explain": "Lecture table (p.93): I, II, VIII special sensory; III, IV, VI, XI, XII motor; V, VII, IX, X mixed. Parasympathetic fibers run in III, VII, IX and X (p.114).",
-    "explainZh": "講義表（p.93）：I、II、VIII 特殊感覺；III、IV、VI、XI、XII 運動；V、VII、IX、X 混合。副交感纖維走 III、VII、IX、X（p.114）。",
+    "title": "The twelve cranial nerves: motor, sensory, parasympathetic", "zh": "十二對腦神經：運動／感覺／副交感", "past": [], "cite": ["T005", "T006"],
+    "explain": "Table 15.1: I, II, VIII sensory only; IV, VI, XI, XII motor only; III motor + parasympathetic; V motor + sensory (the parasympathetic fibres running with its branches come from VII and IX); VII, IX, X motor + sensory + parasympathetic.",
+    "explainZh": "依腦神經支配總表：I、II、VIII 只有感覺；IV、VI、XI、XII 只有運動；III 運動＋副交感；V 運動＋感覺（跟著它分支走的副交感纖維來自 VII 與 IX）；VII、IX、X 三種都有。",
     "items": [
-      {"n": "I", "en": "Olfactory nerve", "zh": "嗅神經", "u": "olfactory-nerve", "type": "S", "para": false},
-      {"n": "II", "en": "Optic nerve", "zh": "視神經", "u": "optic-nerve", "type": "S", "para": false},
-      {"n": "III", "en": "Oculomotor nerve", "zh": "動眼神經", "u": "oculomotor-nerve", "type": "M", "para": true},
-      {"n": "IV", "en": "Trochlear nerve", "zh": "滑車神經", "u": "trochlear-nerve", "type": "M", "para": false},
-      {"n": "V", "en": "Trigeminal nerve", "zh": "三叉神經", "u": "trigeminal-nerve", "type": "B", "para": false},
-      {"n": "VI", "en": "Abducent nerve", "zh": "外旋神經", "u": "abducent-nerve", "type": "M", "para": false},
-      {"n": "VII", "en": "Facial nerve", "zh": "顏面神經", "u": "facial-nerve", "type": "B", "para": true},
-      {"n": "VIII", "en": "Vestibulocochlear nerve", "zh": "前庭耳蝸神經", "u": "vestibulocochlear-nerve", "type": "S", "para": false},
-      {"n": "IX", "en": "Glossopharyngeal nerve", "zh": "舌咽神經", "u": "glossopharyngeal-nerve", "type": "B", "para": true},
-      {"n": "X", "en": "Vagus nerve", "zh": "迷走神經", "u": "vagus-nerve", "type": "B", "para": true},
-      {"n": "XI", "en": "Accessory nerve", "zh": "副神經", "u": "accessory-nerve", "type": "M", "para": false},
-      {"n": "XII", "en": "Hypoglossal nerve", "zh": "舌下神經", "u": "hypoglossal-nerve", "type": "M", "para": false}
+      {"n": "I", "en": "Olfactory nerve", "zh": "嗅神經", "u": "olfactory-nerve", "m": false, "s": true, "p": false},
+      {"n": "II", "en": "Optic nerve", "zh": "視神經", "u": "optic-nerve", "m": false, "s": true, "p": false},
+      {"n": "III", "en": "Oculomotor nerve", "zh": "動眼神經", "u": "oculomotor-nerve", "m": true, "s": false, "p": true},
+      {"n": "IV", "en": "Trochlear nerve", "zh": "滑車神經", "u": "trochlear-nerve", "m": true, "s": false, "p": false},
+      {"n": "V", "en": "Trigeminal nerve", "zh": "三叉神經", "u": "trigeminal-nerve", "m": true, "s": true, "p": false},
+      {"n": "VI", "en": "Abducent nerve", "zh": "外旋神經", "u": "abducent-nerve", "m": true, "s": false, "p": false},
+      {"n": "VII", "en": "Facial nerve", "zh": "顏面神經", "u": "facial-nerve", "m": true, "s": true, "p": true},
+      {"n": "VIII", "en": "Vestibulocochlear nerve", "zh": "前庭耳蝸神經", "u": "vestibulocochlear-nerve", "m": false, "s": true, "p": false},
+      {"n": "IX", "en": "Glossopharyngeal nerve", "zh": "舌咽神經", "u": "glossopharyngeal-nerve", "m": true, "s": true, "p": true},
+      {"n": "X", "en": "Vagus nerve", "zh": "迷走神經", "u": "vagus-nerve", "m": true, "s": true, "p": true},
+      {"n": "XI", "en": "Accessory nerve", "zh": "副神經", "u": "accessory-nerve", "m": true, "s": false, "p": false},
+      {"n": "XII", "en": "Hypoglossal nerve", "zh": "舌下神經", "u": "hypoglossal-nerve", "m": true, "s": false, "p": false}
     ]
   }
 }

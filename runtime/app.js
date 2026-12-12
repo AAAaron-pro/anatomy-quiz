@@ -1675,9 +1675,9 @@
   }
   function spotNext() { SP.i++; SP.a = null; SP.wait = false; SP.opts = null; SP.tries = 0; SP.hint = false; if (timed() && SP.i >= SP.list.length) { finishTest(); return; } renderSpot(); }
 
-  // ---------- 路徑・支配（#path，D.practice）：路徑排序、路徑填空、支配配對＋十二對腦神經。作答狀態只在記憶體，對錯照填圖卷寫進構造紀錄 ----------
+  // ---------- 路徑・支配（#path，D.practice）：路徑排序、路徑填空、配對＋十二對腦神經。作答狀態只在記憶體，對錯照填圖卷寫進構造紀錄 ----------
   var PV = { tab: 'order', sel: {}, st: null, ro: null, drag: null };
-  var PR_TABS = [['order', '路徑排序'], ['fill', '路徑填空'], ['match', '支配配對']], CN_T = { S: 'Sensory', M: 'Motor', B: 'Mixed' };
+  var PR_TABS = [['order', '路徑排序'], ['fill', '路徑填空'], ['match', '配對']], CN_K = [['m', 'Motor'], ['s', 'Sensory'], ['p', 'Parasympathetic']]; // 依考點講義腦神經支配總表的三欄，可複選
   var prIcon = function (d, w, h) { return '<svg width="' + (w || 20) + '" height="' + (h || 20) + '" viewBox="0 0 ' + (w || 24) + ' ' + (h || 24) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var PR_GRIP = prIcon('<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.2"/>'), PR_UP = prIcon('<path d="M6 15l6-6 6 6"/>'), PR_DN = prIcon('<path d="M6 9l6 6 6-6"/>');
   var PR_ARROW = prIcon('<path d="M8 1v22M3 18l5 5 5-5"/>', 16, 26).replace('<svg', '<svg class="pr-arrow"');
@@ -1685,7 +1685,7 @@
   function prPast(a) { var p = function (g) { return (g.past || []).length > 0; }; return a.filter(p).concat(a.filter(function (g) { return !p(g); })); } // 考古出現過的排前面
   function prGroups(tab) { return !PR ? [] : tab === 'match' ? prPast(PR.matches || []).concat(PR.cn ? [Object.assign({ id: '__cn' }, PR.cn)] : []) : prPast(PR.paths || []); }
   function prGroup() { var gs = prGroups(PV.tab), id = PV.sel[PV.tab]; return gs.filter(function (g) { return g.id === id; })[0] || gs[0] || null; }
-  function prCite(c) { return (c || []).length ? '<p class="muted pr-cite">講義 ' + c.map(function (x) { var m = /^([A-Z]+)0*(\d+)$/.exec(x); return esc(m ? m[1] + ' p.' + m[2] : x); }).join('、') + '</p>' : ''; } // S041 → S p.41（和圖版的頁碼寫法一樣）
+  function prCite(c) { return (c || []).length ? '<p class="muted pr-cite">' + c.map(function (x) { var m = /^([A-Z]+)0*(\d+)$/.exec(x); return esc(!m ? '講義 ' + x : m[1] === 'T' ? '考點講義 p.' + m[2] : '講義 ' + m[1] + ' p.' + m[2]); }).join('、') + '</p>' : ''; } // S041 → 講義 S p.41（和圖版的頁碼寫法一樣）；T＝考點講義
   function prExplain(g) { return '<div class="explain"><p>' + enZh(g.explain || '', g.explainZh || '') + '</p>' + prCite(g.cite) + '</div>'; }
   function prMark(ok) { return '<span class="pp-mark" role="img" aria-label="' + (ok ? '答對' : '答錯') + '">' + (ok ? '✓' : '✗') + '</span>'; }
   function prScore(got, n, sec) { return '<p class="pp-score"><b>' + got + ' / ' + n + '</b>　' + Math.round(got / n * 100) + ' 分' + (sec != null ? '　<span class="muted">用時 ' + paperFmt(sec) + '</span>' : '') + '</p>'; }
@@ -1695,7 +1695,7 @@
     var s = { key: PV.tab + '|' + g.id, done: false, t0: Date.now() };
     if (PV.tab === 'order') s.ord = prShuffle(g.stations.length);
     else if (PV.tab === 'fill') { s.ans = {}; s.cross = ''; }
-    else if (g.id === '__cn') { s.type = {}; s.para = {}; }
+    else if (g.id === '__cn') s.fib = {};
     else { s.left = shuffle(g.pairs.map(function (p, i) { return i; })); s.right = shuffle(g.options); s.link = {}; s.sel = null; }
     return s;
   }
@@ -1812,23 +1812,23 @@
       svg.appendChild(svgEl('line', { x1: ra.right - r0.left, y1: ra.top + ra.height / 2 - r0.top, x2: rb.left - r0.left, y2: rb.top + rb.height / 2 - r0.top, 'class': 'pr-ln' + (ok == null ? '' : ok ? ' ok' : ' no') }));
     });
   }
+  function prCnHas(f) { return !!f && CN_K.some(function (k) { return f[k[0]]; }); }
   function prCnHtml(g) {
-    var s = PV.st, n = g.items.length, got = 0, picked = Object.keys(s.type).length;
+    var s = PV.st, n = g.items.length, got = 0, picked = g.items.filter(function (c, i) { return prCnHas(s.fib[i]); }).length;
     var rows = g.items.map(function (c, i) {
-      var t = s.type[i], pa = !!s.para[i], ok = s.done && t === c.type && pa === c.para; if (ok) got++;
+      var f = s.fib[i] || {}, ok = s.done && CN_K.every(function (k) { return !!f[k[0]] === c[k[0]]; }); if (ok) got++;
       return '<li class="pr-cn' + (s.done ? (ok ? ' ok' : ' no') : '') + '"><span class="pr-cnn"><span class="mono">' + esc(c.n) + '</span> <span lang="en">' + esc(c.en) + '</span>' + (s.done ? ' <small class="zh">' + esc(c.zh || '') + '</small>' : '') + '</span>' +
-        '<span class="tseg pr-seg" role="group" aria-label="' + esc(c.n) + ' 的種類">' + ['S', 'M', 'B'].map(function (k) { return '<button type="button" lang="en" data-cnt="' + i + ':' + k + '" aria-pressed="' + (t === k) + '"' + (s.done ? ' disabled' : '') + '>' + CN_T[k] + '</button>'; }).join('') + '</span>' +
-        '<button type="button" class="chip pr-para" lang="en" data-cnp="' + i + '" aria-pressed="' + pa + '" aria-label="' + esc(c.n) + ' Parasympathetic"' + (s.done ? ' disabled' : '') + '>Parasympathetic</button>' +
-        (s.done ? '<span class="pr-res">' + prMark(ok) + (ok ? '' : ' 正解：<b lang="en">' + CN_T[c.type] + (c.para ? ' + Parasympathetic' : '') + '</b>') + '</span>' : '') + '</li>';
+        '<span class="pr-fib" role="group" aria-label="' + esc(c.n) + ' 的纖維（可複選）">' + CN_K.map(function (k) { return '<button type="button" class="chip" lang="en" data-cnf="' + i + ':' + k[0] + '" aria-pressed="' + !!f[k[0]] + '"' + (s.done ? ' disabled' : '') + '>' + k[1] + '</button>'; }).join('') + '</span>' +
+        (s.done ? '<span class="pr-res">' + prMark(ok) + (ok ? '' : ' 正解：<b lang="en">' + CN_K.filter(function (k) { return c[k[0]]; }).map(function (k) { return k[1]; }).join(' + ') + '</b>') + '</span>' : '') + '</li>';
     }).join('');
-    return [(s.done ? prScore(got, n) : '<p class="qstem" lang="en">' + esc(g.title) + '</p><p class="muted pr-tip">每一對選 Sensory／Motor／Mixed，有副交感纖維的再按 Parasympathetic。</p>') + '<ol class="pr-cns">' + rows + '</ol>' + (s.done ? prExplain(g) : ''),
-      s.done ? '<button type="button" class="btn" data-pragain="1">再做一次</button>' : '<span class="muted mono">' + picked + ' / ' + n + '</span> <button type="button" class="btn" data-prcheck="1"' + (picked < n ? ' disabled' : '') + '>檢查</button>' + (picked < n ? '<span class="muted">每一對都選好種類才能檢查</span>' : '')];
+    return [(s.done ? prScore(got, n) : '<p class="qstem" lang="en">' + esc(g.title) + '</p><p class="muted pr-tip">每一對把有的纖維都按起來：Motor／Sensory／Parasympathetic（可複選）</p>') + '<ol class="pr-cns">' + rows + '</ol>' + (s.done ? prExplain(g) : ''),
+      s.done ? '<button type="button" class="btn" data-pragain="1">再做一次</button>' : '<span class="muted mono">' + picked + ' / ' + n + '</span> <button type="button" class="btn" data-prcheck="1"' + (picked < n ? ' disabled' : '') + '>檢查</button>' + (picked < n ? '<span class="muted">每一對至少按一個才能檢查</span>' : '')];
   }
   function prMove(a, b) { var o = PV.st.ord; if (PV.st.done || b < 0 || b >= o.length || a === b) return; o.splice(b, 0, o.splice(a, 1)[0]); }
   function prCheck() {
     var s = PV.st, g = prGroup(); if (!s || s.done) return;
     if (s.ord) { s.done = true; prRecord(g, s.ord.map(function (si, pos) { return [g.stations[si].u, si === pos]; })); }
-    else if (s.type) { if (Object.keys(s.type).length < g.items.length) return; s.done = true; prRecord(g, g.items.map(function (c, i) { return [c.u, s.type[i] === c.type && !!s.para[i] === c.para]; })); }
+    else if (s.fib) { if (!g.items.every(function (c, i) { return prCnHas(s.fib[i]); })) return; s.done = true; prRecord(g, g.items.map(function (c, i) { return [c.u, CN_K.every(function (k) { return !!s.fib[i][k[0]] === c[k[0]]; })]; })); }
     else if (s.link) { if (Object.keys(s.link).length < g.pairs.length) return; s.done = true; prRecord(g, g.pairs.map(function (p, i) { return [p.u, s.link[i] === p.b]; })); }
     prRedraw();
   }
@@ -1844,8 +1844,7 @@
     if (!s || s.done) return;
     if ((el = t.closest('[data-ml]'))) { var pi = +el.dataset.ml; s.sel = s.sel === pi ? null : pi; prRedraw('[data-ml="' + pi + '"]'); return; }
     if ((el = t.closest('[data-mr]'))) { if (s.sel == null) { toast('先點左邊一項，再點右邊要接的'); return; } s.link[s.sel] = s.right[+el.dataset.mr]; s.sel = null; prRedraw('[data-mr="' + el.dataset.mr + '"]'); return; }
-    if ((el = t.closest('[data-cnt]'))) { var c = el.dataset.cnt.split(':'); s.type[c[0]] = c[1]; prRedraw('[data-cnt="' + el.dataset.cnt + '"]'); return; }
-    if ((el = t.closest('[data-cnp]'))) { s.para[el.dataset.cnp] = !s.para[el.dataset.cnp]; prRedraw('[data-cnp="' + el.dataset.cnp + '"]'); }
+    if ((el = t.closest('[data-cnf]'))) { var c = el.dataset.cnf.split(':'), f = s.fib[c[0]] = s.fib[c[0]] || {}; f[c[1]] = !f[c[1]]; prRedraw('[data-cnf="' + el.dataset.cnf + '"]'); }
   });
   document.addEventListener('input', function (e) { var x = e.target; if (x.dataset && x.dataset.pf != null && PV.st && PV.st.ans) { PV.st.ans[x.dataset.pf] = x.value; var f = $('#prFilled'); if (f) f.textContent = $$('[data-pf]').filter(function (y) { return y.value.trim(); }).length + ' / ' + $$('[data-pf]').length; } });
   document.addEventListener('change', function (e) { if (e.target.id === 'prCross' && PV.st) PV.st.cross = e.target.value; });

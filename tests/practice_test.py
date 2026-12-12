@@ -1,5 +1,5 @@
 """路徑・支配練習題的組裝層（assemble.py check_practice／apply_practice）：python tests/practice_test.py
-- 合約：id 不重複；路徑 ≥4 站、en 非空、cross 最多一站；配對 ≥3 對、options 不重複、b 都在 options、b 至少 2 種；cn.items 恰 12 筆、type S/M/B、para 布林；u 是 "" 或存在的構造
+- 合約：id 不重複；路徑 ≥4 站、en 非空、cross 最多一站；配對 ≥3 對、options 不重複、b 都在 options、b 至少 2 種；cn.items 恰 12 筆、m／s／p 皆為布林且至少一個 true；u 是 "" 或存在的構造
 - 沒有 scripts/practice/<unit>.json 的單元不留 practice；有的單元 data.js 已是最新（不一致就跑 python scripts/assemble.py --patch --only <unit>）
 """
 import contextlib
@@ -20,7 +20,7 @@ st = lambda n, **k: [dict({"en": f"S{i}", "zh": "站", "u": "", "accept": []}, *
 GOOD = {
     "paths": [{"id": "p1", "stations": st(4, u="u1", cross=True)}],
     "matches": [{"id": "m1", "pairs": [{"a": "A", "u": "u2", "b": "X"}, {"a": "B", "u": "", "b": "Y"}, {"a": "C", "u": "", "b": "X"}], "options": ["X", "Y", "Z"]}],
-    "cn": {"items": [{"n": str(i), "en": "N", "u": "", "type": "SMB"[i % 3], "para": i == 3} for i in range(12)]},
+    "cn": {"items": [{"n": str(i), "en": "N", "u": "", "m": i % 2 == 0, "s": i % 3 == 0, "p": i % 2 == 1} for i in range(12)]},
 }
 
 
@@ -52,8 +52,9 @@ fails("b 只有一種", lambda x: [p.update(b="X") for p in x["matches"][0]["pai
 fails("options 重複", lambda x: x["matches"][0]["options"].append("Y"), "options 重複")  # runtime 用字串找右欄位置，重複會連錯
 fails("配對 u 不存在", lambda x: x["matches"][0]["pairs"][1].update(u="nope"), "nope")
 fails("cn 11 筆", lambda x: x["cn"]["items"].pop(), "12 筆")
-fails("cn type 不對", lambda x: x["cn"]["items"][0].update(type="P"), "S／M／B")
-fails("cn para 不是布林", lambda x: x["cn"]["items"][0].update(para="yes"), "true／false")
+fails("cn m 不是布林", lambda x: x["cn"]["items"][0].update(m="yes"), "true／false")
+fails("cn 缺 p", lambda x: x["cn"]["items"][1].pop("p"), "true／false")
+fails("cn 三個都 false", lambda x: x["cn"]["items"][0].update(m=False, s=False, p=False), "至少一個 true")
 
 # apply_practice：有檔才放、沒檔就拿掉；可重複套用（整份覆寫）
 orig_root = assemble.ROOT

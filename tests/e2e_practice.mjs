@@ -71,7 +71,7 @@ for (const id of WITH) {
       }
       await ev(p, () => { location.hash = 'path'; }); await sleep(500);
       const s = await ev(p, () => ({ tabs: [...document.querySelectorAll('[data-prtab]')].map((b) => b.textContent), text: document.querySelector('#work').innerText, drill: (document.querySelector('.mtabs a[data-m="drill"]') || {}).getAttribute?.('aria-current') }));
-      assert(s.tabs.join() === '路徑排序,路徑填空,支配配對', '分頁：' + s.tabs);
+      assert(s.tabs.join() === '路徑排序,路徑填空,配對', '分頁：' + s.tabs);
       assert(!/undefined|\[object/.test(s.text), '出現 undefined');
       if (w <= 640) assert(s.drill === 'page', '手機底部「刷題」沒有標成目前頁');
       assert(!(await overflow(p)), '橫向溢出');
@@ -152,7 +152,7 @@ for (const id of WITH) {
       }
     });
 
-    if (matches.length) await check(`${tag} 支配配對：連線數等於左項數、改接、全對與有錯、視窗改變後線重畫`, async () => {
+    if (matches.length) await check(`${tag} 配對：連線數等於左項數、改接、全對與有錯、視窗改變後線重畫`, async () => {
       await tab(p, 'match'); const g = matches[0]; await group(p, g.id);
       const link = async (ai, b) => { await click(p, `[data-ml="${ai}"]`); await sleep(40); const j = await ev(p, (t) => [...document.querySelectorAll('[data-mr]')].find((x) => x.textContent === t).dataset.mr, b); await click(p, `[data-mr="${j}"]`); await sleep(40); };
       const other = (b) => g.options.find((o) => o !== b);
@@ -185,7 +185,7 @@ for (const id of WITH) {
 
     const longG = matches.find((g) => g.pairs.length >= 6);
     if (!longG) console.log(`${tag} 略過「右欄固定」：沒有左項 ≥6 的配對題`);
-    else await check(`${tag} 支配配對：左欄捲到底，右欄第一個選項仍看得到、點得到，線的右端點在選項框上（捲動後重畫）`, async () => {
+    else await check(`${tag} 配對：左欄捲到底，右欄第一個選項仍看得到、點得到，線的右端點在選項框上（捲動後重畫）`, async () => {
       await p.setViewport(w, Math.min(h, 600), { mobile: touch && w < 1024, hasTouch: touch }); await sleep(300);
       await tab(p, 'order'); await tab(p, 'match'); await group(p, longG.id);
       const last = longG.pairs.length - 1;
@@ -204,13 +204,18 @@ for (const id of WITH) {
       await p.setViewport(w, h, { mobile: touch && w < 1024, hasTouch: touch }); await sleep(300);
     });
 
-    if (P.cn) await check(`${tag} 十二對腦神經：選完才能檢查、全對與有錯`, async () => {
+    if (P.cn) await check(`${tag} 十二對腦神經（Motor／Sensory／Parasympathetic 可複選）：每列至少按一個才能檢查、全對與有錯、寫出正解`, async () => {
       await tab(p, 'match'); await group(p, '__cn');
-      const it = P.cn.items, T = { S: 'S', M: 'M', B: 'B' };
+      const it = P.cn.items, K = [['m', 'Motor'], ['s', 'Sensory'], ['p', 'Parasympathetic']];
+      const flip = (c) => (c.m || c.s ? 'p' : 'm'); // 第一列故意錯一個鈕（仍至少按一個）
       assert(await ev(p, () => document.querySelectorAll('.pr-cn').length) === it.length, '列數不對');
       assert(await ev(p, () => document.querySelector('[data-prcheck]').disabled), '還沒選完就能檢查');
-      const answer = async (wrong0) => { for (let i = 0; i < it.length; i++) { const t = i === 0 && wrong0 ? (it[0].type === 'S' ? 'M' : 'S') : T[it[i].type]; await click(p, `[data-cnt="${i}:${t}"]`); if (it[i].para) await click(p, `[data-cnp="${i}"]`); await sleep(20); } };
-      await answer(false);
+      const answer = async (wrong0, from = 0, upto = it.length) => { for (let i = from; i < upto; i++) { for (const [k] of K) if (it[i][k] !== (wrong0 && i === 0 && k === flip(it[0]))) await click(p, `[data-cnf="${i}:${k}"]`); await sleep(20); } };
+      const btns = await ev(p, () => [...document.querySelectorAll('.pr-cn')][0].querySelectorAll('[data-cnf]').length + ':' + [...document.querySelectorAll('.pr-cn [data-cnf]')].slice(0, 3).map((b) => b.textContent + '=' + b.getAttribute('aria-pressed')).join(','));
+      assert(btns === '3:Motor=false,Sensory=false,Parasympathetic=false', '每列應有三個切換鈕（Motor、Sensory、Parasympathetic）：' + btns);
+      await answer(false, 0, it.length - 1);
+      assert(await ev(p, () => document.querySelector('[data-prcheck]').disabled), '還有一列沒按就能檢查');
+      await answer(false, it.length - 1);
       if (!touch) { const sm = await small(p); assert(!sm.length, '太小：' + sm.slice(0, 4)); }
       assert(!(await overflow(p)), '腦神經題橫向溢出');
       await click(p, '[data-prcheck]'); await sleep(200);
@@ -220,7 +225,9 @@ for (const id of WITH) {
       await answer(true);
       await click(p, '[data-prcheck]'); await sleep(200);
       const r = await ev(p, () => ({ no: document.querySelectorAll('.pr-cn.no').length, txt: (document.querySelector('.pr-cn.no') || {}).textContent || '' }));
-      assert(r.no === 1 && r.txt.includes('正解'), '有錯沒標出來：' + JSON.stringify(r));
+      const want = K.filter(([k]) => it[0][k]).map(([, l]) => l).join(' + ');
+      assert(r.no === 1 && r.txt.includes('正解：' + want), '有錯沒標出來或正解不對：' + JSON.stringify(r) + ' 應為 ' + want);
+      assert(await ev(p, () => /考點講義 p\.\d+/.test(document.querySelector('.pr-cite')?.textContent || '')) || !P.cn.cite.some((c) => /^T/.test(c)), '考點講義頁碼沒有顯示成「考點講義 p.N」');
     });
 
     if (touch) await check(`${tag} 觸控：各分頁可點元素 ≥44px、沒有橫向溢出`, async () => {

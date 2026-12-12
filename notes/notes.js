@@ -237,7 +237,7 @@ function loadData(mod) {
   if (DATA[mod]) return DATA[mod];
   return (DATA[mod] = new Promise((res, rej) => {
     const prev = window.VR_DATA, s = document.createElement('script');
-    s.src = '../' + mod + '/data.js?v=97438aa4';
+    s.src = '../' + mod + '/data.js?v=e99fe184';
     s.onload = () => {
       const d = window.VR_DATA; window.VR_DATA = prev; s.remove();
       if (!d || !d.units) { delete DATA[mod]; rej(new Error('資料格式不對')); return; }

@@ -474,8 +474,8 @@ def check_practice(uid: str, x: dict, units: dict) -> dict:
         it = cn.get("items") or []
         need(len(it) == 12, f"cn.items 要剛好 12 筆，現在 {len(it)}")
         for c in it:
-            need(c.get("type") in ("S", "M", "B"), f"cn {c.get('n')} 的 type 要是 S／M／B")
-            need(isinstance(c.get("para"), bool), f"cn {c.get('n')} 的 para 要是 true／false")
+            need(all(isinstance(c.get(k), bool) for k in ("m", "s", "p")), f"cn {c.get('n')} 的 m／s／p 都要是 true／false")
+            need(c["m"] or c["s"] or c["p"], f"cn {c.get('n')} 的 m／s／p 至少一個 true")
             need(isinstance(c.get("en"), str) and c["en"].strip(), f"cn {c.get('n')} 沒有 en")
             unit_ok(f"cn {c.get('n')}", c.get("u", ""))
     return x

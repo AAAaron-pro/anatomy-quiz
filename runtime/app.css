@@ -680,7 +680,7 @@ i.zhv:not(.on){display:flex!important}
 /* 減少動態：抽屜、底部面板、進度條、展開箭頭直接到位（b13 D11） */
 @media (prefers-reduced-motion:reduce){.rail,.inspector,.lpbar>span>i,details.br>summary::before,.sess>summary::before{transition:none}}
 /* 路徑・支配（#path）：排序、填空流程圖、配對連線、十二對腦神經。對錯＝顏色＋✓／✗，沿用 pp-（填圖卷）樣式 */
-.pr-tabs button,.pr-seg button,.pr-groups .chip,.pr-para.chip,.pr-xsel select{min-height:44px}
+.pr-tabs button,.pr-groups .chip,.pr-fib .chip,.pr-xsel select{min-height:44px}
 .pr-groups{display:flex;flex-wrap:wrap;gap:8px}
 .pr-groups .chip{font-size:13.5px;text-align:left}
 .pr-groups .chip .tag{margin-right:0}
@@ -721,8 +721,9 @@ i.zhv:not(.on){display:flex!important}
 .pr-ln{stroke:var(--ink);stroke-width:2}
 .pr-ln.ok{stroke:var(--ok)} .pr-ln.no{stroke:var(--carmine);stroke-dasharray:6 4}
 .pr-cns{list-style:none;margin:0;padding:0;display:grid;max-width:900px}
-.pr-cn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.pr-cn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .pr-cn .pr-res{grid-column:1/-1;font-size:13px}
+.pr-fib{display:flex;flex-wrap:wrap;gap:6px}
 .pr-row.ok .pp-mark,.pr-box.ok .pp-mark,.pr-xq.ok .pp-mark,.pr-item.ok .pp-mark,.pr-cn.ok .pp-mark{color:var(--ok)}
 .pr-row.no .pp-mark,.pr-box.no .pp-mark,.pr-xq.no .pp-mark,.pr-item.no .pp-mark,.pr-cn.no .pp-mark{color:var(--carmine)}
 @media (max-width:640px){
