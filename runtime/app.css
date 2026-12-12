@@ -155,6 +155,27 @@ details.br>summary:hover{background:var(--soft)}
 .ed-sel label{display:grid;gap:6px;font-weight:600}
 .ed-row .btn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
 .plate-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#56635f;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px;pointer-events:none} /* 只是提示，點擊要穿過去點到底下的字框（B1-08） */
+/* 圖譜：講義圖單獨縮放（#plate 就地 translate+scale，框不變）、放大版面（#main.big：藏頂列、目錄、縮圖列） */
+.plate-wrap{touch-action:pan-x pan-y}.plate{transform-origin:50% 50%} /* 未放大：單指照常捲頁、兩指交給程式縮放，瀏覽器不會縮放整頁 */
+.plate-wrap.zoomed{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.plate-wrap.zoomed:active{cursor:grabbing}
+#ov [stroke-width="1"]{stroke-width:calc(1px / var(--pz,1))}#ov [stroke-width="1.5"]{stroke-width:calc(1.5px / var(--pz,1))}#ov [stroke-width="3"],#ov .lead,#ov .anc-pulse{stroke-width:calc(3px / var(--pz,1))} /* 放大後框線、引線維持原本粗細（non-scaling-stroke 不抵銷外層 CSS 放大）：線寬除以倍率 --pz */
+.pz,.pz-nav{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:2px}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 8px;border:0;border-radius:6px;background:none;color:inherit;font-size:13px;touch-action:manipulation}
+.tbtn:hover{background:var(--soft)}
+.big-btn{border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.pz-n{min-width:3.2em;font-variant-numeric:tabular-nums}.pz-r{display:none}
+.pz-cnt{font-size:13px;padding:0 2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+:root:has(#main.big) .top,:root:has(#main.big) .mtabs,#main.big .strip{display:none}
+:root:has(#main.big) .app{grid-template-rows:minmax(0,1fr);padding-top:max(10px,env(safe-area-inset-top,0px))}
+#main.big .stage{grid-template-rows:auto minmax(0,1fr)}
+@media (min-width:1024px){#main.big{grid-template-columns:minmax(0,1fr) 380px}#main.big .rail{display:none}}
+@media (max-width:1023px){
+  :root:has(#main.big) body{overflow:hidden}
+  #main.big .stage{position:fixed;inset:0;z-index:28;border:0;border-radius:0;align-content:stretch;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))} /* 蓋住頂列與底部分頁，低於說明面板（35）與目錄抽屜（40） */
+  #main.big .inspector{bottom:0}
+  body.has-sel #main.big .plate-wrap{place-items:start center} /* 底部說明面板升起時圖靠上，少被蓋住 */
+}
+@media (max-width:640px){.pz .tbtn[data-pz="in"],.pz .tbtn[data-pz="out"],.pz-n,.big-btn span{display:none}.pz:not(.pz-on){display:none}.pz-r{display:inline}.big-btn{padding:0}#main.big .stage-head .cite{display:none}} /* 手機：用捏合縮放，只留放大後才出現的「重設」；版面切換只有圖示；放大版面不重複出處，留給圖 */
 @media (prefers-reduced-motion:reduce){.lead.on,.anc-pulse{animation:none;stroke-dashoffset:0}.hl,.spot{transition:none}}
 
 .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
