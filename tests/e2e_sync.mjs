@@ -195,7 +195,7 @@ try {
     await q.close();
   });
   await check('B5-19 上鎖的單元頁：不載入雲端／解密／筆記模組，也不輪詢', async () => {
-    const q = await device('D6'); const n = reqs.length;
+    const q = await device('D6', 1280, 800, false, "window.HUB_FORCE_LOCK = ['muscle'];"); const n = reqs.length; // 清單已空：本機模擬時指定鎖肌肉
     await q.goto(base + '/muscle/?lock=1', { timeoutMs: 60000 }); await sleep(2000);
     assert(await q.evalFn(() => !!document.querySelector('[data-testid="locked-page"]')), '要顯示上鎖畫面');
     const t0 = await q.evalFn(() => window.__timers); await sleep(2000); const t1 = await q.evalFn(() => window.__timers);
