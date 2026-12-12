@@ -873,13 +873,13 @@
     markSeen(k);
     if (facet >= panes.length) facet = 0;
     var rl = rels(k);
-    ins.innerHTML = '<div class="ins-head ' + tierCls(k) + '"><button class="icon-btn" id="closeIns" aria-label="關閉">✕</button>' +
+    ins.innerHTML = '<div class="ins-head ' + tierCls(k) + '"><div class="ins-act">' + noteBtn(k, 'rel') + '<button class="icon-btn" id="closeIns" aria-label="關閉">✕</button></div>' + // 筆記鈕放右上角、✕ 在它右邊（使用者 2026-12-12：手機不用往下滑才看到）
       '<span class="tier"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) + '</span>' +
       '<h2 lang="en">' + esc(enName(u)) + '</h2>' + zhv(k, 'span', 1) + '<span class="src" lang="en">' + esc((atlasView() && atlasView().marks.some(function (m) { return m.u === k; }) ? atlasView() : unitViews(k)[0] || {}).cite || '') + '</span></div>' +
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-controls="insPane" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="ins-body"><div class="pane" id="insPane" role="tabpanel">' + panes[facet][1]() + '</div>' +
       '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</button>'; }).join('') +
-      noteBtn(k, 'rel') + (u.content || partTo(k) ? '<a class="rel primary" href="#unit/' + k + '">構造頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
+      (u.content || partTo(k) ? '<a class="rel primary" href="#unit/' + k + '">構造頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
   }
   function selectUnit(k) {
     R.unit = k; zhReset();
@@ -971,7 +971,7 @@
         (NOSP ? '<section><h2>' + esc(FACTS_TITLE) + '</h2><div>' + factsTable(c) + '</div></section></div>' : '<section><h2>跨物種</h2><div>' + spTable(c, sex, k) + '</div></section></div>');
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1 lang="en">' + esc(enName(u)) + '</h1>' + zhv(k, 'span', 1) + '</div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
-      noteBtn(k, 'btn ghost') + (c && spxRow(k) ? '<a class="btn ghost" href="#sp/' + k + '">跨物種表</a>' : '') + (c && bestMark(k) ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div></div>' + body +
+      (c && spxRow(k) ? '<a class="btn ghost" href="#sp/' + k + '">跨物種表</a>' : '') + (c && bestMark(k) ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div>' + noteBtn(k, 'btn ghost unit-note') + '</div>' + body + // 筆記鈕在標題列最右；寬度 <1024（手機、iPad 直向）和標題同一列貼右上（app.css .unit-note）
       '<div class="unit-foot"><span class="lbl">出現在</span><div class="strip">' + vs.map(function (v) { return '<a class="thumb" href="#atlas/' + v.fig + '/' + v.id + '/' + k + '"><img loading="lazy" alt="" ' + isrc(v) + '><span lang="en">' + esc(vEn(v)) + '</span>' + vZh(v) + '</a>'; }).join('') + '</div>' +
       (rl.length ? '<span class="lbl">關聯</span><div class="chiprow">' + rl.slice(0, 10).map(function (r) { return '<a class="rel" href="#unit/' + r.k + '" title="' + esc(r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   }

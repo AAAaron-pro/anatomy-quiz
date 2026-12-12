@@ -195,7 +195,14 @@ details.br>summary:hover{background:var(--soft)}
 
 /* inspector */
 .inspector{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;position:relative}
-.ins-head{padding:14px 18px 8px;display:grid;gap:3px}
+.ins-head{padding:14px 18px 8px;display:grid;gap:3px;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+/* 標題區兩欄：等級列、英文名在左欄；右上角是筆記鈕（＋ 筆記卡）與 ✕，跨這兩列；中文、出處、手機的把手橫跨整列 */
+.ins-head>*{grid-column:1/-1}
+.ins-head .tier{grid-area:1/1}
+.ins-head h2{grid-area:2/1}
+.ins-act{grid-area:1/2/3/3;align-self:start;display:flex;gap:8px;align-items:center}
+.ins-act>*{flex:none;touch-action:manipulation}
+.ins-act .rel{white-space:nowrap}
 .ins-head .tier{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.06em;color:var(--tc)}
 .ins-head h2{font:600 26px/1.2 var(--f-display);margin:0}
 .ins-head .zh{font:400 15px var(--f-body);color:var(--muted)}
@@ -233,14 +240,15 @@ table.sp.facts th{width:auto;min-width:5.5em;max-width:11em;white-space:normal;c
 .rel.opt{border-style:dashed}
 .empty{display:grid;place-items:center;text-align:center;color:var(--muted);padding:28px;height:100%}
 .empty strong{display:block;font:600 18px var(--f-display);color:var(--ink);margin-bottom:6px}
-#closeIns{display:none;position:absolute;right:10px;top:10px}
+#closeIns{display:none}
 
 /* unit page */
 .unit-main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 .unit-head{display:flex;align-items:flex-end;gap:8px 18px;flex-wrap:wrap;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
 .unit-head h1{font:600 32px/1.15 var(--f-display);margin:0}
 .unit-head .zh{font:400 17px var(--f-body);color:var(--muted)}
-.unit-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.unit-head .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto;flex:1 1 0;justify-content:flex-end} /* 放不下時 .meta 在自己的格子裡換行（靠右），筆記鈕一直是標題列最右邊一顆 */
+.unit-note{touch-action:manipulation;white-space:nowrap}
 .unit-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0;min-height:0;overflow:auto}
 .unit-grid section{padding:14px 20px;border-right:1px solid var(--line);min-width:0}
 .unit-grid section:last-child{border-right:0}
@@ -498,7 +506,9 @@ dialog::backdrop{background:var(--dim)}
   body.has-sel .inspector{transform:none}
   body.has-sel .page-atlas{padding-bottom:50dvh}
   :root:has(body.has-sel .page-atlas){scroll-padding-bottom:50dvh} /* 接鍵盤 Tab 到圖上字框、縮圖時，捲到底部說明面板上方（b13 D13） */
-  .ins-head::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line);justify-self:center;margin-bottom:6px}
+  .ins-head::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line);justify-self:center;margin-bottom:6px;grid-area:1/1/2/-1}
+  .ins-head{padding-right:10px}.ins-head .tier{grid-area:2/1}.ins-head h2{grid-area:3/1}.ins-act{grid-area:2/2/4/3} /* 把手佔第一列，其餘往下一列；✕ 貼右上（離邊 10px，和原本一樣） */
+  .unit-head>div:first-child{flex:1 1 0;min-width:0}.unit-head .unit-note{align-self:flex-start}.unit-head .meta{order:1;flex:1 1 100%;margin-left:0;justify-content:flex-start} /* 構造頁：筆記鈕和標題同一列貼右上，等級、跨物種表、複習換到下一列 */
   #closeIns{display:inline-grid}
   .unit-grid{grid-template-columns:minmax(0,1fr)}
   .unit-grid section{border-right:0;border-bottom:1px solid var(--line)}
@@ -548,7 +558,7 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
   body.has-sel .page-atlas{padding-bottom:56dvh}
   :root:has(body.has-sel .page-atlas){scroll-padding-bottom:calc(56dvh + var(--tabh))}
   /* 標題區壓縮：出處在圖版標題已有，手機不重複 */
-  .ins-head{padding:8px 64px 6px 16px;gap:1px}.ins-head::before{margin-bottom:2px;grid-column:1/-1;justify-self:center;transform:translateX(24px)}
+  .ins-head{padding:8px 10px 6px 16px;gap:1px;column-gap:8px}.ins-head::before{margin-bottom:2px}
   .ins-head h2{font-size:22px}.ins-head .zh{font-size:14px}.ins-head .src{display:none}
   /* 標題與分頁列固定，下方說明＋關聯一起捲動，關聯排在最後（往下滑才看到）。不用 sticky：iOS Safari 在會位移的固定面板裡畫 sticky 會疊字 */
   .ins-body{display:block;overflow-y:auto;overscroll-behavior:contain;min-height:0}
