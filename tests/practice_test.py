@@ -1,5 +1,5 @@
 """路徑・支配練習題的組裝層（assemble.py check_practice／apply_practice）：python tests/practice_test.py
-- 合約：id 不重複；路徑 ≥4 站、en 非空、cross 最多一站；配對 ≥3 對、b 都在 options、b 至少 2 種；cn.items 恰 12 筆、type S/M/B、para 布林；u 是 "" 或存在的構造
+- 合約：id 不重複；路徑 ≥4 站、en 非空、cross 最多一站；配對 ≥3 對、options 不重複、b 都在 options、b 至少 2 種；cn.items 恰 12 筆、type S/M/B、para 布林；u 是 "" 或存在的構造
 - 沒有 scripts/practice/<unit>.json 的單元不留 practice；有的單元 data.js 已是最新（不一致就跑 python scripts/assemble.py --patch --only <unit>）
 """
 import contextlib
@@ -49,6 +49,7 @@ fails("兩站 cross", lambda x: x["paths"][0]["stations"][1].update(cross=True),
 fails("配對少於 3 對", lambda x: x["matches"][0]["pairs"].pop(), "少於 3 對")
 fails("b 不在 options", lambda x: x["matches"][0]["pairs"][0].update(b="W"), "不在 options")
 fails("b 只有一種", lambda x: [p.update(b="X") for p in x["matches"][0]["pairs"]], "只有一種")
+fails("options 重複", lambda x: x["matches"][0]["options"].append("Y"), "options 重複")  # runtime 用字串找右欄位置，重複會連錯
 fails("配對 u 不存在", lambda x: x["matches"][0]["pairs"][1].update(u="nope"), "nope")
 fails("cn 11 筆", lambda x: x["cn"]["items"].pop(), "12 筆")
 fails("cn type 不對", lambda x: x["cn"]["items"][0].update(type="P"), "S／M／B")

@@ -1715,7 +1715,17 @@
     prSync(); var s = PV.st, dirty = s && !s.done && s.ans && (!!s.cross || Object.keys(s.ans).some(function (k) { return String(s.ans[k] || '').trim(); }));
     return !dirty || confirm('路徑填空還沒交卷，換了之後已填的答案會清掉。確定要換？');
   }
-  function prCleanup() { if (PV.ro) { PV.ro.disconnect(); PV.ro = null; } PV.drag = null; }
+  function prCleanup() { if (PV.ro) { PV.ro.disconnect(); PV.ro = null; } if (PV.on) { document.removeEventListener('scroll', prLines, true); removeEventListener('resize', prFitLines); PV.on = false; } PV.drag = null; }
+  function prFitLines() { prFit(); prLines(); }
+  // 右欄（神經）sticky 釘在捲動範圍上緣；右欄比可視高度還高（扣掉手機底部固定的分頁列與作答列）就退回一般捲動，免得下面的選項永遠捲不到
+  // 捲動的是桌機的 .work-body，或 ≤1023px 的整頁（body）；兩者都是一般捲動容器，不是會位移的固定面板
+  function prFit() {
+    var box = $('#prMatch'), col = box && box.querySelector('.pr-col + .pr-col'); if (!box || !col) return;
+    var sc = box.parentElement; while (sc && !(/auto|scroll/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    if (sc === document.body || sc === document.documentElement) sc = null;
+    var cover = sc ? 0 : $$('.mtabs,.work-foot').filter(function (e) { return /fixed|sticky/.test(getComputedStyle(e).position); }).reduce(function (n, e) { return n + e.offsetHeight; }, 0);
+    box.classList.toggle('tall', col.offsetHeight > (sc ? sc.clientHeight : innerHeight) - cover - 24);
+  }
   function renderPath() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     prCleanup();
@@ -1727,7 +1737,11 @@
     var b = PV.tab === 'order' ? prOrderHtml(g) : PV.tab === 'fill' ? prFillHtml(g) : g.id === '__cn' ? prCnHtml(g) : prMatchHtml(g);
     w.innerHTML = head + '<div class="work-body">' + pick + b[0] + '</div><div class="work-foot">' + b[1] + '</div>';
     var box = $('#prMatch');
-    if (box) { if (window.ResizeObserver) { PV.ro = new ResizeObserver(prLines); PV.ro.observe(box); } prLines(); } // 視窗變寬變窄、欄位換行都會改變容器大小
+    if (box) { // 視窗變寬變窄、欄位換行都會改變容器大小；右欄 sticky，捲動時線的右端點會動（scroll 不冒泡，用捕獲接住任何捲動容器）
+      if (window.ResizeObserver) { PV.ro = new ResizeObserver(prFitLines); PV.ro.observe(box); }
+      document.addEventListener('scroll', prLines, true); addEventListener('resize', prFitLines); PV.on = true;
+      prFitLines();
+    }
   }
   function prRedraw(focusSel) { // 重畫但不跳回頂端；鍵盤操作的焦點留在同一個控制項
     var wb = $('#work .work-body'), y = wb ? wb.scrollTop : 0, y2 = $('#work').scrollTop;

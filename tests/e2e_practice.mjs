@@ -183,6 +183,27 @@ for (const id of WITH) {
       assert(s.no === 1 && s.lno === 1 && s.txt.includes('正解') && s.txt.includes(g.pairs[0].b), '有錯沒標出來：' + JSON.stringify(s));
     });
 
+    const longG = matches.find((g) => g.pairs.length >= 6);
+    if (!longG) console.log(`${tag} 略過「右欄固定」：沒有左項 ≥6 的配對題`);
+    else await check(`${tag} 支配配對：左欄捲到底，右欄第一個選項仍看得到、點得到，線的右端點在選項框上（捲動後重畫）`, async () => {
+      await p.setViewport(w, Math.min(h, 600), { mobile: touch && w < 1024, hasTouch: touch }); await sleep(300);
+      await tab(p, 'order'); await tab(p, 'match'); await group(p, longG.id);
+      const last = longG.pairs.length - 1;
+      const pi = await ev(p, (n) => { const b = document.querySelectorAll('[data-ml]')[n]; b.scrollIntoView({ block: 'center' }); return b.dataset.ml; }, last);
+      await sleep(250);
+      const opt = await ev(p, () => { const b = document.querySelector('[data-mr="0"]'), r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y); return { x, y, top: r.top, bottom: r.bottom, ih: innerHeight, ok: !!hit && b.contains(hit), hit: hit && (hit.className || hit.tagName) }; });
+      assert(opt.top >= 0 && opt.bottom <= opt.ih && opt.ok, '右欄第一個選項捲出畫面或被蓋住：' + JSON.stringify(opt));
+      await click(p, `[data-ml="${pi}"]`); await sleep(100);
+      await p.clickPoint(opt.x, opt.y, { useTouch: touch }); await sleep(250);
+      const end = () => ev(p, () => { const l = document.querySelectorAll('#prLines line'), box = document.querySelector('#prMatch').getBoundingClientRect(), r = document.querySelector('[data-mr="0"]').getBoundingClientRect(); if (l.length !== 1) return { n: l.length }; const x = box.left + +l[0].getAttribute('x2'), y = box.top + +l[0].getAttribute('y2'); return { n: 1, in: x >= r.left - 1 && x <= r.right + 1 && y >= r.top - 1 && y <= r.bottom + 1 }; });
+      let e = await end();
+      assert(e.n === 1 && e.in, '連線的右端點不在選項框上：' + JSON.stringify(e));
+      await ev(p, () => { const b = document.querySelector('[data-ml]'); b.scrollIntoView({ block: 'start' }); }); await sleep(250);
+      e = await end();
+      assert(e.n === 1 && e.in, '捲動後線沒有重畫：' + JSON.stringify(e));
+      await p.setViewport(w, h, { mobile: touch && w < 1024, hasTouch: touch }); await sleep(300);
+    });
+
     if (P.cn) await check(`${tag} 十二對腦神經：選完才能檢查、全對與有錯`, async () => {
       await tab(p, 'match'); await group(p, '__cn');
       const it = P.cn.items, T = { S: 'S', M: 'M', B: 'B' };
