@@ -1,4 +1,4 @@
-/* 首頁：NTU VM 果凍字＋以單元為主軸的前後縱深場景。進度讀各單元的本機紀錄，登入後與 Firestore 合併。 */
+/* 首頁：VM 果凍字＋以單元為主軸的前後縱深場景。進度讀各單元的本機紀錄，登入後與 Firestore 合併。 */
 (function () {
   'use strict';
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,7 +64,7 @@
 
   var SY = 1.22; // 使用者：字上下拉長一點
   var JFONT = '700 {px}px Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif';
-  // 色系：青綠 → 藍紫 → 桃紅，照整串 NTUVM 的位置取色，字母之間接得起來
+  // 色系：青綠 → 藍紫 → 桃紅，照整串字標的位置取色，字母之間接得起來
   var DEEP = [[0, [0, 138, 120]], [0.35, [0, 100, 98]], [0.65, [44, 50, 176]], [1, [178, 30, 98]]]; // 飽和的深色：邊緣、厚度用（該重的地方要重）
   function palAt(P, t) { t = Math.max(0, Math.min(1, t)); for (var i = 1; i < P.length; i++) if (t <= P[i][0]) { var a = P[i - 1], b = P[i], k = (t - a[0]) / (b[0] - a[0]); return a[1].map(function (v, j) { return Math.round(v + (b[1][j] - v) * k); }); } return P[P.length - 1][1]; }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
@@ -81,7 +81,7 @@
     g.width = g.height = k.width = k.height = 0; // 暫存畫布馬上釋放（iPad Safari 的畫布記憶體有上限）
   }
   // 折射：像水底光紋的斜向交錯光網（兩組不同斜率、粗細不一、帶一點起伏）＋一道斜過的彩虹光帶＋幾團強亮光。
-  // 全部照整串 NTUVM 的座標畫，字母之間接得起來；呼叫端再用字形遮罩裁掉外面
+  // 全部照整串字標的座標畫，字母之間接得起來；呼叫端再用字形遮罩裁掉外面
   function caustics(r, W, H, bx, by, px, tw, offsetX, spanW, top, bottom) {
     var s0 = offsetX - bx, s1 = s0 + W; // 這張圖在整串座標裡的範圍
     [[0.75, px * 0.62, 0], [-1.05, px * 0.8, 1.7]].forEach(function (fam) {
@@ -204,7 +204,8 @@
   }
   // 第一頁的排版（b17 F11、F15）。位置每次都重算（便宜），果凍字只有字級、字型、像素比變了才重畫（貴：每個字母幾十張暫存畫布）。
   // 下方「想做什麼」區塊的底邊不超過底部的頁面導覽；果凍字放在右上工具列與這個區塊之間，放不下就縮小；
-  // 窄螢幕排兩行（NTU／VM）或一行，取字比較大的那種（手機橫放、放大 200% 時一行比較大）
+  // 字標是 WORDS 裡的一個或兩個字；兩個字時窄螢幕可排兩行或一行，取字比較大的那種（手機橫放、放大 200% 時一行比較大），一個字一律一行
+  var WORDS = ['VM']; // 首頁果凍字標（2026-12-13 起只有 VM；改回 ['NTU', 'VM'] 就是原本的兩個字）
   var FONT = '700 100px Fredoka', FONT_WAIT = 1200, T0 = performance.now(), heroKey = '', splashKey = '';
   function layoutHero() {
     var W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -217,16 +218,18 @@
     hello.nx = hello.fx = 0; hello.ny = hello.fy = (yc - H / 2) / (H * s0);
     var ceil = $('tools').getBoundingClientRect().bottom + 6, room = Math.max(0, yc - hh / 2 - 8 - ceil);
     var m = document.createElement('canvas').getContext('2d'); m.font = JFONT.replace('{px}', 100);
-    var wd = ['NTU', 'VM'].map(function (w) { return m.measureText(w).width / 100; }), wN = wd[0], wV = wd[1];
+    var two = WORDS.length > 1, wd = WORDS.map(function (w) { return m.measureText(w).width / 100; }), wN = wd[0], wV = two ? wd[1] : 0;
     // 字看得到的範圍（從字身中線算）：上 0.5、下 0.73 個字級（含厚度與晃動）；兩行時第二行再往下 1.15 個字級
-    var UP = 0.5, DN = 0.73, L2 = 1.15, GAP = 0.06;
-    var pxLine = Math.min(W * (0.76 - GAP) / (wN + wV), H * 0.5, room / (UP + DN)), pxStack = Math.min(W * 0.7 / wN, H * 0.25, room / (UP + DN + L2));
+    // 兩個字時一行排總寬 ≤ 視窗 76%，字間留 GAP（鏡頭往前時從兩字中間穿過）；一個字時沒有字間空隙，寬度 ≤ 視窗 LINE：
+    // 寬螢幕 34%（字級約為原本 NTUVM 一行排的 1.1 倍，再寬會壓迫）、窄螢幕 56%（約等於原本兩行排時的字級，不然手機上太小）
+    var UP = 0.5, DN = 0.73, L2 = 1.15, GAP = two ? 0.06 : 0, LINE = two ? 0.76 : narrow ? 0.56 : 0.34;
+    var pxLine = Math.min(W * (LINE - GAP) / (wN + wV), H * 0.5, room / (UP + DN)), pxStack = two ? Math.min(W * 0.7 / wN, H * 0.25, room / (UP + DN + L2)) : 0;
     var stack = narrow && pxStack > pxLine, px = Math.max(12, Math.round(stack ? pxStack : pxLine)), gap = stack ? 0 : W * GAP, spanW = (wN + wV) * px + gap;
     var fontOk = !document.fonts || document.fonts.check(FONT), key = [px, Math.round(spanW), stack, dpr, fontOk].join();
     if (!fontOk && performance.now() - T0 < FONT_WAIT) { dirty = true; return; } // 字型還在下載：等它到了再畫，不要先用替代字型畫一遍又重畫（最晚等 FONT_WAIT）
     var redraw = key !== heroKey; heroKey = key;
     var gc = Math.max(ceil + UP * px, Math.min(H * (stack ? 0.31 : 0.42), yc - hh / 2 - 8 - (DN + (stack ? L2 : 0)) * px)); // 字身中線：原本的位置，放不下就往上
-    // 每個字母一張 canvas（被點到時才能各自彈開）；表面漸層照整串 NTUVM 的位置接起來
+    // 每個字母一張 canvas（被點到時才能各自彈開）；表面漸層照整串字標的位置接起來
     hero.forEach(function (h) {
       var pre = m.measureText(h.word.slice(0, h.k)).width / 100 * px, gx = (h.wi ? wN * px + gap : 0) + pre;
       if (redraw) h.r = drawJelly(h.cv, h.t, px, gx, spanW);
@@ -247,10 +250,10 @@
     var started = lastU && lastU.sum.last;
 
     layers.push({ name: '首頁', tint: 'var(--u-repro)' }); // 層的主色跟著深淺色主題走（深色用亮的那組，焦點框才夠清楚，b17 F8）
-    ['NTU', 'VM'].forEach(function (w, wi) {
+    WORDS.forEach(function (w, wi) {
       w.split('').forEach(function (t, k) {
         var n = hero.length; // 每個字母自己的晃動節奏，看起來比較軟Q
-        var o = add(0, '<div class="wob" style="animation-delay:-' + (n * 1.13).toFixed(2) + 's;animation-duration:' + (5.2 + (n % 3) * 0.7).toFixed(1) + 's"><canvas' + (n ? ' aria-hidden="true"' : ' role="img" aria-label="NTU VM"') + '></canvas></div>', 'jwrap', 0, 0, 0, 0, 0, true);
+        var o = add(0, '<div class="wob" style="animation-delay:-' + (n * 1.13).toFixed(2) + 's;animation-duration:' + (5.2 + (n % 3) * 0.7).toFixed(1) + 's"><canvas' + (n ? ' aria-hidden="true"' : ' role="img" aria-label="' + WORDS.join(' ') + '"') + '></canvas></div>', 'jwrap', 0, 0, 0, 0, 0, true);
         o.jelly = true; o.noRef = true; o.hx = o.hy = o.hr = o.hs = o.vx = o.vy = o.vr = o.vs = 0;
         hero.push({ o: o, cv: o.el.querySelector('canvas'), t: t, word: w, wi: wi, k: k });
       });
@@ -298,7 +301,7 @@
     if (springing) springStep();
     if (camZ === lastZ && !dirty) { requestAnimationFrame(frame); return; }
     lastZ = camZ; dirty = false;
-    // 滑過 NTUVM 一半後森林慢慢清楚；到了最後一層（進度與考試日期）森林退到後面變淡
+    // 滑過字標一半後森林慢慢清楚；到了最後一層（進度與考試日期）森林退到後面變淡
     if (window.HubForest) HubForest.view(Math.max(0, Math.min(1, (camZ - SP * 0.45) / (SP * 0.5))) * (1 - 0.7 * Math.max(0, Math.min(1, (camZ - SP * 1.25) / (SP * 0.5)))));
     // 直向平板／手機不縮小，保證按鈕與輸入框在作答距離時仍 ≥ 44px
     var W = vw, H = vh, ref = narrow ? 1 : Math.min(1, W / 1280, H / 820);
