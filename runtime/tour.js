@@ -226,6 +226,11 @@
     var ring = S.ring, card = S.card, vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var cw = card.offsetWidth, ch = card.offsetHeight, x, y, where;
     var els = S.els && S.els.filter(function (e) { return e.isConnected; });
+    // 目標整個被換掉（雲端同步收到資料後 VR.render() 重畫整頁）：重新找一次；找到了就照常框，找不到才退回置中
+    if (S.els && S.els.length && !els.length && !S.steps[S.i].welcome) {
+      S.els = find(S.steps[S.i]); els = S.els || [];
+      S.card.dataset.target = S.els ? '1' : '0';
+    }
     if (!els || !els.length || S.steps[S.i].welcome) {
       ring.hidden = true; S.masks.forEach(function (m) { m.hidden = true; }); S.layer.classList.add('tour-dim');
       x = (vw - cw) / 2; y = Math.max(M, (vh - tabH() - ch) / 2); where = 'center';
@@ -311,6 +316,7 @@
     s.inert.forEach(function (x) { if (!x[1]) x[0].removeAttribute('inert'); });
     removeEventListener('keydown', onKey, true);
     removeEventListener('resize', onResize); removeEventListener('orientationchange', onResize); removeEventListener('scroll', replace, true); removeEventListener('hashchange', onHash);
+    if (s.mo) s.mo.disconnect();
     var done = function () {
       var f = s.focus;
       if (f && f.isConnected && !f.closest('[inert]') && visible(f)) f.focus({ preventScroll: true });
@@ -351,6 +357,14 @@
   // kind：auto（依紀錄）、base、unit、all
   function start(kind) {
     if (S) return false;
+    // 測驗、考古卷正在計時，或填圖卷、路徑填空寫到一半：導覽換頁會讓計時繼續跑、或跳出「要離開嗎」，先不開
+    if (window.VR && window.VR.busy && window.VR.busy()) {
+      if (kind !== 'auto') {
+        $all('dialog[open]').forEach(function (d) { try { d.close(); } catch (e) {} }); // 設定對話框蓋在最上層，關掉才看得到提示
+        if (window.VR.toast) window.VR.toast('測驗或填圖卷還沒做完，做完再看導覽', 3500);
+      }
+      return false;
+    }
     var rec = load();
     var units = unitSteps(), base = BASE.map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { o[k] = x[k]; }); o.part = 'base'; return o; });
     units.forEach(function (x) { x.part = 'unit'; });
@@ -380,6 +394,8 @@
     });
     addEventListener('keydown', onKey, true);
     addEventListener('resize', onResize); addEventListener('orientationchange', onResize); addEventListener('scroll', replace, true); addEventListener('hashchange', onHash);
+    // App 不換網址就重畫（雲端同步收到資料後的 VR.render()）：等這一格畫完再量，place() 發現目標不在了會重新找
+    if (window.MutationObserver) { S.mo = new MutationObserver(replace); S.mo.observe(document.body, { childList: true, subtree: true }); }
     show(0);
     return true;
   }

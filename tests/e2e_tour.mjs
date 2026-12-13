@@ -3,6 +3,7 @@
 // 接著進肌肉只出現肌肉的工具，之後兩個單元都不再自動出現；「先不用」／Esc 記成看過並出提示；設定的兩顆重看鈕、總覽的「看一次使用導覽」都能開；
 // 導覽中底下的 App 是 inert、鍵盤 →／←／Esc 有效且不觸發 App 快捷鍵；五個單元 × 手機／iPad 直向／iPad 橫向／桌機各跑一輪（每步找得到目標、按鈕 ≥44px、沒有 console 錯誤）；
 // 「清除這台裝置上的紀錄」會清掉 hub_tour；localStorage 讀不到時不自動開也不報錯。
+// 導覽經過的頁面不算進學習進度（seen、sessions、上次看的圖）；測驗或填圖卷進行中不開導覽（VR.busy）；VR.render() 重畫整頁後框重新對準。
 // 用法：node tests/e2e_tour.mjs [--shots 目錄]（本機 Chrome；其他路徑用 CHROME_PATH 環境變數）
 import fs from 'node:fs';
 import path from 'node:path';
@@ -251,6 +252,125 @@ for (const size of Object.keys(SIZES)) {
     assert((await state(p)).step === 'base:pages', '重看沒開');
     await p.pressKey('Escape'); await sleep(400);
     const e2 = errs(p); assert(!e2.length, e2.join(' | '));
+  });
+  await p.close();
+}
+
+// ---------- 導覽不算進學習進度 ----------
+// 導覽第 3 步會選一個構造、神經／肌肉會開構造頁，經過複習、刷題、看圖指認、路徑・支配、對照表：全都不能留下學習紀錄或「上次看的圖」
+const PROG = () => {
+  const m = window.VR.Store.mem, units = m.units || {};
+  return {
+    seen: Object.keys(units).filter((k) => units[k] && units[k].seen), fsrs: Object.keys(units).filter((k) => units[k] && units[k].fsrs),
+    weak: Object.keys(units).filter((k) => units[k] && (units[k].weak || units[k].wrong)), sessions: (m.sessions || []).length, qwrong: Object.keys(m.qwrong || {}).length,
+    introduced: Object.keys((m.prefs && m.prefs.introduced) || {}).length, lastAtlas: m.prefs && m.prefs.lastAtlas,
+    lsAtlas: Object.keys(localStorage).filter((k) => /_atlas$/.test(k)).map((k) => k + '=' + localStorage.getItem(k)),
+  };
+};
+for (const u of ['bone', 'neuro']) {
+  const p = await open(u, 'home');
+  await check(`[${u}] 全新設定檔跑完整輪導覽：沒有任何 seen／fsrs／錯題／sessions，prefs.lastAtlas 與 localStorage *_atlas 都沒被設`, async () => {
+    const before = await ev(p, PROG);
+    assert(!before.seen.length && !before.sessions && !before.lastAtlas && !before.lsAtlas.length, '開始前就有紀錄：' + JSON.stringify(before));
+    const all = await runAll(p);
+    assert(all.length === 1 + 9 + PLAN[u] && all.some((s) => s.step === 'base:ins'), all.map((s) => s.step).join());
+    const x = await ev(p, PROG), h = await ev(p, () => location.hash);
+    assert(h === '#home', '沒回到總覽：' + h);
+    assert(!x.seen.length && !x.fsrs.length && !x.weak.length && !x.sessions && !x.qwrong && !x.introduced, '導覽寫入了學習紀錄：' + JSON.stringify(x));
+    assert(x.lastAtlas == null && !x.lsAtlas.length, '導覽改了上次看的圖：' + JSON.stringify(x));
+    const home = await ev(p, () => document.querySelector('#work').textContent);
+    assert(!/回到上次看的圖/.test(home), '總覽出現「回到上次看的圖」');
+  });
+  if (u === 'bone') {
+    await check('[bone] 導覽結束後使用者自己點構造，照常記成看過、記下上次看的圖', async () => {
+      await go(p, 'bone', 'atlas'); await sleep(300);
+      await ev(p, () => document.querySelector('#plate .mk').click()); await sleep(500);
+      const x = await ev(p, PROG);
+      assert(x.seen.length === 1 && x.lastAtlas && x.lsAtlas.length === 1, JSON.stringify(x));
+    });
+  }
+  await p.close();
+}
+{
+  // 開始前使用者正在看某個構造：導覽關掉回到那一頁，照常記（這是使用者自己看的）
+  const p = await open('repro', 'home', 'desk', { tourSeen: true });
+  await check('[repro] 從構造頁開導覽再跳過：回到原本那頁，原本那個構造照常記成看過；導覽經過的其他構造不記', async () => {
+    const k = await ev(p, () => window.VR.STUDY_UNITS.filter((k) => window.VR.Store.mem.units[k] == null)[3]);
+    await go(p, 'repro', 'unit/' + k);
+    await ev(p, (k) => { const s = window.VR.Store.mem.units[k]; if (s) delete s.seen; }, k); // 只看導覽回來時的行為
+    await ev(p, () => window.HubTour.start('base')); await sleep(800);
+    for (let i = 0; i < 3; i++) { await nextBtn(p); await sleep(800); } // 走到第 4 步（經過第 3 步的說明面板）
+    await p.pressKey('Escape'); await sleep(900);
+    const x = await ev(p, PROG), h = await ev(p, () => location.hash);
+    assert(h === '#unit/' + k, '沒回到原本那頁：' + h);
+    assert(x.seen.join() === k, '應該只有原本那個構造記成看過：' + JSON.stringify(x.seen));
+    assert(x.lastAtlas == null && !x.lsAtlas.length, '導覽改了上次看的圖：' + JSON.stringify(x));
+  });
+  await p.close();
+}
+
+// ---------- 測驗進行中不能開導覽 ----------
+{
+  const p = await open('bone', 'spot', 'desk', { tourSeen: true });
+  await check('[bone] 沒有測驗時 VR.busy() 是 false', async () => { assert((await ev(p, () => window.VR.busy())) === false, 'busy 應該是 false'); });
+  await check('[bone] 10 分鐘測驗進行中從設定按「重看基本功能」：不開導覽、提示、設定關掉、測驗還在同一頁繼續', async () => {
+    await p.clickSelector('[data-tmode="t10"]'); await sleep(200); await p.clickSelector('[data-tstart]'); await sleep(400);
+    const c0 = await ev(p, () => ({ busy: window.VR.busy(), clock: (document.getElementById('tleft') || {}).textContent, hash: location.hash }));
+    assert(c0.busy === true && c0.clock, '測驗沒開始：' + JSON.stringify(c0));
+    await ev(p, () => { window.__asked = 0; window.confirm = () => { window.__asked++; return false; }; });
+    await p.clickSelector('#setBtn'); await sleep(300); await p.clickSelector('#settings [data-tour="base"]'); await sleep(800);
+    const s = await state(p), t = await toastTxt(p);
+    const x = await ev(p, () => ({ busy: window.VR.busy(), clock: !!document.getElementById('tleft'), hash: location.hash, dlg: !!document.querySelector('dialog[open]'), asked: window.__asked, sess: window.VR.Store.mem.sessions.length }));
+    assert(!s, '不該開導覽');
+    assert(t.indexOf('測驗或填圖卷還沒做完，做完再看導覽') >= 0, 'toast：' + t);
+    assert(x.busy && x.clock && x.hash === c0.hash && !x.dlg && !x.asked, JSON.stringify(x));
+    // 總覽的「看一次使用導覽」同樣擋（測驗在別頁照樣算進行中）
+    await ev(p, () => { location.hash = 'home'; }); await sleep(600);
+    await p.clickSelector('[data-tour="all"]'); await sleep(800);
+    assert(!(await state(p)) && (await toastTxt(p)).indexOf('做完再看導覽') >= 0 && (await ev(p, () => window.VR.busy())), '總覽入口沒擋住');
+    assert((await ev(p, () => window.HubTour.start('auto'))) === false && !(await state(p)), 'auto 也要擋');
+  });
+  await p.close();
+}
+{
+  const p = await open('bone', 'spot', 'desk', { tourSeen: true });
+  await check('[bone] 填圖卷填了一格後從設定按「重看」：不開導覽、不跳 confirm、提示、填的答案還在', async () => {
+    await p.selectOption('#spScope', 'paper'); await sleep(400);
+    assert(await ev(p, () => !!document.querySelector('[data-pp]')), '沒有填圖卷');
+    assert((await ev(p, () => window.VR.busy())) === false, '還沒填就 busy');
+    await p.fillInput('[data-pp]', 'atlas'); await sleep(200);
+    await ev(p, () => { window.__asked = 0; window.confirm = () => { window.__asked++; return false; }; });
+    assert((await ev(p, () => window.VR.busy())) === true, '填了一格應該 busy');
+    await p.clickSelector('#setBtn'); await sleep(300); await p.clickSelector('#settings [data-tour="unit"]'); await sleep(800);
+    const s = await state(p), t = await toastTxt(p);
+    const x = await ev(p, () => ({ v: (document.querySelector('[data-pp]') || {}).value, hash: location.hash, asked: window.__asked, busy: window.VR.busy() }));
+    assert(!s && t.indexOf('做完再看導覽') >= 0, JSON.stringify([s && s.step, t]));
+    assert(x.v === 'atlas' && x.hash === '#spot' && !x.asked && x.busy, JSON.stringify(x));
+  });
+  await p.close();
+}
+
+// ---------- 畫面被重畫後重新對準 ----------
+{
+  const p = await open('bone', 'home', 'desk', { tourSeen: true });
+  await check('[bone] 導覽停在圖譜那一步時 VR.render() 重畫整頁：框仍在、target=1、框對準新的圖', async () => {
+    await ev(p, () => window.HubTour.start('base')); await sleep(800);
+    await nextBtn(p); await sleep(1000);
+    let s = await state(p); assert(s.step === 'base:atlas' && s.ring && s.tgt === '1', JSON.stringify([s.step, s.ring, s.tgt]));
+    await ev(p, () => { window.__old = document.querySelector('#plateWrap'); window.VR.render(); });
+    await sleep(400);
+    const replaced = await ev(p, () => !window.__old.isConnected && !!document.querySelector('#plateWrap'));
+    assert(replaced, 'VR.render() 沒有換掉 #plateWrap（這個測試就測不到東西）');
+    s = await state(p);
+    const r = await ev(p, () => { const b = document.querySelector('#plateWrap').getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; });
+    assert(s.step === 'base:atlas' && s.ring && s.tgt === '1' && s.place !== 'center', '框不見了：' + JSON.stringify([s.step, s.ring, s.tgt, s.place]));
+    const vw = s.vw, vh = s.vh, near = (a, b) => Math.abs(a - b) <= 6;
+    assert(near(s.ring[0], Math.max(2, r[0] - 4)) && near(s.ring[1], Math.max(2, r[1] - 4)) && near(s.ring[2], Math.min(vw - 2, r[2] + 4)) && near(s.ring[3], Math.min(vh - 2, r[3] + 4)), '框沒對準：' + JSON.stringify([s.ring, r]));
+    layoutOk(s);
+    await nextBtn(p); await sleep(900); s = await state(p);
+    assert(s.step === 'base:ins' && s.tgt === '1', '下一步：' + JSON.stringify([s.step, s.tgt]));
+    await p.pressKey('Escape'); await sleep(500);
+    const e = errs(p); assert(!e.length, e.join(' | '));
   });
   await p.close();
 }
