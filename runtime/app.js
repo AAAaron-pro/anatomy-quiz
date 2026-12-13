@@ -2130,28 +2130,52 @@
   // ---------- mistakes ----------
   // ---------- 對照表（遮格自測）：神經的腦神經／顱孔、小腦腳這類「多欄對照」最有效率的學法是整列整欄遮起來回想 ----------
   var TB = { i: 0, hide: null, shown: {} };
+  // 版面（使用者 2026-12-13：軀幹、頭部那些 5 欄長文字的表只剩一小格能看）：標題列放大段分頁＋上一張／下一張，
+  // 下面小分組、標題＋遮欄、一行說明之後就是表格；表格不自己捲，整個內容區（≥1024）或整頁（≤1023）一起捲，表頭黏在上緣。
   function renderTables() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     var t = TABLES[TB.i] || TABLES[0];
+    // 同一張表重畫（點開格子、切遮欄、打亂）保留內容區捲動位置；換表回到頂端。只沿用對照表自己的內容區，從別頁進來不沿用
+    var old = $('#work .work-body.tb-body'), keepY = old && TB.drawn === TB.i ? old.scrollTop : 0;
     var rows = TB.order ? TB.order.map(function (i) { return t.rows[i]; }) : t.rows;
+    var stack = t.cols.length >= 3; // 手機（≤640）3 欄以上改直排：每列一塊，格子左邊小字欄名
     var cell = function (r, c, txt) {
-      var hidden = TB.hide === c && c > 0 && !TB.shown[r + ':' + c];
-      return '<td' + (hidden ? ' class="tb-hide"><button class="tb-cell" data-tbcell="' + r + ':' + c + '" aria-label="翻開這格">？</button>' : lgEn(txt) + '>' + esc(txt)) + '</td>';
+      var hidden = TB.hide === c && c > 0 && !TB.shown[r + ':' + c], th = stack ? ' data-th="' + esc(t.cols[c]) + '"' : '';
+      return '<td' + th + (hidden ? ' class="tb-hide"><button class="tb-cell" data-tbcell="' + r + ':' + c + '" aria-label="翻開這格">？</button>' : lgEn(txt) + '>' + esc(txt)) + '</td>';
     };
-    w.innerHTML = '<div class="work-head"><h1>對照表</h1><span class="muted" style="font-size:13px">選一欄遮起來，逐格回想後點開核對</span></div><div class="work-body">' +
+    // 第 2 欄起的表頭可以點：點一下遮那一欄、再點一下取消（第 1 欄是列名，不可遮）
+    var head = function (c, i) {
+      if (!i) return '<th' + lgEn(c) + '>' + esc(c) + '</th>';
+      var on = TB.hide === i;
+      return '<th><button class="tb-th" data-tbhide="' + i + '" aria-pressed="' + on + '" title="' + (on ? '取消遮住這一欄' : '遮住這一欄') + '"' + lgEn(c) + '>' + esc(c) + '</button></th>';
+    };
+    var note = t.note ? '<p class="tb-note">' + esc(t.note) + '</p>' : '';
+    w.innerHTML = '<div class="work-head tb-head"><h1>對照表</h1>' + tbHead(t) + '</div><div class="work-body tb-body">' +
       tbNav(t) +
-      (t.note ? '<div class="explain"><p>' + esc(t.note) + '</p></div>' : '') +
-      '<div class="rowline"><span class="muted" style="font-size:13px">遮住：</span><button class="chip" data-tbhide="" aria-pressed="' + (TB.hide == null) + '">不遮</button>' + '<button class="chip" data-tbshuf="1" aria-pressed="' + !!TB.order + '">打亂列順序</button>' +
-      t.cols.slice(1).map(function (c, i) { return '<button class="chip" data-tbhide="' + (i + 1) + '" aria-pressed="' + (TB.hide === i + 1) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
-      '<div class="tb-wrap"><table class="tb"><thead><tr>' + t.cols.map(function (c) { return '<th' + lgEn(c) + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      '<div class="tb-bar">' + (t.short ? '<h2 class="tb-title">' + esc(t.title) + '</h2>' : note) + // 沒有另外的表名（按鈕上就是全名）時，說明接在這一列左邊，不多佔一列
+      '<div class="tb-hides"><span class="muted" style="font-size:13px">遮住：</span><button class="chip" data-tbhide="" aria-pressed="' + (TB.hide == null) + '">不遮</button>' + '<button class="chip" data-tbshuf="1" aria-pressed="' + !!TB.order + '">打亂列順序</button>' +
+      t.cols.slice(1).map(function (c, i) { return '<button class="chip" data-tbhide="' + (i + 1) + '" aria-pressed="' + (TB.hide === i + 1) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
+      (t.short ? note : '') +
+      '<div class="tb-wrap"><table class="tb' + (stack ? ' tb-stack' : '') + '"><thead><tr>' + t.cols.map(head).join('') + '</tr></thead><tbody>' +
       rows.map(function (row, r) { return '<tr>' + row.map(function (txt, c) { return cell(r, c, txt); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>';
+    TB.drawn = TB.i;
+    tbFit();
+    var wb = $('#work .work-body'); if (wb) wb.scrollTop = keepY;
   }
-  // 對照表分兩層（使用者 2026-12-05：30 個按鈕平鋪太亂）：上面是講義大段的分頁，下面每個小分組一列；順序＝學習順序，上一張／下一張跨組接續。
-  // 分組寫在 scripts/table_groups.json（assemble.py 套用成 t.group／t.sub／t.short）；沒分組的單元照舊平鋪。
-  function tbNav(t) {
-    var chip = function (x, i) { return '<button class="chip" data-tbi="' + i + '" aria-pressed="' + (i === TB.i) + '"' + (x.short ? ' title="' + esc(x.title) + '"' : '') + '>' + esc(x.short || x.title) + '</button>'; };
-    if (!t.group) return '<div class="rowline">' + TABLES.map(chip).join('') + '</div>';
+  // 欄寬交給瀏覽器依內容長度分配；>640 時第一欄（列名）比其他欄長、分到超過表格寬 30% 才把它固定在 30%。
+  // 手機不限：直排的表沒有欄寬，2 欄的表（像「吸氣肌與呼氣肌」右欄很短）讓列名多佔一點反而好讀
+  function tbFit() {
+    var tb = $('#work table.tb'); if (!tb) return;
+    tb.classList.remove('tb-cap');
+    if (matchMedia('(max-width:640px)').matches || getComputedStyle(tb).display !== 'table') return;
+    var th = tb.rows[0].cells[0];
+    if (th.getBoundingClientRect().width > tb.getBoundingClientRect().width * 0.3) tb.classList.add('tb-cap');
+  }
+  var tbFitT; window.addEventListener('resize', function () { clearTimeout(tbFitT); tbFitT = setTimeout(function () { if (R.page === 'tables') tbFit(); }, 120); }); // iPad 轉向、視窗縮放
+  // 對照表分兩層（使用者 2026-12-05：30 個按鈕平鋪太亂）：標題列是講義大段的分頁，內容區最上面是目前大段的小分組（各組接續排成一段，放不下才換行）；
+  // 順序＝學習順序，上一張／下一張跨組接續。分組寫在 scripts/table_groups.json（assemble.py 套用成 t.group／t.sub／t.short）；沒分組的單元照舊平鋪。
+  function tbGroups() {
     var gs = [];
     TABLES.forEach(function (x, i) {
       var g = gs[gs.length - 1];
@@ -2160,14 +2184,24 @@
       if (!s || s.name !== x.sub) g.subs.push(s = { name: x.sub, items: [] });
       s.items.push(i);
     });
-    var cur = gs.filter(function (g) { return g.name === t.group; })[0], n = TABLES.length;
+    return gs;
+  }
+  function tbChip(x, i) { return '<button class="chip" data-tbi="' + i + '" aria-pressed="' + (i === TB.i) + '"' + (x.short ? ' title="' + esc(x.title) + '"' : '') + '>' + esc(x.short || x.title) + '</button>'; }
+  // 標題列：大段分頁（>640）、下拉選單（手機）、上一張／下一張
+  function tbHead(t) {
+    if (!t.group) return '';
+    var gs = tbGroups(), n = TABLES.length;
     var step = function (d, lab, sym) { var j = TB.i + d; return '<button class="btn ghost tb-step" data-tbi="' + j + '"' + (j < 0 || j >= n ? ' disabled' : '') + ' aria-label="' + lab + '">' + sym + '</button>'; };
-    return '<div class="tb-nav"><div class="tb-top"><div class="seg tb-groups" role="group" aria-label="對照表大分類">' +
-      gs.map(function (g) { var c = g.subs.reduce(function (a, s) { return a + s.items.length; }, 0); return '<button data-tbi="' + g.first + '" aria-pressed="' + (g === cur) + '">' + esc(g.name) + '<span class="mono">' + c + '</span></button>'; }).join('') +
-      '</div><div class="tb-pager">' + step(-1, '上一張', '‹') + '<span class="mono">' + (TB.i + 1) + ' / ' + n + '</span>' + step(1, '下一張', '›') + '</div></div>' +
+    return '<div class="seg tb-groups" role="group" aria-label="對照表大分類">' +
+      gs.map(function (g) { var c = g.subs.reduce(function (a, s) { return a + s.items.length; }, 0); return '<button data-tbi="' + g.first + '" aria-pressed="' + (g.name === t.group) + '">' + esc(g.name) + '<span class="mono">' + c + '</span></button>'; }).join('') + '</div>' +
       '<select class="field tb-pick" aria-label="選對照表">' + gs.map(function (g) { return g.subs.map(function (s) { return '<optgroup label="' + esc(g.name + '｜' + s.name) + '">' + s.items.map(function (i) { return '<option value="' + i + '"' + (i === TB.i ? ' selected' : '') + '>' + esc(TABLES[i].short || TABLES[i].title) + '</option>'; }).join('') + '</optgroup>'; }).join(''); }).join('') + '</select>' +
-      '<div class="tb-subs">' + cur.subs.map(function (s) { return '<span class="tb-sub-l">' + esc(s.name) + '</span><div class="tb-sub">' + s.items.map(function (i) { return chip(TABLES[i], i); }).join('') + '</div>'; }).join('') + '</div>' +
-      (t.short ? '<h2 class="tb-title">' + esc(t.title) + '</h2>' : '') + '</div>';
+      '<div class="tb-pager">' + step(-1, '上一張', '‹') + '<span class="mono">' + (TB.i + 1) + ' / ' + n + '</span>' + step(1, '下一張', '›') + '</div>';
+  }
+  // 內容區最上面：目前大段的小分組（組名＋該組按鈕）；沒分組的單元平鋪全部
+  function tbNav(t) {
+    if (!t.group) return '<div class="rowline">' + TABLES.map(tbChip).join('') + '</div>';
+    var cur = tbGroups().filter(function (g) { return g.name === t.group; })[0];
+    return '<div class="tb-subs">' + cur.subs.map(function (s) { return '<div class="tb-sg"><span class="tb-sub-l">' + esc(s.name) + '</span>' + s.items.map(function (i) { return tbChip(TABLES[i], i); }).join('') + '</div>'; }).join('') + '</div>';
   }
   document.addEventListener('change', function (e) { // 手機：分組按鈕太佔高度，改用下拉選單（optgroup＝大段｜小分組）
     if (!e.target.classList.contains('tb-pick')) return;
@@ -2177,7 +2211,7 @@
     var el = e.target.closest('[data-tbi],[data-tbhide],[data-tbcell],[data-tbshuf]'); if (!el) return;
     if (el.dataset.tbshuf) { var ix = (TABLES[TB.i] || TABLES[0]).rows.map(function (_, i) { return i; }), o = ix; if (TB.order) o = null; else if (ix.length > 1) { do { o = shuffle(ix); } while (o.join() === ix.join()); } TB.order = o; TB.shown = {}; }
     else if (el.dataset.tbi != null) { TB.i = +el.dataset.tbi; TB.hide = null; TB.shown = {}; TB.order = null; }
-    else if (el.dataset.tbhide != null) { TB.hide = el.dataset.tbhide === '' ? null : +el.dataset.tbhide; TB.shown = {}; }
+    else if (el.dataset.tbhide != null) { var h = el.dataset.tbhide === '' ? null : +el.dataset.tbhide; TB.hide = TB.hide === h ? null : h; TB.shown = {}; } // 同一欄（表頭或按鈕）再點一次＝取消遮住
     else TB.shown[el.dataset.tbcell] = 1;
     renderTables();
   });
