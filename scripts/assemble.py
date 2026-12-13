@@ -51,6 +51,7 @@ TEMPLATE = """<!doctype html>
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="../icon-512.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../shared/icon.js"></script>
 <script>try {{ var th = JSON.parse(localStorage.getItem('hub_theme') || 'null'); if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); }} catch (e) {{}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="../runtime/app.css">
