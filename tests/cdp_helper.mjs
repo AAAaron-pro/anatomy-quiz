@@ -637,7 +637,10 @@ export async function launchChrome({ chromePath = process.env.CHROME_PATH || DEF
     userDataDir,
     wsUrl,
     client,
-    async newPage() {
+    // tourSeen（預設 true）：單元頁的首次使用導覽（runtime/tour.js）當成已看過，免得自動跳出來擋住其他測試。
+    // 做法是在每份文件載入前包一層 localStorage.getItem：還沒有 hub_tour 紀錄時回傳「全部看過」，不真的寫入（清除紀錄、比對 localStorage 鍵的測試不受影響）。
+    // 導覽自己的測試用 newPage({ tourSeen: false }) 關掉
+    async newPage({ tourSeen = true } = {}) {
       const ctx = await client.send('Target.createBrowserContext', {});
       const tgt = await client.send('Target.createTarget', {
         url: 'about:blank',
@@ -649,6 +652,14 @@ export async function launchChrome({ chromePath = process.env.CHROME_PATH || DEF
       });
       const session = new PageSession(browser, client, ctx.browserContextId, tgt.targetId, att.sessionId);
       await session.init();
+      if (tourSeen) {
+        await session.send('Page.addScriptToEvaluateOnNewDocument', {
+          source: `(() => { try {
+            const get = Storage.prototype.getItem, seen = JSON.stringify({ v: 1, base: 1, units: { bone: 1, repro: 1, avian: 1, neuro: 1, muscle: 1 } });
+            Storage.prototype.getItem = function (k) { const v = get.call(this, k); return v == null && this === window.localStorage && /^(Preview_)?hub_tour$/.test(String(k)) ? seen : v; };
+          } catch (e) {} })();`,
+        });
+      }
       return session;
     },
     async close() {
