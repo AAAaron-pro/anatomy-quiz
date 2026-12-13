@@ -754,7 +754,7 @@
     });
     defs.appendChild(mask); ov.appendChild(defs);
     var spot = svgEl('rect', { 'class': 'spot', x: 0, y: 0, width: 100, height: 100, fill: 'var(--dim)', mask: 'url(#spot' + (opts.id || '') + ')' });
-    spot.style.opacity = selMarks.length && !opts.noSpot ? 0.5 : 0;
+    spot.style.opacity = selMarks.length && !opts.noSpot ? 0.62 : 0; // 2026-12-13 圖譜不畫引線後只靠打光指位置，暗部由 0.5 加深到 0.62
     ov.appendChild(spot);
     if (opts.blind) (v.blind || []).forEach(function (b) { ov.appendChild(svgEl('rect', { x: b[0] - .3, y: b[1] - .6, width: b[2] + .6, height: b[3] + 1.2, fill: '#dfe6e4' })); }); // 遮答案的框要蓋滿字（含下緣），維持原外擴，不跟標籤框縮小
     v.marks.forEach(function (m, mi) {
@@ -778,7 +778,8 @@
           ov.appendChild(svgEl('rect', { 'class': 'hl', x: x, y: y + h - .25, width: w, height: .9, fill: c, 'fill-opacity': vt === 'ref' ? .3 : .7 }));
         }
       }
-      if (on && m.at) {
+      // 2026-12-13 使用者要求試用：圖譜（有打光）只打光，不畫引線與端點；沒打光的地方（noSpot：測驗、指認、複習等）照舊畫
+      if (on && m.at && opts.noSpot) {
         var s = rectEdge([x, y, w, h], m.at, AR);
         var len = Math.hypot((m.at[0] - s[0]) * plate.clientWidth / 100, (m.at[1] - s[1]) * plate.clientHeight / 100);
         var ln = svgEl('line', { 'class': 'lead on', x1: s[0], y1: s[1], x2: m.at[0], y2: m.at[1], stroke: c, 'vector-effect': 'non-scaling-stroke' });
@@ -795,6 +796,8 @@
   function hoverPreview(i) {
     var ov = $('#ov'); if (!ov) return;
     var old = $('#hov', ov); if (old) old.remove();
+    // 2026-12-13 圖譜改成只打光、不畫引線，滑鼠預覽的虛線與空心圓也一併停用：只清掉舊的 #hov 就返回（要恢復時拿掉下一行）
+    return;
     if (i == null) return;
     var v = atlasView(), m = v.marks[i];
     if (!m || !m.at || m.u === R.unit || (mode === 'cover' && !revealed[i])) return;
@@ -866,7 +869,7 @@
     document.body.classList.toggle('has-sel', !!k);
     if (!k) {
       var av = atlasView(), hasAt = !!(av && av.marks.some(function (m) { return m.at; }));
-      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。' + (hasAt ? '<br>有引線的字，點了會畫出它指向的位置。' : '') + '</p><p class="kbd-only"><kbd>J</kbd> <kbd>K</kbd> 上／下一個目錄　<kbd>↑</kbd> <kbd>↓</kbd> 切換構造　<kbd>←</kbd> <kbd>→</kbd> 換頁（到底接下一個目錄）　數字鍵 切換說明分頁　<kbd>F</kbd> 收藏這張圖</p></div></div>';
+      ins.innerHTML = '<div class="empty"><div><strong>點圖上的字開始</strong><p>有框線的是講義特別標出的重要單字，底線是一般標註。' + (hasAt ? '<br>有些字點了會把它指的位置打亮。' : '') + '</p><p class="kbd-only"><kbd>J</kbd> <kbd>K</kbd> 上／下一個目錄　<kbd>↑</kbd> <kbd>↓</kbd> 切換構造　<kbd>←</kbd> <kbd>→</kbd> 換頁（到底接下一個目錄）　數字鍵 切換說明分頁　<kbd>F</kbd> 收藏這張圖</p></div></div>';
       return;
     }
     var u = U[k], panes = facetPanes(k);
