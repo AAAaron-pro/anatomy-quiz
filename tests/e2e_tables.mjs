@@ -46,7 +46,8 @@ const M = () => {
     cols: tb.rows[0].cells.length, rows: tb.tBodies[0].rows.length, sel: document.querySelector('.tb-pick') && document.querySelector('.tb-pick').value,
   };
 };
-const CASES = [['muscle', 3, 'epax'], ['muscle', 10, 'face'], ['neuro', 14, 'cn']];
+// 肌肉（2026-12-14 起）：#2＝淺層肌肉起止點（5 欄、最長的表）；#12＝顏面表情肌（只剩支配・作用 3 欄）
+const CASES = [['muscle', 2, 'ext'], ['muscle', 12, 'face'], ['neuro', 19, 'cn']];
 
 // 1. 桌機、iPad 橫向：表格頂端夠高、表格不自己捲、內容區可捲且夠高、表頭黏在內容區上緣
 for (const vp of ['desk', 'ipadL']) {
@@ -94,9 +95,10 @@ for (const vp of ['desk', 'ipadL', 'ipadP']) {
 }
 
 // 3. iPad 直向：整頁捲，表頭黏在視窗頂端
-// 神經的表在 820×1180 幾乎一屏放得下（最長的第 14 張整頁只能捲 ~280px，表格頂端到不了視窗頂），神經改用 820×700 驗同一套 sticky
+// 神經的表在 820×1180 幾乎一屏放得下（最長的第 19 張〔十二對腦神經；2026-12-14 前面加了 5 張老師重點名詞〕整頁只能捲 ~280px，表格頂端到不了視窗頂），神經改用 820×700 驗同一套 sticky
+// 肌肉 #12 顏面表情肌（2026-12-14 起只留支配・作用 3 欄）同理：表變短，820×1180 一屏幾乎放得下、表格頂端捲不到視窗頂，也改用 820×700
 VP.ipadPshort = [820, 700, true];
-for (const [unit, i, nm, vp] of [['muscle', 3, 'epax', 'ipadP'], ['muscle', 10, 'face', 'ipadP'], ['neuro', 14, 'cn', 'ipadPshort']]) {
+for (const [unit, i, nm, vp] of [['muscle', 2, 'ext', 'ipadP'], ['muscle', 12, 'face', 'ipadPshort'], ['neuro', 19, 'cn', 'ipadPshort']]) {
   await check(`[${vp} ${unit} #${i}] 整頁捲到表格中段時表頭黏在視窗頂端`, async () => {
     const p = await open(unit, vp); await pick(p, i);
     if (vp === 'ipadP') await shot(p, `ipadP_${unit}_${nm}`);
@@ -145,7 +147,7 @@ for (const unit of ['muscle', 'neuro']) {
 // 5. 遮欄：點第 2 欄表頭遮住、再點取消；chip 也是再點一次取消；手機直排的「？」格可點開
 for (const vp of ['desk', 'ipadL']) {
   await check(`[${vp}] 點第 2 欄表頭遮欄（格子數＝列數、aria-pressed），再點一次取消；chip 再點也取消；第 1 欄表頭不可點`, async () => {
-    const p = await open('muscle', vp), touch = VP[vp][2]; await pick(p, 3);
+    const p = await open('muscle', vp), touch = VP[vp][2]; await pick(p, 2);
     const n0 = await ev(p, () => document.querySelectorAll('.tb tbody tr').length);
     assert(await ev(p, () => !document.querySelector('thead th:first-child button,thead th:first-child [data-tbhide]')), '第 1 欄表頭不該可點');
     await p.clickSelector('thead [data-tbhide="1"]', { useTouch: touch }); await sleep(200);
@@ -166,13 +168,13 @@ for (const vp of ['desk', 'ipadL']) {
   });
 }
 await check('[phone] chip 遮住 Origin 後直排格子出現「？」且可點開', async () => {
-  const p = await open('muscle', 'phone'); await pick(p, 3);
+  const p = await open('muscle', 'phone'); await pick(p, 2);
   const n0 = await ev(p, () => document.querySelectorAll('.tb tbody tr').length);
   await p.clickSelector('.tb-hides [data-tbhide="1"]', { useTouch: true }); await sleep(200);
   const s = await ev(p, () => { const b = document.querySelector('.tb-cell'), r = b.getBoundingClientRect(); return { n: document.querySelectorAll('.tb-cell').length, txt: b.textContent, w: r.width, h: r.height, th: b.closest('td').dataset.th }; });
   assert(s.n === n0 && s.txt === '？' && s.w > 100 && s.h >= 44 && /Origin/.test(s.th), '直排的「？」格不對：' + JSON.stringify(s));
   await ev(p, () => scrollTo(0, 0)); await sleep(100);
-  await shot(p, 'phone_muscle_epax_hidden');
+  await shot(p, 'phone_muscle_ext_hidden');
   await p.clickSelector('.tb-cell', { useTouch: true }); await sleep(200);
   assert(await ev(p, () => document.querySelectorAll('.tb-cell').length) === n0 - 1, '點開「？」沒顯示原文');
   const e = errs(p); assert(!e.length, e.join(' | '));
@@ -180,20 +182,21 @@ await check('[phone] chip 遮住 Origin 後直排格子出現「？」且可點�
 });
 
 // 6. 重畫保留捲動位置；換表回到頂端
-await check('[desk] .work-body 捲到 400 後遮欄、點開一格都不跳；按下一張回到頂端', async () => {
-  const p = await open('muscle', 'desk'); await pick(p, 3);
-  await ev(p, () => { document.querySelector('.work-body').scrollTop = 400; }); await sleep(100);
+// 捲動位置用 200：淺層肌肉表只有 9 列，遮住一欄後內容變矮、.work-body 最大可捲距離不到 400（瀏覽器會把 scrollTop 夾到上限，不是重畫跳動）；200 在遮欄前後都捲得到
+await check('[desk] .work-body 捲到 200 後遮欄、點開一格都不跳；按下一張回到頂端', async () => {
+  const p = await open('muscle', 'desk'); await pick(p, 2);
+  await ev(p, () => { document.querySelector('.work-body').scrollTop = 200; }); await sleep(100);
   const st = () => ev(p, () => document.querySelector('.work-body').scrollTop);
-  assert(Math.abs(await st() - 400) <= 1, '捲不到 400');
+  assert(Math.abs(await st() - 200) <= 1, '捲不到 200');
   // 用黏住的表頭按鈕遮欄（真的滑鼠點，不先捲到元素）
   const pt = await ev(p, () => { const b = document.querySelector('thead [data-tbhide="2"]').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
   await p.clickPoint(pt[0], pt[1]); await sleep(200);
   const a = await st(); assert(await ev(p, () => document.querySelectorAll('.tb-cell').length) > 0, '沒遮住');
-  assert(Math.abs(a - 400) <= 2, '遮欄後 scrollTop ' + a);
+  assert(Math.abs(a - 200) <= 2, '遮欄後 scrollTop ' + a);
   const cp = await ev(p, () => { const wb = document.querySelector('.work-body').getBoundingClientRect(); for (const b of document.querySelectorAll('.tb-cell')) { const r = b.getBoundingClientRect(); if (r.top > wb.top + 60 && r.bottom < wb.bottom - 10) return [r.left + r.width / 2, r.top + r.height / 2]; } return null; });
   assert(cp, '畫面內沒有「？」格');
   await p.clickPoint(cp[0], cp[1]); await sleep(200);
-  const b = await st(); assert(Math.abs(b - 400) <= 2, '點開一格後 scrollTop ' + b);
+  const b = await st(); assert(Math.abs(b - 200) <= 2, '點開一格後 scrollTop ' + b);
   await ev(p, () => document.querySelector('.work-head .tb-step[aria-label="下一張"]').click()); await sleep(200);
   assert(await st() === 0, '換表後沒有回到頂端：' + await st());
   const e = errs(p); assert(!e.length, e.join(' | '));
@@ -208,7 +211,7 @@ await check('[desk] 從別頁進來不沿用別頁的捲動位置', async () => 
   await p.close();
 });
 await check('[phone] 捲到中段點開一格後 window.scrollY 不跳', async () => {
-  const p = await open('muscle', 'phone'); await pick(p, 3);
+  const p = await open('muscle', 'phone'); await pick(p, 2);
   await ev(p, () => document.querySelector('.tb-hides [data-tbhide="3"]').click()); await sleep(200);
   await ev(p, () => scrollTo(0, 1200)); await sleep(150);
   const y0 = await ev(p, () => scrollY);
@@ -267,7 +270,7 @@ await check('[phone] 標題列一列放下 h1＋下拉＋上一張／下一張�
 // 8. 觸控尺寸 ≥44px
 for (const vp of ['ipadL', 'ipadP', 'phone']) {
   await check(`[${vp}] 觸控：表頭按鈕、chip、pager、大段分頁、「？」格高度 ≥44px`, async () => {
-    const p = await open('muscle', vp); await pick(p, 3);
+    const p = await open('muscle', vp); await pick(p, 2);
     await ev(p, () => document.querySelector('.tb-hides [data-tbhide="1"]').click()); await sleep(150);
     const small = await ev(p, () => [...document.querySelectorAll('thead .tb-th,.tb-hides .chip,.tb-subs .chip,.tb-step,.work-head .tb-groups button,.tb-cell,.tb-pick')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; }).map((el) => el.className + ' ' + el.textContent.slice(0, 20) + ' ' + el.getBoundingClientRect().height));
     const n = await ev(p, () => document.querySelectorAll('.tb-cell').length);
@@ -283,10 +286,10 @@ await check('[desk] 滑鼠：標題列收矮（按鈕 36px）', async () => {
   await p.close();
 });
 
-// 截圖：手機三張、iPad 直向的神經第 14 張
+// 截圖：手機三張、iPad 直向的神經第 19 張（十二對腦神經）
 if (SHOTS) {
   for (const [unit, i, nm] of CASES) { const p = await open(unit, 'phone'); await pick(p, i); await shot(p, `phone_${unit}_${nm}`); await p.close(); }
-  const p = await open('neuro', 'ipadP'); await pick(p, 14); await shot(p, 'ipadP_neuro_cn'); await p.close();
+  const p = await open('neuro', 'ipadP'); await pick(p, 19); await shot(p, 'ipadP_neuro_cn'); await p.close();
 }
 
 await br.close(); srv.close();
