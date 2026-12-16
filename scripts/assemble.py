@@ -99,6 +99,7 @@ TEMPLATE = """<!doctype html>
 <script src="../shared/release.js"></script>
 <script src="../shared/notes-store.js"></script>
 <script src="../runtime/app.js"></script>
+<script src="../runtime/tour.js"></script>
 <script type="module" src="../shared/sync.js"></script>
 </body>
 </html>

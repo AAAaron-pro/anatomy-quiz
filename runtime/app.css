@@ -778,3 +778,21 @@ i.zhv:not(.on){display:flex!important}
   .pr-row{grid-template-columns:44px 1.6em minmax(0,1fr) auto;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){.sorting>li:not(.dragging){transition:none}}
+/* ---------- 單元首次使用導覽（runtime/tour.js；DESIGN.md 2026-12-13）----------
+   遮罩是框外四塊實色半透明矩形（不模糊、不發光），框 2px 單元色實線，說明卡 8px 小圓角、1px 細線、面板底，不加圖示與動畫 */
+.tour{position:fixed;inset:0;z-index:85;overflow:hidden}
+.tour.tour-dim{background:var(--dim)}
+.tour-mask{position:absolute;background:var(--dim)}
+.tour-ring{position:absolute;box-sizing:border-box;border:2px solid var(--teal);border-radius:4px;pointer-events:none}
+.tour-card{position:absolute;left:12px;top:12px;width:min(360px,calc(100vw - 24px));box-sizing:border-box;display:grid;gap:6px;padding:14px 16px 12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.tour-card:focus{outline:none}
+.tour-step{margin:0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tour-title{margin:0;font:600 18px/1.35 var(--f-display)}
+.tour-body{margin:0;font-size:14.5px;line-height:1.65}
+.tour-acts{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.tour-acts .btn{padding:0 14px}
+.tour-gap{flex:1 1 auto}
+.tour-skip,.tour-link{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tour-link{color:inherit;font-size:inherit;padding:0;margin-top:4px}
+.tour-skip:hover,.tour-link:hover{color:var(--ink)}
+@media (max-width:640px){.tour-card{width:calc(100vw - 16px)}}

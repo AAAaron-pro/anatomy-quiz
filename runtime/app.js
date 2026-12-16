@@ -267,8 +267,10 @@
   // 弱點要答對兩次、兩次相隔 30 分鐘以上才移除（lastOkSession＝上次計入的答對時間；舊紀錄存的是頁面載入時間，同樣是時間戳）
   function markRight(k) { var s = Store.u(k), now = Date.now(); if (!s.weak || now - (+s.lastOkSession || 0) < SESS_GAP) return; s.wTs = now; s.lastOkSession = now; s.streak = (s.streak || 0) + 1; if (s.streak >= 2) s.weak = false; }
   // 學習進度：在圖譜或單元頁點開過、或在複習翻過面，就算看過（記第一次的時間；已有複習排程的也算）
+  // 使用導覽（runtime/tour.js）進行中：導覽替使用者換頁、選構造，那些不算使用者自己看的，不記進學習進度、也不記「上次看的圖」
+  function touring() { return !!(window.HubTour && window.HubTour.isOpen()); }
   function markSeen(k) {
-    if (!k || !U[k] || !U[k].content || U[k].generic || U[k].tier === 'ref') return;
+    if (!k || !U[k] || !U[k].content || U[k].generic || U[k].tier === 'ref' || touring()) return;
     var s = Store.u(k); if (s.seen) return;
     s.seen = Date.now(); Store.save();
   }
@@ -469,7 +471,7 @@
       R.view = f.views.some(function (v) { return v.id === p[2]; }) ? p[2] : (R.view && f.views.some(function (v) { return v.id === R.view; }) ? R.view : f.views[0].id);
       R.unit = ukey(p[3]);
       var la = R.fig + '/' + R.view; // 上次看的圖只記在這台裝置（不上雲）：另存一個小鍵，換圖不必重寫整份紀錄、也不觸發雲端同步
-      if (Store.mem.prefs.lastAtlas !== la) { Store.mem.prefs.lastAtlas = la; try { localStorage.setItem(LS_ATLAS, la); } catch (e) {} }
+      if (Store.mem.prefs.lastAtlas !== la && !touring()) { Store.mem.prefs.lastAtlas = la; try { localStorage.setItem(LS_ATLAS, la); } catch (e) {} }
     } else if (page === 'unit') {
       var uk = ukey(p[1]); R.part = partTo(uk) ? uk : null; // 小部位的網址開主單元，捲到「部位細節」那一列
       R.unit = (R.part ? partTo(uk) : uk) || R.unit || pickDefaultUnit();
@@ -1617,9 +1619,9 @@
     drawMarks(ov, v, focusU, { coverAll: true, blind: true, noQ: true, noSpot: true, nums: nums, res: res, id: 's' }); // 沒出題的標籤只遮不印問號
   }
   // 填圖卷寫到一半要換模式、換圖、換出題方式（會重新出卷、清掉答案）：先問（N-06）。回傳可不可以換
+  function paperDirty() { var P = SP.paper; return !!(R.page === 'spot' && T.mode === 'drill' && SP.scope === 'paper' && P && !P.done && Object.keys(P.ans).some(function (n) { return String(P.ans[n] || '').trim(); })); }
   function paperLeave() {
-    var P = SP.paper, dirty = R.page === 'spot' && T.mode === 'drill' && SP.scope === 'paper' && P && !P.done && Object.keys(P.ans).some(function (n) { return String(P.ans[n] || '').trim(); });
-    return !dirty || confirm('填圖卷還沒交卷，換了之後已填的答案會清掉。確定要換？');
+    return !paperDirty() || confirm('填圖卷還沒交卷，換了之後已填的答案會清掉。確定要換？');
   }
   function paperSubmit(waited) {
     var P = SP.paper; if (!P || P.done || P.wait) return;
@@ -1792,9 +1794,15 @@
     Store.save(); navBadges();
   }
   function prSync() { var s = PV.st; if (!s || s.done || !s.ans) return; $$('[data-pf]').forEach(function (x) { s.ans[x.dataset.pf] = x.value; }); var c = $('#prCross'); if (c) s.cross = c.value; }
+  // 路徑填空寫到一半？只讀不寫：畫面上還沒同步進 PV.st 的格子也算（VR.busy 用，不能動到狀態）
+  function prDirty() {
+    var s = PV.st; if (!s || s.done || !s.ans) return false;
+    var c = $('#prCross'), filled = function (v) { return !!String(v || '').trim(); };
+    return filled(c ? c.value : s.cross) || Object.keys(s.ans).some(function (k) { return filled(s.ans[k]); }) || $$('[data-pf]').some(function (x) { return filled(x.value); });
+  }
   function prLeave() { // 路徑填空寫到一半要換題組或分頁：先問（同 paperLeave）
-    prSync(); var s = PV.st, dirty = s && !s.done && s.ans && (!!s.cross || Object.keys(s.ans).some(function (k) { return String(s.ans[k] || '').trim(); }));
-    return !dirty || confirm('路徑填空還沒交卷，換了之後已填的答案會清掉。確定要換？');
+    prSync();
+    return !prDirty() || confirm('路徑填空還沒交卷，換了之後已填的答案會清掉。確定要換？');
   }
   function prPick(id) { if (id === prGroup().id || !prLeave()) return false; PV.sel[PV.tab] = id; PV.st = null; return true; } // 題組按鈕與選單共用
   function prTitle(lead, g) { return '<p class="qstem" lang="en">' + lead + esc(g.title) + '</p>' + (g.zh ? '<p class="muted pr-zh">' + esc(g.zh) + '</p>' : ''); }
@@ -2419,7 +2427,7 @@
       '<div class="explain" style="display:grid;gap:8px;grid-column:1/3;grid-row:2"><b style="font:600 16px var(--f-display)">考古題出現過的構造</b><div class="chiprow">' + Object.keys(U).filter(function (k) { return U[k].exam && U[k].content && !U[k].generic; }).sort(function (a, b) { return enName(U[a]).localeCompare(enName(U[b]), 'en'); }).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '</div></div>' +
       '<section style="display:grid;gap:12px;grid-row:1/3;grid-column:3"><div class="explain" style="display:grid;gap:10px"><b style="font:600 16px var(--f-display)">今天</b><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期複習</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>新構造</span></div><div class="stat"><b>' + studied + '</b><span>已學構造</span></div></div><a class="btn" href="#review">開始複習</a>' + (last ? '<a class="btn ghost" href="#atlas/' + esc(last) + '">回到上次看的圖</a>' : '<a class="btn ghost" href="#atlas/' + (META.startFig || 'm_general_accessory_glands') + '">' + esc(META.startLabel || '從副性腺開始看圖') + '</a>') + '</div>' +
       '<div class="explain" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">弱點 ' + ws.length + '</b>' + (ws.length ? ws.slice(0, 5).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '<a href="#mistakes" style="font-size:13px">看全部</a>' : '<span class="muted" style="font-size:13px">還沒有。刷題或複習答錯的構造會出現在這裡。</span>') + '</div>' +
-      '<div class="muted" style="font-size:12.5px;line-height:1.7">怎麼用：<br>1. 圖譜：點講義圖上的字，看它指的構造和重點說明。<br>2. 遮字自測：把字蓋住，點了再翻開。<br>3. 複習：每天到期的構造會在圖上考你。<br>4. 刷題：' + (META.spot || !QUIZ.length ? '看圖指認（選擇、填空、填圖卷）' : '刷題（選擇、填空等）與看圖指認') + '，答錯會記到弱點。</div></section></div>';
+      '<div class="muted" style="font-size:12.5px;line-height:1.7">怎麼用：<br>1. 圖譜：點講義圖上的字，看它指的構造和重點說明。<br>2. 遮字自測：把字蓋住，點了再翻開。<br>3. 複習：每天到期的構造會在圖上考你。<br>4. 刷題：' + (META.spot || !QUIZ.length ? '看圖指認（選擇、填空、填圖卷）' : '刷題（選擇、填空等）與看圖指認') + '，答錯會記到弱點。<br><button type="button" class="tour-link" data-tour="all">看一次使用導覽</button></div></section></div>';
   }
 
   // ---------- render ----------
@@ -2712,6 +2720,7 @@
     var mig = Store.mem.migrated;
     d.innerHTML = '<form method="dialog"><button class="icon-btn dlg-close" aria-label="關閉">✕</button></form><div class="settings"><h2>設定與備份</h2>' +
       '<div class="rowline"><span>主題</span>' + [['system', '跟隨系統'], ['light', '淺色'], ['dark', '深色']].map(function (x) { return '<button class="chip" data-theme-set="' + x[0] + '" aria-pressed="' + (th === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="rowline"><span>使用導覽</span><button type="button" class="btn ghost" data-tour="base">重看基本功能</button><button type="button" class="btn ghost" data-tour="unit">重看這個單元的工具</button></div>' + // 點擊由 runtime/tour.js 處理
       '<div class="rowline">' + (LOCAL ? '<button class="btn ghost" id="exportBtn">匯出學習紀錄</button>' : '') + '<button class="btn ghost" id="copyBtn">複製紀錄文字</button><button class="btn ghost" id="importBtn">匯入備份檔</button><button class="btn ghost" id="pasteBtn">貼上紀錄文字</button><input type="file" id="importIn" accept="application/json" hidden></div><div id="importConfirm" class="rowline" hidden></div>' +
       '<p class="muted" style="margin:0;font-size:12.5px">備份檔與紀錄文字只含「' + esc(META.title || '這個單元') + '」的紀錄；其他單元要到各自單元頁的設定匯出、匯入。換裝置時：登入雲端同步最省事；沒登入就在舊裝置按「複製紀錄文字」，到新裝置同一個單元按「貼上紀錄文字」。</p>' +
       (mig ? '<p class="muted" style="margin:0;font-size:13px">已從舊版轉入：' + (+mig.cards || 0) + ' 張卡片排程、' + (+mig.concepts || 0) + ' 個概念 → ' + (+mig.units || 0) + ' 個構造。</p>' : V1_SRC ? '<p class="muted" style="margin:0;font-size:13px">沒有偵測到舊版（單檔版）紀錄；若在其他瀏覽器用過舊版，請在舊版匯出後在此匯入。</p>' : '') +
@@ -2848,7 +2857,7 @@
   }
 
   // ---------- boot ----------
-  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { k = ukey(k); var u = k && U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, migrateV1: migrateV1, moveAliases: moveAliases, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, navBadges: navBadges, optText: optText, optFixed: optFixed, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, rvUnits: rvUnits, quizQ: quizQ, findUnits: findUnits }; // rvUnits：排得進複習的構造 key（可學而且圖上有框，bestMark）；shared/plan.js 算今日計畫用同一份規則（b15 N15-06）
+  window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { k = ukey(k); var u = k && U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, migrateV1: migrateV1, moveAliases: moveAliases, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, navBadges: navBadges, optText: optText, optFixed: optFixed, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, rvUnits: rvUnits, quizQ: quizQ, findUnits: findUnits, bigToggle: function (on) { if (R.page === 'atlas' && BIG !== !!on) bigToggle(!!on); }, busy: function () { return testRunning() || paperDirty() || prDirty(); } }; // busy：計時測驗／考古卷進行中、填圖卷或路徑填空寫到一半（tour.js 不在這時開導覽；只讀、不跳 confirm） // rvUnits：排得進複習的構造 key（可學而且圖上有框，bestMark）；shared/plan.js 算今日計畫用同一份規則（b15 N15-06）
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
   (function () { // 手機底部分頁列（CSS 只在 ≤640px 顯示）
     var ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
@@ -2864,6 +2873,7 @@
     var la = lsRaw(LS_ATLAS); if (la) Store.mem.prefs.lastAtlas = la;
     applyTheme();
     render();
+    window.VR.ready = true; try { dispatchEvent(new CustomEvent('vr-ready')); } catch (e) {} // runtime/tour.js：第一次畫好才開導覽
     if (how === 'migrated') toast('已把舊版學習紀錄轉入新版（舊資料保留）');
   });
 })();
