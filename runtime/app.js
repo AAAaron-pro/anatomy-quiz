@@ -1662,7 +1662,7 @@
   function loadNames() { // 回傳 Promise<有沒有載到>
     if (window.VR_NAMES) return Promise.resolve(true);
     return NAMES_P || (NAMES_P = new Promise(function (done) {
-      var s = document.createElement('script'); s.id = 'vrNames'; s.src = '../runtime/names.js?v=90b918df';
+      var s = document.createElement('script'); s.id = 'vrNames'; s.src = '../runtime/names.js?v=0cb4359c';
       s.onload = function () { SPOT_NAMES = null; done(!!window.VR_NAMES); };
       s.onerror = function () { document.head.removeChild(s); NAMES_P = null; done(false); };
       document.head.appendChild(s);
