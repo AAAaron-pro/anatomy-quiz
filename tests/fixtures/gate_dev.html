@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>石牆開場（WebGL）開發頁</title>
+<!-- 開發／截圖用：?t=秒數 凍結時間軸、?iconday=0..6 換配色、點畫面播放、按 s 略過、r 重來 -->
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#host{position:fixed;inset:0}#msg{position:fixed;left:8px;bottom:8px;color:#fff;font:12px system-ui;opacity:.6}</style>
+</head><body>
+<div id="host"></div><div id="msg"></div>
+<script src="../../shared/paw.js"></script>
+<script src="../../shared/gate-gl.js"></script>
+<script>
+(function () {
+  var host = document.getElementById('host'), msg = document.getElementById('msg');
+  var g = window.HubGateGL.create(host, { allowSoftware: true });
+  window.__gate = g; window.__whiteCount = 0; window.__lost = 0;
+  if (!g) { msg.textContent = 'WebGL 不可用'; return; }
+  g.onWhite = function () { window.__whiteCount++; msg.textContent = 'white'; };
+  g.onLost = function () { window.__lost++; msg.textContent = 'lost'; };
+  g.start();
+  var m = /[?&]t=([-\d.]+)/.exec(location.search);
+  if (m) g.seek(parseFloat(m[1]));
+  host.addEventListener('click', function (e) { if (g.state === 'idle') g.play(e.clientX, e.clientY); });
+  document.addEventListener('keydown', function (e) { if (e.key === 's') g.skip(); if (e.key === 'r') g.reset(); });
+})();
+</script>
+</body></html>

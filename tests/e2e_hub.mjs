@@ -34,12 +34,10 @@ const smallTargets = () => {
 
 for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portrait', 820, 1180, true]]) {
   const p = await page(w, h, touch);
-  await check(`[${label}] 首頁載入、果凍字畫好、沒有錯誤`, async () => {
-    await p.goto(srv.baseUrl + '/'); await sleep(1500);
-    const s = await ev(p, () => ({ cv: [...document.querySelectorAll('.jwrap canvas')].map((c) => c.width), layers: document.querySelectorAll('#depth button').length, text: document.body.innerText }));
-    assert(s.cv.length === 5 && s.cv.every((x) => x > 40), '果凍字 canvas 沒畫出來（每個字母一張）：' + s.cv);
-    const sp = await ev(p, () => { const c = document.getElementById('splash'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 20) n++; return [c.width, n]; });
-    assert(sp[0] > 100 && sp[1] > 50, '背景潑漆沒畫出來：' + sp);
+  await check(`[${label}] 首頁載入、石牆開場（掌印按鈕）就位、沒有錯誤`, async () => {
+    await p.goto(srv.baseUrl + '/?gate=lite'); await sleep(1500);
+    const s = await ev(p, () => ({ gate: window.HubGate && HubGate.state, paw: (() => { const r = document.getElementById('gateBtn').getBoundingClientRect(); return [r.width, r.height]; })(), layers: document.querySelectorAll('#depth button').length, text: document.body.innerText }));
+    assert(s.gate === 'idle' && s.paw[0] >= 44 && s.paw[1] >= 44, '石牆開場沒就位：' + JSON.stringify(s));
     assert(s.layers === 3, '深度導覽層數不對：' + s.layers); // 首頁＋森林＋進度與考試日期
     assert(!SIMPLIFIED.test(s.text), '首頁出現簡體字');
     const e = errs(p); assert(!e.length, e.join(' | '));
@@ -117,30 +115,29 @@ for (const [label, w, h, touch] of [['desktop', 1440, 900, false], ['ipad-portra
     const s = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelector('.sched').scrollTop]);
     assert(s[0] === 2 && s[1] === 0, '頁 ' + s[0] + '、面板 scrollTop ' + s[1]);
   });
-  await check('[desktop] 第一頁點一下：漣漪、字母彈開、視角滑到森林；點按鈕不會觸發', async () => {
-    await p.goto(srv.baseUrl + '/'); await sleep(1500);
-    await ev(p, () => { document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', (e) => e.stopImmediatePropagation(), true)); }); // 只測「按鈕不觸發漣漪」，不要真的進單元
+  await check('[desktop] 第一頁點一下：石牆開場播放 → 全白 → 到森林；點按鈕不會觸發；連點只算一次（第二下是跳過）', async () => {
+    await p.goto(srv.baseUrl + '/?gate=lite'); await sleep(1500);
+    await ev(p, () => { document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', (e) => e.stopImmediatePropagation(), true)); }); // 只測「按鈕不觸發開場」，不要真的進單元
     const chip = await ev(p, () => { const r = document.querySelector('.chip').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await p.clickPoint(chip[0], chip[1]); await sleep(300);
-    assert(!(await ev(p, () => document.querySelectorAll('.ripple').length)), '點按鈕也出現漣漪');
-    await p.clickPoint(600, 320); await sleep(250);
-    const s = await ev(p, () => ({ rip: document.querySelectorAll('.ripple').length, moved: [...document.querySelectorAll('.jwrap')].some((e) => /deg\) translate\(/.test(e.style.transform)) }));
-    assert(s.rip === 1 && s.moved, '沒有漣漪或字母沒彈開：' + JSON.stringify(s));
+    assert(await ev(p, () => HubGate.state) === 'idle', '點按鈕也觸發了開場');
+    await p.clickPoint(150, 320); await sleep(120);
+    assert(await ev(p, () => HubGate.state) === 'playing', '點牆沒有開始');
     await sleep(2800);
-    const pg = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
-    assert(pg[0] === 1 && pg[1] === 0, '沒有滑到森林或漣漪沒清掉：' + pg);
-    // 點擊後、視角還在滑的時候用觸控板滑一下：慣性尾巴拖到滑完之後也不能把頁面衝到第三頁；連點只算一次
-    await p.goto(srv.baseUrl + '/'); await sleep(1500);
-    await p.clickPoint(600, 320); await sleep(80); await p.clickPoint(620, 330); await sleep(300);
-    assert(await ev(p, () => document.querySelectorAll('.ripple').length) === 1, '連點出現兩圈漣漪');
+    const pg = await ev(p, () => [Math.round(scrollY / innerHeight), +getComputedStyle(document.getElementById('flash')).opacity]);
+    assert(pg[0] === 1 && pg[1] === 0, '沒有到森林或白幕沒退：' + pg);
+    // 開場中用觸控板滑一下：慣性不能把頁面衝到第三頁；連點兩下＝開始＋跳過
+    await p.goto(srv.baseUrl + '/?gate=lite'); await sleep(1500);
+    await p.clickPoint(150, 320); await sleep(80); await p.clickPoint(170, 330); await sleep(60);
+    assert(await ev(p, () => HubGate.state) === 'white', '第二下沒有跳過');
     for (let i = 0; i < 60; i++) { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: Math.max(1, 60 - i) }); await sleep(40); }
     await sleep(1500);
-    assert(await ev(p, () => Math.round(scrollY / innerHeight)) === 1, '滑行中的慣性把頁面衝過頭了');
+    assert(await ev(p, () => Math.round(scrollY / innerHeight)) === 1, '開場後的慣性把頁面衝過頭了');
     await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    await p.goto(srv.baseUrl + '/'); await sleep(1200); await p.clickPoint(600, 320); await sleep(600);
-    const rm = await ev(p, () => [Math.round(scrollY / innerHeight), document.querySelectorAll('.ripple').length]);
+    await p.goto(srv.baseUrl + '/'); await sleep(1200); await p.clickPoint(150, 320); await sleep(600);
+    const rm = await ev(p, () => [Math.round(scrollY / innerHeight), +getComputedStyle(document.getElementById('flash')).opacity]);
     await p.send('Emulation.setEmulatedMedia', { features: [] });
-    assert(rm[0] === 1 && rm[1] === 0, '減少動態時應直接換頁、不出漣漪：' + rm);
+    assert(rm[0] === 1 && rm[1] === 0, '減少動態時應直接換頁、不閃白：' + rm);
   });
   await check('[desktop] 鏡頭還在進森林的途中就按選單找單元，也會聚焦並冒出', async () => {
     await p.goto(srv.baseUrl + '/?at=2026-11-30T23:00:00%2B08:00'); await sleep(900);

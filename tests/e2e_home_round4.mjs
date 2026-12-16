@@ -104,13 +104,14 @@ await check('F1', '#l1 網址載入後，導覽按鈕照常換層', async () => 
   await nav(q, 3, 2500); s = await q.evalJs(STATE); assert(s.cur === 2 && s.schedOp === 1, '#l0.5 之後點考試排程沒反應：' + JSON.stringify(s));
   await q.close();
 });
-await check('F5', '第一頁點擊後（延遲中、滑行中）按導覽「考試排程」：以導覽為準', async () => {
+await check('F5', '第一頁點擊後（石牆開場播放中、轉白中）按導覽「考試排程」：以導覽為準，不留白幕', async () => {
   for (const wait of [150, 900]) {
     const p = await open(1440, 900);
     await p.clickPoint(300, 650); await sleep(wait);
     await nav(p, 3, 4000);
     const s = await p.evalJs(STATE);
-    assert(s.cur === 2 && s.sy === 1800 && s.schedOp === 1, `點擊後 ${wait}ms 按導覽：` + JSON.stringify(s));
+    const fl = await p.evalJs("+getComputedStyle(document.getElementById('flash')).opacity");
+    assert(s.cur === 2 && s.sy === 1800 && s.schedOp === 1 && fl === 0, `點擊後 ${wait}ms 按導覽：` + JSON.stringify(s) + ' 白幕 ' + fl);
     await p.close();
   }
 });
@@ -190,16 +191,16 @@ await check('F4', '雲端服務載不到：登入鈕明講連不到、進度只�
 
 // ---------- F11、F13、F13b、F12：各尺寸不重疊、不裁切 ----------
 const SEED = `localStorage.setItem('VetBone2_v2', JSON.stringify({units:{a:{fsrs:{lastReview:Date.now()-3*864e5,due:Date.now()-1000,stability:1,difficulty:5,reps:1,lapses:0}}},savedAt:Date.now()}));localStorage.setItem('hub_last_unit','"bone"')`;
-const HOME = `(function(){${GEO}var out=[],depth=R(document.getElementById('depth')),tools=R(document.getElementById('tools'));
-  var items=[...document.querySelectorAll('.hello h1,.hello .chip,.hello .down')];
-  items.forEach(function(c){var r=R(c),t=(c.innerText||'').replace(/\\s+/g,' ').slice(0,8);if(!IN(r))out.push(t+' 超出畫面 '+S(r));if(X(r,depth))out.push(t+' 被頁面導覽蓋住 '+S(r)+' vs '+S(depth));if(X(r,tools))out.push(t+' 疊到工具列')});
-  [...document.querySelectorAll('.hello .chip')].forEach(function(c){var r=c.getBoundingClientRect();if(r.height<43.5)out.push('快捷鈕高度 '+r.height.toFixed(1)+' < 44')});
-  // 果凍字實際有顏色的範圍（不是 canvas 的外框：外框下面有一段透明）
-  var jb=null;[...document.querySelectorAll('.jwrap canvas')].forEach(function(cv){if(!cv.width)return;var d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,w=cv.width,h=cv.height,x0=w,x1=-1,y0=h,y1=-1;
-    for(var y=0;y<h;y+=2)for(var x=0;x<w;x+=2)if(d[(y*w+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-    if(x1<0)return;var r=cv.getBoundingClientRect(),b=[r.left+x0/w*r.width,r.top+y0/h*r.height,r.left+(x1+2)/w*r.width,r.top+(y1+2)/h*r.height];jb=jb?[Math.min(jb[0],b[0]),Math.min(jb[1],b[1]),Math.max(jb[2],b[2]),Math.max(jb[3],b[3])]:b});
-  if(!jb)out.push('果凍字沒畫出來');else{if(!IN(jb))out.push('果凍字超出畫面 '+S(jb));if(X(jb,tools))out.push('果凍字疊到工具列 '+S(jb)+' vs '+S(tools));items.forEach(function(c){if(X(jb,R(c)))out.push('果凍字壓到「'+(c.innerText||'').slice(0,6)+'」 '+S(jb)+' vs '+S(R(c)))})}
-  return {chips:document.querySelectorAll('.hello .chip').length,jellyH:jb?Math.round(jb[3]-jb[1]):0,problems:out}})()`;
+// 12-16 石牆開場：提示字、快捷鈕在畫面裡，不壓到掌印方框和牆門（掌印正下方到地面線），不被導覽／工具列蓋住；掌印按鈕 ≥44px
+const HOME = `(function(){${GEO}var out=[],depth=R(document.getElementById('depth')),tools=R(document.getElementById('tools')),L=HubPaw.layout(innerWidth,innerHeight),paw=[L.x,L.y,L.x+L.s,L.y+L.s],door=[L.x,L.y+L.s,L.x+L.s,L.floorY];
+  var btn=R(document.getElementById('gateBtn'));if(!IN(btn))out.push('掌印按鈕超出畫面 '+S(btn));if(btn[2]-btn[0]<44||btn[3]-btn[1]<44)out.push('掌印按鈕小於 44px');if(X(btn,tools))out.push('掌印疊到工具列');
+  var items=[...document.querySelectorAll('.ghint,.gchips .chip')];
+  var row=document.querySelector('.gchips'),rr=R(row),scrolls=row.scrollWidth>row.clientWidth+1; // 手機上那一排可以左右滑：捲到外面的按鈕只算看得到的那段
+  items.forEach(function(c){var r=R(c),t=(c.innerText||'').replace(/\\s+/g,' ').slice(0,8);if(scrolls&&c!==items[0])r=[Math.max(r[0],rr[0]),r[1],Math.min(r[2],rr[2]),r[3]];if(r[2]<=r[0])return;if(!IN(r))out.push(t+' 超出畫面 '+S(r));if(X(r,depth))out.push(t+' 被頁面導覽蓋住 '+S(r)+' vs '+S(depth));if(X(r,tools))out.push(t+' 疊到工具列');
+    if(c.classList.contains('chip')){if(X(r,paw))out.push(t+' 壓到掌印 '+S(r));if(X(r,door))out.push(t+' 壓到牆門 '+S(r)+' vs '+S(door))}});
+  if(X(R(document.querySelector('.ghint')),paw))out.push('提示字壓到掌印');
+  [...document.querySelectorAll('.gchips .chip')].forEach(function(c){var r=c.getBoundingClientRect();if(r.height<43.5)out.push('快捷鈕高度 '+r.height.toFixed(1)+' < 44')});
+  return {chips:document.querySelectorAll('.gchips .chip').length,problems:out}})()`;
 const FOREST = `(function(){${GEO}var out=[],f=document.getElementById('forest'),hud=[['頁面導覽',document.getElementById('depth')],['工具列',document.getElementById('tools')],['站名',document.getElementById('brand')],['單元選單鈕',f.querySelector('.f-menu-btn')]].filter(function(h){return shown(h[1])});
   var b=document.getElementById('brand');if(shown(b)&&+getComputedStyle(b).opacity>0&&X(R(b),R(document.getElementById('tools'))))out.push('站名和工具列重疊 '+S(R(b))+' vs '+S(R(document.getElementById('tools'))));
   var spots=[...f.querySelectorAll('.spot')].map(function(s){var parts=[['圖示',s.querySelector('.ico')],['名稱',s.querySelector('.ico-cap b')]];var i=s.querySelector('.ico-cap i');if(shown(i)){var sp=[...i.querySelectorAll('span')].filter(shown);(sp.length?sp:[i]).forEach(function(e){parts.push(['副標',e])})}
@@ -213,13 +214,12 @@ const FOREST = `(function(){${GEO}var out=[],f=document.getElementById('forest')
 const GAPS = `(function(){${GEO}var out=[];[['#depth button','頁面導覽'],['#forest .f-menu button','單元選單']].forEach(function(q){var b=[...document.querySelectorAll(q[0])].filter(shown).map(R);for(var i=1;i<b.length;i++){var g=Math.max(b[i][0]-b[i-1][2],b[i][1]-b[i-1][3]);if(g<7.5)out.push(q[1]+'按鈕間距 '+g.toFixed(1)+'px')}});
   [...document.querySelectorAll('a,button,input')].filter(shown).forEach(function(e){if(getComputedStyle(e).touchAction!=='manipulation')out.push((e.id||e.className||e.tagName)+' touch-action:'+getComputedStyle(e).touchAction)});return out})()`;
 for (const [label, w, h, mob] of [['320x480', 320, 480, true], ['360x640', 360, 640, true], ['390x844', 390, 844, true], ['844x390 手機橫放', 844, 390, true], ['820x1180 iPad 直', 820, 1180, true], ['720x450（桌機放大 200%）', 720, 450, false], ['1180x820 iPad 橫', 1180, 820, true], ['1024x1366 iPad Pro 12.9 直', 1024, 1366, true], ['1024x768 iPad 橫', 1024, 768, true], ['1440x900', 1440, 900, false]]) { // 1024 寬：b20 N4
-  await check('F11', `[${label}] 首頁：快捷鈕、提示、果凍字互不重疊，不被導覽蓋住、不超出畫面`, async () => {
+  await check('F11', `[${label}] 首頁石牆：快捷鈕、提示字不壓到掌印與牆門，不被導覽蓋住、不超出畫面`, async () => {
     const p = await open(w, h, { mob, wait: 300 });
     await p.evalJs(SEED); await p.reload({ timeoutMs: 60000 }); await sleep(2800);
     const r = await p.evalJs(HOME);
     assert(r.chips === 3, '應該有 3 個快捷鈕（最擠的情況），實際 ' + r.chips);
     assert(!r.problems.length, r.problems.join('；'));
-    assert(r.jellyH >= 40, '果凍字太小：高 ' + r.jellyH + 'px');
     await p.close();
   });
   await check('F13', `[${label}] 森林：站名／工具列不重疊，五個單元的圖示、名稱、副標完整在畫面裡、互不重疊、不被導覽蓋住；考試排程面板不被蓋住；按鈕間距 ≥8px`, async () => {
@@ -278,19 +278,7 @@ await check('F14', '點兩下放大：兩下要在同一個位置；相距很遠
 });
 
 // ---------- F15、F16：效能（次數，不看時間；容器是軟體算圖） ----------
-const HOOK = `(function(){window.__ft=[];window.__fb=[];var f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(){var n=performance.now(),t=window.__ft;if(!t.length||n-t[t.length-1]>120)window.__fb.push({t:Math.round(n),font:document.fonts.check('700 100px Fredoka')});t.push(n);return f.apply(this,arguments)};window.__raf=0;(function l(){window.__raf++;requestAnimationFrame(l)})()})()`;
-await check('F15', '果凍字每次載入只畫一遍；尺寸沒變的 resize 不重畫', async () => {
-  const p = await open(1180, 820, { mob: true, dsf: 2, wait: 4000, before: (q) => q.send('Page.addScriptToEvaluateOnNewDocument', { source: HOOK }) });
-  const r = await p.evalJs("({n:window.__ft.length,b:window.__fb})");
-  // 只畫一批；唯一允許的第二批：字型過了 1.2 秒（hub.js FONT_WAIT）還沒到，先用替代字型畫、字型到了再畫正式的（容器 4 核同時跑多個 Chrome 時偶爾發生）
-  const late = r.b.length === 2 && !r.b[0].font && r.b[0].t >= 1200 && r.b[1].font;
-  assert((r.b.length === 1 || late) && r.n > 100, '果凍字畫了 ' + r.b.length + ' 批（fillText ' + r.n + ' 次）：' + JSON.stringify(r.b));
-  console.log('  F15 量測：' + r.b.length + ' 批 ' + JSON.stringify(r.b) + '，fillText ' + r.n + ' 次');
-  await p.evalJs("window.dispatchEvent(new Event('resize'))"); await sleep(600);
-  assert((await p.evalJs('window.__ft.length')) === r.n, '尺寸沒變卻重畫了');
-  assert((await p.evalJs("[...document.querySelectorAll('.jwrap canvas')].every(function(c){return c.width>50})")), '有字母沒畫出來');
-  await p.close();
-});
+const HOOK = `(function(){window.__raf=0;(function l(){window.__raf++;requestAnimationFrame(l)})()})()`; // 數畫格（12-16 果凍字拿掉後，F15「果凍字只畫一遍」一併刪除）
 await check('F16', '滑鼠在森林移動：每一格的樣式重算次數接近 1（不因為「先寫再讀」多算一次）', async () => {
   const p = await open(1440, 900, { before: async (q) => { await q.send('Performance.enable'); await q.send('Page.addScriptToEvaluateOnNewDocument', { source: HOOK }); } });
   await nav(p, 2, 4000);
@@ -362,7 +350,9 @@ await check('DEAD', '死碼已拿掉：forest.js 的 hide/tip/measure、hub.js �
   const forest = src('shared/forest.js'), hub = src('shared/hub.js'), html = src('index.html');
   for (const w of ['hideNow', 'function hide(', 'function tip(', 'setInterval(tip', 'function measure(', 'centers', 'hovered', 'timers[', 'cool[']) assert(!forest.includes(w), 'forest.js 還有 ' + w);
   for (const w of ['var PAL', 'function page(', 'pageLock', 'panelLock', 'lastT', 'lastD', 'Math.round(offsetX) + 11']) assert(!hub.includes(w), 'hub.js 還有 ' + w);
-  assert(!/addEventListener\('keydown'/.test(hub), 'hub.js 還有 keydown 監聽'); const bld = hub.slice(hub.indexOf('function build()'), hub.indexOf("layers.push({ name: '首頁'")); assert(bld && (bld.match(/hero = \[\]/g) || []).length === 1, 'build() 裡的 hero = [] 不只一處');
+  // 12-16 石牆開場：果凍字、潑漆、漣漪、彈簧都封存到 legacy/old-home-20261216/，現行首頁不該再有（keydown 現在是「播放中按鍵跳過」，是真的要用的）
+  for (const w of ['drawJelly', 'drawSplash', 'layoutHero', 'springStep', 'caustics', 'innerRim', 'function ripple(', 'function hit(', 'Fredoka']) assert(!hub.includes(w), 'hub.js 還有 ' + w);
+  for (const w of ['splash', 'jwrap', 'Fredoka', '.ripple', 'class="down"', '.hello']) assert(!html.includes(w), 'index.html 還有 ' + w);
   for (const w of ['glow', 'scroll-snap', ':not(.open)', '.near', '.tip', 'glint', 'ping', 'guiding', '.away']) assert(!html.includes(w), 'index.html 還有 ' + w);
   // b20：藏身按鈕（spot 一律 open，永遠 display:none）、[data-spot-open] 分支、內嵌 --px／--gd、hint[1]、神經 how-draw 的 transition（從不播）
   for (const w of ['hide-btn', 'data-spot-open', 'spotOpen', 'lastPtr', '--px:', '--gd', 'hint[']) assert(!forest.includes(w), 'forest.js 還有 ' + w);

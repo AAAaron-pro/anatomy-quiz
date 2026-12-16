@@ -10,9 +10,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="shared/icon.js?v=4c278739"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
-/* 首頁：一整片連續畫布，只有前後縱深。第一層是 NTU VM 果凍字與可直接點的提示；往下捲，鏡頭從 NTU 與 VM 中間穿過，單元的線條圖標兩兩一左一右、一前一後從下方浮上來；最後一層是進度與考試日期 */
+/* 首頁：一整片連續畫布，只有前後縱深。第一層是石牆開場（刻著掌印，點一下穿牆進森林；shared/gate.js），第二層是單元森林，最後一層是進度與考試日期。
+   12-16 以前的首頁（果凍字 NTUVM＋潑漆）封存在 legacy/old-home-20261216/ */
 :root{
   --ground:#e6ebea; --paper:#f8faf9; --ink:#17201f; --muted:#56635f; --line:#c9d2cf;
   --u-bone:#875600; --u-muscle:#b3132b; --u-neuro:#4c4f9c; --u-repro:#0a6a6a; --u-avian:#4d6b1f;
@@ -46,30 +47,56 @@ a{color:inherit}
 .snap{height:100vh;height:100dvh} /* 每層一格高度：只用來撐出可捲動的長度（換層是程式捲動到第 n 格） */
 
 #stage{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-#splash{position:absolute;inset:0;width:100%;height:100%;display:block}
 .el{position:absolute;left:50%;top:50%;will-change:transform,opacity;pointer-events:auto}
-.el[hidden]{display:none}
+.el[hidden]{display:none!important} /* .el.gchips 自己寫了 display:flex，要壓過去 */
 
-.jwrap{perspective:1200px;pointer-events:none}
-.jwrap canvas{display:block;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.wob{animation:wob 6s ease-in-out infinite}
-@keyframes wob{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-1.6%) scale(1.022,.978)}50%{transform:translateY(-.4%) scale(.985,1.018)}75%{transform:translateY(-1.8%) scale(1.014,.986)}}
-
-.hello{width:min(760px,90vw);text-align:center}
-.hello h1{font:700 clamp(22px,2.6vw,32px)/1.3 var(--f-display);margin:.3em 0 .9em}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chip{min-height:max(52px,calc(44.5px / var(--tr)));padding:0 20px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--paper) 78%,transparent);display:inline-flex;align-items:center;gap:10px;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
-.chip:hover{transform:translateY(-3px);border-color:var(--ink)}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
-.chip b{font-variant-numeric:tabular-nums}
-.chip.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.down{margin-top:26px;font-size:13px;color:var(--muted);letter-spacing:.14em}
-@media (max-width:480px),(max-height:560px){ /* 手機：下方區塊縮一點，位置留給 NTUVM 與底部的頁面導覽（按鈕仍 ≥44px） */
-  .hello h1{font-size:20px;margin:.2em 0 .5em}
-  .chips{gap:8px}
-  .chip{min-height:calc(44.5px / var(--tr));padding:0 14px;font-size:14px}
-  .down{margin-top:10px;letter-spacing:.06em}
+/* ===== 石牆開場（shared/gate.js）=====
+   12-16 使用者要求首頁做成寫實的古老石牆，這一幕的光影是使用者決定、不受 R2 限制；疊在上面的提示字、按鈕、HUD 照樣守 R2（實色、細線、不發光）。
+   牆在淺色、深色主題都一樣（是場景，不是介面底色） */
+#gate{position:fixed;inset:0;overflow:hidden;background:#3b3935}
+.gate-lite,.gate-joints{position:absolute;inset:0;width:100%;height:100%}
+.gate-joints{display:block}
+.gate-floor{position:absolute;left:0;right:0;bottom:0;background:#2b2927;border-top:1px solid #1d1c1a;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)} /* 積水的石板地：一塊比牆暗的實色 */
+.gate-paw{position:absolute;overflow:visible}
+.gate-paw .gp-groove .gp-flame,.gate-paw .gp-groove .gp-inner{fill:#262422}.gate-paw .gp-groove .gp-legs,.gate-paw .gp-groove .gp-v{stroke:#262422} /* 刻痕的陰影 */
+.gate-paw .gp-face .gp-flame{fill:var(--gi-toe);transition:fill .25s}
+.gate-paw .gp-face .gp-inner{fill:var(--gi-inner);transition:fill .25s}
+.gate-paw .gp-face .gp-flame.on{fill:var(--gp-toe)}
+.gate-paw .gp-face .gp-inner.on{fill:var(--gp-inner)}
+.gate-paw .gp-face .gp-legs{stroke:var(--gi-legs);transition:stroke .5s}
+.gate-paw .gp-face .gp-v{stroke:var(--gi-v);transition:stroke .5s}
+.pad-on .gate-paw .gp-face .gp-legs{stroke:var(--gp-legs)}
+.pad-on .gate-paw .gp-face .gp-v{stroke:var(--gp-v)}
+.gate-white{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
+.gate-white.fade{transition:opacity .25s ease-in}
+.gate-lite.still *{transition:none!important}
+/* 掌印上的真按鈕：透明、蓋在掌印方框上（位置照 HubGate.rect()），鍵盤也點得到 */
+.el.gbtn button{display:block;width:100%;height:100%;border:0;border-radius:14%;background:none;padding:0;cursor:pointer}
+.el.gbtn button:focus-visible{outline:2px solid #f3ede2;outline-offset:6px}
+.ghint{white-space:nowrap;font-size:13px;letter-spacing:.32em;padding-left:.32em;color:#b8b2a8;background:rgba(16,15,14,.55);border-radius:4px;padding:4px 12px 4px calc(12px + .32em)} /* 牆色 #3b3935 上對比約 5.4:1；WebGL 石牆打了光、局部較亮（最亮處約 rgb 115），墊一層半透明暗底，最亮處仍 ≥5:1 */
+/* 快捷鈕：低調的一排，放在掌印下方的石板地上（位置由 hub.js layoutGate 算，避開掌印和牆門會打開的那一塊） */
+.el.gchips{width:max-content;max-width:min(880px,calc(100vw - 32px));display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{min-height:max(46px,calc(44.5px / var(--tr)));padding:0 16px;border-radius:8px;border:1px solid rgba(236,230,220,.24);background:rgba(18,17,16,.74);color:#ece6dc;display:inline-flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;transition:border-color .2s}
+.chip:hover{border-color:rgba(236,230,220,.6)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c,#ece6dc)}
+.chip b{font-variant-numeric:tabular-nums;font-weight:600}
+.chip.pri{border-color:rgba(236,230,220,.5)}
+/* 開場播放中：提示字和快捷鈕很快淡掉（hub.js 同時設 inert） */
+.gate-playing .ghint,.gate-playing .gchips{opacity:0!important;transition:opacity .2s}
+@media (max-width:600px){ /* 手機：快捷鈕排成一行、字短一點，放不下就左右滑（仍 ≥44px） */
+  .el.gchips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}
+  .el.gchips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:0 12px;font-size:13px}
+  .chip i,.chip .lg{display:none}
 }
+#flash{position:fixed;inset:0;z-index:7;background:#fffaf0;opacity:0;pointer-events:none} /* 穿牆時的全白（像強烈的陽光），蓋過森林、牆、HUD，不蓋提示與換頁布幕 */
+#forest.push{animation:forest-push 1.5s cubic-bezier(.2,.7,.25,1)} /* 白光退去時鏡頭往森林裡推一點再停住；forest.js 寫的是 transform，這裡用獨立的 scale 不互相蓋掉 */
+@keyframes forest-push{from{scale:1.28}to{scale:1}}
+/* 牆上的 HUD：跟森林夜景同一套深色處理 */
+.on-gate #depth,.on-gate .ib{background:rgba(22,20,18,.78);color:#ece6dc;border-color:rgba(236,230,220,.22)}
+.on-gate :focus-visible{outline-color:#ece6dc}
+.on-gate #depth button{color:#bdb6ab}.on-gate #depth button[aria-current="true"]{color:#fff}
+.on-gate #depth button[aria-current="true"] i{background:#ece6dc}
 
 .bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;background:var(--c);border-radius:4px}
@@ -157,7 +184,7 @@ a{color:inherit}
 #forest.is-night .b0 .prop:not(.k-hill){color:color-mix(in srgb,var(--c) 30%,#7f93ab)}
 /* 樹腳下一小段地面弧線，讓樹落地（線條，不塗陰影） */
 #forest .b1 .prop.k-oak::after,#forest .b1 .prop.k-pine::after,#forest .b1 .prop.k-apple::after,#forest .b2 .prop.big::after{content:"";position:absolute;left:30%;right:24%;bottom:-1.5%;height:4%;border-bottom:1.4px solid var(--gl);border-radius:50%;pointer-events:none}
-/* 看不到森林時（停在 NTUVM 或進度頁）暫停所有動畫，省電也不卡 */
+/* 看不到森林時（停在石牆或進度頁）暫停所有動畫，省電也不卡 */
 #forest.idle *{animation-play-state:paused!important}
 #forest .prop,#forest .runner,#forest .flyby,#forest .bfly{position:absolute;aspect-ratio:1;pointer-events:none;color:color-mix(in srgb,var(--c) 70%,var(--muted));transition:color 5s}
 #forest .prop svg,#forest .runner svg,#forest .flyby svg,#forest .bfly svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -319,7 +346,7 @@ a{color:inherit}
 #tools{top:calc(10px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:center}
 .ib{min-width:44px;min-height:44px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--ground) 90%,transparent);padding:0 14px;display:inline-flex;align-items:center;gap:8px}
 a.ib{text-decoration:none;font-size:14px}
-@media (max-width:520px){ /* 手機：左上的站名和右上的工具列放不下同一排，留工具列（第一頁有 NTUVM，分頁標題也有站名）；登入鈕的名字太長就截短 */
+@media (max-width:520px){ /* 手機：左上的站名和右上的工具列放不下同一排，留工具列（分頁標題有站名）；登入鈕的名字太長就截短 */
   #brand{display:none}
   #loginTxt{max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
@@ -331,11 +358,6 @@ a.ib{text-decoration:none;font-size:14px}
 #depth button i{width:18px;height:2px;background:currentColor;transition:width .35s,background .35s}
 #depth button[aria-current="true"]{color:var(--ink);font-weight:600}
 #depth button[aria-current="true"] i{width:38px;background:var(--tint)}
-/* 第一頁點擊的水面漣漪：三圈由小到大散開 */
-.ripple{position:fixed;width:0;height:0;pointer-events:none;z-index:6}
-.ripple i{position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;border:2px solid rgba(255,255,255,.9);opacity:0;animation:rip 1.4s cubic-bezier(.15,.6,.3,1) forwards}
-.ripple i:nth-child(2){animation-delay:.14s}.ripple i:nth-child(3){animation-delay:.28s}
-@keyframes rip{0%{transform:scale(.08);opacity:.95}100%{transform:scale(4.2);opacity:0}}
 #toast{position:fixed;z-index:9;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.on{opacity:1}
 #curtain{position:fixed;inset:0;z-index:8;background:var(--tint);opacity:0;pointer-events:none;transition:opacity .45s}
@@ -347,13 +369,15 @@ a.ib{text-decoration:none;font-size:14px}
   #depth button{padding:0 12px;min-width:44px;justify-content:center;font-size:14px} /* 平板也顯示頁名，不只三條線 */
   #depth button i{display:none}
   #depth button[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--tint)}
+  .on-gate #depth button[aria-current="true"]{box-shadow:inset 0 -2px 0 #ece6dc}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="forest" aria-label="單元森林" inert></div>
-<div id="stage"><canvas id="splash" aria-hidden="true"></canvas></div>
+<div id="gate"></div>
+<div id="stage"></div>
 <div class="hud" id="brand">獸醫解剖學習台</div>
 <div class="hud" id="tools">
   <a class="ib" id="notesLink" href="notes/" data-testid="hub-notes-link"><span>筆記</span></a>
@@ -363,12 +387,16 @@ a.ib{text-decoration:none;font-size:14px}
 <nav class="hud" id="depth" aria-label="頁面導覽"></nav>
 <div id="snaps"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="flash"></div>
 <div id="curtain"></div>
 <noscript>這個學習台需要啟用 JavaScript。</noscript>
 <script src="shared/units.js?v=f149c4aa"></script>
 <script src="shared/release.js?v=2a4d4dd9"></script>
 <script src="shared/merge.js?v=d80b82df"></script>
 <script src="shared/forest.js?v=eb2fb66f"></script>
-<script src="shared/hub.js?v=3b57f05a"></script>
+<script src="shared/paw.js?v=da86ab80"></script>
+<script src="shared/gate-gl.js?v=77a2460a"></script>
+<script src="shared/gate.js?v=5bf1a9de"></script>
+<script src="shared/hub.js?v=ab7e90aa"></script>
 </body>
 </html>
