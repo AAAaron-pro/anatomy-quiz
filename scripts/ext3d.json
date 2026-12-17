@@ -1,0 +1,19 @@
+{
+  "_說明": "外部 3D 模型外連（使用者 2026-12-17）：assemble.py apply_ext3d 寫進 meta.ext3d。只做一般外連，不嵌入、不轉載、不共用帳號。肌肉＝整理表標題含 match 每一項的構造；terms＝搜尋用英文名覆寫（列到的一律納入），skip＝排除。預設英文名是複合名稱時組裝會報錯，請在 terms 補上。",
+  "muscle": {
+    "name": "IVALA 3D",
+    "scene": "Canine Full Body Musculature",
+    "url": "https://www.vin.com/3dlearning",
+    "join": "https://www.vin.com/vin/veterinary-students-membership",
+    "guide": "https://www.ivalalearn.com/blog/2026/11/20/free-ivala-3d-content-vin/",
+    "about": "https://www.ivalalearn.com/dog-anatomy-3d/",
+    "match": ["Innervation", "Action"],
+    "terms": {
+      "spinalis-semispinalis": "Spinalis",
+      "rectus-capitis-ventralis": "Rectus capitis",
+      "levator-labii-superioris": "Levator labii superioris",
+      "soft-palate-muscles": "veli palatini"
+    },
+    "skip": []
+  }
+}

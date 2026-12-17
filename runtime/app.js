@@ -844,6 +844,29 @@
     if (!c.facts || !c.facts.length) return '<p class="muted">沒有特別記載。</p>';
     return '<table class="sp facts"><tbody>' + c.facts.map(function (f) { return '<tr><th scope="row"' + lgEn(f[0]) + '>' + esc(f[0]) + '</th><td' + lgEn(f[1]) + '>' + esc(f[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
+  // IVALA 3D 外連（scripts/ext3d.json → meta.ext3d，使用者 2026-12-17）：只做一般外連，要各自用 VIN 帳號登入；公開網址連不到單一肌肉，點連結時複製英文名，貼到 IVALA 搜尋列
+  var EXT3D = META.ext3d || null;
+  function ext3dTerm(k) { return EXT3D && EXT3D.units && EXT3D.units[k] || ''; }
+  function ext3dA(k, cls, inner, extra) { var t = ext3dTerm(k); return '<a class="' + cls + '" href="' + esc(EXT3D.url) + '" target="_blank" rel="noopener noreferrer" data-ext3d="' + esc(t) + '"' + (extra || '') + '>' + inner + '</a>'; }
+  function ext3dUnit(k) {
+    var t = ext3dTerm(k);
+    if (!t) return '';
+    return '<div class="ext3d">' + ext3dA(k, 'ext3d-link', '在 IVALA 3D 看這塊肌肉 ›') + '<p class="muted">會另開 VIN 的 3D Learning（要用自己的 VIN 帳號登入）。進 <span lang="en">Anatomy Viewer</span>，選單選 <span lang="en">Canine › ' + esc(EXT3D.scene) + '</span>，在搜尋列貼上 <b lang="en">' + esc(t) + '</b>（點連結時已經幫你複製）。</p></div>';
+  }
+  function ext3dHome() {
+    if (!EXT3D) return '';
+    var x = function (href, txt) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>'; };
+    return '<div class="explain ext3d-home" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">3D 輔助：IVALA Learn</b>' +
+      '<p class="muted" style="font-size:13px;margin:0">犬全身肌肉的 3D 模型，可以把表層肌肉一塊一塊隱藏、往深層看。這是外部網站，不是本站內容。</p>' +
+      '<ol class="pts" style="font-size:13px;gap:2px"><li>還沒有帳號：' + x(EXT3D.join, '申請 VIN 學生帳號') + '（獸醫系學生免費，用學校信箱申請）。</li>' +
+      '<li>' + x(EXT3D.url, '登入 VIN 開 3D Learning') + '，進 <span lang="en">Anatomy Viewer</span>，選單選 <span lang="en">Canine › ' + esc(EXT3D.scene) + '</span>。</li>' +
+      '<li>在構造頁點「在 IVALA 3D 看這塊肌肉」會複製英文名，貼到搜尋列就只顯示那一塊。</li></ol>' +
+      '<p class="muted" style="font-size:12.5px;margin:0">每個人要用自己的帳號，不能共用；官方建議用電腦的 Chrome 或 Firefox，平板與手機還不建議。' + x(EXT3D.guide, 'IVALA 的說明') + '</p></div>';
+  }
+  function ext3dCopy(t) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {}); } catch (e) {} // 複製失敗就算了，提示照樣出現（名稱也寫在連結下面）
+    toast('已複製 ' + t + '，到 IVALA 搜尋列貼上');
+  }
   function spTable(c, sex, k) {
     if (!c.sp && c.spSee && U[c.spSee[0]]) { var to = c.spSee[0]; // 開口／部位單元：物種差異就是主構造的差異，不重複列一次
       return '<p>物種差異同 <a href="#' + unitHref(to) + '"><b lang="en">' + esc(enName(U[to]).replace(/\s*\(.*?\)\s*/g, ' ').trim()) + '</b> ' + esc(U[to].zh) + '</a>，看那個構造的跨物種表 ›</p>' + (c.spSee[1] ? '<p>' + esc(c.spSee[1]) + '</p>' : ''); }
@@ -884,7 +907,7 @@
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-controls="insPane" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="ins-body"><div class="pane" id="insPane" role="tabpanel">' + panes[facet][1]() + '</div>' +
       '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</button>'; }).join('') +
-      (u.content || partTo(k) ? '<a class="rel primary" href="#unit/' + k + '">構造頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
+      (u.content || partTo(k) ? '<a class="rel primary" href="#unit/' + k + '">構造頁</a>' : '') + (ext3dTerm(k) ? ext3dA(k, 'rel', '3D ›', ' title="在 IVALA 3D 看（會複製英文名）" aria-label="在 IVALA 3D 看 ' + esc(ext3dTerm(k)) + '（另開視窗，會複製英文名）"') : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
   }
   function selectUnit(k) {
     R.unit = k; zhReset();
@@ -973,7 +996,7 @@
         '<h2>功能</h2><div><p class="big">' + enZh(c.fnMainEn, c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></section>' +
         '<section>' + (NOSP && !c.inter.length ? '' : '<h2>交互作用</h2><div>' + (c.inter.length ? '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>' : '<p class="muted">沒有特別記載。</p>') + '</div>') +
         '<h2>考點</h2><div>' + (c.exam.length ? '<ul class="pts plain">' + examLi(c) + '</ul>' : '<p class="muted">沒有另外整理考點，照上面的整理背即可。</p>') + '</div></section>' +
-        (NOSP ? '<section><h2>' + esc(FACTS_TITLE) + '</h2><div>' + factsTable(c) + '</div></section></div>' : '<section><h2>跨物種</h2><div>' + spTable(c, sex, k) + '</div></section></div>');
+        (NOSP ? '<section><h2>' + esc(FACTS_TITLE) + '</h2><div>' + factsTable(c) + ext3dUnit(k) + '</div></section></div>' : '<section><h2>跨物種</h2><div>' + spTable(c, sex, k) + '</div></section></div>');
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1 lang="en">' + esc(enName(u)) + '</h1>' + zhv(k, 'span', 1) + '</div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
       (c && spxRow(k) ? '<a class="btn ghost" href="#sp/' + k + '">跨物種表</a>' : '') + (c && bestMark(k) ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div>' + noteBtn(k, 'btn ghost unit-note') + '</div>' + body + // 筆記鈕在標題列最右；寬度 <1024（手機、iPad 直向）和標題同一列貼右上（app.css .unit-note）
@@ -2460,7 +2483,7 @@
       '<div class="work-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.8fr);align-items:start">' + cols +
       '<div class="explain" style="display:grid;gap:8px;grid-column:1/3;grid-row:2"><b style="font:600 16px var(--f-display)">考古題出現過的構造</b><div class="chiprow">' + Object.keys(U).filter(function (k) { return U[k].exam && U[k].content && !U[k].generic; }).sort(function (a, b) { return enName(U[a]).localeCompare(enName(U[b]), 'en'); }).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '</div></div>' +
       '<section style="display:grid;gap:12px;grid-row:1/3;grid-column:3"><div class="explain" style="display:grid;gap:10px"><b style="font:600 16px var(--f-display)">今天</b><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期複習</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>新構造</span></div><div class="stat"><b>' + studied + '</b><span>已學構造</span></div></div><a class="btn" href="#review">開始複習</a>' + (last ? '<a class="btn ghost" href="#atlas/' + esc(last) + '">回到上次看的圖</a>' : '<a class="btn ghost" href="#atlas/' + (META.startFig || 'm_general_accessory_glands') + '">' + esc(META.startLabel || '從副性腺開始看圖') + '</a>') + '</div>' +
-      '<div class="explain" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">弱點 ' + ws.length + '</b>' + (ws.length ? ws.slice(0, 5).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '<a href="#mistakes" style="font-size:13px">看全部</a>' : '<span class="muted" style="font-size:13px">還沒有。刷題或複習答錯的構造會出現在這裡。</span>') + '</div>' +
+      '<div class="explain" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">弱點 ' + ws.length + '</b>' + (ws.length ? ws.slice(0, 5).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '<a href="#mistakes" style="font-size:13px">看全部</a>' : '<span class="muted" style="font-size:13px">還沒有。刷題或複習答錯的構造會出現在這裡。</span>') + '</div>' + ext3dHome() +
       '<div class="muted" style="font-size:12.5px;line-height:1.7">怎麼用：<br>1. 圖譜：點講義圖上的字，看它指的構造和重點說明。<br>2. 遮字自測：把字蓋住，點了再翻開。<br>3. 複習：每天到期的構造會在圖上考你。<br>4. 刷題：' + (META.spot || !QUIZ.length ? '看圖指認（選擇、填空、填圖卷）' : '刷題（選擇、填空等）與看圖指認') + '，答錯會記到弱點。<br><button type="button" class="tour-link" data-tour="all">看一次使用導覽</button></div></section></div>';
   }
 
@@ -2526,6 +2549,7 @@
       selectUnit(k === R.unit && mode === 'explore' && !el.classList.contains('at') ? null : k);
       return;
     }
+    if ((el = t.closest('a[data-ext3d]'))) { ext3dCopy(el.dataset.ext3d); return; } // 外連照常另開（不 preventDefault），只多複製英文名
     if (t.closest('#favBtn')) { favToggle(); return; }
     if ((el = t.closest('[data-pz]'))) { pzBtn(el.dataset.pz); return; }
     if ((el = t.closest('[data-vstep]'))) { stepView(+el.dataset.vstep); return; }

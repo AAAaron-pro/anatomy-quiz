@@ -51,7 +51,7 @@ repo 是公開的，所以生殖、禽類、神經、肌肉的講義圖**不以�
 ```powershell
 python scripts/assemble.py            # 從各單元來源組裝 data.js、index.html、圖片；有金鑰時會順便更新加密檔
 python scripts/assemble.py --only repro
-python scripts/assemble.py --patch      # 來源不在手邊時：只把新的內容修正、英文對照、目錄介紹、台灣用語套到已組好的 data.js
+python scripts/assemble.py --patch      # 來源不在手邊時：只把新的內容修正、英文對照、目錄介紹、3D 外連、台灣用語套到已組好的 data.js
 python scripts/exam_style.py           # 考古題風格層（短題幹、補題、fnfix、explainFix）直接套到已組好的 data.js；unit_merge.py、quiz_units.py 同理
 node tests/merge.test.mjs             # 進度合併
 node tests/notes_store.test.mjs       # 筆記區的本機儲存與同步比對
@@ -61,6 +61,8 @@ node tests/quiz_extra.test.mjs        # 補充題庫合約（選擇題 4 選項�
 node tests/imgcrypt.test.mjs          # 加密格式、repo 與 git 歷史沒有明文講義圖
 node tests/e2e_hub.mjs                # 首頁與各單元的瀏覽器測試（桌機＋iPad），需要本機 Chrome
 node tests/smoke_errors.mjs           # 每頁沒有 JS 錯誤或 404
+python tests/ext3d_test.py            # 肌肉 IVALA 3D 外連覆寫層（scripts/ext3d.json → meta.ext3d）
+node tests/e2e_ext3d.mjs              # IVALA 3D 外連的瀏覽器測試（桌機＋手機）
 bash tests/pages_prep.test.sh         # 部署前處理（上鎖）
 ```
 
