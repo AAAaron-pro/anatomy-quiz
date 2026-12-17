@@ -1,8 +1,8 @@
-"""IVALA 3D 外連覆寫層（scripts/ext3d.json → meta.ext3d，使用者 2026-12-17）：python3 tests/ext3d_test.py
-- 搜尋詞推導：去掉括號內容、結尾的 muscle(s)
-- 肌肉＝整理表標題含 match 的每一項；terms 覆寫並一律納入（key 要存在）；skip 排除；複合名稱沒覆寫就報錯
-- 沒有設定的單元拿掉 meta.ext3d
-- 實際的 muscle/data.js：meta.ext3d 是最新的、units 每個 key 都是構造且 term 非空；其他單元沒有 meta.ext3d
+"""外部 3D 解剖（IVALA Learn）介紹小視窗設定（scripts/ext3d.json → meta.ext3d，使用者 2026-12-17）：python3 tests/ext3d_test.py
+- 有設定：原樣寫進 meta.ext3d，去掉 _ 開頭的鍵
+- 沒有設定（或設定檔是空的）：拿掉 meta.ext3d，其他 meta 不動
+- 欄位檢查：url／join／guide 要是 https:// 開頭字串、related 要是非空的 [[英文, 中文說明], …]，否則報錯
+- 實際資料：muscle、neuro、bone 的 meta.ext3d 是最新的，有三個 https 網址與非空 related；repro、avian 沒有 meta.ext3d
 """
 import contextlib
 import copy
@@ -24,27 +24,18 @@ def need(ok, msg):
         errs.append(msg)
 
 
-# 推導規則
-for en, want in [("Serratus dorsalis (Cranialis and caudalis)", "Serratus dorsalis"), ("External intercostal muscles", "External intercostal"),
-                 ("Rotatores (Longi et breves)", "Rotatores"), ("Digastric muscle", "Digastric"), ("  Masseter ", "Masseter")]:
-    need(assemble.ext3d_term(en) == want, f"ext3d_term({en!r}) 應為 {want!r}，得到 {assemble.ext3d_term(en)!r}")
-
-MUS = [["Origin", "x"], ["Insertion", "y"], ["Innervation", "n"], ["Action", "a"]]
-CFG = {"name": "IVALA 3D", "scene": "Scene", "url": "https://u", "join": "https://j", "guide": "https://g", "about": "https://a", "match": ["Innervation", "Action"]}
+CFG = {"_註": "不該寫進去", "url": "https://u.example/3d", "join": "https://u.example/join", "guide": "https://u.example/guide",
+       "related": [["Canine skull", "犬頭骨"], ["Canine spine", "脊椎"]]}
 
 
-def unit(k, en, facts):
-    return {"key": k, "en": en, "content": {"facts": facts}}
-
-
-def run(cfg, units, meta=None):
+def run(cfg, meta=None):
     """用假的 scripts/ext3d.json 跑 apply_ext3d，回傳 (d, 例外訊息)。"""
     orig = assemble.ROOT
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "scripts").mkdir()
         (Path(tmp) / "scripts" / "ext3d.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
         assemble.ROOT = Path(tmp)
-        d = {"meta": dict(meta or {}), "units": units}
+        d = {"meta": dict(meta or {}), "units": {}}
         try:
             assemble.apply_ext3d("x", d)
             return d, None
@@ -54,43 +45,33 @@ def run(cfg, units, meta=None):
             assemble.ROOT = orig
 
 
-base = {
-    "a": unit("a", "Trapezius", MUS),
-    "b": unit("b", "Serratus dorsalis (Cranialis and caudalis)", MUS),
-    "c": unit("c", "External intercostal muscles", MUS),
-    "joint": unit("joint", "Hinge joint (Ginglymus)", [["Axes", "1"], ["Movement", "flexion"]]),
-    "half": unit("half", "Only action", [["Action", "a"]]),  # 只有 Action 沒有 Innervation：不算
-    "nerve": unit("nerve", "Facial nerve", [["Motor", "m"]]),
-    "comp": unit("comp", "Tensor and levator veli palatini", MUS),
-    "plain": {"key": "plain", "en": "No content"},
-}
-d, err = run({"x": CFG | {"terms": {"comp": "veli palatini", "nerve": "Facial"}, "skip": ["c"]}}, copy.deepcopy(base))
+# 有設定：原樣寫入、去掉 _ 鍵
+d, err = run({"_說明": "x", "x": copy.deepcopy(CFG)}, meta={"title": "t"})
 need(err is None, f"不該報錯：{err}")
-x = d["meta"].get("ext3d") or {}
-need({k: x.get(k) for k in ("name", "scene", "url", "join", "guide", "about")} == {k: CFG[k] for k in ("name", "scene", "url", "join", "guide", "about")}, f"meta.ext3d 欄位不對：{x}")
-need(x.get("units") == {"a": "Trapezius", "b": "Serratus dorsalis", "comp": "veli palatini", "nerve": "Facial"}, f"units 不對：{x.get('units')}")
-need("match" not in x and "terms" not in x and "skip" not in x, "meta.ext3d 不該帶 match／terms／skip")
+want = {k: v for k, v in CFG.items() if not k.startswith("_")}
+need(d["meta"].get("ext3d") == want, f"meta.ext3d 不對：{d['meta'].get('ext3d')}")
+need(d["meta"].get("title") == "t", "其他 meta 不該動")
 
-# 複合名稱沒覆寫要報錯
-_, err = run({"x": CFG | {"terms": {}, "skip": []}}, copy.deepcopy(base))
-need(err and "comp" in err and "terms" in err, f"複合名稱沒覆寫要報錯並提示 terms：{err}")
-for en in ["Rectus capitis ventralis and lateralis", "Spinalis et semispinalis", "Foo, bar", "Foo (bar"]:
-    _, err = run({"x": CFG | {"terms": {}, "skip": []}}, {"m": unit("m", en, MUS)})
-    need(err and "scripts/ext3d.json" in err, f"{en!r} 沒覆寫要報錯：{err}")
-# 加進 skip 就不報錯
-_, err = run({"x": CFG | {"terms": {}, "skip": ["comp"]}}, copy.deepcopy(base))
-need(err is None, f"skip 的複合名稱不該報錯：{err}")
-# terms 的 key 不存在要報錯
-_, err = run({"x": CFG | {"terms": {"nope": "X"}, "skip": []}}, {"a": unit("a", "Trapezius", MUS)})
-need(err and "nope" in err, f"terms 的 key 不存在要報錯：{err}")
-# 沒有設定的單元拿掉 meta.ext3d
-d, err = run({"other": CFG | {"terms": {}, "skip": []}}, copy.deepcopy(base), meta={"ext3d": {"units": {}}, "title": "t"})
+# 沒有設定：拿掉 meta.ext3d
+d, err = run({"other": copy.deepcopy(CFG)}, meta={"ext3d": {"url": "https://old"}, "title": "t"})
 need(err is None and "ext3d" not in d["meta"] and d["meta"].get("title") == "t", f"沒有設定的單元要拿掉 meta.ext3d、其他 meta 不動：{d['meta']}")
-d, err = run({}, copy.deepcopy(base))
+d, err = run({}, meta={"ext3d": {}})
 need(err is None and "ext3d" not in d["meta"], "設定檔是空的也要拿掉 meta.ext3d")
+
+# 欄位檢查
+bad = []
+for f in ("url", "join", "guide"):
+    bad += [(f"{f} 缺", {k: v for k, v in CFG.items() if k != f}), (f"{f} 是 http", CFG | {f: "http://u.example"}), (f"{f} 不是字串", CFG | {f: 1})]
+bad += [("related 缺", {k: v for k, v in CFG.items() if k != "related"}), ("related 空", CFG | {"related": []}),
+        ("related 不是清單", CFG | {"related": "Canine skull"}), ("related 一項只有一個", CFG | {"related": [["Canine skull"]]}),
+        ("related 有空字串", CFG | {"related": [["Canine skull", ""]]}), ("related 一項是字串", CFG | {"related": ["Canine skull"]})]
+for name, cfg in bad:
+    _, err = run({"x": cfg})
+    need(err and "scripts/ext3d.json" in err, f"{name} 要報錯並提示 scripts/ext3d.json：{err}")
 
 # 實際資料
 cfg = json.loads((ROOT / "scripts" / "ext3d.json").read_text(encoding="utf-8"))
+need(sorted(k for k in cfg if not k.startswith("_")) == ["bone", "muscle", "neuro"], f"設定的單元應該是 muscle、neuro、bone：{list(cfg)}")
 for uid, *_ in assemble.UNITS:
     p = ROOT / uid / "data.js"
     if not p.exists():
@@ -101,15 +82,15 @@ for uid, *_ in assemble.UNITS:
         assemble.apply_ext3d(uid, d2)
     need(d2 == dd, f"[{uid}] meta.ext3d 不是最新（跑 python3 scripts/assemble.py --patch --only {uid}）")
     x = dd["meta"].get("ext3d")
-    if uid not in cfg:
-        need(x is None, f"[{uid}] 沒有設定卻有 meta.ext3d")
+    if uid not in ("muscle", "neuro", "bone"):
+        need(x is None, f"[{uid}] 不該有 meta.ext3d")
         continue
-    need(x and x.get("units"), f"[{uid}] 沒有 meta.ext3d.units")
-    for k, t in (x or {}).get("units", {}).items():
-        need(k in dd["units"], f"[{uid}] ext3d.units 的 {k} 不是構造")
-        need(isinstance(t, str) and t.strip(), f"[{uid}] ext3d.units 的 {k} 沒有搜尋詞")
-    need((x or {}).get("units", {}).get("trapezius") == "Trapezius", f"[{uid}] trapezius 應該是 Trapezius")
-    need("hinge-joint" not in (x or {}).get("units", {}), f"[{uid}] 關節不該納入")
+    need(isinstance(x, dict), f"[{uid}] 沒有 meta.ext3d")
+    x = x or {}
+    for f in ("url", "join", "guide"):
+        need(isinstance(x.get(f), str) and x[f].startswith("https://"), f"[{uid}] meta.ext3d.{f} 不是 https 網址：{x.get(f)}")
+    need(isinstance(x.get("related"), list) and len(x["related"]) > 0, f"[{uid}] meta.ext3d.related 是空的")
+    need(not any(k.startswith("_") for k in x), f"[{uid}] meta.ext3d 不該有 _ 開頭的鍵")
 
 print("\n".join(errs) or "OK")
 sys.exit(1 if errs else 0)

@@ -846,28 +846,27 @@
     if (!c.facts || !c.facts.length) return '<p class="muted">沒有特別記載。</p>';
     return '<table class="sp facts"><tbody>' + c.facts.map(function (f) { return '<tr><th scope="row"' + lgEn(f[0]) + '>' + esc(f[0]) + '</th><td' + lgEn(f[1]) + '>' + esc(f[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
-  // IVALA 3D 外連（scripts/ext3d.json → meta.ext3d，使用者 2026-12-17）：只做一般外連，要各自用 VIN 帳號登入；公開網址連不到單一肌肉，點連結時複製英文名，貼到 IVALA 搜尋列
+  // 外部 3D 解剖（IVALA Learn）介紹（scripts/ext3d.json → meta.ext3d，使用者 2026-12-17）：總覽右欄一個「想看 3D 模型？」連結區，點開介紹小視窗。只做一般外連，要各自用 VIN 帳號登入
   var EXT3D = META.ext3d || null;
-  function ext3dTerm(k) { return EXT3D && EXT3D.units && EXT3D.units[k] || ''; }
-  function ext3dA(k, cls, inner, extra) { var t = ext3dTerm(k); return '<a class="' + cls + '" href="' + esc(EXT3D.url) + '" target="_blank" rel="noopener noreferrer" data-ext3d="' + esc(t) + '"' + (extra || '') + '>' + inner + '</a>'; }
-  function ext3dUnit(k) {
-    var t = ext3dTerm(k);
-    if (!t) return '';
-    return '<div class="ext3d">' + ext3dA(k, 'ext3d-link', '在 IVALA 3D 看這塊肌肉 ›') + '<p class="muted">會另開 VIN 的 3D Learning（要用自己的 VIN 帳號登入）。進 <span lang="en">Anatomy Viewer</span>，選單選 <span lang="en">Canine › ' + esc(EXT3D.scene) + '</span>，在搜尋列貼上 <b lang="en">' + esc(t) + '</b>（點連結時已經幫你複製）。</p></div>';
-  }
   function ext3dHome() {
     if (!EXT3D) return '';
-    var x = function (href, txt) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>'; };
-    return '<div class="explain ext3d-home" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">3D 輔助：IVALA Learn</b>' +
-      '<p class="muted" style="font-size:13px;margin:0">犬全身肌肉的 3D 模型，可以把表層肌肉一塊一塊隱藏、往深層看。這是外部網站，不是本站內容。</p>' +
-      '<ol class="pts" style="font-size:13px;gap:2px"><li>還沒有帳號：' + x(EXT3D.join, '申請 VIN 學生帳號') + '（獸醫系學生免費，用學校信箱申請）。</li>' +
-      '<li>' + x(EXT3D.url, '登入 VIN 開 3D Learning') + '，進 <span lang="en">Anatomy Viewer</span>，選單選 <span lang="en">Canine › ' + esc(EXT3D.scene) + '</span>。</li>' +
-      '<li>在構造頁點「在 IVALA 3D 看這塊肌肉」會複製英文名，貼到搜尋列就只顯示那一塊。</li></ol>' +
-      '<p class="muted" style="font-size:12.5px;margin:0">每個人要用自己的帳號，不能共用；官方建議用電腦的 Chrome 或 Firefox，平板與手機還不建議。' + x(EXT3D.guide, 'IVALA 的說明') + '</p></div>';
+    return '<div class="explain" style="display:grid;gap:2px"><button type="button" class="tour-link" data-ext3d-open style="font:600 16px var(--f-display);margin:0;justify-self:start;text-align:left">想看 3D 模型？</button>' +
+      '<span class="muted" style="font-size:13px"><span lang="en">IVALA Learn</span>：獸醫系學生免費，申請後隔天就能開始用。</span></div>';
   }
-  function ext3dCopy(t) {
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {}); } catch (e) {} // 複製失敗就算了，提示照樣出現（名稱也寫在連結下面）
-    toast('已複製 ' + t + '，到 IVALA 搜尋列貼上');
+  function openExt3d() {
+    var d = $('#ext3dDlg');
+    if (!d) { d = document.createElement('dialog'); d.id = 'ext3dDlg'; d.className = 'ext3d-dlg'; d.setAttribute('aria-labelledby', 'ext3dTtl'); document.body.appendChild(d); }
+    var x = function (href, txt) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>'; }, en = function (t) { return '<span lang="en">' + t + '</span>'; };
+    d.innerHTML = '<form method="dialog"><button class="icon-btn dlg-close" aria-label="關閉">✕</button></form><div class="ext3d-doc"><h2 id="ext3dTtl">想看 3D 模型？</h2>' +
+      '<p>' + en('IVALA Learn') + ' 是用電腦斷層和真實標本做的獸醫 3D 解剖，瀏覽器直接開、不用安裝，構造可以轉、可以點、可以隱藏。這是外部網站，不是本站內容。</p>' +
+      '<h3>怎麼開始（獸醫系學生免費）</h3><ol class="pts"><li>' + x(EXT3D.join, '申請 VIN 學生帳號') + '，用學校信箱申請。</li><li>等審核通過。我們自己申請是隔天就開通，實際時間依 VIN 審核。</li>' +
+      '<li>' + x(EXT3D.url, '登入 VIN 開 3D Learning') + '，進 ' + en('Anatomy Viewer') + '，從選單挑物種與部位。</li></ol>' +
+      '<h3>和這個單元最相關</h3><ul class="pts">' + EXT3D.related.map(function (r) { return '<li><b lang="en">' + esc(r[0]) + '</b><br>' + esc(r[1]) + '</li>'; }).join('') + '</ul>' +
+      '<h3>除了 3D 模型還有</h3><ul class="pts"><li>自測模式（' + en('Test Yourself') + '）：把名稱藏起來，點構造自己打名字，馬上對答案。</li>' +
+      '<li>選擇題：任何一個 3D 場景都能自動出題，可選一般用名或拉丁名（' + en('NAV') + '）；另外有犬前肢、後肢、胸腔的題庫。</li><li>閃卡：依物種、部位、系統分類，可以自己組牌組。</li>' +
+      '<li>其他 3D 內容：內臟、血管、心臟（含超音波切面模擬）、體表分區，也有馬、牛等其他動物。</li><li>方位術語教學：在 3D 骨架上示範 ' + en('proximal') + '／' + en('distal') + ' 這類用語與關節動作。</li></ul>' +
+      '<p class="muted" style="font-size:12.5px;margin:12px 0 0">每個人要用自己的帳號，不能共用（官方偵測到共用會停權）。官方建議用電腦的 ' + en('Chrome') + ' 或 ' + en('Firefox') + '，平板與手機還不建議。' + x(EXT3D.guide, 'IVALA 的官方說明') + '</p></div>';
+    if (d.showModal && !d.open) d.showModal();
   }
   function spTable(c, sex, k) {
     if (!c.sp && c.spSee && U[c.spSee[0]]) { var to = c.spSee[0]; // 開口／部位單元：物種差異就是主構造的差異，不重複列一次
@@ -909,7 +908,7 @@
       '<div class="tabs" role="tablist">' + panes.map(function (p, i) { return '<button role="tab" aria-controls="insPane" aria-selected="' + (i === facet) + '" data-facet="' + i + '">' + p[0] + (panes.length > 1 ? ' <kbd>' + (i + 1) + '</kbd>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="ins-body"><div class="pane" id="insPane" role="tabpanel">' + panes[facet][1]() + '</div>' +
       '<div class="rels"><span class="lbl">關聯</span>' + rl.slice(0, 4).map(function (r) { return '<button class="rel" data-unit="' + r.k + '" title="' + esc(r.text) + '"><em>' + r.type + '</em>' + relNm(r.k) + '</button>'; }).join('') +
-      (u.content || partTo(k) ? '<a class="rel primary" href="#unit/' + k + '">構造頁</a>' : '') + (ext3dTerm(k) ? ext3dA(k, 'rel', '3D ›', ' title="在 IVALA 3D 看（會複製英文名）" aria-label="在 IVALA 3D 看 ' + esc(ext3dTerm(k)) + '（另開視窗，會複製英文名）"') : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
+      (u.content || partTo(k) ? '<a class="rel primary" href="#unit/' + k + '">構造頁</a>' : '') + '</div></div>'; // ins-body：手機上說明＋關聯一起捲動，關聯在最下面；平板桌機 display:contents 不影響版面
   }
   function selectUnit(k) {
     R.unit = k; zhReset();
@@ -998,7 +997,7 @@
         '<h2>功能</h2><div><p class="big">' + enZh(c.fnMainEn, c.fnMain) + '</p><ul class="pts">' + c.fnPts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></section>' +
         '<section>' + (NOSP && !c.inter.length ? '' : '<h2>交互作用</h2><div>' + (c.inter.length ? '<ol class="chain">' + c.inter.map(function (r, i) { return '<li><span class="n">' + (i + 1) + '</span><span class="s">' + esc(r[0]) + ' → <b>' + esc(r[1]) + '</b> · ' + esc(r[2]) + '</span><span class="e">結果：' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>' : '<p class="muted">沒有特別記載。</p>') + '</div>') +
         '<h2>考點</h2><div>' + (c.exam.length ? '<ul class="pts plain">' + examLi(c) + '</ul>' : '<p class="muted">沒有另外整理考點，照上面的整理背即可。</p>') + '</div></section>' +
-        (NOSP ? '<section><h2>' + esc(FACTS_TITLE) + '</h2><div>' + factsTable(c) + ext3dUnit(k) + '</div></section></div>' : '<section><h2>跨物種</h2><div>' + spTable(c, sex, k) + '</div></section></div>');
+        (NOSP ? '<section><h2>' + esc(FACTS_TITLE) + '</h2><div>' + factsTable(c) + '</div></section></div>' : '<section><h2>跨物種</h2><div>' + spTable(c, sex, k) + '</div></section></div>');
     }
     w.innerHTML = '<div class="unit-head ' + tierCls(k) + '"><div><h1 lang="en">' + esc(enName(u)) + '</h1>' + zhv(k, 'span', 1) + '</div><div class="meta"><span class="tier-inline" style="color:var(--tc);font-size:12px;display:inline-flex;gap:6px;align-items:center"><span class="sw ' + tierCls(k) + '"></span>' + TIER[u.tier].label + '</span>' + (u.exam ? '<span class="flag">考古題出現過</span>' : '') + verifyBadge(u) +
       (c && spxRow(k) ? '<a class="btn ghost" href="#sp/' + k + '">跨物種表</a>' : '') + (c && bestMark(k) ? '<button class="btn ghost" data-drill="' + k + '">複習這個</button>' : '') + '</div>' + noteBtn(k, 'btn ghost unit-note') + '</div>' + body + // 筆記鈕在標題列最右；寬度 <1024（手機、iPad 直向）和標題同一列貼右上（app.css .unit-note）
@@ -2604,7 +2603,8 @@
       selectUnit(k === R.unit && mode === 'explore' && !el.classList.contains('at') ? null : k);
       return;
     }
-    if ((el = t.closest('a[data-ext3d]'))) { ext3dCopy(el.dataset.ext3d); return; } // 外連照常另開（不 preventDefault），只多複製英文名
+    if (t.closest('[data-ext3d-open]')) { openExt3d(); return; }
+    if (t.id === 'ext3dDlg') { t.close(); return; } // 點背景關閉（內容區填滿整個視窗，點到 dialog 本身＝點背景）
     if (t.closest('#favBtn')) { favToggle(); return; }
     if ((el = t.closest('[data-pz]'))) { pzBtn(el.dataset.pz); return; }
     if ((el = t.closest('[data-vstep]'))) { stepView(+el.dataset.vstep); return; }
