@@ -9,7 +9,7 @@
 輸出：<unit>/index.html、<unit>/data.js、<unit>/images/**.webp（講義圖不進 git，見 .gitignore）、shared/units.js
 
 用法：python scripts/assemble.py [--only bone,repro]
-      python scripts/assemble.py --patch [--only neuro]   講義來源不在手邊時，只把新的內容修正、英文對照、目錄介紹、台灣用語套到已組好的 data.js
+      python scripts/assemble.py --patch [--only neuro]   講義來源不在手邊時，只把新的內容修正、英文對照、目錄介紹、3D 介紹設定、台灣用語套到已組好的 data.js
 """
 from __future__ import annotations
 
@@ -328,6 +328,23 @@ def apply_tree_intro(uid: str, d: dict) -> None:
         print(f"[{uid}] 目錄介紹有 {len(miss)} 個鍵對不上目前的目錄（請更新 scripts/tree_intro.json）：", miss)
 
 
+def apply_ext3d(uid: str, d: dict) -> None:
+    """scripts/ext3d.json：外部 3D 解剖（IVALA Learn）介紹小視窗的設定，原樣（去掉 _ 開頭的鍵）寫進 meta.ext3d（使用者 2026-12-17）。
+    有設定的單元在總覽出現「想看 3D 模型？」連結區，點開是介紹小視窗（app.js）。只做一般外連，不嵌入、不轉載、不共用帳號。
+    必要欄位：url、join、guide（https:// 網址）、related（非空的 [[英文, 中文說明], …]），缺了或格式不對就報錯。沒有設定的單元拿掉 meta.ext3d。"""
+    p = ROOT / "scripts" / "ext3d.json"
+    cfg = (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}).get(uid)
+    if not cfg:
+        d.get("meta", {}).pop("ext3d", None)
+        return
+    for f in ("url", "join", "guide"):
+        assert isinstance(cfg.get(f), str) and cfg[f].startswith("https://"), f"[{uid}] ext3d：{f} 要是 https:// 開頭的網址（請更新 scripts/ext3d.json）"
+    rel = cfg.get("related")
+    assert isinstance(rel, list) and rel and all(isinstance(r, list) and len(r) == 2 and all(isinstance(x, str) and x.strip() for x in r) for r in rel), \
+        f"[{uid}] ext3d：related 要是非空的 [[英文, 中文說明], …]（請更新 scripts/ext3d.json）"
+    d.setdefault("meta", {})["ext3d"] = {k: v for k, v in cfg.items() if not k.startswith("_")}
+
+
 def apply_table_groups(uid: str, d: dict) -> None:
     """scripts/table_groups.json：對照表分兩層（講義大段 → 小分組）並照學習順序排（使用者 2026-12-05：平鋪 30 個按鈕太亂）。
     每張表寫入 group、sub（必要時 short 短名）；表格 id 與設定要一一對上，否則報錯提醒更新。"""
@@ -511,7 +528,8 @@ def final_text(uid: str, d: dict) -> str:
 
 def patch(only) -> None:
     """--patch：講義來源（repo 外）不在手邊時，把可重複套用、不需重組的覆寫層直接套到已組好的 <unit>/data.js：
-    內容修正（content_fixes.json 裡還沒套的單元修正）、英文對照（en_labels.json）、目錄介紹（tree_intro.json）、練習題（practice/<unit>.json）、台灣用語（zh_terms.py）。
+    內容修正（content_fixes.json 裡還沒套的單元修正）、英文對照（en_labels.json）、目錄介紹（tree_intro.json）、練習題（practice/<unit>.json）、
+    3D 介紹小視窗設定（ext3d.json）、台灣用語（zh_terms.py）。
     其他層（題目修正、框、分級、en_content、en_quiz、quiz_extra 等）要完整組裝。"""
     for uid, *_ in UNITS:
         if only and uid not in only:
@@ -524,6 +542,7 @@ def patch(only) -> None:
         apply_en(uid, d)
         apply_tree_intro(uid, d)
         apply_practice(uid, d)
+        apply_ext3d(uid, d)
         p.write_text("window.VR_DATA = " + final_text(uid, d) + ";\n", encoding="utf-8")
         print(f"[{uid}] --patch 完成")
 
@@ -568,6 +587,7 @@ def build_unit(uid, zh, latin, src: Path, store) -> dict:
     exam_style.apply(uid, d)  # 考古題風格：短題幹短選項、考古整理補題、補充投影片（scripts/exam_style.json）
     print(f"[{uid}] 單元合併：", unit_merge.apply(uid, d))  # 別名重複的單元併成一個、開口／部位單元跨物種改指主構造（scripts/unit_merge.json）；要在最後，前面各層還認得舊 key
     apply_practice(uid, d)
+    apply_ext3d(uid, d)
     meta.setdefault("title", "獸醫" + zh + "解剖圖譜")
     if uid == "neuro":  # 神經內容由撰寫的同一個模型對照講義查核，徽章說明要照實寫
         meta.setdefault("verifyNote", "名詞與要點已對照上課講義文字層；內容由 AI 撰寫並自行查核，尚未經獨立審閱")

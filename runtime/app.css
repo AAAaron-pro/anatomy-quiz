@@ -478,14 +478,23 @@ dialog::backdrop{background:var(--dim)}
 .settings{padding:20px 22px;display:grid;gap:14px;min-width:min(90vw,460px)}
 .settings h2{font:600 20px var(--f-display);margin:0}
 .settings .rowline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 總覽「想看 3D 模型？」介紹小視窗（app.js openExt3d）：沿用 dialog／.dlg-close；內容在視窗內捲動，小標上方細線分段；句中連結維持行內，上下內距把點擊區撐到 44px */
+.ext3d-dlg{width:min(94vw,560px)}
+.ext3d-doc{padding:20px 22px;max-height:calc(100dvh - 48px);overflow:auto;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.ext3d-doc h2{font:600 20px var(--f-display);margin:0 40px 8px 0}
+.ext3d-doc h3{font-size:15px;margin:16px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.ext3d-doc p{margin:0}
+.ext3d-doc a{padding:15px 0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;z-index:90;font-size:14px;max-width:90vw}
 
 /* tablet & phone */
 @media (max-width:1180px){.cols{grid-template-columns:228px minmax(0,1fr) 360px}.search input{width:160px}
   /* 1024–1180：頂列放不下時先縮（分頁間距、標題可截斷），還不夠就換行，不能把設定鈕擠出畫面（B1-10） */
   .top{flex-wrap:wrap;gap:4px 8px}nav.pages a{padding:0 8px}.brand{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}}
-/* 1181–1260：標題最長、分頁最多的單元（肌肉，整列要 1222px）在這段會讓設定鈕單獨掉到第二列最左（b16 N2）：沿用上面那組縮法（分頁間距、搜尋框），整列才放得下 */
-@media (min-width:1181px) and (max-width:1260px){nav.pages a{padding:0 8px}.search input{width:160px}}
+/* 1181–1260：標題最長、分頁最多的單元（肌肉，整列要 1222px）在這段會讓設定鈕單獨掉到第二列最左（b16 N2）：沿用上面那組縮法（分頁間距、搜尋框），整列才放得下
+   2026-12-17 頂列多了「考古整理」（神經 10 項）：這組縮法延伸到 1365，1024–1180 再收一點分頁間距與搜尋框，原本一列放得下的寬度維持一列 */
+@media (min-width:1181px) and (max-width:1365px){nav.pages a{padding:0 8px}.search input{width:160px}}
+@media (min-width:1024px) and (max-width:1180px){nav.pages{gap:0}nav.pages a{padding:0 6px}.search input{width:140px}}
 @media (max-width:1023px){
   body{overflow:auto}
   .app{height:auto;min-height:100dvh}
@@ -658,6 +667,45 @@ i.zh,.search li i.zh{font-style:normal;font-family:var(--f-body)}
 .xsum-doc li.on{background:var(--soft);outline:2px solid var(--carmine)}
 .xsum-doc li.other{opacity:.6}
 .xsum-doc li .chip{margin-left:6px;min-height:32px}
+/* 考古整理頁 #exam（2026-12-17）：像一份講義條列，開放式排版：大段標題、條目之間細線、行長約 44 個中文字，不用卡片框 */
+.xp-entry{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--teal);text-decoration:none}
+.xp-entry .mono{font-weight:400;font-size:13px;color:var(--muted)}
+.xp-entry:hover{text-decoration:underline;text-underline-offset:3px}
+.xp-head .xp-n{font-size:13px}
+.xp-peer{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-size:14px;text-decoration:none}
+.xp-peer:hover{text-decoration:underline;text-underline-offset:3px}
+.xp-toc{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:0 18px;margin-top:-4px}
+.xp-toc button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;border:0;background:none;color:var(--ink);font-size:14px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.xp-toc button:hover{text-decoration-color:currentColor}
+.xp-toc .mono{font-size:12.5px;color:var(--muted)}
+@media (pointer:coarse){.xp-toc button{min-height:44px}}
+.xp-doc{max-width:44em;min-width:0}
+.xp-hint{margin:0;font-size:13px}
+.xp-sec{scroll-margin-top:12px}
+.xp-sec h2{font:600 20px/1.35 var(--f-display);margin:28px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.xp-sec:first-of-type h2{margin-top:14px}
+.xp-sec h2:focus{outline:none}
+.xp-sec h2:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.xp-sec h3{margin:20px 0 0;font:600 14px var(--f-body);color:var(--muted)}
+.xp-list{list-style:none;margin:0;padding:0}
+.xp-it{padding:12px 0;scroll-margin:12px}
+.xp-it+.xp-it{border-top:1px solid var(--line)}
+.xp-t{margin:0;font-size:15.5px;line-height:1.75}
+.xp-it.other .xp-t{color:var(--muted)}
+.xp-it.on{margin:0 -10px;padding-left:10px;padding-right:10px;background:var(--soft);outline:2px solid var(--carmine);outline-offset:-2px}
+.xp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:4px}
+.xp-acts .rel{min-height:40px;min-width:0;padding:0;border:0;border-radius:4px;justify-content:flex-start;color:var(--teal)} /* 構造連結：開放式，不加框，靠單元色與留白分開 */
+.xp-acts .rel:hover [lang="en"]{text-decoration:underline;text-underline-offset:3px}
+.xp-acts .chip{min-height:36px;font-size:13px;color:var(--ink)}
+@media (pointer:coarse){.xp-acts .rel,.xp-acts .chip{min-height:44px}}
+@media (max-width:640px){
+  .xp-peer{margin-left:0}
+  .xp-toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px -12px 0;padding:0 12px;width:calc(100% + 24px)}
+  .xp-toc::-webkit-scrollbar{display:none}
+  .xp-toc button{flex:none}
+  .xp-sec h2{font-size:18px}
+  .xp-t{font-size:15px}
+}
 /* 構造中文預設遮住（2026-12-02）：顯示成「中文」小膠囊，點一下才露出；::before 把觸控範圍撐到 44px 以上（往下、左右撐，不蓋到上面的英文名） */
 .zhv{position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .zhv::before{content:'';position:absolute;inset:-6px -12px -5px -12px} /* 往下只擴 5px：列與列之間只有 6px（列 padding 4＋間距 2），擴更多會吃到下一列（B1-05） */

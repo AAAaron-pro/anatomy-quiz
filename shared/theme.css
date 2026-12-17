@@ -30,13 +30,24 @@ nav.pages a[aria-current="page"]{color:#fff;background:var(--teal);box-shadow:no
 .btn:not(.ghost){background:var(--ink);border-color:var(--ink)}
 h1,h2,h3,.brand{font-family:var(--f-display)}
 
-/* 對照表（遮格自測） */
-.tb-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
-.tb{border-collapse:collapse;width:100%;font-size:14.5px}
-.tb th{position:sticky;top:0;background:var(--soft);text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+/* 對照表（遮格自測）：開放式表格，只有列與列之間的細線、表頭下一條線（R1：細線分層、不用圓角框）。
+   表格不自己捲：>640 時跟著內容區（≥1024）或整頁（≤1023）捲，表頭黏在上緣。欄寬依內容長度自動分配，第一欄可換行 */
+.tb-wrap{overflow:visible;min-width:0}
+.tb{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;line-height:1.5}
+.tb th{position:sticky;top:0;z-index:2;background:var(--panel);text-align:left;font-weight:600;padding:10px 12px;box-shadow:inset 0 -1px 0 var(--muted);vertical-align:middle}
 .tb td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.tb td:first-child{font-weight:600;white-space:nowrap}
+.tb th,.tb td{overflow-wrap:break-word} /* 保險：超長字串才斷；不用 anywhere，否則自動排版會把欄壓到字中間斷行（「Innervati／on」） */
+.tb th,.tb-th{word-break:keep-all} /* 欄名不在中文字中間斷行（「Innervation 支／配」） */
+.tb tr>:first-child{min-width:8.5em;padding-left:0}
+.tb td:first-child{font-weight:600}
+.tb.tb-cap tr>:first-child{width:30%;box-sizing:border-box} /* app.js tbFit：第一欄分到超過 30% 時才固定 */
 .tb-cell{min-width:44px;min-height:44px;width:100%;border:1.5px dashed var(--teal);border-radius:10px;background:color-mix(in srgb,var(--teal) 8%,transparent);color:var(--teal);font-weight:700}
+/* 第 2 欄起的表頭是按鈕：點一下遮那一欄、再點一下取消 */
+.tb th:has(>.tb-th){padding:0 4px}
+.tb-th{display:flex;align-items:center;width:100%;min-height:36px;padding:6px 8px;border:0;border-radius:6px;background:none;font:inherit;font-weight:600;color:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.tb-th:hover{background:var(--soft)}
+.tb-th[aria-pressed="true"]{color:var(--teal);text-decoration:underline dashed 1.5px;text-underline-offset:4px}
+@media (pointer:coarse){.tb-th{min-height:44px}}
 
 /* 頂列：回首頁的 NTUVM 小字標與一條單元色細線，讓五個單元一眼就知道在哪裡 */
 .top{border-bottom:3px solid var(--teal)}
@@ -58,30 +69,55 @@ h1,h2,h3,.brand{font-family:var(--f-display)}
 @media (max-width:900px){.qgrid .qimg{order:-1}}
 .btn{white-space:nowrap}
 
-/* 對照表分組：上排講義大段分頁＋上一張／下一張，下面每個小分組一列（左邊組名、右邊按鈕） */
-.tb-nav{display:grid;gap:10px}
-.tb-top{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
-.tb-groups{margin-left:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+/* 對照表版面：標題列＝h1＋講義大段分頁＋上一張／下一張（手機改下拉選單）；內容區＝小分組（各組接續排成一段）→ 標題＋遮欄 → 一行說明 → 表格 */
+.tb-head .tb-groups{margin-left:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tb-groups button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .tb-groups .mono{font-size:11.5px}
 .tb-pager{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;color:var(--muted)}
 .btn.tb-step{min-width:44px;width:44px;min-height:44px;padding:0 0 3px;justify-content:center;font-size:22px;line-height:1}
 .btn.tb-step:disabled{opacity:.35}
-.tb-subs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--soft) 55%,transparent)}
-.tb-sub-l{font-size:12.5px;font-weight:600;color:var(--teal);white-space:nowrap}
-.tb-sub{display:flex;flex-wrap:wrap;gap:4px}
-.tb-sub .chip{background:var(--panel)}
-.tb-sub .chip[aria-pressed="true"]{background:var(--ink)}
-.tb-title{font:600 16px/1.4 var(--f-display);margin:2px 0 0}
 .tb-pick{display:none}
-/* 手機：大段分頁與分組按鈕收成一個下拉選單＋上一張／下一張，表格不會被擠到第二屏 */
+@media not (pointer:coarse){ /* 滑鼠：標題列收矮，讓表格多幾列；觸控維持 44px（同 .chip 的寫法，只有 coarse 才放大，headless 的 pointer:none 也算滑鼠） */
+  .tb-head{padding-top:8px;padding-bottom:8px}
+  .tb-head .seg button{min-height:36px}
+  .btn.tb-step{min-width:36px;width:36px;min-height:36px}
+}
+.tb-body{grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:1024px){ /* 內容區自己捲：上方留白改成第一個元素的外距，sticky 表頭才會貼齊內容區上緣（padding 會讓它停在 16px 下方） */
+  .work-body.tb-body{padding-top:0}
+  .tb-body>:first-child{margin-top:16px}
+}
+.tb-subs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.tb-sg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tb-sub-l{font-size:12.5px;font-weight:600;color:var(--teal);white-space:nowrap;margin-right:4px}
+.tb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-top:4px}
+.tb-title{font:600 16px/1.4 var(--f-display);margin:0;flex:1 1 auto;min-width:0}
+.tb-hides{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:auto}
+.tb-note{margin:-2px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.tb-bar .tb-note{margin:0;flex:1 1 260px;min-width:0} /* 沒有表名的表：說明放在「遮住：」同一列左邊 */
+@media (max-width:1023px){
+  .work-body.tb-body{overflow:visible} /* 這個寬度捲的是整頁：內容區只長高不捲，表頭才會黏在視窗頂端（同 .pr-match） */
+}
+@media (min-width:641px) and (max-width:1023px){
+  .tb{font-size:14px}
+  .tb th,.tb td{padding:8px 9px}
+  .tb th:has(>.tb-th){padding:0 2px}
+}
+/* 手機：標題列＝h1＋下拉選單＋上一張／下一張一列；3 欄以上的表改直排（第一格是列標題，其餘每格左邊小字欄名、右邊內容） */
 @media (max-width:640px){
-  .tb-top .tb-groups,.tb-subs{display:none}
-  .tb-pick{display:block;width:100%;min-height:44px;font-size:16px}
-  .tb-nav{grid-template-columns:minmax(0,1fr) auto;gap:8px}
-  .tb-pick{grid-row:1;grid-column:1}
-  .tb-top{grid-row:1;grid-column:2}
-  .tb-pager{gap:2px}
+  .tb-head{flex-wrap:nowrap}
+  .tb-head .tb-groups,.tb-subs{display:none}
+  .tb-pick{display:block;flex:1 1 0;width:auto;min-width:0;min-height:44px;font-size:16px;padding:8px 10px}
+  .tb-pager{gap:2px;margin-left:0}
   .tb-pager .mono{display:none}
-  .tb-title{grid-column:1/-1;font-size:15px}
+  .tb-title{font-size:15px}
+  .tb-hides{margin-left:0}
+  .tb-stack,.tb-stack tbody,.tb-stack tr,.tb-stack td{display:block;width:auto}
+  .tb-stack thead{display:none}
+  .tb-stack tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .tb-stack td{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:start;padding:4px 0;border:0;min-width:0}
+  .tb-stack td::before{content:attr(data-th);font-size:12px;font-weight:400;line-height:1.4;padding-top:2px;color:var(--muted);overflow-wrap:anywhere;word-break:keep-all}
+  .tb-stack td:first-child{display:block;width:auto;font-size:16px;padding:0 0 4px;min-width:0}
+  .tb-stack td:first-child::before{content:none}
+  .tb-stack .tb-hide .tb-cell{justify-self:stretch}
 }

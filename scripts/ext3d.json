@@ -1,0 +1,33 @@
+{
+  "_說明": "外部 3D 解剖（IVALA Learn）的介紹小視窗設定（使用者 2026-12-17）：assemble.py apply_ext3d 寫進 meta.ext3d，有設定的單元在總覽出現「想看 3D 模型？」連結區。只做一般外連，不嵌入、不轉載、不共用帳號。related＝和這個單元最相關的 3D 內容 [[英文, 中文說明]]。",
+  "muscle": {
+    "url": "https://www.vin.com/3dlearning",
+    "join": "https://www.vin.com/vin/veterinary-students-membership",
+    "guide": "https://www.ivalalearn.com/blog/2026/11/20/free-ivala-3d-content-vin/",
+    "related": [
+      ["Canine full body musculature", "犬全身肌肉：每塊肌肉都能點選、隱藏，一層一層往深層看；搜尋列打英文名就只顯示那一塊"],
+      ["Canine head / forelimb / hindlimb muscles", "頭部、前肢、後肢肌肉：可以依支配神經篩選，點肌肉看起止點"],
+      ["Canine body wall musculature", "體壁肌肉：一層層剝開腹壁，點肌肉看起止點與支配神經"]
+    ]
+  },
+  "neuro": {
+    "url": "https://www.vin.com/3dlearning",
+    "join": "https://www.vin.com/vin/veterinary-students-membership",
+    "guide": "https://www.ivalalearn.com/blog/2026/11/20/free-ivala-3d-content-vin/",
+    "related": [
+      ["Canine brain", "犬腦：主要構造與腦室"],
+      ["Cranial nerves / autonomic nervous system", "腦神經與自律神經"],
+      ["Canine eye, extraocular muscles, middle and inner ear", "眼球分層、眼外肌動作示範、中耳與內耳"]
+    ]
+  },
+  "bone": {
+    "url": "https://www.vin.com/3dlearning",
+    "join": "https://www.vin.com/vin/veterinary-students-membership",
+    "guide": "https://www.ivalalearn.com/blog/2026/11/20/free-ivala-3d-content-vin/",
+    "related": [
+      ["Canine skull", "犬頭骨：各骨、孔道、牙齒與鼻竇"],
+      ["Canine forelimb / hindlimb", "前肢、後肢的骨與骨性標誌"],
+      ["Canine spine", "脊椎：各段椎骨與標誌"]
+    ]
+  }
+}

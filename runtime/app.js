@@ -461,7 +461,7 @@
     try { p = decodeURIComponent(raw).split('/'); } catch (e) { p = raw.split('/'); }
     var page = p[0] || 'home';
     if (page === 'map') page = 'sp'; // 舊的關聯圖網址（筆記、書籤）改到跨物種大表
-    if (['home', 'atlas', 'unit', 'sp', 'quiz', 'review', 'mistakes', 'spot', 'peek'].concat(TABLES.length ? ['tables'] : [], PR ? ['path'] : []).indexOf(page) < 0) page = 'home'; // spot 各單元都能用（手機刷題的看圖指認），peek＝手機速查
+    if (['home', 'atlas', 'unit', 'sp', 'quiz', 'review', 'mistakes', 'spot', 'peek'].concat(TABLES.length ? ['tables'] : [], PR ? ['path'] : [], XS_ON ? ['exam'] : []).indexOf(page) < 0) page = 'home'; // spot 各單元都能用（手機刷題的看圖指認），peek＝手機速查
     if (META.spot && page === 'quiz') page = 'spot'; // 骨骼的測驗就是圖上指認（跑台考），沒有文字題
     if (NOSP && page === 'sp') page = TABLES.length ? 'tables' : 'home'; // 肌肉、神經沒有跨物種表（使用者 2026-12-04：換成起止點／支配／作用對照）
     R.page = page;
@@ -477,6 +477,8 @@
       R.unit = (R.part ? partTo(uk) : uk) || R.unit || pickDefaultUnit();
     } else if (page === 'sp') {
       R.unit = ukey(p[1]); if (partTo(R.unit)) R.unit = partTo(R.unit); // #sp/構造：捲到那一列並標出來
+    } else if (page === 'exam') {
+      R.xs = has(XS, p[1]) ? p[1] : null; // #exam/<id>：標出那一條並捲到畫面中
     }
   }
   function pickDefaultUnit() { return STUDY_UNITS.filter(function (k) { return U[k].tier === 'key'; })[0] || STUDY_UNITS[0]; }
@@ -496,7 +498,7 @@
   function renderNav() {
     $$('nav.pages a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.p === R.page ? 'page' : 'false'); });
     if (R.page === 'quiz' || R.page === 'spot' || R.page === 'path') lastDrill = R.page;
-    var tab = { quiz: 'drill', spot: 'drill', path: 'drill', unit: 'peek', sp: 'peek', mistakes: 'home', tables: 'home' }[R.page] || R.page;
+    var tab = { quiz: 'drill', spot: 'drill', path: 'drill', unit: 'peek', sp: 'peek', mistakes: 'home', tables: 'home', exam: 'home' }[R.page] || R.page;
     $$('.mtabs a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.m === tab ? 'page' : 'false'); if (a.dataset.m === 'drill') a.setAttribute('href', '#' + lastDrill); });
     navBadges();
   }
@@ -843,6 +845,28 @@
   function factsTable(c) {
     if (!c.facts || !c.facts.length) return '<p class="muted">沒有特別記載。</p>';
     return '<table class="sp facts"><tbody>' + c.facts.map(function (f) { return '<tr><th scope="row"' + lgEn(f[0]) + '>' + esc(f[0]) + '</th><td' + lgEn(f[1]) + '>' + esc(f[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+  // 外部 3D 解剖（IVALA Learn）介紹（scripts/ext3d.json → meta.ext3d，使用者 2026-12-17）：總覽右欄一個「想看 3D 模型？」連結區，點開介紹小視窗。只做一般外連，要各自用 VIN 帳號登入
+  var EXT3D = META.ext3d || null;
+  function ext3dHome() {
+    if (!EXT3D) return '';
+    return '<div class="explain" style="display:grid;gap:2px"><button type="button" class="tour-link" data-ext3d-open style="font:600 16px var(--f-display);margin:0;justify-self:start;text-align:left">想看 3D 模型？</button>' +
+      '<span class="muted" style="font-size:13px"><span lang="en">IVALA Learn</span>：獸醫系學生免費，申請後隔天就能開始用。</span></div>';
+  }
+  function openExt3d() {
+    var d = $('#ext3dDlg');
+    if (!d) { d = document.createElement('dialog'); d.id = 'ext3dDlg'; d.className = 'ext3d-dlg'; d.setAttribute('aria-labelledby', 'ext3dTtl'); document.body.appendChild(d); }
+    var x = function (href, txt) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + txt + '</a>'; }, en = function (t) { return '<span lang="en">' + t + '</span>'; };
+    d.innerHTML = '<form method="dialog"><button class="icon-btn dlg-close" aria-label="關閉">✕</button></form><div class="ext3d-doc"><h2 id="ext3dTtl">想看 3D 模型？</h2>' +
+      '<p>' + en('IVALA Learn') + ' 是用電腦斷層和真實標本做的獸醫 3D 解剖，瀏覽器直接開、不用安裝，構造可以轉、可以點、可以隱藏。這是外部網站，不是本站內容。</p>' +
+      '<h3>怎麼開始（獸醫系學生免費）</h3><ol class="pts"><li>' + x(EXT3D.join, '申請 VIN 學生帳號') + '，用學校信箱申請。</li><li>等審核通過。我們自己申請是隔天就開通，實際時間依 VIN 審核。</li>' +
+      '<li>' + x(EXT3D.url, '登入 VIN 開 3D Learning') + '，進 ' + en('Anatomy Viewer') + '，從選單挑物種與部位。</li></ol>' +
+      '<h3>和這個單元最相關</h3><ul class="pts">' + EXT3D.related.map(function (r) { return '<li><b lang="en">' + esc(r[0]) + '</b><br>' + esc(r[1]) + '</li>'; }).join('') + '</ul>' +
+      '<h3>除了 3D 模型還有</h3><ul class="pts"><li>自測模式（' + en('Test Yourself') + '）：把名稱藏起來，點構造自己打名字，馬上對答案。</li>' +
+      '<li>選擇題：任何一個 3D 場景都能自動出題，可選一般用名或拉丁名（' + en('NAV') + '）；另外有犬前肢、後肢、胸腔的題庫。</li><li>閃卡：依物種、部位、系統分類，可以自己組牌組。</li>' +
+      '<li>其他 3D 內容：內臟、血管、心臟（含超音波切面模擬）、體表分區，也有馬、牛等其他動物。</li><li>方位術語教學：在 3D 骨架上示範 ' + en('proximal') + '／' + en('distal') + ' 這類用語與關節動作。</li></ul>' +
+      '<p class="muted" style="font-size:12.5px;margin:12px 0 0">每個人要用自己的帳號，不能共用（官方偵測到共用會停權）。官方建議用電腦的 ' + en('Chrome') + ' 或 ' + en('Firefox') + '，平板與手機還不建議。' + x(EXT3D.guide, 'IVALA 的官方說明') + '</p></div>';
+    if (d.showModal && !d.open) d.showModal();
   }
   function spTable(c, sex, k) {
     if (!c.sp && c.spSee && U[c.spSee[0]]) { var to = c.spSee[0]; // 開口／部位單元：物種差異就是主構造的差異，不重複列一次
@@ -1325,6 +1349,57 @@
       groups.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><ol>' + g[1].map(function (it) { return '<li id="xs-' + it.id + '" class="' + (it.id === id ? 'on' : '') + (it.mod !== own && !cnt[it.id] ? ' other' : '') + '"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + (cnt[it.id] ? ' <button class="chip" data-xsdrill="' + it.id + '">刷這條（' + cnt[it.id] + ' 題）</button>' : '') + '</li>'; }).join('') + '</ol>'; }).join('') + '</div>';
     if (d.showModal && !d.open) d.showModal();
     var on = id && d.querySelector('#xs-' + id); if (on) on.scrollIntoView({ block: 'center' });
+  }
+  // ---------- 考古整理頁 #exam（使用者 2026-12-17：考古重點整理要有地方直接點進去看，不必等刷題作答）----------
+  // 內容就是 META.examSummary 原文，不改寫；有講義大段（META.groups）的單元依大段分組、組內照資料順序，沒有的照 openXsum 的分法（自己單元在前、「單元・sec」小標）
+  var XS_ON = !!(META.examSummary && (META.examSummary.items || []).length);
+  var XS_MODS = { repro: '生殖', avian: '禽類', muscle: '肌肉', neuro: '神經' };
+  var XS_PEER = { neuro: ['../muscle/#exam', '肌肉的考古整理 →'], muscle: ['../neuro/#exam', '神經的考古整理 →'] }[META.module];
+  function xpSecs() { // [{id, name, subs:[{name, items}]}]：有講義大段時每段一個 sub（不另加小標）
+    var items = META.examSummary.items, gs = META.groups, out = [];
+    var mixed = items.some(function (it) { return it.mod && it.mod !== META.module; }); // 生殖與禽類共用一份整理（禽類雖有系統分組，生殖的條目分不進去）：照 openXsum 的分法
+    if (gs && gs.length && !mixed) {
+      var ids = gs.map(function (g) { return g[0]; }), by = {}, prev = ids[0];
+      items.forEach(function (it) {
+        var k = (it.units || []).filter(function (x) { return has(U, x); })[0], g = k && U[k].sex;
+        if (ids.indexOf(g) < 0) g = String(it.id || '').charAt(0).toUpperCase();
+        if (ids.indexOf(g) < 0) g = prev; // 都對不到：跟前一條同組
+        prev = g; (by[g] = by[g] || []).push(it);
+      });
+      gs.forEach(function (g) { if (by[g[0]]) out.push({ id: g[0], name: g[1], subs: [{ name: '', items: by[g[0]] }] }); });
+      return out;
+    }
+    var own = META.module;
+    items.slice().sort(function (x, y) { return (x.mod !== own) - (y.mod !== own); }).forEach(function (it) {
+      var s = out[out.length - 1], sub = it.sec === '補充投影片' ? '補充投影片（不在整理內）' : (XS_MODS[it.mod] || it.mod) + '・' + it.sec;
+      if (!s || s.id !== it.mod) out.push(s = { id: it.mod, name: (XS_MODS[it.mod] || it.mod) + (it.mod === own ? '' : '（別的單元）'), subs: [] });
+      var b = s.subs[s.subs.length - 1];
+      if (!b || b.name !== sub) s.subs.push(b = { name: sub, items: [] });
+      b.items.push(it);
+    });
+    return out;
+  }
+  function xpItem(it) {
+    var n = quizPool('xs:' + it.id).length, ks = (it.units || []).filter(function (k) { return has(U, k); });
+    var other = it.mod && it.mod !== META.module && !n;
+    return '<li class="xp-it' + (it.id === R.xs ? ' on' : '') + (other ? ' other' : '') + '" id="xp-' + esc(it.id) + '">' +
+      '<p class="xp-t"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + '</p>' +
+      (ks.length || n ? '<div class="xp-acts">' + ks.map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') +
+        (n ? '<button type="button" class="chip xp-drill" data-xsdrill="' + esc(it.id) + '">刷這條（' + n + ' 題）</button>' : '') + '</div>' : '') + '</li>';
+  }
+  function renderExam() {
+    $('#main').className = 'page page-exam'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
+    var w = $('#work'); w.className = 'panel work';
+    var xs = META.examSummary, secs = xpSecs();
+    w.innerHTML = '<div class="work-head xp-head"><h1>' + esc(xs.title) + '</h1><span class="muted xp-n">共 ' + xs.items.length + ' 條</span>' +
+      (XS_PEER ? '<a class="xp-peer" href="' + XS_PEER[0] + '">' + XS_PEER[1] + '</a>' : '') +
+      (secs.length > 1 ? '<nav class="xp-toc" aria-label="跳到段落">' + secs.map(function (s) { return '<button type="button" data-xpgo="' + esc(s.id) + '">' + esc(s.name) + '<span class="mono">' + s.subs.reduce(function (a, b) { return a + b.items.length; }, 0) + '</span></button>'; }).join('') + '</nav>' : '') + '</div>' +
+      '<div class="work-body xp-body"><div class="xp-doc"><p class="muted xp-hint">和刷題後看到的考古重點整理是同一份。點構造名稱看那個構造；「刷這條」只出對到這一條的題目。</p>' +
+      secs.map(function (s) {
+        return '<section class="xp-sec" id="xpg-' + esc(s.id) + '"><h2 tabindex="-1">' + esc(s.name) + '</h2>' + s.subs.map(function (b) {
+          return (b.name ? '<h3>' + esc(b.name) + '</h3>' : '') + '<ol class="xp-list">' + b.items.map(xpItem).join('') + '</ol>';
+        }).join('') + '</section>';
+      }).join('') + '</div></div>';
   }
   // ---------- 每次測驗的紀錄（錯題本「依測驗」：使用者 2026-12-03 要能分開看每一次測驗錯了哪些） ----------
   // 一筆＝{id, k:'quiz'|'spot', m:'drill'|'t10'|'t30'|'paper', sc:範圍文字, t0, t1, n:作答數, ok:答對數, tot?:測驗題數, done?, quit?,
@@ -2130,28 +2205,52 @@
   // ---------- mistakes ----------
   // ---------- 對照表（遮格自測）：神經的腦神經／顱孔、小腦腳這類「多欄對照」最有效率的學法是整列整欄遮起來回想 ----------
   var TB = { i: 0, hide: null, shown: {} };
+  // 版面（使用者 2026-12-13：軀幹、頭部那些 5 欄長文字的表只剩一小格能看）：標題列放大段分頁＋上一張／下一張，
+  // 下面小分組、標題＋遮欄、一行說明之後就是表格；表格不自己捲，整個內容區（≥1024）或整頁（≤1023）一起捲，表頭黏在上緣。
   function renderTables() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
     var t = TABLES[TB.i] || TABLES[0];
+    // 同一張表重畫（點開格子、切遮欄、打亂）保留內容區捲動位置；換表回到頂端。只沿用對照表自己的內容區，從別頁進來不沿用
+    var old = $('#work .work-body.tb-body'), keepY = old && TB.drawn === TB.i ? old.scrollTop : 0;
     var rows = TB.order ? TB.order.map(function (i) { return t.rows[i]; }) : t.rows;
+    var stack = t.cols.length >= 3; // 手機（≤640）3 欄以上改直排：每列一塊，格子左邊小字欄名
     var cell = function (r, c, txt) {
-      var hidden = TB.hide === c && c > 0 && !TB.shown[r + ':' + c];
-      return '<td' + (hidden ? ' class="tb-hide"><button class="tb-cell" data-tbcell="' + r + ':' + c + '" aria-label="翻開這格">？</button>' : lgEn(txt) + '>' + esc(txt)) + '</td>';
+      var hidden = TB.hide === c && c > 0 && !TB.shown[r + ':' + c], th = stack ? ' data-th="' + esc(t.cols[c]) + '"' : '';
+      return '<td' + th + (hidden ? ' class="tb-hide"><button class="tb-cell" data-tbcell="' + r + ':' + c + '" aria-label="翻開這格">？</button>' : lgEn(txt) + '>' + esc(txt)) + '</td>';
     };
-    w.innerHTML = '<div class="work-head"><h1>對照表</h1><span class="muted" style="font-size:13px">選一欄遮起來，逐格回想後點開核對</span></div><div class="work-body">' +
+    // 第 2 欄起的表頭可以點：點一下遮那一欄、再點一下取消（第 1 欄是列名，不可遮）
+    var head = function (c, i) {
+      if (!i) return '<th' + lgEn(c) + '>' + esc(c) + '</th>';
+      var on = TB.hide === i;
+      return '<th><button class="tb-th" data-tbhide="' + i + '" aria-pressed="' + on + '" title="' + (on ? '取消遮住這一欄' : '遮住這一欄') + '"' + lgEn(c) + '>' + esc(c) + '</button></th>';
+    };
+    var note = t.note ? '<p class="tb-note">' + esc(t.note) + '</p>' : '';
+    w.innerHTML = '<div class="work-head tb-head"><h1>對照表</h1>' + tbHead(t) + '</div><div class="work-body tb-body">' +
       tbNav(t) +
-      (t.note ? '<div class="explain"><p>' + esc(t.note) + '</p></div>' : '') +
-      '<div class="rowline"><span class="muted" style="font-size:13px">遮住：</span><button class="chip" data-tbhide="" aria-pressed="' + (TB.hide == null) + '">不遮</button>' + '<button class="chip" data-tbshuf="1" aria-pressed="' + !!TB.order + '">打亂列順序</button>' +
-      t.cols.slice(1).map(function (c, i) { return '<button class="chip" data-tbhide="' + (i + 1) + '" aria-pressed="' + (TB.hide === i + 1) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
-      '<div class="tb-wrap"><table class="tb"><thead><tr>' + t.cols.map(function (c) { return '<th' + lgEn(c) + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      '<div class="tb-bar">' + (t.short ? '<h2 class="tb-title">' + esc(t.title) + '</h2>' : note) + // 沒有另外的表名（按鈕上就是全名）時，說明接在這一列左邊，不多佔一列
+      '<div class="tb-hides"><span class="muted" style="font-size:13px">遮住：</span><button class="chip" data-tbhide="" aria-pressed="' + (TB.hide == null) + '">不遮</button>' + '<button class="chip" data-tbshuf="1" aria-pressed="' + !!TB.order + '">打亂列順序</button>' +
+      t.cols.slice(1).map(function (c, i) { return '<button class="chip" data-tbhide="' + (i + 1) + '" aria-pressed="' + (TB.hide === i + 1) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>' +
+      (t.short ? note : '') +
+      '<div class="tb-wrap"><table class="tb' + (stack ? ' tb-stack' : '') + '"><thead><tr>' + t.cols.map(head).join('') + '</tr></thead><tbody>' +
       rows.map(function (row, r) { return '<tr>' + row.map(function (txt, c) { return cell(r, c, txt); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>';
+    TB.drawn = TB.i;
+    tbFit();
+    var wb = $('#work .work-body'); if (wb) wb.scrollTop = keepY;
   }
-  // 對照表分兩層（使用者 2026-12-05：30 個按鈕平鋪太亂）：上面是講義大段的分頁，下面每個小分組一列；順序＝學習順序，上一張／下一張跨組接續。
-  // 分組寫在 scripts/table_groups.json（assemble.py 套用成 t.group／t.sub／t.short）；沒分組的單元照舊平鋪。
-  function tbNav(t) {
-    var chip = function (x, i) { return '<button class="chip" data-tbi="' + i + '" aria-pressed="' + (i === TB.i) + '"' + (x.short ? ' title="' + esc(x.title) + '"' : '') + '>' + esc(x.short || x.title) + '</button>'; };
-    if (!t.group) return '<div class="rowline">' + TABLES.map(chip).join('') + '</div>';
+  // 欄寬交給瀏覽器依內容長度分配；>640 時第一欄（列名）比其他欄長、分到超過表格寬 30% 才把它固定在 30%。
+  // 手機不限：直排的表沒有欄寬，2 欄的表（像「吸氣肌與呼氣肌」右欄很短）讓列名多佔一點反而好讀
+  function tbFit() {
+    var tb = $('#work table.tb'); if (!tb) return;
+    tb.classList.remove('tb-cap');
+    if (matchMedia('(max-width:640px)').matches || getComputedStyle(tb).display !== 'table') return;
+    var th = tb.rows[0].cells[0];
+    if (th.getBoundingClientRect().width > tb.getBoundingClientRect().width * 0.3) tb.classList.add('tb-cap');
+  }
+  var tbFitT; window.addEventListener('resize', function () { clearTimeout(tbFitT); tbFitT = setTimeout(function () { if (R.page === 'tables') tbFit(); }, 120); }); // iPad 轉向、視窗縮放
+  // 對照表分兩層（使用者 2026-12-05：30 個按鈕平鋪太亂）：標題列是講義大段的分頁，內容區最上面是目前大段的小分組（各組接續排成一段，放不下才換行）；
+  // 順序＝學習順序，上一張／下一張跨組接續。分組寫在 scripts/table_groups.json（assemble.py 套用成 t.group／t.sub／t.short）；沒分組的單元照舊平鋪。
+  function tbGroups() {
     var gs = [];
     TABLES.forEach(function (x, i) {
       var g = gs[gs.length - 1];
@@ -2160,14 +2259,24 @@
       if (!s || s.name !== x.sub) g.subs.push(s = { name: x.sub, items: [] });
       s.items.push(i);
     });
-    var cur = gs.filter(function (g) { return g.name === t.group; })[0], n = TABLES.length;
+    return gs;
+  }
+  function tbChip(x, i) { return '<button class="chip" data-tbi="' + i + '" aria-pressed="' + (i === TB.i) + '"' + (x.short ? ' title="' + esc(x.title) + '"' : '') + '>' + esc(x.short || x.title) + '</button>'; }
+  // 標題列：大段分頁（>640）、下拉選單（手機）、上一張／下一張
+  function tbHead(t) {
+    if (!t.group) return '';
+    var gs = tbGroups(), n = TABLES.length;
     var step = function (d, lab, sym) { var j = TB.i + d; return '<button class="btn ghost tb-step" data-tbi="' + j + '"' + (j < 0 || j >= n ? ' disabled' : '') + ' aria-label="' + lab + '">' + sym + '</button>'; };
-    return '<div class="tb-nav"><div class="tb-top"><div class="seg tb-groups" role="group" aria-label="對照表大分類">' +
-      gs.map(function (g) { var c = g.subs.reduce(function (a, s) { return a + s.items.length; }, 0); return '<button data-tbi="' + g.first + '" aria-pressed="' + (g === cur) + '">' + esc(g.name) + '<span class="mono">' + c + '</span></button>'; }).join('') +
-      '</div><div class="tb-pager">' + step(-1, '上一張', '‹') + '<span class="mono">' + (TB.i + 1) + ' / ' + n + '</span>' + step(1, '下一張', '›') + '</div></div>' +
+    return '<div class="seg tb-groups" role="group" aria-label="對照表大分類">' +
+      gs.map(function (g) { var c = g.subs.reduce(function (a, s) { return a + s.items.length; }, 0); return '<button data-tbi="' + g.first + '" aria-pressed="' + (g.name === t.group) + '">' + esc(g.name) + '<span class="mono">' + c + '</span></button>'; }).join('') + '</div>' +
       '<select class="field tb-pick" aria-label="選對照表">' + gs.map(function (g) { return g.subs.map(function (s) { return '<optgroup label="' + esc(g.name + '｜' + s.name) + '">' + s.items.map(function (i) { return '<option value="' + i + '"' + (i === TB.i ? ' selected' : '') + '>' + esc(TABLES[i].short || TABLES[i].title) + '</option>'; }).join('') + '</optgroup>'; }).join(''); }).join('') + '</select>' +
-      '<div class="tb-subs">' + cur.subs.map(function (s) { return '<span class="tb-sub-l">' + esc(s.name) + '</span><div class="tb-sub">' + s.items.map(function (i) { return chip(TABLES[i], i); }).join('') + '</div>'; }).join('') + '</div>' +
-      (t.short ? '<h2 class="tb-title">' + esc(t.title) + '</h2>' : '') + '</div>';
+      '<div class="tb-pager">' + step(-1, '上一張', '‹') + '<span class="mono">' + (TB.i + 1) + ' / ' + n + '</span>' + step(1, '下一張', '›') + '</div>';
+  }
+  // 內容區最上面：目前大段的小分組（組名＋該組按鈕）；沒分組的單元平鋪全部
+  function tbNav(t) {
+    if (!t.group) return '<div class="rowline">' + TABLES.map(tbChip).join('') + '</div>';
+    var cur = tbGroups().filter(function (g) { return g.name === t.group; })[0];
+    return '<div class="tb-subs">' + cur.subs.map(function (s) { return '<div class="tb-sg"><span class="tb-sub-l">' + esc(s.name) + '</span>' + s.items.map(function (i) { return tbChip(TABLES[i], i); }).join('') + '</div>'; }).join('') + '</div>';
   }
   document.addEventListener('change', function (e) { // 手機：分組按鈕太佔高度，改用下拉選單（optgroup＝大段｜小分組）
     if (!e.target.classList.contains('tb-pick')) return;
@@ -2177,7 +2286,7 @@
     var el = e.target.closest('[data-tbi],[data-tbhide],[data-tbcell],[data-tbshuf]'); if (!el) return;
     if (el.dataset.tbshuf) { var ix = (TABLES[TB.i] || TABLES[0]).rows.map(function (_, i) { return i; }), o = ix; if (TB.order) o = null; else if (ix.length > 1) { do { o = shuffle(ix); } while (o.join() === ix.join()); } TB.order = o; TB.shown = {}; }
     else if (el.dataset.tbi != null) { TB.i = +el.dataset.tbi; TB.hide = null; TB.shown = {}; TB.order = null; }
-    else if (el.dataset.tbhide != null) { TB.hide = el.dataset.tbhide === '' ? null : +el.dataset.tbhide; TB.shown = {}; }
+    else if (el.dataset.tbhide != null) { var h = el.dataset.tbhide === '' ? null : +el.dataset.tbhide; TB.hide = TB.hide === h ? null : h; TB.shown = {}; } // 同一欄（表頭或按鈕）再點一次＝取消遮住
     else TB.shown[el.dataset.tbcell] = 1;
     renderTables();
   });
@@ -2360,7 +2469,7 @@
   function renderPeek() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
-    w.innerHTML = '<div class="work-head"><h1>速查</h1>' + (NOSP ? (TABLES.length ? '<a class="btn ghost spx-go" href="#tables">對照表</a>' : '') : '<a class="btn ghost spx-go" href="#sp">跨物種大表</a>') + '<input class="field" id="pkIn" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造" value="' + esc(PK.q) + '"><div class="wh-opts"><div class="filter" style="padding:0">' +
+    w.innerHTML = '<div class="work-head"><h1>速查</h1>' + (NOSP ? (TABLES.length ? '<a class="btn ghost spx-go" href="#tables">對照表</a>' : '') : '<a class="btn ghost spx-go" href="#sp">跨物種大表</a>') + (XS_ON ? '<a class="btn ghost spx-go" href="#exam">考古整理</a>' : '') + '<input class="field" id="pkIn" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造" value="' + esc(PK.q) + '"><div class="wh-opts"><div class="filter" style="padding:0">' +
       [['all', '全部']].concat(HAS_EXAM ? [['exam', '考古']] : [], [['key', KEY_SHORT], ['weak', '弱點']]).map(function (x) { return '<button class="chip" data-pkf="' + x[0] + '" aria-pressed="' + (PK.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="work-body" id="pkList">' + peekList() + '</div>';
   }
@@ -2421,12 +2530,13 @@
     }).join('');
     var seenN = STUDY_UNITS.filter(isSeen).length;
     w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個構造 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotAll().length + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span>' +
+      (XS_ON ? '<a class="xp-entry" href="#exam">考古重點整理<span class="mono">' + META.examSummary.items.length + ' 條</span><span aria-hidden="true">→</span></a>' : '') + // 使用者 2026-12-17：整理要有地方直接點進去；手機總覽第一個畫面就看得到
       '<div class="hseg" role="group" aria-label="進度類型">' + [['learn', '學習進度'], ['review', '複習進度']].map(function (x) { return '<button type="button" data-hmode="' + x[0] + '" aria-pressed="' + (HOME.mode === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<span class="muted" style="font-size:13px" data-testid="home-progress-sum">' + (HOME.mode === 'learn' ? '已看過 ' + seenN + '/' + STUDY_UNITS.length + '　' + TIER3.filter(function (t) { return STUDY_UNITS.some(function (k) { return U[k].tier === t; }); }).map(function (t) { return '<span class="sw t-' + t + '"></span> ' + TIER[t].label; }).join('　') : '已排入複習 ' + rvUnits().filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + rvUnits().length) + '</span></div>' +
       '<div class="work-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.8fr);align-items:start">' + cols +
       '<div class="explain" style="display:grid;gap:8px;grid-column:1/3;grid-row:2"><b style="font:600 16px var(--f-display)">考古題出現過的構造</b><div class="chiprow">' + Object.keys(U).filter(function (k) { return U[k].exam && U[k].content && !U[k].generic; }).sort(function (a, b) { return enName(U[a]).localeCompare(enName(U[b]), 'en'); }).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '</div></div>' +
       '<section style="display:grid;gap:12px;grid-row:1/3;grid-column:3"><div class="explain" style="display:grid;gap:10px"><b style="font:600 16px var(--f-display)">今天</b><div class="stats"><div class="stat"><b>' + cnt.due + '</b><span>到期複習</span></div><div class="stat"><b>' + cnt.fresh + '</b><span>新構造</span></div><div class="stat"><b>' + studied + '</b><span>已學構造</span></div></div><a class="btn" href="#review">開始複習</a>' + (last ? '<a class="btn ghost" href="#atlas/' + esc(last) + '">回到上次看的圖</a>' : '<a class="btn ghost" href="#atlas/' + (META.startFig || 'm_general_accessory_glands') + '">' + esc(META.startLabel || '從副性腺開始看圖') + '</a>') + '</div>' +
-      '<div class="explain" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">弱點 ' + ws.length + '</b>' + (ws.length ? ws.slice(0, 5).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '<a href="#mistakes" style="font-size:13px">看全部</a>' : '<span class="muted" style="font-size:13px">還沒有。刷題或複習答錯的構造會出現在這裡。</span>') + '</div>' +
+      '<div class="explain" style="display:grid;gap:8px"><b style="font:600 16px var(--f-display)">弱點 ' + ws.length + '</b>' + (ws.length ? ws.slice(0, 5).map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') + '<a href="#mistakes" style="font-size:13px">看全部</a>' : '<span class="muted" style="font-size:13px">還沒有。刷題或複習答錯的構造會出現在這裡。</span>') + '</div>' + ext3dHome() +
       '<div class="muted" style="font-size:12.5px;line-height:1.7">怎麼用：<br>1. 圖譜：點講義圖上的字，看它指的構造和重點說明。<br>2. 遮字自測：把字蓋住，點了再翻開。<br>3. 複習：每天到期的構造會在圖上考你。<br>4. 刷題：' + (META.spot || !QUIZ.length ? '看圖指認（選擇、填空、填圖卷）' : '刷題（選擇、填空等）與看圖指認') + '，答錯會記到弱點。<br><button type="button" class="tour-link" data-tour="all">看一次使用導覽</button></div></section></div>';
   }
 
@@ -2450,8 +2560,9 @@
     QQ = null;
     if (R.page !== 'path') prCleanup();
     renderNav();
-    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, sp: renderSpx, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot, peek: renderPeek, path: renderPath })[R.page]();
+    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, sp: renderSpx, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot, peek: renderPeek, path: renderPath, exam: renderExam })[R.page]();
     if (R.page !== 'atlas') $('#work').scrollTop = 0;
+    if (R.page === 'exam' && R.xs) { var xe = document.getElementById('xp-' + R.xs); if (xe && xe.scrollIntoView) xe.scrollIntoView({ block: 'center' }); }
     if (R.page === 'unit' && R.part) { var pe = document.getElementById('part-' + R.part); if (pe && pe.scrollIntoView) pe.scrollIntoView({ block: 'center' }); }
     syncInert();
     notifySel(); notifyQ();
@@ -2492,6 +2603,8 @@
       selectUnit(k === R.unit && mode === 'explore' && !el.classList.contains('at') ? null : k);
       return;
     }
+    if (t.closest('[data-ext3d-open]')) { openExt3d(); return; }
+    if (t.id === 'ext3dDlg') { t.close(); return; } // 點背景關閉（內容區填滿整個視窗，點到 dialog 本身＝點背景）
     if (t.closest('#favBtn')) { favToggle(); return; }
     if ((el = t.closest('[data-pz]'))) { pzBtn(el.dataset.pz); return; }
     if ((el = t.closest('[data-vstep]'))) { stepView(+el.dataset.vstep); return; }
@@ -2513,7 +2626,8 @@
     if (t.closest('[data-tfinish]')) { var left = R.page === 'spot' ? SP.list.length - SP.i : Q.list.filter(function (x) { return !graded(x); }).length; if (!left || confirm('還有 ' + left + ' 題沒作答，確定現在交卷？')) finishTest(); return; }
     if (t.closest('[data-tquit]')) { setMode(T.mode); render(); return; }
     if ((el = t.closest('[data-xsum]'))) { openXsum(el.dataset.xsum); return; }
-    if ((el = t.closest('[data-xsdrill]'))) { $('#xsumDlg').close(); if (testRunning()) return; setMode('drill'); Q.filter = 'xs:' + el.dataset.xsdrill; Q.stale = true; Q.i = 0; Q.answered = {}; go('quiz'); return; }
+    if ((el = t.closest('[data-xpgo]'))) { var xg = document.getElementById('xpg-' + el.dataset.xpgo); if (xg) { xg.scrollIntoView({ block: 'start' }); var xh = xg.querySelector('h2'); if (xh) xh.focus({ preventScroll: true }); } return; } // 考古整理頁的段落導覽：捲到那段，焦點移到段標題（鍵盤接著往下讀）
+    if ((el = t.closest('[data-xsdrill]'))) { var xd = $('#xsumDlg'); if (xd && xd.open) xd.close(); if (testRunning()) return; setMode('drill'); Q.filter = 'xs:' + el.dataset.xsdrill; Q.stale = true; Q.i = 0; Q.answered = {}; go('quiz'); return; }
     if ((el = t.closest('[data-opt]'))) { answerQuiz('mc', +el.dataset.opt); return; }
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }
     if (t.closest('[data-match]')) { answerQuiz('match'); return; }
@@ -2859,6 +2973,11 @@
   // ---------- boot ----------
   window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { k = ukey(k); var u = k && U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, migrateV1: migrateV1, moveAliases: moveAliases, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, navBadges: navBadges, optText: optText, optFixed: optFixed, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, rvUnits: rvUnits, quizQ: quizQ, findUnits: findUnits, bigToggle: function (on) { if (R.page === 'atlas' && BIG !== !!on) bigToggle(!!on); }, busy: function () { return testRunning() || paperDirty() || prDirty(); } }; // busy：計時測驗／考古卷進行中、填圖卷或路徑填空寫到一半（tour.js 不在這時開導覽；只讀、不跳 confirm） // rvUnits：排得進複習的構造 key（可學而且圖上有框，bestMark）；shared/plan.js 算今日計畫用同一份規則（b15 N15-06）
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
+  if (XS_ON) { // 頂列「考古整理」：各單元 index.html 的導覽是靜態的，這裡補上（放在對照表後面，沒有對照表就放最後）
+    var xpNav = $('nav.pages'), xpA = document.createElement('a'), xpAfter = xpNav && $('a[data-p="tables"]', xpNav);
+    xpA.href = '#exam'; xpA.dataset.p = 'exam'; xpA.textContent = '考古整理';
+    if (xpAfter) xpAfter.insertAdjacentElement('afterend', xpA); else if (xpNav) xpNav.appendChild(xpA);
+  }
   (function () { // 手機底部分頁列（CSS 只在 ≤640px 顯示）
     var ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     var nav = document.createElement('nav'); nav.className = 'mtabs'; nav.setAttribute('aria-label', '手機分頁');

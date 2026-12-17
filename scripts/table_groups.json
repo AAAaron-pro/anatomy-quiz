@@ -1,6 +1,9 @@
 {
   "_說明": "對照表分組（使用者 2026-12-05：30 張對照表平鋪太亂）。第一層＝講義的三大段（同圖版目錄的大分類），第二層＝小分組；陣列順序就是學習順序，也是對照表頁「上一張／下一張」的順序。short 是按鈕上的短名（完整標題仍在表格上方）。assemble.py 的 apply_table_groups 套用；新增或改 id 的對照表要補進來，否則組裝時會報錯。",
   "neuro": [
+    {"name": "老師重點名詞", "subs": [
+      {"name": "CNS anatomy terms", "ids": ["focus_cerebrum", "focus_limbic", "focus_dien", "focus_mes", "focus_cbl_med"]}
+    ]},
     {"name": "腦與脊髓", "subs": [
       {"name": "總論與分區", "ids": ["fiber_terms", "brain_div", "csf_route", "meninges"]},
       {"name": "大腦與間腦", "ids": ["basal_nuclei", "commissures", "diencephalon"]},
@@ -23,22 +26,34 @@
       {"name": "關節", "ids": ["joint_classes", "joint_shapes"]}
     ]},
     {"name": "軀幹與頸部", "subs": [
-      {"name": "起止點・支配・作用", "ids": ["oina_t_ext", "oina_t_epax", "oina_t_neckv", "oina_t_thor", "oina_t_abd", "oina_t_tail"]},
+      {"name": "淺層（起止點必背）", "ids": ["oina_t_ext", "accessory", "attach_sites"]},
+      {"name": "其他肌肉", "ids": ["oina_t_epax", "oina_t_neckv", "oina_t_thor", "oina_t_abd", "oina_t_tail"]},
       {"name": "整理表", "ids": ["epaxial", "breathing"]}
     ]},
     {"name": "頭部", "subs": [
-      {"name": "起止點・支配・作用", "ids": ["oina_h_face", "oina_h_mast", "oina_h_tongue"]},
+      {"name": "支配・作用", "ids": ["oina_h_face", "oina_h_mast", "oina_h_tongue"]},
       {"name": "整理表", "ids": ["head_groups", "tongue", "foramina", "glands"]}
     ]}
   ],
   "short": {
+    "neuro": {
+      "focus_cerebrum": "大腦",
+      "focus_limbic": "邊緣系統",
+      "focus_dien": "間腦",
+      "focus_mes": "中腦",
+      "focus_cbl_med": "小腦與延腦"
+    },
     "muscle": {
-      "oina_t_ext": "連接前肢與軀幹",
+      "oina_t_ext": "淺層起止點",
+      "accessory": "副神經",
+      "attach_sites": "考古附著點",
       "oina_t_epax": "軸上肌群",
       "oina_t_neckv": "頸部腹側與氣管周圍",
       "oina_t_thor": "胸壁",
       "oina_t_abd": "腹壁",
       "oina_t_tail": "尾部",
+      "epaxial": "軸上肌三系統",
+      "breathing": "吸氣與呼氣肌",
       "oina_h_face": "顏面表情肌",
       "oina_h_mast": "咀嚼肌與二腹肌",
       "oina_h_tongue": "舌、舌骨、咽與喉"

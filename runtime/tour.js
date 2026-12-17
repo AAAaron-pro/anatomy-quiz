@@ -110,7 +110,7 @@
       text: function () {
         return NAME + '專屬的練習：把傳導路徑排出順序、路徑填空、神經和支配對象配對' + (D.practice.cn ? '，還有十二對腦神經總整理。' : '。');
       } },
-    tables: { when: function () { return TABLES.length > 0; }, hash: 'tables', targets: [function () { var b = document.querySelector('#work [data-tbhide]'); return b && b.closest('.rowline'); }, '#work .work-head'], title: '對照表',
+    tables: { when: function () { return TABLES.length > 0; }, hash: 'tables', targets: [function () { var b = document.querySelector('#work [data-tbhide]'); return b && b.closest('.tb-hides,.rowline'); }, '#work .work-head'], title: '對照表',
       text: {
         neuro: '腦神經、顱孔這類要整張背的表都在這裡。選一欄遮住，自己想過再點格子對答案。',
         muscle: '各群肌肉的起點、止點、支配神經和作用整理成表，可以選一欄遮住考自己。',
