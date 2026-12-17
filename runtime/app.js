@@ -461,7 +461,7 @@
     try { p = decodeURIComponent(raw).split('/'); } catch (e) { p = raw.split('/'); }
     var page = p[0] || 'home';
     if (page === 'map') page = 'sp'; // 舊的關聯圖網址（筆記、書籤）改到跨物種大表
-    if (['home', 'atlas', 'unit', 'sp', 'quiz', 'review', 'mistakes', 'spot', 'peek'].concat(TABLES.length ? ['tables'] : [], PR ? ['path'] : []).indexOf(page) < 0) page = 'home'; // spot 各單元都能用（手機刷題的看圖指認），peek＝手機速查
+    if (['home', 'atlas', 'unit', 'sp', 'quiz', 'review', 'mistakes', 'spot', 'peek'].concat(TABLES.length ? ['tables'] : [], PR ? ['path'] : [], XS_ON ? ['exam'] : []).indexOf(page) < 0) page = 'home'; // spot 各單元都能用（手機刷題的看圖指認），peek＝手機速查
     if (META.spot && page === 'quiz') page = 'spot'; // 骨骼的測驗就是圖上指認（跑台考），沒有文字題
     if (NOSP && page === 'sp') page = TABLES.length ? 'tables' : 'home'; // 肌肉、神經沒有跨物種表（使用者 2026-12-04：換成起止點／支配／作用對照）
     R.page = page;
@@ -477,6 +477,8 @@
       R.unit = (R.part ? partTo(uk) : uk) || R.unit || pickDefaultUnit();
     } else if (page === 'sp') {
       R.unit = ukey(p[1]); if (partTo(R.unit)) R.unit = partTo(R.unit); // #sp/構造：捲到那一列並標出來
+    } else if (page === 'exam') {
+      R.xs = has(XS, p[1]) ? p[1] : null; // #exam/<id>：標出那一條並捲到畫面中
     }
   }
   function pickDefaultUnit() { return STUDY_UNITS.filter(function (k) { return U[k].tier === 'key'; })[0] || STUDY_UNITS[0]; }
@@ -496,7 +498,7 @@
   function renderNav() {
     $$('nav.pages a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.p === R.page ? 'page' : 'false'); });
     if (R.page === 'quiz' || R.page === 'spot' || R.page === 'path') lastDrill = R.page;
-    var tab = { quiz: 'drill', spot: 'drill', path: 'drill', unit: 'peek', sp: 'peek', mistakes: 'home', tables: 'home' }[R.page] || R.page;
+    var tab = { quiz: 'drill', spot: 'drill', path: 'drill', unit: 'peek', sp: 'peek', mistakes: 'home', tables: 'home', exam: 'home' }[R.page] || R.page;
     $$('.mtabs a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.m === tab ? 'page' : 'false'); if (a.dataset.m === 'drill') a.setAttribute('href', '#' + lastDrill); });
     navBadges();
   }
@@ -1348,6 +1350,57 @@
       groups.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><ol>' + g[1].map(function (it) { return '<li id="xs-' + it.id + '" class="' + (it.id === id ? 'on' : '') + (it.mod !== own && !cnt[it.id] ? ' other' : '') + '"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + (cnt[it.id] ? ' <button class="chip" data-xsdrill="' + it.id + '">刷這條（' + cnt[it.id] + ' 題）</button>' : '') + '</li>'; }).join('') + '</ol>'; }).join('') + '</div>';
     if (d.showModal && !d.open) d.showModal();
     var on = id && d.querySelector('#xs-' + id); if (on) on.scrollIntoView({ block: 'center' });
+  }
+  // ---------- 考古整理頁 #exam（使用者 2026-12-17：考古重點整理要有地方直接點進去看，不必等刷題作答）----------
+  // 內容就是 META.examSummary 原文，不改寫；有講義大段（META.groups）的單元依大段分組、組內照資料順序，沒有的照 openXsum 的分法（自己單元在前、「單元・sec」小標）
+  var XS_ON = !!(META.examSummary && (META.examSummary.items || []).length);
+  var XS_MODS = { repro: '生殖', avian: '禽類', muscle: '肌肉', neuro: '神經' };
+  var XS_PEER = { neuro: ['../muscle/#exam', '肌肉的考古整理 →'], muscle: ['../neuro/#exam', '神經的考古整理 →'] }[META.module];
+  function xpSecs() { // [{id, name, subs:[{name, items}]}]：有講義大段時每段一個 sub（不另加小標）
+    var items = META.examSummary.items, gs = META.groups, out = [];
+    var mixed = items.some(function (it) { return it.mod && it.mod !== META.module; }); // 生殖與禽類共用一份整理（禽類雖有系統分組，生殖的條目分不進去）：照 openXsum 的分法
+    if (gs && gs.length && !mixed) {
+      var ids = gs.map(function (g) { return g[0]; }), by = {}, prev = ids[0];
+      items.forEach(function (it) {
+        var k = (it.units || []).filter(function (x) { return has(U, x); })[0], g = k && U[k].sex;
+        if (ids.indexOf(g) < 0) g = String(it.id || '').charAt(0).toUpperCase();
+        if (ids.indexOf(g) < 0) g = prev; // 都對不到：跟前一條同組
+        prev = g; (by[g] = by[g] || []).push(it);
+      });
+      gs.forEach(function (g) { if (by[g[0]]) out.push({ id: g[0], name: g[1], subs: [{ name: '', items: by[g[0]] }] }); });
+      return out;
+    }
+    var own = META.module;
+    items.slice().sort(function (x, y) { return (x.mod !== own) - (y.mod !== own); }).forEach(function (it) {
+      var s = out[out.length - 1], sub = it.sec === '補充投影片' ? '補充投影片（不在整理內）' : (XS_MODS[it.mod] || it.mod) + '・' + it.sec;
+      if (!s || s.id !== it.mod) out.push(s = { id: it.mod, name: (XS_MODS[it.mod] || it.mod) + (it.mod === own ? '' : '（別的單元）'), subs: [] });
+      var b = s.subs[s.subs.length - 1];
+      if (!b || b.name !== sub) s.subs.push(b = { name: sub, items: [] });
+      b.items.push(it);
+    });
+    return out;
+  }
+  function xpItem(it) {
+    var n = quizPool('xs:' + it.id).length, ks = (it.units || []).filter(function (k) { return has(U, k); });
+    var other = it.mod && it.mod !== META.module && !n;
+    return '<li class="xp-it' + (it.id === R.xs ? ' on' : '') + (other ? ' other' : '') + '" id="xp-' + esc(it.id) + '">' +
+      '<p class="xp-t"><span class="tag past">' + esc(xsLabel(it)) + '</span>' + esc(it.t) + '</p>' +
+      (ks.length || n ? '<div class="xp-acts">' + ks.map(function (k) { return '<a class="rel" href="#unit/' + k + '">' + relNm(k) + '</a>'; }).join('') +
+        (n ? '<button type="button" class="chip xp-drill" data-xsdrill="' + esc(it.id) + '">刷這條（' + n + ' 題）</button>' : '') + '</div>' : '') + '</li>';
+  }
+  function renderExam() {
+    $('#main').className = 'page page-exam'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
+    var w = $('#work'); w.className = 'panel work';
+    var xs = META.examSummary, secs = xpSecs();
+    w.innerHTML = '<div class="work-head xp-head"><h1>' + esc(xs.title) + '</h1><span class="muted xp-n">共 ' + xs.items.length + ' 條</span>' +
+      (XS_PEER ? '<a class="xp-peer" href="' + XS_PEER[0] + '">' + XS_PEER[1] + '</a>' : '') +
+      (secs.length > 1 ? '<nav class="xp-toc" aria-label="跳到段落">' + secs.map(function (s) { return '<button type="button" data-xpgo="' + esc(s.id) + '">' + esc(s.name) + '<span class="mono">' + s.subs.reduce(function (a, b) { return a + b.items.length; }, 0) + '</span></button>'; }).join('') + '</nav>' : '') + '</div>' +
+      '<div class="work-body xp-body"><div class="xp-doc"><p class="muted xp-hint">和刷題後看到的考古重點整理是同一份。點構造名稱看那個構造；「刷這條」只出對到這一條的題目。</p>' +
+      secs.map(function (s) {
+        return '<section class="xp-sec" id="xpg-' + esc(s.id) + '"><h2 tabindex="-1">' + esc(s.name) + '</h2>' + s.subs.map(function (b) {
+          return (b.name ? '<h3>' + esc(b.name) + '</h3>' : '') + '<ol class="xp-list">' + b.items.map(xpItem).join('') + '</ol>';
+        }).join('') + '</section>';
+      }).join('') + '</div></div>';
   }
   // ---------- 每次測驗的紀錄（錯題本「依測驗」：使用者 2026-12-03 要能分開看每一次測驗錯了哪些） ----------
   // 一筆＝{id, k:'quiz'|'spot', m:'drill'|'t10'|'t30'|'paper', sc:範圍文字, t0, t1, n:作答數, ok:答對數, tot?:測驗題數, done?, quit?,
@@ -2417,7 +2470,7 @@
   function renderPeek() {
     $('#main').className = 'page'; $('#rail').hidden = true; $('#stage').hidden = true; $('#ins').hidden = true; $('#work').hidden = false;
     var w = $('#work'); w.className = 'panel work';
-    w.innerHTML = '<div class="work-head"><h1>速查</h1>' + (NOSP ? (TABLES.length ? '<a class="btn ghost spx-go" href="#tables">對照表</a>' : '') : '<a class="btn ghost spx-go" href="#sp">跨物種大表</a>') + '<input class="field" id="pkIn" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造" value="' + esc(PK.q) + '"><div class="wh-opts"><div class="filter" style="padding:0">' +
+    w.innerHTML = '<div class="work-head"><h1>速查</h1>' + (NOSP ? (TABLES.length ? '<a class="btn ghost spx-go" href="#tables">對照表</a>' : '') : '<a class="btn ghost spx-go" href="#sp">跨物種大表</a>') + (XS_ON ? '<a class="btn ghost spx-go" href="#exam">考古整理</a>' : '') + '<input class="field" id="pkIn" type="search" placeholder="搜尋構造（英文或中文）" autocomplete="off" aria-label="搜尋構造" value="' + esc(PK.q) + '"><div class="wh-opts"><div class="filter" style="padding:0">' +
       [['all', '全部']].concat(HAS_EXAM ? [['exam', '考古']] : [], [['key', KEY_SHORT], ['weak', '弱點']]).map(function (x) { return '<button class="chip" data-pkf="' + x[0] + '" aria-pressed="' + (PK.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<div class="work-body" id="pkList">' + peekList() + '</div>';
   }
@@ -2478,6 +2531,7 @@
     }).join('');
     var seenN = STUDY_UNITS.filter(isSeen).length;
     w.innerHTML = '<div class="work-head"><h1>總覽</h1><span class="muted" style="font-size:13px">' + STUDY_UNITS.length + ' 個構造 · ' + Object.keys(FIGS).length + ' 組圖版 · ' + (META.spot ? spotAll().length + ' 個圖上標籤可指認' : QUIZ.length + ' 題') + '</span>' +
+      (XS_ON ? '<a class="xp-entry" href="#exam">考古重點整理<span class="mono">' + META.examSummary.items.length + ' 條</span><span aria-hidden="true">→</span></a>' : '') + // 使用者 2026-12-17：整理要有地方直接點進去；手機總覽第一個畫面就看得到
       '<div class="hseg" role="group" aria-label="進度類型">' + [['learn', '學習進度'], ['review', '複習進度']].map(function (x) { return '<button type="button" data-hmode="' + x[0] + '" aria-pressed="' + (HOME.mode === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<span class="muted" style="font-size:13px" data-testid="home-progress-sum">' + (HOME.mode === 'learn' ? '已看過 ' + seenN + '/' + STUDY_UNITS.length + '　' + TIER3.filter(function (t) { return STUDY_UNITS.some(function (k) { return U[k].tier === t; }); }).map(function (t) { return '<span class="sw t-' + t + '"></span> ' + TIER[t].label; }).join('　') : '已排入複習 ' + rvUnits().filter(function (k) { return (Store.mem.units[k] || {}).fsrs; }).length + '/' + rvUnits().length) + '</span></div>' +
       '<div class="work-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.8fr);align-items:start">' + cols +
@@ -2507,8 +2561,9 @@
     QQ = null;
     if (R.page !== 'path') prCleanup();
     renderNav();
-    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, sp: renderSpx, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot, peek: renderPeek, path: renderPath })[R.page]();
+    ({ home: renderHome, atlas: renderAtlas, unit: renderUnit, sp: renderSpx, quiz: renderQuiz, review: renderReview, mistakes: renderMistakes, tables: renderTables, spot: renderSpot, peek: renderPeek, path: renderPath, exam: renderExam })[R.page]();
     if (R.page !== 'atlas') $('#work').scrollTop = 0;
+    if (R.page === 'exam' && R.xs) { var xe = document.getElementById('xp-' + R.xs); if (xe && xe.scrollIntoView) xe.scrollIntoView({ block: 'center' }); }
     if (R.page === 'unit' && R.part) { var pe = document.getElementById('part-' + R.part); if (pe && pe.scrollIntoView) pe.scrollIntoView({ block: 'center' }); }
     syncInert();
     notifySel(); notifyQ();
@@ -2571,7 +2626,8 @@
     if (t.closest('[data-tfinish]')) { var left = R.page === 'spot' ? SP.list.length - SP.i : Q.list.filter(function (x) { return !graded(x); }).length; if (!left || confirm('還有 ' + left + ' 題沒作答，確定現在交卷？')) finishTest(); return; }
     if (t.closest('[data-tquit]')) { setMode(T.mode); render(); return; }
     if ((el = t.closest('[data-xsum]'))) { openXsum(el.dataset.xsum); return; }
-    if ((el = t.closest('[data-xsdrill]'))) { $('#xsumDlg').close(); if (testRunning()) return; setMode('drill'); Q.filter = 'xs:' + el.dataset.xsdrill; Q.stale = true; Q.i = 0; Q.answered = {}; go('quiz'); return; }
+    if ((el = t.closest('[data-xpgo]'))) { var xg = document.getElementById('xpg-' + el.dataset.xpgo); if (xg) { xg.scrollIntoView({ block: 'start' }); var xh = xg.querySelector('h2'); if (xh) xh.focus({ preventScroll: true }); } return; } // 考古整理頁的段落導覽：捲到那段，焦點移到段標題（鍵盤接著往下讀）
+    if ((el = t.closest('[data-xsdrill]'))) { var xd = $('#xsumDlg'); if (xd && xd.open) xd.close(); if (testRunning()) return; setMode('drill'); Q.filter = 'xs:' + el.dataset.xsdrill; Q.stale = true; Q.i = 0; Q.answered = {}; go('quiz'); return; }
     if ((el = t.closest('[data-opt]'))) { answerQuiz('mc', +el.dataset.opt); return; }
     if (t.closest('[data-cloze]')) { answerQuiz('cloze'); return; }
     if (t.closest('[data-match]')) { answerQuiz('match'); return; }
@@ -2917,6 +2973,11 @@
   // ---------- boot ----------
   window.VR = { module: META.module || '', selected: selectedUnit, unitInfo: function (k) { k = ukey(k); var u = k && U[k]; return u ? { key: k, en: enName(u), zh: u.zh, tier: u.tier, tierLabel: (TIER[u.tier] || {}).label, href: unitHref(k) } : null; }, migrateV1: migrateV1, moveAliases: moveAliases, fsrs: fsrs, Store: Store, markWrong: markWrong, markRight: markRight, normalize: normalize, navBadges: navBadges, optText: optText, optFixed: optFixed, render: render, toast: toast, STUDY_UNITS: STUDY_UNITS, rvUnits: rvUnits, quizQ: quizQ, findUnits: findUnits, bigToggle: function (on) { if (R.page === 'atlas' && BIG !== !!on) bigToggle(!!on); }, busy: function () { return testRunning() || paperDirty() || prDirty(); } }; // busy：計時測驗／考古卷進行中、填圖卷或路徑填空寫到一半（tour.js 不在這時開導覽；只讀、不跳 confirm） // rvUnits：排得進複習的構造 key（可學而且圖上有框，bestMark）；shared/plan.js 算今日計畫用同一份規則（b15 N15-06）
   if (META.title) { document.title = META.title; $('.brand').textContent = META.title; }
+  if (XS_ON) { // 頂列「考古整理」：各單元 index.html 的導覽是靜態的，這裡補上（放在對照表後面，沒有對照表就放最後）
+    var xpNav = $('nav.pages'), xpA = document.createElement('a'), xpAfter = xpNav && $('a[data-p="tables"]', xpNav);
+    xpA.href = '#exam'; xpA.dataset.p = 'exam'; xpA.textContent = '考古整理';
+    if (xpAfter) xpAfter.insertAdjacentElement('afterend', xpA); else if (xpNav) xpNav.appendChild(xpA);
+  }
   (function () { // 手機底部分頁列（CSS 只在 ≤640px 顯示）
     var ic = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     var nav = document.createElement('nav'); nav.className = 'mtabs'; nav.setAttribute('aria-label', '手機分頁');
