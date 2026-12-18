@@ -1,4 +1,4 @@
-// 腳印 VM 的造型與一週配色，給首頁石牆開場（shared/gate.js、shared/gate-gl.js）用。
+// 腳印 VM 的造型與一週配色，給首頁石牆開場的簡易版（shared/gate.js）用。影片版的掌印是算圖時就畫好的，不吃這裡的配色。
 // 數字與 scripts/make_icons.py 同一份：改 icon 造型或配色時兩邊一起改（tests/icon_test.py 會比對）。
 // 座標系＝icon 的 viewBox 0 0 64 64。
 (function () {
@@ -30,7 +30,7 @@
     STROKE: 6.2,                    // LEGS、V 的線寬（圓頭、圓角）
     PAL: PAL, WEEK: WEEK,
     AREA: 0.15, // 掌印（整個 icon 方框）占畫面面積的比例；使用者 12-16 說「大概 15%，之後微調」，要調只改這個數字
-    // 掌印與地面在畫面上的位置（CSS px）。WebGL 版與簡易版都用這一份，位置才會一樣
+    // 簡易版的掌印與地面在畫面上的位置（CSS px）。影片版改用 HubGate.layout()（照影片「蓋滿」後的位置）
     layout: function (W, H) {
       var s = Math.min(Math.sqrt(this.AREA * W * H), 0.66 * W, 0.5 * H), cx = W / 2, cy = H * 0.47;
       return { s: s, x: cx - s / 2, y: cy - s / 2, cx: cx, cy: cy, floorY: H * 0.84 }; // floorY 以下是積水的石板地

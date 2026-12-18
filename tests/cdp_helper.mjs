@@ -18,6 +18,7 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.json': 'application/json; charset=utf-8',
   '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
   '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -47,9 +48,20 @@ export async function startStaticServer(rootDir) {
 
       const ext = path.extname(fullPath).toLowerCase();
       const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+      // 影片要支援 Range（同 GitHub Pages）：瀏覽器跳格、分段下載靠它
+      const size = fs.statSync(fullPath).size, rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      if (rg && (rg[1] || rg[2])) {
+        let a = rg[1] ? +rg[1] : Math.max(0, size - +rg[2]), b = rg[1] && rg[2] ? Math.min(+rg[2], size - 1) : size - 1;
+        if (a >= size || a > b) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); res.end(); return; }
+        res.writeHead(206, { 'Content-Type': contentType, 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': b - a + 1 });
+        fs.createReadStream(fullPath, { start: a, end: b }).pipe(res);
+        return;
+      }
       res.writeHead(200, {
         'Content-Type': contentType,
         'Cache-Control': 'no-store',
+        'Accept-Ranges': 'bytes',
+        'Content-Length': size,
       });
       fs.createReadStream(fullPath).pipe(res);
     } catch (err) {

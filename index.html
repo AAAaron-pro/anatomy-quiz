@@ -52,8 +52,11 @@ a{color:inherit}
 
 /* ===== 石牆開場（shared/gate.js）=====
    12-16 使用者要求首頁做成寫實的古老石牆，這一幕的光影是使用者決定、不受 R2 限制；疊在上面的提示字、按鈕、HUD 照樣守 R2（實色、細線、不發光）。
-   牆在淺色、深色主題都一樣（是場景，不是介面底色） */
+   牆在淺色、深色主題都一樣（是場景，不是介面底色）。12-18 起是預先算好的影片（media/gate/），閒置時只顯示影片第一格的靜態圖 */
 #gate{position:fixed;inset:0;overflow:hidden;background:#3b3935}
+.gate-pic{position:absolute;left:0;top:0;display:block;max-width:none;pointer-events:none;user-select:none;-webkit-user-select:none} /* 靜態圖與影片：位置、大小由 gate.js 照「蓋滿」算（兩個用同一套） */
+.gate-pic.off,.gate-vid{opacity:0}
+.gate-vid.on{opacity:1} /* 影片真的出畫面了才疊上來，之前看到的是一模一樣的靜態圖，不會閃黑 */
 .gate-lite,.gate-joints{position:absolute;inset:0;width:100%;height:100%}
 .gate-joints{display:block}
 .gate-floor{position:absolute;left:0;right:0;bottom:0;background:#2b2927;border-top:1px solid #1d1c1a;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)} /* 積水的石板地：一塊比牆暗的實色 */
@@ -67,13 +70,12 @@ a{color:inherit}
 .gate-paw .gp-face .gp-v{stroke:var(--gi-v);transition:stroke .5s}
 .pad-on .gate-paw .gp-face .gp-legs{stroke:var(--gp-legs)}
 .pad-on .gate-paw .gp-face .gp-v{stroke:var(--gp-v)}
-.gate-white{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
-.gate-white.fade{transition:opacity .25s ease-in}
+.gate-white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none} /* 跳過、收尾的白光：和影片最後一格、#flash 同樣是純白 */
 .gate-lite.still *{transition:none!important}
-/* 掌印上的真按鈕：透明、蓋在掌印方框上（位置照 HubGate.rect()），鍵盤也點得到 */
+/* 掌印上的真按鈕：透明、蓋在掌印方框上（位置照 HubGate.layout()），鍵盤也點得到 */
 .el.gbtn button{display:block;width:100%;height:100%;border:0;border-radius:14%;background:none;padding:0;cursor:pointer}
 .el.gbtn button:focus-visible{outline:2px solid #f3ede2;outline-offset:6px}
-.ghint{white-space:nowrap;font-size:13px;letter-spacing:.32em;padding-left:.32em;color:#b8b2a8;background:rgba(16,15,14,.55);border-radius:4px;padding:4px 12px 4px calc(12px + .32em)} /* 牆色 #3b3935 上對比約 5.4:1；WebGL 石牆打了光、局部較亮（最亮處約 rgb 115），墊一層半透明暗底，最亮處仍 ≥5:1 */
+.ghint{white-space:nowrap;font-size:13px;letter-spacing:.32em;padding-left:.32em;color:#b8b2a8;background:rgba(16,15,14,.55);border-radius:4px;padding:4px 12px 4px calc(12px + .32em)} /* 牆色 #3b3935 上對比約 5.4:1；影片裡的石牆打了光、局部較亮，墊一層半透明暗底，最亮處仍 ≥5:1 */
 /* 快捷鈕：低調的一排，放在掌印下方的石板地上（位置由 hub.js layoutGate 算，避開掌印和牆門會打開的那一塊） */
 .el.gchips{width:max-content;max-width:min(880px,calc(100vw - 32px));display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .chip{min-height:max(46px,calc(44.5px / var(--tr)));padding:0 16px;border-radius:8px;border:1px solid rgba(236,230,220,.24);background:rgba(18,17,16,.74);color:#ece6dc;display:inline-flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;transition:border-color .2s}
@@ -89,7 +91,7 @@ a{color:inherit}
   .chip{flex:none;padding:0 12px;font-size:13px}
   .chip i,.chip .lg{display:none}
 }
-#flash{position:fixed;inset:0;z-index:7;background:#fffaf0;opacity:0;pointer-events:none} /* 穿牆時的全白（像強烈的陽光），蓋過森林、牆、HUD，不蓋提示與換頁布幕 */
+#flash{position:fixed;inset:0;z-index:7;background:#fff;opacity:0;pointer-events:none} /* 穿牆時的全白（像強烈的陽光），蓋過森林、牆、HUD，不蓋提示與換頁布幕；純白 #fff，要和開場影片的最後一格一樣 */
 #forest.push{animation:forest-push 1.5s cubic-bezier(.2,.7,.25,1)} /* 白光退去時鏡頭往森林裡推一點再停住；forest.js 寫的是 transform，這裡用獨立的 scale 不互相蓋掉 */
 @keyframes forest-push{from{scale:1.28}to{scale:1}}
 /* 牆上的 HUD：跟森林夜景同一套深色處理 */
@@ -394,9 +396,8 @@ a.ib{text-decoration:none;font-size:14px}
 <script src="shared/release.js?v=2a4d4dd9"></script>
 <script src="shared/merge.js?v=d80b82df"></script>
 <script src="shared/forest.js?v=eb2fb66f"></script>
-<script src="shared/paw.js?v=da86ab80"></script>
-<script src="shared/gate-gl.js?v=77a2460a"></script>
-<script src="shared/gate.js?v=5bf1a9de"></script>
-<script src="shared/hub.js?v=ab7e90aa"></script>
+<script src="shared/paw.js?v=1551bf57"></script>
+<script src="shared/gate.js?v=76bb2cb3"></script>
+<script src="shared/hub.js?v=a3fa62b7"></script>
 </body>
 </html>

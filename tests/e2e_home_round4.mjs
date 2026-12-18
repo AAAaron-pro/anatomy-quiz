@@ -191,8 +191,8 @@ await check('F4', '雲端服務載不到：登入鈕明講連不到、進度只�
 
 // ---------- F11、F13、F13b、F12：各尺寸不重疊、不裁切 ----------
 const SEED = `localStorage.setItem('VetBone2_v2', JSON.stringify({units:{a:{fsrs:{lastReview:Date.now()-3*864e5,due:Date.now()-1000,stability:1,difficulty:5,reps:1,lapses:0}}},savedAt:Date.now()}));localStorage.setItem('hub_last_unit','"bone"')`;
-// 12-16 石牆開場：提示字、快捷鈕在畫面裡，不壓到掌印方框和牆門（掌印正下方到地面線），不被導覽／工具列蓋住；掌印按鈕 ≥44px
-const HOME = `(function(){${GEO}var out=[],depth=R(document.getElementById('depth')),tools=R(document.getElementById('tools')),L=HubPaw.layout(innerWidth,innerHeight),paw=[L.x,L.y,L.x+L.s,L.y+L.s],door=[L.x,L.y+L.s,L.x+L.s,L.floorY];
+// 12-16 石牆開場（12-18 起是影片，掌印方框照 HubGate.layout()）：提示字、快捷鈕在畫面裡，不壓到掌印方框和牆門（掌印正下方到地面線），不被導覽／工具列蓋住；掌印按鈕 ≥44px
+const HOME = `(function(){${GEO}var out=[],depth=R(document.getElementById('depth')),tools=R(document.getElementById('tools')),L=HubGate.layout(),paw=[L.x,L.y,L.x+L.w,L.y+L.h],door=[L.x,L.y+L.h,L.x+L.w,Math.min(innerHeight,L.floorY)];
   var btn=R(document.getElementById('gateBtn'));if(!IN(btn))out.push('掌印按鈕超出畫面 '+S(btn));if(btn[2]-btn[0]<44||btn[3]-btn[1]<44)out.push('掌印按鈕小於 44px');if(X(btn,tools))out.push('掌印疊到工具列');
   var items=[...document.querySelectorAll('.ghint,.gchips .chip')];
   var row=document.querySelector('.gchips'),rr=R(row),scrolls=row.scrollWidth>row.clientWidth+1; // 手機上那一排可以左右滑：捲到外面的按鈕只算看得到的那段

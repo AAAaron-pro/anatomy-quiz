@@ -64,13 +64,13 @@
   }
   var G = window.HubGate || null; // 石牆開場（shared/gate.js）；萬一沒載到，第一頁就只是一面空牆、點了照樣進森林
 
-  // 第一頁的排版：掌印按鈕對齊 HubGate.rect()；提示字在掌印正下方；快捷鈕放在石板地上（floorY 以下、底部導覽以上）。
+  // 第一頁的排版：掌印按鈕對齊 HubGate.layout() 的掌印方框（影片版照影片「蓋滿」後的位置，任何長寬比都對得上畫面）；提示字在掌印正下方；快捷鈕放在石板地上（floorY 以下、底部導覽以上）。
   // 地上放不下（手機橫放、桌機放大 200%）就改放掌印左邊，再不行放工具列和掌印之間；都要避開掌印和它正下方牆門會打開的那一塊
   function layoutGate() {
     var W = innerWidth, H = innerHeight;
     if (!gBtn || !W || !H) return; // 背景分頁或隱藏時視窗可能是 0×0，等 resize 再排
-    var r = G ? G.rect() : (function (L) { return { x: L.x, y: L.y, w: L.s, h: L.s }; })(HubPaw.layout(W, H));
-    var L = HubPaw.layout(W, H), narrow = W < 900, ref = narrow ? 1 : Math.min(1, W / 1280, H / 820);
+    var L = G ? G.layout() : (function (P) { return { x: P.x, y: P.y, w: P.s, h: P.s, floorY: P.floorY }; })(HubPaw.layout(W, H));
+    var r = { x: L.x, y: L.y, w: L.w, h: L.h }, narrow = W < 900, ref = narrow ? 1 : Math.min(1, W / 1280, H / 820);
     var at = function (o, cx, cy) { o.fx = o.nx = (cx - W / 2) / W; o.fy = o.ny = (cy - H / 2) / H; };
     gBtn.el.style.width = r.w + 'px'; gBtn.el.style.height = r.h + 'px';
     at(gBtn, r.x + r.w / 2, r.y + r.h / 2);
@@ -169,7 +169,7 @@
       document.querySelectorAll('#depth button').forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.l === a)); });
     }
     $('brand').style.opacity = camZ < SP * 0.4 ? 0 : 1; // 頁面導覽一直看得到：現在只能靠它（或點第一頁）換層
-    // 石牆只屬於第一頁，往森林走就淡掉（約 0.55 層就完全不見，WebGL 版這時停下來不畫）；走回來時先把上次點亮的掌印收回閒置
+    // 石牆只屬於第一頁，往森林走就淡掉（約 0.55 層就完全不見，影片這時暫停）；走回來時先把上次點亮的掌印收回閒置
     var gk = Math.max(0, Math.min(1, 1 - camZ / (SP * 0.55)));
     if (camZ > SP * 0.5) away = true;
     if (G) { if (gk > 0 && G.state === 'white') G.reset(); G.show(gk); }
@@ -351,7 +351,7 @@
   // 單元頁「清除這台裝置上的紀錄」（runtime/app.js wipeDevice 寫 hub_wiped_at）：重新載入，記憶體裡的考試日期才不會在下次改日期時整份寫回（b18 F6）
   addEventListener('storage', function (e) { if (e.key && e.key.replace(/^Preview_/, '') === 'hub_wiped_at' && e.newValue) location.reload(); });
 
-  if (G) try { G.mount($('gate')); } catch (e) { G = null; } // 開場壞了也不能拖垮首頁：沒有 G 時點第一頁直接換到森林
+  if (G) try { G.onlayout = function () { layoutGate(); }; G.mount($('gate')); } catch (e) { G = null; } // 開場壞了也不能拖垮首頁：沒有 G 時點第一頁直接換到森林
   build();
   if (window.HubForest) HubForest.mount(UNITS, function (id) { enter(id, 'home'); });
   var mh = /^#l(\d(?:\.\d+)?)$/.exec(location.hash), mu = /^#unit-(\w+)$/.exec(location.hash);

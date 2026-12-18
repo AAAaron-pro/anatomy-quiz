@@ -33,7 +33,7 @@ await check('回首頁後點一下畫面，照樣走進森林', async () => {
   await p.evalJs("document.querySelector('#depth button:nth-child(1)').click()"); await sleep(2000);
   assert((await sy()) < 5, '沒回到首頁：' + (await sy()));
   await p.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: 300, y: 650, button: 'left', clickCount: 1 }); await p.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 300, y: 650, button: 'left', clickCount: 1 });
-  await sleep(4000); assert(Math.abs((await sy()) - 900) < 5, 'scrollY=' + (await sy()));
+  await sleep(8500); assert(Math.abs((await sy()) - 900) < 5, 'scrollY=' + (await sy())); // 開場影片約 5.4 秒（shared/gate.js 影片版）
 });
 await check('沒有 JS 錯誤', async () => { const e = p.getTelemetry().exceptions; assert(!e.length, JSON.stringify(e).slice(0, 300)); });
 await br.close(); srv.close();
