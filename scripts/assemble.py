@@ -46,7 +46,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GQI4JTq8ZMs5AlAguyCN+Yyplxh8SKAhYuQq1ReKxV0=' https://www.gstatic.com/firebasejs/ https://apis.google.com/js/api.js https://apis.google.com/_/scs/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://anatomy-quiz-7cb36.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GQI4JTq8ZMs5AlAguyCN+Yyplxh8SKAhYuQq1ReKxV0=' https://www.gstatic.com/firebasejs/ https://apis.google.com/js/api.js https://apis.google.com/_/scs/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://dictionaryapi.com/images/info/branding-guidelines/; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://dictionaryapi.com/api/v3/references/; media-src https://media.merriam-webster.com/audio/prons/; frame-src https://anatomy-quiz-7cb36.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>{title}</title>
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="../icon-512.png">
@@ -98,6 +98,7 @@ TEMPLATE = """<!doctype html>
 <script src="../shared/plan.js"></script>
 <script src="../shared/release.js"></script>
 <script src="../shared/notes-store.js"></script>
+<script src="../runtime/pron.js"></script>
 <script src="../runtime/app.js"></script>
 <script src="../runtime/tour.js"></script>
 <script type="module" src="../shared/sync.js"></script>
