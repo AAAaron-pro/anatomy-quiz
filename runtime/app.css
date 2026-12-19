@@ -844,3 +844,28 @@ i.zhv:not(.on){display:flex!important}
 .tour-link{color:inherit;font-size:inherit;padding:0;margin-top:4px}
 .tour-skip:hover,.tour-link:hover{color:var(--ink)}
 @media (max-width:640px){.tour-card{width:calc(100vw - 16px)}}
+
+/* ---------- 點喇叭聽發音（runtime/pron.js，只有肌肉、神經）：英文名最後一個字後面一顆線條喇叭，面板在標題下方，用 1px 細線分段、不做卡片 ---------- */
+.pron-nw{white-space:nowrap}
+.pron-btn{display:inline-grid;place-items:center;width:36px;height:36px;margin:-6px 0 -6px 4px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);vertical-align:middle;cursor:pointer;touch-action:manipulation}
+.pron-btn:hover,.pron-btn[aria-expanded="true"]{color:var(--teal)}
+.pron-btn:focus-visible,.pron-row:focus-visible,.pron-close:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+@media (pointer:coarse){.pron-btn{width:44px;height:44px;margin:-10px -4px -10px 0}}
+.pron-panel{margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--line);font:400 14px/1.45 var(--f-body);color:var(--ink);letter-spacing:normal}
+.pron-panel[hidden]{display:none}
+.unit-head .pron-panel{flex:1 1 100%;order:2;margin:2px 0 0}
+.pron-rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pron-rows li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:3px 0}
+.pron-rows li:has(.pron-row){padding:0}
+.pron-row{display:inline-flex;flex-wrap:wrap;align-items:baseline;align-content:center;gap:2px 10px;min-height:36px;padding:4px 8px;margin-left:-8px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.pron-row:hover{background:var(--soft)}
+.pron-row .pron-term{color:var(--teal);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.pron-term{font-weight:600;overflow-wrap:anywhere}
+.pron-mw,.pron-note,.pron-wait,.pron-src{font-size:13px}
+.pron-wait{margin:6px 0}
+.pron-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.pron-logo{width:50px;height:50px;flex:none}
+.pron-src{flex:1 1 180px;min-width:0}
+.pron-close{min-height:36px;padding:0 4px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pron-close:hover{color:var(--ink)}
+@media (pointer:coarse){.pron-row,.pron-close{min-height:44px}} /* 只有能點的列要 44px；「字典未收錄」那種純文字列維持矮的，面板不會太長 */
